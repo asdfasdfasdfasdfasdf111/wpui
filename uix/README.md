@@ -347,3 +347,18 @@ MethodInvoke[U16,U16?] PropertyGetStatic[U16] PropertyAssign? ...
   DestructiveListen(listenerIndex=1, x=26, ...)  ...
   ```
   其中 x 每次都 == 下一条记录的偏移（13/26/40/53/89/102/115/128）→ 更像 **handlerOffset** 而不是行号
+
+## 按流式解码试 uib_01（本轮，半通）
+Zune: MethodInvoke = op + u16 methodIndex（2 字节操作数）。
+uib_01 block B 的 54 起：
+```
+08 02 00 | 08 00 00 | 20 15 00 02 | 28
+08 03 00 | 08 01 00 | 20 15 00 02 | 28
+```
+- `08 02 00` / `08 00 00` 像两个 LookupSymbol(u16)（2 号、0 号）
+- 后面 `20 / 15 00 / 02 / 28` 没法干净拆开：
+  0x20 若按 Zune=PushNull 无操作数，则 `15 00`=MethodInvoke(0)，但剩下 `02 28` 对不上（0x02 要 u16 操作数）
+- 两个 11 字节单元的差别只有 (2→3) 和 (0→1)，且 `20 15 00 02` 完全一样 → 说明这是「成对的两条记录」
+  （同一条指令的两个变体，或两条并排的同类指令）
+- 结论：这一步卡在「WP 的 opcode 编号未知」上；靠猜解不动了
+→ 下轮该直接反编译 uixn 的 interpreter 主循环（switch 跳转表）拿 WP 的 opcode 编号
