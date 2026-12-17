@@ -120,3 +120,10 @@
 - 结论：UIX 的反序列化路径还没找到；候选还剩
   `UIXInitializeApplication(0x10002421)` / `UIXInitializeForToolOnly(0x100a7359)` / `UIXRunApplication(0x10017541)` 里
   以及 uixn 内部与 schema 注册相关的函数
+
+## UIXInitializeApplication 反编译（本轮）
+- `10002421` 是 App 初始化：读 `FUN_10001af0()` 返回的配置结构（一堆 `piVar3[0xf/0x11/0x1a]` 字段），
+  然后调 `SpSetWatchDogCallback` `SpGestureRecognizerUseResolutionIndependentValues` `SpDisableAutomation` 等
+  → 全是 **Splash 渲染引擎/手势/自动化** 的初始化，不是 markup 解析
+- "UIX:" 前缀的字符串全机只有 4 个：`UIX:` `UIX:Repeater` `UIX:Scroller` `UIX:Host`（都在 uixn.dll）
+  → UIX markup 的类型名不叫这个
