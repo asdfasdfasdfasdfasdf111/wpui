@@ -299,3 +299,9 @@ TemplateDefault, TemplateSearch, TemplateAgileStore, BackgroundImageUri
 就是开始屏的磁贴模板类型名**；其余是动画/属性/方法名。
 → 这段表 = 「导出类型表」(Zune 里叫 TypeExportDeclarations)，WP10 的字段顺序和 Zune 版略有出入（多了一列 n / 一个 flag 字节）
 - 解析完后 p=298，文件 312 → 还剩 14 字节（后面应该是更多表/结束标记）
+
+## uib_32 = 纯类型表文件（本轮）
+- f1=308 == f2=308 → **objectSection 长度 0**，文件 312、尾部 14 字节全是 0
+- 也就是 uib_32 只有「导出类型表」（21 个名字）——没有对象区；对应诸如 CellTypes.uix / Data.uix 这类「只有类型声明」的模块
+- uib_01 的 0x35 之后是另一套（有 `b0 11 8f 93 db` 这种 5 字节散列值 + `00 00 00` 结尾）→ 像 import/data-mapping 表
+  接着有 `ff ff ff ff` 哨兵、`4a 4a` 填充、`01 00 01 00 01 00 0c 00 00 00 dd 00 00 00 …` 的 (id,flag,index) 列表
