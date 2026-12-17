@@ -242,3 +242,24 @@ ReadString()  uri  → 若为空再读 u32 binaryDataTable
 ### 后续
 照 Zune 源码补 `uix_parse.py`：Dependencies → TypeExport → MemberImport → DataMappings → ConstantsTable
 → LineNumberTable → ObjectSection（就是 block B 那堆记录）
+
+## 读 Iris 源码得到的关键规则（本轮）
+- **字符串不是内联的**：`ReadDataTableString()` = `ReadInt32()` 得到一个 index → `_binaryDataTable.GetStringByIndex(index)`。
+  数据表就是 `res://StartMenu!_DataTable.uib` 那个资源（在 48 个 uib 里另有一个 = DataTable）。
+  → 所以 uib 里字符串表是「共享 DataTable 的下标」，解释了为什么 blob 里没有 ASCII
+- 分节顺序（Zune 4.8 版，`CompiledMarkupLoader.Depersist`）：
+  1. TOC（objectStart/End, lineNumberTableStart/End, uri 或 u32 dataTableOffset）
+  2. Dependencies {u16 count; [bool; string uri]}   ← uri 非空(共享 DataTable)时**整节跳过**
+  3. TypeExportDeclarations {u16 count; [string name; i32 MarkupType]; u16 aliasCount; [string alias; u16 targetIndex; string targetType]}
+  4. TypeImportTable（共享表时跳过）
+  5. TypeExportDefinitions
+  6. MemberImportTables {constructors/properties/methods/events …}
+  7. DataMappingsTable / ConstantsTable / LineNumberTable
+  8. ObjectSection ← block B
+- `ReadString()`: u16 len；bit15=1 → ASCII，长度= len&0x7fff；否则 UTF-16 两字节/字符
+
+## 对 WP10 的 uib_01 试对
+- 0x35（uri 串之后）：`00 00 03 00 da 00 00 00 02 01 b0 11 8f 93 db 00 00 00 02 01 d5 76 33 2b …`
+  按 Zune 顺序：exportCount=0，aliasCount=3 → 但 alias 那条 (int32 218, u16 258, …) 对不上
+- uib_32 的 0x35 是 `01 00 fe ff 3f 00 00 00 e9 00 00 00 15 00 15 05 00 00 …`（exportCount=1 …aliasCount=21）
+  → 版本 1289 与 Zune 1012 的**字段有出入**，得逐个字段试
