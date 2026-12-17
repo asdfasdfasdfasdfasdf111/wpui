@@ -389,3 +389,12 @@ uib_01 block B 的 54 起：
 - **opcode 46 (=0x2e) → index45 → 0x1006c070**（handler 一进来就 call，`CWCWC…`）
   → 说明 0x2e 的处理逻辑和我们猜的 DestructiveListen 布局不一样，还要看它调了什么
 - 下一步：反编译 0x1006c070 这个 case（用「按地址切片」的办法），看它读哪些字段
+
+## 跳转表 index ↔ case 号 还没对上（本轮）
+- 校验：tbh 表 index0 的目标 0x10067906，反汇编开头是 `mov r0,r10; bl 0x10044158; ldr r3,[r7,#0x14] …`
+  ≠ 反编译里 case 1 干的事（case1 是 `uVar15 = *(int*)(param_2+0x14)+2; ... *(ushort*)...`）
+  → **Ghidra 反编译出来的 case 顺序/编号并不等于 tbh 表索引**（它可能重排/合并）
+- 所以：表是读到了（≥60 条），但「opcode 值 → 处理代码」这层映射得另外建
+  （要么只信 tbh 表并逐个 handler 读操作数、要么用 Ghidra 的 switch 结构）
+- 状态：UIX 解码仍在半路；已拿到的主要是：UIB 头/TOC、DataTable 字符串表（uib_47）、
+  导出类型表（uib_32 的 21 个名字）、OpCode 枚举参照（Zune）、WP 跳转表（≥60 条）
