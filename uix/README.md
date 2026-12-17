@@ -362,3 +362,19 @@ uib_01 block B 的 54 起：
   （同一条指令的两个变体，或两条并排的同类指令）
 - 结论：这一步卡在「WP 的 opcode 编号未知」上；靠猜解不动了
 → 下轮该直接反编译 uixn 的 interpreter 主循环（switch 跳转表）拿 WP 的 opcode 编号
+
+## 找到 WP 的 interpreter 主循环（本轮）
+- 扫 uixn.dll 的 **tbb/tbh（表跳转）** 指令 → 76 处；按函数大小排序，最大的三个：
+  `FUN_10067450` 23422 条指令、`FUN_100626fc` 9710、`FUN_100508cc` 7532
+- 反编译 `FUN_10067450`（178KB 伪代码）确认它就是 interpreter：
+  ```
+  uVar1 = *(byte*)(uVar15 + *(int*)(param_2 + 0x10));   // 取 opcode
+  *(uint*)(param_2 + 0x14) = uVar15 + 1;                 // 游标 +1
+  switch (uVar1) {
+    case 1: ... 读 ushort ...   // 和 Zune ConstructObject 一致
+    case 2..10: ...
+  }
+  ```
+  → `case 1` 读 ushort，**和 Zune 的 ConstructObject=1 一致**（至少低编号还是对的）
+- 但反编译器只给出 case 1..10（后面的 case 被 tbh 表吞了/没展开）→ 46 号 case 看不到
+- 下一步：直接读 `1006760e` 的 tbb/tbh 跳转表，把 case 值 → 目标地址复原出来，再按顺序对回 Zune 的操作数签名
