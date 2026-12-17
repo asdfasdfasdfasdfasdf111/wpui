@@ -158,3 +158,12 @@ uixn.dll 里有大量 **RTTI 类名**（说明是 C++ 的「Iris Markup」系统
 - `MarkupLineNumberTable` ←→ block-B 里那些递增数字 13, 26, 40, 53, 89, 102, 115, 128 —— **行号**（原 markup 源文件的行）
 - 记录头 `2e 00 00 | 0d 00 00 00` → 「token 0x2e，行号 13」这类 (opcode, lineno) 对
 - 下一步：用 RTTI 名当锚点，在 Ghidra 里找 `CompiledMarkupLoader` 的方法（vtable/字符串引用）→ 真正的 loader
+
+## RTTI 名的引用方式（本轮）
+- `CompiledMarkupLoader` / `MarkupBinaryDataTable` / `MarkupLineNumberTable` 三个串地址：
+  0x101873f4 / 0x10187714 / 0x10187998 —— **没有被代码直接引用**（Ghidra getReferencesTo = 0）
+- 每个串都只在数据区出现 **1 次**（反射/typeinfo 表项里）：
+  - 1013de88 → 0x101873f4；同行附近有 0x1013de94=0x1013deac、0x1013de98=0x1017929c、0x1013de9c=0x10015e15(代码指针)
+  - 结构形态像 `{... 0x10013c69(??) | name | flags | ... | code ptr}` 的**类型描述符表**
+- 结论：要找 loader 的方法，得从这些描述符表反着走（找 vtable / 方法表指针），或者直接搜
+  loader 用的**可读字符串常量**（行号表另说）。下一步：解这个描述符结构的布局（把 0x1013deac/0x1017929c 这几个指针追下去）
