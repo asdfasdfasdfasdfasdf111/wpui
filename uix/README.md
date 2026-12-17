@@ -39,3 +39,24 @@
   → 结构像 (u32 value, u16 index 0..21) 的映射表
 - 结论：UIX = 布局模板 + D2D 效果图 + 常量 + 字体的混合容器，
   **没有自描述属性名**（不像 XAML），要还原开始屏幕的布局还得把模板字节码（GRIDCELL/TILETEMPLATEADAPTIVE）解出来
+
+## UIX 逆向计划（用户要求：全部逆向，不能手搓）
+目标：把 UIX（旧 DirectUI markup）的 UIB 二进制解成布局树 + 动画，替掉现在的壳 mock。
+
+### 已确认的线索
+- UIB 头：`55 49 42 1a`（UIB\x1a）+ `09 05 00 00` + u32 ×2（≈ blob 长度, 例 uib_32: 0x134=308，文件 312）
+  + `00 00 00 00` + 长度前缀 ASCII（`res://StartMenu!_DataTable.uib`，1 字节长度 0x1e）
+  + 之后是 `01 00 fe ff 3f 00 00 00 e9 00 00 00 …`（尚未解）
+- `uixn.dll` 里有一张 **属性名表**（已存 `uixn-schema-strings.txt`，约 250 个：
+  `Keyframes / LayerScope / RotationAxis / EasingMode / Children / ColorMask / Orientation / …`）
+  → UIB 里应该用索引引用这些名字
+- `uixn.dll` 里还有 UIA 类型表（AppBar/Button/Calendar/...，疑似无障碍那套，不一定是 UIX 控件）
+- 运行时 API 名：`UIXInitializeApplication / UIXRunApplication / CreateUixListFilterer / UIXGetSchemaFactory …`
+- `uixrender.dll`：`SpUIXList*`（列表控件）、`UIXGetScriptProc`（有脚本！）
+- 现状：`uix/startmenu/uib_00..47.bin`（48 个 blob，含 TILETEMPLATEADAPTIVE 等模板）
+
+### 路线
+1. 从 uixn.dll 找到「读 UIB」的解析函数（Ghidra/REA 反编译），对着 `uib_32.bin` 这种 312B 小样逐字段对；
+2. 拿到「record 头 + 类型/属性表引用」的编码后写 Python 解析器 `uix_parse.py`；
+3. 先解 `GRIDCELL` / `TILETEMPLATEADAPTIVE` 两种模板 → 生成开始屏（含按下动画 keyframes）；
+4. 再解 `ShellChrome.dll` / `uixmobile.dll` 的壳模板（状态栏 / Action Center / 锁屏）
