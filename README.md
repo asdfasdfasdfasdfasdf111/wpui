@@ -121,3 +121,9 @@ UI 以 HTML 形态引用（后端协议随意，网页即可）。
   电话/短信/人脉/Cortana/照片（medium）+ 相机/商店/地图/计算器/闹钟/秒表/录音机/OneNote（small），磁贴底色 #0078D4
 - 截图 `shell/start.png`
 - 这是「手绘」，不是 UIX 解码（UIX 二进制还没解）
+
+## ⑦+ 壳 mock 扩充（本轮）
+- `shell/lockscreen.html` —— 锁屏：21:16 大时钟 + 星期四 12月17日 + 短信通知 + 向上轻扫解锁
+- `shell/actioncenter.html` —— 操作中心：6 个快捷开关（WLAN/蓝牙/飞行模式/电池节电/屏幕旋转/位置）+ 4 条通知
+- `shell/index.html` —— 三块壳截图总览；`hub.html` 第⑦卡改为指向它
+- 都是手绘 mock（UIX 没解）

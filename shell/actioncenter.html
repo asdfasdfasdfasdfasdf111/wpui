@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>WP10M Action Center (mock)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:540px;height:960px;background:#000;color:#fff;font-family:"PingFang SC",sans-serif;overflow:hidden}
+.under{position:absolute;inset:0;background:#0d0d10}
+.panel{position:absolute;left:0;right:0;top:0;bottom:300px;background:#1a1a1f;border-bottom:1px solid #2a2a31;
+       padding:10px 14px 14px;display:flex;flex-direction:column}
+.hdr{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#a9a9b4;margin-bottom:10px}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.q{display:flex;align-items:center;gap:8px;background:#2a2a31;border-radius:6px;padding:10px 10px;font-size:12.5px}
+.q .ic{width:22px;text-align:center;font-size:15px;color:#8fc6ff}
+.q.on{background:#0078d4}
+.q.on .ic{color:#fff}
+.q .st{font-size:10px;color:#9a9aa6;margin-left:auto}
+.q.on .st{color:#cfe6ff}
+.nlist{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:8px}
+.n{background:#24242b;border-radius:8px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+.n img{width:26px;height:26px;object-fit:contain;background:#33333c;border-radius:4px}
+.n .t{font-size:13px}
+.n .s{font-size:11.5px;color:#9a9aa6;margin-top:3px}
+.n .tm{font-size:10.5px;color:#76767f;margin-left:auto}
+.foot{font-size:12px;color:#8fc6ff;text-align:center;padding:6px 0 2px}
+</style></head><body>
+<div class="under"></div>
+<div class="panel">
+  <div class="hdr"><span>操作中心</span><span>全部清除</span></div>
+  <div class="qa">
+    <div class="q on"><span class="ic">◉</span>WLAN</div>
+    <div class="q"><span class="ic">✚</span>蓝牙<div class="st">关</div></div>
+    <div class="q"><span class="ic">✈</span>飞行模式</div>
+    <div class="q on"><span class="ic">◐</span>电池节电</div>
+    <div class="q"><span class="ic">↻</span>屏幕旋转<div class="st">锁</div></div>
+    <div class="q"><span class="ic">✦</span>位置</div>
+  </div>
+  <div class="nlist">
+    <div class="n"><img src="../tiles/Comms__BaseMedTile.scale-200.png" alt=""><div><div class="t">短信</div><div class="s">验证码 4210，5 分钟内有效。</div></div><div class="tm">21:14</div></div>
+    <div class="n"><img src="../tiles/Microsoft__HxMailSmallTile.scale-100.png" alt=""><div><div class="t">Outlook 邮件</div><div class="s">Microsoft 帐户团队 — 欢迎使用你的新手机</div></div><div class="tm">20:58</div></div>
+    <div class="n"><img src="../tiles/Microsoft__PhotosSmallTile.scale-100.png" alt=""><div><div class="t">照片</div><div class="s">已在后台保存 3 张图片</div></div><div class="tm">20:40</div></div>
+    <div class="n"><img src="../tiles/Microsoft__StoreSmallTile.scale-200.png" alt=""><div><div class="t">应用商店</div><div class="s">4 个应用有可用更新</div></div><div class="tm">19:22</div></div>
+  </div>
+</div>
+</body></html>
