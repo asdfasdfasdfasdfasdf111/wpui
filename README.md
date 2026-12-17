@@ -143,3 +143,10 @@ UI 以 HTML 形态引用（后端协议随意，网页即可）。
 - `0000_ThemeResources.xaml` 里抽出 20 个 Phone* 主题色 → `WPUI/theme.json`
   （`PhoneForegroundColor #DE000000`、`PhoneBackgroundColor #FFFFFFFF`、`PhoneChromeColor #FFDDDDDD`、`PhoneSubtleColor #66000000` …）
   → W10M 默认是**浅色主题**（白底黑字），我的壳 mock 目前是深色底，这只是「观感」不是原装值
+
+## 浅色主题 Start（本轮）
+- `shell/start-light.html`：按 `theme.json` 的 `PhoneBackgroundColor #FFFFFFFF` + `PhoneForegroundColor #DE000000` 做白底版
+- 坑：XAML 的色值是 **ARGB（#AARRGGBB）**，CSS 8 位 hex 是 **RRGGBBAA** →
+  `#DE000000` 直接写进 CSS 会被当成 RGBA(0xDE0000, alpha 0) **全透明**（截图里标题就没了）。
+  要转成 `rgba(0,0,0,.87)`
+- 截图 `shell/start-light.png`，`shell/index.html` 加了这一格
