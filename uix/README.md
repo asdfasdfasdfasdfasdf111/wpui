@@ -219,3 +219,26 @@ uib_01 的 block A（0x35..722，669 字节）开头：
 - 有 `ff ff ff ff` 哨兵、`4a 4a` 填充（和之前 uib_32 看到的一样）
 - 后半段出现 `01 00 01 00 01 00 0c 00 00 00 dd 00 00 00 00 01 de …` 这种「(id, flag, index)」对
 → 像是「符号/字符串哈希表 + 引用表」，要配上 uixn 的符号表才能对上号（还是没定论）
+
+## ★ 重大突破：找到 Microsoft.Iris（UIX）的源码参照（GitHub）
+- 仓库 **https://github.com/ZuneDev/MicrosoftIris** —— "internal Windows UI framework backed by DirectX"（Zune 用的 Microsoft.Iris）
+  含 **Microsoft.Iris.Markup 全套源码**：`CompiledMarkupLoader.cs`、`ByteCodeReader.cs`、`MarkupCompiler.cs`、
+  `MarkupConstantsTable.cs`、`MarkupBinaryDataTable.cs`、`MarkupLineNumberTable`/`Data/MarkupLineNumberEntry.cs`、
+  `DecodeBinaryHandler.cs`、`Interpreter.cs` …（407 个 Markup 文件）
+  还有测试工程 `Tests/SimpleIrisApp/Pages/MainPage.uix`（**文本 UIX 样例**）
+- 已 clone 到 `/tmp/irisrepo`（16MB），关键文件另存 `/tmp/iris/`（CompiledMarkupLoader.cs、ByteCodeReader.cs）
+- 对照：Zune 版头 = `UIB_FILE_MAGIC`(u32) + 版本 u32（Zune 期望 1012），我们 WP10 的版本是 **0x509 = 1289**（后续版本，格式大体同族）
+
+### Zune 版 `CompiledMarkupLoader` 的 TOC（正好对上我们的头）
+```
+u32 fileMagic;  u32 version;
+u32 objectSectionStart; u32 objectSectionEnd;
+u32 lineNumberTableStart; u32 lineNumberTableEnd;
+ReadString()  uri  → 若为空再读 u32 binaryDataTable
+```
+对照我们 uib_01：objectStart=722(=f1) ✓  objectEnd=851(=f2) ✓ 第三个字段=0x80000001（带标志位，待解）
+`ReadString`: u16 len，**len & 0x8000 → ASCII（长度 = len & 0x7fff 字节）**，否则 UTF-16 → 正好我们的 `1e 80` + "res://…" ✓
+
+### 后续
+照 Zune 源码补 `uix_parse.py`：Dependencies → TypeExport → MemberImport → DataMappings → ConstantsTable
+→ LineNumberTable → ObjectSection（就是 block B 那堆记录）
