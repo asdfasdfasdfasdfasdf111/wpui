@@ -378,3 +378,14 @@ uib_01 block B 的 54 起：
   → `case 1` 读 ushort，**和 Zune 的 ConstructObject=1 一致**（至少低编号还是对的）
 - 但反编译器只给出 case 1..10（后面的 case 被 tbh 表吞了/没展开）→ 46 号 case 看不到
 - 下一步：直接读 `1006760e` 的 tbb/tbh 跳转表，把 case 值 → 目标地址复原出来，再按顺序对回 Zune 的操作数签名
+
+## WP interpreter 的 opcode 跳转表还原（本轮）
+- `FUN_10067450` 里 `tbh [pc, r2]` @0x1006760e → **表在 0x10067614，u16 偏移**，基准 PC=0x10067612，
+  目标 = 0x10067612 + 2*entry
+- 读出来 **≥60 条**（Zune 才 47 条）→ WP 1289 的 opcode 表更长（插了新指令）
+- 前 10 条目标地址与反编译 case 1..10 对得上（case1 → tgt0=0x10067906）→ **index = opcode - 1**
+- 用「前 40 条指令里 ldrh/ldrb/ldr 的出现序列」给每个 handler 打了签名（存 `/tmp/uix_handlers.log`），
+  但噪声大（含无关 load），还没法直接配 Zune 的签名
+- **opcode 46 (=0x2e) → index45 → 0x1006c070**（handler 一进来就 call，`CWCWC…`）
+  → 说明 0x2e 的处理逻辑和我们猜的 DestructiveListen 布局不一样，还要看它调了什么
+- 下一步：反编译 0x1006c070 这个 case（用「按地址切片」的办法），看它读哪些字段
