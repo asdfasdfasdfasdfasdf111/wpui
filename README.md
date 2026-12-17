@@ -150,3 +150,10 @@ UI 以 HTML 形态引用（后端协议随意，网页即可）。
   `#DE000000` 直接写进 CSS 会被当成 RGBA(0xDE0000, alpha 0) **全透明**（截图里标题就没了）。
   要转成 `rgba(0,0,0,.87)`
 - 截图 `shell/start-light.png`，`shell/index.html` 加了这一格
+
+## 开始屏幕用上真 tile logo（本轮）
+- `shell/build_start.py`：读 `shell/LayoutModification.xml`（原镜像里的）→ 生成 `start.html`（深色）与 `start-light.html`（浅色）
+- 20 个磁贴里 **14 个换上 appx 里的真 tile logo**（Photos/Store/Maps/Alarms/Calculator/GetStarted/WindowsCamera/
+  OneNote/People/Xbox Logo/Cortana StoreLogo/FileExplorer SquareTile150/HxMail/HxCalendar），剩下 6 个仍用 MDL2 字形
+  （天气/Edge/音乐/消息/电话…没有对应 logo 图）
+- 底色仍是主题色板（#0078D7 等），坐标/尺寸全部来自原装 XML
