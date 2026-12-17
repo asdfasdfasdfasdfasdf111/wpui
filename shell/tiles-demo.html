@@ -24,7 +24,7 @@ html,body{height:100%;background:#0c0c0f;overflow:hidden;font-family:'Segoe UI',
 .t.flip .faces{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face.b{transform:rotateY(180deg)}
-.face img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46%;height:auto;max-height:60%;object-fit:contain}
+.face img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62%;height:auto;max-height:74%;object-fit:contain}
 .face .gl{position:absolute;left:8px;top:7px;font-family:'Segoe MDL2 Assets';font-size:26px;line-height:1;color:#fff}
 .face .nm{position:absolute;left:7px;bottom:5px;font-size:11.5px;color:#fff}
 .face.b .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:20px;color:#fff;white-space:nowrap}
@@ -33,6 +33,10 @@ html,body{height:100%;background:#0c0c0f;overflow:hidden;font-family:'Segoe UI',
   font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center}
 /* ---- 应用页 ---- */
 #app{position:absolute;inset:0;display:none;flex-direction:column;background:#000;color:#fff;will-change:transform}
+#app.light{background:#fff;color:rgba(0,0,0,.87)}
+#app.light .chip{border-color:#c9c9d2;color:#333}
+#app.light .chip.on{background:#0078d7;border-color:#0078d7;color:#fff}
+#app.light .pcount{color:#777}
 #app .bar{display:flex;align-items:center;gap:10px;padding:26px 14px 8px;font-size:16px}
 #app .back{font-family:'Segoe MDL2 Assets';font-size:16px;cursor:pointer;padding:6px 8px 6px 0}
 #app .sp{flex:1}
@@ -111,8 +115,10 @@ tick(); setInterval(tick, 1000);
 
 /* ---- 打开磁贴 ---- */
 let curPkg = null;
+const LIGHT_APPS = {Outlook:1};
 function openTile(t, el){
   document.getElementById('appName').textContent = t.name;
+  appEl.classList.toggle('light', !!(t.pkg && LIGHT_APPS[t.pkg]));
   const b = t.pkg && window.WPUI_BUNDLE ? WPUI_BUNDLE[t.pkg] : null;
   const chips = document.getElementById('chips'), host = document.getElementById('xamlHost'), ph = document.getElementById('ph');
   if (b){
