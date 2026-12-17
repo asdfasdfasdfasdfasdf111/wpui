@@ -263,3 +263,12 @@ ReadString()  uri  → 若为空再读 u32 binaryDataTable
   按 Zune 顺序：exportCount=0，aliasCount=3 → 但 alias 那条 (int32 218, u16 258, …) 对不上
 - uib_32 的 0x35 是 `01 00 fe ff 3f 00 00 00 e9 00 00 00 15 00 15 05 00 00 …`（exportCount=1 …aliasCount=21）
   → 版本 1289 与 Zune 1012 的**字段有出入**，得逐个字段试
+
+## ★ 找到 DataTable = uib_47（本轮）
+- 48 个 uib 里 **uib_47（219120 字节）的 TOC uri 字段是 NULL** → 按 Zune 源码走 `DepersistBinaryDataTable(ReadUInt32())` 分支
+- 读出来：`binaryDataTableOffset = 53498 (0xd0fa)` → 该处 `int32 stringCount = 75843`，之后是 u32 偏移数组（base = off+4）
+- 偏移数组第 1 项 → 位置上是 `16 80 'A' 'p' 'p' ...` → **ReadString 命中：ASCII 长度 0x16=22 → "ApplicationsListHelper"**
+  接着还有 "ApplicationsListHelper_BI"、"ApplicationsListItem"…
+  → **这就是 48 个 uib 共享的字符串表**（StartMenu!_DataTable.uib）✓
+- 小坑：ReadString 起点比我们算的 offset 差 2~4 字节（要再对齐一下），但字符串内容已经能读出来
+- 下一步：给 `uix_parse.py` 加 GetStringByIndex()，把 uib_01 / uib_32 里那些 int32 下标翻译成名字
