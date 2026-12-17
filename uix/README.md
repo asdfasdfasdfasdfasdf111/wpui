@@ -60,3 +60,11 @@
 2. 拿到「record 头 + 类型/属性表引用」的编码后写 Python 解析器 `uix_parse.py`；
 3. 先解 `GRIDCELL` / `TILETEMPLATEADAPTIVE` 两种模板 → 生成开始屏（含按下动画 keyframes）；
 4. 再解 `ShellChrome.dll` / `uixmobile.dll` 的壳模板（状态栏 / Action Center / 锁屏）
+
+## Ghidra/REA 对 uixn.dll（本轮）
+- `rea analyze uixn.dll` 成功：7 段、**8608 个函数**、4528 个字符串 → 快照 `re/uixn.snap.json`
+  （镜像拷贝在 `re/uixn.dll`，sha256 8e56d758…）
+- 之后 `rea search uib` 撞上 provider 的 **cleanup_incomplete** 老问题
+  （Ghidra 进程属主 token 读不到 sysctl_errno_22）→ 该次查询没跑成；已手动 pkill 清掉残留
+- 下一步：换一种调用方式（直接 analyzeHeadless + 脚本，或每次只跑一个 function 查询）避开 cleanup bug；
+  目标：找到读 UIB 的函数（搜 "res://" 处理、0x0509 常量、`UIB\x1a` 魔数比较）
