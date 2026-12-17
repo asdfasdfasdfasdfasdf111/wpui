@@ -167,3 +167,23 @@ uixn.dll 里有大量 **RTTI 类名**（说明是 C++ 的「Iris Markup」系统
   - 结构形态像 `{... 0x10013c69(??) | name | flags | ... | code ptr}` 的**类型描述符表**
 - 结论：要找 loader 的方法，得从这些描述符表反着走（找 vtable / 方法表指针），或者直接搜
   loader 用的**可读字符串常量**（行号表另说）。下一步：解这个描述符结构的布局（把 0x1013deac/0x1017929c 这几个指针追下去）
+
+## block-B 记录框架：有小成（本轮）
+拿 uib_01 的 block B（134 字节）跑通了一个**能精确走到结尾**的解析：
+```
+0x2e 记录 = 13 字节： 2e | u16 idx | u32 lineNumber | 6 字节 payload（例 01 15 00 0b 00 00）
+0x29       = 1 字节   （结束/返回）
+0x08 记录 = 11 字节： 08 | u16 idx | 3 字节 | 20 15 00 02 | 28
+```
+uib_01 的 block B 解析结果（idx / line）：
+```
+2e idx=0 line=13  | 2e idx=1 line=26 | 29
+2e idx=0 line=40  | 2e idx=1 line=53 | 29
+08 idx=2 | 08 idx=3
+2e idx=0 line=89  | 2e idx=1 line=102 | 2e idx=2 line=115 | 2e idx=3 line=128 | 29
+```
+→ `line` 就是原 markup 的行号（MarkupLineNumberTable），`idx` 是同一父节点里的子序号。
+payload `01 15 00 0b 00 00` 的 `0b 00 00` = 子节点的 idx（0/1/2/3 递推），`15 00` 可能是属性/类型号。
+
+⚠️ 更大的 blob（uib_00/05）的 block B 起始是另一套字节（`08 00 00 1e 75 00 09 01 00 08 01 00 14 d2 02 28 …`）
+→ 还有其它 opcode/变长记录，需要继续归纳（第 1 个字节像是 opcode，但 0x08 的 payload 长度不止一种）
