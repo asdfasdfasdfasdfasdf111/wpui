@@ -305,3 +305,17 @@ TemplateDefault, TemplateSearch, TemplateAgileStore, BackgroundImageUri
 - 也就是 uib_32 只有「导出类型表」（21 个名字）——没有对象区；对应诸如 CellTypes.uix / Data.uix 这类「只有类型声明」的模块
 - uib_01 的 0x35 之后是另一套（有 `b0 11 8f 93 db` 这种 5 字节散列值 + `00 00 00` 结尾）→ 像 import/data-mapping 表
   接着有 `ff ff ff ff` 哨兵、`4a 4a` 填充、`01 00 01 00 01 00 0c 00 00 00 dd 00 00 00 …` 的 (id,flag,index) 列表
+
+## block-B 原来是 UIX 的「对象区字节码」= OpCode 流（本轮）
+Zune Iris 源码里有 `OpCode.cs`（enum : byte，1..47）→ 和 block-B 的字节完美对上：
+```
+0x2e=46 DestructiveListen  0x08=8 LookupSymbol  0x29=41 JumpIfDictionaryContains
+0x20=32 PushNull  0x14=20 PropertyGetStatic  0x15=21 MethodInvoke  0x1e=30 As  0x09=9 WriteSymbol
+0x16=22 MethodInvokePeek  0x28=40 JumpIfTruePeek  0x24=36 ReturnValue ...
+```
+- 于是我们之前看到的 `2e ... 0d 00 00 00 ...` 的 u32 不是「行号」，而是 **handlerOffset**（跳到登记的处理代码的偏移）
+  验证：0→13, 13→26, 27→40, 40→53, 76→89, 89→102, 102→115, 115→128 —— 正好每条 13 字节、指向“下一条”
+  （Zune 版 DestructiveListen 的操作数顺序: u16 listenerIndex, u8 listenerType, u16 watchIndex,
+   u32 handlerOffset, u32 refreshOffset = 14 字节；我们这是 13 字节 → WP 1289 版字段有增删）
+- `0x29` 每条分隔位置出现（JumpIfDictionaryContains 41）—— 但 Zune 里该指令也带操作数，还需细看
+- 下一步：照 Interpreter.cs 的各个 case 把 WP 版每条指令的操作数长度试出来（先用 13B 记录长度反推）
