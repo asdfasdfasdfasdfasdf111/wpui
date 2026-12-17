@@ -319,3 +319,18 @@ Zune Iris 源码里有 `OpCode.cs`（enum : byte，1..47）→ 和 block-B 的�
    u32 handlerOffset, u32 refreshOffset = 14 字节；我们这是 13 字节 → WP 1289 版字段有增删）
 - `0x29` 每条分隔位置出现（JumpIfDictionaryContains 41）—— 但 Zune 里该指令也带操作数，还需细看
 - 下一步：照 Interpreter.cs 的各个 case 把 WP 版每条指令的操作数长度试出来（先用 13B 记录长度反推）
+
+## 操作数布局对不上 → WP 的 OpCode 枚举和 Zune 有偏移（本轮）
+把 Zune `Interpreter.cs` 每个 case 的读参数序列抽出来了：
+```
+ConstructObject[U16] LookupSymbol[U16] WriteSymbolPeek[U16] MethodInvoke[...]
+DestructiveListen[U16,U8,U16,U32,U32] JumpIfDictionaryContains[U16,U16,U32] Jump[U32]
+MethodInvoke[U16,U16?] PropertyGetStatic[U16] PropertyAssign? ...
+```
+- 我们 0x2e 记录的操作数字节型是 [U16][U32][U8][U16][U16]（=13 字节含 op）→
+  和 Zune 的 DestructiveListen [U16,U8,U16,U32,U32] **不一致**（顺序不同、长度也少 1）
+- 结论：**WP10(1289) 的 OpCode 枚举数值和 Zune(1012) 不一样**（插了新指令导致整体位移），
+  不能直接按 Zune 的编号套
+- 另外在 uixn.dll 里搜 opcode 名：只有类名 `DestructiveListener`，**没有指令名表**
+- 下一步：要么从 uixn 反编译出 interpreter 主循环的 jump table（按 case 分支顺序读操作数），
+  要么继续用「布局签名」反推——比如找一种 opcode 其签名正好是 [U16][U32][U8][U16][U16]
