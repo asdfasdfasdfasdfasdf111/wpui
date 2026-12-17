@@ -162,3 +162,11 @@ UI 以 HTML 形态引用（后端协议随意，网页即可）。
 - 又从 appx 里挖到 3 个：`MSNWeather__Weather_TileMediumSquare`（天气）、
   `MicrosoftEdge__MicrosoftEdgeSquare150x150`（Edge）、`MicrosoftMusic__Logo`（音乐）
 - 现在 **17/20** 磁贴是真 logo，只剩「消息」用 MDL2 字形（Messaging 包里只有 Skype 的 tile）
+
+## 磁贴 Demo 接真 XAML（本轮）
+- `xaml-bundle.js`（4.7MB）= 388 个 XAML 文本按 app 打成一包 → file:// 也能用（不用 fetch）
+- `shell/tiles-demo.html` 点磁贴 → 进 app 页：顶部「包名 + 页数」，一排 **页面 chips**（该包全部 XAML），
+  中间用 `WPUI.render` 渲染选中的那页；没有页的 app 走占位
+- 每 app 默认页挑了「有字/有按钮」的：Music→MediaTransportControls、Edge→Settings、
+  Feedback→StartUpPage、Cortana→ReactiveCat1Control、Xbox→CreateAccountView、Outlook→findbar、Messaging→Setup、Video→TvDetailsPage
+- 过渡改成「从磁贴位置放大展开」（WP turnstile 的感觉），不再是整屏往左滑

@@ -8,83 +8,85 @@
 html,body{height:100%;background:#0c0c0f;overflow:hidden;font-family:'Segoe UI','PingFang SC',sans-serif}
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #phone{position:relative;width:540px;height:960px;transform-origin:center center;background:#000;overflow:hidden;
-  box-shadow:0 24px 80px rgba(0,0,0,.7)}
+  box-shadow:0 24px 80px rgba(0,0,0,.7);color:#fff}
 #phone.light{background:#fff;color:rgba(0,0,0,.87)}
-.screen{position:absolute;inset:0;display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.1,.9,.2,1),opacity .28s}
-.screen.out{transform:translateX(-12%);opacity:0;pointer-events:none}
-/* ---- 状态栏 + 标题 ---- */
-.status{display:flex;justify-content:space-between;align-items:center;height:30px;padding:6px 12px 0;font-size:11.5px;color:#fff}
-#phone.light .status{color:rgba(0,0,0,.87)}
-.hdr{display:flex;align-items:center;gap:14px;padding:6px 14px 8px;font-size:21px;color:#fff}
-#phone.light .hdr{color:rgba(0,0,0,.87)}
+.status{display:flex;justify-content:space-between;align-items:center;height:30px;padding:6px 12px 0;font-size:11.5px}
+.hdr{display:flex;align-items:center;gap:14px;padding:6px 14px 8px;font-size:21px}
 .hdr .ham{font-family:'Segoe MDL2 Assets';font-size:18px;cursor:pointer}
 .hdr .sp{flex:1}
 .hdr .sr{font-family:'Segoe MDL2 Assets';font-size:16px;cursor:pointer}
-/* ---- 网格 ---- */
-.scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#start{position:absolute;inset:0;display:flex;flex-direction:column}
+.scroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
 .grid{display:grid;grid-template-columns:repeat(6,81px);grid-auto-rows:81px;gap:6px;padding:0 12px 16px}
-.t{position:relative;overflow:hidden;cursor:pointer;transform-origin:center;transition:transform .1s,filter .1s}
-.t:active,.t.down{transform:scale(.94);filter:brightness(1.25)}
+.t{position:relative;overflow:hidden;cursor:pointer;transition:transform .1s,filter .1s}
+.t:active,.t.down{transform:scale(.94);filter:brightness(1.2)}
 .t .faces{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 .t.flip .faces{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face.b{transform:rotateY(180deg)}
-.face img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46%;max-height:60%}
+.face img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46%;height:auto;max-height:60%;object-fit:contain}
 .face .gl{position:absolute;left:8px;top:7px;font-family:'Segoe MDL2 Assets';font-size:26px;line-height:1;color:#fff}
 .face .nm{position:absolute;left:7px;bottom:5px;font-size:11.5px;color:#fff}
 .face.b .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:20px;color:#fff;white-space:nowrap}
 .face.b .nm2{position:absolute;left:7px;bottom:5px;font-size:11px;color:rgba(255,255,255,.8)}
 .badge{position:absolute;right:6px;top:6px;background:#fff;color:#000;border-radius:50%;width:17px;height:17px;
   font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center}
-/* ---- 应用占位页 ---- */
-#app{background:#000;color:#fff}
-#app .bar{display:flex;align-items:center;gap:12px;padding:30px 16px 10px;font-size:17px}
-#app .back{font-family:'Segoe MDL2 Assets';font-size:16px;cursor:pointer;padding:8px 10px 8px 0}
-#app .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:0 40px}
-#app .icon{width:96px;height:96px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:52px;color:#fff}
-#app .icon img{width:60%;max-height:60%}
-#app .nm{font-size:26px}
-#app .hint{font-size:12.5px;color:#8b8b96;line-height:1.7}
+/* ---- 应用页 ---- */
+#app{position:absolute;inset:0;display:none;flex-direction:column;background:#000;color:#fff;will-change:transform}
+#app .bar{display:flex;align-items:center;gap:10px;padding:26px 14px 8px;font-size:16px}
+#app .back{font-family:'Segoe MDL2 Assets';font-size:16px;cursor:pointer;padding:6px 8px 6px 0}
+#app .sp{flex:1}
+#app .pcount{font-size:11px;color:#8b8b96}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 14px 8px;flex:none}
+.chip{flex:none;font-size:11.5px;padding:4px 9px;border:1px solid #3a3a44;border-radius:12px;color:#bdbdc8;cursor:pointer;white-space:nowrap}
+.chip.on{background:#0078d7;border-color:#0078d7;color:#fff}
+#xamlHost{flex:1;overflow:auto;padding:4px 14px 20px}
+#ph{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 40px;text-align:center}
+#ph .ic{width:96px;height:96px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:52px;color:#fff}
+#ph .ic img{width:60%;height:auto;object-fit:contain}
+#ph .nm{font-size:26px}
+#ph .hint{font-size:12.5px;color:#8b8b96;line-height:1.7}
 #toast{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(40,40,46,.95);
   color:#e6e6ee;font-size:12.5px;padding:9px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 </style></head><body>
 <div id="stage"><div id="phone">
-  <!-- 开始屏幕 -->
-  <div class="screen" id="start">
-    <div class="status"><span id="clock">22:46</span><span id="right">LTE ▮▮▮ 82%</span></div>
+  <div id="start">
+    <div class="status"><span id="clock">22:46</span><span>LTE ▮▮▮ 82%</span></div>
     <div class="hdr"><span class="ham" id="ham">&#xE700;</span><span>开始</span><span class="sp"></span><span class="sr" id="srch">&#xE721;</span></div>
     <div class="scroll"><div class="grid" id="grid"></div></div>
   </div>
-  <!-- 应用占位 -->
-  <div class="screen out" id="app">
-    <div class="bar"><span class="back" id="back">&#xE72B;</span><span id="appName"></span></div>
-    <div class="body">
-      <div class="icon" id="appIcon"></div>
-      <div class="nm" id="appTitle"></div>
-      <div class="hint">这是磁贴 Demo 的占位页<br>（真页面可以用 wpui.js 渲染 xaml-all 里的 388 个 XAML）</div>
-    </div>
+  <div id="app">
+    <div class="bar"><span class="back" id="back">&#xE72B;</span><span id="appName"></span><span class="sp"></span><span class="pcount" id="pcount"></span></div>
+    <div class="chips" id="chips"></div>
+    <div id="xamlHost"></div>
+    <div id="ph"><div class="ic" id="phIcon"></div><div class="nm" id="phName"></div>
+      <div class="hint" id="phHint">这个应用在镜像里没有解出 XAML 页面<br>（只有 8 个包有：音乐/视频/照片/Outlook/消息/Edge/反馈/Cortana）</div></div>
   </div>
   <div id="toast"></div>
 </div></div>
+<script src="../render/wpui.js"></script>
+<script src="../xaml-bundle.js"></script>
 <script>
-const TILES = [{"col": 0, "row": 0, "w": 1, "h": 1, "name": "电话", "glyph": "", "color": "#0078D7", "img": "../tiles/Comms__BaseMedTile.scale-200.png", "alt": null}, {"col": 1, "row": 0, "w": 1, "h": 1, "name": "入门", "glyph": "", "color": "#00838F", "img": "../tiles/Microsoft__GetStartedMedTile.scale-100.png", "alt": null}, {"col": 0, "row": 1, "w": 1, "h": 1, "name": "消息", "glyph": "", "color": "#107C10", "img": null, "alt": null}, {"col": 1, "row": 1, "w": 1, "h": 1, "name": "相机", "glyph": "", "color": "#4A4A4A", "img": "../tiles/Microsoft__WindowsCameraMedTile.scale-200.png", "alt": null}, {"col": 2, "row": 0, "w": 4, "h": 2, "name": "天气", "glyph": "", "color": "#0078D7", "img": "../tiles/MSNWeather__Weather_TileMediumSquare.scale-100.png", "alt": "27° 晴"}, {"col": 0, "row": 2, "w": 2, "h": 2, "name": "照片", "glyph": "", "color": "#B4009E", "img": "../tiles/Microsoft__PhotosMedTile.scale-100.png", "alt": null}, {"col": 2, "row": 2, "w": 2, "h": 2, "name": "邮件", "glyph": "", "color": "#0078D7", "img": "../tiles/Microsoft__HxMailSmallTile.scale-100.png", "alt": "3 封未读"}, {"col": 4, "row": 2, "w": 2, "h": 2, "name": "日历", "glyph": "", "color": "#C50F1F", "img": "../tiles/Microsoft__HxCalendarSmallTile.scale-100.png", "alt": "12月17日"}, {"col": 0, "row": 4, "w": 2, "h": 2, "name": "商店", "glyph": "", "color": "#0078D7", "img": "../tiles/Microsoft__StoreMedTile.scale-200.png", "alt": null}, {"col": 2, "row": 4, "w": 2, "h": 2, "name": "设置", "glyph": "", "color": "#4A4A4A", "img": "../tiles/systemsettings__SettingsMedTile.scale-200.png", "alt": null}, {"col": 4, "row": 4, "w": 2, "h": 2, "name": "Edge", "glyph": "", "color": "#00838F", "img": "../tiles/MicrosoftEdge__MicrosoftEdgeSquare150x150.scale-100.png", "alt": null}, {"col": 0, "row": 6, "w": 2, "h": 2, "name": "音乐", "glyph": "", "color": "#CA5010", "img": "../tiles/MicrosoftMusic__Logo.scale-100.png", "alt": null}, {"col": 2, "row": 6, "w": 2, "h": 2, "name": "地图", "glyph": "", "color": "#107C10", "img": "../tiles/Microsoft__MapsMedTile.scale-200.png", "alt": null}, {"col": 4, "row": 6, "w": 2, "h": 2, "name": "Xbox", "glyph": "", "color": "#107C10", "img": "../tiles/Microsoft.XboxIdentityProvider__Logo.png", "alt": null}, {"col": 0, "row": 8, "w": 2, "h": 2, "name": "文件", "glyph": "", "color": "#CA5010", "img": "../tiles/Microsoft.Windows.FileExplorer__SquareTile150x150.scale-200.png", "alt": null}, {"col": 2, "row": 8, "w": 2, "h": 2, "name": "计算器", "glyph": "", "color": "#5C2D91", "img": "../tiles/Microsoft__CalculatorMedTile.scale-100.png", "alt": null}, {"col": 4, "row": 8, "w": 2, "h": 2, "name": "闹钟", "glyph": "", "color": "#0078D7", "img": "../tiles/Microsoft__AlarmsMedTile.scale-200.png", "alt": null}, {"col": 0, "row": 10, "w": 2, "h": 2, "name": "人脉", "glyph": "", "color": "#00838F", "img": "../tiles/Comms__PeopleMedTile.scale-200.png", "alt": null}, {"col": 2, "row": 10, "w": 2, "h": 2, "name": "便签", "glyph": "", "color": "#7A7574", "img": "../tiles/Microsoft__OneNoteSmallTile.scale-200.png", "alt": null}, {"col": 4, "row": 10, "w": 2, "h": 2, "name": "Cortana", "glyph": "", "color": "#0078D7", "img": "../tiles/Microsoft.Windows.Cortana__StoreLogo.png", "alt": null}];
+const TILES = [{"col": 0, "row": 0, "w": 1, "h": 1, "name": "电话", "glyph": "", "color": "#0078D7", "img": "../tiles/Comms__BaseMedTile.scale-200.png", "alt": null, "pkg": null}, {"col": 1, "row": 0, "w": 1, "h": 1, "name": "入门", "glyph": "", "color": "#00838F", "img": "../tiles/Microsoft__GetStartedMedTile.scale-100.png", "alt": null, "pkg": null}, {"col": 0, "row": 1, "w": 1, "h": 1, "name": "消息", "glyph": "", "color": "#107C10", "img": null, "alt": null, "pkg": "Messaging"}, {"col": 1, "row": 1, "w": 1, "h": 1, "name": "相机", "glyph": "", "color": "#4A4A4A", "img": "../tiles/Microsoft__WindowsCameraMedTile.scale-200.png", "alt": null, "pkg": null}, {"col": 2, "row": 0, "w": 4, "h": 2, "name": "天气", "glyph": "", "color": "#0078D7", "img": "../tiles/MSNWeather__Weather_TileMediumSquare.scale-100.png", "alt": "27° 晴", "pkg": null}, {"col": 0, "row": 2, "w": 2, "h": 2, "name": "照片", "glyph": "", "color": "#B4009E", "img": "../tiles/Microsoft__PhotosMedTile.scale-100.png", "alt": null, "pkg": "Photos"}, {"col": 2, "row": 2, "w": 2, "h": 2, "name": "邮件", "glyph": "", "color": "#0078D7", "img": "../tiles/Microsoft__HxMailSmallTile.scale-100.png", "alt": "3 封未读", "pkg": "Outlook"}, {"col": 4, "row": 2, "w": 2, "h": 2, "name": "日历", "glyph": "", "color": "#C50F1F", "img": "../tiles/Microsoft__HxCalendarSmallTile.scale-100.png", "alt": "12月17日", "pkg": "Outlook"}, {"col": 0, "row": 4, "w": 2, "h": 2, "name": "商店", "glyph": "", "color": "#0078D7", "img": "../tiles/Microsoft__StoreMedTile.scale-200.png", "alt": null, "pkg": null}, {"col": 2, "row": 4, "w": 2, "h": 2, "name": "设置", "glyph": "", "color": "#4A4A4A", "img": "../tiles/systemsettings__SettingsMedTile.scale-200.png", "alt": null, "pkg": null}, {"col": 4, "row": 4, "w": 2, "h": 2, "name": "Edge", "glyph": "", "color": "#00838F", "img": "../tiles/MicrosoftEdge__MicrosoftEdgeSquare150x150.scale-100.png", "alt": null, "pkg": "Edge"}, {"col": 0, "row": 6, "w": 2, "h": 2, "name": "音乐", "glyph": "", "color": "#CA5010", "img": "../tiles/MicrosoftMusic__Logo.scale-100.png", "alt": null, "pkg": "Music"}, {"col": 2, "row": 6, "w": 2, "h": 2, "name": "地图", "glyph": "", "color": "#107C10", "img": "../tiles/Microsoft__MapsMedTile.scale-200.png", "alt": null, "pkg": null}, {"col": 4, "row": 6, "w": 2, "h": 2, "name": "Xbox", "glyph": "", "color": "#107C10", "img": "../tiles/Microsoft.XboxIdentityProvider__Logo.png", "alt": null, "pkg": "XboxIdp"}, {"col": 0, "row": 8, "w": 2, "h": 2, "name": "文件", "glyph": "", "color": "#CA5010", "img": "../tiles/Microsoft.Windows.FileExplorer__SquareTile150x150.scale-200.png", "alt": null, "pkg": null}, {"col": 2, "row": 8, "w": 2, "h": 2, "name": "计算器", "glyph": "", "color": "#5C2D91", "img": "../tiles/Microsoft__CalculatorMedTile.scale-100.png", "alt": null, "pkg": null}, {"col": 4, "row": 8, "w": 2, "h": 2, "name": "闹钟", "glyph": "", "color": "#0078D7", "img": "../tiles/Microsoft__AlarmsMedTile.scale-200.png", "alt": null, "pkg": null}, {"col": 0, "row": 10, "w": 2, "h": 2, "name": "人脉", "glyph": "", "color": "#00838F", "img": "../tiles/Comms__PeopleMedTile.scale-200.png", "alt": null, "pkg": null}, {"col": 2, "row": 10, "w": 2, "h": 2, "name": "便签", "glyph": "", "color": "#7A7574", "img": "../tiles/Microsoft__OneNoteSmallTile.scale-200.png", "alt": null, "pkg": null}, {"col": 4, "row": 10, "w": 2, "h": 2, "name": "Cortana", "glyph": "", "color": "#0078D7", "img": "../tiles/Microsoft.Windows.Cortana__StoreLogo.png", "alt": null, "pkg": "Cortana"}];
+const PREF = {"Music": "MediaTransportControls.xaml", "Video": "Pages/TvDetailsPage.xaml", "Outlook": "wordxaml/view/controls/findbar.xaml", "Messaging": "SkypeApp/Controls/Setup.xaml", "Edge": "Settings.xaml", "Feedback": "UIF/Views/StartUpPage.xaml", "Cortana": "Views/ReactiveCat1Control.xaml", "XboxIdp": "Pages/CreateAccountView.xaml"};
 const phone = document.getElementById('phone');
 const grid = document.getElementById('grid');
+const startEl = document.getElementById('start'), appEl = document.getElementById('app');
+let SCALE = 1;
 
-/* 自适应缩放 */
 function fit(){
-  const s = Math.min(innerWidth/540, innerHeight/960, 1.15);
-  phone.style.transform = 'scale(' + s + ')';
-  phone.style.marginLeft = ((s-1)*540/2) + 'px';
-  phone.style.marginTop  = ((s-1)*960/2) + 'px';
+  SCALE = Math.min(innerWidth/540, innerHeight/960, 1.15);
+  phone.style.transform = 'scale(' + SCALE + ')';
+  phone.style.marginLeft = ((SCALE-1)*540/2) + 'px';
+  phone.style.marginTop  = ((SCALE-1)*960/2) + 'px';
 }
 addEventListener('resize', fit); fit();
 
-/* 生成磁贴 */
-TILES.forEach((t, i) => {
+const tileEls = [];
+TILES.forEach(t => {
   const el = document.createElement('div');
-  el.className = 't' + (t.alt ? ' card' : '');
+  el.className = 't';
   el.style.cssText = `grid-column:${t.col+1}/span ${t.w};grid-row:${t.row+1}/span ${t.h};background:${t.color}`;
   const main = t.img ? `<img src="${t.img}" alt="">` : `<span class="gl">${t.glyph}</span>`;
   el.innerHTML = `<div class="faces">
@@ -94,48 +96,83 @@ TILES.forEach((t, i) => {
   el.addEventListener('pointerdown', () => el.classList.add('down'));
   el.addEventListener('pointerup',   () => el.classList.remove('down'));
   el.addEventListener('pointercancel', () => el.classList.remove('down'));
-  el.addEventListener('click', () => openApp(t));
-  grid.appendChild(el);
+  el.addEventListener('click', () => openTile(t, el));
+  grid.appendChild(el); tileEls.push(el);
 });
+setInterval(() => document.querySelectorAll('.t.card, .t').forEach(el => {
+  if (el.querySelector('.face.b .big')) el.classList.toggle('flip');
+}), 4500);
 
-/* live tile 翻牌：每 4.5 秒翻一次 */
-setInterval(() => {
-  document.querySelectorAll('.t.card').forEach(el => el.classList.toggle('flip'));
-}, 4500);
-
-/* 时钟 */
 function tick(){
   const d = new Date();
-  document.getElementById('clock').textContent =
-     String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  document.getElementById('clock').textContent = String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 }
 tick(); setInterval(tick, 1000);
 
-/* 应用开合 */
-const startScreen = document.getElementById('start'), appScreen = document.getElementById('app');
-function openApp(t){
+/* ---- 打开磁贴 ---- */
+let curPkg = null;
+function openTile(t, el){
   document.getElementById('appName').textContent = t.name;
-  document.getElementById('appTitle').textContent = t.name;
-  const ic = document.getElementById('appIcon');
-  ic.style.background = t.color;
-  ic.innerHTML = t.img ? `<img src="${t.img}" alt="">` : `<span style="font-family:'Segoe MDL2 Assets'">${t.glyph}</span>`;
-  startScreen.classList.add('out');
-  appScreen.classList.remove('out');
+  const b = t.pkg && window.WPUI_BUNDLE ? WPUI_BUNDLE[t.pkg] : null;
+  const chips = document.getElementById('chips'), host = document.getElementById('xamlHost'), ph = document.getElementById('ph');
+  if (b){
+    curPkg = t.pkg;
+    chips.style.display = 'flex'; host.style.display = 'block'; ph.style.display = 'none';
+    document.getElementById('pcount').textContent = b.pages.length + ' 页';
+    chips.innerHTML = '';
+    const pref = PREF[t.pkg];
+    let sel = 0;
+    b.pages.forEach((p, i) => {
+      const c = document.createElement('span');
+      c.className = 'chip'; c.textContent = p[0].split('/').pop().replace('.xaml','');
+      c.title = p[0];
+      if (p[0] === pref) sel = i;
+      c.onclick = () => { [...chips.children].forEach(x => x.classList.remove('on')); c.classList.add('on'); showPage(b, i); };
+      chips.appendChild(c);
+    });
+    if (!pref) sel = 0;
+    chips.children[sel].classList.add('on');
+    showPage(b, sel);
+  } else {
+    curPkg = null;
+    chips.style.display = 'none'; host.style.display = 'none'; ph.style.display = 'flex';
+    const ic = document.getElementById('phIcon'); ic.style.background = t.color;
+    ic.innerHTML = t.img ? `<img src="${t.img}">` : `<span style="font-family:'Segoe MDL2 Assets'">${t.glyph}</span>`;
+    document.getElementById('phName').textContent = t.name;
+    document.getElementById('pcount').textContent = '';
+  }
+  showApp(el);
 }
-function goBack(){ appScreen.classList.add('out'); startScreen.classList.remove('out'); }
-document.getElementById('back').addEventListener('click', goBack);
-addEventListener('keydown', e => { if (e.key === 'Escape') goBack(); });
+function showPage(b, i){
+  const host = document.getElementById('xamlHost');
+  host.innerHTML = '';
+  try { WPUI.render(host, b.pages[i][1]); } catch(e){ host.textContent = 'render error: ' + e; }
+}
+/* 从磁贴处放大展开（WP 的 turnstile 感） */
+function showApp(el){
+  appEl.style.display = 'flex';
+  const pr = phone.getBoundingClientRect(), r = el.getBoundingClientRect();
+  const x = (r.left - pr.left)/SCALE, y = (r.top - pr.top)/SCALE, w = r.width/SCALE, h = r.height/SCALE;
+  appEl.style.transformOrigin = '0 0';
+  appEl.animate([
+    { transform:`translate(${x}px,${y}px) scale(${w/540},${h/960})`, opacity:.35 },
+    { transform:'translate(0,0) scale(1,1)', opacity:1 }
+  ], { duration: 300, easing:'cubic-bezier(.2,.8,.2,1)' })
+    .onfinish = () => { appEl.style.transformOrigin = ''; };
+}
+function closeApp(){
+  const a = appEl.animate([{opacity:1},{opacity:0}], {duration:150});
+  a.onfinish = () => { appEl.style.display = 'none'; appEl.style.opacity = 1; };
+}
+document.getElementById('back').addEventListener('click', closeApp);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeApp(); });
 
-/* 汉堡：切浅色主题；搜索：提示 */
 document.getElementById('ham').addEventListener('click', () => {
   phone.classList.toggle('light');
   toast(phone.classList.contains('light') ? '浅色主题（PhoneBackgroundColor #FFFFFFFF）' : '深色主题');
 });
 document.getElementById('srch').addEventListener('click', () => toast('搜索（Demo 未接）'));
 let tmr;
-function toast(msg){
-  const el = document.getElementById('toast');
-  el.textContent = msg; el.classList.add('on');
-  clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove('on'), 1800);
-}
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('on');
+  clearTimeout(tmr); tmr=setTimeout(()=>el.classList.remove('on'),1800); }
 </script></body></html>
