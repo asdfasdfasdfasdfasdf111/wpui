@@ -146,3 +146,15 @@
   （uib_01: `2e 00 00 0d 00 00 00 01 15 00 0b 00 00 2e 01 00 1a 00 00 00 01 15 00 0b 01 00 29 …`）
   → 像是 **字节码/记录流**（重复的 `01 15 00 0b xx 00` 模式），另一段（f1 之前）像属性表
 - 下一步：把 f1 块当「记录流」拆：找 opcode 边界（用多个 blob 对齐），对上 uixn 的属性名表索引
+
+## 发现内部代号：Microsoft.Iris.Markup（本轮）
+uixn.dll 里有大量 **RTTI 类名**（说明是 C++ 的「Iris Markup」系统）：
+`CompiledMarkupLoader`、`MarkupBinaryDataTable`、`MarkupLineNumberTable`、`MarkupConstantsPool`、`MarkupImportTables`、
+`MarkupTypeSchema`、`MarkupPropertySchema`、`MarkupDataTypeSchema`、`MarkupDataQuery`、`MarkupEnumSchema`、
+`MarkupEncoder`、`MarkupCompiler`、`SourceMarkupLoader`、`SymbolRecord`、`UIPropertyRecord`、`NamedContentRecord`、`TriggerRecord`…
+→ 全量清单存 `uixn-iris-markup-strings.txt`
+
+### 和 block-B 的对应（猜）
+- `MarkupLineNumberTable` ←→ block-B 里那些递增数字 13, 26, 40, 53, 89, 102, 115, 128 —— **行号**（原 markup 源文件的行）
+- 记录头 `2e 00 00 | 0d 00 00 00` → 「token 0x2e，行号 13」这类 (opcode, lineno) 对
+- 下一步：用 RTTI 名当锚点，在 Ghidra 里找 `CompiledMarkupLoader` 的方法（vtable/字符串引用）→ 真正的 loader
