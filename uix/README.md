@@ -79,3 +79,13 @@
     `Resource not found: res://{0}!{1}`、`res://UIXn!AcquiringImage.png` 等 13 条；只有 1 个函数引用（FUN_100a6ae0 = 一大坨初始化，不是解析器）
   - 立即数扫 `0x1a424955`（'UIB\x1a'）→ **0 命中**；`0x509` → 4 个函数（FUN_10011d54 / 10072dc0 / 10092f20 / 100bdaf8），看反编译都像是别的错误码/上限判断，不像 UIB 解析
 - 结论：解析器不是靠字面量比较魔数 → 得换思路（比如从 `UIXGetSchemaFactory` / 导出的 API 顺着找，或直接从资源加载路径 `res://` 入手）
+
+## UIXLoadMarkup 这条链（本轮）
+- uixn.dll 只有 9 个导出，关键：**UIXLoadMarkup @100a7395**（→ 记在 `uixn-exports.txt`）
+- 反编译链条：
+  - `UIXLoadMarkup(100a7395)` → `FUN_10088450(10088450)` → `FUN_10028ddc(10028ddc)` …
+  - FUN_10028ddc 里已经在做对象/引用计数、`DAT_100291e0[0x17]` 之类全局、`FUN_10061bdc(handle,0)`
+- 之前立即数扫：0x1a424955('UIB\x1a') / 0x4955 / 0x1a42 **都 0 命中** → 魔数不是直接比较的
+  （可能是 memcmp 一段 data 常量，或根本不校验）
+- 下一步：沿 FUN_10028ddc 往下拆（找它读 blob 字节/建表的地方），
+  Ghidra 工程 /tmp/ghproj_uix/uixn 可秒级复查；脚本 /tmp/uixs/UixDecomp5.java
