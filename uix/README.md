@@ -334,3 +334,16 @@ MethodInvoke[U16,U16?] PropertyGetStatic[U16] PropertyAssign? ...
 - 另外在 uixn.dll 里搜 opcode 名：只有类名 `DestructiveListener`，**没有指令名表**
 - 下一步：要么从 uixn 反编译出 interpreter 主循环的 jump table（按 case 分支顺序读操作数），
   要么继续用「布局签名」反推——比如找一种 opcode 其签名正好是 [U16][U32][U8][U16][U16]
+
+## 签名匹配：唯一可能还是 DestructiveListen（本轮）
+- 在 Zune 的 OpCode 里找「带 U16+U32+U8 组合」的签名 → **只有 DestructiveListen**
+  (`U16,U8,U16,U32,U32`)
+- 我们 0x2e 记录 13 字节（op + 12）：`00 00 | 0d 00 00 00 | 01 | 15 00 | 0b 00 00`
+  按 `[u16 listenerIndex][u32 ???][u8 listenerType][u16 watchIndex][u16 …][?]` 才对得上
+  → 猜测 WP 版在 listenerIndex 后插了个 **u32（可能是行号 / 或 handlerOffset）**，其余字段缩成 u16
+- 一行解析出来的样子（uib_01）：
+  ```
+  DestructiveListen(listenerIndex=0, x=13, type=1(Event), watchIndex=21, y=11)
+  DestructiveListen(listenerIndex=1, x=26, ...)  ...
+  ```
+  其中 x 每次都 == 下一条记录的偏移（13/26/40/53/89/102/115/128）→ 更像 **handlerOffset** 而不是行号
