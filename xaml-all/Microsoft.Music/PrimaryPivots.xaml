@@ -1,0 +1,448 @@
+<UserControl x:Name="MainControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:commonUtils="using:MS.Entertainment.Common.Utilities"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sharedControls="using:MS.Entertainment.UI.Controls"
+    xmlns:sharedShell="using:MS.Entertainment.UI.Shell"
+    x:Class="MS.Entertainment.UI.Controls.PrimaryPivots"
+    AutoFire="True">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="NavMenuCurrentForegroundBrush" Color="{StaticResource SystemAccentColor}" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="NavMenuCurrentForegroundBrush" Color="{StaticResource SystemAccentColor}" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="NavMenuCurrentForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <ControlTemplate x:Key="DownloadCountControlPivotTemplate" TargetType="commonControls:DownloadCountControl">
+                <ControlTemplate.Template>
+                    <Grid x:Name="DownloadCountControl" Width="48" Height="48">
+                        <Grid.VisualStateGroups>
+                            <VisualStateGroup x:Name="DownloadManagerStates">
+                                <VisualStateGroup.States>
+                                    <VisualState x:Name="DownloadActive" />
+                                    <VisualState x:Name="NotDownloading">
+                                        <VisualState.Setters>
+                                            <Setter Target="DownloadCountControl.Visibility" Value="Collapsed" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="DownloadError">
+                                        <VisualState.Setters>
+                                            <Setter Target="StatusColor.Background" Value="{ThemeResource ColorRed}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup.States>
+                            </VisualStateGroup>
+                        </Grid.VisualStateGroups>
+                        <Grid.Children>
+                            <Border x:Name="StatusColor"
+                                Width="24"
+                                Height="24"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{ThemeResource AccentBrush}">
+                                <Border.Child>
+                                    <TextBlock x:Name="NumberOfActiveDownloads" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{ThemeResource ColorWhite}" />
+                                </Border.Child>
+                            </Border>
+                        </Grid.Children>
+                    </Grid>
+                </ControlTemplate.Template>
+            </ControlTemplate>
+            <Style x:Key="DownloadCountControlPivotStyle" TargetType="commonControls:DownloadCountControl">
+                <Setter Property="Template" Value="{StaticResource DownloadCountControlPivotTemplate}" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="MainGrid" Background="{ThemeResource SecondaryBackgroundBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="0" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="8" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="48" />
+            </Grid.ColumnDefinitions>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="SearchPivotStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="SearchPivotCollapsed">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames Duration="0" TargetName="SearchSuggestionControl" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="NavigationMenuStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="MenuOpened" />
+                        <VisualState x:Name="MenuOpenedHighDensity">
+                            <VisualState.Setters>
+                                <Setter Target="meControl.(Grid.ColumnSpan)" Value="1" />
+                                <Setter Target="SettingsPivotContainer.(Grid.Row)" Value="5" />
+                                <Setter Target="SettingsPivotContainer.(Grid.Column)" Value="1" />
+                                <Setter Target="SettingsPivotContainer.(Grid.ColumnSpan)" Value="1" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="MenuInline">
+                            <VisualState.Setters>
+                                <Setter Target="SeparatorLine.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="ViewportStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NormalViewport" />
+                        <VisualState x:Name="CompactViewport">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="SearchSuggestionControl" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Resources>
+                <ControlTemplate x:Key="PivotControlTempate" TargetType="ContentControl">
+                    <ControlTemplate.Template>
+                        <Grid Background="#00FFFFFF">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="HighlightStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="Highlighted">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="HighlightIndicator" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="Icon" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NavMenuCurrentForegroundBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="Title" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NavMenuCurrentForegroundBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Grid Height="48">
+                                    <Grid.AutomationId>
+                                        <Binding Path="AutomationId" />
+                                    </Grid.AutomationId>
+                                    <Grid.Name>
+                                        <Binding Path="AutomationName" />
+                                    </Grid.Name>
+                                    <Grid.ToolTip>
+                                        <Binding Path="ToolTip" />
+                                    </Grid.ToolTip>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="48" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <Rectangle x:Name="HighlightIndicator" Width="4" HorizontalAlignment="Left" Fill="{ThemeResource AccentBrush}" Visibility="Collapsed" />
+                                        <commonControls:MvrFontIcon x:Name="Icon" Width="48" FontSize="{StaticResource NavMenuIconSize}">
+                                            <commonControls:MvrFontIcon.GlyphName>
+                                                <Binding Path="Icon" />
+                                            </commonControls:MvrFontIcon.GlyphName>
+                                        </commonControls:MvrFontIcon>
+                                        <TextBlock x:Name="Title" Style="{StaticResource BodyTextBlockStyle}" Column="1" VerticalAlignment="Center" AccessibilityView="Raw">
+                                            <TextBlock.Text>
+                                                <Binding Path="Title" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+                <ControlTemplate x:Key="SettingsControlTemplate" TargetType="ContentControl">
+                    <ControlTemplate.Template>
+                        <Grid Background="#00FFFFFF">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="HighlightStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="Highlighted">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="HighlightIndicator" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="Icon" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NavMenuCurrentForegroundBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="Title" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NavMenuCurrentForegroundBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Button Style="{StaticResource ListButtonStyle}" Height="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+                                    <Button.AutomationId>
+                                        <Binding Path="AutomationId" />
+                                    </Button.AutomationId>
+                                    <Button.Name>
+                                        <Binding Path="Title" />
+                                    </Button.Name>
+                                    <Button.ToolTip>
+                                        <Binding Path="Title" />
+                                    </Button.ToolTip>
+                                    <Button.Content>
+                                        <Grid Height="48">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="48" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <Rectangle x:Name="HighlightIndicator" Width="4" HorizontalAlignment="Left" Fill="{ThemeResource AccentBrush}" Visibility="Collapsed" />
+                                                <commonControls:MvrFontIcon x:Name="Icon" Width="42" FontSize="{StaticResource NavMenuIconSize}">
+                                                    <commonControls:MvrFontIcon.GlyphName>
+                                                        <Binding Path="Icon" />
+                                                    </commonControls:MvrFontIcon.GlyphName>
+                                                </commonControls:MvrFontIcon>
+                                                <TextBlock x:Name="Title" Style="{StaticResource BodyTextBlockStyle}" Column="1" VerticalAlignment="Center" AccessibilityView="Raw">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="Title" />
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Button.Content>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+                <ControlTemplate x:Key="DownloadsControlTemplate" TargetType="ContentControl">
+                    <ControlTemplate.Template>
+                        <Grid Background="#00FFFFFF">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="NavigationMenuStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="MenuOpened">
+                                            <VisualState.Setters>
+                                                <Setter Target="DownloadCountControl.(Grid.Column)" Value="2" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="MenuOpenedHighDensity">
+                                            <VisualState.Setters>
+                                                <Setter Target="DownloadCountControl.(Grid.Column)" Value="2" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="MenuInline">
+                                            <VisualState.Setters>
+                                                <Setter Target="DownloadCountControl.(Grid.Column)" Value="0" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="HighlightStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="Highlighted">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="HighlightIndicator" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="Icon" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NavMenuCurrentForegroundBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="Title" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NavMenuCurrentForegroundBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Button Style="{StaticResource ListButtonStyle}" Height="48" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                    <Button.AutomationId>
+                                        <Binding Path="AutomationId" />
+                                    </Button.AutomationId>
+                                    <Button.Name>
+                                        <Binding Path="Title" />
+                                    </Button.Name>
+                                    <Button.ToolTip>
+                                        <Binding Path="Title" />
+                                    </Button.ToolTip>
+                                    <Button.Content>
+                                        <Grid Height="48">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="48" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="48" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <Rectangle x:Name="HighlightIndicator" Width="4" HorizontalAlignment="Left" Fill="{ThemeResource AccentBrush}" Visibility="Collapsed" />
+                                                <commonControls:MvrFontIcon x:Name="Icon" Column="0" Width="42" FontSize="{StaticResource NavMenuIconSize}">
+                                                    <commonControls:MvrFontIcon.GlyphName>
+                                                        <Binding Path="Icon" />
+                                                    </commonControls:MvrFontIcon.GlyphName>
+                                                </commonControls:MvrFontIcon>
+                                                <TextBlock x:Name="Title" Style="{StaticResource BodyTextBlockStyle}" Column="1" VerticalAlignment="Center" AccessibilityView="Raw">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="Title" />
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                                <commonControls:DownloadCountControl x:Name="DownloadCountControl" Style="{StaticResource DownloadCountControlPivotStyle}" IsTabStop="False" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Button.Content>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Grid.Resources>
+            <Grid.Children>
+                <sharedControls:SearchControl x:Name="SearchSuggestionControl" Row="1" ColumnSpan="2" />
+                <ScrollViewer AutomationId="PrimaryNavigationPivotsScrollViewer" Row="2" ColumnSpan="2" VerticalScrollBarVisibility="Auto">
+                    <ScrollViewer.Content>
+                        <StackPanel>
+                            <StackPanel.Children>
+                                <sharedControls:NavigationPivotsListView x:Name="PivotList"
+                                    AutomationId="PrimaryNavigationPivotsList"
+                                    Margin="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    HorizontalContentAlignment="Right"
+                                    IsItemClickEnabled="True"
+                                    SelectionMode="None">
+                                    <sharedControls:NavigationPivotsListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem">
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                            <Setter Property="Padding" Value="0" />
+                                        </Style>
+                                    </sharedControls:NavigationPivotsListView.ItemContainerStyle>
+                                    <sharedControls:NavigationPivotsListView.ItemContainerTransitions>
+                                        <TransitionCollection />
+                                    </sharedControls:NavigationPivotsListView.ItemContainerTransitions>
+                                    <sharedControls:NavigationPivotsListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <DataTemplate.Template>
+                                                <sharedShell:HighlightablePanel Template="{StaticResource PivotControlTempate}">
+                                                    <sharedShell:HighlightablePanel.IsHighlighted>
+                                                        <Binding Path="IsHighlighted" />
+                                                    </sharedShell:HighlightablePanel.IsHighlighted>
+                                                </sharedShell:HighlightablePanel>
+                                            </DataTemplate.Template>
+                                        </DataTemplate>
+                                    </sharedControls:NavigationPivotsListView.ItemTemplate>
+                                </sharedControls:NavigationPivotsListView>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+                <Rectangle x:Name="SeparatorLine"
+                    Row="3"
+                    ColumnSpan="2"
+                    Height="1"
+                    Margin="12,0,12,6"
+                    Fill="{ThemeResource BodyBackgroundStroke}" />
+                <ContentControl x:Name="DownloadsPivotContainer"
+                    Row="4"
+                    ColumnSpan="2"
+                    HorizontalContentAlignment="Stretch"
+                    IsTabStop="False"
+                    Visibility="Collapsed">
+                    <ContentControl.Content>
+                        <sharedShell:HighlightablePanel x:Name="DownloadsHighlight" Template="{StaticResource DownloadsControlTemplate}" />
+                    </ContentControl.Content>
+                </ContentControl>
+                <controls:MeControl x:Name="meControl" Row="5" ColumnSpan="2" IsTabStop="False" />
+                <ContentControl x:Name="SettingsPivotContainer" Row="6" ColumnSpan="2" HorizontalContentAlignment="Stretch" IsTabStop="False">
+                    <ContentControl.Content>
+                        <sharedShell:HighlightablePanel x:Name="SettingsHighlight" Template="{StaticResource SettingsControlTemplate}" />
+                    </ContentControl.Content>
+                </ContentControl>
+                <Button x:Name="ShopHyperlink"
+                    AutomationId="PrimaryPivotsStoreLink"
+                    Style="{StaticResource ListButtonStyle}"
+                    Row="7"
+                    ColumnSpan="2"
+                    Height="48"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left">
+                    <Button.Content>
+                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                            <StackPanel.Children>
+                                <commonControls:MvrFontIcon Width="48" FontSize="16" GlyphName="StoreLogo" />
+                                <TextBlock x:Name="ShopLabel" Style="{StaticResource BodyTextBlockStyle}" VerticalAlignment="Center" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,29 @@
+<ContentDialog
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.Controls.AccountProvisionedMessageDialog"
+    Style="{StaticResource DefaultContentDialogStyle}">
+    <ContentDialog.Content>
+        <StackPanel>
+            <StackPanel.Children>
+                <TextBlock x:Name="BodyTextBlock" Style="{StaticResource BiDiBodyTextBlockStyle}">
+                    <TextBlock.Text>
+                        <CustomResource ResourceKey="IDS_PROVISIONING_SILENT_FLOW_DIALOG_BODY" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <HyperlinkButton x:Name="WebLinkButton" Style="{StaticResource HyperlinkButtonStyle}" Margin="0,10,0,0" FontSize="{StaticResource BodyFontSize}">
+                    <HyperlinkButton.Content>
+                        <CustomResource ResourceKey="IDS_PROVISIONING_SILENT_FLOW_DIALOG_INFO_LINK" />
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+                <HyperlinkButton x:Name="SettingsLinkButton" Style="{StaticResource HyperlinkButtonStyle}" FontSize="{StaticResource BodyFontSize}">
+                    <HyperlinkButton.Content>
+                        <CustomResource ResourceKey="IDS_PROVISIONING_SILENT_FLOW_DIALOG_SETTINGS_LINK" />
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+            </StackPanel.Children>
+        </StackPanel>
+    </ContentDialog.Content>
+</ContentDialog>

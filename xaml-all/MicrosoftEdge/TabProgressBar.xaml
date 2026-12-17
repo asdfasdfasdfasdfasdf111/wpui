@@ -1,0 +1,40 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.TabProgressBar">
+    <UserControl.Resources>
+        <Storyboard x:Name="m_tabProgressStoryboard" x:Key="m_tabProgressStoryboard" Duration="00:00:5">
+            <Storyboard.Children>
+                <DoubleAnimation x:Name="m_tabProgressTranslateTransformAnimation" Duration="00:00:5" TargetName="m_tabProgress" TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)">
+                    <DoubleAnimation.EasingFunction>
+                        <QuadraticEase EasingMode="EaseOut" />
+                    </DoubleAnimation.EasingFunction>
+                </DoubleAnimation>
+            </Storyboard.Children>
+        </Storyboard>
+        <Storyboard x:Name="m_tabProgressCompleteStoryboard" x:Key="m_tabProgressCompleteStoryboard" Duration="00:00:1.0">
+            <Storyboard.Children>
+                <DoubleAnimation Duration="00:00:0.125" To="0" TargetName="m_tabProgress" TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" />
+            </Storyboard.Children>
+        </Storyboard>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid>
+            <Grid.Children>
+                <Rectangle x:Name="m_tabProgress"
+                    StrokeThickness="0"
+                    Fill="{ThemeResource SystemColorControlAccentColor}"
+                    HorizontalAlignment="Stretch"
+                    Opacity="0"
+                    Height="4">
+                    <Rectangle.RenderTransform>
+                        <TranslateTransform />
+                    </Rectangle.RenderTransform>
+                </Rectangle>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

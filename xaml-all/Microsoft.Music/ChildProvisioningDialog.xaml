@@ -1,0 +1,27 @@
+<ContentDialog
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.Controls.ChildProvisioningDialog"
+    Style="{StaticResource DefaultContentDialogStyle}">
+    <ContentDialog.Content>
+        <StackPanel>
+            <StackPanel.Children>
+                <TextBlock x:Name="SubtitleTextBlock" Style="{StaticResource BiDiBodyTextBlockStyle}">
+                    <TextBlock.Text>
+                        <CustomResource ResourceKey="IDS_PROVISIONING_CHILD_SUBTITLE" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock x:Name="TitleDescriptionTextBlock" Style="{StaticResource BiDiBodyTextBlockStyle}" Margin="0,10,0,0">
+                    <TextBlock.Text>
+                        <CustomResource ResourceKey="IDS_PROVISIONING_CHILD_LIST_TITLE" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <HyperlinkButton x:Name="XboxLinkDescriptionHyperlink" Style="{StaticResource HyperlinkButtonStyle}" Margin="0,10,0,0" FontSize="{StaticResource BodyFontSize}" />
+                <TextBlock x:Name="ComeBackDescriptionTextBlock" Style="{StaticResource BiDiBodyTextBlockStyle}" Margin="0,10,0,0" />
+                <HyperlinkButton x:Name="SignInLinkButton" Style="{StaticResource HyperlinkButtonStyle}" Margin="0,5,0,10" FontSize="{StaticResource BodyFontSize}" />
+            </StackPanel.Children>
+        </StackPanel>
+    </ContentDialog.Content>
+</ContentDialog>

@@ -1,0 +1,145 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:viewmodels="using:SpModel.ViewModel"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.RightBadgeBox">
+    <UserControl.Resources>
+        <viewmodels:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <ControlTemplate x:Key="BadgeButtonTemplate" TargetType="Button">
+            <ControlTemplate.Template>
+                <Grid x:Name="Grid" Background="#00FFFFFF">
+                    <Grid.Children>
+                        <ContentPresenter x:Name="Content" Content="{TemplateBinding Content}" AccessibilityView="Raw" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Grid.Children>
+                    <Grid.VisualStateGroups>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualStateGroup.States>
+                                <VisualState x:Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Target="Content.Foreground" Value="{ThemeResource RightBadgeActiveRestForegroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="Content.Foreground" Value="{ThemeResource BadgesDisabledBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="Content.Foreground" Value="{ThemeResource RightBadgeHoverForegroundBrush}" />
+                                        <Setter Target="Grid.Background" Value="{ThemeResource RightBadgeBackgroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="Content.Foreground" Value="{ThemeResource RightBadgePressForegroundBrush}" />
+                                        <Setter Target="Grid.Background" Value="{ThemeResource RightBadgeBackgroundBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup.States>
+                        </VisualStateGroup>
+                    </Grid.VisualStateGroups>
+                </Grid>
+            </ControlTemplate.Template>
+        </ControlTemplate>
+        <Style x:Key="BadgeButtonStyle" TargetType="Button">
+            <Setter Property="Template" Value="{StaticResource BadgeButtonTemplate}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontFamily" Value="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+            <Setter Property="FontWeight" Value="SemiLight" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+        </Style>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid Background="#00FFFFFF">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <GridView x:Name="BadgeButtonsList" HorizontalAlignment="Left" SelectedValuePath="ClassName" Row="0">
+                    <GridView.ItemContainerTransitions>
+                        <TransitionCollection />
+                    </GridView.ItemContainerTransitions>
+                    <GridView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ItemsPanelTemplate.Template>
+                                <StackPanel Orientation="Horizontal" Background="#00FFFFFF" />
+                            </ItemsPanelTemplate.Template>
+                        </ItemsPanelTemplate>
+                    </GridView.ItemsPanel>
+                    <GridView.ItemContainerStyle>
+                        <Style TargetType="GridViewItem">
+                            <Setter Property="Margin" Value="0" />
+                            <Setter Property="MinWidth" Value="0" />
+                            <Setter Property="MinHeight" Value="0" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="GridViewItem">
+                                        <ControlTemplate.Template>
+                                            <ContentPresenter />
+                                        </ControlTemplate.Template>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </GridView.ItemContainerStyle>
+                    <GridView.ItemTemplate>
+                        <DataTemplate>
+                            <DataTemplate.Template>
+                                <Button Style="{StaticResource BadgeButtonStyle}" Template="{StaticResource BadgeButtonTemplate}">
+                                    <Button.Name>
+                                        <Binding Path="Name" />
+                                    </Button.Name>
+                                </Button>
+                            </DataTemplate.Template>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                </GridView>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.Children>
+                        <Button x:Name="m_mixedContentBadgeButton" x:Uid="MixedContentBadgeButton" Content="" Style="{StaticResource BadgeButtonStyle}">
+                            <Button.Visibility>
+                                <Binding Path="MixedContentBadgeVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </Button.Visibility>
+                            <Button.Flyout>
+                                <Flyout>
+                                    <Flyout.Content>
+                                        <StackPanel Orientation="Vertical" MinWidth="320" MaxWidth="356">
+                                            <StackPanel.Children>
+                                                <TextBlock x:Uid="MixedContentBadgeFlyout_Title" Padding="0,0,0,16" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                                <TextBlock x:Uid="MixedContentBadgeFlyout_Text" Padding="0,0,0,12" Style="{StaticResource BodyTextBlockStyle}" />
+                                                <Button x:Uid="MixedContentBadgeFlyout_Button" HorizontalAlignment="Stretch" />
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </Flyout.Content>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel.Children>
+                        <Button x:Uid="EnterpriseBadgeButton" Style="{StaticResource BadgeButtonStyle}" Content="">
+                            <Button.Visibility>
+                                <Binding Path="EnterpriseIDVisible" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </Button.Visibility>
+                            <Button.Flyout>
+                                <Flyout>
+                                    <Flyout.Content>
+                                        <TextBlock />
+                                    </Flyout.Content>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel.Children>
+                </StackPanel>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

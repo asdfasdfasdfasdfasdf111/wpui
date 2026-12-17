@@ -1,0 +1,281 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:viewmodels="using:SpModel.ViewModel"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.DeleteHistoryPanel">
+    <UserControl.Resources>
+        <viewmodels:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibility" />
+        <viewmodels:BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+        <viewmodels:InverseBooleanConverter x:Key="InverseBoolean" />
+        <Style x:Key="ShowMoreOrLessToggleButtonStyle" TargetType="ToggleButton">
+            <Setter Property="Background" Value="{ThemeResource ApplicationPageBackgroundThemeBrush}" />
+            <Setter Property="BorderBrush" Value="#00FFFFFF" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <ControlTemplate.Template>
+                            <Grid x:Name="RootGrid" Background="{TemplateBinding Background}">
+                                <Grid.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualStateGroup.States>
+                                            <VisualState x:Name="Normal" />
+                                            <VisualState x:Name="PointerOver" />
+                                            <VisualState x:Name="Pressed" />
+                                            <VisualState x:Name="Disabled" />
+                                            <VisualState x:Name="Checked" />
+                                            <VisualState x:Name="CheckedPointerOver" />
+                                            <VisualState x:Name="CheckedPressed" />
+                                            <VisualState x:Name="CheckedDisabled" />
+                                            <VisualState x:Name="Indeterminate" />
+                                            <VisualState x:Name="IndeterminatePointerOver" />
+                                            <VisualState x:Name="IndeterminatePressed" />
+                                            <VisualState x:Name="IndeterminateDisabled" />
+                                        </VisualStateGroup.States>
+                                    </VisualStateGroup>
+                                </Grid.VisualStateGroups>
+                                <Grid.Children>
+                                    <ContentPresenter x:Name="ContentPresenter"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        Content="{TemplateBinding Content}"
+                                        ContentTransitions="{TemplateBinding ContentTransitions}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                        Padding="{TemplateBinding Padding}"
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        AccessibilityView="Raw" />
+                                </Grid.Children>
+                            </Grid>
+                        </ControlTemplate.Template>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Border BorderThickness="0" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Border.Child>
+                <Grid>
+                    <Grid.Children>
+                        <StackPanel>
+                            <StackPanel.Children>
+                                <CheckBox x:Uid="DeleteHistory_History_Checkbox" Margin="0,16,0,12" Content="_History URLs">
+                                    <CheckBox.IsEnabled>
+                                        <Binding Path="IsDeleting" Converter="{StaticResource InverseBoolean}" />
+                                    </CheckBox.IsEnabled>
+                                    <CheckBox.IsChecked>
+                                        <Binding Path="ClearHistory" Mode="TwoWay" />
+                                    </CheckBox.IsChecked>
+                                </CheckBox>
+                                <CheckBox x:Uid="DeleteHistory_Cookies_Checkbox" Margin="0,0,0,12" Content="_Cookies and website data">
+                                    <CheckBox.IsEnabled>
+                                        <Binding Path="IsDeleting" Converter="{StaticResource InverseBoolean}" />
+                                    </CheckBox.IsEnabled>
+                                    <CheckBox.IsChecked>
+                                        <Binding Path="ClearCookies" Mode="TwoWay" />
+                                    </CheckBox.IsChecked>
+                                </CheckBox>
+                                <CheckBox Margin="0,0,0,12">
+                                    <CheckBox.IsEnabled>
+                                        <Binding Path="IsDeleting" Converter="{StaticResource InverseBoolean}" />
+                                    </CheckBox.IsEnabled>
+                                    <CheckBox.IsChecked>
+                                        <Binding Path="ClearTempFiles" Mode="TwoWay" />
+                                    </CheckBox.IsChecked>
+                                    <CheckBox.Content>
+                                        <TextBlock x:Uid="DeleteHistory_TempFiles_TextBlock" TextWrapping="WrapWholeWords" Text="_Temporary internet files and website files" />
+                                    </CheckBox.Content>
+                                </CheckBox>
+                                <CheckBox x:Uid="DeleteHistory_Downloads_Checkbox" Margin="0,0,0,12" Content="_Download history">
+                                    <CheckBox.IsEnabled>
+                                        <Binding Path="IsDeleting" Converter="{StaticResource InverseBoolean}" />
+                                    </CheckBox.IsEnabled>
+                                    <CheckBox.IsChecked>
+                                        <Binding Path="ClearDownloads" Mode="TwoWay" />
+                                    </CheckBox.IsChecked>
+                                </CheckBox>
+                                <CheckBox x:Uid="DeleteHistory_Forms_Checkbox" Margin="0,0,0,12" Content="_Form data">
+                                    <CheckBox.IsEnabled>
+                                        <Binding Path="IsDeleting" Converter="{StaticResource InverseBoolean}" />
+                                    </CheckBox.IsEnabled>
+                                    <CheckBox.IsChecked>
+                                        <Binding Path="ClearForms" Mode="TwoWay" />
+                                    </CheckBox.IsChecked>
+                                </CheckBox>
+                                <CheckBox x:Uid="DeleteHistory_Passwords_Checkbox" Margin="0,0,0,12" Content="_Saved passwords">
+                                    <CheckBox.IsEnabled>
+                                        <Binding Path="IsDeleting" Converter="{StaticResource InverseBoolean}" />
+                                    </CheckBox.IsEnabled>
+                                    <CheckBox.IsChecked>
+                                        <Binding Path="ClearPasswords" Mode="TwoWay" />
+                                    </CheckBox.IsChecked>
+                                </CheckBox>
+                                <CheckBox Visibility="Collapsed">
+                                    <CheckBox.IsChecked>
+                                        <Binding Path="ClearTracking" Mode="TwoWay" />
+                                    </CheckBox.IsChecked>
+                                    <CheckBox.Content>
+                                        <TextBlock x:Uid="DeleteHistory_Tracking_TextBlock" TextWrapping="WrapWholeWords" Text="_Tracking protection, ActiveX filtering, and Do Not Track" />
+                                    </CheckBox.Content>
+                                </CheckBox>
+                                <ToggleButton x:Name="m_showMoreOrLessButton" Margin="0,6,0,12" Style="{StaticResource ShowMoreOrLessToggleButtonStyle}" IsChecked="False">
+                                    <ToggleButton.Content>
+                                        <Grid x:Name="m_ShowMoreOrLessGrid">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <TextBlock x:Name="m_showMoreTextBlock" x:Uid="DeleteHistory_ShowMore" Column="0">
+                                                    <TextBlock.Visibility>
+                                                        <Binding ElementName="m_showMoreOrLessButton" Path="IsChecked" Converter="{StaticResource InverseBooleanToVisibility}" />
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                                <TextBlock x:Name="m_showLessTextBlock" x:Uid="DeleteHistory_ShowLess" Column="0">
+                                                    <TextBlock.Visibility>
+                                                        <Binding ElementName="m_showMoreOrLessButton" Path="IsChecked" Converter="{StaticResource BooleanToVisibility}" />
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                                <FontIcon
+                                                    Column="1"
+                                                    Glyph=""
+                                                    FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets"
+                                                    FontSize="10"
+                                                    Margin="5,3,0,0">
+                                                    <FontIcon.Visibility>
+                                                        <Binding ElementName="m_showMoreOrLessButton" Path="IsChecked" Converter="{StaticResource InverseBooleanToVisibility}" />
+                                                    </FontIcon.Visibility>
+                                                </FontIcon>
+                                                <FontIcon
+                                                    Column="1"
+                                                    Glyph=""
+                                                    FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets"
+                                                    FontSize="10"
+                                                    Margin="5,1,0,0">
+                                                    <FontIcon.Visibility>
+                                                        <Binding ElementName="m_showMoreOrLessButton" Path="IsChecked" Converter="{StaticResource BooleanToVisibility}" />
+                                                    </FontIcon.Visibility>
+                                                </FontIcon>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ToggleButton.Content>
+                                </ToggleButton>
+                                <StackPanel>
+                                    <StackPanel.Visibility>
+                                        <Binding ElementName="m_showMoreOrLessButton" Path="IsChecked" Converter="{StaticResource BooleanToVisibility}" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <CheckBox x:Uid="DeleteHistory_MediaLicences_Checkbox" Margin="0,6,0,12" Content="_Media Licences">
+                                            <CheckBox.IsEnabled>
+                                                <Binding Path="IsDeleting" Converter="{StaticResource InverseBoolean}" />
+                                            </CheckBox.IsEnabled>
+                                            <CheckBox.IsChecked>
+                                                <Binding Path="MediaLicences" Mode="TwoWay" />
+                                            </CheckBox.IsChecked>
+                                        </CheckBox>
+                                        <CheckBox x:Uid="DeleteHistory_PopupExceptions_Checkbox" Margin="0,0,0,12" Content="_Popup Exceptions">
+                                            <CheckBox.IsEnabled>
+                                                <Binding Path="IsDeleting" Converter="{StaticResource InverseBoolean}" />
+                                            </CheckBox.IsEnabled>
+                                            <CheckBox.IsChecked>
+                                                <Binding Path="PopupExceptions" Mode="TwoWay" />
+                                            </CheckBox.IsChecked>
+                                            <CheckBox.Visibility>
+                                                <Binding Path="VisibleSettings.PopupBlocker" Converter="{StaticResource BooleanToVisibility}" />
+                                            </CheckBox.Visibility>
+                                        </CheckBox>
+                                        <CheckBox x:Uid="DeleteHistory_Location_Permissions_Checkbox" Margin="0,0,0,12" Content="_Location Permissions">
+                                            <CheckBox.IsEnabled>
+                                                <Binding Path="IsDeleting" Converter="{StaticResource InverseBoolean}" />
+                                            </CheckBox.IsEnabled>
+                                            <CheckBox.IsChecked>
+                                                <Binding Path="LocationPermissions" Mode="TwoWay" />
+                                            </CheckBox.IsChecked>
+                                        </CheckBox>
+                                        <CheckBox x:Uid="DeleteHistory_FullScreen_Permissions_Checkbox" Margin="0,0,0,12" Content="_FullScreen Permissions">
+                                            <CheckBox.IsEnabled>
+                                                <Binding Path="IsDeleting" Converter="{StaticResource InverseBoolean}" />
+                                            </CheckBox.IsEnabled>
+                                            <CheckBox.IsChecked>
+                                                <Binding Path="FullScreenPermissions" Mode="TwoWay" />
+                                            </CheckBox.IsChecked>
+                                        </CheckBox>
+                                        <CheckBox x:Uid="DeleteHistory_Compatibility_Permissions_Checkbox" Margin="0,0,0,12" Content="_Compatibility Permissions">
+                                            <CheckBox.IsEnabled>
+                                                <Binding Path="IsDeleting" Converter="{StaticResource InverseBoolean}" />
+                                            </CheckBox.IsEnabled>
+                                            <CheckBox.IsChecked>
+                                                <Binding Path="CompatibilityPermissions" Mode="TwoWay" />
+                                            </CheckBox.IsChecked>
+                                            <CheckBox.Visibility>
+                                                <Binding Path="VisibleSettings.CompatibilityPermissions" Converter="{StaticResource BooleanToVisibility}" />
+                                            </CheckBox.Visibility>
+                                        </CheckBox>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <Button x:Name="m_DeleteButton" x:Uid="DeleteHistory_Delete_Button" Content="_Delete" Width="166" Margin="0,32,4,0">
+                                    <Button.IsEnabled>
+                                        <Binding Path="IsDeleting" Converter="{StaticResource InverseBoolean}" />
+                                    </Button.IsEnabled>
+                                </Button>
+                                <TextBlock x:Name="m_ErrorMessage" Margin="0,20,4,0" Foreground="{ThemeResource ErrorTextBlockBrush}" TextWrapping="Wrap">
+                                    <TextBlock.Text>
+                                        <Binding Path="ErrorMessage" />
+                                    </TextBlock.Text>
+                                    <TextBlock.Visibility>
+                                        <Binding Path="ErrorMessageVisible" Converter="{StaticResource BooleanToVisibility}" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                                <ToggleSwitch x:Uid="DeleteHistory_OnExit_ToggleSwitch" Header="_Clear this data after each session" Margin="0,40,0,0" Visibility="Collapsed">
+                                    <ToggleSwitch.IsOn>
+                                        <Binding Path="DeleteHistoryOnExit" Mode="TwoWay" />
+                                    </ToggleSwitch.IsOn>
+                                </ToggleSwitch>
+                                <StackPanel Margin="0,20,0,0" Orientation="Vertical">
+                                    <StackPanel.Children>
+                                        <HyperlinkButton>
+                                            <HyperlinkButton.Content>
+                                                <TextBlock TextWrapping="Wrap">
+                                                    <TextBlock.Inlines>
+                                                        <Underline>
+                                                            <Underline.Inlines>
+                                                                <Run x:Uid="Settings_Clear_SearchHistory" />
+                                                            </Underline.Inlines>
+                                                        </Underline>
+                                                    </TextBlock.Inlines>
+                                                </TextBlock>
+                                            </HyperlinkButton.Content>
+                                        </HyperlinkButton>
+                                        <HyperlinkButton x:Name="m_deleteHistoryLearnMore" x:Uid="DeleteHistory_LearnMore" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <StackPanel x:Name="m_statusPanel" MinHeight="32" VerticalAlignment="Top" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+                            <StackPanel.Visibility>
+                                <Binding Path="DeleteStatusPanelVisible" Converter="{StaticResource BooleanToVisibility}" />
+                            </StackPanel.Visibility>
+                            <StackPanel.Children>
+                                <ProgressBar x:Name="m_deleteProgress" HorizontalContentAlignment="Stretch" Margin="0" IsIndeterminate="True">
+                                    <ProgressBar.Visibility>
+                                        <Binding Path="IsDeleting" Converter="{StaticResource BooleanToVisibility}" />
+                                    </ProgressBar.Visibility>
+                                </ProgressBar>
+                                <TextBlock x:Name="m_deleteStatus" Margin="0,8,0,0" LiveSetting="Assertive">
+                                    <TextBlock.Text>
+                                        <Binding Path="DeleteStatus" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Grid.Children>
+                </Grid>
+            </Border.Child>
+        </Border>
+    </UserControl.Content>
+</UserControl>

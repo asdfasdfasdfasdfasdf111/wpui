@@ -1,0 +1,253 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:musicControls="using:MS.Entertainment.Music.Controls">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="SliderThumbForegroundThemeBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="SliderTrackBackgroundThemeBrush" Color="#40FFFFFF" />
+            <SolidColorBrush x:Key="SliderHeaderForegroundThemeBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="SliderTrackDecreaseBackgroundThemeBrush" Color="#A0FFFFFF" />
+            <SolidColorBrush x:Key="SliderTrackDisabledBackgroundThemeBrush" Color="#29FFFFFF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="SliderThumbForegroundThemeBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="SliderTrackBackgroundThemeBrush" Color="#FF1F1F1F" />
+            <SolidColorBrush x:Key="SliderHeaderForegroundThemeBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="SliderTrackDecreaseBackgroundThemeBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="SliderTrackDisabledBackgroundThemeBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <Style x:Key="MediaTransportControlButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="#FF000000" />
+        <Setter Property="Foreground" Value="{ThemeResource PrimaryForegroundLightBrush}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="RootGrid" Background="#00FFFFFF">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="BackgroundCircle.Opacity" Value="0.1" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="BackgroundCircle.Opacity" Value="0.2" />
+                                            </VisualState.Setters>
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <PointerDownThemeAnimation TargetName="RootGrid" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="ContentPresenter.Opacity" Value="0.4" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Ellipse x:Name="BackgroundCircle" Margin="6" Fill="{TemplateBinding Background}" Opacity="0" />
+                                <ContentPresenter x:Name="ContentPresenter"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    AccessibilityView="Raw"
+                                    BorderThickness="0"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    ContentTransitions="{TemplateBinding ContentTransitions}"
+                                    Padding="{TemplateBinding Padding}" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Double x:Key="TransportControlsHeight" Value="128" />
+    <FontWeight x:Key="SliderHeaderThemeFontWeight" Value="SemiLight" />
+    <Style x:Key="SongItemContainerStyle" BasedOn="{StaticResource DefaultListViewItemContainerStyle}" TargetType="ListViewItem">
+        <Setter Property="Padding" Value="4,0,12,0" />
+    </Style>
+    <Style x:Key="PlayOverlayIconStyle" TargetType="commonControls:MvrFontIcon">
+        <Setter Property="Margin" Value="3,0,0,6" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Foreground" Value="#FFFFFFFF" />
+    </Style>
+    <Style x:Key="MediaTransportControlFontIconStyle" TargetType="commonControls:MvrFontIcon">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style x:Name="MTCTimeTextBlockStyle" x:Key="MTCTimeTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style x:Name="SeekbarSliderStyle" x:Key="SeekbarSliderStyle" TargetType="Slider">
+        <Setter Property="Background" Value="{ThemeResource SliderTrackBackgroundThemeBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{ThemeResource SliderThumbForegroundThemeBrush}" />
+        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+        <Setter Property="ManipulationMode" Value="None" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <ControlTemplate.Template>
+                        <Grid Margin="{TemplateBinding Padding}">
+                            <Grid.Resources>
+                                <Style x:Key="SliderThumbStyle" TargetType="Thumb">
+                                    <Setter Property="BorderThickness" Value="0" />
+                                    <Setter Property="Background" Value="#00FFFFFF" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <ControlTemplate.Template>
+                                                    <Grid Width="48" Height="48" Margin="-15">
+                                                        <Grid.Children>
+                                                            <Ellipse Width="18" Height="18" Stroke="{ThemeResource SliderThumbForegroundThemeBrush}" StrokeThickness="2" />
+                                                        </Grid.Children>
+                                                    </Grid>
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                                <Style x:Key="PointerOverSliderThumbStyle" TargetType="Thumb">
+                                    <Setter Property="BorderThickness" Value="0" />
+                                    <Setter Property="Background" Value="#00FFFFFF" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <ControlTemplate.Template>
+                                                    <Grid Width="48" Height="48" Margin="-15">
+                                                        <Grid.Children>
+                                                            <Ellipse Width="18" Height="18" Stroke="{ThemeResource SliderTrackDecreaseBackgroundThemeBrush}" StrokeThickness="2" />
+                                                        </Grid.Children>
+                                                    </Grid>
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                                <Style x:Key="PressedSliderThumbStyle" TargetType="Thumb">
+                                    <Setter Property="BorderThickness" Value="0" />
+                                    <Setter Property="Background" Value="#00FFFFFF" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <ControlTemplate.Template>
+                                                    <Grid Width="48" Height="48" Margin="-15">
+                                                        <Grid.Children>
+                                                            <Ellipse
+                                                                Width="30"
+                                                                Height="30"
+                                                                Fill="{ThemeResource SliderThumbForegroundThemeBrush}"
+                                                                Stroke="{ThemeResource SliderThumbForegroundThemeBrush}"
+                                                                StrokeThickness="2" />
+                                                        </Grid.Children>
+                                                    </Grid>
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="HorizontalThumb.Style" Value="{StaticResource PressedSliderThumbStyle}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="HorizontalTrackRect.Fill" Value="{ThemeResource SliderTrackDisabledBackgroundThemeBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="HorizontalThumb.Style" Value="{StaticResource PointerOverSliderThumbStyle}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <ContentPresenter x:Name="HeaderContentPresenter"
+                                    Margin="0"
+                                    Content="{TemplateBinding Header}"
+                                    ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                    FontWeight="{ThemeResource SliderHeaderThemeFontWeight}"
+                                    Foreground="{ThemeResource SliderHeaderForegroundThemeBrush}" />
+                                <Grid x:Name="SliderContainer" Row="1" Background="#00FFFFFF">
+                                    <Grid.Children>
+                                        <Grid x:Name="HorizontalTemplate">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="14" />
+                                                <RowDefinition Height="20" />
+                                                <RowDefinition Height="14" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.Children>
+                                                <Rectangle x:Name="HorizontalTrackRect" Row="1" Height="3" VerticalAlignment="Center" Fill="#00FFFFFF" />
+                                                <Rectangle x:Name="HorizontalDecreaseRect" Row="1" Height="3" VerticalAlignment="Center" Fill="{ThemeResource SliderTrackDecreaseBackgroundThemeBrush}" />
+                                                <TickBar x:Name="TopTickBar" ColumnSpan="3" Fill="#00FFFFFF" Visibility="Collapsed" />
+                                                <TickBar x:Name="HorizontalInlineTickBar" Row="1" ColumnSpan="3" Fill="#00FFFFFF" Visibility="Collapsed" />
+                                                <TickBar x:Name="BottomTickBar" Row="2" ColumnSpan="3" Fill="#00FFFFFF" Visibility="Collapsed" />
+                                                <Rectangle
+                                                    Row="1"
+                                                    Column="2"
+                                                    Height="3"
+                                                    VerticalAlignment="Center"
+                                                    Fill="{ThemeResource SliderTrackBackgroundThemeBrush}" />
+                                                <Thumb x:Name="HorizontalThumb"
+                                                    Style="{StaticResource SliderThumbStyle}"
+                                                    RowSpan="3"
+                                                    Column="1"
+                                                    Width="18"
+                                                    Height="18"
+                                                    AccessibilityView="Raw"
+                                                    DataContext="{TemplateBinding Value}" />
+                                                <Rectangle x:Name="HorizontalBorder" Row="1" ColumnSpan="3" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="{TemplateBinding BorderThickness}" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

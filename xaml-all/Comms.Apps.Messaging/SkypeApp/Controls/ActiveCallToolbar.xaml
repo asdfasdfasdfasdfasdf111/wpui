@@ -1,0 +1,49 @@
+﻿<UserControl x:ConnectionId='1' x:Class="Microsoft.Apps.SkypeApp.Controls.ActiveCallToolbar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.Controls"
+    Name="ActiveCallToolbarControl"
+    >
+
+    <Border Background="{ThemeResource CallToolbarBackgroundBrush}">
+        <Button
+            Style="{ThemeResource InvisibleButtonStyle}"
+            Foreground="{ThemeResource SkypeWhiteBrush}"
+            Command="{Binding ToolbarClicked}"
+            VerticalAlignment="Bottom"
+            AutomationProperties.AutomationId="ActiveCallToolbarButton"
+            AutomationProperties.Name="{Binding Description}"
+            >
+            <Button.Content>
+                <StackPanel Orientation="Horizontal" Margin="0,36,0,6">
+                    <controls:Avatar
+                        Width="32"
+                        Height="32"
+                        Margin="12,0,0,0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Image="{Binding Avatar.Image}"
+                        UseGroupAvatar="{Binding IsConference}"
+                        AutomationProperties.AutomationId="ToolbarAvatar"
+                        AutomationProperties.AccessibilityView="Raw"
+                    />
+                    <TextBlock 
+                        Text="{Binding CallDuration}" 
+                        VerticalAlignment="Center"
+                        Margin="12,0,0,0"
+                        AutomationProperties.AutomationId="ToolbarDuration"
+                        AutomationProperties.AccessibilityView="Raw"
+                        />
+                    <TextBlock 
+                        Text="{Binding Description}" 
+                        VerticalAlignment="Center"
+                        Margin="6,0,0,0"
+                        AutomationProperties.AutomationId="ToolbarDescription"
+                        AutomationProperties.AccessibilityView="Raw"
+                        />
+                </StackPanel>
+            </Button.Content>    
+        </Button>
+    </Border>
+</UserControl>
+

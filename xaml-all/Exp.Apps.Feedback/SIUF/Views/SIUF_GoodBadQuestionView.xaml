@@ -1,0 +1,65 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FeedbackApp.SIUFViews"
+    xmlns:conv="using:FeedbackApp.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="FeedbackApp.SIUFViews.SIUF_GoodBadQuestionView">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="SIUFPhoneStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <conv:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <TextBlock Row="0" Style="{StaticResource QuestionText}">
+                    <TextBlock.Text>
+                        <Binding Path="QuestionText" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <RadioButton x:Name="RadioButtonYes" x:Uid="/FeedbackApp.Resources/SIUF_YesNoControl_Yes" Row="1" Style="{StaticResource RadioButton}" Content="Yes">
+                    <RadioButton.IsChecked>
+                        <Binding Path="ResultSuccessful" Mode="TwoWay" Converter="{StaticResource EnumToBooleanConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.GoodBad.Yes" />
+                    </RadioButton.IsChecked>
+                </RadioButton>
+                <RadioButton x:Uid="/FeedbackApp.Resources/SIUF_YesNoControl_No" Row="2" Style="{StaticResource RadioButton}" Content="No">
+                    <RadioButton.IsChecked>
+                        <Binding Path="ResultSuccessful" Mode="TwoWay" Converter="{StaticResource EnumToBooleanConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.GoodBad.No" />
+                    </RadioButton.IsChecked>
+                </RadioButton>
+                <TextBlock x:Name="FollowUpQuestion" Row="3" Style="{StaticResource FollowUpQuestion}">
+                    <TextBlock.Visibility>
+                        <Binding Path="DisplayFollowUpQuestion" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                    <TextBlock.Text>
+                        <Binding Path="FollowUpQuestionText" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <StackPanel Row="4">
+                    <StackPanel.Children>
+                        <TextBox x:Name="FollowUpTextBox" x:Uid="/FeedbackApp.Resources/SIUF_FollowupQuestion_TextBox" Style="{StaticResource FollowUpQuestionTextBox}">
+                            <TextBox.Text>
+                                <Binding Path="FollowUpText" Mode="TwoWay" />
+                            </TextBox.Text>
+                            <TextBox.Name>
+                                <Binding Path="FollowUpQuestionText" />
+                            </TextBox.Name>
+                        </TextBox>
+                    </StackPanel.Children>
+                </StackPanel>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

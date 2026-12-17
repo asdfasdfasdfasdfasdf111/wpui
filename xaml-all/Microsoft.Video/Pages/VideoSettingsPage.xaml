@@ -1,0 +1,53 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonUtils="using:MS.Entertainment.Common.Utilities"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sharedControls="using:MS.Entertainment.UI.Controls"
+    x:Class="MS.Entertainment.Video.VideoSettingsPage"
+    AutoFire="True">
+    <Page.Content>
+        <controls:PageChrome>
+            <controls:PageChrome.Title>
+                <CustomResource ResourceKey="IDS_SETTINGS_TITLE_UC" />
+            </controls:PageChrome.Title>
+            <controls:PageChrome.VisualStateGroups>
+                <VisualStateGroup x:Name="ViewportStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="CompactViewport" />
+                        <VisualState x:Name="NormalViewport">
+                            <VisualState.Setters>
+                                <Setter Target="NormalViewportPageTitle.Visibility" Value="Visible" />
+                                <Setter Target="Container.Margin" Value="24,11,24,0" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </controls:PageChrome.VisualStateGroups>
+            <controls:PageChrome.Content>
+                <ScrollViewer AutomationId="VideoSettingsPageScrollViewer" Style="{StaticResource HeaderFooterAwareScrollViewerStyle}">
+                    <ScrollViewer.Content>
+                        <StackPanel x:Name="Container">
+                            <StackPanel.Children>
+                                <TextBlock x:Name="NormalViewportPageTitle"
+                                    AutomationId="VideoSettingsPage"
+                                    Style="{StaticResource HeaderTextBlockStyle}"
+                                    Margin="12,0,0,6"
+                                    Foreground="{ThemeResource PrimaryForegroundBrush}"
+                                    IsHitTestVisible="False"
+                                    Visibility="Collapsed">
+                                    <TextBlock.Text>
+                                        <CustomResource ResourceKey="IDS_SETTINGS_TITLE" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <sharedControls:SettingsControl x:Name="BasicSettingsControl" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+            </controls:PageChrome.Content>
+        </controls:PageChrome>
+    </Page.Content>
+</Page>

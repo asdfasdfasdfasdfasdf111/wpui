@@ -1,0 +1,275 @@
+<common:PageBase x:Name="pageRoot"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FeedbackApp.UIF.Views"
+    xmlns:common="using:FeedbackApp.Common"
+    xmlns:conv="using:FeedbackApp.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sampleData="using:FeedbackApp.UIF.SampleData"
+    x:Class="FeedbackApp.UIF.Views.NewIssuePage"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <common:PageBase.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="UIFPhoneStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="ReproTraceItemTemplate">
+                <DataTemplate.Template>
+                    <Grid MaxWidth="100" Margin="5">
+                        <Grid.Children>
+                            <Image Height="50" Width="40">
+                                <Image.Source>
+                                    <Binding Mode="OneWay" />
+                                </Image.Source>
+                            </Image>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <conv:LoadingStateToBooleanConverter x:Key="LoadingStateToBooleanConverter" />
+            <conv:LoadingStateToVisibilityConverter x:Key="LoadingStateToVisibilityConverter" />
+            <DataTemplate x:Key="ScreenshotItemTemplate">
+                <DataTemplate.Template>
+                    <Grid MaxWidth="130" Margin="5">
+                        <Grid.Children>
+                            <Image>
+                                <Image.Source>
+                                    <Binding Mode="OneWay" />
+                                </Image.Source>
+                            </Image>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <ItemsPanelTemplate x:Key="ScreenshotsItemsPanel">
+                <ItemsPanelTemplate.Template>
+                    <WrapGrid Orientation="Horizontal" Margin="5" />
+                </ItemsPanelTemplate.Template>
+            </ItemsPanelTemplate>
+        </ResourceDictionary>
+    </common:PageBase.Resources>
+    <common:PageBase.Content>
+        <Grid x:Name="LayoutRoot" Background="{ThemeResource PhoneWhiteBG}">
+            <Grid.Children>
+                <Grid>
+                    <Grid.ChildrenTransitions>
+                        <TransitionCollection>
+                            <EntranceThemeTransition />
+                        </TransitionCollection>
+                    </Grid.ChildrenTransitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <StackPanel
+                            Orientation="Vertical"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Margin="0,5,0,0"
+                            Row="0">
+                            <StackPanel.Visibility>
+                                <Binding Path="SubmitState" Converter="{StaticResource LoadingStateToVisibilityConverter}" ConverterParameter="Loading" />
+                            </StackPanel.Visibility>
+                            <StackPanel.Children>
+                                <ProgressBar HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,2">
+                                    <ProgressBar.IsIndeterminate>
+                                        <Binding Path="SubmitState" Converter="{StaticResource LoadingStateToBooleanConverter}" ConverterParameter="Loading" />
+                                    </ProgressBar.IsIndeterminate>
+                                </ProgressBar>
+                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_SubmitLoadingText" Margin="10,2" HorizontalAlignment="Left" FontSize="14.667" VerticalAlignment="Center" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <ScrollViewer Row="1" VerticalScrollMode="Auto" Height="NaN">
+                            <ScrollViewer.Content>
+                                <StackPanel Margin="20,0">
+                                    <StackPanel.Children>
+                                        <Grid Style="{StaticResource ErrorBox}" Margin="-20,0">
+                                            <Grid.Visibility>
+                                                <Binding Path="IsInOfflineMode" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                            </Grid.Visibility>
+                                            <Grid.Children>
+                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_NewIssuePage_error_message" Style="{StaticResource ErrorLabel}" Text="Sorry...we're not able to show you search results right now...but you can still send us new feedback." HorizontalAlignment="Left" VerticalAlignment="Center" />
+                                            </Grid.Children>
+                                        </Grid>
+                                        <ContentControl x:Name="NewIssueControls" IsEnabled="True">
+                                            <ContentControl.Content>
+                                                <StackPanel>
+                                                    <StackPanel.Children>
+                                                        <StackPanel Margin="0,15,0,0" Width="1000">
+                                                            <StackPanel.Children>
+                                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_NewIssuePagePhone_Title" Text="New feedback" Style="{ThemeResource PageTitle}" />
+                                                            </StackPanel.Children>
+                                                        </StackPanel>
+                                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_SelectingFeedbackType" Text="This feedback is a" Margin="0,10,0,0" TextWrapping="WrapWholeWords" />
+                                                        <StackPanel Orientation="Horizontal" Margin="10,10,0,10">
+                                                            <StackPanel.Children>
+                                                                <RadioButton x:Name="SuggestionButton" x:Uid="/FeedbackApp.Resources/UIF_Shared_SuggestionRadioButton" GroupName="SelectionFeedbackTypeGroup">
+                                                                    <RadioButton.IsChecked>
+                                                                        <Binding Path="IsSuggestion" Mode="TwoWay" />
+                                                                    </RadioButton.IsChecked>
+                                                                </RadioButton>
+                                                                <RadioButton x:Name="ProblemButton" x:Uid="/FeedbackApp.Resources/UIF_Shared_ProblemRadioButton" GroupName="SelectionFeedbackTypeGroup">
+                                                                    <RadioButton.IsChecked>
+                                                                        <Binding Path="IsProblem" Mode="TwoWay" />
+                                                                    </RadioButton.IsChecked>
+                                                                </RadioButton>
+                                                            </StackPanel.Children>
+                                                        </StackPanel>
+                                                        <TextBox x:Name="textBox" x:Uid="/FeedbackApp.Resources/UIF_NewIssuePage_UserDetails" TextWrapping="Wrap" VerticalAlignment="Stretch" MaxHeight="100" AcceptsReturn="True">
+                                                            <TextBox.Text>
+                                                                <Binding Path="Description" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" />
+                                                            </TextBox.Text>
+                                                        </TextBox>
+                                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_NewIssuePage_FeedbackIsPublic"
+                                                            TextWrapping="Wrap"
+                                                            HorizontalAlignment="Right"
+                                                            TextAlignment="Right"
+                                                            Text="Note your comments are public"
+                                                            FontSize="16"
+                                                            Foreground="{ThemeResource GrayTextColor}" />
+                                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_NewIssuePage_CategorySelection" HorizontalAlignment="Left" Margin="0,20,0,0" TextWrapping="WrapWholeWords" Style="{StaticResource PhoneFeedbackSubTitle}" />
+                                                        <ComboBox x:Name="L1CategoryCombo" HorizontalAlignment="Stretch" Margin="0,10,0,0">
+                                                            <ComboBox.ItemsSource>
+                                                                <Binding Path="Areas" />
+                                                            </ComboBox.ItemsSource>
+                                                            <ComboBox.SelectedItem>
+                                                                <Binding Path="SelectedAreaItem" Mode="TwoWay" />
+                                                            </ComboBox.SelectedItem>
+                                                        </ComboBox>
+                                                        <ComboBox x:Name="L2CategoryCombo" HorizontalAlignment="Stretch" Margin="0,10,0,0">
+                                                            <ComboBox.ItemsSource>
+                                                                <Binding Path="FeatureList" />
+                                                            </ComboBox.ItemsSource>
+                                                            <ComboBox.SelectedValue>
+                                                                <Binding Path="FeatureItem" Mode="TwoWay" />
+                                                            </ComboBox.SelectedValue>
+                                                            <ComboBox.IsEnabled>
+                                                                <Binding Path="IsSelectedAreaItemSelected" Mode="TwoWay" />
+                                                            </ComboBox.IsEnabled>
+                                                        </ComboBox>
+                                                        <StackPanel Orientation="Vertical">
+                                                            <StackPanel.Visibility>
+                                                                <Binding Path="IsInternalUser" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                            </StackPanel.Visibility>
+                                                            <StackPanel.Children>
+                                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_InternalOnly" Text="Internal Only" Margin="0,15,0,0" HorizontalAlignment="Left" Style="{StaticResource PhoneFeedbackSubTitle}" />
+                                                                <CheckBox>
+                                                                    <CheckBox.IsChecked>
+                                                                        <Binding Path="IsBug" Mode="TwoWay" />
+                                                                    </CheckBox.IsChecked>
+                                                                    <CheckBox.Content>
+                                                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_CheckBox_FeedbackIsBugPhone" Text="This is important. Make it a bug immediately." TextWrapping="Wrap" />
+                                                                    </CheckBox.Content>
+                                                                </CheckBox>
+                                                                <CheckBox Margin="0">
+                                                                    <CheckBox.IsChecked>
+                                                                        <Binding Path="IsLocIssue" Mode="TwoWay" />
+                                                                    </CheckBox.IsChecked>
+                                                                    <CheckBox.Content>
+                                                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_CheckBox_FeedbackIsLocIssuePhone" Text="This is a text/localization issue" TextWrapping="Wrap" />
+                                                                    </CheckBox.Content>
+                                                                </CheckBox>
+                                                            </StackPanel.Children>
+                                                        </StackPanel>
+                                                        <ListView x:Name="ScreenshotsListView" ItemTemplate="{StaticResource ScreenshotItemTemplate}" ItemsPanel="{StaticResource ScreenshotsItemsPanel}" Margin="0,0,-0.333,0" SelectionMode="Multiple">
+                                                            <ListView.ItemsSource>
+                                                                <Binding Path="Screenshots" Mode="TwoWay" />
+                                                            </ListView.ItemsSource>
+                                                        </ListView>
+                                                        <StackPanel x:Name="ReproStackPanel" Margin="0" Orientation="Vertical">
+                                                            <StackPanel.Visibility>
+                                                                <Binding Path="IsReproProblem" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                            </StackPanel.Visibility>
+                                                            <StackPanel.Children>
+                                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_ReproProblemTextBoxLabel"
+                                                                    TextWrapping="WrapWholeWords"
+                                                                    HorizontalAlignment="Left"
+                                                                    FontSize="18"
+                                                                    Margin="0,5,0,10"
+                                                                    Text="Reproduce the Problem" />
+                                                                <Button x:Name="ReproButton" x:Uid="/FeedbackApp.Resources/UIF_ReproStartButton" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Reproduce">
+                                                                    <Button.Command>
+                                                                        <Binding Path="LaunchReproUICommand" />
+                                                                    </Button.Command>
+                                                                </Button>
+                                                            </StackPanel.Children>
+                                                        </StackPanel>
+                                                        <StackPanel Margin="0" Orientation="Horizontal">
+                                                            <StackPanel.Visibility>
+                                                                <Binding Path="IsTraceFileCollected" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                            </StackPanel.Visibility>
+                                                            <StackPanel.Children>
+                                                                <ListView x:Name="ReproTraceListView" ItemTemplate="{StaticResource ReproTraceItemTemplate}" ItemsPanel="{StaticResource ScreenshotsItemsPanel}" Margin="0" SelectionMode="Multiple">
+                                                                    <ListView.ItemsSource>
+                                                                        <Binding Path="ReproTrace" Mode="TwoWay" />
+                                                                    </ListView.ItemsSource>
+                                                                </ListView>
+                                                            </StackPanel.Children>
+                                                        </StackPanel>
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </ContentControl.Content>
+                                        </ContentControl>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </ScrollViewer.Content>
+                        </ScrollViewer>
+                        <CommandBar Row="2">
+                            <CommandBar.PrimaryCommands>
+                                <AppBarButton x:Name="sendButton" x:Uid="/FeedbackApp.Resources/UIF_NewIssuePage_SubmitButton" Icon="Send" Label="Send" CommandParameter="{StaticResource FalseBoolean}">
+                                    <AppBarButton.Command>
+                                        <Binding Path="SubmitFeedbackCommand" />
+                                    </AppBarButton.Command>
+                                </AppBarButton>
+                                <AppBarButton x:Name="screenshotButton" x:Uid="/FeedbackApp.Resources/UIF_ScreenshotAppBarButton" Icon="Camera" Label="Screenshot">
+                                    <AppBarButton.Command>
+                                        <Binding Path="LaunchScreenshotUICommand" />
+                                    </AppBarButton.Command>
+                                </AppBarButton>
+                                <AppBarButton x:Name="DeleteButton" x:Uid="/FeedbackApp.Resources/UIF_Shared_Delete" Icon="Delete" Label="Delete" Visibility="Collapsed" />
+                            </CommandBar.PrimaryCommands>
+                        </CommandBar>
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <StackPanel.Visibility>
+                                <Binding Path="IsInRepro" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </StackPanel.Visibility>
+                            <StackPanel.Children>
+                                <Border BorderThickness="1" BorderBrush="#FFC4C4C4" Background="{ThemeResource PhoneWhiteBG}">
+                                    <Border.Child>
+                                        <StackPanel Margin="0">
+                                            <StackPanel.Children>
+                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_ReproStopTextBoxLabel"
+                                                    TextWrapping="WrapWholeWords"
+                                                    HorizontalAlignment="Left"
+                                                    FontSize="18"
+                                                    Margin="5,5,5,10"
+                                                    Text="Reproduce the Problem" />
+                                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal" HorizontalAlignment="Right">
+                                                    <StackPanel.Children>
+                                                        <Button x:Name="DoneReproButton" x:Uid="/FeedbackApp.Resources/UIF_ReproStopButton" Margin="10,0,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" Content="DoneReproduce">
+                                                            <Button.Command>
+                                                                <Binding Path="LaunchReproUICommand" />
+                                                            </Button.Command>
+                                                        </Button>
+                                                        <Button x:Name="CancelReproButton" x:Uid="/FeedbackApp.Resources/UIF_ReproCancelButton" Margin="10,0" HorizontalAlignment="Right" VerticalAlignment="Center" Content="CancelReproduce">
+                                                            <Button.Command>
+                                                                <Binding Path="LaunchCancelReproCommand" />
+                                                            </Button.Command>
+                                                        </Button>
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </Border.Child>
+                                </Border>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </common:PageBase.Content>
+</common:PageBase>

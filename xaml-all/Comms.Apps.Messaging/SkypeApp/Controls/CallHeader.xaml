@@ -1,0 +1,128 @@
+﻿<UserControl x:ConnectionId='1' x:Class="Microsoft.Apps.SkypeApp.Controls.CallHeader"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Controls="using:Microsoft.Apps.SkypeApp.Controls"
+    xmlns:Converters="using:Microsoft.Apps.SkypeApp.Converters"
+    xmlns:SkypeViewModel="using:SkypeViewModel"
+    Name="CallViewHeaderControl"
+    >
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ControlTemplate x:Key="TextStatus" TargetType="ContentControl" >
+                <TextBlock
+                    Style="{StaticResource StatusTextStyle}"
+                    Text="{Binding ElementName=CallViewHeaderControl, Path=CallingStatus,
+                        Converter={StaticResource CallStateToText}}"
+                    AutomationProperties.AutomationId="CallingStatus"
+                    />
+            </ControlTemplate>
+            <ControlTemplate x:Key="Upgrading" TargetType="ContentControl" >
+                <TextBlock
+                    x:Uid="CallStatePstnUpgrading"
+                    Style="{StaticResource StatusTextStyle}"
+                    AutomationProperties.AutomationId="UpgradingStatus"
+                    />
+            </ControlTemplate>
+            <ControlTemplate x:Key="CallDuration" TargetType="ContentControl" >
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Style="{StaticResource StatusTextStyle}"
+                        Margin="0,0,10,0"
+                        Text="{Binding NumberOfParticipantsHeaderText}"
+                        AutomationProperties.AutomationId="NumberOfParticipantsDisplayText"
+                        Visibility="{Binding ShouldShowNumberOfParticipantsInCall, 
+                            Converter={StaticResource BoolToVisibility}, FallbackValue=Visible}"
+                        />
+                    <TextBlock
+                        Style="{StaticResource StatusTextStyle}"
+                        Text="{Binding CallDuration}"
+                        AutomationProperties.Name="{Binding CallDurationAccName}"
+                        AutomationProperties.LiveSetting="Polite"
+                        AutomationProperties.AutomationId="DurationTimerDisplayText"
+                        />
+                </StackPanel>
+            </ControlTemplate>
+
+            <SkypeViewModel:CallViewState x:Key="CallViewBasic" >Basic</SkypeViewModel:CallViewState>
+            <SkypeViewModel:CallViewState x:Key="CallViewInProgress" >InProgress</SkypeViewModel:CallViewState>
+            <SkypeViewModel:CallViewState x:Key="CallViewEnded" >Ended</SkypeViewModel:CallViewState>
+            <SkypeViewModel:CallViewState x:Key="CallViewUpgrade" >Upgrade</SkypeViewModel:CallViewState>
+            
+            <Converters:KeyValueConverter x:Key="ViewStateToStatus" DefaultValue="{StaticResource TextStatus}" >
+                <Converters:KeyValuePair Key="{StaticResource CallViewBasic}" Value="{StaticResource TextStatus}" />
+                <Converters:KeyValuePair Key="{StaticResource CallViewInProgress}" Value="{StaticResource CallDuration}" />
+                <Converters:KeyValuePair Key="{StaticResource CallViewEnded}" Value="{StaticResource CallDuration}" />
+                <Converters:KeyValuePair Key="{StaticResource CallViewUpgrade}" Value="{StaticResource Upgrading}" />
+            </Converters:KeyValueConverter>
+
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
+    <!-- Header area (name, duration, home button) -->
+    <Border MinHeight="72"
+        Background="{Binding ElementName=CallViewHeaderControl, Path=Background}"
+        >
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="48" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <Grid.DataContext>
+                    <SkypeViewModel:ViewModelLocator />
+                </Grid.DataContext>
+
+                <!--  Device unlock button -->
+                <Button x:Uid="UnlockButton"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Left"
+                    Style="{StaticResource UnlockButtonStyle}"
+                    Visibility="{Binding ApplicationViewModel.IsDeviceLocked,
+                        Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}"
+                    Foreground="{Binding ElementName=CallViewHeaderControl, Path=Foreground}"
+                    AutomationProperties.AutomationId="ConversationHeaderUnlock"
+                    Command="{Binding ApplicationViewModel.RequestDeviceUnlock}"
+                    />
+            </Grid>
+
+            <!-- Header details-->
+            <StackPanel Grid.Column="1"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Orientation="Vertical"
+                Margin="12,0,12,0"
+                Padding="0,12,0,12"
+                MinHeight="48"
+                >
+                <TextBlock
+                    HorizontalAlignment="Left"
+                    Style="{StaticResource NameTextStyle}"
+                    AutomationProperties.AutomationId="CallingName"
+                    Text="{Binding ElementName=CallViewHeaderControl, Path=CallingName}"
+                    />
+                <ContentControl
+                    HorizontalAlignment="Left"
+                    IsTabStop="False"
+                    Template="{Binding ViewState,
+                        Converter={StaticResource ViewStateToStatus}}"
+                    />
+            </StackPanel>
+
+            <!-- Chat bubble button -->
+            <Grid Grid.Column="2">
+                <Button
+                    x:Uid="ChatBubbleButton"
+                    Command="{Binding LaunchMessagingApp}"
+                    AutomationProperties.AutomationId="ChatBubbleButton"
+                    Style="{StaticResource ChatBubbleButtonStyle}"
+                    Visibility="{Binding ShouldShowIMBubble,
+                    Converter={StaticResource BoolToVisibility}, FallbackValue=Visible}"
+                    />
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>
+

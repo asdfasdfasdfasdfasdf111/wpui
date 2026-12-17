@@ -1,0 +1,41 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="using:Office.UI.Xaml.Core"
+    xmlns:o="http://schemas.microsoft.com/office/xaml/2013"
+    xmlns:p4="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Office.UI.Xaml.Oart.ChartDataGrid.ChartDataGridUICellItem"
+    HorizontalAlignment="Stretch"
+    VerticalAlignment="Stretch">
+    <UserControl.Content>
+        <Border x:Name="CellBorder" BorderThickness="1">
+            <Border.BorderBrush>
+                <CustomResource ResourceKey=":mso_brush:1925" />
+            </Border.BorderBrush>
+            <Border.Child>
+                <core:Panel x:Name="CellPanel">
+                    <core:Panel.Layout>
+                        <core:GridLayout />
+                    </core:Panel.Layout>
+                    <core:Panel.Children>
+                        <Rectangle x:Name="CellSelectedRectangle"
+                            StrokeThickness="2"
+                            Margin="-1"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Visibility="Collapsed">
+                            <Rectangle.Stroke>
+                                <CustomResource ResourceKey=":mso_brush:1930" />
+                            </Rectangle.Stroke>
+                        </Rectangle>
+                        <TextBlock x:Name="CellTextBlock" TextAlignment="Left" VerticalAlignment="Center" Margin="4">
+                            <TextBlock.Foreground>
+                                <CustomResource ResourceKey=":mso_brush:1926" />
+                            </TextBlock.Foreground>
+                        </TextBlock>
+                    </core:Panel.Children>
+                </core:Panel>
+            </Border.Child>
+        </Border>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,268 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="using:SpartanXAML"
+    xmlns:viewmodels="using:SpModel.ViewModel"
+    x:Class="SpartanXAML.LargeScreenPage">
+    <Page.Resources>
+        <Storyboard x:Name="m_oneBoxStoryboard" x:Key="m_oneBoxStoryboard">
+            <Storyboard.Children>
+                <DoubleAnimationUsingKeyFrames TargetName="m_oneBoxBorder" TargetProperty="Height" EnableDependentAnimation="True">
+                    <DoubleAnimationUsingKeyFrames.KeyFrames>
+                        <SplineDoubleKeyFrame x:Name="m_oneBoxAnimationKeyFrame" KeyTime="0.3" KeySpline="0.1,0.9,0.2,1" Value="0" />
+                    </DoubleAnimationUsingKeyFrames.KeyFrames>
+                </DoubleAnimationUsingKeyFrames>
+            </Storyboard.Children>
+        </Storyboard>
+        <viewmodels:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <viewmodels:BoolToStringConverter x:Key="BoolToStringConverter" />
+    </Page.Resources>
+    <Page.Content>
+        <Grid Background="{ThemeResource AppBackgroundBrush}">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="FocusStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Hover">
+                            <VisualState.Setters>
+                                <Setter Target="m_addressBandPanel.Background" Value="{ThemeResource AddressBarActiveBackgroundBrush}" />
+                                <Setter Target="m_addressBandPanel.Margin" Value="0,2,0,2" />
+                                <Setter Target="m_leftPipe.Visibility" Value="Collapsed" />
+                                <Setter Target="m_rightPipe.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Rest">
+                            <VisualState.Setters>
+                                <Setter Target="m_addressBandPanel.Background" Value="{ThemeResource NavbarDefaultBackgroundBrush}" />
+                                <Setter Target="m_addressBandPanel.Margin" Value="0,0,0,0" />
+                                <Setter Target="m_leftPipe.Visibility" Value="Visible" />
+                                <Setter Target="m_rightPipe.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <local:Tabs x:Name="m_tabsView"
+                    Row="0"
+                    IsMultiWindowEnabled="False"
+                    IsTabRepositioningEnabled="False"
+                    IsInPrivateInNewWindowEnabled="False"
+                    IsRefreshAllEnabled="False"
+                    IsPeekEnabled="False" />
+                <Grid x:Name="m_frameAddressBar"
+                    Row="1"
+                    Background="{ThemeResource NavbarDefaultBackgroundBrush}"
+                    Height="44"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <local:TravelBar x:Name="m_travelBar"
+                            Column="0"
+                            BackButtonVisibility="Visible"
+                            ForwardButtonVisibility="Visible"
+                            BackButtonStyle="{StaticResource TravelBarBackButtonStyleDesktop}"
+                            ForwardButtonStyle="{StaticResource TravelBarTravelForwardStopButtonStyleDesktop}"
+                            StopRefreshButtonStyle="{StaticResource TravelBarTravelForwardStopButtonStyleDesktop}"
+                            RelayoutOnSizeChanged="false">
+                            <local:TravelBar.StopRefreshIconSize>
+                                <Binding Path="PageLoading" Mode="OneWay" Converter="{StaticResource BoolToStringConverter}" ConverterParameter="20|18" />
+                            </local:TravelBar.StopRefreshIconSize>
+                        </local:TravelBar>
+                        <StackPanel x:Name="m_addressBandPanel" Column="1" Orientation="Vertical" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                            <StackPanel.Children>
+                                <Grid x:Name="m_addressBand" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <Rectangle x:Name="m_leftPipe" Column="0" Height="28" Width="1" Fill="{ThemeResource PipeColorBrush}" />
+                                        <local:LeftBadgeBox x:Name="m_leftBadgeBox" Column="1" Width="NaN" VerticalAlignment="Center" VerticalContentAlignment="Center" />
+                                        <local:AddressEditBox x:Name="m_addressBox"
+                                            Column="2"
+                                            Margin="6,0,0,0"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Stretch"
+                                            Visibility="Visible"
+                                            OneBoxType="OneBoxLiteDropdown">
+                                            <local:AddressEditBox.EditBoxTextFormatter>
+                                                <Binding Path="EditBoxTextFormatter" />
+                                            </local:AddressEditBox.EditBoxTextFormatter>
+                                            <local:AddressEditBox.CurrentAddressEditBoxContent>
+                                                <Binding Path="CurrentAddressEditBoxContent" Mode="OneWay" />
+                                            </local:AddressEditBox.CurrentAddressEditBoxContent>
+                                        </local:AddressEditBox>
+                                        <Button x:Name="m_dummyButton"
+                                            IsTabStop="False"
+                                            Width="0"
+                                            Height="0"
+                                            Background="#00000000"
+                                            BorderBrush="#00000000"
+                                            BorderThickness="0"
+                                            AccessibilityView="Raw" />
+                                        <local:RightBadgeBox x:Name="m_rightBadgeBox" Column="3" VerticalAlignment="Center" VerticalContentAlignment="Center" />
+                                        <ToggleButton x:Name="m_readButton" x:Uid="ReadingView_Button" Column="4" Style="{StaticResource ReadToggleButtonStyle}">
+                                            <ToggleButton.IsEnabled>
+                                                <Binding Path="IsReadingViewEligible" />
+                                            </ToggleButton.IsEnabled>
+                                            <ToggleButton.Name>
+                                                <Binding Path="AutomationName" Mode="OneWay" />
+                                            </ToggleButton.Name>
+                                            <ToggleButton.IsChecked>
+                                                <Binding Path="IsReadingViewActive" Mode="TwoWay" />
+                                            </ToggleButton.IsChecked>
+                                            <ToggleButton.Content>
+                                                <FontIcon Glyph="" Style="{StaticResource ReadButtonFontIconStyleMobile}" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                                            </ToggleButton.Content>
+                                        </ToggleButton>
+                                        <local:FavoriteButton x:Name="m_favoriteButton" Column="5" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="0,0,4,0" />
+                                        <Rectangle x:Name="m_rightPipe"
+                                            Column="6"
+                                            Height="28"
+                                            Width="1"
+                                            Margin="0"
+                                            Fill="{ThemeResource PipeColorBrush}" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Border x:Name="m_oneBoxBorder" BorderBrush="{ThemeResource AddressBarOneBoxBorderBrush}" BorderThickness="0">
+                                    <Border.Child>
+                                        <Popup x:Name="m_oneBoxPopup" IsLightDismissEnabled="False">
+                                            <Popup.Child>
+                                                <local:OneBoxLite x:Name="m_oneBoxLite" ShowOneLineItem="true" />
+                                            </Popup.Child>
+                                        </Popup>
+                                    </Border.Child>
+                                </Border>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <Button x:Name="m_HubMenuButton" x:Uid="Hub_Button" Column="2" Margin="4,0,0,0" Style="{StaticResource BrowserButtonBaseStyle}">
+                            <Button.Content>
+                                <FontIcon Glyph="" FontSize="20" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                            </Button.Content>
+                        </Button>
+                        <Button x:Name="m_shareButton" x:Uid="ShareAnnotation_Button" Column="3" Style="{StaticResource BrowserButtonBaseStyle}">
+                            <Button.Content>
+                                <FontIcon Glyph="" FontSize="20" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                            </Button.Content>
+                        </Button>
+                        <Button x:Name="m_menuButton" x:Uid="Menu_Button" Column="4" Style="{StaticResource BrowserButtonBaseStyle}">
+                            <Button.Content>
+                                <FontIcon Glyph="" FontSize="20" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                            </Button.Content>
+                            <Button.AttachedFlyout>
+                                <MenuFlyout Placement="Bottom">
+                                    <MenuFlyout.MenuFlyoutPresenterStyle>
+                                        <Style TargetType="MenuFlyoutPresenter">
+                                            <Setter Property="BorderThickness" Value="0" />
+                                            <Setter Property="Margin" Value="0,-3,0,0" />
+                                        </Style>
+                                    </MenuFlyout.MenuFlyoutPresenterStyle>
+                                    <MenuFlyout.Items>
+                                        <MenuFlyoutItem x:Name="m_newInPrivateTabFlyoutItem" x:Uid="ActionsMenuNewInPrivateTab" />
+                                        <MenuFlyoutSeparator Style="{StaticResource ActionsMenuSeparatorStyle}" />
+                                        <local:ZoomMenuFlyoutItem x:Name="ZoomOption" x:Uid="ActionsMenuZoom" Width="360" Style="{StaticResource ZoomControlStyle}" />
+                                        <MenuFlyoutSeparator Style="{StaticResource ActionsMenuSeparatorStyle}" />
+                                        <MenuFlyoutItem x:Name="m_findOnPageFlyoutItem" x:Uid="ActionsMenuFindOnPage" />
+                                        <MenuFlyoutItem x:Name="m_pinToStartFlyoutItem" x:Uid="ActionsMenuPinToStart">
+                                            <MenuFlyoutItem.Visibility>
+                                                <Binding Path="Experimental_PinToStartEnabled" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                            </MenuFlyoutItem.Visibility>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutItem x:Name="m_sendFeedbackFlyoutItem" x:Uid="ActionsMenuFeedback" />
+                                        <MenuFlyoutItem x:Name="m_settingFlyoutItem" x:Uid="ActionsMenuSettings">
+                                            <MenuFlyoutItem.IsEnabled>
+                                                <Binding Path="IsSettingsEnabled" />
+                                            </MenuFlyoutItem.IsEnabled>
+                                        </MenuFlyoutItem>
+                                    </MenuFlyout.Items>
+                                </MenuFlyout>
+                            </Button.AttachedFlyout>
+                        </Button>
+                    </Grid.Children>
+                </Grid>
+                <Border x:Name="m_contentSeparatorBorder" Row="2" BorderBrush="{ThemeResource ContentSeparatorBrush}" BorderThickness="0,0,0,1" VerticalAlignment="Bottom" />
+                <Grid x:Name="m_findOnPageBar" Row="3" Visibility="Collapsed" Background="{ThemeResource NavbarDefaultBackgroundBrush}">
+                    <Grid.Children>
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel.Children>
+                                <TextBlock x:Uid="FindOnPage_FindOnPageLabel_TextBlock" FontSize="15" Margin="12,0" VerticalAlignment="Center" />
+                                <local:FindOnPageBar x:Name="m_findOnPage" Height="35" VerticalAlignment="Center" />
+                                <Button Style="{StaticResource BrowserButtonBaseStyle}">
+                                    <Button.Content>
+                                        <FontIcon Glyph="" FontSize="20" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                                    </Button.Content>
+                                </Button>
+                                <Button Style="{StaticResource BrowserButtonBaseStyle}">
+                                    <Button.Content>
+                                        <FontIcon Glyph="" FontSize="20" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                                    </Button.Content>
+                                </Button>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <Button Style="{StaticResource BrowserButtonBaseStyle}" HorizontalAlignment="Right">
+                            <Button.Content>
+                                <FontIcon Glyph="" FontSize="20" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                            </Button.Content>
+                        </Button>
+                    </Grid.Children>
+                </Grid>
+                <SplitView x:Name="m_splitView" Row="4" PanePlacement="Right" OpenPaneLength="360">
+                    <SplitView.Content>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="4*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <DeferredElement>
+                                    <local:PdfBar x:Name="m_pdfBar"
+                                        ZIndex="1000"
+                                        Row="0"
+                                        RowSpan="2"
+                                        ColumnSpan="3"
+                                        HorizontalContentAlignment="Stretch"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Top"
+                                        Visibility="Collapsed" />
+                                </DeferredElement>
+                                <local:DCompVisualElement x:Name="m_tabContentDCompVisualElement" Row="0" RowSpan="2" ColumnSpan="3" />
+                                <DeferredElement>
+                                    <local:NotificationBar x:Name="m_notificationBar" Row="1" Column="1">
+                                        <local:NotificationBar.Visibility>
+                                            <Binding Path="NotificationIsReady" Mode="OneWay" FallbackValue="Collapsed" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                        </local:NotificationBar.Visibility>
+                                    </local:NotificationBar>
+                                </DeferredElement>
+                            </Grid.Children>
+                        </Grid>
+                    </SplitView.Content>
+                </SplitView>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

@@ -1,0 +1,403 @@
+﻿<skypeControls:SkypePage x:ConnectionId='1'
+    x:Class="Microsoft.Apps.SkypeApp.View.SuggestedPersonsPage"
+    x:Name="suggestedPersonsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Microsoft.Apps.SkypeApp.View"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:skypeViewModel="using:SkypeViewModel"
+    xmlns:converters="using:Microsoft.Apps.SkypeApp.Converters"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.View.Controls"
+    xmlns:skypeControls="using:Microsoft.Apps.SkypeApp.Controls"
+    mc:Ignorable="d"
+                         
+                       
+    
+    AutomationProperties.Name="Suggested person page"
+    >
+    
+    <Page.DataContext>
+        <skypeViewModel:ViewModelLocator />
+    </Page.DataContext>
+    
+    <Page.Resources>
+        <ResourceDictionary>
+            <skypeViewModel:ViewModelLocator x:Key="Locator"/>
+        </ResourceDictionary>
+
+    </Page.Resources>
+
+    <Grid
+        Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+        DataContext="{Binding SuggestedPersonsViewModel}"
+        Margin="0"
+        >
+
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:ConnectionId='2' x:Name="ViewStates" >
+
+                <VisualState x:ConnectionId='3' x:Name="ViewState_Loading" >
+                    <Storyboard>
+                        <!--show this-->
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="loadingSuggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Duration="0:0:1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="loadingSuggestionsText">
+                            <EasingDoubleKeyFrame KeyTime="0:0:0.250" Value="1"/>
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <!--hide these-->
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="suggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="suggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="noSuggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="noSuggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="contactSearchButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="contactSearchButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+                <VisualState x:ConnectionId='4' x:Name="ViewState_NoResults">
+                    <Storyboard>
+                        <!--show these-->
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="noSuggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Duration="0:0:1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="noSuggestionsText">
+                            <EasingDoubleKeyFrame KeyTime="0:0:0.250" Value="1"/>
+                        </DoubleAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="contactSearchButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Duration="0:0:1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="contactSearchButton">
+                            <EasingDoubleKeyFrame KeyTime="0:0:0.250" Value="1"/>
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <!--hide these-->
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="suggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="suggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="loadingSuggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="loadingSuggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+                <VisualState x:ConnectionId='5' x:Name="ViewState_ShowResults">
+                    <Storyboard>
+                        <!--show this-->
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="suggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Duration="0:0:1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="suggestionsText">
+                            <EasingDoubleKeyFrame KeyTime="0:0:0.250" Value="1"/>
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <!--hide these-->
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="loadingSuggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="loadingSuggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="noSuggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="noSuggestionsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="contactSearchButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="contactSearchButton">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <!-- title area -->
+        <TextBlock x:ConnectionId='6'
+            x:Name="titleBlock"
+            Grid.Row="0"
+            Grid.Column="0"
+            Margin="12,12,0,16"
+            x:Uid="SuggestedContactDesktopTitle"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Left"
+            Style="{StaticResource FirstPartyAppBaseAlt}"
+            />
+
+        <!-- top app bar (desktop) -->
+        <CommandBar
+            Grid.Row="0"
+            Grid.Column="1"
+            Grid.ColumnSpan="1"
+            Visibility="{Binding IsDesktop, Source={StaticResource Locator}, Converter={StaticResource BoolToVisibility}}"
+            Background="Transparent"
+            AutomationProperties.AccessibilityView="Raw"
+            >
+            <AppBarButton
+                    Command="{Binding SendInvite}"
+                    x:Uid="SuggestedContactInviteButton"
+                    Icon="AddFriend"
+                    Visibility="{Binding ShowMultiselectTools, Converter={StaticResource BoolToVisibility}}"
+                    HorizontalAlignment="Right"
+                    IsCompact="True"
+                    AutomationProperties.AutomationId="SendInviteButton"
+                    />
+            <AppBarButton
+                    Command="{Binding ToggleSelectionMode}"
+                    x:Uid="SuggestedPersonsMultiselectButton"
+                    Icon="Bullets"
+                    Visibility="{Binding ShowMultiselectTools, Converter={StaticResource BoolToVisibility}, ConverterParameter=true}"
+                    HorizontalAlignment="Right"
+                    AutomationProperties.AutomationId="EnableMultiselect"
+                    />
+            <AppBarButton
+                    Command="{Binding ToggleSelectionMode}"
+                    x:Uid="SuggestedContactCancelButton"
+                    Icon="Cancel"
+                    Visibility="{Binding ShowMultiselectTools, Converter={StaticResource BoolToVisibility}}"
+                    HorizontalAlignment="Right"
+                    AutomationProperties.AutomationId="DisableMultiselect"
+                    />
+            <AppBarButton
+                    Command="{Binding ContactSearch}"
+                    x:Uid="SuggestedContactSearchButton"
+                    Icon="Find"
+                    HorizontalAlignment="Right"
+                    AutomationProperties.AutomationId="OpenSearchButton"
+                    />
+        </CommandBar>
+
+        <ScrollViewer x:ConnectionId='7'
+            x:Name="scrollViewer"
+            Grid.Row="1"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            HorizontalScrollMode="Disabled"
+            HorizontalScrollBarVisibility="Hidden"
+            VerticalScrollMode="Auto"
+            VerticalScrollBarVisibility="Auto"
+            Margin="0"
+            Padding="0"
+            >
+
+            <Grid
+                Margin="-2,0,-2,0"
+                >
+                
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- invite request area -->
+                <StackPanel x:ConnectionId='10'
+                    x:Name="requestPanel"
+                    Margin="-2,12,-2,12"
+                    Grid.Row="0"
+                    Visibility="{Binding HasInviteRequests, Converter={StaticResource BoolToVisibility}}"
+                    HorizontalAlignment="Stretch"
+                    >
+
+                    <TextBlock x:ConnectionId='17'
+                        x:Name="friendRequestText"
+                        Margin="12,0,12,0"
+                        x:Uid="SuggestedContactFriendRequestDesc"
+                        Foreground="{ThemeResource SystemColorWindowTextColor}"
+                        Style="{StaticResource FirstPartyAppBody}"
+                        TextWrapping="WrapWholeWords"
+                        AutomationProperties.AutomationId="InviteRequestText"
+                        />
+
+                    <controls:PersonResultList x:ConnectionId='18'
+                        x:Name="authRequestList"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        Margin="0,12,0,0"
+                        ResultsLoading="{Binding AuthRequestPersonsLoading}"
+                        Results="{Binding AuthRequestPersons}"
+                        IsItemClickEnabled="False"
+                        SelectionMode="None"
+                        AutomationProperties.AccessibilityView="Raw"
+                        HorizontalAlignment="Left"
+                        />
+            
+                </StackPanel>
+
+                <!-- title and description area -->
+                <StackPanel x:ConnectionId='11'
+                    x:Name="titlePanel"
+                    Margin="12,0,12,12"
+                    Grid.Row="1"
+                    >
+
+                    <!-- show this while we're loading results -->
+                    <TextBlock x:ConnectionId='13'
+                        x:Name="loadingSuggestionsText"
+                        x:Uid="SuggestedContactLoadingSuggestionsDesc"
+                        Margin="0,12,0,12"
+                        Foreground="{ThemeResource SystemColorWindowTextColor}"
+                        Text="SuggestedContactBold"
+                        Style="{StaticResource FirstPartyAppBody}"
+                        TextWrapping="WrapWholeWords"
+                        Visibility="Collapsed"
+                        AutomationProperties.AutomationId="SuggestionsLoadingText"
+                        />
+                    <!-- show this is we have suggestions-->
+                    <TextBlock x:ConnectionId='14'
+                        x:Name="suggestionsText"
+                        x:Uid="SuggestedContactSuggestionsDesc"
+                        Margin="0,12,0,12"
+                        Foreground="{ThemeResource SystemColorWindowTextColor}"
+                        Text="SuggestedContactBold"
+                        Style="{StaticResource FirstPartyAppBody}"
+                        TextWrapping="WrapWholeWords"
+                        Visibility="Collapsed"
+                        AutomationProperties.AutomationId="SuggestionsText"
+                        />
+                    <!-- show this if we don't have suggestions -->
+                    <TextBlock x:ConnectionId='15'
+                        x:Name="noSuggestionsText"
+                        x:Uid="SuggestedContactNoSuggestionsDesc"
+                        Margin="0,12,0,12"
+                        Foreground="{ThemeResource SystemColorWindowTextColor}"
+                        Text="SuggestedContactBold"
+                        Style="{StaticResource FirstPartyAppBody}"
+                        TextWrapping="WrapWholeWords"
+                        Visibility="Collapsed"
+                        AutomationProperties.AutomationId="NoSuggestionsText"
+                        />
+                    <!-- show this if we don't have suggestions -->
+                    <HyperlinkButton x:ConnectionId='16'
+                        x:Name="contactSearchButton"
+                        x:Uid="SuggestedContactSearchHyperlink"
+                        Margin="0,0,0,12"
+                        Command="{Binding ContactSearch}"
+                        Style="{StaticResource HyperlinkButtonStyle}"
+                        Visibility="Collapsed"
+                        AutomationProperties.AutomationId="OpenSearchLink"
+                        />
+
+                    <HyperlinkButton 
+                        x:Uid="SuggestedContactInviteHyperlink"
+                        Margin="0,0,0,12"
+                        Command="{Binding SendEmail}"
+                        Style="{StaticResource HyperlinkButtonStyle}"
+                        AutomationProperties.AutomationId="SendEmailLink"
+                        />
+                </StackPanel>
+
+                <controls:PersonResultList x:ConnectionId='12'
+                    x:Name="suggestionsList"
+                    Margin="0,0,0,12"
+                    Grid.Row="2"
+                    Results="{Binding SuggestedPersons}"
+                    ResultsLoading="{Binding SuggestedPersonsLoading}"
+                    ResultsSelected="{Binding SelectedPersons}"
+                    SelectionMode="{Binding SelectionMode, Mode=TwoWay}"
+                    IsItemClickEnabled="True"
+                    AutomationProperties.AccessibilityView="Raw"
+                    HorizontalAlignment="Left"
+                    />
+
+            </Grid>
+
+        </ScrollViewer>
+
+        <Popup x:ConnectionId='8'
+            x:Uid="ContactDeclineInvitePopup"
+            x:Name="declineInvitePopup" 
+            IsLightDismissEnabled="true"
+            AutomationProperties.AutomationId="DeclineInvitePopup"
+            >
+            <ContentControl Style="{StaticResource DeclineInvitePopupStyle}"/>
+        </Popup>
+
+        <Popup x:ConnectionId='9'
+            x:Uid="ContactSendInvitePopup"
+            x:Name="sendInvitePopup"
+            IsLightDismissEnabled="true"
+            AutomationProperties.AutomationId="SendInvitePopup"
+            >
+            <ContentControl Style="{StaticResource SendInvitePopupStyle}"/>
+        </Popup>
+
+    </Grid>
+
+    <skypeControls:SkypePage.BottomAppBar>
+        <!-- bottom bar is for phone -->
+        <CommandBar
+            Visibility="{Binding IsPhone, Converter={StaticResource BoolToVisibility}}"
+            >
+            <CommandBar.PrimaryCommands>
+                <AppBarButton
+                    Command="{Binding SuggestedPersonsViewModel.SendInvite}"
+                    x:Uid="SuggestedContactInviteButton"
+                    Icon="AddFriend"
+                    Visibility="{Binding SuggestedPersonsViewModel.ShowMultiselectTools, Converter={StaticResource BoolToVisibility}}"
+                    AutomationProperties.AutomationId="SendInviteButton"
+                    />
+
+                <AppBarButton
+                    Command="{Binding SuggestedPersonsViewModel.ToggleSelectionMode}"
+                    x:Uid="SuggestedPersonsMultiselectButton"
+                    Icon="Bullets"
+                    Visibility="{Binding SuggestedPersonsViewModel.ShowMultiselectTools, Converter={StaticResource BoolToVisibility}, ConverterParameter=true}"
+                    AutomationProperties.AutomationId="EnableMultiselect"
+                    />
+                <AppBarButton
+                    Command="{Binding SuggestedPersonsViewModel.ToggleSelectionMode}"
+                    x:Uid="SuggestedContactCancelButton"
+                    Icon="Cancel"
+                    Visibility="{Binding SuggestedPersonsViewModel.ShowMultiselectTools, Converter={StaticResource BoolToVisibility}}"
+                    AutomationProperties.AutomationId="DisableMultiselect"
+                    />
+
+                <AppBarButton
+                    Command="{Binding SuggestedPersonsViewModel.ContactSearch}"
+                    x:Uid="SuggestedContactSearchButton"
+                    Icon="Find"
+                    AutomationProperties.AutomationId="OpenSearchButton"
+                    />
+            </CommandBar.PrimaryCommands>
+        </CommandBar>
+    </skypeControls:SkypePage.BottomAppBar>
+
+</skypeControls:SkypePage>
+ 
+

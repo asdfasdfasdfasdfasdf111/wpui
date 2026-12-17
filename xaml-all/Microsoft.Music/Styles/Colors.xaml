@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="PlaylistImageShadowOneBrush" Color="#66FFFFFF" />
+            <SolidColorBrush x:Key="PlaylistImageShadowTwoBrush" Color="#33FFFFFF" />
+            <SolidColorBrush x:Key="SplashScreenBackgroundBrush" Color="#FFDB552D" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="PlaylistImageShadowOneBrush" Color="#66000000" />
+            <SolidColorBrush x:Key="PlaylistImageShadowTwoBrush" Color="#33000000" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <LinearGradientBrush x:Key="ImageOverlayForIconBrush" StartPoint="1,0" EndPoint="0,1">
+        <LinearGradientBrush.GradientStops>
+            <GradientStop />
+            <GradientStop Offset="1" Color="#7F000000" />
+        </LinearGradientBrush.GradientStops>
+    </LinearGradientBrush>
+</ResourceDictionary>

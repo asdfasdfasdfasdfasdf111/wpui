@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html id="_htmlRoot"><head><meta charset="utf-8"><title>OOBE host</title>
+<script src="Microsoft.WinJS.4.0/js/WinJS.js"></script>
+<script src="js/bridge.js"></script>
+<script src="shim/strings-zh-cn.js"></script>
+<script src="shim/oobe-shim.js"></script>
+<style id="wpui-host-css">html,body{height:100%;margin:0} #root{height:100%;width:100%}</style>
+</head><body>
+<div id="root"></div>
+<pre id="err" style="color:#f66;white-space:pre-wrap;font-size:12px"></pre>
+<script>
+(async function () {
+  const view = new URLSearchParams(location.search).get('view') || 'localAccount';
+  const html = await (await fetch('views/' + view + '.html')).text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const srcs = [...doc.querySelectorAll('script[src]')].map(s => s.getAttribute('src'))
+      .filter(s => !/WinJS\.js$/i.test(s) && !/js\/bridge\.js$/i.test(s));
+  for (const s of srcs) {
+    const url = s.replace(/^\.\.\//, '');
+    await new Promise(res => { const sc = document.createElement('script'); sc.src = url;
+      sc.onload = res; sc.onerror = () => { console.log('[wpui] load fail', url); res(); };
+      document.head.appendChild(sc); });
+  }
+  try {
+    // 先把手上的 markup 塞进 #root：有些页的 init 会用「按 id 的全局变量」（pageContainer…）
+    document.getElementById('root').innerHTML = doc.body ? doc.body.innerHTML : '';
+    await WinJS.UI.Pages.render('views/' + view + '.html', document.getElementById('root'));
+    document.title = 'RENDERED ' + view;
+  } catch (e) {
+    document.title = 'ERR ' + view;
+    var out = '';
+    (function walk(o, p, d) { if (!o || typeof o !== 'object' || d > 3) return;
+      try { Object.keys(o).forEach(function (k) { var v = o[k];
+        out += p + '.' + k + ' = ' + String(v).slice(0, 240) + '\n';
+        if (v && typeof v === 'object') walk(v, p + '.' + k, d + 1); }); } catch (x) {} })(e, 'e', 0);
+    out += 'has#pageContainer=' + !!document.getElementById('pageContainer') + ' rootlen=' + document.getElementById('root').innerHTML.length + ' ids=' + document.querySelectorAll('[id]').length + '\n';
+    document.getElementById('err').textContent = 'ERR ' + out;
+  }
+})();
+</script></body></html>

@@ -1,0 +1,79 @@
+<Flyout
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.Video.Controls.VideoDetailsFlyoutControl">
+    <Flyout.FlyoutPresenterStyle>
+        <Style TargetType="FlyoutPresenter">
+            <Setter Property="MaxWidth" Value="390" />
+            <Setter Property="BorderBrush" Value="{ThemeResource BodyBackgroundStroke}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="FlyoutPresenter">
+                        <ControlTemplate.Template>
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                <Border.Child>
+                                    <ContentPresenter
+                                        Margin="{TemplateBinding Padding}"
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        Content="{TemplateBinding Content}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                        ContentTransitions="{TemplateBinding ContentTransitions}" />
+                                </Border.Child>
+                            </Border>
+                        </ControlTemplate.Template>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Flyout.FlyoutPresenterStyle>
+    <Flyout.Content>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" ZoomMode="Disabled">
+            <ScrollViewer.Content>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <Button x:Name="CloseButton"
+                            Style="{StaticResource StandardTextButtonStyle}"
+                            Column="1"
+                            Width="20"
+                            Height="20"
+                            Margin="16,8,8,8"
+                            VerticalAlignment="Top"
+                            Opacity="{ThemeResource SecondaryForegroundOpacity}">
+                            <Button.Name>
+                                <CustomResource ResourceKey="IDS_CLOSE_BUTTON" />
+                            </Button.Name>
+                            <Button.Content>
+                                <commonControls:MvrFontIcon FontSize="16" GlyphName="Cancel" />
+                            </Button.Content>
+                        </Button>
+                        <TextBlock x:Name="Title" Style="{StaticResource BiDiSubtitleTextBlockStyle}" Margin="12,4,0,0" Foreground="{ThemeResource PrimaryForegroundBrush}" TextWrapping="WrapWholeWords" />
+                        <controls:MetaDataControl x:Name="MetaData" Row="1" Margin="12,0,0,0" Opacity="{ThemeResource SecondaryForegroundOpacity}" />
+                        <TextBlock x:Name="Description"
+                            Style="{StaticResource BiDiCaptionAltTextBlockStyle}"
+                            Row="2"
+                            Margin="12,13,0,12"
+                            Foreground="{ThemeResource PrimaryForegroundBrush}"
+                            TextTrimming="None"
+                            TextWrapping="WrapWholeWords" />
+                    </Grid.Children>
+                </Grid>
+            </ScrollViewer.Content>
+        </ScrollViewer>
+    </Flyout.Content>
+</Flyout>

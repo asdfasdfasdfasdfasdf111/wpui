@@ -1,0 +1,426 @@
+﻿<UserControl x:Class="Microsoft.Apps.SkypeApp.Controls.Setup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Controls="using:Microsoft.Apps.SkypeApp.Controls"
+    xmlns:Converters="using:Microsoft.Apps.SkypeApp.Converters"
+    xmlns:SkypeViewModel="using:SkypeViewModel"
+    xmlns:Utilities="using:Microsoft.Apps.SkypeApp.Utilities"
+    >
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+
+            <ControlTemplate x:Key="AddressBookConsentPageView" TargetType="ContentControl" >
+
+                <Grid Margin="12,0" MaxWidth="640">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <ScrollViewer VerticalScrollMode="Auto"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollMode="Disabled"
+                        VerticalAlignment="Stretch"
+                        Grid.Row="0"
+                        >
+
+                        <StackPanel 
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Left"
+                            >
+
+                            <TextBlock x:Uid="SetupAddressBookConsentPageTitle"
+                                Style="{StaticResource TitleTextStyle}"
+                                AutomationProperties.AutomationId="AddressBookConsentPageTitle"
+                                />
+
+                            <TextBlock x:Uid="SetupAddressBookConsentPageDescriptionLine"
+                                Margin="0,24,0,0"
+                                Style="{StaticResource BodyTextStyle}"
+                                AutomationProperties.AutomationId="AddressBookConsentPageDescriptionLine"
+                                />
+
+                            <!--Bug 250008:Add "Learn more" & "How is my number used?" links back into setup once content is available on 10/9-->
+                            <!--<HyperlinkButton
+                                x:Uid="SetupAddressBookConsentPageLearnMoreHyperlinkButton"
+                                Style="{StaticResource HyperlinkButtonStyle}"
+                                Margin="0,36,0,0"
+                                IsEnabled="{Binding IsUIEnabled}"
+                                Command="{Binding LearnMore}"
+                                AutomationProperties.AutomationId="AddressBookConsentPageLearnMoreButton"
+                                />-->
+
+                            <HyperlinkButton
+                                Margin="0,24,0,0"
+                                IsEnabled="{Binding IsUIEnabled}"
+                                Command="{Binding SkipVerification}"
+                                Style="{StaticResource HyperlinkButtonStyle}"
+                                AutomationProperties.AutomationId="PhoneSkipButton"
+                                >
+                                <TextBlock x:Uid="SetupPhoneSkipHyperlinkButton"
+                                    Foreground="{ThemeResource AppAccentBrush}"
+                                    Style="{StaticResource BodyTextStyle}"
+                                    />
+                            </HyperlinkButton>
+                            
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Button x:Uid="SetupAddressBookConsentPageOKButton"
+                        Style="{StaticResource RectangularButtonWithAccentBrushStyle}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,0,12"
+                        IsEnabled="{Binding IsUIEnabled}"
+                        Command="{Binding ConsentAccept}"
+                        AutomationProperties.AutomationId="AddressBookConsentPageOKButton"
+                        Grid.Row="1"
+                        TabIndex="0"
+                        />
+                </Grid>
+
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="ManualMobileNumberEntryView" TargetType="ContentControl" >
+
+                <Grid Margin="12,0" MaxWidth="640">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <ScrollViewer VerticalScrollMode="Auto"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollMode="Disabled"
+                        VerticalAlignment="Stretch"
+                        Grid.Row="0"
+                        >
+
+                    <StackPanel
+                        HorizontalAlignment="Stretch">
+
+                        <ProgressBar
+                            x:Uid="ManualMobileNumberEntryProgressbar"
+                            AutomationProperties.AutomationId="splashProgressbar"
+                            IsIndeterminate="True"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Top"
+                            Visibility="{Binding IsUIEnabled, Converter={StaticResource InvertedBoolToVisibility}, FallbackValue=Collapsed}"
+                            />
+
+                        <TextBlock
+                            x:Uid="SetupPhoneNumberTitle"
+                            Style="{StaticResource TitleTextStyle}"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left"
+                            AutomationProperties.AutomationId="PhoneNumberTitle"
+                            />
+
+                        <TextBlock
+                            x:Uid="SetupPhoneNumberDescription"
+                            Margin="0,24,0,0"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource BodyTextStyle}"
+                            Visibility="{Binding ErrorMessage, Converter={StaticResource InvertedStringToVisibility}, FallbackValue=Visible}"
+                            AutomationProperties.AutomationId="PhoneNumberDescription"
+                            />
+
+                        <TextBlock x:ConnectionId='2' x:Name="MobileNumberErrorMessageTextBlock"
+                            Text="{Binding ErrorMessage}"
+                            Margin="0,24,0,0"
+                            Style="{StaticResource TextErrorStyle}"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left"
+                            AutomationProperties.AutomationId="PhoneErrorMessage"
+                            Visibility="{Binding ErrorMessage, Converter={StaticResource StringToVisibility}, FallbackValue=Collapsed}"
+                            AutomationProperties.LiveSetting ="Polite"
+                                                                                  
+                            />
+
+                        <TextBox x:Name="SetupPhoneNumberEntryTextBox"
+                            x:Uid="PhoneNumberEntryTextBox"
+                            Margin="0,24,0,0"
+                            Style="{StaticResource NumberTextBoxStyle}"
+                            InputScope="TelephoneNumber"
+                            IsEnabled="{Binding IsUIEnabled}"
+                            Utilities:TextBoxBehaviors.OnlyAcceptsNumbers="True"
+                            Utilities:CommandBehaviors.OnEnterCommand="{Binding VerifyPhoneNumber}"
+                            Utilities:CommandBehaviors.OnEnterCommandParameter="{Binding Text,
+                                RelativeSource={RelativeSource Self}}"
+                            AutomationProperties.AutomationId="PhoneNumberEntryTextBox"
+                            Text="{Binding EnteredPhoneNumber, Mode=TwoWay}"
+                            VerticalAlignment="Center"
+                            />
+
+                        <ComboBox x:Name="RegionSelectionComboBox"
+                            MaxWidth="570"
+                            Margin="0,12,0,0"
+                            HorizontalAlignment="Stretch"
+                            IsEnabled="{Binding IsUIEnabled}"
+                            ItemsSource="{Binding PhoneNumberPrefixes}"
+                            ScrollViewer.HorizontalScrollMode="Disabled"
+                            SelectedValue="{Binding SelectedPhoneNumberPrefix, Mode=TwoWay}"
+                            AutomationProperties.AutomationId="RegionSelectionCombo"
+                            Utilities:ComboBoxBehaviors.OnVerifyPhoneCommand="{Binding VerifyPhoneNumber}"
+                            Utilities:ComboBoxBehaviors.OnVerifyPhoneCommandParameter="{Binding Text,
+                                ElementName=SetupPhoneNumberEntryTextBox}"
+                            >
+
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid HorizontalAlignment="Stretch" >
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="RegionDisplayNameText"
+                                            Grid.Column="0"
+                                            TextTrimming="CharacterEllipsis"
+                                            Text="{Binding DisplayName}"
+                                            />
+                                        <TextBlock x:Name="RegionPhonePrefixText"
+                                            Grid.Column="1"
+                                            HorizontalAlignment="Right"
+                                            >
+                                            <Run Text="(+" FlowDirection="LeftToRight"/>
+                                            <Run Text="{Binding PhonePrefix}" />
+                                            <Run Text=")" FlowDirection="LeftToRight" />
+                                        </TextBlock>
+                                    </Grid>
+                                </DataTemplate>
+
+                            </ComboBox.ItemTemplate>
+
+                        </ComboBox>
+
+                        <TextBlock
+                            x:Uid="SetupPhoneNumberRatesWarn"
+                            Margin="0,12,0,0"
+                            Style="{StaticResource CaptionTextStyle}"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AutomationId="PhoneNumberRatesWarn"
+                            />
+
+                        <!--Bug 250008:Add "Learn more" & "How is my number used?" links back into setup once content is available on 10/9-->
+                        <!--<HyperlinkButton
+                            x:Uid="SetupHowIsMyNumberUsedHyperlinkButton"
+                            Style="{StaticResource HyperlinkButtonStyle}"
+                            Margin="0,36,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Command="{Binding HowIsMyNumberUsed}"
+                            AutomationProperties.AutomationId="HowIsMyNumberUsed"
+                            />-->
+
+                        <HyperlinkButton
+                            Margin="0,24,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource HyperlinkButtonStyle}"
+                            IsEnabled="{Binding IsUIEnabled}"
+                            Command="{Binding SkipVerification}"
+                            AutomationProperties.AutomationId="PhoneSkipButton"
+                            >
+                                <TextBlock x:Uid="SetupPhoneSkipHyperlinkButton"
+                                Foreground="{ThemeResource AppAccentBrush}"
+                                Style="{StaticResource BodyTextStyle}"
+                                />
+                        </HyperlinkButton>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+
+                    <Button
+                        x:Uid="SetupPhoneVerifyButton"
+                        Margin="0,0,0,12"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Style="{StaticResource RectangularButtonWithAccentBrushStyle}"
+                        IsEnabled="{Binding IsUIEnabled}"
+                        Command="{Binding VerifyPhoneNumber}"
+                        CommandParameter="{Binding Text,
+                            ElementName=SetupPhoneNumberEntryTextBox}"
+                        Utilities:CommandBehaviors.InvokeCanExecuteOnValueChange="{Binding Text,
+                            ElementName=SetupPhoneNumberEntryTextBox}"
+                        AutomationProperties.AutomationId="PhoneVerifyButton"
+                        Grid.Row="1"
+                        />
+
+                </Grid>
+
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="ManualVerificationCodeEntryView" TargetType="ContentControl" >
+
+                    <ScrollViewer VerticalScrollMode="Auto"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollMode="Disabled"
+                        VerticalAlignment="Stretch"
+                        Margin="12,0"
+                        MaxWidth="640" 
+                        >
+                        
+                        <StackPanel>
+
+                            <ProgressBar
+                                x:Uid="ManualVerificationCodeEntryProgressbar"
+                                AutomationProperties.AutomationId="splashProgressbar"
+                                IsIndeterminate="True"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Top"
+                                Visibility="{Binding IsUIEnabled, Converter={StaticResource InvertedBoolToVisibility}, FallbackValue=Collapsed}"
+                                />
+
+                            <TextBlock x:Uid="SetupPhoneVerifyTitle"
+                                Style="{StaticResource TitleTextStyle}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left"
+                                AutomationProperties.AutomationId="PhoneVerifyTitle"
+                                />
+
+                            <TextBlock
+                                Text="{Binding VerifyCodeDescription}"
+                                Margin="0,24,0,0"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource BodyTextStyle}"
+                                AutomationProperties.AutomationId="PhoneVerifyCodeDescription"
+                                Visibility="{Binding ErrorMessage, Converter={StaticResource InvertedStringToVisibility}, FallbackValue=Visible}"
+                                />
+
+                            <TextBlock x:ConnectionId='1' x:Name="VerificationCodeErrorMessageTextBlock"
+                                Text="{Binding ErrorMessage}"
+                                Margin="0,24,0,0"
+                                Style="{StaticResource TextErrorStyle}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left"
+                                AutomationProperties.AutomationId="PhoneErrorMessage"
+                                Visibility="{Binding ErrorMessage, Converter={StaticResource StringToVisibility}, FallbackValue=Collapsed}"
+                                AutomationProperties.LiveSetting ="Polite"
+                                                                                      
+                                />
+
+                            <TextBox x:Name="SetupVerificationCodeEntryTextBox"
+                                x:Uid="CodeEntryTextBox"
+                                Margin="0,24,0,0"
+                                Style="{StaticResource NumberTextBoxStyle}"
+                                InputScope="TelephoneNumber"
+                                IsEnabled="{Binding IsUIEnabled}"
+                                Utilities:CommandBehaviors.OnEnterCommand="{Binding SubmitVerificationCode}"
+                                Utilities:CommandBehaviors.OnEnterCommandParameter="{Binding Text,
+                                    RelativeSource={RelativeSource Self}}"
+                                AutomationProperties.AutomationId="VerificationCodeEntryTextBox"
+                                />
+
+                            <Grid HorizontalAlignment="Stretch">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="4"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Button
+                                    x:Uid="SetupPhoneCallMeButton"
+                                    Margin="0,24,0,0"
+                                    HorizontalAlignment="Right"
+                                    IsEnabled="{Binding IsUIEnabled}"
+                                    Style="{Binding IsCallMeButtonEnabled, Converter={StaticResource SetupEnterCodeButtonStyleConverter}}"
+                                    Command="{Binding RequestVerificationCodeByVoiceCall}"
+                                    AutomationProperties.AutomationId="PhoneCallMeButton"
+                                    Grid.Column="1"
+                                    Visibility="{Binding IsLandlineNumberUsed, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}"
+                                    />
+                            
+                                <Button
+                                    x:Uid="SetupPhoneSubmitButton"
+                                    Margin="0,24,0,0"
+                                    HorizontalAlignment="Right"
+                                    Style="{Binding IsSubmitCodeButtonEnabled, Converter={StaticResource SetupEnterCodeButtonStyleConverter}}"
+                                    IsEnabled="{Binding IsUIEnabled}"
+                                    Command="{Binding SubmitVerificationCode}"
+                                    CommandParameter="{Binding Text,
+                                        ElementName=SetupVerificationCodeEntryTextBox}"
+                                    Utilities:CommandBehaviors.InvokeCanExecuteOnValueChange="{Binding Text,
+                                        ElementName=SetupVerificationCodeEntryTextBox}"
+                                    AutomationProperties.AutomationId="PhoneSubmitButton"
+                                    Grid.Column="3"
+                                    />
+                                
+                            </Grid>
+
+                            <HyperlinkButton
+                                x:Uid="SetupPhoneResendHyperlinkButton"
+                                Margin="0,36,0,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource HyperlinkButtonStyle}"
+                                IsEnabled="{Binding IsResendCodeButtonEnabled}"
+                                Command="{Binding RequestVerificationCodeBySms}"
+                                AutomationProperties.AutomationId="PhoneResendCodeButton"
+                                Visibility="{Binding IsLandlineNumberUsed, Converter={StaticResource InvertedBoolToVisibility}, FallbackValue=Visible}"
+                                >
+                                <TextBlock x:Uid="SetupPhoneResendCodeHyperlinkBlock"
+                                    Foreground="{ThemeResource AppAccentBrush}"
+                                    Style="{StaticResource BodyTextStyle}"
+                                    />
+                            </HyperlinkButton>
+
+                            <HyperlinkButton
+                                x:Uid="SetupPhoneCallHyperlinkButton"
+                                Margin="0,24,0,0"
+                                Style="{StaticResource HyperlinkButtonStyle}"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                IsEnabled="{Binding IsUIEnabled}"
+                                Command="{Binding RequestVerificationCodeByVoiceCall}"
+                                AutomationProperties.AutomationId="PhoneCallMeButton"
+                                Visibility="{Binding IsLandlineNumberUsed, Converter={StaticResource InvertedBoolToVisibility}, FallbackValue=Visible}"
+                                >
+                                <TextBlock x:Uid="SetupPhoneCallMeHyperlinkBlock"
+                                    Foreground="{ThemeResource AppAccentBrush}"
+                                    Style="{StaticResource BodyTextStyle}"
+                                    />
+                            </HyperlinkButton>
+
+                    </StackPanel>
+
+                    </ScrollViewer>
+
+
+
+            </ControlTemplate>
+            
+            <SkypeViewModel:SetupState x:Key="Completed" >Completed</SkypeViewModel:SetupState>
+            <SkypeViewModel:SetupState x:Key="AddressBookConsentPage" >AddressBookConsentPage</SkypeViewModel:SetupState>
+            <SkypeViewModel:SetupState x:Key="ManualMobileNumberEntry" >ManualMobileNumberEntry</SkypeViewModel:SetupState>
+            <SkypeViewModel:SetupState x:Key="ManualVerificationCodeEntry" >ManualVerificationCodeEntry</SkypeViewModel:SetupState>
+            <Converters:KeyValueConverter x:Key="SetupStateToContent" >
+                <Converters:KeyValuePair Key="{StaticResource Completed}" Value="{x:Null}" />
+                <Converters:KeyValuePair Key="{StaticResource AddressBookConsentPage}" Value="{StaticResource AddressBookConsentPageView}" />
+                <Converters:KeyValuePair Key="{StaticResource ManualMobileNumberEntry}" Value="{StaticResource ManualMobileNumberEntryView}" />
+                <Converters:KeyValuePair Key="{StaticResource ManualVerificationCodeEntry}" Value="{StaticResource ManualVerificationCodeEntryView}" />
+            </Converters:KeyValueConverter>
+
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" >
+
+        <ContentControl
+            IsTabStop="False"
+            Template="{Binding SetupState,
+                Converter={StaticResource SetupStateToContent}}"
+            />
+
+    </Grid>
+
+</UserControl>
+

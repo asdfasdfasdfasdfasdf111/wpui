@@ -1,0 +1,112 @@
+<common:PageBase x:Name="siufpageRoot"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FeedbackApp.SIUFViews"
+    xmlns:vm="using:FeedbackApp.SIUFViewModels"
+    xmlns:common="using:FeedbackApp.Common"
+    xmlns:conv="using:FeedbackApp.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="FeedbackApp.SIUFViews.SIUF_MainView">
+    <common:PageBase.DataContext>
+        <Binding Path="DefaultViewModel">
+            <Binding.RelativeSource>
+                <RelativeSource Mode="Self" />
+            </Binding.RelativeSource>
+        </Binding>
+    </common:PageBase.DataContext>
+    <common:PageBase.Resources>
+        <DataTemplate x:Key="SIUF_NoQuestionDataTemplate">
+            <DataTemplate.Template>
+                <Border>
+                    <Border.Child>
+                        <StackPanel>
+                            <StackPanel.Children>
+                                <TextBlock x:Uid="/FeedbackApp.Resources/SIUF_NoQuestionDataTemplate" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Border.Child>
+                </Border>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="SIUF_GoodBadQuestionDataTemplate">
+            <DataTemplate.Template>
+                <local:SIUF_GoodBadQuestionView />
+            </DataTemplate.Template>
+        </DataTemplate>
+        <local:SIUF_QuestionTemplateSelector x:Key="SIUF_QuestionTemplateSelector"
+            SIUF_NoQuestionView="{StaticResource SIUF_NoQuestionDataTemplate}"
+            SIUF_GoodBadQuestionView="{StaticResource SIUF_GoodBadQuestionDataTemplate}"
+            SIUF_RatingsQuestionView="{StaticResource SIUF_RatingsQuestionDataTemplate}"
+            SIUF_TextQuestionView="{StaticResource SIUF_TextQuestionDataTemplate}"
+            SIUF_ThreePointQuestionView="{StaticResource SIUF_ThreePointQuestionDataTemplate}" />
+        <DataTemplate x:Key="SIUF_RatingsQuestionDataTemplate">
+            <DataTemplate.Template>
+                <local:SIUF_RatingsQuestionView />
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="SIUF_ThreePointQuestionDataTemplate">
+            <DataTemplate.Template>
+                <local:SIUF_ThreePointQuestionView />
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="SIUF_TextQuestionDataTemplate">
+            <DataTemplate.Template>
+                <local:SIUF_TextQuestionView />
+            </DataTemplate.Template>
+        </DataTemplate>
+    </common:PageBase.Resources>
+    <common:PageBase.Content>
+        <ScrollViewer
+            Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+            HorizontalScrollMode="Disabled"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollMode="Enabled"
+            VerticalScrollBarVisibility="Auto">
+            <ScrollViewer.Content>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <StackPanel Row="0">
+                            <StackPanel.Children>
+                                <ContentControl Margin="12,24,12,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" ContentTemplateSelector="{StaticResource SIUF_QuestionTemplateSelector}">
+                                    <ContentControl.Content>
+                                        <Binding Path="ContentViewModel" />
+                                    </ContentControl.Content>
+                                </ContentControl>
+                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_WelcomeDialog_PrivacyStatement"
+                                    TextWrapping="Wrap"
+                                    FontFamily="Segoe UI"
+                                    FontSize="18"
+                                    Opacity="0.6"
+                                    Margin="12,30,0,0">
+                                    <TextBlock.Visibility>
+                                        <Binding Path="DisplayLicense" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </TextBlock.Visibility>
+                                    <TextBlock.Inlines>
+                                        <Verbatim Value="By giving us feedback, you agree that Microsoft may use your feedback to improve our products and services 1234" />
+                                    </TextBlock.Inlines>
+                                </TextBlock>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <CommandBar Row="1" VerticalAlignment="Bottom">
+                            <CommandBar.PrimaryCommands>
+                                <AppBarButton x:Uid="/FeedbackApp.Resources/UIF_NewIssuePage_SubmitButton" Icon="Send" Label="Send" CommandParameter="{StaticResource FalseBoolean}">
+                                    <AppBarButton.Command>
+                                        <Binding Path="SubmitCommand" />
+                                    </AppBarButton.Command>
+                                    <AppBarButton.IsEnabled>
+                                        <Binding Path="ContentViewModel.IsReadyToSubmit" />
+                                    </AppBarButton.IsEnabled>
+                                </AppBarButton>
+                            </CommandBar.PrimaryCommands>
+                        </CommandBar>
+                    </Grid.Children>
+                </Grid>
+            </ScrollViewer.Content>
+        </ScrollViewer>
+    </common:PageBase.Content>
+</common:PageBase>

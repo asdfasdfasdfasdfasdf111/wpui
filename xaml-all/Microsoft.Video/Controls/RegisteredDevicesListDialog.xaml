@@ -1,0 +1,44 @@
+<ContentDialog
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:videoControls="using:MS.Entertainment.Video.Controls"
+    x:Class="MS.Entertainment.Video.RegisteredDevicesListDialog"
+    Style="{StaticResource DefaultContentDialogStyle}">
+    <ContentDialog.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <TextBlock x:Name="DescriptionText1" Style="{StaticResource BodyTextBlockStyle}" Margin="0,6,0,0" Foreground="{ThemeResource PrimaryForegroundBrush}">
+                    <TextBlock.Text>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_DEVICEDOMAIN_REGISTEREDDEVICES_DESCRIPTION_1" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock x:Name="DescriptionText2" Style="{StaticResource BodyTextBlockStyle}" Row="1" Margin="0,15,0,0" Foreground="{ThemeResource PrimaryForegroundBrush}">
+                    <TextBlock.Text>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_DEVICEDOMAIN_REGISTEREDDEVICES_DESCRIPTION_2" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <ProgressRing x:Name="LoadingIndicator"
+                    Row="2"
+                    Width="60"
+                    Height="60"
+                    Margin="0,15,0,0"
+                    IsActive="True" />
+                <videoControls:RegisteredDeviceList x:Name="RegisteredDevices" Style="{StaticResource RegisteredDeviceListStyle}" Row="2" Margin="0,15" Visibility="Collapsed" />
+                <TextBlock x:Name="ErrorText" Row="2" Margin="0,24,0,0" Opacity="{ThemeResource SecondaryForegroundOpacity}" Visibility="Collapsed">
+                    <TextBlock.Text>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_DEVICEDOMAIN_DOWNLOAD_NOTIFICATION_UNREACHABLE" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <HyperlinkButton x:Name="ShopLink" Row="3" Visibility="Collapsed" />
+            </Grid.Children>
+        </Grid>
+    </ContentDialog.Content>
+</ContentDialog>

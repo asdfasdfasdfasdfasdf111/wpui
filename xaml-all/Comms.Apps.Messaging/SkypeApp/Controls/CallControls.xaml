@@ -1,0 +1,166 @@
+﻿<UserControl
+    x:Class="Microsoft.Apps.SkypeApp.Controls.CallControls"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.Controls"
+    xmlns:converters="using:Microsoft.Apps.SkypeApp.Converters"
+    xmlns:skypeViewModel="using:SkypeViewModel"
+    xmlns:skype="using:Skype">
+    
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <Style x:Key="CancelButtonStyle" TargetType="Button" BasedOn="{StaticResource SkypeButtonStyle}" >
+                <Setter Property="Background" Value="{ThemeResource BackgroundButtonBrush}" />
+                <Setter Property="Margin" Value="24" />
+                <Setter Property="Width" Value="160" />
+                <Setter Property="Height" Value="48" />
+                <Setter Property="Style" Value="{ThemeResource BodyTextBlockStyle}" />
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+            <Style x:Key="FeedbackButtonStyle" TargetType="Button" BasedOn="{StaticResource SkypeButtonStyle}" >
+                <Setter Property="Background" Value="{ThemeResource BackgroundButtonBrush}" />
+                <Setter Property="Margin" Value="24" />
+                <Setter Property="Width" Value="160" />
+                <Setter Property="Height" Value="48" />
+                <Setter Property="Style" Value="{ThemeResource BodyTextBlockStyle}" />
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+            
+            <converters:KeyValueConverter x:Key="IsMutedToStyleConverter" >
+                <converters:KeyValuePair Key="{StaticResource False}" Value="{StaticResource MuteButtonUnmutedStyle}" />
+                <converters:KeyValuePair Key="{StaticResource True}" Value="{StaticResource MuteButtonMutedStyle}" />
+            </converters:KeyValueConverter>
+
+            <skype:CallConnectionState x:Key="VideoStateConnected">Connected</skype:CallConnectionState>
+            <converters:KeyValueConverter x:Key="VideoStateToStyleConverter" DefaultValue="{StaticResource VideoButtonOffStyle}" >
+                <converters:KeyValuePair Key="{StaticResource VideoStateConnected}" Value="{StaticResource VideoButtonOnStyle}" />
+            </converters:KeyValueConverter>
+
+            <converters:KeyValueConverter x:Key="IsLoudSpeakerOnToStyleConverter" >
+                <converters:KeyValuePair Key="{StaticResource False}" Value="{StaticResource LoudSpeakerOffButtonStyle}" />
+                <converters:KeyValuePair Key="{StaticResource True}" Value="{StaticResource LoudSpeakerOnButtonStyle}" />
+            </converters:KeyValueConverter>
+
+            <ControlTemplate x:Key="DefaultControls" TargetType="ContentControl">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel 
+                        Grid.Column="0"
+                        Grid.Row="0"
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal"
+                        Margin="0 12"
+                        >
+                        <!-- video -->
+                        <Button
+                            Margin="12"
+                            Style="{Binding Conversation.SelfParticipant.VideoProperties.ConnectionState,
+                                Converter={StaticResource VideoStateToStyleConverter}, 
+                                FallbackValue={StaticResource VideoButtonOffStyle}, 
+                                TargetNullValue={StaticResource VideoButtonOffStyle}}"
+                            controls:VideoCommandSetter.ConnectionState="{Binding Conversation.SelfParticipant.VideoProperties.ConnectionState}"
+                            Visibility="{Binding IsConference,
+                                Converter={StaticResource InvertedBoolToVisibility}, FallbackValue=Visible}"
+                            />
+                        <!-- mute -->
+                        <Button
+                            Margin="12"
+                            Style="{Binding Conversation.CallingService.IsMuted,
+                                Converter={StaticResource IsMutedToStyleConverter}, 
+                                FallbackValue={StaticResource MuteButtonUnmutedStyle}, 
+                                TargetNullValue={StaticResource MuteButtonUnmutedStyle}}"
+                            Command="{Binding MuteUnmute}"
+                            />
+                        <!-- loud speaker -->
+                        <Button
+                            Margin="12"
+                            Style="{Binding IsLoudSpeakerOn,
+                                Converter={StaticResource IsLoudSpeakerOnToStyleConverter}, 
+                                FallbackValue={StaticResource LoudSpeakerOffButtonStyle}, 
+                                TargetNullValue={StaticResource LoudSpeakerOffButtonStyle}}"
+                            Visibility="{Binding HasLoudSpeaker, 
+                                Converter={StaticResource BoolToVisibility}, 
+                                FallbackValue=Collapsed}"
+                            Command="{Binding ToggleLoudSpeaker}"
+                            />
+                        <!-- end call -->
+                        <Button x:Name="EndCallButton"
+                            Margin="12"
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource EndCallButtonStyle}"
+                            AutomationProperties.AutomationId="EndOutgoingCallButton"
+                            Command="{Binding EndCall}"
+                            />
+                    </StackPanel>
+                </Grid>
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="SeamlessUpgradeControls" TargetType="ContentControl">
+                <Grid>
+                    <Button 
+                        x:Uid="CancelUpgradeButton"
+                        AutomationProperties.AutomationId="CancelUpgradeButton"
+                        Style="{StaticResource CancelButtonStyle}"
+                        Command="{Binding CancelUpgrading}" 
+                        />
+                </Grid>
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="QualityFeedbackControls" TargetType="ContentControl">
+                <Grid DataContext="{Binding QualityFeedbackViewModel}">
+                    <Button 
+                        Content="{Binding ButtonText}"
+                        Visibility="{Binding IsFeedbackSent, Converter={StaticResource InvertedBoolToVisibility}}"
+                        x:Uid="CancelFeedbackButton"
+                        AutomationProperties.AutomationId="FeedbackButton"
+                        AutomationProperties.Name="{Binding ButtonText}"
+                        Style="{StaticResource FeedbackButtonStyle}"
+                        Command="{Binding OnFeedbackButtonClicked}"
+                        />
+                    <Grid x:Name="FeedbackButtonPlaceholder" 
+                          Visibility="{Binding IsFeedbackSent, Converter={StaticResource BoolToVisibility}}"
+                          Width="160"
+                          Height="48"
+                          Margin="24"
+                          HorizontalAlignment="Center"
+                          />  
+                </Grid>
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="CallErrorControls" TargetType="ContentControl">
+                <Grid>
+                    <Button 
+                        x:Uid="ExitCallButton"
+                        AutomationProperties.AutomationId="ExitCallButton"
+                        Style="{StaticResource CancelButtonStyle}"
+                        Command="{Binding ExitCall}"
+                        />
+
+                </Grid>
+            </ControlTemplate>
+
+            <converters:KeyValueConverter x:Key="StateToTemplate" DefaultValue="{StaticResource DefaultControls}">
+                <converters:KeyValuePair Key="{StaticResource CallViewUpgrade}" Value="{StaticResource SeamlessUpgradeControls}" />
+                <converters:KeyValuePair Key="{StaticResource CallViewFeedback}" Value="{StaticResource QualityFeedbackControls}" />
+            </converters:KeyValueConverter>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ContentControl
+        Template="{Binding ViewState, Converter={StaticResource StateToTemplate}}"
+        IsTabStop="False"/>
+    
+</UserControl>
+

@@ -1,0 +1,128 @@
+<common:PageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FeedbackApp.UIF.Views"
+    xmlns:common="using:FeedbackApp.Common"
+    xmlns:conv="using:FeedbackApp.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sampleData="using:FeedbackApp.UIF.SampleData"
+    x:Class="FeedbackApp.UIF.Views.FeatureSelectionPage"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <common:PageBase.Resources>
+        <DataTemplate x:Key="FeedbackAreaItemTemplate">
+            <DataTemplate.Template>
+                <Grid>
+                    <Grid.Children>
+                        <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" VerticalAlignment="Top" FontSize="14.667">
+                            <TextBlock.Text>
+                                <Binding Path="displayFeature" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </Grid.Children>
+                </Grid>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <conv:LoadingStateToBooleanConverter x:Key="LoadingStateToBooleanConverter" />
+        <conv:LoadingStateToVisibilityConverter x:Key="LoadingStateToVisibilityConverter" />
+    </common:PageBase.Resources>
+    <common:PageBase.Content>
+        <Grid x:Name="LayoutRoot">
+            <Grid.ChildrenTransitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition />
+                </TransitionCollection>
+            </Grid.ChildrenTransitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <Grid Margin="20,0,0,20">
+                    <Grid.Children>
+                        <StackPanel x:Name="stackPanel" Row="1" Margin="0">
+                            <StackPanel.Children>
+                                <TextBlock x:Name="textBlock" Margin="0,10,0,0" Style="{ThemeResource HeaderTextBlockStyle}" CharacterSpacing="{ThemeResource PivotHeaderItemCharacterSpacing}" VerticalAlignment="Center">
+                                    <TextBlock.Text>
+                                        <Binding Path="SelectedArea.Category.categoryName" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="ContentRoot" Row="1" Margin="19,0">
+                    <Grid.Children>
+                        <Grid Margin="0,0,0,-1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_ChooseAreaLabel" Text="Select an area" TextWrapping="Wrap" FontSize="14.667" Margin="0,0,0,10" />
+                                <StackPanel Row="1">
+                                    <StackPanel.Children>
+                                        <ProgressBar HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                                            <ProgressBar.Visibility>
+                                                <Binding Path="PageState" Converter="{StaticResource LoadingStateToVisibilityConverter}" ConverterParameter="Loading" />
+                                            </ProgressBar.Visibility>
+                                            <ProgressBar.IsIndeterminate>
+                                                <Binding Path="PageState" Converter="{StaticResource LoadingStateToBooleanConverter}" ConverterParameter="Loading" />
+                                            </ProgressBar.IsIndeterminate>
+                                        </ProgressBar>
+                                        <Border x:Name="ErrorStatusArea"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            Padding="2"
+                                            Margin="0"
+                                            BorderBrush="#FFFF0000"
+                                            BorderThickness="1">
+                                            <Border.Visibility>
+                                                <Binding Path="PageState" Converter="{StaticResource LoadingStateToVisibilityConverter}" ConverterParameter="Error" />
+                                            </Border.Visibility>
+                                            <Border.Child>
+                                                <StackPanel>
+                                                    <StackPanel.Children>
+                                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_ConnectionError"
+                                                            HorizontalAlignment="Left"
+                                                            TextWrapping="Wrap"
+                                                            Margin="3"
+                                                            VerticalAlignment="Center"
+                                                            FontSize="14.667"
+                                                            FontFamily="Segoe UI"
+                                                            FontWeight="Light" />
+                                                        <HyperlinkButton x:Uid="/FeedbackApp.Resources/UIF_Shared_Reload"
+                                                            HorizontalAlignment="Left"
+                                                            Margin="3"
+                                                            Foreground="{StaticResource PhoneAccentBrush}"
+                                                            VerticalAlignment="Center"
+                                                            FontSize="14.667"
+                                                            FontFamily="Segoe UI"
+                                                            FontWeight="Light">
+                                                            <HyperlinkButton.Command>
+                                                                <Binding Path="ReInitializeCommand" />
+                                                            </HyperlinkButton.Command>
+                                                        </HyperlinkButton>
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </Border.Child>
+                                        </Border>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <ListView IsItemClickEnabled="True" ItemTemplate="{StaticResource FeedbackAreaItemTemplate}" Margin="11,10.333,0,20" Row="2">
+                                    <ListView.ItemsSource>
+                                        <Binding Path="SelectedArea.Features" />
+                                    </ListView.ItemsSource>
+                                    <ListView.Command>
+                                        <Binding Path="FeatureSelectedCommand" />
+                                    </ListView.Command>
+                                </ListView>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </common:PageBase.Content>
+</common:PageBase>

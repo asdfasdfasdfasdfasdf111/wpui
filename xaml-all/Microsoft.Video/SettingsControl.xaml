@@ -1,0 +1,119 @@
+<UserControl x:Name="SettingsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonUtils="using:MS.Entertainment.Common.Utilities"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.UI.Controls.SettingsControl"
+    AutoFire="True">
+    <UserControl.Content>
+        <Grid x:Name="SettingsGrid">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="SettingsGridColumnDefinition" Width="2*" />
+                <ColumnDefinition x:Name="AccountGridColumnDefinition" Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="SettingStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="LargeViewport">
+                            <VisualState.Setters>
+                                <Setter Target="AccountContainer.(Grid.Column)" Value="1" />
+                                <Setter Target="AccountContainer.(Grid.Row)" Value="0" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="NormalViewport">
+                            <VisualState.Setters>
+                                <Setter Target="AccountContainer.(Grid.Column)" Value="1" />
+                                <Setter Target="AccountContainer.(Grid.Row)" Value="0" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="CompactViewport">
+                            <VisualState.Setters>
+                                <Setter Target="AccountContainer.(Grid.Column)" Value="0" />
+                                <Setter Target="AccountContainer.(Grid.Row)" Value="1" />
+                                <Setter Target="SettingsGridColumnDefinition.Width" Value="*" />
+                                <Setter Target="AccountGridColumnDefinition.Width" Value="0" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="SignInStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="SignedIn">
+                            <VisualState.Setters>
+                                <Setter Target="AccountLinks.Visibility" Value="Visible" />
+                                <Setter Target="AccountTitle.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="SignedOut">
+                            <VisualState.Setters>
+                                <Setter Target="AccountLinks.Visibility" Value="Collapsed" />
+                                <Setter Target="AccountTitle.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <ContentControl x:Name="AdditionalSettingsContent" Row="0" Column="0" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+                <StackPanel x:Name="AccountContainer" Column="1" Margin="12">
+                    <StackPanel.Children>
+                        <TextBlock x:Name="AccountTitle" Style="{StaticResource ContentHeaderTextBlockStyle}" Margin="0,0,0,12">
+                            <TextBlock.Text>
+                                <CustomResource ResourceKey="IDS_SETTINGS_ACCOUNT_TITLE" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <StackPanel x:Name="AccountLinks">
+                            <StackPanel.Children>
+                                <HyperlinkButton x:Name="ViewAccountInfoURL">
+                                    <HyperlinkButton.Content>
+                                        <CustomResource ResourceKey="IDS_SETTINGS_ACCOUNT_VIEW_ACCOUNT" />
+                                    </HyperlinkButton.Content>
+                                </HyperlinkButton>
+                                <HyperlinkButton x:Name="PaymentAndBillingURL">
+                                    <HyperlinkButton.Content>
+                                        <CustomResource ResourceKey="IDS_SETTINGS_ACCOUNT_PAYMENT_AND_BILLING" />
+                                    </HyperlinkButton.Content>
+                                </HyperlinkButton>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <TextBlock x:Name="AppTitle" Style="{StaticResource ContentHeaderTextBlockStyle}" Margin="0,24,0,12">
+                            <TextBlock.Text>
+                                <CustomResource ResourceKey="IDS_SETTINGS_APP_TITLE" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <StackPanel x:Name="AppLinks">
+                            <StackPanel.Children>
+                                <HyperlinkButton x:Name="HelpURL">
+                                    <HyperlinkButton.Content>
+                                        <CustomResource ResourceKey="IDS_SETTINGS_HELP_TITLE" />
+                                    </HyperlinkButton.Content>
+                                </HyperlinkButton>
+                                <HyperlinkButton x:Name="FeedbackURL">
+                                    <HyperlinkButton.Content>
+                                        <CustomResource ResourceKey="IDS_SETTINGS_FEEDBACK_TITLE" />
+                                    </HyperlinkButton.Content>
+                                </HyperlinkButton>
+                                <HyperlinkButton x:Name="AboutButton">
+                                    <HyperlinkButton.Content>
+                                        <CustomResource ResourceKey="IDS_SETTINGS_ABOUT_TITLE" />
+                                    </HyperlinkButton.Content>
+                                </HyperlinkButton>
+                                <HyperlinkButton x:Name="WhatsNewButton" Visibility="Collapsed">
+                                    <HyperlinkButton.Content>
+                                        <CustomResource ResourceKey="IDS_SETTINGS_WHATSNEW_TITLE" />
+                                    </HyperlinkButton.Content>
+                                </HyperlinkButton>
+                                <HyperlinkButton x:Name="PerformanceButton" Content="Performance" Visibility="Collapsed" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </StackPanel.Children>
+                </StackPanel>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

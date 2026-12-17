@@ -1,0 +1,277 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Microsoft.Apps.SkypeApp.SkypeApp.Themes"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.Controls"
+    >
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="CommonColors.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    
+    <Style x:Key="PopupGridStyle" TargetType="Grid">
+        <Setter Property="BorderThickness" Value="{ThemeResource BorderThickness}"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource DefaultBorderAccentBrush}"/>
+        <Setter Property="Width" Value="Auto"/>
+        <Setter Property="Height" Value="Auto"/>
+        <Setter Property="Background" Value="{ThemeResource DefaultPrimaryBackgroundBrush}"/>
+    </Style>
+
+    <Style x:Key="PopupHeaderStyle" TargetType="Border">
+        <Setter Property="BorderThickness" Value="{ThemeResource BorderThickness}"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource BorderButtonBrush}"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+        <Setter Property="Background" Value="White"/>
+    </Style>
+
+    <Style x:Key="ButtonRowGridStyle" TargetType="Grid">
+        <Setter Property="Margin" Value="24,24,24,24"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="MinHeight" Value="36" />
+    </Style>
+
+    <!-- BodyTextBlockStyle (for CheckBox) -->
+    <Style x:Key="CheckBoxButtonStyle" TargetType="CheckBox">
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="CharacterSpacing" Value="15" />
+    </Style>
+
+    <Style x:Key="DeclineInvitePopupStyle" TargetType="ContentControl">
+        <!-- assumes DataContext == PersonResultViewModel -->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid 
+                        x:Name="popupGrid"
+                        Style="{StaticResource PopupGridStyle}"
+                        >
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="WindowsState">
+                                <VisualState x:Name="Narrow">
+                                    <VisualState.StateTriggers>
+                                        <AdaptiveTrigger MinWindowWidth="0"/>
+                                    </VisualState.StateTriggers>
+                                    <VisualState.Setters>
+                                        <Setter Target="popupGrid.Width"  Value="320" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Wide">
+                                    <VisualState.StateTriggers>
+                                        <AdaptiveTrigger MinWindowWidth="720"/>
+                                    </VisualState.StateTriggers>
+                                    <VisualState.Setters>
+                                        <Setter Target="popupGrid.Width"  Value="480" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid
+                            Margin="24,0,24,0"
+                            Grid.Row="0"
+                            >
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <TextBlock
+                                x:Uid="ContactDeclineInviteDisc"
+                                Grid.Row="0"
+                                Style="{StaticResource SubtitleTextStyle}"
+                                Margin="0,18,0,0"
+                                />
+                            <CheckBox
+                                x:Uid="ContactInviteBlockButton"
+                                Grid.Row="1"
+                                Margin="0,8,0,0"
+                                IsChecked="{Binding Block, Mode=TwoWay}"
+                                Style="{StaticResource CheckBoxButtonStyle}"
+                                AutomationProperties.AutomationId="MarkBlocked"
+                                />
+                            <CheckBox
+                                x:Uid="ContactInviteSpamButton"
+                                Grid.Row="2"
+                                Margin="0,12,0,0"
+                                IsChecked="{Binding Spam, Mode=TwoWay}"
+                                Style="{StaticResource CheckBoxButtonStyle}"
+                                AutomationProperties.AutomationId="MarkSpam"
+                                />
+                        </Grid>
+
+                        <Grid
+                            Grid.Row="3"
+                            Style="{StaticResource ButtonRowGridStyle}"
+                            >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50*"/>
+                                <ColumnDefinition Width="50*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button
+                                x:Uid="ContactInviteDeclineButton"
+                                Margin="0,0,2,0"
+                                Grid.Column="0"
+                                Command="{Binding DeclineInvite}"
+                                Style="{StaticResource DialogButtonStyle}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                VerticalAlignment="Stretch"
+                                AutomationProperties.AutomationId="DeclineInvite"
+                                />
+                            <Button
+                                x:Uid="ContactInviteCancelButton"
+                                Margin="2,0,0,0"
+                                Grid.Column="1"
+                                Command="{Binding CancelInvite}"
+                                Style="{StaticResource DialogButtonStyle}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                VerticalAlignment="Stretch"
+                                AutomationProperties.AutomationId="CancelDecline"
+                                />
+                        </Grid>
+
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SendInvitePopupStyle" TargetType="ContentControl">
+        <!-- assumes DataContext == PersonResultViewModel -->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid 
+                        x:Name="popupGrid"
+                        Style="{StaticResource PopupGridStyle}"
+                        >
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="WindowsState">
+                                <VisualState x:Name="Narrow">
+                                    <VisualState.StateTriggers>
+                                        <AdaptiveTrigger MinWindowWidth="0"/>
+                                    </VisualState.StateTriggers>
+                                    <VisualState.Setters>
+                                        <Setter Target="popupGrid.Width"  Value="320" />
+                                        <Setter Target="popupGrid.Height"  Value="360" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Wide">
+                                    <VisualState.StateTriggers>
+                                        <AdaptiveTrigger MinWindowWidth="720"/>
+                                    </VisualState.StateTriggers>
+                                    <VisualState.Setters>
+                                        <Setter Target="popupGrid.Width"  Value="480" />
+                                        <Setter Target="popupGrid.Height"  Value="360" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock
+                                x:Uid="ContactSendInviteDisc"
+                                AutomationProperties.AutomationId="ContactSendInviteDisc"
+                                Grid.Row="0"
+                                Style="{StaticResource SubtitleTextStyle}"
+                                Foreground="{StaticResource DefaultTextPrimaryBrush}"
+                                Margin="24,18,23,24"
+                                />
+
+                        <Grid
+                            Grid.Row="1"
+                            Margin="24,0,24,0"
+                            >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <controls:PersonPicture
+                                Grid.Column="0"
+                                Width="48"
+                                Height="48"
+                                Margin="0"
+                                VerticalAlignment="Top"
+                                PersonDisplayName="{Binding DisplayName}"
+                                PersonImage="{Binding Avatar.Image}"
+                                />
+                        
+                            <TextBlock
+                                Grid.Column="1"
+                                Text="{Binding InviteDesc}"
+                                Style="{StaticResource BodyTextStyle}"
+                                Margin="12,0,0,0"
+                                />
+                        
+                        </Grid>
+
+                        <TextBox
+                            Grid.Row="2"
+                            Style="{StaticResource FirstPartyAppTextEntry}"
+                            Margin="24,24,24,0"
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch"
+                            Foreground="{StaticResource DefaultTextPrimaryBrush}"
+                            Text="{Binding InviteMessage, Mode=TwoWay}"
+                            TextWrapping="Wrap"
+                            InputScope="Text"
+                            AutomationProperties.AutomationId="InviteTextInput"
+                            AutomationProperties.Name="{Binding DefaultMessage}"
+                            />
+
+                        <Grid
+                            Grid.Row="3"
+                            Style="{StaticResource ButtonRowGridStyle}"
+                            >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50*"/>
+                                <ColumnDefinition Width="50*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button
+                                Grid.Column="0"
+                                x:Uid="ContactInviteSendButton"
+                                Margin="0,0,2,0"
+                                Command="{Binding SendMessageInvite}"
+                                Style="{StaticResource DialogButtonStyle}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                AutomationProperties.AutomationId="SendInvite"
+                                />
+                            <Button
+                                Grid.Column="1"
+                                x:Uid="ContactInviteCancelButton"
+                                Margin="2,0,0,0"
+                                Command="{Binding CancelInvite}"
+                                Style="{StaticResource DialogButtonStyle}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                AutomationProperties.AutomationId="CancelInvite"
+                                />
+                        </Grid>
+
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

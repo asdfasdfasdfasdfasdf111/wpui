@@ -1,0 +1,57 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.Video.Controls.PostrollControl">
+    <UserControl.Content>
+        <Grid x:Name="Postroll" Width="NaN" VerticalAlignment="Center" Background="{ThemeResource ColorBlack}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.Children>
+                <StackPanel x:Name="ArtworkContainer" Margin="12,0">
+                    <StackPanel.Children>
+                        <controls:LibraryItemImageLoadControl x:Name="ImageControl" Width="{StaticResource PostrollPreviewImageHeight}" Height="{StaticResource PostrollPreviewImageHeight}" Stretch="Uniform" Background="{ThemeResource ColorBlack}" />
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel Column="1">
+                    <StackPanel.Children>
+                        <TextBlock x:Name="NextVideoPrompt" Foreground="{ThemeResource ColorWhite}" Style="{StaticResource BodyTextBlockStyle}" Margin="0,12,0,0" />
+                        <TextBlock x:Name="VideoName" Foreground="{ThemeResource ColorWhite}" Style="{StaticResource SubheaderTextBlockStyle}" />
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel.Children>
+                                <controls:CommandButton x:Name="NextVideoButton" Style="{StaticResource PostrollCommandButtonStyle}" Margin="0,0,12,0" FontSize="14">
+                                    <controls:CommandButton.Name>
+                                        <CustomResource ResourceKey="IDS_VIDEO_TH_POSTROLL_WATCH_NOW" />
+                                    </controls:CommandButton.Name>
+                                    <controls:CommandButton.Content>
+                                        <CustomResource ResourceKey="IDS_VIDEO_TH_POSTROLL_WATCH_NOW" />
+                                    </controls:CommandButton.Content>
+                                </controls:CommandButton>
+                                <controls:CommandButton x:Name="PurchaseEpisodeButton" Style="{StaticResource PostrollCommandButtonStyle}" Margin="0,0,12,0" FontSize="14">
+                                    <controls:CommandButton.Name>
+                                        <CustomResource ResourceKey="IDS_VIDEO_TH_POSTROLL_BUY_EPISODE" />
+                                    </controls:CommandButton.Name>
+                                    <controls:CommandButton.Content>
+                                        <CustomResource ResourceKey="IDS_VIDEO_TH_POSTROLL_BUY_EPISODE" />
+                                    </controls:CommandButton.Content>
+                                </controls:CommandButton>
+                                <controls:CommandButton x:Name="BackButton" Style="{StaticResource PostrollCommandButtonStyle}" FontSize="14">
+                                    <controls:CommandButton.Name>
+                                        <CustomResource ResourceKey="IDS_VIDEO_TH_POSTROLL_EPISODES" />
+                                    </controls:CommandButton.Name>
+                                    <controls:CommandButton.Content>
+                                        <CustomResource ResourceKey="IDS_VIDEO_TH_POSTROLL_EPISODES" />
+                                    </controls:CommandButton.Content>
+                                </controls:CommandButton>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </StackPanel.Children>
+                </StackPanel>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

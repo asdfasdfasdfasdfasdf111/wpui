@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>test</title>
+
+    <!-- WinJS references -->
+    <script src="../Microsoft.WinJS.4.0/js/WinJS.js"></script>
+
+    <!-- bridge references -->
+    <script src="../js/bridge.js"></script>
+
+    <!-- test page references -->
+    <link href="../css/test.css" rel="stylesheet" />
+    <script src="../js/events.js"></script>
+    <script src="../js/core.js"></script>
+    <script src="../js/uiHelpers.js"></script>
+    <script src="../js/test.js"></script>
+    <script src="../js/oemRegistrationInfo.js"></script>
+</head>
+<body>
+    <div class="test fragment">
+        <header class="page-header" aria-label="Header content" role="banner">
+            <h1 class="titlearea win-type-ellipsis">
+                <span class="pagetitle">CloudExperienceHost Test</span>
+            </h1>
+        </header>
+        <br />
+        <section class="page-section" aria-label="Main content" role="main">
+            <div id="_receivedEvents"></div>
+            <div>
+                <button id="_testRetailInfoSetterBtn">Set RetailInfo property</button>
+                <b id="_getRetailInfoSetterResult"></b>
+            </div>
+            <div>
+                User name: <input type="text" id="_createMSAUserName" /> <br/>
+                Password: <input type="password" id="_createMSAPassword" />
+                <button id="_testCreateMSABtn">Create MSA</button>
+                <b id="_createMSAResult"></b>
+            </div>
+            <div>
+                Local Password: <input type="password" id="_connectMSALocalPassword" />
+                <button id="_testConnectMSABtn">Connect MSA</button>
+                <b id="_connectMSAResult"></b>
+            </div>
+            <div>
+                <button id="_testGetContextBtn">Get Context</button>
+                <b id="_getContextResult"></b>
+            </div>
+            <div><button id="_fireTestEventBtn">Fire event</button></div>
+            <div><button id="_invokeASyncMethodBtn">Invoke async method</button>
+                <b id="_asyncMethodResult"></b>
+            </div>
+            <div>
+                <button id="_invokeSyncMethodBtn">Invoke sync method</button>
+                <b id="_syncMethodResult"></b>
+            </div>
+            <div>
+                <button id="_createNgcBtn">Create NGC</button>
+                <b id="_createNgcResult"></b>
+            </div>
+            <div>
+                <button id="_resetNgcBtn">Reset NGC</button>
+                <b id="_resetNgcResult"></b>
+            </div>
+            <div>
+                <button id="_testGetUserColorPreferenceBtn">GetUserColorPreference</button>
+                <b id="_userColorPreferenceResult"></b>
+            </div>
+            <div>
+                <button id="_testGetIdentityProvidersBtn">GetIdentityProviders</button>
+                <b id="_identityProvidersResult"></b>
+            </div>
+            <div>
+                <button id="_invokeErrorMethodBtn">Invoke a method to throw error</button>
+                <b id="_errorMethodResult"></b>
+            </div>
+            <div>
+                <button id="_testSharableDataBtn">Test sharable data</button>
+                <b id="_sharableDataMethodResult"></b>
+            </div>
+            <div>
+                <button id="_testSessionStateBtn">Test Session State</button>
+                <b id="_sessionStateResult"></b>
+            </div>
+            <div>
+                <button id="_testSessionStateForAppBtn">Test App Session State</button>
+                <b id="_sessionStateForAppResult"></b>
+            </div>
+            <div>
+                <button id="_testNavigateBtn">Navigate</button>
+                <input type="text" id="_navigateURL" value="http://www.bing.com" />
+                <div>
+                    <input type="checkbox" id="_navigateAppendData" />Append Data:
+                    <div>
+                        Key: <input type="text" id="_navigateKey" value="testKey" /><br />
+                        Value: <input type="text" id="_navigateValue" value="testValue" />
+                    </div>
+                </div>
+            </div>
+            <div>
+                <button id="_testShouldShowInputSwitchBtn">Should show input switch button</button>
+                <b id="_shouldShowInputSwitchResult"></b>
+            </div>
+            <div>
+                <button id="_testShowInputSwitchFlyoutBtn">Show input switch flyout</button>
+                <b id="_showInputSwitchFlyoutResult"></b>
+            </div>
+            <div>
+                <button id="_testSetOneDriveOptinBtn">Set OneDrive Optin</button>
+                <b id="_setOneDriveOptinResult"></b>
+            </div>
+            <div>
+                <button id="_testGetOneDriveOptinBtn">Get OneDrive Optin</button>
+                <b id="_getOneDriveOptinResult"></b>
+            </div>
+            <div>
+                <button id="_testCreateLocalAccountBtn">Create Local account</button>
+                <b id="_createLocalAccountResult"></b>
+            </div>
+            <div>
+                <button id="_testShowEoAControlBtn">Show Ease of Access Control</button>
+            </div>
+            <div>
+                <button id="_testAuthenticateBtn">Authenticate as current user</button>
+                <b id="_authenticateResult"></b>
+            </div>
+            <div>
+                <button id="_testBackBtn">go Back</button>
+            </div>
+            <div>
+                <button id="_testLoadLocalAccountBtn">Load LocalAccount</button>
+            </div>
+            <div>
+                <button id="_testDoneSuccessBtn">Done (Success)</button>
+            </div>
+            <div>
+                <button id="_testDoneCancelBtn">Done (Cancel)</button>
+            </div>
+            <div>
+                <button id="_testCrashBtn">Crash</button>
+            </div>
+            <div>
+                <button id="_testTelemetryBtn">Telemetry - Get ID</button>
+                <button id="_testTelemetry1Btn">Telemetry - Log Event (name)</button>
+                <button id="_testTelemetry2Btn">Telemetry - Log Event (name, value)</button>
+                <button id="_testTelemetry3Btn">Telemetry - Log Event (name, value, extra)</button>
+                <b id="_testTelemetryResult"></b>
+            </div>
+            <div>
+                Target URL: <input type="url" id="_postTicketTarget" value="https://account.live.com/" />
+                Policy: <input type="url" id="_postTicketPolicy" value="mbi_ssl" />
+                <button id="_testGetMSATicketBtn">Post Ticket</button>
+                <button id="_testGetMSADeviceTicketBtn">Post Device Ticket</button>
+            </div>
+            <div>
+                <button id="_testGeographicRegionBtn">Get Geographic Regions</button>
+                <b id="_getGeographicRegionResult"></b>
+            </div>
+            <div>
+                <button id="_testGetOEMRegistrationBtn">Get OEM regisration</button>
+                <b id="_getOEMRegistrationResult"></b>
+            </div>
+            <div>
+                Input: <input type="text" id="_oemRegistrationInfo" /> <br />
+                <button id="_testSaveOEMRegistration">Save OEM registration</button>
+                <b id="_saveOEMRegistrationResult"></b>
+            </div>
+            <div>
+                Input: <input type="text" id="_linkFilePath" /> <br />
+                <button id="_getLinkContentBtn">Get link file content</button>
+                <div id="_linkContentFlyout" data-win-control="WinJS.UI.Flyout" style="height:100%;" aria-label="{Flyout control}">
+                    <iframe id="_getLinkContentResult" style="width:100%; height:100%;" sandbox="allow-same-origin"></iframe>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

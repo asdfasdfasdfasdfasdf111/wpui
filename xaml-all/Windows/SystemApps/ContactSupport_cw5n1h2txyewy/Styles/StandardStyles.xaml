@@ -1,0 +1,180 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <String x:Key="ProgressBarIndeterminateForegroundThemeBrush" Value="​#FF0078D7" />
+            <SolidColorBrush x:Key="ErrorButtonBackgroundThemeBrush" Color="#FF0078D7" />
+            <SolidColorBrush x:Key="ButtonPointerOverForegroundThemeBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="TitleBarButtonPressedBackgroundThemeBrush" Color="#FF3393DF" />
+            <SolidColorBrush x:Key="TopicTitleTextForegroundThemeBrush" Color="#FF0078D7" />
+            <SolidColorBrush x:Key="TitleBarButtonHoverBackgroundThemeBrush" Color="#FF1A86DB" />
+            <SolidColorBrush x:Key="HyperlinkTextForegroundThemeBrush" Color="#FF0078D7" />
+            <SolidColorBrush x:Key="TopicDetailsTextForegroundThemeBrush" Color="#FF767676" />
+            <SolidColorBrush x:Key="ErrorButtonForegroundThemeBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="ButtonPointerOverBackgroundThemeBrush" Color="#FF0078D7" />
+            <SolidColorBrush x:Key="TitleTextForegroundThemeBrush" Color="#FF000000" />
+            <SolidColorBrush x:Key="SubtitleTextForegroundThemeBrush" Color="#FF767676" />
+            <SolidColorBrush x:Key="PageBackgroundThemeBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="GridBackgroundThemeBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="TitleBarForegroundThemeBrush" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="TitleBarBackgroundThemeBrush" Color="#FF0078D7" />
+            <SolidColorBrush x:Key="TitleBarInactiveForegroundThemeBrush" Color="#FF66AEE7" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="GridBackgroundThemeBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="ErrorButtonBackgroundThemeBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="TopicTitleTextForegroundThemeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="HyperlinkTextForegroundThemeBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="TopicDetailsTextForegroundThemeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="ErrorButtonForegroundThemeBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="PageBackgroundThemeBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="TitleTextForegroundThemeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="SubtitleTextForegroundThemeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <Style x:Key="PageStyle" TargetType="Page">
+        <Setter Property="Background" Value="{ThemeResource PageBackgroundThemeBrush}" />
+    </Style>
+    <Style x:Key="MainPageGridStyle" TargetType="Grid">
+        <Setter Property="Background" Value="{ThemeResource GridBackgroundThemeBrush}" />
+    </Style>
+    <Style x:Key="WebViewStyle" TargetType="WebView">
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style x:Key="TopicTitleTextStyle" TargetType="TextBlock">
+        <Setter Property="TextAlignment" Value="Justify" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="FontFamily" Value="Segoe UI Regular" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Foreground" Value="{ThemeResource TopicTitleTextForegroundThemeBrush}" />
+        <Setter Property="Margin" Value="12" />
+        <Setter Property="TextLineBounds" Value="Tight" />
+    </Style>
+    <Style x:Key="ProgressBarStyle" TargetType="ProgressBar">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Margin" Value="12,0" />
+    </Style>
+    <Style x:Key="TopicsStackPanelStyle" TargetType="StackPanel">
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Orientation" Value="Vertical" />
+    </Style>
+    <Style x:Key="LoadingScreenGridStyle" TargetType="Grid">
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Background" Value="{ThemeResource PageBackgroundThemeBrush}" />
+    </Style>
+    <Style x:Key="SubtitleTextStyle" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="FontFamily" Value="Segoe UI Regular" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Foreground" Value="{ThemeResource SubtitleTextForegroundThemeBrush}" />
+        <Setter Property="Margin" Value="12,0,12,12" />
+    </Style>
+    <Style x:Key="RetryButtonStyle" TargetType="Button">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="Background" Value="{ThemeResource ErrorButtonBackgroundThemeBrush}" />
+        <Setter Property="FontFamily" Value="Segoe UI Regular" />
+        <Setter Property="Foreground" Value="{ThemeResource ErrorButtonForegroundThemeBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Margin" Value="12" />
+        <Setter Property="Width" Value="146" />
+        <Setter Property="Height" Value="32" />
+    </Style>
+    <Style x:Key="ScrollViewerStyle" TargetType="ScrollViewer">
+        <Setter Property="VerticalScrollBarVisibility" Value="Hidden" />
+    </Style>
+    <Style x:Key="TitleTextStyle" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="FontFamily" Value="Segoe UI Regular" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="Foreground" Value="{ThemeResource TitleTextForegroundThemeBrush}" />
+        <Setter Property="Margin" Value="12,24,12,12" />
+    </Style>
+    <Style x:Key="TopicDetailsTextStyle" TargetType="TextBlock">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="FontFamily" Value="Segoe UI Regular" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Foreground" Value="{ThemeResource TopicDetailsTextForegroundThemeBrush}" />
+        <Setter Property="Margin" Value="12,0,12,12" />
+    </Style>
+    <Style x:Key="ControlButtonStyle" TargetType="Button">
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="Background" Value="#FF0078D7" />
+        <Setter Property="FontFamily" Value="Segoe UI Regular" />
+        <Setter Property="Foreground" Value="#FFFFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Margin" Value="12,0,0,0" />
+        <Setter Property="Height" Value="32" />
+    </Style>
+    <Style x:Key="ComboBoxStyle" TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="Segoe UI Regular" />
+        <Setter Property="Margin" Value="12,0,0,12" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Height" Value="32" />
+    </Style>
+    <Style x:Key="ControlButtonStackPanelStyle" TargetType="StackPanel">
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Orientation" Value="Horizontal" />
+    </Style>
+    <Style x:Key="TestPageTextBoxStyle" TargetType="TextBox">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#FF000000" />
+        <Setter Property="FontFamily" Value="Segoe UI Regular" />
+        <Setter Property="Foreground" Value="#FF000000" />
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="12,0,12,12" />
+    </Style>
+    <Style x:Key="TestPageTextBlockStyle" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="FontFamily" Value="Segoe UI Regular" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Foreground" Value="#FF767676" />
+        <Setter Property="Margin" Value="12,0,0,12" />
+    </Style>
+    <Style x:Key="TestPageEditTextBoxStyle" TargetType="TextBox">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#FF000000" />
+        <Setter Property="FontFamily" Value="Segoe UI Regular" />
+        <Setter Property="Foreground" Value="#FF000000" />
+        <Setter Property="IsReadOnly" Value="False" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="12,0,12,12" />
+    </Style>
+    <Style x:Key="TestPageSliderStyle" TargetType="Slider">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#FF000000" />
+        <Setter Property="FontFamily" Value="Segoe UI Regular" />
+        <Setter Property="Foreground" Value="#FF000000" />
+        <Setter Property="Margin" Value="12,0,12,12" />
+        <Setter Property="Background" Value="#FF0078D7" />
+    </Style>
+    <Style x:Key="TestPageColorPreviewRectStyle" TargetType="Rectangle">
+        <Setter Property="Width" Value="35" />
+        <Setter Property="Height" Value="20" />
+        <Setter Property="Margin" Value="5,0" />
+    </Style>
+    <Style x:Key="TestPageColorPreviewTextStyle" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#FF000000" />
+        <Setter Property="Margin" Value="10,0,0,0" />
+    </Style>
+</ResourceDictionary>

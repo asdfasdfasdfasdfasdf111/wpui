@@ -1,0 +1,179 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:commonControls="using:MS.Entertainment.Common.Controls" x:Class="MS.Entertainment.Controls.MeControl">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="UserPlaceholderBackgroundBrush" Color="{StaticResource SystemChromeHighColor}" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="UserPlaceholderBackgroundBrush" Color="{StaticResource SystemChromeHighColor}" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="UserPlaceholderBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Button x:Name="ButtonRoot" Style="{StaticResource ListButtonStyle}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+            <Button.VisualStateGroups>
+                <VisualStateGroup x:Name="SigninStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="SignedOut">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="UserPlaceholderIconContainer" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="UserPlaceholderIcon" TargetProperty="Glyph">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="UserPlaceholderIconBackground" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="UserPlaceholderIcon" TargetProperty="Foreground">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource TertiaryForegroundThemeBrush}" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="SigningIn">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimation
+                                            Duration="0:0:1"
+                                            From="0"
+                                            RepeatBehavior="Forever"
+                                            TargetName="SigningInIcon"
+                                            TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                            To="360" />
+                                        <ObjectAnimationUsingKeyFrames TargetName="SigningInIcon" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="SignedIn">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="UserIcon" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="SignedInNoPicture">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="UserPlaceholderIconContainer" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="UserPlaceholderIcon" TargetProperty="Glyph">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="UserPlaceholderIconBackground" TargetProperty="Fill">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource UserPlaceholderBackgroundBrush}" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="UserPlaceholderIcon" TargetProperty="Foreground">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource TertiaryForegroundThemeBrush}" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="SignInError">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="ErrorIcon" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="SignInBlocked">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="ErrorIcon" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Button.VisualStateGroups>
+            <Button.Content>
+                <Grid x:Name="MainGrid" Height="48" HorizontalAlignment="Left">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="48" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <Ellipse x:Name="UserIcon"
+                            Width="20"
+                            Height="20"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Visibility="Collapsed" />
+                        <Grid x:Name="UserPlaceholderIconContainer" Visibility="Collapsed">
+                            <Grid.Children>
+                                <Ellipse x:Name="UserPlaceholderIconBackground" Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <FontIcon x:Name="UserPlaceholderIcon" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Glyph="" />
+                            </Grid.Children>
+                        </Grid>
+                        <commonControls:MvrFontIcon x:Name="ErrorIcon"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            GlyphName="Error"
+                            Visibility="Collapsed" />
+                        <Border x:Name="SigningInIcon" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" Visibility="Collapsed">
+                            <Border.RenderTransform>
+                                <RotateTransform />
+                            </Border.RenderTransform>
+                            <Border.Child>
+                                <commonControls:MvrFontIcon FontSize="16" GlyphName="Sync" />
+                            </Border.Child>
+                        </Border>
+                        <TextBlock x:Name="StateDisplay" Style="{StaticResource BodyTextBlockStyle}" Column="2" VerticalAlignment="Center" TextTrimming="Clip" />
+                    </Grid.Children>
+                </Grid>
+            </Button.Content>
+        </Button>
+    </UserControl.Content>
+</UserControl>

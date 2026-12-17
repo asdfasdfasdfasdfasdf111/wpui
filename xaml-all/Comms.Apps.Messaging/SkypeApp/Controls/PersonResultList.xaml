@@ -1,0 +1,794 @@
+﻿<UserControl
+    x:Class="Microsoft.Apps.SkypeApp.View.Controls.PersonResultList"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.Controls"
+    xmlns:converters="using:Microsoft.Apps.SkypeApp.Converters"
+    xmlns:skypeViewModel="using:SkypeViewModel"
+    d:DesignHeight="300"
+    d:DesignWidth="400"
+    mc:Ignorable="d"
+    >
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            
+            <skypeViewModel:ViewModelLocator x:Key="Locator"/>
+
+            <Style TargetType="GridViewItem" x:Key="personResultItemContainer">
+                <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+                <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+                <Setter Property="TabNavigation" Value="Local"/>
+                <Setter Property="IsHoldingEnabled" Value="True"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="MinWidth" Value="{ThemeResource ListViewItemMinWidth}"/>
+                <Setter Property="MinHeight" Value="{ThemeResource ListViewItemMinHeight}"/>
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="GridViewItem">
+                            <Grid
+                                x:Name="ContentBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                >
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal">
+                                            <Storyboard>
+                                                <PointerUpThemeAnimation Storyboard.TargetName="ContentPresenter" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="PointerOver">
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="BorderBackground"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    Duration="0"
+                                                    To="1"
+                                                    />
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderBackground" Storyboard.TargetProperty="Fill">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightListLowBrush}" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <PointerUpThemeAnimation Storyboard.TargetName="ContentPresenter" />
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="FocusVisualBlack" Storyboard.TargetProperty="Stroke">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="BorderBackground"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    Duration="0"
+                                                    To="1"
+                                                    />
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderBackground" Storyboard.TargetProperty="Fill">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightListMediumBrush}" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <PointerDownThemeAnimation TargetName="ContentPresenter" />
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="FocusVisualBlack" Storyboard.TargetProperty="Stroke">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Selected">
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="MultiSelectCheck"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    Duration="0:0:0"
+                                                    To="1"
+                                                    />
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="BorderBackground"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    Duration="0"
+                                                    To="1"
+                                                    />
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderBackground" Storyboard.TargetProperty="Fill">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightListAccentLowBrush}" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <PointerUpThemeAnimation Storyboard.TargetName="ContentPresenter" />
+                                                
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="FocusVisualBlack" Storyboard.TargetProperty="Stroke">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                </ObjectAnimationUsingKeyFrames>
+
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="PointerOverSelected">
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="MultiSelectCheck"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    Duration="0:0:0"
+                                                    To="1"
+                                                    />
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="BorderBackground"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    Duration="0"
+                                                    To="1"
+                                                    />
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderBackground" Storyboard.TargetProperty="Fill">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightListAccentMediumBrush}" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <PointerUpThemeAnimation Storyboard.TargetName="ContentPresenter" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="PressedSelected">
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="MultiSelectCheck"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    Duration="0:0:0"
+                                                    To="1"
+                                                    />
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="BorderBackground"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    Duration="0"
+                                                    To="1"
+                                                    />
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderBackground" Storyboard.TargetProperty="Fill">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightListAccentHighBrush}" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter" Storyboard.TargetProperty="Foreground">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <PointerDownThemeAnimation TargetName="ContentPresenter" />
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="DisabledStates">
+                                        <VisualState x:Name="Enabled"/>
+                                        <VisualState x:Name="Disabled">
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="ContentBorder"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    Duration="0"
+                                                    To="{ThemeResource ListViewItemDisabledThemeOpacity}"
+                                                    />
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="FocusStates">
+                                        <VisualState x:Name="Unfocused"/>
+                                        <VisualState x:Name="Focused">
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="FocusVisualWhite"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         Duration="0"
+                                                         To="1"/>
+                                                <DoubleAnimation Storyboard.TargetName="FocusVisualBlack"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         Duration="0"
+                                                         To="1"/>
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+
+                                    <VisualStateGroup x:Name="MultiSelectStates">
+                                        <VisualState x:Name="MultiSelectDisabled">
+                                            <Storyboard>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MultiSelectCheckBoxTransform" Storyboard.TargetProperty="X">
+                                                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0"/>
+                                                    <SplineDoubleKeyFrame KeyTime="0:0:0.333" Value="-32" KeySpline="0.1,0.9,0.2,1"/>
+                                                </DoubleAnimationUsingKeyFrames>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MultiSelectClipTransform" Storyboard.TargetProperty="X">
+                                                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0"/>
+                                                    <SplineDoubleKeyFrame KeyTime="0:0:0.333" Value="32" KeySpline="0.1,0.9,0.2,1"/>
+                                                </DoubleAnimationUsingKeyFrames>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenterTranslateTransform" Storyboard.TargetProperty="X">
+                                                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="32"/>
+                                                    <SplineDoubleKeyFrame KeyTime="0:0:0.333" Value="0" KeySpline="0.1,0.9,0.2,1"/>
+                                                </DoubleAnimationUsingKeyFrames>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="MultiSelectSquare" Storyboard.TargetProperty="Visibility">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                    <DiscreteObjectKeyFrame KeyTime="0:0:0.333" Value="Collapsed" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="MultiSelectEnabled">
+                                            <Storyboard>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MultiSelectCheckBoxTransform" Storyboard.TargetProperty="X">
+                                                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="-32"/>
+                                                    <SplineDoubleKeyFrame KeyTime="0:0:0.333" Value="0" KeySpline="0.1,0.9,0.2,1"/>
+                                                </DoubleAnimationUsingKeyFrames>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MultiSelectClipTransform" Storyboard.TargetProperty="X">
+                                                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="32"/>
+                                                    <SplineDoubleKeyFrame KeyTime="0:0:0.333" Value="0" KeySpline="0.1,0.9,0.2,1"/>
+                                                </DoubleAnimationUsingKeyFrames>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenterTranslateTransform" Storyboard.TargetProperty="X">
+                                                    <EasingDoubleKeyFrame KeyTime="0:0:0" Value="-32"/>
+                                                    <SplineDoubleKeyFrame KeyTime="0:0:0.333" Value="0" KeySpline="0.1,0.9,0.2,1"/>
+                                                </DoubleAnimationUsingKeyFrames>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="MultiSelectSquare" Storyboard.TargetProperty="Visibility">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="MultiSelectCheck" Storyboard.TargetProperty="Visibility">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenterGrid" Storyboard.TargetProperty="Margin">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="32,0,0,0" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="DataVirtualizationStates">
+                                        <VisualState x:Name="DataAvailable"/>
+                                        <VisualState x:Name="DataPlaceholder">
+                                            <Storyboard>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PlaceholderTextBlock" Storyboard.TargetProperty="Visibility">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PlaceholderRect" Storyboard.TargetProperty="Visibility">
+                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="ReorderHintStates">
+                                        <VisualState x:Name="NoReorderHint"/>
+                                        <VisualState x:Name="BottomReorderHint">
+                                            <Storyboard>
+                                                <DragOverThemeAnimation TargetName="ContentBorder" ToOffset="{ThemeResource ListViewItemReorderHintThemeOffset}" Direction="Bottom" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="TopReorderHint">
+                                            <Storyboard>
+                                                <DragOverThemeAnimation TargetName="ContentBorder" ToOffset="{ThemeResource ListViewItemReorderHintThemeOffset}" Direction="Top" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="RightReorderHint">
+                                            <Storyboard>
+                                                <DragOverThemeAnimation TargetName="ContentBorder" ToOffset="{ThemeResource ListViewItemReorderHintThemeOffset}" Direction="Right" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="LeftReorderHint">
+                                            <Storyboard>
+                                                <DragOverThemeAnimation TargetName="ContentBorder" ToOffset="{ThemeResource ListViewItemReorderHintThemeOffset}" Direction="Left" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualStateGroup.Transitions>
+                                            <VisualTransition To="NoReorderHint" GeneratedDuration="0:0:0.2"/>
+                                        </VisualStateGroup.Transitions>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="DragStates">
+                                        <VisualState x:Name="NotDragging" />
+                                        <VisualState x:Name="Dragging">
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="ContentBorder"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    Duration="0"
+                                                    To="{ThemeResource ListViewItemDragThemeOpacity}"
+                                                    />
+                                                <DragItemThemeAnimation TargetName="ContentBorder" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="DraggingTarget">
+                                            <Storyboard>
+                                                <DropTargetItemThemeAnimation TargetName="ContentBorder" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="MultipleDraggingPrimary">
+                                            <Storyboard>
+                                                <!-- These two Opacity animations are required - the FadeInThemeAnimations
+                                           on the same elements animate an internal Opacity. -->
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="MultiArrangeOverlayBackground"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    Duration="0"
+                                                    To="1"
+                                                    />
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="MultiArrangeOverlayText"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    Duration="0"
+                                                    To="1"
+                                                    />
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="ContentBorder"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    Duration="0"
+                                                    To="{ThemeResource ListViewItemDragThemeOpacity}"
+                                                    />
+                                                <FadeInThemeAnimation TargetName="MultiArrangeOverlayBackground" />
+                                                <FadeInThemeAnimation TargetName="MultiArrangeOverlayText" />
+                                                <DragItemThemeAnimation TargetName="ContentBorder" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="MultipleDraggingSecondary">
+                                            <Storyboard>
+                                                <FadeOutThemeAnimation TargetName="ContentBorder" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="DraggedPlaceholder">
+                                            <Storyboard>
+                                                <FadeOutThemeAnimation TargetName="ContentBorder" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualStateGroup.Transitions>
+                                            <VisualTransition To="NotDragging" GeneratedDuration="0:0:0.2"/>
+                                        </VisualStateGroup.Transitions>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Rectangle
+                                    x:Name="BorderBackground"
+                                    IsHitTestVisible="False"
+                                    Fill="{ThemeResource SystemControlHighlightListAccentLowBrush}"
+                                    Opacity="0"
+                                    Control.IsTemplateFocusTarget="True"
+                                    />
+                                <Grid
+                                    x:Name="ContentPresenterGrid"
+                                    Background="Transparent"
+                                    Margin="0"
+                                    >
+                                    <Grid.RenderTransform>
+                                        <TranslateTransform x:Name="ContentPresenterTranslateTransform"/>
+                                    </Grid.RenderTransform>
+                                    <ContentPresenter
+                                        x:Name="ContentPresenter"
+                                        ContentTransitions="{TemplateBinding ContentTransitions}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                        Content="{TemplateBinding Content}"
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        Margin="{TemplateBinding Padding}"
+                                        />
+                                </Grid>
+                                <!-- The 'Xg' text simulates the amount of space one line of text will occupy.
+                            In the DataPlaceholder state, the Content is not loaded yet so we
+                            approximate the size of the item using placeholder text. -->
+                                <TextBlock
+                                    x:Name="PlaceholderTextBlock"
+                                    Opacity="0"
+                                    Text="Xg"
+                                    Foreground="{x:Null}"
+                                    Margin="{TemplateBinding Padding}"
+                                    IsHitTestVisible="False"
+                                    AutomationProperties.AccessibilityView="Raw"
+                                    />
+                                <Rectangle
+                                    x:Name="PlaceholderRect"
+                                    Visibility="Collapsed"
+                                    Fill="{ThemeResource ListViewItemPlaceholderBackgroundThemeBrush}"
+                                    />
+                                <Rectangle
+                                    x:Name="MultiArrangeOverlayBackground"
+                                    IsHitTestVisible="False"
+                                    Opacity="0"
+                                    Fill="{ThemeResource ListViewItemDragBackgroundThemeBrush}"
+                                    Grid.ColumnSpan="2"
+                                    />
+                                <Border
+                                    x:Name="MultiSelectSquare"
+                                    BorderBrush="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
+                                    BorderThickness="2"
+                                    Width="20"
+                                    Height="20"
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left"
+                                    Visibility="Collapsed"
+                                    >
+                                    <Border.Clip>
+                                        <RectangleGeometry Rect="0,0,20,20">
+                                            <RectangleGeometry.Transform>
+                                                <TranslateTransform x:Name="MultiSelectClipTransform"/>
+                                            </RectangleGeometry.Transform>
+                                        </RectangleGeometry>
+                                    </Border.Clip>
+                                    <Border.RenderTransform>
+                                        <TranslateTransform x:Name="MultiSelectCheckBoxTransform"/>
+                                    </Border.RenderTransform>
+                                    <FontIcon
+                                        x:Name="MultiSelectCheck"
+                                        FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                        Glyph="&#xE73E;"
+                                        FontSize="16"
+                                        Foreground="{ThemeResource SystemControlForegroundBaseMediumHighBrush}"
+                                        Visibility="Collapsed"
+                                        Opacity="0"
+                                        />
+                                </Border>
+                                
+                                <Rectangle x:Name="FocusVisualWhite"
+                                    IsHitTestVisible="False"
+                                    Stroke="{ThemeResource SystemControlForegroundAltHighBrush}"
+                                    StrokeEndLineCap="Square"
+                                    StrokeDashArray="1.0, 1.0"
+                                    StrokeDashOffset="1.5"
+                                    StrokeThickness="1"
+                                    Opacity="0"/>
+                                <Rectangle x:Name="FocusVisualBlack"
+                                    IsHitTestVisible="False"
+                                    Stroke="{ThemeResource SystemControlForegroundBaseHighBrush}"
+                                    StrokeEndLineCap="Square"
+                                    StrokeDashArray="1.0, 1.0"
+                                    StrokeDashOffset="0.5"
+                                    StrokeThickness="1"
+                                    Opacity="0"/>
+
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Thickness x:Key="desktopGridMargin">12,0,12,0</Thickness>
+            <Thickness x:Key="phoneGridMargin">0,0,0,0</Thickness>
+
+            <converters:KeyValueConverter x:Key="IsDesktopToListStyleConverter" >
+                <converters:KeyValuePair Key="{StaticResource False}" Value="{StaticResource listContentStyle}" />
+                <converters:KeyValuePair Key="{StaticResource True}" Value="{StaticResource gridContentStyle}" />
+            </converters:KeyValueConverter>
+
+            <converters:KeyValueConverter x:Key="IsDesktopToPersonGridMargin" >
+                <converters:KeyValuePair Key="{StaticResource False}" Value="{StaticResource phoneGridMargin}" />
+                <converters:KeyValuePair Key="{StaticResource True}" Value="{StaticResource desktopGridMargin}" />
+            </converters:KeyValueConverter>
+
+            <skypeViewModel:PersonInviteStatus x:Key="InviteAccepted" >InviteAccepted</skypeViewModel:PersonInviteStatus>
+            <skypeViewModel:PersonInviteStatus x:Key="InviteNotSent" >InviteNotSent</skypeViewModel:PersonInviteStatus>
+            <skypeViewModel:PersonInviteStatus x:Key="InviteSending" >InviteSending</skypeViewModel:PersonInviteStatus>
+            <skypeViewModel:PersonInviteStatus x:Key="InviteSent" >InviteSent</skypeViewModel:PersonInviteStatus>
+            <skypeViewModel:PersonInviteStatus x:Key="InviteDeclined" >InviteDeclined</skypeViewModel:PersonInviteStatus>
+
+            <converters:KeyValueConverter x:Key="InviteStateToBrush" DefaultValue="{StaticResource DefaultTextPrimaryBrush}" >
+                <converters:KeyValuePair Key="{StaticResource InviteAccepted}" Value="{ThemeResource DefaultTextDisabledBrush}" />
+                <converters:KeyValuePair Key="{StaticResource InviteSent}" Value="{ThemeResource DefaultTextDisabledBrush}" />
+            </converters:KeyValueConverter>
+
+            <Style TargetType="Grid" x:Key="personGridStyle">
+                <Setter Property="Height" Value="Auto"/>
+                <Setter Property="Margin" Value="{Binding IsDesktop, 
+                                                        Source={StaticResource Locator}, 
+                                                        Converter={StaticResource IsDesktopToPersonGridMargin}}"/>
+                <Setter Property="Padding" Value="0,12,0,12"/>
+                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                <Setter Property="VerticalAlignment" Value="Stretch"/>
+                <Setter Property="MinWidth" Value="284"/>
+                <Setter Property="MaxWidth" Value="320"/>
+            </Style>
+
+            <Style TargetType="StackPanel" x:Key="detailsPanelStyle">
+                <Setter Property="Margin" Value="12,0,0,0"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            </Style>
+
+            <DataTemplate x:Key="searchResultTemplate">
+                <Grid
+                    Style="{StaticResource personGridStyle}"
+                    >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <controls:PersonPicture
+                        Width="48"
+                        Height="48"
+                        Grid.Column="0"
+                        PersonDisplayName="{Binding DisplayName}"
+                        PersonImage="{Binding Avatar.Image}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        AutomationProperties.AccessibilityView="Raw"
+                        />
+
+                    <StackPanel 
+                        Grid.Column="1"
+                        Style="{StaticResource detailsPanelStyle}"
+                        >
+                        <TextBlock
+                            Style="{StaticResource FirstPartyAppSubTitleAlt}"
+                            Text="{Binding DisplayName}"
+                            Foreground="{Binding InviteState, Converter={StaticResource InviteStateToBrush}}"
+                            AutomationProperties.AutomationId="DisplayName"
+                            AutomationProperties.Name="{Binding DisplayName}"
+                            />
+                        <TextBlock
+                            Style="{StaticResource FirstPartyAppCaptionAlt}"
+                            Text="{Binding SecondaryDesc}"
+                            TextWrapping="WrapWholeWords"
+                            Foreground="{Binding InviteState, Converter={StaticResource InviteStateToBrush}}"
+                            AutomationProperties.AutomationId="SecondaryDesc"
+                            AutomationProperties.Name="{Binding SecondaryDesc}"
+                            />
+                    </StackPanel>
+
+                    <Button
+                        x:Uid="ContactStartCallButton"
+                        Grid.Column="2"
+                        HorizontalAlignment="Right"
+                        Margin="0,11,0,11"
+                        Content="{StaticResource PhoneGlyph}"
+                        Command="{Binding StartVideo}"
+                        Style="{StaticResource SkypeCallsListItemIconButtonStyle}"
+                        Height="48"
+                        Width="48"
+                        AutomationProperties.AutomationId="StartCall"
+                        />
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="suggestedPersonTemplate">
+                <Grid
+                    x:Name="suggestedPersonGrid"
+                    Style="{StaticResource personGridStyle}"
+                    >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <controls:PersonPicture
+                        Width="48"
+                        Height="48"
+                        Grid.Column="0"
+                        PersonDisplayName="{Binding DisplayName}"
+                        PersonImage="{Binding Avatar.Image}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        AutomationProperties.AccessibilityView="Raw"
+                        />
+
+                    <StackPanel 
+                        Grid.Column="1"
+                        Style="{StaticResource detailsPanelStyle}"
+                        >
+                        <TextBlock
+                            Style="{StaticResource FirstPartyAppSubTitleAlt}"
+                            Text="{Binding DisplayName}"
+                            Foreground="{Binding InviteState, Converter={StaticResource InviteStateToBrush}}"
+                            AutomationProperties.AutomationId="DisplayName"
+                            AutomationProperties.Name="{Binding DisplayName}"
+                            />
+                        <TextBlock
+                            Style="{StaticResource FirstPartyAppCaptionAlt}"
+                            Text="{Binding SecondaryDesc}"
+                            Foreground="{Binding InviteState, Converter={StaticResource InviteStateToBrush}}"
+                            TextWrapping="WrapWholeWords"
+                            AutomationProperties.AutomationId="SecondaryDesc"
+                            AutomationProperties.Name="{Binding SecondaryDesc}"
+                            />
+                    </StackPanel>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="inviteRequestTemplate">
+                <Grid
+                    Style="{StaticResource personGridStyle}"
+                    >
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <controls:PersonPicture
+                        Width="48"
+                        Height="48"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        PersonDisplayName="{Binding DisplayName}"
+                        PersonImage="{Binding Avatar.Image}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        AutomationProperties.AccessibilityView="Raw"
+                        />
+
+                    <StackPanel
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource detailsPanelStyle}"
+                        >
+                        <TextBlock
+                            Style="{StaticResource FirstPartyAppSubTitleAlt}"
+                            Text="{Binding InviteDesc}"
+                            TextWrapping="WrapWholeWords"
+                            Foreground="{ThemeResource SystemColorWindowTextColor}"
+                            AutomationProperties.AutomationId="InviteDesc"
+                            AutomationProperties.Name="{Binding InviteDesc}"
+                            />
+                        <TextBlock
+                            Style="{StaticResource FirstPartyAppCaptionAlt}"
+                            Text="{Binding InviteRequestMessage}"
+                            TextWrapping="WrapWholeWords"
+                            Foreground="{ThemeResource SystemColorWindowTextColor}"
+                            AutomationProperties.AutomationId="InviteMessage"
+                            AutomationProperties.Name="{Binding InviteRequestMessage}"
+                            />
+                    </StackPanel>
+
+                    <Grid
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        Margin="0,18,0,0"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Stretch"
+                        >
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50*"/>
+                            <ColumnDefinition Width="50*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button
+                            x:Uid="ContactInviteAcceptButton"
+                            Grid.Column="0"
+                            Command="{Binding AcceptInvite}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Margin="0,0,2,0"
+                            AutomationProperties.AutomationId="InviteAcceptButton"
+                            />
+                        <Button
+                            x:Uid="ContactInviteDeclineButton"
+                            Grid.Column="1"
+                            Command="{Binding DeclineRequest}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Margin="2,0,0,0"
+                            AutomationProperties.AutomationId="InviteDeclineButton"
+                            />
+                    </Grid>
+                </Grid>
+            </DataTemplate>
+
+            <controls:PersonResultItemTemplateSelector 
+                x:Key="personResultItemTemplateSelector"
+                SearchResultTemplate="{StaticResource searchResultTemplate}"
+                SuggestedPersonTemplate="{StaticResource suggestedPersonTemplate}"
+                InviteRequestTemplate="{StaticResource inviteRequestTemplate}"
+                />
+
+            <Style TargetType="ContentControl" x:Key="gridContentStyle">
+                <Setter Property="Content">
+                    <Setter.Value>
+                        <controls:AccessibleGridView x:ConnectionId='2'
+                                                                 
+                                                   
+                            ItemTemplateSelector="{StaticResource personResultItemTemplateSelector}"
+                            ItemContainerStyle="{StaticResource personResultItemContainer}"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Padding="12,0,12,0"
+                            />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="ContentControl" x:Key="listContentStyle">
+                <Setter Property="Content">
+                    <Setter.Value>
+                        <controls:AccessibleListView x:ConnectionId='1'
+                                                                 
+                                                   
+                            ItemTemplateSelector="{StaticResource personResultItemTemplateSelector}"
+                            AutomationProperties.AccessibilityView="Raw"
+                            Padding="12,0,12,0"
+                            />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
+
+    </UserControl.Resources>
+
+    <Grid
+        Margin="-2,0,-2,0"
+        >
+
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:ConnectionId='3' x:Name="ViewStates" >
+
+                <VisualState x:ConnectionId='4' x:Name="ViewState_Loading" >
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="loadingPanel">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Duration="0:0:1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="loadingPanel">
+                            <EasingDoubleKeyFrame KeyTime="0:0:0.250" Value="1"/>
+                        </DoubleAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="resultsContent">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="resultsContent">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+                <VisualState x:ConnectionId='5' x:Name="ViewState_ShowResults">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="resultsContent">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Duration="0:0:1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="resultsContent">
+                            <EasingDoubleKeyFrame KeyTime="0:0:0.250" Value="1"/>
+                        </DoubleAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="loadingPanel">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="loadingPanel">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <!-- loading -->
+        <StackPanel x:ConnectionId='6'
+            x:Name="loadingPanel"
+            Margin="0,0,0,0"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Visibility="Collapsed"
+            >
+            <ProgressRing 
+                Margin="0,50,0,0"
+                AutomationProperties.AutomationId="splashProgressbar"
+                IsActive="True"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                AutomationProperties.AccessibilityView="Raw"
+                />
+            <TextBlock x:ConnectionId='8'
+                x:Name="resultsLoadingText"
+                x:Uid="JustAMoment"
+                AutomationProperties.AutomationId="ResultsLoading"
+                Foreground="{ThemeResource SystemColorWindowTextColor}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Style="{StaticResource FirstPartyAppBase}"
+                TextWrapping="WrapWholeWords"
+                />
+        </StackPanel>
+
+        <!-- suggestions list -->
+        <ContentControl x:ConnectionId='7'
+            x:Name="resultsContent"
+            Style="{Binding IsDesktop, Source={StaticResource Locator}, Converter={StaticResource IsDesktopToListStyleConverter}}"
+            HorizontalAlignment="Stretch"
+            Margin="0"
+            />
+    </Grid>
+</UserControl>
+

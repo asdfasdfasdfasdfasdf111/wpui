@@ -1,0 +1,592 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:musicControls="using:MS.Entertainment.Music.Controls"
+    xmlns:sharedControls="using:MS.Entertainment.UI.Controls">
+    <Flyout x:Key="ArtistBioFlyout" Placement="Bottom">
+        <Flyout.Content>
+            <TextBlock MaxWidth="290" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap">
+                <TextBlock.Text>
+                    <Binding Path="Biography" />
+                </TextBlock.Text>
+            </TextBlock>
+        </Flyout.Content>
+    </Flyout>
+    <Style x:Key="TrackListItemWithArtistAndAlbumStyle" TargetType="controls:ContainerChangingControlBase">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:ContainerChangingControlBase">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="TrackListItemGrid">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="ItemStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Default" />
+                                        <VisualState x:Name="NowPlaying">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="Title" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NowPlayingAccentBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Error" />
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="TrackStatus" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="Title" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="ArtistAlbumName" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="12" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="12" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <musicControls:TrackStatusIcon x:Name="TrackStatus" Row="1" />
+                                <Grid Row="1" Column="1" HorizontalAlignment="Left">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="Title" Style="{StaticResource BiDiBodyTextBlockStyle}" VerticalAlignment="Bottom" AccessibilityView="Raw" TextWrapping="NoWrap" />
+                                        <ContentControl x:Name="BadgeContainer"
+                                            Column="1"
+                                            Margin="10,0,0,0"
+                                            VerticalAlignment="Center"
+                                            AccessibilityView="Raw"
+                                            IsTabStop="False" />
+                                    </Grid.Children>
+                                </Grid>
+                                <TextBlock x:Name="ArtistAlbumName"
+                                    Style="{StaticResource BiDiCaptionAltTextBlockStyle}"
+                                    Row="2"
+                                    ColumnSpan="2"
+                                    Margin="0,0,5,0"
+                                    AccessibilityView="Raw"
+                                    Opacity="{ThemeResource SecondaryForegroundOpacity}"
+                                    TextWrapping="NoWrap">
+                                    <TextBlock.Inlines>
+                                        <Run x:Name="ArtistNameRun" />
+                                        <Verbatim Value=" " />
+                                        <Run x:Name="ArtistAlbumNameSeparatorRun" />
+                                        <Verbatim Value=" " />
+                                        <Run x:Name="AlbumNameRun" />
+                                    </TextBlock.Inlines>
+                                </TextBlock>
+                                <ContentControl x:Name="DownloadProgress"
+                                    Row="1"
+                                    RowSpan="2"
+                                    Column="2"
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Center"
+                                    HorizontalContentAlignment="Stretch"
+                                    AccessibilityView="Raw"
+                                    IsTabStop="False" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <DataTemplate x:Key="RefineAndShuffleTemplate">
+        <DataTemplate.Template>
+            <StackPanel>
+                <StackPanel.Children>
+                    <sharedControls:CollapsingSortsAndFilters x:Name="CollapsingSortsAndFiltersControl" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" InlineSelectionStyle="{StaticResource FilterItemInlineSelectionTextBlockStyle}">
+                        <sharedControls:CollapsingSortsAndFilters.DataContext>
+                            <Binding Path="SortAndFilterModifiers" />
+                        </sharedControls:CollapsingSortsAndFilters.DataContext>
+                        <sharedControls:CollapsingSortsAndFilters.SeparatorCharacter>
+                            <CustomResource ResourceKey="IDS_FILTERBUTTON_SEPARATOR" />
+                        </sharedControls:CollapsingSortsAndFilters.SeparatorCharacter>
+                    </sharedControls:CollapsingSortsAndFilters>
+                    <Button x:Name="ShuffleAll" AutomationId="ShuffleAll" Style="{StaticResource CommandButtonStyle}" MinHeight="36">
+                        <Button.Name>
+                            <Binding Path="AccessibilityString" />
+                        </Button.Name>
+                        <Button.Command>
+                            <Binding />
+                        </Button.Command>
+                        <Button.DataContext>
+                            <Binding Path="ShuffleAllCommand" />
+                        </Button.DataContext>
+                    </Button>
+                    <musicControls:NotificationBannerControl x:Name="UpsellNotificationBanner" AccessibilityView="Raw" GlyphName="MusicApp">
+                        <musicControls:NotificationBannerControl.Title>
+                            <CustomResource ResourceKey="IDS_MUSIC_PASS_UPSELL_TITLE" />
+                        </musicControls:NotificationBannerControl.Title>
+                        <musicControls:NotificationBannerControl.SubTitle>
+                            <CustomResource ResourceKey="IDS_MUSIC_PASS_UPSELL_SUBTITLE" />
+                        </musicControls:NotificationBannerControl.SubTitle>
+                        <musicControls:NotificationBannerControl.TapCommand>
+                            <Binding Path="MusicPassUpsellCommand" />
+                        </musicControls:NotificationBannerControl.TapCommand>
+                        <musicControls:NotificationBannerControl.Visibility>
+                            <Binding Path="ShowMusicUpsellBanner" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </musicControls:NotificationBannerControl.Visibility>
+                    </musicControls:NotificationBannerControl>
+                </StackPanel.Children>
+            </StackPanel>
+        </DataTemplate.Template>
+    </DataTemplate>
+    <Style x:Key="AlbumTrackListItemStyle" TargetType="controls:ContainerChangingControlBase">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:ContainerChangingControlBase">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="TrackListItemGrid">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="ItemStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Default" />
+                                        <VisualState x:Name="NowPlaying">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="TrackStatus" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NowPlayingAccentBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="TrackNumber" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NowPlayingAccentBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="Title" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NowPlayingAccentBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="TrackStatus" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="TrackNumber" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="Title" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="ArtistName" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="ErrorDisabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="TrackStatus" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NotificationErrorTextBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="TrackNumber" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="Title" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="ArtistName" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="12" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="12" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <musicControls:TrackStatusIcon x:Name="TrackStatus" Row="1" />
+                                <TextBlock x:Name="TrackNumber"
+                                    Style="{StaticResource BiDiBodyTextBlockStyle}"
+                                    Row="1"
+                                    Column="1"
+                                    Margin="0,0,6,0"
+                                    AccessibilityView="Raw"
+                                    TextWrapping="NoWrap"
+                                    Visibility="Collapsed" />
+                                <Grid Row="1" Column="2" HorizontalAlignment="Left">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="Title" Style="{StaticResource BiDiBodyTextBlockStyle}" AccessibilityView="Raw" Opacity="0" TextWrapping="NoWrap" />
+                                        <ContentControl x:Name="BadgeContainer"
+                                            Column="1"
+                                            Margin="10,0,0,0"
+                                            VerticalAlignment="Center"
+                                            AccessibilityView="Raw"
+                                            IsTabStop="False" />
+                                    </Grid.Children>
+                                </Grid>
+                                <TextBlock x:Name="ArtistName"
+                                    Style="{StaticResource BiDiCaptionAltTextBlockStyle}"
+                                    Row="2"
+                                    ColumnSpan="3"
+                                    AccessibilityView="Raw"
+                                    Opacity="0"
+                                    TextWrapping="NoWrap" />
+                                <ContentControl x:Name="DownloadProgress"
+                                    Row="1"
+                                    RowSpan="2"
+                                    Column="3"
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Center"
+                                    HorizontalContentAlignment="Stretch"
+                                    IsTabStop="False" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="musicControls:ArtistTrackListItemControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="musicControls:ArtistTrackListItemControl">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="TrackListItemGrid">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="ItemStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Default" />
+                                        <VisualState x:Name="NowPlaying">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="TrackStatus" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NowPlayingAccentBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="Title" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NowPlayingAccentBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="TrackStatus" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="TrackNumber" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="Title" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="ArtistName" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="Duration" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="12" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="12" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50" />
+                                <ColumnDefinition Width="*" MinWidth="200" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <ContentControl x:Name="DownloadProgress"
+                                    Row="1"
+                                    Column="4"
+                                    Margin="12,0,0,0"
+                                    HorizontalContentAlignment="Stretch"
+                                    IsTabStop="False" />
+                                <StackPanel Row="1" Orientation="Horizontal">
+                                    <StackPanel.Children>
+                                        <musicControls:TrackStatusIcon x:Name="TrackStatus" />
+                                        <TextBlock x:Name="TrackNumber" TextWrapping="NoWrap" Visibility="Collapsed" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <TextBlock x:Name="Title"
+                                    Style="{StaticResource BiDiBodyTextBlockStyle}"
+                                    Row="1"
+                                    Column="1"
+                                    Opacity="0"
+                                    TextWrapping="NoWrap" />
+                                <TextBlock x:Name="ArtistName"
+                                    Style="{StaticResource BiDiCaptionAltTextBlockStyle}"
+                                    Row="1"
+                                    Column="2"
+                                    Width="200"
+                                    Opacity="0"
+                                    TextWrapping="NoWrap" />
+                                <TextBlock x:Name="Duration"
+                                    Style="{StaticResource BiDiCaptionAltTextBlockStyle}"
+                                    Row="1"
+                                    Column="3"
+                                    Width="200"
+                                    Opacity="0"
+                                    TextWrapping="NoWrap" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="musicControls:TrackStatusIcon">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="musicControls:TrackStatusIcon">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="TrackStatusIconGrid">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="IconStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Default" />
+                                        <VisualState x:Name="NowPlaying">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="StatusIcon" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NowPlayingAccentBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Error">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="StatusIcon" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NotificationErrorTextBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="StatusIcon" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DisabledBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="ErrorDisabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="StatusIcon" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NotificationErrorTextBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Grid Margin="0,1,0,-1">
+                                    <Grid.Children>
+                                        <Button x:Name="TrackStatusIconContainer" AutomationId="TrackStatusButton" Style="{StaticResource StandardTextButtonStyle}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                            <Button.Content>
+                                                <commonControls:MvrFontIcon x:Name="StatusIcon" FontSize="{TemplateBinding FontSize}" />
+                                            </Button.Content>
+                                        </Button>
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="musicControls:DownloadTrackListItemControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="musicControls:DownloadTrackListItemControl">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="TrackListItemGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Grid Margin="0,5,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="TrackArtistName" Style="{StaticResource BiDiBodyTextBlockStyle}" TextWrapping="NoWrap" />
+                                        <TextBlock
+                                            Style="{StaticResource BiDiBodyTextBlockStyle}"
+                                            Column="1"
+                                            Margin="6,0,0,0"
+                                            Opacity="{ThemeResource SecondaryForegroundOpacity}"
+                                            TextWrapping="NoWrap">
+                                            <TextBlock.Inlines>
+                                                <Run x:Name="SeparatorRun" />
+                                                <Verbatim Value=" " />
+                                                <Run x:Name="ArtistNameRun" />
+                                            </TextBlock.Inlines>
+                                        </TextBlock>
+                                    </Grid.Children>
+                                </Grid>
+                                <ContentControl x:Name="DownloadProgress" Row="1" Margin="0,-2,0,0" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+                                <controls:CommandButton x:Name="RetryDownloadButton" Style="{StaticResource IconCommandButtonStyle}" RowSpan="2" Column="1" Margin="0,6" />
+                                <controls:CommandButton x:Name="CancelDownloadButton" Style="{StaticResource IconCommandButtonStyle}" RowSpan="2" Column="2" Margin="0,6" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="musicControls:BadgeControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="musicControls:BadgeControl">
+                    <ControlTemplate.Template>
+                        <Border
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            BorderBrush="#FF808080"
+                            BorderThickness="1"
+                            Padding="4,0">
+                            <Border.Child>
+                                <TextBlock x:Name="LocalOnlyBadgeText" FontSize="10" FontWeight="Bold" Opacity="{ThemeResource SecondaryForegroundOpacity}">
+                                    <TextBlock.Text>
+                                        <TemplateBinding Property="Label" />
+                                    </TextBlock.Text>
+                                    <TextBlock.ToolTip>
+                                        <TemplateBinding Property="Label" />
+                                    </TextBlock.ToolTip>
+                                </TextBlock>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,43 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FeedbackApp.SIUFViews"
+    xmlns:conv="using:FeedbackApp.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="FeedbackApp.SIUFViews.SIUF_TextQuestionView">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="SIUFPhoneStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <TextBlock Row="0" Style="{StaticResource QuestionText}">
+                    <TextBlock.Text>
+                        <Binding Path="QuestionText" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <StackPanel Row="1">
+                    <StackPanel.Children>
+                        <TextBox x:Name="TextBox" x:Uid="/FeedbackApp.Resources/SIUF_FollowupQuestion_TextBox" Style="{StaticResource FollowUpQuestionTextBox}" Visibility="Visible">
+                            <TextBox.Text>
+                                <Binding Mode="TwoWay" Path="InputText" UpdateSourceTrigger="PropertyChanged" />
+                            </TextBox.Text>
+                            <TextBox.Name>
+                                <Binding Path="QuestionText" />
+                            </TextBox.Name>
+                        </TextBox>
+                    </StackPanel.Children>
+                </StackPanel>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

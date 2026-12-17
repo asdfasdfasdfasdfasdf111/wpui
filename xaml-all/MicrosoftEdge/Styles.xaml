@@ -1,0 +1,510 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="SpartanMobileFrameBackground" Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush x:Key="TabThumbnailTitleForegroundBrush" Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="TabCenterPageBackgroundBrush" Color="{StaticResource SystemAltHighColor}" />
+            <SolidColorBrush x:Key="TabThumbnailBorderBrush" Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush x:Key="SpartanStatusBarBackground" Color="{StaticResource SystemAltHighColor}" />
+            <SolidColorBrush x:Key="TabThumbnailButtonBackgroundBrush" Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush x:Key="TabThumbnailBackgroundBrush" Color="{StaticResource SystemAltHighColor}" />
+            <SolidColorBrush x:Key="PipeColorBrush" Color="{StaticResource SystemChromeHighColor}" />
+            <SolidColorBrush x:Key="TabThumbnailTitleBrush" Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush x:Key="TabThumbnailPressedBackgroundBrush" Color="{StaticResource SystemListMediumColor}" />
+            <SolidColorBrush x:Key="TabThumbnailPressedBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="TabThumbnailPressedForegroundBrush" Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="AddressBarActiveBorderBrush" Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush x:Key="AddToFavoriteReadingListForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="SpartanMobileFrameBackground" Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush x:Key="TabThumbnailTitleForegroundBrush" Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="TabCenterPageBackgroundBrush" Color="{StaticResource SystemAltHighColor}" />
+            <SolidColorBrush x:Key="TabThumbnailBorderBrush" Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush x:Key="SpartanStatusBarBackground" Color="{StaticResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush x:Key="TabThumbnailButtonBackgroundBrush" Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush x:Key="TabThumbnailBackgroundBrush" Color="{StaticResource SystemAltHighColor}" />
+            <SolidColorBrush x:Key="PipeColorBrush" Color="{StaticResource SystemChromeHighColor}" />
+            <SolidColorBrush x:Key="TabThumbnailTitleBrush" Color="{StaticResource SystemChromeMediumColor}" />
+            <SolidColorBrush x:Key="TabThumbnailPressedBackgroundBrush" Color="{StaticResource SystemListMediumColor}" />
+            <SolidColorBrush x:Key="TabThumbnailPressedBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="TabThumbnailPressedForegroundBrush" Color="{StaticResource SystemBaseMediumColor}" />
+            <SolidColorBrush x:Key="AddressBarActiveBorderBrush" Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush x:Key="AddToFavoriteReadingListForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="SpartanMobileFrameBackground" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="TabThumbnailTitleForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="TabCenterPageBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="TabThumbnailBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="SpartanStatusBarBackground" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="TabThumbnailButtonBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="TabThumbnailBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="PipeColorBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="TabThumbnailTitleBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="TabThumbnailPressedBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="TabThumbnailPressedBorderBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="TabThumbnailPressedForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="AddressBarActiveBorderBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="AddToFavoriteReadingListForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <Style x:Key="DialogMessageScrollViewStyle" TargetType="ScrollViewer">
+        <Setter Property="MaxHeight" Value="200" />
+        <Setter Property="HorizontalScrollMode" Value="Disabled" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="VerticalScrollMode" Value="Auto" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ZoomMode" Value="Disabled" />
+        <Setter Property="IsTabStop" Value="False" />
+    </Style>
+    <Style x:Key="ReadingListSaveDialogueTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource AddToFavoriteReadingListForegroundBrush}" />
+    </Style>
+    <Style x:Key="AppBarButtonStyle" TargetType="AppBarButton">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+    </Style>
+    <Style x:Name="SpartanCommandBar" x:Key="SpartanCommandBar" TargetType="CommandBar">
+        <Setter Property="Background" Value="{ThemeResource SystemControlBackgroundChromeMediumBrush}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="ClosedDisplayMode" Value="Compact" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CommandBar">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="LayoutRoot">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="DisplayModeStates">
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition From="CompactClosed" To="CompactOpenUp" GeneratedDuration="0:0:0.667">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="HighContrastBorder" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="HighContrastSecondaryCommandBorder" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="OverflowContentRootClip" TargetProperty="Rect">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Binding Path="CommandBarTemplateSettings.OverflowContentClipRect">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="OverflowContentRootTransform" TargetProperty="Y">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0">
+                                                                    <DiscreteDoubleKeyFrame.Value>
+                                                                        <Binding Path="CommandBarTemplateSettings.NegativeOverflowContentHeight">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </DiscreteDoubleKeyFrame.Value>
+                                                                </DiscreteDoubleKeyFrame>
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SecondaryItemsControl" TargetProperty="IsEnabled">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="True" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="OverflowPopupOffsetTransform" TargetProperty="Y">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="1" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="ContentTransform" TargetProperty="Y">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0">
+                                                                    <DiscreteDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.CompactVerticalDelta">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </DiscreteDoubleKeyFrame.Value>
+                                                                </DiscreteDoubleKeyFrame>
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="OverflowContentTransform" TargetProperty="Y">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0">
+                                                                    <DiscreteDoubleKeyFrame.Value>
+                                                                        <Binding Path="CommandBarTemplateSettings.OverflowContentHeight">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </DiscreteDoubleKeyFrame.Value>
+                                                                </DiscreteDoubleKeyFrame>
+                                                                <SplineDoubleKeyFrame KeyTime="0.667" KeySpline="0.1,0.9 0.2,1.0" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                        <VisualTransition From="CompactOpenUp" To="CompactClosed" GeneratedDuration="0:0:0.167">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="HighContrastBorder" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="HighContrastSecondaryCommandBorder" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="OverflowContentRootClip" TargetProperty="Rect">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Binding Path="CommandBarTemplateSettings.OverflowContentClipRect">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="OverflowContentRootTransform" TargetProperty="Y">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0">
+                                                                    <DiscreteDoubleKeyFrame.Value>
+                                                                        <Binding Path="CommandBarTemplateSettings.NegativeOverflowContentHeight">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </DiscreteDoubleKeyFrame.Value>
+                                                                </DiscreteDoubleKeyFrame>
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SecondaryItemsControl" TargetProperty="IsEnabled">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="True" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="OverflowPopupOffsetTransform" TargetProperty="Y">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="1" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="ContentTransform" TargetProperty="Y">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0">
+                                                                    <DiscreteDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.CompactVerticalDelta">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </DiscreteDoubleKeyFrame.Value>
+                                                                </DiscreteDoubleKeyFrame>
+                                                                <SplineDoubleKeyFrame KeyTime="0.167" KeySpline="0.9,0.1 0.2,1.0" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="OverflowContentTransform" TargetProperty="Y">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.167" KeySpline="0.9,0.1 0.2,1.0">
+                                                                    <SplineDoubleKeyFrame.Value>
+                                                                        <Binding Path="CommandBarTemplateSettings.OverflowContentHeight">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </SplineDoubleKeyFrame.Value>
+                                                                </SplineDoubleKeyFrame>
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                    </VisualStateGroup.Transitions>
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="CompactClosed" />
+                                        <VisualState x:Name="CompactOpenUp">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="ContentTransform" TargetProperty="Y">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0">
+                                                                    <DiscreteDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.CompactVerticalDelta">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </DiscreteDoubleKeyFrame.Value>
+                                                                </DiscreteDoubleKeyFrame>
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="HighContrastBorder" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="HighContrastSecondaryCommandBorder" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="OverflowContentRootClip" TargetProperty="Rect">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Binding Path="CommandBarTemplateSettings.OverflowContentClipRect">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="OverflowContentRootTransform" TargetProperty="Y">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0">
+                                                                    <DiscreteDoubleKeyFrame.Value>
+                                                                        <Binding Path="CommandBarTemplateSettings.NegativeOverflowContentHeight">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </DiscreteDoubleKeyFrame.Value>
+                                                                </DiscreteDoubleKeyFrame>
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SecondaryItemsControl" TargetProperty="IsEnabled">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="True" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="AvailableCommandsStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="BothCommands" />
+                                        <VisualState x:Name="PrimaryCommandsOnly">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="OverflowContentRoot" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="SecondaryCommandsOnly">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="PrimaryItemsControl" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Clip>
+                                <RectangleGeometry>
+                                    <RectangleGeometry.Rect>
+                                        <Binding Path="TemplateSettings.ClipRect">
+                                            <Binding.RelativeSource>
+                                                <RelativeSource Mode="TemplatedParent" />
+                                            </Binding.RelativeSource>
+                                        </Binding>
+                                    </RectangleGeometry.Rect>
+                                    <RectangleGeometry.Transform>
+                                        <TranslateTransform x:Name="ClipGeometryTransform">
+                                            <TranslateTransform.Y>
+                                                <Binding Path="TemplateSettings.CompactVerticalDelta">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </TranslateTransform.Y>
+                                        </TranslateTransform>
+                                    </RectangleGeometry.Transform>
+                                </RectangleGeometry>
+                            </Grid.Clip>
+                            <Grid.Children>
+                                <Grid x:Name="ContentRoot"
+                                    VerticalAlignment="Top"
+                                    Margin="{TemplateBinding Padding}"
+                                    Height="{TemplateBinding Height}"
+                                    Background="{TemplateBinding Background}"
+                                    Opacity="{TemplateBinding Opacity}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RenderTransform>
+                                        <TranslateTransform x:Name="ContentTransform" />
+                                    </Grid.RenderTransform>
+                                    <Grid.Children>
+                                        <Button x:Name="MoreButton"
+                                            Style="{StaticResource EllipsisButton}"
+                                            Padding="6,23,16,0"
+                                            MinHeight="{ThemeResource AppBarThemeCompactHeight}"
+                                            VerticalAlignment="Bottom"
+                                            Column="1">
+                                            <Button.Content>
+                                                <FontIcon x:Name="EllipsisIcon"
+                                                    VerticalAlignment="Center"
+                                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                    FontSize="16"
+                                                    Glyph=""
+                                                    Height="{ThemeResource AppBarExpandButtonCircleDiameter}" />
+                                            </Button.Content>
+                                        </Button>
+                                        <Grid Column="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <ContentControl x:Name="ContentControl"
+                                                    Content="{TemplateBinding Content}"
+                                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                    ContentTransitions="{TemplateBinding ContentTransitions}"
+                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                    IsTabStop="False" />
+                                                <ItemsControl x:Name="PrimaryItemsControl" HorizontalAlignment="Right" MinHeight="{ThemeResource AppBarThemeMinHeight}" IsTabStop="False" Column="1">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <ItemsPanelTemplate.Template>
+                                                                <StackPanel Orientation="Horizontal" />
+                                                            </ItemsPanelTemplate.Template>
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                </ItemsControl>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Popup x:Name="OverflowPopup">
+                                            <Popup.RenderTransform>
+                                                <TranslateTransform x:Name="OverflowPopupOffsetTransform" />
+                                            </Popup.RenderTransform>
+                                            <Popup.Child>
+                                                <Grid x:Name="OverflowContentRoot">
+                                                    <Grid.MinWidth>
+                                                        <Binding Path="CommandBarTemplateSettings.OverflowContentMinWidth">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Grid.MinWidth>
+                                                    <Grid.MaxHeight>
+                                                        <Binding Path="CommandBarTemplateSettings.OverflowContentMaxHeight">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Grid.MaxHeight>
+                                                    <Grid.Clip>
+                                                        <RectangleGeometry x:Name="OverflowContentRootClip" />
+                                                    </Grid.Clip>
+                                                    <Grid.RenderTransform>
+                                                        <TranslateTransform x:Name="OverflowContentRootTransform">
+                                                            <TranslateTransform.X>
+                                                                <Binding Path="CommandBarTemplateSettings.OverflowContentHorizontalOffset">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </TranslateTransform.X>
+                                                        </TranslateTransform>
+                                                    </Grid.RenderTransform>
+                                                    <Grid.Children>
+                                                        <CommandBarOverflowPresenter x:Name="SecondaryItemsControl" Style="{TemplateBinding CommandBarOverflowPresenterStyle}" IsEnabled="False" IsTabStop="False">
+                                                            <CommandBarOverflowPresenter.RenderTransform>
+                                                                <TranslateTransform x:Name="OverflowContentTransform" />
+                                                            </CommandBarOverflowPresenter.RenderTransform>
+                                                            <CommandBarOverflowPresenter.ItemContainerStyle>
+                                                                <Style TargetType="FrameworkElement">
+                                                                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                                                                    <Setter Property="Width" Value="NaN" />
+                                                                </Style>
+                                                            </CommandBarOverflowPresenter.ItemContainerStyle>
+                                                        </CommandBarOverflowPresenter>
+                                                        <Rectangle x:Name="HighContrastSecondaryCommandBorder" Visibility="Collapsed" Stroke="{ThemeResource SystemControlForegroundTransparentBrush}" StrokeThickness="1" />
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Popup.Child>
+                                        </Popup>
+                                        <DeferredElement>
+                                            <Rectangle x:Name="HighContrastBorder"
+                                                ColumnSpan="2"
+                                                Visibility="Collapsed"
+                                                VerticalAlignment="Stretch"
+                                                Stroke="{ThemeResource SystemControlForegroundTransparentBrush}"
+                                                StrokeThickness="1" />
+                                        </DeferredElement>
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="DialogRootContainerStyle" TargetType="StackPanel">
+        <Setter Property="Width" Value="260" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+    </Style>
+    <Style x:Key="FindOnPageTextBoxStyle" TargetType="TextBox">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="BorderBrush" Value="#FF1F1F1F" />
+    </Style>
+    <Style x:Key="DialogCaptionTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource DialogBaseTextBlockStyle}">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="TextWrapping" Value="WrapWholeWords" />
+        <Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />
+    </Style>
+    <Style x:Key="NotificationDialogCaptionTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource DialogCaptionTextBlockStyle}">
+        <Setter Property="Margin" Value="0,20,0,0" />
+    </Style>
+</ResourceDictionary>

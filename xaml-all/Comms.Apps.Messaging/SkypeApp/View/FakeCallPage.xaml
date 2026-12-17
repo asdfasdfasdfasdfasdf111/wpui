@@ -1,0 +1,70 @@
+﻿<Controls:SkypePage x:Class="Microsoft.Apps.SkypeApp.View.FakeCallPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Controls="using:Microsoft.Apps.SkypeApp.Controls"
+    xmlns:skypeViewModel="using:SkypeViewModel"
+    xmlns:skype="using:Skype"
+    AutomationProperties.AutomationId="FakeCallPage"
+    >
+
+    <Page.DataContext>
+        <skypeViewModel:ViewModelLocator />
+    </Page.DataContext>
+
+    <Grid x:ConnectionId='1' x:Name="LayoutRoot" 
+          Margin="0,-30,0,0"
+          Background="{StaticResource SkypeBlueBackgroundBrush}">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel VerticalAlignment="Top">
+            <!-- Status bar overlay -->
+            <Border 
+                Height="30" 
+                Background="{ThemeResource HeaderBackgroundBrush}"
+                />
+
+            <!-- Call header -->
+            <Controls:CallHeader
+                VerticalAlignment="Top"
+                MinHeight="72"
+                Background="{ThemeResource HeaderBackgroundBrush}"
+                Foreground="{ThemeResource SkypeLightTextForegroundBrush}"
+                DataContext="{Binding FakeCallViewModel}"
+                CallingStatus="{Binding CallingState}"
+                CallingName="{Binding CallingName}"
+                />
+            
+            <StackPanel 
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Stretch"
+                Height="2"
+                Background="{ThemeResource HeaderBarBrush}"
+                Orientation="Vertical"
+                />
+        </StackPanel>
+
+        <!-- Avatar area -->
+        <Controls:CallAvatar 
+            Grid.Row="1" 
+            DataContext="{Binding FakeCallViewModel}"
+            AnimationState="{Binding CallingState}"
+            IsFakeCallPage="{StaticResource True}"
+            />
+
+        <!-- EndCallButton is hidden in fake view, as we're not able to end incoming call without accessing corelib,
+             but to keep view aligned with real call view, we're having a  placeholder. -->
+        <Grid x:ConnectionId='2' x:Name="CallControlsPlaceholder"    
+            Grid.Row="2"
+            Width="160"
+            Height="48"
+            Margin="12"
+            HorizontalAlignment="Center"
+            />
+    </Grid>
+</Controls:SkypePage>
+

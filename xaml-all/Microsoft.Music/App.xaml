@@ -1,0 +1,25 @@
+<sharedShell:CoreApplication
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:MS.Entertainment.Converters"
+    xmlns:sharedShell="using:MS.Entertainment.UI.Shell"
+    x:Class="MS.Entertainment.Music.App">
+    <sharedShell:CoreApplication.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles/Colors.xaml" />
+                <ResourceDictionary Source="Styles/CommonBrushes.xaml" />
+                <ResourceDictionary Source="Styles/CommonControls.xaml" />
+                <ResourceDictionary Source="Styles/CommonTextStyles.xaml" />
+                <ResourceDictionary Source="Styles/ItemTemplates.xaml" />
+                <ResourceDictionary Source="Styles/MusicStyles.xaml" />
+                <ResourceDictionary Source="Styles/SharedColors.xaml" />
+                <ResourceDictionary Source="Styles/SharedControls.xaml" />
+                <ResourceDictionary Source="Styles/SharedFonts.xaml" />
+                <ResourceDictionary Source="Styles/SharedItemTemplates.xaml" />
+                <ResourceDictionary Source="Styles/SharedMetrics.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        </ResourceDictionary>
+    </sharedShell:CoreApplication.Resources>
+</sharedShell:CoreApplication>

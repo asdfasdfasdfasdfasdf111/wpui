@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>WPUI viewer</title>
+<style>
+body{background:#0b0b0e;color:#dcdce2;font-family:"PingFang SC",sans-serif;margin:0;padding:24px 32px}
+h1{font-size:20px;font-weight:500;margin:0 0 12px}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+select{background:#17171c;color:#ddd;border:1px solid #33333c;border-radius:8px;padding:8px 10px;font-size:13px;max-width:680px}
+.stage{width:430px;background:#000;border:1px solid #3a3a3a;border-radius:24px;padding:18px;min-height:300px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+#msg{font-size:12px;color:#8a8a94;font-family:ui-monospace,monospace}
+</style></head><body>
+<h1>WPUI · XAML → HTML viewer</h1>
+<div class="bar"><select id="pick"></select><span id="msg"></span></div>
+<div class="bar" id="states"></div>
+<div class="stage" id="stage"></div>
+<script src="render/wpui.js"></script>
+<script>
+let list=[];
+const pick=document.getElementById('pick'), stage=document.getElementById('stage'), msg=document.getElementById('msg');
+function load(src){
+  msg.textContent = src;
+  document.getElementById('states').innerHTML='';
+  fetch(src).then(r=>r.text()).then(t=>{
+    WPUI.render(stage,t);
+    const st = stage.__wpui;
+    const box = document.getElementById('states');
+    (st.states||[]).forEach(g=>{
+      const lab=document.createElement('span'); lab.textContent=g.group+':'; lab.style.color='#8a8a94'; lab.style.fontSize='12px';
+      box.appendChild(lab);
+      g.states.forEach(s=>{
+        const b=document.createElement('button'); b.textContent=s; b.style.marginRight='6px';
+        b.onclick=()=>WPUI.applyState(stage, s);
+        box.appendChild(b);
+      });
+    });
+    const q=new URLSearchParams(location.search).get('state');
+    if(q) WPUI.applyState(stage, q);
+  });
+}
+fetch('xaml-index.json').then(r=>r.json()).then(j=>{
+  list=j;
+  const groups={};
+  j.forEach((it,i)=>{(groups[it.pkg]=groups[it.pkg]||[]).push([i,it.path.split('/').pop()])});
+  for(const g in groups){
+    const og=document.createElement('optgroup'); og.label=g+' ('+groups[g].length+')';
+    groups[g].forEach(([i,name])=>{const o=document.createElement('option');o.value=list[i].path;o.textContent=name;og.appendChild(o)});
+    pick.appendChild(og);
+  }
+  const q=new URLSearchParams(location.search).get('src');
+  if(q){pick.value=q;} else { pick.selectedIndex=0; }
+  load(pick.value);
+  pick.onchange=()=>load(pick.value);
+});
+</script></body></html>

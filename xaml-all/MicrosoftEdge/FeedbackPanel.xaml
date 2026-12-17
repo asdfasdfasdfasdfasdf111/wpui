@@ -1,0 +1,211 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:SpModel.ViewModel"
+    x:Class="SpartanXAML.FeedbackPanel">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="FeedbackPanelControlLinkForegroundBrush" Color="#FF0000FF" />
+                    <SolidColorBrush x:Key="FeedbackPanelControlTextForegroundBrush" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="FeedbackPanelControlPageBackgroundBrush" Color="#FF000000" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="FeedbackPanelControlLinkForegroundBrush" Color="#FF0000FF" />
+                    <SolidColorBrush x:Key="FeedbackPanelControlTextForegroundBrush" Color="#FF000000" />
+                    <SolidColorBrush x:Key="FeedbackPanelControlPageBackgroundBrush" Color="#FFFFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="FeedbackPanelControlLinkForegroundBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush x:Key="FeedbackPanelControlTextForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="FeedbackPanelControlPageBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Style x:Key="FeedbackPanelComboBoxTextBlockStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="FeedbackPanelBasicLabelStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Foreground" Value="{ThemeResource FeedbackPanelControlTextForegroundBrush}" />
+            </Style>
+            <Style x:Key="FeedbackPanelTypeStyle" TargetType="RadioButton">
+                <Setter Property="Foreground" Value="{ThemeResource FeedbackPanelControlTextForegroundBrush}" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+            </Style>
+            <viewmodels:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <viewmodels:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" />
+        </ResourceDictionary>
+    </Page.Resources>
+    <Page.Content>
+        <Grid>
+            <Grid.Children>
+                <ScrollViewer x:Name="m_feedbackScrollViewer" Background="{ThemeResource FeedbackPanelControlPageBackgroundBrush}">
+                    <ScrollViewer.Content>
+                        <StackPanel Orientation="Vertical" Margin="12,0,20,0">
+                            <StackPanel.Children>
+                                <TextBlock x:Name="FeedbackTitle" x:Uid="Feedback_Panel_Title"
+                                    FontSize="20"
+                                    FontFamily="Segoe UI Semibold"
+                                    TextWrapping="Wrap"
+                                    HorizontalAlignment="Left"
+                                    Foreground="{ThemeResource FeedbackPanelControlTextForegroundBrush}"
+                                    Margin="0,6,0,8" />
+                                <TextBlock x:Name="FeedbackSubTitle" x:Uid="Feedback_Panel_SubTitle" Style="{StaticResource FeedbackPanelBasicLabelStyle}" />
+                                <StackPanel Orientation="Vertical" Margin="0,40,0,0">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="IsSiteIssue" Mode="TwoWay" Converter="{StaticResource InverseBooleanToVisibilityConverter}" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="FeedbackSiteIssueLabel" x:Uid="Feedback_Panel_SiteIssue_Label"
+                                            Style="{StaticResource BaseTextBlockStyle}"
+                                            FontFamily="Segoe Semibold"
+                                            TextWrapping="Wrap"
+                                            HorizontalAlignment="Left"
+                                            Foreground="{ThemeResource FeedbackPanelControlTextForegroundBrush}"
+                                            Margin="0,0,0,4" />
+                                        <TextBlock x:Name="FeedbackSiteIssueSubText" x:Uid="Feedback_Panel_SiteIssue_SubText_Label" Style="{StaticResource FeedbackPanelBasicLabelStyle}" TextWrapping="Wrap" Margin="0,0,0,16" HorizontalAlignment="Left" />
+                                        <Button x:Name="SiteIssueButton" x:Uid="Feedback_Panel_SiteIssue_Button"
+                                            CommandParameter="true"
+                                            IsEnabled="True"
+                                            Margin="0"
+                                            HorizontalAlignment="Left"
+                                            MinWidth="156" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" Margin="0,40,0,0">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="IsSiteIssueOrMobile" Mode="TwoWay" Converter="{StaticResource InverseBooleanToVisibilityConverter}" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="FeedbackUnsafeSiteLabel" x:Uid="Feedback_Panel_UnsafeSite_Label"
+                                            Style="{StaticResource BaseTextBlockStyle}"
+                                            FontFamily="Segoe Semibold"
+                                            TextWrapping="Wrap"
+                                            HorizontalAlignment="Left"
+                                            Margin="0,0,0,4"
+                                            Foreground="{ThemeResource FeedbackPanelControlTextForegroundBrush}" />
+                                        <TextBlock x:Name="FeedbackUnsafeSiteSubText" x:Uid="Feedback_Panel_UnsafeSite_SubText_Label" Style="{StaticResource FeedbackPanelBasicLabelStyle}" TextWrapping="Wrap" Margin="0,0,0,16" HorizontalAlignment="Left" />
+                                        <Button x:Name="FeedbackUnsafeSiteButton" x:Uid="Feedback_Panel_UnsafeSite_Button"
+                                            CommandParameter="false"
+                                            IsEnabled="True"
+                                            Margin="0"
+                                            HorizontalAlignment="Left"
+                                            MinWidth="156" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" Margin="0,40,0,0">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="IsSiteIssue" Mode="TwoWay" Converter="{StaticResource InverseBooleanToVisibilityConverter}" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="FeedbackBrowserIssueLabel" x:Uid="Feedback_Panel_BrowserIssue_Label"
+                                            Style="{StaticResource BaseTextBlockStyle}"
+                                            FontFamily="Segoe Semibold"
+                                            TextWrapping="Wrap"
+                                            HorizontalAlignment="Left"
+                                            Foreground="{ThemeResource FeedbackPanelControlTextForegroundBrush}"
+                                            Margin="0,0,0,4" />
+                                        <TextBlock x:Name="FeedbackBrowserIssueSubText" x:Uid="Feedback_Panel_BrowserIssue_SubText_Label" Style="{StaticResource FeedbackPanelBasicLabelStyle}" TextWrapping="Wrap" Margin="0,0,0,16" HorizontalAlignment="Left" />
+                                        <Button x:Name="BrowserIssueButton" x:Uid="Feedback_Panel_BrowserIssue_Button"
+                                            CommandParameter="true"
+                                            IsEnabled="True"
+                                            Margin="0,0,0,40"
+                                            HorizontalAlignment="Left"
+                                            MinWidth="156" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="IsSiteIssue" Mode="TwoWay" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="FeedbackUrlLabel" x:Uid="Feedback_Panel_Url_TextBox_Label" Style="{StaticResource FeedbackPanelBasicLabelStyle}" Margin="0,40,0,8" />
+                                        <TextBox x:Name="m_feedbackUrlTextBox" Margin="0,0,0,16">
+                                            <TextBox.Text>
+                                                <Binding Path="Url" Mode="TwoWay" />
+                                            </TextBox.Text>
+                                            <TextBox.LabeledBy>
+                                                <Binding ElementName="FeedbackUrlLabel" />
+                                            </TextBox.LabeledBy>
+                                        </TextBox>
+                                        <TextBlock x:Name="FeedbackDescriptionLabel" x:Uid="Feedback_Panel_Description_TextBox_Label" Style="{StaticResource FeedbackPanelBasicLabelStyle}" Margin="0,0,0,16" />
+                                        <TextBox x:Name="m_feedbackDescriptionTextBox"
+                                            TextWrapping="Wrap"
+                                            AcceptsReturn="True"
+                                            Height="100"
+                                            Margin="0,0,0,20"
+                                            MaxLength="1000">
+                                            <TextBox.Text>
+                                                <Binding Path="Description" Mode="TwoWay" />
+                                            </TextBox.Text>
+                                            <TextBox.LabeledBy>
+                                                <Binding ElementName="FeedbackDescriptionLabel" />
+                                            </TextBox.LabeledBy>
+                                        </TextBox>
+                                        <CheckBox x:Name="m_feedbackShouldSendEmailCheckbox" HorizontalContentAlignment="Stretch">
+                                            <CheckBox.IsChecked>
+                                                <Binding Path="ShouldSendEmail" Mode="TwoWay" />
+                                            </CheckBox.IsChecked>
+                                            <CheckBox.LabeledBy>
+                                                <Binding ElementName="FeedbackIncludeEmailLabel" />
+                                            </CheckBox.LabeledBy>
+                                            <CheckBox.Content>
+                                                <TextBlock x:Name="FeedbackIncludeEmailLabel" x:Uid="Feedback_Panel_IncludeEmail_CheckBox_Label" Style="{StaticResource FeedbackPanelBasicLabelStyle}" Margin="0,0,0,8" />
+                                            </CheckBox.Content>
+                                        </CheckBox>
+                                        <TextBox x:Name="m_feedbackEmailTextBox" Margin="0,0,0,30" MaxLength="250">
+                                            <TextBox.Text>
+                                                <Binding Path="Email" Mode="TwoWay" />
+                                            </TextBox.Text>
+                                            <TextBox.IsEnabled>
+                                                <Binding ElementName="m_feedbackShouldSendEmailCheckbox" Path="IsChecked" />
+                                            </TextBox.IsEnabled>
+                                            <TextBox.LabeledBy>
+                                                <Binding ElementName="FeedbackIncludeEmailLabel" />
+                                            </TextBox.LabeledBy>
+                                        </TextBox>
+                                        <CheckBox x:Name="m_feedbackSendBrowserStateCheckbox" HorizontalContentAlignment="Stretch">
+                                            <CheckBox.IsChecked>
+                                                <Binding Path="ShouldSendBrowserState" Mode="TwoWay" />
+                                            </CheckBox.IsChecked>
+                                            <CheckBox.Content>
+                                                <TextBlock x:Uid="Feedback_Panel_SendAdditionalBrowserInfo_CheckBox_Label" Style="{StaticResource FeedbackPanelBasicLabelStyle}" />
+                                            </CheckBox.Content>
+                                        </CheckBox>
+                                        <HyperlinkButton x:Name="FeedbackPrivacyStatementLink" Margin="0,32">
+                                            <HyperlinkButton.Content>
+                                                <TextBlock TextWrapping="Wrap">
+                                                    <TextBlock.Inlines>
+                                                        <Underline>
+                                                            <Underline.Inlines>
+                                                                <Run x:Uid="Settings_AboutPrivacyStatement_HyperlinkButton" />
+                                                            </Underline.Inlines>
+                                                        </Underline>
+                                                    </TextBlock.Inlines>
+                                                </TextBlock>
+                                            </HyperlinkButton.Content>
+                                        </HyperlinkButton>
+                                        <Button x:Name="FeedbackSendButton" x:Uid="Feedback_Panel_Send_Button"
+                                            CommandParameter="false"
+                                            IsEnabled="True"
+                                            Margin="0,0,0,40"
+                                            HorizontalAlignment="Right"
+                                            MinWidth="156" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

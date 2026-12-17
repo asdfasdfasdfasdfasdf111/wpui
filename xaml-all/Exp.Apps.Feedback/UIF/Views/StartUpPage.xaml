@@ -1,0 +1,316 @@
+<common:PageBase x:Name="pageRoot"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FeedbackApp.UIF.Views"
+    xmlns:common="using:FeedbackApp.Common"
+    xmlns:conv="using:FeedbackApp.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sampleData="using:FeedbackApp.UIF.SampleData"
+    x:Class="FeedbackApp.UIF.Views.StartUpPage"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <common:PageBase.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="UIFPhoneStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="SubmitBoxBG" Color="#FFC4C4C4" />
+                    <SolidColorBrush x:Key="ArrowStroke" Color="#FFFFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="SubmitBoxBG" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="ArrowStroke" Color="{ThemeResource SystemColorWindowColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Style x:Key="DialogTitle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource BlueTitle}" />
+                <Setter Property="FontSize" Value="34" />
+            </Style>
+            <conv:LoadingStateToBooleanConverter x:Key="LoadingStateToBooleanConverter" />
+            <conv:EnumToVisibilityConverter x:Key="EnumToVisibilityConverter" />
+            <Style x:Key="SentenceStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource BlackTextColor}" />
+                <Setter Property="FontSize" Value="16" />
+            </Style>
+            <conv:RelativeTimeConverter x:Key="RelativeTimeConverter" />
+            <Style x:Key="UIFButton" TargetType="Button">
+                <Setter Property="Background" Value="{ThemeResource BlueTitle}" />
+                <Setter Property="Foreground" Value="{ThemeResource WhiteTextColor}" />
+            </Style>
+            <conv:LoadingStateToVisibilityConverter x:Key="LoadingStateToVisibilityConverter" />
+            <conv:ReverseEnumToVisibilityConverter x:Key="ReverseEnumToVisibilityConverter" />
+        </ResourceDictionary>
+    </common:PageBase.Resources>
+    <common:PageBase.Content>
+        <Grid Background="{ThemeResource PhoneWhiteBG}">
+            <Grid.Children>
+                <ScrollViewer>
+                    <ScrollViewer.Content>
+                        <StackPanel Margin="10,0,10,10">
+                            <StackPanel.Children>
+                                <StackPanel Margin="10">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="DialogToShow" Converter="{StaticResource EnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.DialogType.InternetConnection" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_ConnectDialog_Title" Style="{StaticResource DialogTitle}" Text="Please connect" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_ConnectDialog_Sentence" Style="{StaticResource SentenceStyle}" Margin="0,20,0,0" TextWrapping="WrapWholeWords" />
+                                        <Button x:Uid="/FeedbackApp.Resources/UIF_Dialog_RefreshButton"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            Margin="0,20,0,0"
+                                            Content="Button"
+                                            MinWidth="100"
+                                            Width="NaN"
+                                            Style="{StaticResource UIFButton}"
+                                            MinHeight="40">
+                                            <Button.Command>
+                                                <Binding Path="RunCheckCommand" />
+                                            </Button.Command>
+                                        </Button>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel Margin="10">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="DialogToShow" Converter="{StaticResource EnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.DialogType.OldBuild" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_UpgradeDialog_Title" Style="{StaticResource DialogTitle}" Text="Thanks for helping" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_UpgradeDialog_Sentence" Style="{StaticResource SentenceStyle}" Text="Sentence 1" Margin="0,20,0,0" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_WelcomeDialog_PrivacyStatement" Style="{StaticResource SentenceStyle}" Text="Privacy sentence" Margin="0,16,0,0" TextWrapping="WrapWholeWords" />
+                                        <Button x:Uid="/FeedbackApp.Resources/UIF_Dialog_OkButton"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            Margin="0,20,0,0"
+                                            Content="Button"
+                                            MinWidth="100"
+                                            Width="NaN"
+                                            Style="{StaticResource UIFButton}"
+                                            MinHeight="40">
+                                            <Button.Command>
+                                                <Binding Path="OfflineCommand" />
+                                            </Button.Command>
+                                        </Button>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel Margin="10">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="DialogToShow" Converter="{StaticResource EnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.DialogType.Privacy" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PrivacyDialog_Title" Style="{StaticResource DialogTitle}" Text="Allow feedback" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PrivacyDialog_AdjustPrivacySettings" Style="{StaticResource SentenceStyle}" Text="Sentence 1" Margin="0,20,0,0" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PrivacyDialog_ChangePrivacySettings" Style="{StaticResource SentenceStyle}" Text="Sentence 2" Margin="0,16,0,0" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PrivacyDialog_AllowedLevels" Style="{StaticResource SentenceStyle}" Text="Enhanced or Full" Margin="0,16,0,0" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PrivacyDialog_SecondSentence" Style="{StaticResource SentenceStyle}" Text="Sentence 2" Margin="0,16,0,0" TextWrapping="WrapWholeWords" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,20,0,0" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <StackPanel.Children>
+                                                <Button x:Uid="/FeedbackApp.Resources/UIF_Dialog_SettingsButton"
+                                                    Margin="0,0,20,0"
+                                                    Content="Button"
+                                                    MinWidth="100"
+                                                    Width="NaN"
+                                                    Style="{StaticResource UIFButton}"
+                                                    MinHeight="40">
+                                                    <Button.Command>
+                                                        <Binding Path="LaunchSettingsCommand" />
+                                                    </Button.Command>
+                                                </Button>
+                                                <Button x:Uid="/FeedbackApp.Resources/UIF_Dialog_NoThanksButton"
+                                                    Margin="0"
+                                                    Content="Button"
+                                                    MinWidth="100"
+                                                    Width="NaN"
+                                                    Style="{StaticResource UIFButton}"
+                                                    MinHeight="40">
+                                                    <Button.Command>
+                                                        <Binding Path="ExitCommand" />
+                                                    </Button.Command>
+                                                </Button>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel Margin="10">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="DialogToShow" Converter="{StaticResource EnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.DialogType.EnableMoreDiagnostics" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PrivacyInsiderAllowDiagnosticsDialog_Title" Style="{StaticResource DialogTitle}" Text="Enable detailed feedback" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PrivacyInsiderAllowDiagnosticsDialog_Sentence" Style="{StaticResource SentenceStyle}" Text="If you'd like to send us screenshots or collect additional information for problems that you encounter, please change your Diagnostics and usage data setting to be: " Margin="0,20,0,0" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PrivacyDialog_LevelFour" Style="{StaticResource SentenceStyle}" Text="Permission level 4" Margin="0,16,0,0" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PrivacyInsiderAllowDiagnosticsDialog_SentenceTwo" Style="{StaticResource SentenceStyle}" Text="If you decide not to, you can still send us text based feedback at your current setting." Margin="0,16,0,0" TextWrapping="WrapWholeWords" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,20,0,0" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <StackPanel.Children>
+                                                <Button x:Uid="/FeedbackApp.Resources/UIF_Dialog_SettingsButton"
+                                                    Margin="0,0,20,0"
+                                                    Content="Button"
+                                                    MinWidth="100"
+                                                    Width="NaN"
+                                                    Style="{StaticResource UIFButton}"
+                                                    MinHeight="40">
+                                                    <Button.Command>
+                                                        <Binding Path="LaunchSettingsCommand" />
+                                                    </Button.Command>
+                                                </Button>
+                                                <Button x:Uid="/FeedbackApp.Resources/UIF_Dialog_ContinueButton"
+                                                    Margin="0"
+                                                    Content="Continue"
+                                                    MinWidth="100"
+                                                    Width="NaN"
+                                                    Style="{StaticResource UIFButton}"
+                                                    MinHeight="40">
+                                                    <Button.Command>
+                                                        <Binding Path="RunCheckCommand" />
+                                                    </Button.Command>
+                                                </Button>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel Margin="10">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="DialogToShow" Converter="{StaticResource EnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.DialogType.BlockedByGroupPolicy" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_FeedbackNotAllowedDialog_Title" Style="{StaticResource DialogTitle}" Text="Enable detailed feedback" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_FeedbackNotAllowedDialog_Sentence" Style="{StaticResource SentenceStyle}" Text="Sentence 1" Margin="0,20,0,0" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_FeedbackNotAllowedDialog_SentenceTwo" Style="{StaticResource SentenceStyle}" Text="Sentence 2" Margin="0,16,0,0" TextWrapping="WrapWholeWords" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,20,0,0" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <StackPanel.Children>
+                                                <Button x:Uid="/FeedbackApp.Resources/UIF_Dialog_SettingsButton"
+                                                    Margin="0,0,20,0"
+                                                    Content="Button"
+                                                    MinWidth="100"
+                                                    Width="NaN"
+                                                    Style="{StaticResource UIFButton}"
+                                                    MinHeight="40">
+                                                    <Button.Command>
+                                                        <Binding Path="LaunchSettingsCommand" />
+                                                    </Button.Command>
+                                                </Button>
+                                                <Button x:Uid="/FeedbackApp.Resources/UIF_Dialog_ExitButton"
+                                                    Margin="0"
+                                                    Content="Continue"
+                                                    MinWidth="100"
+                                                    Width="NaN"
+                                                    Style="{StaticResource UIFButton}"
+                                                    MinHeight="40">
+                                                    <Button.Command>
+                                                        <Binding Path="ExitCommand" />
+                                                    </Button.Command>
+                                                </Button>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel Margin="10">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="DialogToShow" Converter="{StaticResource EnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.DialogType.NoMSA" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <ProgressBar HorizontalAlignment="Right" VerticalAlignment="Top">
+                                            <ProgressBar.Visibility>
+                                                <Binding Path="ShowSpinner" ConverterParameter="Loading" Converter="{StaticResource LoadingStateToVisibilityConverter}" />
+                                            </ProgressBar.Visibility>
+                                            <ProgressBar.IsIndeterminate>
+                                                <Binding Path="ShowSpinner" ConverterParameter="Loading" Converter="{StaticResource LoadingStateToBooleanConverter}" />
+                                            </ProgressBar.IsIndeterminate>
+                                        </ProgressBar>
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_MSADialog_Title" Style="{StaticResource DialogTitle}" Text="Thanks for helping" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_MSADialog_Sentence" Style="{StaticResource SentenceStyle}" Text="Sentence 1" Margin="0,20,0,0" TextWrapping="WrapWholeWords" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,20,0,0" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <StackPanel.Children>
+                                                <Button x:Uid="/FeedbackApp.Resources/UIF_Dialog_SignInButton"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Center"
+                                                    Margin="0,0,20,0"
+                                                    Content="Button"
+                                                    MinWidth="100"
+                                                    Width="NaN"
+                                                    Style="{StaticResource UIFButton}"
+                                                    MinHeight="40">
+                                                    <Button.Command>
+                                                        <Binding Path="LaunchMobileAuthenticationCommand" />
+                                                    </Button.Command>
+                                                    <Button.IsEnabled>
+                                                        <Binding Path="CanLaunchPicker" />
+                                                    </Button.IsEnabled>
+                                                </Button>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel Margin="10">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="DialogToShow" Converter="{StaticResource EnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.DialogType.GetUserSettingError" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <ProgressBar HorizontalAlignment="Right" VerticalAlignment="Top">
+                                            <ProgressBar.Visibility>
+                                                <Binding Path="ShowSpinner" ConverterParameter="Loading" Converter="{StaticResource LoadingStateToVisibilityConverter}" />
+                                            </ProgressBar.Visibility>
+                                            <ProgressBar.IsIndeterminate>
+                                                <Binding Path="ShowSpinner" ConverterParameter="Loading" Converter="{StaticResource LoadingStateToBooleanConverter}" />
+                                            </ProgressBar.IsIndeterminate>
+                                        </ProgressBar>
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_ErrorDialog_Title" Style="{StaticResource DialogTitle}" Text="We can't get info" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_ErrorDialog_Sentence" Style="{StaticResource SentenceStyle}" Text="Sentence 1" Margin="0,20,0,0" TextWrapping="WrapWholeWords" />
+                                        <StackPanel Orientation="Horizontal" Margin="0,20,0,0" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <StackPanel.Children>
+                                                <Button x:Uid="/FeedbackApp.Resources/UIF_Dialog_TryAgain"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Center"
+                                                    Margin="0,0,20,0"
+                                                    Content="Button"
+                                                    MinWidth="100"
+                                                    Width="NaN"
+                                                    Style="{StaticResource UIFButton}"
+                                                    MinHeight="40">
+                                                    <Button.Command>
+                                                        <Binding Path="GetUserSettingsCommand" />
+                                                    </Button.Command>
+                                                    <Button.IsEnabled>
+                                                        <Binding Path="IsTryAgainButtonEnabled" />
+                                                    </Button.IsEnabled>
+                                                </Button>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel Margin="10">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="DialogToShow" Converter="{StaticResource EnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.DialogType.Welcome" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_WelcomeDialog_Welcome" Style="{StaticResource DialogTitle}" Text="Welcome" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_WelcomeDialog_IntroSentence" Style="{StaticResource SentenceStyle}" Text="Sentence 1" Margin="0,20,0,0" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_WelcomeDialog_FirstInfoPoint" Style="{StaticResource SentenceStyle}" Text="Bullet 1" Margin="0,16,0,0" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_WelcomeDialog_SecondInfoPoint" Style="{StaticResource SentenceStyle}" Text="Bullet 2" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_WelcomeDialog_ThirdInfoPoint" Style="{StaticResource SentenceStyle}" Text="Bullet 2" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_WelcomeDialog_PrivacyStatement" Style="{StaticResource SentenceStyle}" Text="Privacy sentence" Margin="0,16,0,0" TextWrapping="WrapWholeWords" />
+                                        <Button x:Uid="/FeedbackApp.Resources/UIF_Dialog_OkButton"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            Margin="0,20,0,0"
+                                            Content="Button"
+                                            MinWidth="100"
+                                            Width="NaN"
+                                            Style="{ThemeResource UIFButton}"
+                                            MinHeight="40">
+                                            <Button.Command>
+                                                <Binding Path="NavigateToMainAppCommand" />
+                                            </Button.Command>
+                                        </Button>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+            </Grid.Children>
+        </Grid>
+    </common:PageBase.Content>
+</common:PageBase>

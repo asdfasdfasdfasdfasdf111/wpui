@@ -1,0 +1,20 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:o="http://schemas.microsoft.com/office/xaml/2013"
+    xmlns:core="using:Office.UI.Xaml.Core"
+    x:Class="Office.UI.Xaml.Uci.InsightsPreview">
+    <UserControl.Content>
+        <StackPanel Orientation="Vertical">
+            <StackPanel.Children>
+                <core:Button Header="" Height="100" HeaderVisibility="Collapsed" />
+                <core:List>
+                    <core:List.Layout>
+                        <core:Stack />
+                    </core:List.Layout>
+                </core:List>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

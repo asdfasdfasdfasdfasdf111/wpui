@@ -1,0 +1,67 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:controls="using:SpartanXAML"
+    xmlns:viewmodels="using:SpartanViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.SaveReadingListForm">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <CollectionViewSource x:Name="imagesViewSource" x:Key="imagesViewSource" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid x:Name="m_flyoutReadingListForm" VerticalAlignment="Stretch" Height="324">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <StackPanel Orientation="Vertical" Row="0">
+                    <StackPanel.Children>
+                        <controls:DominantImageFlipView x:Name="m_imagesFlipView" HorizontalAlignment="Stretch" Height="180" TabIndex="2">
+                            <controls:DominantImageFlipView.ItemsSource>
+                                <Binding Source="{StaticResource imagesViewSource}" Mode="OneWay" />
+                            </controls:DominantImageFlipView.ItemsSource>
+                            <controls:DominantImageFlipView.ItemTemplate>
+                                <DataTemplate>
+                                    <DataTemplate.Template>
+                                        <Grid Height="240" HorizontalAlignment="Stretch" VerticalAlignment="Top">
+                                            <Grid.Children>
+                                                <Image Width="320" Stretch="UniformToFill">
+                                                    <Image.Source>
+                                                        <Binding />
+                                                    </Image.Source>
+                                                </Image>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </DataTemplate.Template>
+                                </DataTemplate>
+                            </controls:DominantImageFlipView.ItemTemplate>
+                        </controls:DominantImageFlipView>
+                        <Image x:Name="m_screenshotImage" HorizontalAlignment="Stretch" Height="180" Stretch="UniformToFill" Visibility="Collapsed" />
+                        <TextBox x:Name="m_editTitleTextbox" x:Uid="AddReadingListFlyoutName" Margin="12,12,12,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" TabIndex="1" />
+                    </StackPanel.Children>
+                </StackPanel>
+                <Grid VerticalAlignment="Bottom" Row="2" Margin="12,0,12,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="4" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <Button x:Name="m_addToReadingListCommit" x:Uid="AddReadingListFlyoutCommit_Button" Column="0" HorizontalAlignment="Stretch">
+                            <Button.IsEnabled>
+                                <Binding Path="AddReadingListEnabled" />
+                            </Button.IsEnabled>
+                        </Button>
+                        <Button x:Name="m_addToReadingListCancel" x:Uid="AddReadingListFlyoutCancel_Button" Column="2" HorizontalAlignment="Stretch" />
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

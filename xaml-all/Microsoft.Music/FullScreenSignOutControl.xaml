@@ -1,0 +1,38 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Microsoft_Entertainment"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.Framework.FullScreenSignOutControl">
+    <UserControl.Content>
+        <Popup x:Name="DisplayPopup" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+            <Popup.Child>
+                <Border x:Name="DisplayPopupBorder" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                    <Border.Child>
+                        <Grid x:Name="LayoutRoot" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Grid.Children>
+                                <Border Background="{ThemeResource PrimaryBackgroundBrush}" Opacity="0.85" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" />
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <StackPanel.Children>
+                                        <ProgressRing x:Name="SpinnerRing"
+                                            Height="60"
+                                            Width="60"
+                                            Margin="20"
+                                            IsActive="False"
+                                            Foreground="{ThemeResource PrimaryForegroundBrush}" />
+                                        <TextBlock Style="{StaticResource BodyTextBlockStyle}" Foreground="{ThemeResource PrimaryForegroundBrush}" HorizontalAlignment="Center">
+                                            <TextBlock.Text>
+                                                <CustomResource ResourceKey="IDS_SIGNOUT_TITLE" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                    </Border.Child>
+                </Border>
+            </Popup.Child>
+        </Popup>
+    </UserControl.Content>
+</UserControl>

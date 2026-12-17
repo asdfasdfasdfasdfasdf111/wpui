@@ -1,0 +1,61 @@
+<music:DetailPageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:music="using:MS.Entertainment.Music"
+    xmlns:musicControls="using:MS.Entertainment.Music.Controls"
+    xmlns:utils="using:MS.Entertainment.Utilities"
+    x:Class="MS.Entertainment.Music.AlbumDetailPage">
+    <music:DetailPageBase.Content>
+        <controls:PageChromeWithSelection x:Name="PageChrome">
+            <controls:PageChromeWithSelection.Content>
+                <Grid>
+                    <Grid.Children>
+                        <ContentControl x:Name="EmptyContainer" Style="{StaticResource EmptyContainerStretchStyle}" IsTabStop="False" />
+                        <ContentControl x:Name="ErrorContainer" Style="{StaticResource EmptyContainerStretchStyle}" IsTabStop="False" />
+                        <ListView x:Name="TrackDetailsListView" Style="{StaticResource CompactBasicListViewStyle}" IsItemClickEnabled="True" SelectionMode="None" Focus="True">
+                            <ListView.Resources>
+                                <DataTemplate x:Name="LocalCollectionItemTemplate" x:Key="LocalCollectionItemTemplate">
+                                    <DataTemplate.Template>
+                                        <musicControls:AlbumTrackListItemControl Style="{StaticResource AlbumTrackListItemStyle}" />
+                                    </DataTemplate.Template>
+                                </DataTemplate>
+                                <DataTemplate x:Name="StoreItemTemplate" x:Key="StoreItemTemplate">
+                                    <DataTemplate.Template>
+                                        <musicControls:AlbumStoreTrackListItemControl Style="{StaticResource AlbumTrackListItemStyle}" />
+                                    </DataTemplate.Template>
+                                </DataTemplate>
+                            </ListView.Resources>
+                            <ListView.Header>
+                                <musicControls:AlbumBasicInfoControl x:Name="AlbumBasicInfoModule" />
+                            </ListView.Header>
+                            <ListView.Footer>
+                                <StackPanel>
+                                    <StackPanel.Children>
+                                        <Button x:Name="SwitchViewButton" AutomationId="SwitchViewButton" Style="{StaticResource StandardTextButtonStyle}" Margin="12,6,6,18" Foreground="{ThemeResource AccentBrush}" />
+                                        <controls:ModuleWithItemsControl x:Name="ArtistTopAlbumsModule"
+                                            ListAutomationId="ArtistTopAlbumsModule"
+                                            ListItemContainerStyle="{StaticResource AlbumItemContainerStyle}"
+                                            ListOrientation="Horizontal"
+                                            ListOrientationScrollable="True"
+                                            SeparatorLineVisibility="Collapsed">
+                                            <controls:ModuleWithItemsControl.ListItemTemplate>
+                                                <DataTemplate>
+                                                    <DataTemplate.Template>
+                                                        <musicControls:ServiceAlbumListItemControl />
+                                                    </DataTemplate.Template>
+                                                </DataTemplate>
+                                            </controls:ModuleWithItemsControl.ListItemTemplate>
+                                        </controls:ModuleWithItemsControl>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </ListView.Footer>
+                        </ListView>
+                    </Grid.Children>
+                </Grid>
+            </controls:PageChromeWithSelection.Content>
+        </controls:PageChromeWithSelection>
+    </music:DetailPageBase.Content>
+</music:DetailPageBase>

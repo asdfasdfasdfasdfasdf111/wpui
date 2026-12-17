@@ -1,0 +1,86 @@
+<common:SearchPageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="using:FeedbackApp.Common"
+    xmlns:local="using:FeedbackApp.UIF.Views"
+    xmlns:conv="using:FeedbackApp.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="FeedbackApp.UIF.Views.FileUploadPage"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <common:SearchPageBase.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="UIFPhoneStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <conv:LoadingStateToVisibilityConverter x:Key="LoadingStateToVisibilityConverter" />
+            <conv:LoadingStateToBooleanConverter x:Key="LoadingStateToBooleanConverter" />
+            <Style x:Key="ParagraphStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="Foreground" Value="{ThemeResource BlackTextColor}" />
+                <Setter Property="Margin" Value="0,15,0,0" />
+                <Setter Property="TextWrapping" Value="WrapWholeWords" />
+            </Style>
+        </ResourceDictionary>
+    </common:SearchPageBase.Resources>
+    <common:SearchPageBase.Content>
+        <Grid Background="{ThemeResource PhoneWhiteBG}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <StackPanel
+                    Orientation="Vertical"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    MinHeight="10"
+                    Row="0">
+                    <StackPanel.Children>
+                        <ProgressBar HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,2">
+                            <ProgressBar.Visibility>
+                                <Binding Path="UploadState" Converter="{StaticResource LoadingStateToVisibilityConverter}" ConverterParameter="Loading" />
+                            </ProgressBar.Visibility>
+                            <ProgressBar.IsIndeterminate>
+                                <Binding Path="UploadState" Converter="{StaticResource LoadingStateToBooleanConverter}" ConverterParameter="Loading" />
+                            </ProgressBar.IsIndeterminate>
+                        </ProgressBar>
+                    </StackPanel.Children>
+                </StackPanel>
+                <ScrollViewer VerticalScrollMode="Auto" Row="1">
+                    <ScrollViewer.Content>
+                        <StackPanel Margin="20,0">
+                            <StackPanel.Children>
+                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_UploadFiles_UploadFilesTitle" Text="-- Upload feedback data" Style="{ThemeResource PageTitle}" Margin="0,15,0,0" TextWrapping="WrapWholeWords" />
+                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_UploadFiles_UploadInstructionsOne" Text="Sentence 1" Style="{StaticResource ParagraphStyle}" />
+                                <TextBlock Style="{StaticResource ParagraphStyle}">
+                                    <TextBlock.Text>
+                                        <Binding Path="UploadInstructionsString" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource ParagraphStyle}">
+                                    <TextBlock.Text>
+                                        <Binding Path="PendingString" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <Button x:Name="UploadNowButton" x:Uid="/FeedbackApp.Resources/UIF_UploadFiles_UploadFilesButton" Content="Upload files" Margin="0,10,0,0">
+                                    <Button.Command>
+                                        <Binding Path="UploadNowCommand" />
+                                    </Button.Command>
+                                </Button>
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="UploadState" ConverterParameter="Loading" Converter="{StaticResource LoadingStateToVisibilityConverter}" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_UploadFiles_Continue" Text="Sentence 3" Style="{StaticResource ParagraphStyle}" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+            </Grid.Children>
+        </Grid>
+    </common:SearchPageBase.Content>
+</common:SearchPageBase>

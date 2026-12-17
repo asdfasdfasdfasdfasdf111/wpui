@@ -1,0 +1,55 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FeedbackApp.UIF.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="FeedbackApp.UIF.Views.PleaseRegisterPage">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="UIFPhoneStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+    <Page.Content>
+        <Grid Background="{ThemeResource PhoneWhiteBG}">
+            <Grid.ChildrenTransitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition />
+                </TransitionCollection>
+            </Grid.ChildrenTransitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <Grid Row="0" Margin="19,12,0,0">
+                    <Grid.Children>
+                        <TextBlock x:Name="Title" x:Uid="UIF_PleaseRegisterPage_Title" Style="{ThemeResource TitleTextBlockStyle}" Text="Windows Feedback" />
+                    </Grid.Children>
+                </Grid>
+                <Grid Row="1" Margin="19,9.5,19,0">
+                    <Grid.Children>
+                        <RichTextBlock Style="{StaticResource BaseRichTextBlockStyle}">
+                            <RichTextBlock.Blocks>
+                                <Paragraph FontFamily="Segoe UI">
+                                    <Paragraph.Inlines>
+                                        <Run x:Uid="/FeedbackApp.Resources/UIF_PleaseRegisterPage_BeginContent" Text="To use Windows Feedback, you must be registered with the" />
+                                        <Verbatim Value=" " />
+                                        <Hyperlink x:Uid="/FeedbackApp.Resources/UIF_PleaseRegisterPage_Hyperlink_URL" NavigateUri="http://aka.ms/Pns4ty">
+                                            <Hyperlink.Inlines>
+                                                <Run x:Uid="/FeedbackApp.Resources/UIF_PleaseRegisterPage_HyperlinkTitle" Text="Windows Insider Preview Program" />
+                                            </Hyperlink.Inlines>
+                                        </Hyperlink>
+                                        <Run x:Uid="/FeedbackApp.Resources/UIF_PleaseRegisterPage_EndContent" Text=", and connected to the Internet the first time you run the feedback app." />
+                                    </Paragraph.Inlines>
+                                </Paragraph>
+                            </RichTextBlock.Blocks>
+                        </RichTextBlock>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

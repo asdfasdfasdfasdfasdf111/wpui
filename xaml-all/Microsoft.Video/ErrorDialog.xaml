@@ -1,0 +1,27 @@
+<ContentDialog
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.Framework.ErrorDialog"
+    Style="{StaticResource DefaultContentDialogStyle}">
+    <ContentDialog.Content>
+        <StackPanel>
+            <StackPanel.Children>
+                <TextBlock x:Name="SubtitleTextBlock" Style="{StaticResource BiDiSubtitleTextBlockStyle}" Visibility="Collapsed" />
+                <TextBlock x:Name="ErrorDescriptionTextBlock" Style="{StaticResource BiDiBodyTextBlockStyle}" Margin="0,10" />
+                <HyperlinkButton x:Name="WebLinkButton" Style="{StaticResource HyperlinkButtonStyle}" Visibility="Collapsed">
+                    <HyperlinkButton.Content>
+                        <CustomResource ResourceKey="IDS_DIALOG_ERROR_MORE_INFO" />
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+                <TextBlock x:Name="ErrorCodeTextBlock" Margin="0,5,0,0" />
+                <HyperlinkButton x:Name="FeedbackURL">
+                    <HyperlinkButton.Content>
+                        <CustomResource ResourceKey="IDS_SEND_FEEDBACK_TITLE" />
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+            </StackPanel.Children>
+        </StackPanel>
+    </ContentDialog.Content>
+</ContentDialog>

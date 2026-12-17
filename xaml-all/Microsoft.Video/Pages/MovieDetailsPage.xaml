@@ -1,0 +1,341 @@
+<pages:PageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:commonUtils="using:MS.Entertainment.Common.Utilities"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:pages="using:MS.Entertainment.UI.Pages"
+    xmlns:sharedControls="using:MS.Entertainment.UI.Controls"
+    xmlns:videoControls="using:MS.Entertainment.Video.Controls"
+    x:Class="MS.Entertainment.Video.MovieDetailsPage"
+    AutoFire="True">
+    <pages:PageBase.Resources>
+        <Double x:Key="CompactImageHeight" Value="195" />
+        <Double x:Key="NormalImageHeight" Value="340" />
+        <Double x:Key="CompactImageWidth" Value="140" />
+        <Double x:Key="NormalImageWidth" Value="248" />
+    </pages:PageBase.Resources>
+    <pages:PageBase.Content>
+        <controls:PageChrome x:Name="PageChrome">
+            <controls:PageChrome.Title>
+                <CustomResource ResourceKey="IDS_VIDEO_TH_MY_MOVIES_PIVOT_UC" />
+            </controls:PageChrome.Title>
+            <controls:PageChrome.VisualStateGroups>
+                <VisualStateGroup x:Name="ViewportStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="CompactViewport" />
+                        <VisualState x:Name="NormalViewport">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="DownloadProgress" TargetProperty="Width">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="175" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="IdentityContainer" TargetProperty="Padding">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="36" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="ArtworkContainer" TargetProperty="Margin">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0,0,36,0" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="ImageControl" TargetProperty="Width">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource NormalImageWidth}" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="ImageControl" TargetProperty="Height">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource NormalImageHeight}" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="WatchProgress" TargetProperty="Width">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource NormalImageWidth}" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="Metadata" TargetProperty="MinHeight">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="MetadataPart2" TargetProperty="(RelativePanel.RightOf)">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="ArtworkContainer" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="SpecialFeatureContainer" TargetProperty="Margin">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="24,0,24,36" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="SpecialFeatureList" TargetProperty="Margin">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="12,7,12,0" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </controls:PageChrome.VisualStateGroups>
+            <controls:PageChrome.Content>
+                <ScrollViewer AutomationId="MovieDetailsContainer" Style="{StaticResource HeaderFooterAwareScrollViewerStyle}">
+                    <ScrollViewer.Content>
+                        <StackPanel>
+                            <StackPanel.Children>
+                                <Grid>
+                                    <Grid.Background>
+                                        <ImageBrush x:Name="HeaderBackgroundBrush" Stretch="UniformToFill">
+                                            <ImageBrush.ImageSource>
+                                                <Binding Path="Source" ElementName="MovieBackgroundImageControl" />
+                                            </ImageBrush.ImageSource>
+                                        </ImageBrush>
+                                    </Grid.Background>
+                                    <Grid.Children>
+                                        <controls:LibraryItemImageLoadControl x:Name="MovieBackgroundImageControl" BlurRadius="{StaticResource BackgroundImageBlurRadius}" Visibility="Collapsed">
+                                            <controls:LibraryItemImageLoadControl.LibraryId>
+                                                <Binding Path="LibraryID" />
+                                            </controls:LibraryItemImageLoadControl.LibraryId>
+                                            <controls:LibraryItemImageLoadControl.MediaItemType>
+                                                <Binding Path="MediaType" />
+                                            </controls:LibraryItemImageLoadControl.MediaItemType>
+                                        </controls:LibraryItemImageLoadControl>
+                                        <RelativePanel x:Name="IdentityContainer" Background="{ThemeResource BoxArtBackgroundImageThemeBrush}" Padding="12">
+                                            <RelativePanel.Children>
+                                                <Grid x:Name="ArtworkContainer" Margin="0,0,12,0">
+                                                    <Grid.Children>
+                                                        <controls:LibraryItemImageLoadControl x:Name="ImageControl"
+                                                            Width="{StaticResource CompactImageWidth}"
+                                                            Height="{StaticResource CompactImageHeight}"
+                                                            ImageHeight="{StaticResource NormalImageHeight}"
+                                                            ImageWidth="{StaticResource NormalImageWidth}"
+                                                            Stretch="Fill">
+                                                            <controls:LibraryItemImageLoadControl.LibraryId>
+                                                                <Binding Path="LibraryID" />
+                                                            </controls:LibraryItemImageLoadControl.LibraryId>
+                                                            <controls:LibraryItemImageLoadControl.MediaItemType>
+                                                                <Binding Path="MediaType" />
+                                                            </controls:LibraryItemImageLoadControl.MediaItemType>
+                                                        </controls:LibraryItemImageLoadControl>
+                                                        <videoControls:WatchProgressControl x:Name="WatchProgress" Width="{StaticResource CompactImageWidth}" VerticalAlignment="Bottom" AutoCollapse="True">
+                                                            <videoControls:WatchProgressControl.DataContext>
+                                                                <Binding Path="WatchProgress" />
+                                                            </videoControls:WatchProgressControl.DataContext>
+                                                        </videoControls:WatchProgressControl>
+                                                    </Grid.Children>
+                                                </Grid>
+                                                <StackPanel x:Name="Metadata" MinHeight="{StaticResource CompactImageHeight}" RightOf="ArtworkContainer">
+                                                    <StackPanel.Children>
+                                                        <TextBlock x:Name="MetadataForceWidthPlaceholder"
+                                                            Height="0"
+                                                            AccessibilityView="Raw"
+                                                            Opacity="0"
+                                                            Text="wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+                                                            TextWrapping="NoWrap" />
+                                                        <TextBlock
+                                                            AutomationId="MovieTitleTextBox"
+                                                            Style="{StaticResource BiDiContentHeaderTextBlockStyle}"
+                                                            Foreground="{ThemeResource PDPHeaderForegroundBrush}"
+                                                            LineHeight="24"
+                                                            LineStackingStrategy="BlockLineHeight"
+                                                            MaxLines="3"
+                                                            TextWrapping="WrapWholeWords">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="Title" />
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                        <TextBlock AutomationId="PublisherTextBox" Style="{StaticResource BiDiCaptionAltTextBlockStyle}" Foreground="{ThemeResource PDPHeaderForegroundBrush}" TextWrapping="WrapWholeWords">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="Publisher" />
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                        <controls:MetaDataControl x:Name="MetaDataControl" Margin="0,8,0,0" Foreground="{ThemeResource PDPHeaderForegroundBrush}" Opacity="{ThemeResource SecondaryForegroundOpacity}" />
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                                <StackPanel x:Name="MetadataPart2" Margin="0,12" Below="Metadata">
+                                                    <StackPanel.Children>
+                                                        <commonControls:ReflowPanel Margin="-12,0,0,0">
+                                                            <commonControls:ReflowPanel.Children>
+                                                                <controls:CommandButton x:Name="PlayMovieButton" AutomationId="PlayMovieButton" Style="{StaticResource BodyCommandButtonStyle}" Foreground="{ThemeResource PDPHeaderForegroundBrush}">
+                                                                    <controls:CommandButton.Name>
+                                                                        <Binding Path="Label" />
+                                                                    </controls:CommandButton.Name>
+                                                                    <controls:CommandButton.Command>
+                                                                        <Binding />
+                                                                    </controls:CommandButton.Command>
+                                                                    <controls:CommandButton.DataContext>
+                                                                        <Binding Path="PlayMovieCommand" />
+                                                                    </controls:CommandButton.DataContext>
+                                                                </controls:CommandButton>
+                                                                <controls:CommandButton x:Name="DownloadMovieButton" AutomationId="DownloadMovieButton" Style="{StaticResource BodyCommandButtonStyle}" Foreground="{ThemeResource PDPHeaderForegroundBrush}" Visibility="Collapsed">
+                                                                    <controls:CommandButton.Name>
+                                                                        <Binding Path="Label" />
+                                                                    </controls:CommandButton.Name>
+                                                                    <controls:CommandButton.Command>
+                                                                        <Binding />
+                                                                    </controls:CommandButton.Command>
+                                                                    <controls:CommandButton.DataContext>
+                                                                        <Binding Path="DownloadMovieCommand" />
+                                                                    </controls:CommandButton.DataContext>
+                                                                </controls:CommandButton>
+                                                                <controls:CommandButton x:Name="DeleteDownloadedMovieButton" AutomationId="DeleteDownloadedMovieButton" Style="{StaticResource BodyCommandButtonStyle}" Foreground="{ThemeResource PDPHeaderForegroundBrush}" Visibility="Collapsed">
+                                                                    <controls:CommandButton.Name>
+                                                                        <Binding Path="Label" />
+                                                                    </controls:CommandButton.Name>
+                                                                    <controls:CommandButton.Command>
+                                                                        <Binding />
+                                                                    </controls:CommandButton.Command>
+                                                                    <controls:CommandButton.DataContext>
+                                                                        <Binding Path="DeleteDownloadedMovieCommand" />
+                                                                    </controls:CommandButton.DataContext>
+                                                                </controls:CommandButton>
+                                                            </commonControls:ReflowPanel.Children>
+                                                        </commonControls:ReflowPanel>
+                                                        <TextBlock x:Name="InfoText"
+                                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                                            Margin="0,0,0,18"
+                                                            HorizontalAlignment="Left"
+                                                            Foreground="{ThemeResource PDPHeaderForegroundBrush}"
+                                                            Visibility="Collapsed" />
+                                                        <sharedControls:ExpandableTextControl x:Name="DescriptionText"
+                                                            MaxWidth="572"
+                                                            Margin="0,12,0,0"
+                                                            HorizontalAlignment="Left"
+                                                            Foreground="{ThemeResource PDPHeaderForegroundBrush}"
+                                                            MaxLinesCollapsed="3">
+                                                            <sharedControls:ExpandableTextControl.DisplayText>
+                                                                <Binding Path="Description" />
+                                                            </sharedControls:ExpandableTextControl.DisplayText>
+                                                        </sharedControls:ExpandableTextControl>
+                                                        <Grid MaxWidth="450" HorizontalAlignment="Left">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.Children>
+                                                                <sharedControls:DownloadProgressControl x:Name="DownloadProgress" Width="200" Margin="0,18,12,0" BorderThickness="{ThemeResource ProgressBarBorderThickness}" Foreground="{ThemeResource PDPHeaderForegroundBrush}" />
+                                                                <controls:CommandButton x:Name="PauseButton" Style="{StaticResource IconCommandButtonStyle}" Column="1" Foreground="{ThemeResource PDPHeaderForegroundBrush}" Visibility="Collapsed">
+                                                                    <controls:CommandButton.Name>
+                                                                        <CustomResource ResourceKey="IDS_VIDEO_TH_PAUSE_DOWNLOAD_NARRATOR" />
+                                                                    </controls:CommandButton.Name>
+                                                                    <controls:CommandButton.ToolTip>
+                                                                        <CustomResource ResourceKey="IDS_VIDEO_TH_PAUSE_DOWNLOAD_NARRATOR" />
+                                                                    </controls:CommandButton.ToolTip>
+                                                                </controls:CommandButton>
+                                                                <controls:CommandButton x:Name="ResumeButton" Style="{StaticResource IconCommandButtonStyle}" Column="1" Foreground="{ThemeResource PDPHeaderForegroundBrush}" Visibility="Collapsed">
+                                                                    <controls:CommandButton.Name>
+                                                                        <CustomResource ResourceKey="IDS_VIDEO_TH_RESUME_DOWNLOAD_NARRATOR" />
+                                                                    </controls:CommandButton.Name>
+                                                                    <controls:CommandButton.ToolTip>
+                                                                        <CustomResource ResourceKey="IDS_VIDEO_TH_RESUME_DOWNLOAD_NARRATOR" />
+                                                                    </controls:CommandButton.ToolTip>
+                                                                </controls:CommandButton>
+                                                                <controls:CommandButton x:Name="RetryButton" Style="{StaticResource IconCommandButtonStyle}" Column="1" Foreground="{ThemeResource PDPHeaderForegroundBrush}" Visibility="Collapsed">
+                                                                    <controls:CommandButton.Name>
+                                                                        <CustomResource ResourceKey="IDS_VIDEO_TH_RETRY_DOWNLOAD_NARRATOR" />
+                                                                    </controls:CommandButton.Name>
+                                                                    <controls:CommandButton.ToolTip>
+                                                                        <CustomResource ResourceKey="IDS_VIDEO_TH_RETRY_DOWNLOAD_NARRATOR" />
+                                                                    </controls:CommandButton.ToolTip>
+                                                                </controls:CommandButton>
+                                                                <controls:CommandButton x:Name="CancelButton" Style="{StaticResource IconCommandButtonStyle}" Column="2" Foreground="{ThemeResource PDPHeaderForegroundBrush}">
+                                                                    <controls:CommandButton.Name>
+                                                                        <CustomResource ResourceKey="IDS_VIDEO_TH_CANCEL_DOWNLOAD_NARRATOR" />
+                                                                    </controls:CommandButton.Name>
+                                                                    <controls:CommandButton.ToolTip>
+                                                                        <CustomResource ResourceKey="IDS_VIDEO_TH_CANCEL_DOWNLOAD_NARRATOR" />
+                                                                    </controls:CommandButton.ToolTip>
+                                                                </controls:CommandButton>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </RelativePanel.Children>
+                                        </RelativePanel>
+                                    </Grid.Children>
+                                </Grid>
+                                <StackPanel x:Name="SpecialFeatureContainer" Margin="0,0,0,36">
+                                    <StackPanel.Children>
+                                        <Rectangle x:Name="SpecialFeatureSeparator" Height="1" Margin="12,0,12,26" Fill="{ThemeResource SeparatorLineBrush}" Visibility="Collapsed" />
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <TextBlock x:Name="SpecialFeatureHeader"
+                                                    Style="{StaticResource SubheaderTextBlockStyle}"
+                                                    Margin="12,0,0,7"
+                                                    VerticalAlignment="Bottom"
+                                                    Foreground="{ThemeResource PrimaryForegroundBrush}"
+                                                    Visibility="Collapsed">
+                                                    <TextBlock.Text>
+                                                        <CustomResource ResourceKey="IDS_VIDEO_TH_DETAILS_SEASONS_EXTRAS" />
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Grid x:Name="SpecialFeatureListContainer">
+                                            <Grid.Children>
+                                                <Grid x:Name="SpecialFeatureDataLoadingContainer" Visibility="Collapsed">
+                                                    <Grid.Children>
+                                                        <ProgressRing x:Name="SpecialFeatureDataLoadingIndicator" Width="60" Height="60" IsActive="True" />
+                                                    </Grid.Children>
+                                                </Grid>
+                                                <ListView x:Name="SpecialFeatureList"
+                                                    AutomationId="OwnedSpecialFeatureList"
+                                                    Margin="0,7,0,0"
+                                                    IsItemClickEnabled="False"
+                                                    ItemContainerStyle="{StaticResource VideoListViewItemContainerStyle}"
+                                                    VerticalScrollBarVisibility="Hidden"
+                                                    VerticalScrollMode="Disabled"
+                                                    SelectionMode="Single">
+                                                    <ListView.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <DataTemplate.Template>
+                                                                <videoControls:VideoListItemControl />
+                                                            </DataTemplate.Template>
+                                                        </DataTemplate>
+                                                    </ListView.ItemTemplate>
+                                                </ListView>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <controls:ModuleWithItemsControl x:Name="RelatedMoviesModule" ListAutomationId="RelatedMoviesModuleListView" ListItemContainerStyle="{StaticResource MarketplaceItemContainerStyle}" SeparatorLineVisibility="Visible" Style="{StaticResource VideoModuleWithPagedItemsControlStyle}">
+                                    <controls:ModuleWithItemsControl.DataContext>
+                                        <Binding Path="RelatedMoviesModule" />
+                                    </controls:ModuleWithItemsControl.DataContext>
+                                    <controls:ModuleWithItemsControl.ListItemTemplate>
+                                        <DataTemplate>
+                                            <DataTemplate.Template>
+                                                <videoControls:MarketplaceListItemControl Style="{StaticResource MarketplaceMovieListItemControlStyle}" AutoFire="True" />
+                                            </DataTemplate.Template>
+                                        </DataTemplate>
+                                    </controls:ModuleWithItemsControl.ListItemTemplate>
+                                    <controls:ModuleWithItemsControl.ListItemsPanelTemplate>
+                                        <ItemsPanelTemplate>
+                                            <ItemsPanelTemplate.Template>
+                                                <ItemsWrapGrid MaximumRowsOrColumns="1" Orientation="Vertical" />
+                                            </ItemsPanelTemplate.Template>
+                                        </ItemsPanelTemplate>
+                                    </controls:ModuleWithItemsControl.ListItemsPanelTemplate>
+                                </controls:ModuleWithItemsControl>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+            </controls:PageChrome.Content>
+        </controls:PageChrome>
+    </pages:PageBase.Content>
+</pages:PageBase>

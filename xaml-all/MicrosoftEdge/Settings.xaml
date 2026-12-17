@@ -1,0 +1,641 @@
+<Page x:Name="m_settingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:viewmodels="using:SpModel.ViewModel"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.Settings"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Page.Resources>
+        <Style x:Key="SettingHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="TextWrapping" Value="WrapWholeWords" />
+        </Style>
+        <Style x:Key="SettingGroupHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="TextWrapping" Value="WrapWholeWords" />
+        </Style>
+        <DataTemplate x:Key="WrappingHeader">
+            <DataTemplate.Template>
+                <TextBlock TextWrapping="Wrap">
+                    <TextBlock.Text>
+                        <Binding />
+                    </TextBlock.Text>
+                </TextBlock>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <viewmodels:InverseBooleanConverter x:Key="InverseBoolean" />
+        <viewmodels:InverseBooleanToVisibilityConverter x:Key="InverseBooleanVisibility" />
+        <viewmodels:BooleanToVisibilityConverter x:Key="BooleanVisibility" />
+        <Style x:Key="SettingBackChevronStyle" TargetType="Button" BasedOn="{StaticResource BrowserButtonBaseStyle}">
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="FontFamily" Value="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+            <Setter Property="Content" Value="" />
+        </Style>
+        <viewmodels:ObjectToBooleanConverter x:Key="ObjectToBoolean" />
+        <viewmodels:StringToVisibilityConverter x:Key="StringVisibility" />
+    </Page.Resources>
+    <Page.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.Children>
+                <Border Row="0" BorderBrush="{ThemeResource DoubleSplitViewBorderBrush}" BorderThickness="0,0,0,1" Height="44">
+                    <Border.Child>
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel.Children>
+                                <TextBlock x:Uid="Settings_Pane_Title"
+                                    FontFamily="Segoe UI"
+                                    FontWeight="SemiBold"
+                                    FontSize="15"
+                                    VerticalAlignment="Center"
+                                    Margin="12,0,0,0"
+                                    Text="_SETTINGS"
+                                    CharacterSpacing="45">
+                                    <TextBlock.Visibility>
+                                        <Binding Path="CurrentSubPage.PageName" Converter="{StaticResource StringVisibility}" ConverterParameter="Main" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="CurrentSubPage.PageName" Converter="{StaticResource StringVisibility}" ConverterParameter="!Main" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <Button x:Name="m_chevron" x:Uid="Settings_Breadcrumb_BackChevron" Margin="0,0,-12,0" Style="{StaticResource SettingBackChevronStyle}" VerticalAlignment="Center">
+                                            <Button.Visibility>
+                                                <Binding Path="VisibleSettings.BackChevron" Converter="{StaticResource BooleanVisibility}" />
+                                            </Button.Visibility>
+                                        </Button>
+                                        <TextBlock
+                                            FontSize="15"
+                                            FontFamily="Segoe Regular"
+                                            Margin="12,0,0,0"
+                                            Foreground="{ThemeResource SettingsSubPageBrush}"
+                                            VerticalAlignment="Center" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Border.Child>
+                </Border>
+                <ScrollViewer x:Name="m_scrollViewer" Row="1">
+                    <ScrollViewer.Content>
+                        <StackPanel Margin="12,0,20,40">
+                            <StackPanel.Children>
+                                <StackPanel>
+                                    <StackPanel.Visibility>
+                                        <Binding Path="CurrentSubPage.PageName" Converter="{StaticResource StringVisibility}" ConverterParameter="Main" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="Settings_AnyPolicyEnabled_TextBlock"
+                                            TextWrapping="WrapWholeWords"
+                                            FontSize="15"
+                                            VerticalAlignment="Center"
+                                            FontFamily="Segoe UI"
+                                            Foreground="{ThemeResource SettingsGroupPolicyTextBrush}"
+                                            Margin="0,16,0,0">
+                                            <TextBlock.Visibility>
+                                                <Binding Path="AnyPolicyEnabledMain" Converter="{StaticResource BooleanVisibility}" />
+                                            </TextBlock.Visibility>
+                                        </TextBlock>
+                                        <ComboBox x:Name="m_settingsThemeComboBox" x:Uid="Settings_Theme_Label" Header="_Theme" HeaderTemplate="{StaticResource WrappingHeader}" Margin="0,16,0,8" HorizontalAlignment="Stretch">
+                                            <ComboBox.SelectedIndex>
+                                                <Binding Path="Theme" Mode="TwoWay" />
+                                            </ComboBox.SelectedIndex>
+                                            <ComboBox.Visibility>
+                                                <Binding Path="VisibleSettings.Theme" Converter="{StaticResource BooleanVisibility}" />
+                                            </ComboBox.Visibility>
+                                            <ComboBox.Items>
+                                                <ComboBoxItem x:Name="m_settingsThemeLight" x:Uid="Settings_Theme_Light" Content="_Light" />
+                                                <ComboBoxItem x:Name="m_settingsThemeDark" x:Uid="Settings_Theme_Dark" Content="_Dark" />
+                                            </ComboBox.Items>
+                                        </ComboBox>
+                                        <ComboBox x:Name="m_settingsBrowserWebsitePreferenceComboBox" x:Uid="Settings_WebsitePreference_Label" Header="_BrowserWebsitePreferenceOption" HeaderTemplate="{StaticResource WrappingHeader}" Margin="0,12,0,8" HorizontalAlignment="Stretch">
+                                            <ComboBox.SelectedIndex>
+                                                <Binding Path="WebsitePreference" Mode="TwoWay" />
+                                            </ComboBox.SelectedIndex>
+                                            <ComboBox.Visibility>
+                                                <Binding Path="VisibleSettings.WebsitePreference" Converter="{StaticResource BooleanVisibility}" />
+                                            </ComboBox.Visibility>
+                                            <ComboBox.Items>
+                                                <ComboBoxItem x:Name="m_settingsWebsitePreferenceMobile" x:Uid="Settings_WebsitePreference_Mobile" Content="_WebsitePreferenceContent" />
+                                                <ComboBoxItem x:Name="m_settingsWebsitePreferenceDesktop" x:Uid="Settings_WebsitePreference_Desktop" Content="_WebsitePreferenceContent" />
+                                            </ComboBox.Items>
+                                        </ComboBox>
+                                        <StackPanel Margin="0,8">
+                                            <StackPanel.Visibility>
+                                                <Binding Path="VisibleSettings.HomePage" Converter="{StaticResource BooleanVisibility}" />
+                                            </StackPanel.Visibility>
+                                            <StackPanel.Children>
+                                                <TextBlock x:Name="m_homePageHeader" x:Uid="Settings_OpenWith_TextBlock" Text="_Open with" Margin="0" Style="{StaticResource SettingHeaderStyle}" />
+                                                <RadioButton x:Name="m_homePageAboutStart" x:Uid="Settings_HomePage_StartPage_RadioButton" GroupName="HomePageRadioButtons" Content="_Start page" Margin="0,4,0,0">
+                                                    <RadioButton.IsChecked>
+                                                        <Binding Path="IsStartPage" Mode="TwoWay" />
+                                                    </RadioButton.IsChecked>
+                                                </RadioButton>
+                                                <RadioButton x:Name="m_homePageAboutTabs" x:Uid="Settings_HomePage_NewTabPage_RadioButton" GroupName="HomePageRadioButtons" Content="_New tab page" Margin="0,4,0,0">
+                                                    <RadioButton.IsChecked>
+                                                        <Binding Path="IsNewTabPage" Mode="TwoWay" />
+                                                    </RadioButton.IsChecked>
+                                                </RadioButton>
+                                                <RadioButton x:Name="m_homePageLastSession" x:Uid="Settings_HomePage_PreviousPages_RadioButton" GroupName="HomePageRadioButtons" Content="_My previous tabs" Margin="0,4,0,0">
+                                                    <RadioButton.IsChecked>
+                                                        <Binding Path="StartupLastSession" Mode="TwoWay" />
+                                                    </RadioButton.IsChecked>
+                                                </RadioButton>
+                                                <RadioButton x:Name="m_homePageWebPage" x:Uid="Settings_HomePage_SpecificPageOrPages_RadioButton" Margin="0,4,0,0" GroupName="HomePageRadioButtons" Content="_A web page">
+                                                    <RadioButton.IsChecked>
+                                                        <Binding Path="IsWebPage" Mode="TwoWay" />
+                                                    </RadioButton.IsChecked>
+                                                </RadioButton>
+                                                <StackPanel>
+                                                    <StackPanel.Visibility>
+                                                        <Binding Path="IsWebPage" Converter="{StaticResource BooleanVisibility}" />
+                                                    </StackPanel.Visibility>
+                                                    <StackPanel.Children>
+                                                        <local:HomePagesComboBox x:Name="m_homePageSelector" Margin="0,8,0,20" HorizontalAlignment="Stretch" DisplayMemberPath="DisplayName">
+                                                            <local:HomePagesComboBox.SelectedItem>
+                                                                <Binding Path="CurrentHomePages" Mode="TwoWay" />
+                                                            </local:HomePagesComboBox.SelectedItem>
+                                                            <local:HomePagesComboBox.LabeledBy>
+                                                                <Binding ElementName="m_homePageWebPage" />
+                                                            </local:HomePagesComboBox.LabeledBy>
+                                                        </local:HomePagesComboBox>
+                                                        <local:EditListView x:Name="m_homePageCustom" x:Uid="Settings_HomePage_ListView"
+                                                            Style="{StaticResource EditListViewStyle}"
+                                                            PlaceholderText="_Enter a web address"
+                                                            CanReorderItems="True"
+                                                            IsSwipeEnabled="True"
+                                                            AllowDrop="True">
+                                                            <local:EditListView.Visibility>
+                                                                <Binding Path="IsWebPage" Converter="{StaticResource BooleanVisibility}" />
+                                                            </local:EditListView.Visibility>
+                                                            <local:EditListView.ItemsSource>
+                                                                <Binding Path="CustomHomePagesUrls" Mode="TwoWay" />
+                                                            </local:EditListView.ItemsSource>
+                                                        </local:EditListView>
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                        <ComboBox x:Name="m_settingsNewTabPageDisplayOptionComboBox" x:Uid="Settings_General_NewTabPageDisplayOption_ComboBox" Header="_NewTabPageDisplayOption" HeaderTemplate="{StaticResource WrappingHeader}" Margin="0,12,0,8" HorizontalAlignment="Stretch">
+                                            <ComboBox.SelectedIndex>
+                                                <Binding Path="NewTabPageDisplayOption" Mode="TwoWay" />
+                                            </ComboBox.SelectedIndex>
+                                            <ComboBox.Visibility>
+                                                <Binding Path="VisibleSettings.NewTabPage" Converter="{StaticResource BooleanVisibility}" />
+                                            </ComboBox.Visibility>
+                                            <ComboBox.IsEnabled>
+                                                <Binding Path="AllowWebContentOnNewTabPage" />
+                                            </ComboBox.IsEnabled>
+                                            <ComboBox.Items>
+                                                <ComboBoxItem x:Name="m_settingsNewTabPageDisplayOptionTopSitesAndSuggestedContent" x:Uid="Settings_General_NewTabPageDisplayOption_TopSitesAndSuggestedContent" Content="_TopSitesAndSuggestedContent" />
+                                                <ComboBoxItem x:Name="m_settingsNewTabPageDisplayOptionTopSites" x:Uid="Settings_General_NewTabPageDisplayOption_TopSites" Content="_TopSites" />
+                                                <ComboBoxItem x:Name="m_settingsNewTabPageDisplayOptionBlankPage" x:Uid="Settings_General_NewTabPageDisplayOption_BlankPage" Content="_BlankPage" />
+                                            </ComboBox.Items>
+                                        </ComboBox>
+                                        <StackPanel>
+                                            <StackPanel.Visibility>
+                                                <Binding Path="VisibleSettings.FavoritesSubpage" Converter="{StaticResource BooleanVisibility}" />
+                                            </StackPanel.Visibility>
+                                            <StackPanel.Children>
+                                                <TextBlock x:Name="m_settingsFavoritesSettingsLabel" x:Uid="Settings_FavoritesSettings_TextBox" Margin="0,24,0,4" Text="_Favorites settings" Style="{StaticResource SettingGroupHeaderStyle}" />
+                                                <Button x:Name="m_settingsFavoritesSettingsButton" x:Uid="Settings_FavoritesSettings_Button" Margin="0,0,0,8" Content="_View favorites settings" HorizontalAlignment="Left" />
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                        <TextBlock x:Name="m_settingsDeleteHistoryLabel" x:Uid="Settings_History_DeleteHistory_TextBox" Margin="0,24,0,4" Text="_Clear browsing data" TextWrapping="Wrap" Style="{StaticResource SettingGroupHeaderStyle}" />
+                                        <Button x:Name="m_settingsDeleteHistoryButton" x:Uid="Settings_DeleteHistory_Button" Margin="0,0,0,8" Content="_Choose what to clear" HorizontalAlignment="Left" />
+                                        <StackPanel>
+                                            <StackPanel.Visibility>
+                                                <Binding Path="VisibleSettings.Roaming" Converter="{StaticResource BooleanVisibility}" />
+                                            </StackPanel.Visibility>
+                                            <StackPanel.Children>
+                                                <TextBlock x:Name="m_settingsRoamingHeader" x:Uid="Settings_Roaming_Header" Text="_Sync your settings" Margin="0,24,0,0" Style="{StaticResource SettingGroupHeaderStyle}" />
+                                                <TextBlock x:Uid="Settings_Roaming_Message" Text="_Sync your favorites" FontSize="13" Margin="0" TextWrapping="Wrap" />
+                                                <ToggleSwitch x:Name="m_settingsRoamingToggle" x:Uid="Settings_General_Roaming_ToggleSwitch" Margin="0,16,0,4" Header="_Sync settings" HeaderTemplate="{StaticResource WrappingHeader}">
+                                                    <ToggleSwitch.IsOn>
+                                                        <Binding Path="Roaming" Mode="TwoWay" />
+                                                    </ToggleSwitch.IsOn>
+                                                </ToggleSwitch>
+                                                <StackPanel x:Name="m_settingsRoamingErrorPanel">
+                                                    <StackPanel.Visibility>
+                                                        <Binding Path="IsRoamingEnabled" Converter="{StaticResource InverseBoolean}" />
+                                                    </StackPanel.Visibility>
+                                                    <StackPanel.Children>
+                                                        <TextBlock x:Name="m_settingsRoamingError" x:Uid="Settings_Roaming_Error"
+                                                            Text="_To sync your Edge settings, turn on Windows Sync Settings."
+                                                            FontSize="13"
+                                                            Foreground="{ThemeResource SettingsGroupPolicyTextBrush}"
+                                                            Margin="0"
+                                                            TextWrapping="Wrap" />
+                                                        <HyperlinkButton x:Name="m_settingsRoamingUrl" x:Uid="Settings_Roaming_HyperlinkButton" Margin="0,-4,0,8" />
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                        <TextBlock x:Name="m_settingsReadingViewLabel" x:Uid="Settings_ReadingView_TextBox" Margin="0,24,0,8" Text="_Reading" Style="{StaticResource SettingGroupHeaderStyle}" />
+                                        <ComboBox x:Name="m_settingsReadingViewStyleComboBox" x:Uid="Settings_ReadingView_Style_ComboBox" Header="_Style" Margin="0,0,0,8" HorizontalAlignment="Stretch">
+                                            <ComboBox.SelectedIndex>
+                                                <Binding Path="Style" Mode="TwoWay" />
+                                            </ComboBox.SelectedIndex>
+                                            <ComboBox.Items>
+                                                <ComboBoxItem x:Name="m_settingsReadingViewStyleBright" x:Uid="Settings_ReadingView_Style_Bright" Content="_Bright" />
+                                                <ComboBoxItem x:Name="m_settingsReadingViewStyleLight" x:Uid="Settings_ReadingView_Style_Light" Content="_Light" />
+                                                <ComboBoxItem x:Name="m_settingsReadingViewStyleMedium" x:Uid="Settings_ReadingView_Style_Medium" Content="_Medium" />
+                                                <ComboBoxItem x:Name="m_settingsReadingViewStyleDark" x:Uid="Settings_ReadingView_Style_Dark" Content="_Dark" />
+                                            </ComboBox.Items>
+                                        </ComboBox>
+                                        <ComboBox x:Name="m_settingsReadingViewFontSizeComboBox" x:Uid="Settings_ReadingView_FontSize_ComboBox" Header="_Font size" Margin="0,8" HorizontalAlignment="Stretch">
+                                            <ComboBox.SelectedIndex>
+                                                <Binding Path="FontSize" Mode="TwoWay" />
+                                            </ComboBox.SelectedIndex>
+                                            <ComboBox.Items>
+                                                <ComboBoxItem x:Name="m_settingsReadingViewFontSizeSmall" x:Uid="Settings_ReadingView_Fontsize_Small" Content="_Small" />
+                                                <ComboBoxItem x:Name="m_settingsReadingViewFontSizeMedium" x:Uid="Settings_ReadingView_Fontsize_Medium" Content="_Medium" />
+                                                <ComboBoxItem x:Name="m_settingsReadingViewFontSizeLarge" x:Uid="Settings_ReadingView_Fontsize_Large" Content="_Large" />
+                                                <ComboBoxItem x:Name="m_settingsReadingViewFontSizeExtraLarge" x:Uid="Settings_ReadingView_Fontsize_ExtraLarge" Content="_Extra Large" />
+                                            </ComboBox.Items>
+                                        </ComboBox>
+                                        <TextBlock x:Name="m_settingsAdvancedSettingsLabel" x:Uid="Settings_AdvancedSettings_TextBox" Margin="0,24,0,8" Text="_Advanced settings" Style="{StaticResource SettingGroupHeaderStyle}" />
+                                        <Button x:Name="m_settingsAdvancedSettingsButton" x:Uid="Settings_AdvancedSettings_Button" Margin="0,0,0,8" Content="_View advanced settings" HorizontalAlignment="Left" />
+                                        <TextBlock x:Uid="Settings_About_TextBlock" Margin="0,24,0,17" Style="{StaticResource SettingGroupHeaderStyle}" Text="_About this app" />
+                                        <StackPanel Margin="0,0,0,12" Orientation="Vertical">
+                                            <StackPanel.Children>
+                                                <TextBlock x:Name="m_settingsAboutVersion" Style="{StaticResource BodyTextBlockStyle}">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="AppVersion" />
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                                <TextBlock x:Name="m_settingsPlatformVersion" Style="{StaticResource BodyTextBlockStyle}">
+                                                    <TextBlock.Text>
+                                                        <Binding Path="PlatformVersion" />
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                                <TextBlock x:Name="m_settingsCopyright" x:Uid="Settings_About_Copyright" Style="{StaticResource BodyTextBlockStyle}" Text="_(c in a circle) Microsoft 2015" />
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,0,20" Orientation="Vertical">
+                                            <StackPanel.Children>
+                                                <HyperlinkButton x:Name="m_settingsTermsOfUse">
+                                                    <HyperlinkButton.Content>
+                                                        <TextBlock TextWrapping="Wrap">
+                                                            <TextBlock.Inlines>
+                                                                <Underline>
+                                                                    <Underline.Inlines>
+                                                                        <Run x:Uid="Settings_TermsOfUse_HyperlinkButton" />
+                                                                    </Underline.Inlines>
+                                                                </Underline>
+                                                            </TextBlock.Inlines>
+                                                        </TextBlock>
+                                                    </HyperlinkButton.Content>
+                                                </HyperlinkButton>
+                                                <HyperlinkButton x:Name="m_settingsPrivacyStatement">
+                                                    <HyperlinkButton.Content>
+                                                        <TextBlock TextWrapping="Wrap">
+                                                            <TextBlock.Inlines>
+                                                                <Underline>
+                                                                    <Underline.Inlines>
+                                                                        <Run x:Uid="Settings_AboutPrivacyStatement_HyperlinkButton" />
+                                                                    </Underline.Inlines>
+                                                                </Underline>
+                                                            </TextBlock.Inlines>
+                                                        </TextBlock>
+                                                    </HyperlinkButton.Content>
+                                                </HyperlinkButton>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel>
+                                    <StackPanel.Visibility>
+                                        <Binding Path="CurrentSubPage.PageName" Converter="{StaticResource StringVisibility}" ConverterParameter="Advanced" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="Settings_AnyPolicyEnabled_TextBlock"
+                                            TextWrapping="WrapWholeWords"
+                                            FontSize="15"
+                                            VerticalAlignment="Center"
+                                            FontFamily="Segoe UI"
+                                            Foreground="{ThemeResource SettingsGroupPolicyTextBrush}"
+                                            Margin="0,16,0,0">
+                                            <TextBlock.Visibility>
+                                                <Binding Path="AnyPolicyEnabledAdvanced" Converter="{StaticResource BooleanVisibility}" />
+                                            </TextBlock.Visibility>
+                                        </TextBlock>
+                                        <ToggleSwitch x:Name="m_homeButtonToggle" x:Uid="Settings_HomeButton_ToggleSwitch" Margin="0,16,0,0" Header="_Show the Home Button" HeaderTemplate="{StaticResource WrappingHeader}">
+                                            <ToggleSwitch.IsOn>
+                                                <Binding Path="HomeButtonEnabled" Mode="TwoWay" />
+                                            </ToggleSwitch.IsOn>
+                                            <ToggleSwitch.Visibility>
+                                                <Binding Path="VisibleSettings.HomeButton" Converter="{StaticResource BooleanVisibility}" />
+                                            </ToggleSwitch.Visibility>
+                                        </ToggleSwitch>
+                                        <StackPanel Margin="0,4,0,0">
+                                            <StackPanel.Visibility>
+                                                <Binding ElementName="m_homeButtonToggle" Path="IsOn" Mode="OneWay" Converter="{StaticResource BooleanVisibility}" />
+                                            </StackPanel.Visibility>
+                                            <StackPanel.Children>
+                                                <TextBox x:Name="m_homeButtonPageTextBox"
+                                                    IsSpellCheckEnabled="False"
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Stretch"
+                                                    FontFamily="Segoe UI"
+                                                    FontWeight="SemiLight">
+                                                    <TextBox.Text>
+                                                        <Binding Path="HomeButtonPage" Mode="OneWay" />
+                                                    </TextBox.Text>
+                                                </TextBox>
+                                                <Button x:Name="m_homeButtonPageSaveButton" x:Uid="Settings_General_HomePage_Save_Button"
+                                                    Margin="0,8,0,0"
+                                                    MinWidth="120"
+                                                    MinHeight="32"
+                                                    HorizontalAlignment="Right"
+                                                    IsEnabled="False">
+                                                    <Button.CommandParameter>
+                                                        <Binding ElementName="m_homeButtonPageTextBox" Path="Text" Mode="OneWay" />
+                                                    </Button.CommandParameter>
+                                                </Button>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                        <ToggleSwitch x:Name="m_settingsBlockPopupsToggleSwitch" x:Uid="Settings_BlockPopups_ToggleSwitch" Header="_Block pop-ups" HeaderTemplate="{StaticResource WrappingHeader}" Margin="0,8,0,4">
+                                            <ToggleSwitch.IsEnabled>
+                                                <Binding Path="BlockPopupsPolicyEnabled" Converter="{StaticResource InverseBoolean}" />
+                                            </ToggleSwitch.IsEnabled>
+                                            <ToggleSwitch.Visibility>
+                                                <Binding Path="VisibleSettings.PopupBlocker" Converter="{StaticResource BooleanVisibility}" />
+                                            </ToggleSwitch.Visibility>
+                                            <ToggleSwitch.IsOn>
+                                                <Binding Path="BlockPopups" Mode="TwoWay" />
+                                            </ToggleSwitch.IsOn>
+                                        </ToggleSwitch>
+                                        <ToggleSwitch x:Name="m_settingsAdobeFlashPlayerToggle" x:Uid="Settings_Addons_AdobeFlashPlayer_ToggleSwitch" Margin="0,8" Header="_Enable Adobe Flash Player" HeaderTemplate="{StaticResource WrappingHeader}">
+                                            <ToggleSwitch.IsOn>
+                                                <Binding Path="FlashPlayerEnabled" Mode="TwoWay" />
+                                            </ToggleSwitch.IsOn>
+                                            <ToggleSwitch.Visibility>
+                                                <Binding Path="VisibleSettings.AdobeFlashPlayer" Converter="{StaticResource BooleanVisibility}" />
+                                            </ToggleSwitch.Visibility>
+                                        </ToggleSwitch>
+                                        <TextBlock x:Name="m_settingsProxyHeader" x:Uid="Settings_Proxy_TextBlock" Margin="0,16,0,8" Text="_Change network and proxy settings" TextWrapping="Wrap" Style="{StaticResource SettingHeaderStyle}">
+                                            <TextBlock.Visibility>
+                                                <Binding Path="VisibleSettings.Proxy" Converter="{StaticResource BooleanVisibility}" />
+                                            </TextBlock.Visibility>
+                                        </TextBlock>
+                                        <Button x:Name="m_settingsProxyButton" x:Uid="Settings_Proxy_Button" Margin="0,0,0,8" Content="_Open proxy settings" HorizontalAlignment="Left">
+                                            <Button.Visibility>
+                                                <Binding Path="VisibleSettings.Proxy" Converter="{StaticResource BooleanVisibility}" />
+                                            </Button.Visibility>
+                                        </Button>
+                                        <TextBlock x:Name="m_settingsPrivacyHeader" x:Uid="Settings_PrivacyAndServices_Header" Text="_Privacy and services" Margin="0,24,0,0" Style="{StaticResource SettingGroupHeaderStyle}" />
+                                        <TextBlock x:Uid="Settings_Privacy_Message" Text="_Services info" FontSize="13" Margin="0" TextWrapping="Wrap" />
+                                        <HyperlinkButton x:Name="m_settingsLearnMore" x:Uid="Settings_ServicesLearnMore_HyperlinkButton" Margin="0,-4,0,8" />
+                                        <ToggleSwitch x:Uid="Settings_IntelliForms_SavePasswords_ToggleSwitch" Header="_Offer to save passwords" HeaderTemplate="{StaticResource WrappingHeader}" Margin="0,8,0,0">
+                                            <ToggleSwitch.IsEnabled>
+                                                <Binding Path="SavePasswordsPolicyEnabled" Converter="{StaticResource InverseBoolean}" />
+                                            </ToggleSwitch.IsEnabled>
+                                            <ToggleSwitch.IsOn>
+                                                <Binding Path="SavePasswords" Mode="TwoWay" />
+                                            </ToggleSwitch.IsOn>
+                                        </ToggleSwitch>
+                                        <HyperlinkButton x:Uid="Settings_IntelliForms_ManageCreds" Margin="0,-4,0,8">
+                                            <HyperlinkButton.IsEnabled>
+                                                <Binding Path="SavePasswordsPolicyEnabled" Converter="{StaticResource InverseBoolean}" />
+                                            </HyperlinkButton.IsEnabled>
+                                        </HyperlinkButton>
+                                        <ToggleSwitch x:Uid="Settings_IntelliForms_SaveForms_ToggleSwitch" Header="_AutoComplete forms" HeaderTemplate="{StaticResource WrappingHeader}" Margin="0,8,0,4">
+                                            <ToggleSwitch.IsOn>
+                                                <Binding Path="SaveForms" Mode="TwoWay" />
+                                            </ToggleSwitch.IsOn>
+                                            <ToggleSwitch.IsEnabled>
+                                                <Binding Path="SaveFormsPolicyEnabled" Converter="{StaticResource InverseBoolean}" />
+                                            </ToggleSwitch.IsEnabled>
+                                            <ToggleSwitch.Visibility>
+                                                <Binding Path="VisibleSettings.AutofillForms" Converter="{StaticResource BooleanVisibility}" />
+                                            </ToggleSwitch.Visibility>
+                                        </ToggleSwitch>
+                                        <ToggleSwitch x:Name="m_settingsDoNotTrackToggleSwitch" x:Uid="Settings_DoNotTrack_ToggleSwitch" Margin="0,8,0,4" Header="_Send Do Not Track requests" HeaderTemplate="{StaticResource WrappingHeader}">
+                                            <ToggleSwitch.IsEnabled>
+                                                <Binding Path="DoNotTrackPolicyEnabled" Converter="{StaticResource InverseBoolean}" />
+                                            </ToggleSwitch.IsEnabled>
+                                            <ToggleSwitch.IsOn>
+                                                <Binding Path="DoNotTrack" Mode="TwoWay" />
+                                            </ToggleSwitch.IsOn>
+                                        </ToggleSwitch>
+                                        <StackPanel>
+                                            <StackPanel.Visibility>
+                                                <Binding Path="VisibleSettings.Cortana" Converter="{StaticResource BooleanVisibility}" />
+                                            </StackPanel.Visibility>
+                                            <StackPanel.Children>
+                                                <ToggleSwitch x:Name="m_settingsFeaturesCortanaToggleSwitch" x:Uid="Settings_Features_Cortana_ToggleSwitch" Header="_Let Cortana help me in Project Spartan" HeaderTemplate="{StaticResource WrappingHeader}" Margin="0,8,0,0">
+                                                    <ToggleSwitch.IsOn>
+                                                        <Binding Path="ServiceUICortanaEnabled" Mode="TwoWay" />
+                                                    </ToggleSwitch.IsOn>
+                                                </ToggleSwitch>
+                                                <TextBlock x:Uid="Settings_Features_Cortana_Info" Text="_Cortana info" FontSize="13" Margin="0,0,0,8" TextWrapping="Wrap">
+                                                    <TextBlock.Visibility>
+                                                        <Binding ElementName="m_settingsFeaturesCortanaToggleSwitch" Path="IsEnabled" Mode="OneWay" Converter="{StaticResource InverseBooleanVisibility}" />
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                        <StackPanel>
+                                            <StackPanel.Visibility>
+                                                <Binding Path="VisibleSettings.SearchProvider" Converter="{StaticResource BooleanVisibility}" />
+                                            </StackPanel.Visibility>
+                                            <StackPanel.Children>
+                                                <TextBlock x:Uid="Settings_Search_SearchProvider_DefaultScope_TextBlock" Text="_Search in the address bar with" Margin="0,16,0,0" />
+                                                <TextBlock Margin="0,8,0,0" />
+                                                <Button x:Uid="Settings_Search_SearchProvider_ChangeDefaultScope_Button" Content="_Change" Margin="0,8" />
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                        <ToggleSwitch x:Name="m_settingsSearchSuggestions" x:Uid="Settings_Search_ShowSuggestions_ToggleSwitch" Margin="0,12,0,0" Header="_Allow Search Suggestions" HeaderTemplate="{StaticResource WrappingHeader}">
+                                            <ToggleSwitch.IsEnabled>
+                                                <Binding Path="SearchSuggestionsPolicyEnabled" Converter="{StaticResource InverseBoolean}" />
+                                            </ToggleSwitch.IsEnabled>
+                                            <ToggleSwitch.IsOn>
+                                                <Binding Path="SearchSuggestions" Mode="TwoWay" />
+                                            </ToggleSwitch.IsOn>
+                                        </ToggleSwitch>
+                                        <HyperlinkButton Margin="0,-4,0,8">
+                                            <HyperlinkButton.Content>
+                                                <TextBlock TextWrapping="Wrap">
+                                                    <TextBlock.Inlines>
+                                                        <Underline>
+                                                            <Underline.Inlines>
+                                                                <Run x:Uid="Settings_Clear_SearchHistory" />
+                                                            </Underline.Inlines>
+                                                        </Underline>
+                                                    </TextBlock.Inlines>
+                                                </TextBlock>
+                                            </HyperlinkButton.Content>
+                                        </HyperlinkButton>
+                                        <ComboBox x:Name="m_settingsCookies" x:Uid="Settings_Cookies_ComboBox" Margin="0,8,0,24" HorizontalAlignment="Stretch">
+                                            <ComboBox.SelectedIndex>
+                                                <Binding Path="Cookies" Mode="TwoWay" />
+                                            </ComboBox.SelectedIndex>
+                                            <ComboBox.IsEnabled>
+                                                <Binding Path="CookiesPolicyEnabled" Converter="{StaticResource InverseBoolean}" />
+                                            </ComboBox.IsEnabled>
+                                            <ComboBox.Items>
+                                                <ComboBoxItem x:Uid="Settings_Cookies_BlockAll" Content="_Eat all the cookies" />
+                                                <ComboBoxItem x:Uid="Settings_Cookies_BlockThirdParty" Content="_Block only third party cookies" />
+                                                <ComboBoxItem x:Uid="Settings_Cookies_DontBlock" Content="_Don't block cookies" />
+                                            </ComboBox.Items>
+                                        </ComboBox>
+                                        <ToggleSwitch x:Name="m_settingsMediaLicensesToggleSwitch" x:Uid="Settings_MediaLicenses_ToggleSwitch" Header="_Let sites save media licenses on my device" HeaderTemplate="{StaticResource WrappingHeader}" Margin="0,0,0,4">
+                                            <ToggleSwitch.IsOn>
+                                                <Binding Path="MediaLicensesEnabled" Mode="TwoWay" />
+                                            </ToggleSwitch.IsOn>
+                                        </ToggleSwitch>
+                                        <ToggleSwitch x:Name="m_settingsFeaturesFlipAheadToggleSwitch" x:Uid="Settings_Features_FlipAhead_ToggleSwitch" Margin="0,8,0,4" Header="_Turn on Flip Ahead" HeaderTemplate="{StaticResource WrappingHeader}">
+                                            <ToggleSwitch.IsOn>
+                                                <Binding Path="EnableFlipAhead" Mode="TwoWay" />
+                                            </ToggleSwitch.IsOn>
+                                        </ToggleSwitch>
+                                        <ToggleSwitch x:Name="m_settingsSmartScreenToggle" x:Uid="Settings_Features_SmartScreen_ToggleSwitch" Margin="0,8,0,4" Header="_Enable SmartScreen filter" HeaderTemplate="{StaticResource WrappingHeader}">
+                                            <ToggleSwitch.IsEnabled>
+                                                <Binding Path="SmartScreenPolicyEnabled" Converter="{StaticResource InverseBoolean}" />
+                                            </ToggleSwitch.IsEnabled>
+                                            <ToggleSwitch.IsOn>
+                                                <Binding Path="SmartScreen" Mode="TwoWay" />
+                                            </ToggleSwitch.IsOn>
+                                        </ToggleSwitch>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel>
+                                    <StackPanel.Visibility>
+                                        <Binding Path="CurrentSubPage.PageName" Converter="{StaticResource StringVisibility}" ConverterParameter="DeleteHistory" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <local:DeleteHistoryPanel x:Name="m_deleteHistoryPanel" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel>
+                                    <StackPanel.Visibility>
+                                        <Binding Path="CurrentSubPage.PageName" Converter="{StaticResource StringVisibility}" ConverterParameter="FavoritesSettings" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <ToggleSwitch x:Name="m_settingsFavoritesBarToggle" x:Uid="Settings_General_FavoritesBar_ToggleSwitch" Margin="0,22,0,4" Header="_Show the favorites bar" HeaderTemplate="{StaticResource WrappingHeader}">
+                                            <ToggleSwitch.IsOn>
+                                                <Binding Path="FavoritesBar" Mode="TwoWay" />
+                                            </ToggleSwitch.IsOn>
+                                            <ToggleSwitch.Visibility>
+                                                <Binding Path="VisibleSettings.FavoritesBar" Converter="{StaticResource BooleanVisibility}" />
+                                            </ToggleSwitch.Visibility>
+                                        </ToggleSwitch>
+                                        <StackPanel>
+                                            <StackPanel.Visibility>
+                                                <Binding Path="VisibleSettings.ImportFavorites" Converter="{StaticResource BooleanVisibility}" />
+                                            </StackPanel.Visibility>
+                                            <StackPanel.Children>
+                                                <TextBlock x:Name="m_settingsImportFavoritesHeaderLabel" x:Uid="Settings_FavoritesSettings_ImportFavorites_Header" Margin="0,12,0,4" Text="_Import favorites" Style="{StaticResource SettingGroupHeaderStyle}" />
+                                                <TextBlock x:Name="m_settingsImportFavoritesMessageLabel" x:Uid="Settings_FavoritesSettings_ImportFavorites_Message" Margin="0" FontSize="13" Text="_Get your favorites from another browser." TextWrapping="Wrap" />
+                                                <local:ImportFavoritesPanel x:Name="m_importFavoritesPanel" />
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel>
+                                    <StackPanel.Children>
+                                        <local:VaultPasswordsPane x:Name="m_vaultPasswordsPane" Margin="-12,0" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel Margin="12,0">
+                                    <StackPanel.Visibility>
+                                        <Binding Path="CurrentSubPage.PageName" Converter="{StaticResource StringVisibility}" ConverterParameter="AddSearchProvider" />
+                                    </StackPanel.Visibility>
+                                    <StackPanel.Children>
+                                        <ContentControl HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                            <ContentControl.IsEnabled>
+                                                <Binding Path="IsSearchScopesUpdating" Converter="{StaticResource InverseBoolean}" />
+                                            </ContentControl.IsEnabled>
+                                            <ContentControl.Content>
+                                                <StackPanel>
+                                                    <StackPanel.Children>
+                                                        <TextBlock x:Uid="Settings_Search_AddSearchProviderPage_ChooseOne_TextBlock" Text="_Choose one" Style="{StaticResource BodyTextBlockStyle}" Margin="0,20,0,0" />
+                                                        <local:SearchScopeListView x:Name="m_settingsSearchProviderListView" HorizontalContentAlignment="Stretch" Margin="0,20,0,0">
+                                                            <local:SearchScopeListView.SelectedItem>
+                                                                <Binding Path="SelectedSearchScope" Mode="TwoWay" />
+                                                            </local:SearchScopeListView.SelectedItem>
+                                                            <local:SearchScopeListView.ItemTemplate>
+                                                                <DataTemplate>
+                                                                    <DataTemplate.Template>
+                                                                        <StackPanel Margin="0,11">
+                                                                            <StackPanel.Children>
+                                                                                <TextBlock Style="{StaticResource BodyTextBlockStyle}">
+                                                                                    <TextBlock.Text>
+                                                                                        <Binding Path="DisplayName" />
+                                                                                    </TextBlock.Text>
+                                                                                </TextBlock>
+                                                                                <TextBlock Foreground="{ThemeResource SettingsSubPageBrush}" Style="{StaticResource CaptionTextBlockStyle}">
+                                                                                    <TextBlock.Text>
+                                                                                        <Binding Path="Host" />
+                                                                                    </TextBlock.Text>
+                                                                                </TextBlock>
+                                                                            </StackPanel.Children>
+                                                                        </StackPanel>
+                                                                    </DataTemplate.Template>
+                                                                </DataTemplate>
+                                                            </local:SearchScopeListView.ItemTemplate>
+                                                        </local:SearchScopeListView>
+                                                        <ContentControl HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                                            <ContentControl.Content>
+                                                                <Grid>
+                                                                    <Grid.Children>
+                                                                        <StackPanel Margin="0,60,0,0">
+                                                                            <StackPanel.Children>
+                                                                                <Button x:Name="m_settingsSetSearchProviderButton" x:Uid="Settings_Search_AddSearchProviderPage_SetAsDefault_Button"
+                                                                                    Content="_Set as default"
+                                                                                    HorizontalAlignment="Stretch"
+                                                                                    HorizontalContentAlignment="Center"
+                                                                                    IsEnabled="False"
+                                                                                    Margin="0" />
+                                                                                <Button x:Name="m_settingsRemoveSearchProviderButton" x:Uid="Settings_Search_AddSearchProviderPage_Remove_Button"
+                                                                                    Content="_Remove"
+                                                                                    HorizontalAlignment="Stretch"
+                                                                                    HorizontalContentAlignment="Center"
+                                                                                    IsEnabled="False"
+                                                                                    Margin="0,20,0,0" />
+                                                                            </StackPanel.Children>
+                                                                        </StackPanel>
+                                                                        <StackPanel>
+                                                                            <StackPanel.Children>
+                                                                                <ProgressBar IsIndeterminate="True" VerticalAlignment="Top" HorizontalContentAlignment="Stretch">
+                                                                                    <ProgressBar.Visibility>
+                                                                                        <Binding Path="IsSearchScopesUpdating" Converter="{StaticResource BooleanVisibility}" />
+                                                                                    </ProgressBar.Visibility>
+                                                                                </ProgressBar>
+                                                                                <TextBlock FontSize="13" TextWrapping="WrapWholeWords" Foreground="{ThemeResource ErrorTextBlockBrush}">
+                                                                                    <TextBlock.Text>
+                                                                                        <Binding Path="SearchScopeUpdateStatus" />
+                                                                                    </TextBlock.Text>
+                                                                                </TextBlock>
+                                                                            </StackPanel.Children>
+                                                                        </StackPanel>
+                                                                    </Grid.Children>
+                                                                </Grid>
+                                                            </ContentControl.Content>
+                                                        </ContentControl>
+                                                        <HyperlinkButton x:Uid="Settings_Search_AddSearchProviderPage_LearnMore_HyperlinkButton" Content="_Learn more" CommandParameter="http://go.microsoft.com/fwlink/?LinkId=615394" Margin="0,20,0,0" />
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </ContentControl.Content>
+                                        </ContentControl>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

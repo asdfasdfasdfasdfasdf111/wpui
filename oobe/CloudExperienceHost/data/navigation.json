@@ -1,0 +1,528 @@
+{
+    "TEST": {
+        "start": "Test",
+        "Test": {
+            "cxid": "Test",
+            "url": "ms-appx-web:///views/test.html",
+            "visibility": false,
+            "timeout": 5000,
+            "backID": "Bing",
+            "cancelID": "LOCAL"
+        },
+        "Bing": {
+            "cxid": "Bing",
+            "url": "https://www.bing.com",
+            "visibility": true,
+            "initialize": {
+                "getData": "CloudExperienceHost.getContext",
+                "key": "cxh-init"
+            }
+        },
+        "LOCAL": {
+            "cxid": "LOCAL",
+            "url": "ms-appx-web:///views/localAccount.html"
+        }
+    },
+    "LOCALONLY": {
+        "start": "Local",
+        "notifyOnLastFinished": true,
+        "Local": {
+            "cxid": "Local",
+            "url": "ms-appx-web:///views/localAccount.html",
+            "successID": "OemRegistration"
+        },
+        "OemRegistration": {
+            "cxid": "OemRegistration",
+            "url": "ms-appx-web:///views/OEMRegistration.html",
+            "visibility": false
+        }
+    },
+    "FRXAAD": {
+        "start": "AAD",
+        "notifyOnFirstVisible": true,
+        "notifyOnLastFinished": true,
+        "AAD": {
+            "cxid": "AAD",
+            "url": "https://login.microsoftonline.com/WebApp/CloudDomainJoin/4",
+            "showAccountErrorPageOnFailure": true,
+            "initialize": {
+                "getData": "CloudExperienceHost.getAllowedIdentityProviders",
+                "key": "cxh-idps"
+            },
+            "abortID": "LOCAL",
+            "cancelID": "LOCAL",
+            "failID": "LOCAL"
+        },
+        "LOCAL": {
+            "cxid": "LOCAL",
+            "url": "ms-appx-web:///views/localAccount.html",
+            "backID": "AAD"
+        }
+    },
+    "MOSETAAD": {
+        "start": "AAD",
+        "AAD": {
+            "cxid": "AAD",
+            "url": "https://login.microsoftonline.com/WebApp/CloudDomainJoin/4",
+            "showErrorPageOnFailure": true
+        }
+    },
+    "MOSETMSALOCAL": {
+        "start": "MSA",
+        "MSA": {
+            "cxid": "MSA",
+            "url": "https://login.live.com/ppsecure/inlineconnect.srf?id=80601",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParameters",
+            "successID": "NGCEnroll",
+            "showErrorPageOnFailure": true
+        },
+        "NGCEnroll": {
+            "cxid": "NGCEnroll",
+            "url": "https://account.live.com/ngc?fl=enroll",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParameters",
+            "showErrorPageOnFailure": true
+        }
+    },
+    "MOSETMSA": {
+        "start": "RDP",
+        "RDP": {
+            "cxid": "RDP",
+            "url": "ms-appx-web:///views/roamingDisambiguation.html",
+            "successID": "MSA",
+            "visibility": false,
+            "showErrorPageOnFailure": true
+        },
+        "MSA": {
+            "cxid": "MSA",
+            "url": "https://login.live.com/ppsecure/inlineconnect.srf?id=80601",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForLogin",
+            "showErrorPageOnFailure": true
+        }
+    },
+    "SETADDNEWUSER": {
+        "start": "ADDUSER",
+        "ADDUSER": {
+            "cxid": "ADDUSER",
+            "url": "https://account.live.com/adduser?uiflavor=win10",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParameters",
+            "failID": "LOCAL",
+            "offlineID": "LOCAL",
+            "showErrorPageOnFailure": true
+        },
+        "LOCAL": {
+            "cxid": "LOCAL",
+            "url": "ms-appx-web:///views/localAccount.html",
+            "backID": "ADDUSER"
+        }
+    },
+    "SETCHANGEPWD": {
+        "start": "CHANGEPWD",
+        "CHANGEPWD": {
+            "cxid": "CHANGEPWD",
+            "url": "https://account.live.com/client/Password/Change?uiflavor=win10&cpcxt=CPQToken",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParameters",
+            "showErrorPageOnFailure": true
+        }
+    },
+    "TSETADDFAMILY": {
+        "start": "ADDFAMILY",
+        "ADDFAMILY": {
+            "cxid": "ADDFAMILY",
+            "url": "https://account.live.com/addtofamily",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForAccount",
+            "showErrorPageOnFailure": true
+        }
+    },
+    "NTHAAD": {
+        "start": "AADHello",
+        "notifyOnFirstVisible": true,
+        "AADHello": {
+            "cxid": "AADHello",
+            "url": "ms-appx-web:///views/helloEnrollment.html",
+            "ignoreResult": true,
+            "successID": "NGCWithHello",
+            "failID": "NGC",
+            "cancelID": "NGC",
+            "abortID": "NGC",
+            "visibility": false
+        },
+        "NGCWithHello": {
+            "cxid": "NGCWithHello",
+            "url": "https://account.live.com/aadngc?uiflavor=win10&hello=1",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParameters"
+        },
+        "NGC": {
+            "cxid": "NGC",
+            "url": "https://account.live.com/aadngc?uiflavor=win10",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParameters"
+        }
+    },
+    "NTHAADNGCONLY": {
+        "start": "NGC",
+        "notifyOnFirstVisible": true,
+        "NGC": {
+            "cxid": "NGC",
+            "url": "https://account.live.com/aadngc?uiflavor=win10",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParameters"
+        }
+    },
+    "NTH": {
+        "start": "MSA",
+        "msaTicketContext": "OOBE",
+        "notifyOnFirstVisible": true,
+        "MSA": {
+            "cxid": "MSA",
+            "url": "https://login.live.com/ppsecure/inlinePOPAuth.srf?id=80605",
+            "successID": "MSAHello",
+            "failID": "MSAHello",
+            "cancelID": "MSAHello",
+            "abortID": "MSAHello",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForLogin",
+            "httpMethod": "post",
+            "contentType": "application/x-www-form-urlencoded",
+            "initialize": {
+                "getData": "CloudExperienceHost.MSA.getAuthTokenPostData"
+            }
+        },
+        "MSAHello": {
+            "cxid": "MSAHello",
+            "url": "ms-appx-web:///views/helloEnrollment.html",
+            "ignoreResult": true,
+            "successID": "NGCEnrollWithHello",
+            "failID": "NGCEnroll",
+            "cancelID": "OneDrive",
+            "abortID": "NGCEnroll",
+            "visibility": false
+        },
+        "NGCEnrollWithHello": {
+            "cxid": "NGCEnrollWithHello",
+            "url": "https://account.live.com/ngc?fl=enroll&hello=1",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForAccount",
+            "successID": "OneDrive",
+            "failID": "OneDrive",
+            "cancelID": "OneDrive",
+            "abortID": "OneDrive"
+        },
+        "NGCEnroll": {
+            "cxid": "NGCEnroll",
+            "url": "https://account.live.com/ngc?fl=enroll",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForAccount",
+            "successID": "OneDrive",
+            "failID": "OneDrive",
+            "cancelID": "OneDrive",
+            "abortID": "OneDrive"
+        },
+        "OneDrive": {
+            "cxid": "OneDrive",
+            "url": "https://onedrive.live.com/windows/outofboxexperience",
+            "visibility": false
+        }
+    },
+    "FRX": {
+        "start": "IDPS",
+        "msaTicketContext": "OOBE",
+        "notifyOnFirstVisible": true,
+        "notifyOnLastFinished": true,
+        "IDPS": {
+            "cxid": "IDPS",
+            "url": "https://sdx.microsoft.com/frx/idps",
+            "ignoreResult": true,
+            "successID": "",
+            "failID": "LOCAL",
+            "cancelID": "LOCAL",
+            "offlineID": "LOCAL",
+            "abortID": "LOCAL",
+            "showAccountErrorPageOnFailure": true,
+            "visibility": false
+        },
+        "AAD": {
+            "cxid": "AAD",
+            "url": "https://login.microsoftonline.com/WebApp/CloudDomainJoin/4",
+            "successID": "OemRegistration",
+            "failID": "LOCAL",
+            "cancelID": "IDPS",
+            "abortID": "IDPS",
+            "showAccountErrorPageOnFailure": true,
+            "initialize": {
+                "getData": "CloudExperienceHost.getAllowedIdentityProviders",
+                "key": "cxh-idps"
+            }
+        },
+        "MSA": {
+            "cxid": "MSA",
+            "url": "https://login.live.com/ppsecure/inlineconnect.srf?id=80600",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForLogin",
+            "successID": "MSAHello",
+            "failID": "LOCAL",
+            "cancelID": "IDPS",
+            "abortID": "IDPS",
+            "showAccountErrorPageOnFailure": true
+        },
+        "MSAHello": {
+            "cxid": "MSAHello",
+            "url": "ms-appx-web:///views/helloEnrollment.html",
+            "ignoreResult": true,
+            "successID": "NGCEnrollWithHello",
+            "failID": "NGCEnroll",
+            "cancelID": "OneDrive",
+            "abortID": "NGCEnroll",
+            "visibility": false
+        },
+        "NGCEnrollWithHello": {
+            "cxid": "NGCEnrollWithHello",
+            "url": "https://account.live.com/ngc?fl=enroll&hello=1",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForAccount",
+            "ignoreResult": true,
+            "successID": "OneDrive",
+            "failID": "OneDrive",
+            "cancelID": "OneDrive",
+            "abortID": "OneDrive"
+        },
+        "NGCEnroll": {
+            "cxid": "NGCEnroll",
+            "url": "https://account.live.com/ngc?fl=enroll",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForAccount",
+            "ignoreResult": true,
+            "successID": "OneDrive",
+            "failID": "OneDrive",
+            "cancelID": "OneDrive",
+            "abortID": "OneDrive"
+        },
+        "LOCAL": {
+            "cxid": "LOCAL",
+            "url": "ms-appx-web:///views/localAccount.html",
+            "successID": "LocalHello",
+            "backID": "IDPS"
+        },
+        "LocalHello": {
+            "cxid": "LocalHello",
+            "url": "ms-appx-web:///views/helloEnrollment.html",
+            "ignoreResult": true,
+            "successID": "LocalNGC",
+            "failID": "OemRegistration",
+            "cancelID": "OemRegistration",
+            "abortID": "OemRegistration",
+            "visibility": false
+        },
+        "LocalNGC": {
+            "cxid": "LocalNGC",
+            "url": "ms-appx-web:///views/localNgc.html",
+            "ignoreResult": true,
+            "successID": "OemRegistration",
+            "failID": "OemRegistration",
+            "cancelID": "OemRegistration"
+        },
+        "OneDrive": {
+            "cxid": "OneDrive",
+            "url": "https://onedrive.live.com/windows/outofboxexperience",
+            "ignoreResult": true,
+            "successID": "CORTANA",
+            "failID": "CORTANA",
+            "cancelID": "CORTANA",
+            "abortID": "CORTANA",
+            "visibility": false
+        },
+        "CORTANA": {
+            "cxid": "CORTANA",
+            "url": "ms-appx-web:///views/cortana.html",
+            "ignoreResult": true,
+            "successID": "OemRegistration",
+            "failID": "OemRegistration",
+            "cancelID": "OemRegistration",
+            "abortID": "OemRegistration",
+            "visibility": false
+        },
+        "OemRegistration": {
+            "cxid": "OemRegistration",
+            "url": "ms-appx-web:///views/OEMRegistration.html",
+            "ignoreResult": true,
+            "visibility": false
+        }
+    },
+    "FRXMOBILE": {
+        "start": "AAD",
+        "notifyOnLastFinished": true,
+        "AAD": {
+            "cxid": "AAD",
+            "url": "https://login.microsoftonline.com/WebApp/CloudDomainJoin/4",
+            "showErrorPageOnFailure": true,
+            "successID": "NGC"
+        },
+        "NGC": {
+            "cxid": "NGC",
+            "url": "https://account.live.com/aadngc?uiflavor=win10",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParameters"
+        }
+    },
+    "FRXRDX": {
+        "start": "rdxSetup",
+        "msaTicketContext": "OOBE",
+        "notifyOnFirstVisible": true,
+        "notifyOnLastFinished": true,
+        "rdxSetup": {
+            "cxid": "RDXSETUP",
+            "url": "ms-appx-web:///RetailDemo/retailDemoSetup.html",
+            "successID": "rdxMsa",
+            "abortID": "rdxAdmin",
+            "visibility": false
+        },
+        "rdxAdmin": {
+            "cxid": "RDXADMIN",
+            "url": "ms-appx-web:///RetailDemo/retailDemoAdmin.html",
+            "successID": "rdxLocal",
+            "visibility": false
+        },
+        "rdxMsa": {
+            "cxid": "RDXMSA",
+            "url": "ms-appx-web:///RetailDemo/retailDemoMsa.html",
+            "successID": "rdxLocal",
+            "cancelID": "msaSignIn"
+        },
+        "msaSignIn": {
+            "cxid": "MSA",
+            "url": "https://login.live.com/ppsecure/inlineconnect.srf?id=80600",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForLogin",
+            "abortID": "rdxLocal",
+            "failID": "rdxLocal",
+            "offlineID": "rdxLocal",
+            "showAccountErrorPageOnFailure": true
+        },
+        "rdxLocal": {
+            "cxid": "RDXLOCAL",
+            "url": "ms-appx-web:///RetailDemo/retailDemoLocal.html",
+            "visibility": false
+        }
+    },
+    "FRXRDXMOB": {
+        "start": "rdxSetup",
+        "notifyOnFirstVisible": true,
+        "rdxSetup": {
+            "cxid": "RDXSETUP",
+            "url": "ms-appx-web:///RetailDemo/retailDemoSetup.html",
+            "successID": "rdxMsa",
+            "failID": "rdxMsa",
+            "visibility": false
+        },
+        "rdxMsa": {
+            "cxid": "RDXMSA",
+            "url": "ms-appx-web:///RetailDemo/retailDemoMsa.html"
+        }
+    },
+    "RDXPOSTOOBE": {
+        "start": "rdxSetup",
+        "notifyOnFirstVisible": true,
+        "rdxSetup": {
+            "cxid": "RDXSETUP",
+            "url": "ms-appx-web:///RetailDemo/retailDemoSetup.html",
+            "visibility": false
+        }
+    },
+    "RDXRACSKU": {
+        "start": "rdxSetup",
+        "notifyOnFirstVisible": true,
+        "rdxSetup": {
+            "cxid": "RDXSETUP",
+            "url": "ms-appx-web:///RetailDemo/retailDemoSetup.html",
+            "visibility": false
+        }
+    },
+    "MSARDX": {
+        "start": "msaAutocreate",
+        "msaAutocreate": {
+            "cxid": "MSA",
+            "url": "https://account.live.com/rdm",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForAccount"
+        }
+    },
+    "XBOXCONNECT": {
+        "start": "Connect",
+        "msaTicketContext": "OOBE",
+        "Connect": {
+            "cxid": "Connect",
+            "httpMethod": "post",
+            "visibility": false,
+            "timeout": 60000,
+            "showErrorPageOnFailure": false,
+            "encoding": "utf8",
+            "contentType": "application/x-www-form-urlencoded",
+            "url": "https://login.live.com/IfExists.srf?id=80501",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForXbox",
+            "initialize": {
+                "getData": "CloudExperienceHost.MSA.getDevicePostData",
+                "key": "DDA"
+            }
+        }
+    },
+    "XBOXCONNECTWITHEMAIL": {
+        "start": "ConnectWithEmail",
+        "msaTicketContext": "OOBE",
+        "ConnectWithEmail": {
+            "cxid": "Add",
+            "visibility": false,
+            "timeout": 60000,
+            "showErrorPageOnFailure": false,
+            "url": "https://login.live.com/ppsecure/InlineLogin.srf?id=80501&fsui=1",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForXboxConnectWithEmail"
+        }
+    },
+    "MSAPINRESET": {
+        "start": "msaPinReset",
+        "msaPinReset": {
+            "cxid": "msaPinReset",
+            "url": "https://account.live.com/ngc?fl=reset",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForAccount",
+            "showErrorPageOnFailure": true
+        }
+    },
+    "FRXHOLOLENS": {
+        "start": "IDPS",
+        "IDPS": {
+            "cxid": "IDPS",
+            "ignoreResult": true,
+            "url": "https://sdx.microsoft.com/frx/idps",
+            "showErrorPageOnFailure": true,
+            "visibility": false
+        },
+        "AAD": {
+            "cxid": "AAD",
+            "url": "https://login.microsoftonline.com/WebApp/CloudDomainJoin/4",
+            "cancelID": "IDPS",
+            "abortID": "IDPS",
+            "showErrorPageOnFailure": true,
+            "initialize": {
+                "getData": "CloudExperienceHost.getAllowedIdentityProviders",
+                "key": "cxh-idps"
+            }
+        },
+        "MSA": {
+            "cxid": "MSA",
+            "url": "https://login.live.com/ppsecure/inlineconnect.srf?id=80600",
+            "queryStringBuilder": "CloudExperienceHost.MSA.getContextParametersForLogin",
+            "cancelID": "IDPS",
+            "abortID": "IDPS",
+            "showErrorPageOnFailure": true
+        }
+    },
+    "FRXSURFACEHUB": {
+        "start": "AAD",
+        "notifyOnFirstVisible": true,
+        "notifyOnLastFinished": true,
+        "AAD": {
+            "cxid": "AAD",
+            "url": "https://login.microsoftonline.com/WebApp/CloudDomainJoin/4",
+            "showErrorPageOnFailure": true,
+            "initialize": {
+                "getData": "CloudExperienceHost.getAllowedIdentityProviders",
+                "key": "cxh-idps"
+            },
+            "abortID": "LOCAL",
+            "cancelID": "LOCAL",
+            "failID": "LOCAL"
+        },
+        "LOCAL": {
+            "cxid": "LOCAL",
+            "url": "ms-appx-web:///views/surfaceHubAccount.html",
+            "backID": "AAD"
+        }
+    }
+}

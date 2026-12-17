@@ -1,0 +1,38 @@
+<ButtonBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.UI.Controls.DownloadProgressControl">
+    <ButtonBase.Resources>
+        <Style x:Key="ErrorCaptionTextBlockStyle" BasedOn="{StaticResource BiDiCaptionTextBlockStyle}" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{ThemeResource DownloadErrorTextBrush}" />
+        </Style>
+    </ButtonBase.Resources>
+    <ButtonBase.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <ProgressBar x:Name="ProgressBar"
+                    Height="{ThemeResource ProgressBarHeight}"
+                    Background="{ThemeResource ProgressBarBackgroundBrush}"
+                    BorderThickness="{ThemeResource ProgressBarBorderThickness}"
+                    IsIndeterminate="False"
+                    Maximum="1" />
+                <TextBlock x:Name="ProgressText"
+                    Style="{StaticResource BiDiCaptionTextBlockStyle}"
+                    Row="1"
+                    Margin="0,4,0,0"
+                    LineHeight="14"
+                    LineStackingStrategy="BaselineToBaseline"
+                    MaxLines="2"
+                    Opacity="{ThemeResource SecondaryForegroundOpacity}"
+                    TextLineBounds="Tight" />
+            </Grid.Children>
+        </Grid>
+    </ButtonBase.Content>
+</ButtonBase>

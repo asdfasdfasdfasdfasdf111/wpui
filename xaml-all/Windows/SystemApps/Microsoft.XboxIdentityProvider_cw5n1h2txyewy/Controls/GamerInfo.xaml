@@ -1,0 +1,78 @@
+<UserControl x:Name="GamerInfoUserControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XboxIdp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="XboxIdp.GamerInfo">
+    <UserControl.Content>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.Children>
+                <local:PersonTileImage
+                    Column="0"
+                    Width="65"
+                    Height="65"
+                    Margin="0,5,10,0"
+                    DefaultIcon="{StaticResource Icons_Player}"
+                    IconSize="36">
+                    <local:PersonTileImage.ImageSource>
+                        <Binding Path="Gamerpic" />
+                    </local:PersonTileImage.ImageSource>
+                </local:PersonTileImage>
+                <Grid RowSpan="2" Column="1" Margin="5,10,0,10" VerticalAlignment="Top">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <TextBlock Row="0" Style="{StaticResource SubHeaderStyle}" TextTrimming="CharacterEllipsis">
+                            <TextBlock.Text>
+                                <Binding Path="DisplayName" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="DisplayName" Converter="{StaticResource TextLengthToVisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <TextBlock Row="1" Margin="0,0,0,2" Style="{StaticResource SubTitleStyle}" TextTrimming="CharacterEllipsis">
+                            <TextBlock.Text>
+                                <Binding Path="Gamertag" />
+                            </TextBlock.Text>
+                            <TextBlock.Visibility>
+                                <Binding Path="IsRealNamePresent" Converter="{StaticResource VisibilityConverter}" />
+                            </TextBlock.Visibility>
+                        </TextBlock>
+                        <StackPanel Row="2" VerticalAlignment="Top" Orientation="Horizontal">
+                            <StackPanel.Visibility>
+                                <Binding Path="GamerScoreVisibility" ElementName="GamerInfoUserControl" />
+                            </StackPanel.Visibility>
+                            <StackPanel.Children>
+                                <TextBlock
+                                    Margin="0,0,8,0"
+                                    VerticalAlignment="Center"
+                                    AccessibilityView="Raw"
+                                    FontFamily="/Assets/segxsym.ttf#Segoe Xbox Symbol"
+                                    FontSize="12"
+                                    Style="{StaticResource IconStyle}"
+                                    Text="{StaticResource Icons_GamerScore}">
+                                    <TextBlock.Visibility>
+                                        <Binding Path="Gamerscore" Converter="{StaticResource TextLengthToVisibilityConverter}" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                                <TextBlock VerticalAlignment="Center" FontSize="18" Style="{StaticResource SubTitleStyle}">
+                                    <TextBlock.Text>
+                                        <Binding Path="Gamerscore" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

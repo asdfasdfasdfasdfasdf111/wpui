@@ -1,0 +1,54 @@
+<UserControl x:Name="TravelBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:viewmodels="using:SpModel.ViewModel"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.TravelBar">
+    <UserControl.Resources>
+        <viewmodels:BoolToStringConverter x:Key="BoolToStringConverter" />
+        <Double x:Key="FontIconSize" Value="19" />
+        <viewmodels:BoolToStringResourceConverter x:Key="BoolToStringResourceConverter" />
+        <viewmodels:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <StackPanel Orientation="Horizontal">
+            <StackPanel.Children>
+                <Button x:Uid="TravelBar_BackButton" AutomationId="BackButton">
+                    <Button.Content>
+                        <FontIcon x:Uid="TravelBar_BackButton_Icon" FontSize="{StaticResource FontIconSize}" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                    </Button.Content>
+                </Button>
+                <Button x:Name="m_forwardButton" x:Uid="TravelBar_ForwardButton" AutomationId="ForwardButton">
+                    <Button.Content>
+                        <FontIcon x:Uid="TravelBar_ForwardButton_Icon" FontSize="{StaticResource FontIconSize}" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                    </Button.Content>
+                </Button>
+                <Button AutomationId="StopRefreshButton" IsEnabled="True">
+                    <Button.Name>
+                        <Binding Path="PageLoading" Mode="OneWay" Converter="{StaticResource BoolToStringResourceConverter}" ConverterParameter="TravelBar_StopButton/[using:Windows.UI.Xaml.Automation]AutomationProperties/Name|TravelBar_RefreshButton/[using:Windows.UI.Xaml.Automation]AutomationProperties/Name" />
+                    </Button.Name>
+                    <Button.ToolTip>
+                        <Binding Path="PageLoading" Mode="OneWay" Converter="{StaticResource BoolToStringResourceConverter}" ConverterParameter="TravelBar_StopButton/[using:Windows.UI.Xaml.Controls]ToolTipService/ToolTip|TravelBar_RefreshButton/[using:Windows.UI.Xaml.Controls]ToolTipService/ToolTip" />
+                    </Button.ToolTip>
+                    <Button.Content>
+                        <FontIcon FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets">
+                            <FontIcon.Glyph>
+                                <Binding Path="PageLoading" Mode="OneWay" Converter="{StaticResource BoolToStringConverter}" ConverterParameter="|" />
+                            </FontIcon.Glyph>
+                        </FontIcon>
+                    </Button.Content>
+                </Button>
+                <Button x:Name="m_homeButton" x:Uid="HomeButton" Style="{StaticResource BrowserButtonBaseStyle}" Margin="2,0">
+                    <Button.Visibility>
+                        <Binding Path="HomeButtonEnabled" Mode="OneWay" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </Button.Visibility>
+                    <Button.Content>
+                        <TextBlock Text="" FontSize="{StaticResource FontIconSize}" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                    </Button.Content>
+                </Button>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

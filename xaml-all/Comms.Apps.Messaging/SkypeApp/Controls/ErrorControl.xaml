@@ -1,0 +1,124 @@
+﻿<UserControl x:Class="Microsoft.Apps.SkypeApp.Controls.ErrorControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    >
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+        <Grid 
+            Margin="12,0" 
+            MaxWidth="640"
+            >
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="Auto"></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <ScrollViewer VerticalScrollMode="Auto"
+                VerticalScrollBarVisibility="Auto"
+                HorizontalScrollMode="Disabled"
+                VerticalAlignment="Stretch"
+                Grid.Row="0"
+                >
+
+                <StackPanel 
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Left"
+                    >
+
+                    <TextBlock
+                        Margin="0,24,0,0"
+                        Text="{Binding Title}"
+                        Style="{StaticResource TitleTextStyle}"
+                        AutomationProperties.AutomationId="ErrorTitle"
+                        />
+
+                    <TextBlock
+                        Margin="0,24,0,0"
+                        Style="{StaticResource BodyTextStyle}"
+                        Text="{Binding Description}"
+                        AutomationProperties.AutomationId="ErrorDescription"
+                        />
+
+                    <TextBlock
+                        Margin="0,24,0,0"
+                        Style="{StaticResource BodyTextStyle}"
+                        Text="{Binding ErrorCode}"
+                        AutomationProperties.AutomationId="ErrorCode"
+                        />
+
+                    <HyperlinkButton x:Uid="NetworkErrorOpenSettings"
+                        Margin="0,44,0,0"
+                        Style="{StaticResource HyperlinkButtonStyle}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Command="{Binding OpenSettings}"
+                        AutomationProperties.AutomationId="OpenSettings"
+                        Visibility="{Binding ShouldShowRetryButton, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}"
+                        />
+
+                    <HyperlinkButton x:Uid="MoreInfoLink"
+                        Margin="0,44,0,0"
+                        Style="{StaticResource HyperlinkButtonStyle}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Command="{Binding MoreInfo}"
+                        AutomationProperties.AutomationId="MoreInfo"
+                        Visibility="{Binding ShouldShowMoreInfo, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}"
+                        />
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <Button x:Uid="ErrorExitButton"
+                Style="{StaticResource RectangularButtonWithAccentBrushStyle}"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Command="{Binding ExitApplication}"
+                AutomationProperties.AutomationId="ExitButton"
+                Grid.Row="1"
+                Visibility="{Binding ShouldShowRetryButton, Converter={StaticResource InvertedBoolToVisibility}, FallbackValue=Visible}"
+                Margin="0,0,0,10"
+                />
+
+            <Grid
+                HorizontalAlignment="Stretch"
+                Grid.Row = "1"
+                Visibility="{Binding ShouldShowRetryButton, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}"
+                Margin="0,0,0,10"
+                >
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="4"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Uid="ErrorRetryButton"
+                    Grid.Column="1"
+                    Style="{StaticResource RectangularButtonWithAccentBrushStyle}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Command="{Binding Retry}"
+                    IsEnabled="{Binding IsRetryButtonEnabled}"
+                    AutomationProperties.AutomationId="RetryButton"
+                    />
+
+                <Button x:Uid="ErrorExitButton"
+                    Grid.Column="3"
+                    Style="{StaticResource RectangularButtonWithAccentBrushStyle}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Command="{Binding ExitApplication}"
+                    AutomationProperties.AutomationId="ExitButton"
+                    />
+
+            </Grid>
+
+        </Grid>
+    </Grid>
+
+</UserControl>
+

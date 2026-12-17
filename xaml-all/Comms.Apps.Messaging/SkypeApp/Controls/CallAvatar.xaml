@@ -1,0 +1,708 @@
+﻿<UserControl x:ConnectionId='1' x:Class="Microsoft.Apps.SkypeApp.Controls.CallAvatar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:utilities="using:Microsoft.Apps.SkypeApp.Utilities"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.Controls"
+    Name="CallViewAvatarControl"
+    >
+   
+    <Grid>
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:ConnectionId='2' x:Name="AvatarAnimationGroup">
+                <VisualState x:ConnectionId='3' x:Name="AvatarDialingState">
+                    <Storyboard x:ConnectionId='11'                                      >
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="animation_items" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Visible" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.CornerRadius)" Storyboard.TargetName="avatar_scale">
+                            <DiscreteObjectKeyFrame Value="68" KeyTime="0:0:0.0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="avatar_scale" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0.80" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.52" Value="0.80" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.83" Value="0.70" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.10" Value="1.04" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.48" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.97" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="avatar_scale" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0.80" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.52" Value="0.80" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.83" Value="0.70" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.10" Value="1.04" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.48" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.97" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="main_circle" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0.62" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.83" Value="0.62" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.10" Value="1.10" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.48" Value="1.04" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.97" Value="1.04" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="main_circle" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0.62" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.83" Value="0.62" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.10" Value="1.10" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.48" Value="1.04" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.97" Value="1.04" />
+                        </DoubleAnimationUsingKeyFrames>
+                        <!-- Hide Layers and play sounds -->
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ring" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="rad_grad" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_scale_null" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="three_circles" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+                
+                <VisualState x:ConnectionId='4' x:Name="AvatarConnectingState">
+                    <Storyboard RepeatBehavior="Forever">
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="animation_items" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Visible" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.CornerRadius)" Storyboard.TargetName="avatar_scale">
+                            <DiscreteObjectKeyFrame Value="68" KeyTime="0:0:0.0" />
+                        </ObjectAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ring" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.00" Value="0.95" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.68" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.67,1.00" KeyTime="0:0:2.40" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ring" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.00" Value="0.95" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.68" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.67,1.00" KeyTime="0:0:2.40" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="avatar_scale" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.00" Value="0.95" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.68" Value="1.04" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.67,1.00" KeyTime="0:0:2.40" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="avatar_scale" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.00" Value="0.95" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.68" Value="1.04" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.67,1.00" KeyTime="0:0:2.40" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="main_circle" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.00" Value="0.88" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.68" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.67,1.00" KeyTime="0:0:2.40" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="main_circle" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.00" Value="0.88" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.68" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.67,1.00" KeyTime="0:0:2.40" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_scale_null" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.00" Value="0.76" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.68" Value="1.03" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.67,1.00" KeyTime="0:0:2.40" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_scale_null" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.00" Value="0.76" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.68" Value="1.03" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.67,1.00" KeyTime="0:0:2.40" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="rad_grad" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.25" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.40,1.00" KeyTime="0:0:2.80" Value="1.75" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.75" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="rad_grad" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.25" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.40,1.00" KeyTime="0:0:2.80" Value="1.75" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.75" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="rad_grad" Storyboard.TargetProperty="(UIElement.Opacity)">
+                            <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0.3" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:0.92" Value="0.3" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:2.80" Value="0" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="0" />
+                        </DoubleAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="rad_grad" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Visible" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_scale_null" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="three_circles" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+                <VisualState x:ConnectionId='5' x:Name="AvatarCallingState">
+                    <Storyboard RepeatBehavior="Forever" SpeedRatio="1">
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="animation_items" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Visible" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.CornerRadius)" Storyboard.TargetName="avatar_scale">
+                            <DiscreteObjectKeyFrame Value="68" KeyTime="0:0:0.0" />
+                        </ObjectAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ring" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.07" Value="0.94" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.48" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.95" Value="0.94" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:3.35" Value="1.06" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ring" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.07" Value="0.94" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.48" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.95" Value="0.94" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:3.35" Value="1.06" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="avatar_scale" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.07" Value="0.95" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.48" Value="1.04" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.95" Value="0.95" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:3.35" Value="1.04" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="avatar_scale" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.07" Value="0.95" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.48" Value="1.04" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.95" Value="0.95" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:3.35" Value="1.04" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="main_circle" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.07" Value="0.93" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.48" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.95" Value="0.93" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:3.35" Value="1.06" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="main_circle" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.07" Value="0.93" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.48" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.95" Value="0.93" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:3.35" Value="1.06" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_scale_null" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.07" Value="0.79" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.48" Value="1.03" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.95" Value="0.79" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:3.35" Value="1.03" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_scale_null" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.07" Value="0.79" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.48" Value="1.03" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.95" Value="0.79" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:3.35" Value="1.03" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_tl" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.07" Value="1.22" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.48" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.95" Value="1.22" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:3.35" Value="1.06" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_tl" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.07" Value="1.22" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.48" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.95" Value="1.22" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:3.35" Value="1.06" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_br" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.07" Value="1.18" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.48" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.95" Value="1.18" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:3.35" Value="1.06" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_br" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.07" Value="1.18" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:1.48" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.95" Value="1.18" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:3.35" Value="1.06" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="rad_grad_01" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.78" Value="1.24" />
+                            <SplineDoubleKeyFrame KeySpline="0.50,0.00,1.00,1.00" KeyTime="0:0:1.18" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.65" Value="1.24" />
+                            <SplineDoubleKeyFrame KeySpline="0.50,0.00,1.00,1.00" KeyTime="0:0:3.05" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="rad_grad_01" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.78" Value="1.24" />
+                            <SplineDoubleKeyFrame KeySpline="0.50,0.00,1.00,1.00" KeyTime="0:0:1.18" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.65" Value="1.24" />
+                            <SplineDoubleKeyFrame KeySpline="0.50,0.00,1.00,1.00" KeyTime="0:0:3.05" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="rad_grad_02" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.88" Value="1.55" />
+                            <SplineDoubleKeyFrame KeySpline="0.70,0.00,1.00,1.00" KeyTime="0:0:1.27" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.75" Value="1.55" />
+                            <SplineDoubleKeyFrame KeySpline="0.70,0.00,1.00,1.00" KeyTime="0:0:3.15" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="rad_grad_02" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.88" Value="1.55" />
+                            <SplineDoubleKeyFrame KeySpline="0.70,0.00,1.00,1.00" KeyTime="0:0:1.27" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.75" Value="1.55" />
+                            <SplineDoubleKeyFrame KeySpline="0.70,0.00,1.00,1.00" KeyTime="0:0:3.15" Value="1.00" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="rad_grad_03" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.97" Value="1.90" />
+                            <SplineDoubleKeyFrame KeySpline="0.90,0.00,1.00,1.00" KeyTime="0:0:1.38" Value="1.0" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.85" Value="1.90" />
+                            <SplineDoubleKeyFrame KeySpline="0.90,0.00,1.00,1.00" KeyTime="0:0:3.25" Value="1.0" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="rad_grad_03" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.00" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.97" Value="1.90" />
+                            <SplineDoubleKeyFrame KeySpline="0.90,0.00,1.00,1.00" KeyTime="0:0:1.38" Value="1.0" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.88" Value="1.00" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:2.85" Value="1.90" />
+                            <SplineDoubleKeyFrame KeySpline="0.90,0.00,1.00,1.00" KeyTime="0:0:3.25" Value="1.0" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:3.75" Value="1.00" />
+                        </DoubleAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="rad_grad" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+                <VisualState x:ConnectionId='6' x:Name="AvatarAnsweredState">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="animation_items" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Visible" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ring" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.000" Value="1" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.667" Value="0.74" />
+                        </DoubleAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ring" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.000" Value="1" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.667" Value="0.74" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="main_circle" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.000" Value="1" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.667" Value="0.67" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.867" Value="0.10" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.333" Value="0.10" />
+                        </DoubleAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="main_circle" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.000" Value="1" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.667" Value="0.67" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.867" Value="0.10" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.333" Value="0.10" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_tl" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.000" Value="0.88" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.667" Value="20.0" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.867" Value="24.0" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.333" Value="24" />
+                        </DoubleAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_tl" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.000" Value="0.88" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.667" Value="20.0" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.867" Value="24.0" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.333" Value="24" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_tl" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.000" Value="1" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.667" Value="0.76" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.867" Value="0.06" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.333" Value="0.06" />
+                        </DoubleAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_tl" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.000" Value="1" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.667" Value="0.76" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.867" Value="0.06" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.333" Value="0.06" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_br" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.000" Value="-0.88" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.667" Value="-20.0" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.867" Value="-24.0" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.333" Value="-24" />
+                        </DoubleAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_br" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.000" Value="-0.88" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.667" Value="-20.0" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.867" Value="-24.0" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.333" Value="-24" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_br" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.000" Value="1" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.667" Value="0.76" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.867" Value="0.06" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.333" Value="0.06" />
+                        </DoubleAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_br" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.000" Value="1" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.667" Value="0.76" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.867" Value="0.06" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.333" Value="0.06" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)" Storyboard.TargetName="avatar_scale">
+                            <SplineDoubleKeyFrame KeyTime="0" Value="1"/>
+                            <SplineDoubleKeyFrame KeyTime="0:0:0.667" Value="0.74" KeySpline="0.33,0,0,1"/>
+                            <SplineDoubleKeyFrame KeyTime="0:0:0.8" Value="1.3" KeySpline="0.33,0,0,1"/>
+                            <SplineDoubleKeyFrame KeyTime="0:0:1" Value="1.2" KeySpline="0.33,0,0,1"/>
+                        </DoubleAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)" Storyboard.TargetName="avatar_scale">
+                            <SplineDoubleKeyFrame KeyTime="0" Value="1"/>
+                            <SplineDoubleKeyFrame KeyTime="0:0:0.667" Value="0.74" KeySpline="0.33,0,0,1"/>
+                            <SplineDoubleKeyFrame KeyTime="0:0:0.8" Value="1.3" KeySpline="0.33,0,0,1"/>
+                            <SplineDoubleKeyFrame KeyTime="0:0:1" Value="1.2" KeySpline="0.33,0,0,1"/>
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <!-- Hide Layers -->
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="three_circles" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="rad_grad" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="avatar_scale" Storyboard.TargetProperty="(Border.CornerRadius)" >
+                            <DiscreteObjectKeyFrame Value="68" KeyTime="0:0:0.667"/>
+                            <DiscreteObjectKeyFrame Value="0" KeyTime="0:0:0.8"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+                
+                <VisualState x:ConnectionId='7' x:Name="AvatarConnectedState">
+                     <!-- Default state -->
+                </VisualState>
+
+                <VisualState x:ConnectionId='8' x:Name="AvatarOnHoldState">
+                    <Storyboard>
+
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="avatar_scale" Storyboard.TargetProperty="(UIElement.Opacity)">
+                            <DiscreteObjectKeyFrame Value="0.5" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="CallOnHoldRoot" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+                <VisualState x:ConnectionId='9' x:Name="AvatarEndingState">
+                    <Storyboard>
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="avatar_scale" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)">
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.00" Value="1.20" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.28" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.57" Value="1.20" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.00" Value="1.20" />
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="avatar_scale" Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)">
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.00" Value="1.20" />
+                            <SplineDoubleKeyFrame KeySpline="1.00,0.00,0.78,1.00" KeyTime="0:0:0.28" Value="1.06" />
+                            <SplineDoubleKeyFrame KeySpline="0.33,0.00,0.00,1.00" KeyTime="0:0:0.57" Value="1.20" />
+                            <LinearDoubleKeyFrame KeyTime="0:0:1.00" Value="1.20" />
+                        </DoubleAnimationUsingKeyFrames>
+                        <!-- Hide Layers -->
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="three_circles" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="rad_grad" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ring" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="outer_circle_scale_null" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="main_circle" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="avatar_scale" Storyboard.TargetProperty="(UIElement.Opacity)">
+                            <DiscreteObjectKeyFrame Value="0.5" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(Border.CornerRadius)" Storyboard.TargetName="avatar_scale">
+                            <DiscreteObjectKeyFrame Value="0" KeyTime="0:0:0.0" />
+                        </ObjectAnimationUsingKeyFrames>
+
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="CallEndedPanel" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame KeyTime="0:0:0.0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+                <VisualState x:ConnectionId='10' x:Name="AvatarEndedState">
+                    <Storyboard>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="avatar_scale" Storyboard.TargetProperty="(UIElement.Opacity)">
+                            <DiscreteObjectKeyFrame Value="0.5" KeyTime="0:0:0" />
+                        </ObjectAnimationUsingKeyFrames>
+                        
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="CallEndedPanel" Storyboard.TargetProperty="(UIElement.Visibility)">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Viewbox Width="210" Height="210">
+            <Grid Margin="24">
+                <Grid x:ConnectionId='12' x:Name="animation_items"
+                      Visibility="Collapsed"
+                      >
+                    <Grid x:ConnectionId='16' x:Name="outer_circle_scale_null"
+                          Width="160"
+                          Height="160"
+                          RenderTransformOrigin="0.5,0.5"
+                        >
+                        <Ellipse x:ConnectionId='24' x:Name="outer_circle_tl"
+                                 Margin="0"
+                                 Width="92"
+                                 Height="92"
+                                 HorizontalAlignment="Left"
+                                 VerticalAlignment="Top"
+                                 Fill="{ThemeResource AvatarForegroundBrush}"
+                                 RenderTransformOrigin="0.5,0.5"
+                                 >
+                            <Ellipse.RenderTransform>
+                                <CompositeTransform />
+                            </Ellipse.RenderTransform>
+                        </Ellipse>
+                        <Ellipse x:ConnectionId='25' x:Name="outer_circle_br"
+                                Margin="0"
+                                Width="92"
+                                Height="92"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                Fill="{ThemeResource AvatarForegroundBrush}"
+                                RenderTransformOrigin="0.5,0.5"
+                                >
+                            <Ellipse.RenderTransform>
+                                <CompositeTransform />
+                            </Ellipse.RenderTransform>
+                        </Ellipse>
+                        <Grid.RenderTransform>
+                            <CompositeTransform />
+                        </Grid.RenderTransform>
+                    </Grid>
+                    <Grid x:ConnectionId='17' x:Name="three_circles">
+                        <Ellipse x:ConnectionId='21' x:Name="rad_grad_03" 
+                                 Width="124" 
+                                 Height="124" 
+                                 Fill="{ThemeResource AvatarForegroundBrush}"
+                                 Opacity="0.07" 
+                                 RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.RenderTransform>
+                                <CompositeTransform />
+                            </Ellipse.RenderTransform>
+                        </Ellipse>
+                        <Ellipse x:ConnectionId='22' x:Name="rad_grad_02" 
+                                 Width="124" 
+                                 Height="124" 
+                                 Fill="{ThemeResource AvatarForegroundBrush}"
+                                 Opacity="0.15" 
+                                 RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.RenderTransform>
+                                <CompositeTransform />
+                            </Ellipse.RenderTransform>
+                        </Ellipse>
+                        <Ellipse x:ConnectionId='23' x:Name="rad_grad_01" 
+                                 Width="124" 
+                                 Height="124" 
+                                 Fill="{ThemeResource AvatarForegroundBrush}"
+                                 Opacity="0.20" 
+                                 RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.RenderTransform>
+                                <CompositeTransform />
+                            </Ellipse.RenderTransform>
+                        </Ellipse>
+                    </Grid>
+                    <!-- Rad_Grad -->
+                    <Ellipse x:ConnectionId='18' x:Name="rad_grad" 
+                             Width="124" 
+                             Height="124"
+                             Fill="{ThemeResource AvatarForegroundBrush}"
+                             RenderTransformOrigin="0.5,0.5">
+                        <Ellipse.RenderTransform>
+                            <CompositeTransform />
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                    <!--Ring -->
+                    <Ellipse x:ConnectionId='19' x:Name="ring" 
+                             Width="144" 
+                             Height="144" 
+                             Stroke="{ThemeResource AvatarForegroundBrush}"
+                             StrokeThickness="12" 
+                             Fill="Transparent" 
+                             RenderTransformOrigin="0.5,0.5">
+                        <Ellipse.RenderTransform>
+                            <CompositeTransform />
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                    <!-- Main_Circle -->
+                    <Ellipse x:ConnectionId='20' x:Name="main_circle" 
+                             Width="148" 
+                             Height="148" 
+                             Fill="{ThemeResource AvatarForegroundBrush}"
+                             RenderTransformOrigin="0.5,0.5">
+                        <Ellipse.RenderTransform>
+                            <CompositeTransform />
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                </Grid>
+               
+                <!-- Avatar_Scale -->
+                <controls:Avatar x:ConnectionId='13' x:Name="avatar_scale"
+                    Width="136"
+                    Height="136"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    RenderTransformOrigin="0.5,0.5"
+                    Image="{Binding Avatar.Image}"
+                    UseGroupAvatar="{Binding IsConference}"
+                    UseCustomCornerRadius="True"
+                    />
+                
+                <Border x:ConnectionId='14' x:Name="CallOnHoldRoot"
+                        Visibility="Collapsed"
+                        utilities:BindingUtility.Tap="{Binding ResumeCall}">
+                    <FontIcon
+                        FontFamily="{StaticResource SkypeFont}"
+                        FontSize="136"
+                        Glyph="&#xE40F;"
+                        Foreground="{ThemeResource AvatarForegroundBrush}"
+                        AutomationProperties.AutomationId="CallOnHoldIcon"
+                        />
+                </Border>
+
+                <StackPanel x:ConnectionId='15' x:Name="CallEndedPanel"
+                            Visibility="Collapsed"
+                            Orientation="Vertical"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            >
+                    <TextBlock 
+                        Text="{Binding CallDuration}"
+                        Foreground="{ThemeResource AvatarForegroundBrush}"
+                        Style="{StaticResource FirstPartyAppHeader}"
+                        HorizontalAlignment="Center"
+                        />
+                    <TextBlock 
+                        Foreground="{ThemeResource AvatarForegroundBrush}"
+                        Style="{StaticResource FirstPartyAppBody}"
+                        Text="{Binding ElementName=CallViewAvatarControl, Path=AnimationState,
+                            Converter={StaticResource CallStateToText}}"
+                        HorizontalAlignment="Center"
+                        />
+                </StackPanel>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</UserControl>
+

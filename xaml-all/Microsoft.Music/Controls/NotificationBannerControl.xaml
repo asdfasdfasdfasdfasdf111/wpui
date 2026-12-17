@@ -1,0 +1,73 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:commonUtils="using:MS.Entertainment.Common.Utilities"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.Music.Controls.NotificationBannerControl">
+    <UserControl.Content>
+        <Button x:Name="NotificationBannerButton"
+            IsTabStop="False"
+            Style="{StaticResource BasicButtonStyle}"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Center"
+            HorizontalContentAlignment="Stretch"
+            VerticalContentAlignment="Center"
+            Background="{ThemeResource PrimaryBackgroundBrush}">
+            <Button.Content>
+                <StackPanel>
+                    <StackPanel.Children>
+                        <Rectangle Height="1" Margin="12,20" Fill="{ThemeResource SeparatorLineBrush}" />
+                        <Grid x:Name="BannerLayoutGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="48" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <commonControls:MvrFontIcon x:Name="Icon"
+                                    Width="50"
+                                    Margin="2"
+                                    FontSize="42"
+                                    Foreground="{ThemeResource PrimaryForegroundBrush}"
+                                    RenderTransformOrigin="0.5,0.5" />
+                                <StackPanel Margin="12,0,0,0" Column="1">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="PrimaryText"
+                                            AccessibilityView="Raw"
+                                            Style="{StaticResource BodyTextBlockStyle}"
+                                            Foreground="{StaticResource PrimaryForegroundBrush}"
+                                            MaxLines="1"
+                                            TextTrimming="Clip" />
+                                        <TextBlock x:Name="SecondaryText"
+                                            AccessibilityView="Raw"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                            Foreground="{StaticResource PrimaryForegroundBrush}"
+                                            MaxLines="2"
+                                            TextTrimming="Clip" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <Button x:Name="DismissButton"
+                                    IsTabStop="False"
+                                    Style="{StaticResource StandardTextButtonStyle}"
+                                    Column="2"
+                                    Width="48"
+                                    Height="48"
+                                    Foreground="{StaticResource PrimaryForegroundBrush}">
+                                    <Button.Name>
+                                        <CustomResource ResourceKey="IDS_NOTIFICATION_DISMISS_BUTTON_ACC" />
+                                    </Button.Name>
+                                    <Button.Content>
+                                        <commonControls:MvrFontIcon FontSize="14" GlyphName="Cancel" />
+                                    </Button.Content>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                        <Rectangle Height="1" Margin="12,20" Fill="{ThemeResource SeparatorLineBrush}" />
+                    </StackPanel.Children>
+                </StackPanel>
+            </Button.Content>
+        </Button>
+    </UserControl.Content>
+</UserControl>

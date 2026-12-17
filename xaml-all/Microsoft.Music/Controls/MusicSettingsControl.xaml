@@ -1,0 +1,56 @@
+<UserControl x:Name="MusicSettingsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonUtils="using:MS.Entertainment.Common.Utilities"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sharedShell="using:MS.Entertainment.UI.Shell"
+    x:Class="MS.Entertainment.Music.Controls.MusicSettingsControl">
+    <UserControl.Content>
+        <StackPanel Margin="0,12,0,0">
+            <StackPanel.VisualStateGroups>
+                <VisualStateGroup x:Name="SignInStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="SignedIn">
+                            <VisualState.Setters>
+                                <Setter Target="ManageDevicesURL.Visibility" Value="Visible" />
+                                <Setter Target="ManageSubscriptionURL.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="SignedOut">
+                            <VisualState.Setters>
+                                <Setter Target="ManageDevicesURL.Visibility" Value="Collapsed" />
+                                <Setter Target="ManageSubscriptionURL.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </StackPanel.VisualStateGroups>
+            <StackPanel.Children>
+                <HyperlinkButton x:Name="ManageSubscriptionURL" Margin="12,0,0,0" Visibility="Collapsed">
+                    <HyperlinkButton.Content>
+                        <CustomResource ResourceKey="IDS_SETTINGS_ACCOUNT_MANAGE_MUSIC_PASS" />
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+                <HyperlinkButton x:Name="ManageDevicesURL" Margin="12,0,0,0" Visibility="Collapsed">
+                    <HyperlinkButton.Content>
+                        <CustomResource ResourceKey="IDS_SETTINGS_ACCOUNT_MANAGE_DEVICES_HEADER_TC" />
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ScrollViewer.Content>
+                        <ItemsControl x:Name="SettingsList" AutomationId="PrimarySettingsList" VerticalAlignment="Stretch">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DataTemplate.Template>
+                                        <HyperlinkButton Margin="12,0,0,0" />
+                                    </DataTemplate.Template>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>WPUI · Windows Phone UI 解包</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0e;color:#dcdce2;font-family:"PingFang SC",sans-serif;padding:48px 56px;max-width:1240px}
+h1{font-size:30px;font-weight:500;letter-spacing:.5px}
+.sub{color:#8a8a94;font-size:13px;margin:8px 0 34px;font-family:ui-monospace,monospace}
+.cards{display:flex;flex-wrap:wrap;gap:18px}
+a.card{display:block;width:370px;background:#14141a;border:1px solid #23232b;border-radius:14px;padding:20px 22px;color:#dcdce2;text-decoration:none}
+a.card:hover{border-color:#0a84ff}
+a.card h2{font-size:17px;font-weight:500;margin-bottom:8px}
+a.card p{font-size:13px;color:#8d8d99;line-height:1.6}
+.tag{display:inline-block;background:#1c1c24;border:1px solid #2c2c36;color:#8ab4d8;border-radius:6px;font-size:11px;padding:2px 7px;margin-right:6px}
+</style></head><body>
+<h1>WPUI · Windows Phone (W10M 10586) UI 解包</h1>
+<div class="sub">388 个 XAML · OOBE CloudExperienceHost（原版 HTML）· 42 张 splash · UIX 壳资源</div>
+<div class="cards">
+  <a class="card" href="index.html"><h2>① 目录 · 388 个 XAML</h2>
+    <p><span class="tag">catalog</span>按包列出的全部解包 XAML 页面（12 个包：Music/Video/Messaging/Edge/Outlook/Feedback/Photos/Cortana/…）</p></a>
+  <a class="card" href="viewer.html"><h2>② XAML → HTML 渲染器</h2>
+    <p><span class="tag">wpui.js</span>浏览器端渲染任意一页 XAML；带 VisualState 按钮（Storyboard→Web Animations）</p></a>
+  <a class="card" href="oobe/CloudExperienceHost/host.html"><h2>③ OOBE 初次启动（原版）</h2>
+    <p><span class="tag">CloudExperienceHost</span>16 个原始 HTML 页 + 字符串（resources.pri）+ bridge stub，6 个视图可跑</p></a>
+  <a class="card" href="splash/index.html"><h2>④ splash 拼图</h2>
+    <p><span class="tag">42 png</span>从 appx 里抽出的启动画面</p></a>
+  <a class="card" href="../CORTANA-RENDER-DEMO/index.html"><h2>⑤ Cortana 渲染 demo</h2>
+    <p><span class="tag">xaml2html</span>GreetingsControl + SearchBoxControl 的渲染 demo</p></a>
+  <a class="card" href="uix/README.md"><h2>⑥ 壳 / UIX 笔记</h2>
+    <p><span class="tag">UIB</span>Start / ShellChrome 是 UIX 二进制（129 个 dll 带 UIB）</p></a>
+</div>
+</body></html>

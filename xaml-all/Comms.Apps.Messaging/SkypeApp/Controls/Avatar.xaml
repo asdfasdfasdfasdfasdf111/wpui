@@ -1,0 +1,94 @@
+﻿<UserControl 
+    x:Class="Microsoft.Apps.SkypeApp.Controls.Avatar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:converters="using:Microsoft.Apps.SkypeApp.Converters"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.Controls"
+    d:DesignHeight="48"
+    d:DesignWidth="48"
+    mc:Ignorable="d"
+    >
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <Style TargetType="ContentControl" x:Key="avatarStyle">
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ContentControl">
+                            <Grid>
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="GlyphStates" >
+                                        <VisualState x:Name="GlyphState_Person" >
+                                            <Storyboard>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="avatarFace" Storyboard.TargetProperty="(FontIcon.Glyph)">
+                                                    <DiscreteObjectKeyFrame Value="{StaticResource ContactGlyph}" KeyTime="0:0:0" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="GlyphState_Group" >
+                                            <Storyboard>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="avatarFace" Storyboard.TargetProperty="(FontIcon.Glyph)">
+                                                    <DiscreteObjectKeyFrame Value="{StaticResource ContactGroupGlyph}" KeyTime="0:0:0" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="ViewStates" >
+                                        <VisualState x:Name="ViewState_DefaultImage" >
+                                            <Storyboard>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="avatarFace" Storyboard.TargetProperty="(UIElement.Visibility)">
+                                                    <DiscreteObjectKeyFrame Value="Visible" KeyTime="0:0:0" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="avatarBorder" Storyboard.TargetProperty="(UIElement.Background)" >
+                                                    <DiscreteObjectKeyFrame KeyTime="0:0:0.125" Value="{ThemeResource AvatarCircleBackgroundBrush}"/>
+                                                </ObjectAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="ViewState_LoadedImage">
+                                            <Storyboard>
+                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="avatarFace" Storyboard.TargetProperty="(UIElement.Visibility)">
+                                                    <DiscreteObjectKeyFrame Value="Collapsed" KeyTime="0:0:0" />
+                                                </ObjectAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                
+                                <Border 
+                                    x:Name="avatarBorder"
+                                    Background="{ThemeResource AvatarCircleBackgroundBrush}"
+                                    BorderBrush="{ThemeResource AvatarStrokeBrush}"
+                                    BorderThickness="2"
+                                    FlowDirection="LeftToRight"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    />
+                                <FontIcon 
+                                    x:Name="avatarFace"
+                                    Glyph="{StaticResource ContactGlyph}"
+                                    FontFamily="{StaticResource SkypeFont}"
+                                    Visibility="Collapsed"
+                                    Foreground="{ThemeResource AvatarForegroundBrush}"
+                                    FlowDirection="LeftToRight"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
+    <ContentControl x:ConnectionId='1'
+        x:Name="avatarContent"
+        Style="{StaticResource avatarStyle}"
+        />
+
+</UserControl>
+

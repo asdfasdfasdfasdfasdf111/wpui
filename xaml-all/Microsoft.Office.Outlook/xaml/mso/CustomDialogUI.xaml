@@ -1,0 +1,44 @@
+<!--
+	Copyright (c) Microsoft. All rights reserved.
+-->
+
+<UserControl x:Class="MOX.CustomDialogUI"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:mox="using:MOX"
+	xmlns:core="using:Office.UI.Xaml.Core"
+	xmlns:o="http://schemas.microsoft.com/office/xaml/2013"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+	mc:Ignorable="o">
+	<o:Includes>
+		<o:Include Name="/xaml/flux/controls/winrt/DialogButtonsLayout.h"/>
+	</o:Includes>
+	<Grid x:Name="gridDialogBackground" KeyDown="Dialog_KeyDown">
+		<Grid x:Name="innerDialogGrid" VerticalAlignment="Center" HorizontalAlignment="Center" MaxHeight="756" Margin="0,12,0,12">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition x:Name="leftCol" Width="24" />
+				<ColumnDefinition x:Name="centerCol" MinWidth="272" MaxWidth="548"/>
+				<ColumnDefinition x:Name="rightCol" Width="24" />
+			</Grid.ColumnDefinitions>
+			<Grid.RowDefinitions>
+				<RowDefinition Height="*"/>
+				<RowDefinition Height="Auto"/>
+			</Grid.RowDefinitions>
+			<ScrollViewer VerticalScrollBarVisibility="Auto" ZoomMode="Disabled" HorizontalScrollMode="Disabled" Grid.Column="1" Grid.Row="0">
+				<StackPanel VerticalAlignment="Top" HorizontalAlignment="Stretch"  Orientation="Vertical">
+					<TextBlock x:Name="lblTitle" Margin="0,17.18,0,0" HorizontalAlignment="Left" TextWrapping="Wrap" Text="Some Title" />
+					<Border x:Name="rootCustomContent" Margin="0,6.589,0,0"/>
+				</StackPanel>
+			</ScrollViewer>
+			<core:Panel x:Name="buttonPanel" HorizontalAlignment="Stretch" Grid.Column="1" Grid.Row="1" Margin="0,14,0,24" ChildMargin="4,4">
+				<core:Panel.Layout>
+					<core:DialogButtonsLayout />
+				</core:Panel.Layout>
+				<core:Button Name="button0" HorizontalAlignment="Stretch" >OK</core:Button>
+				<core:Button Name="button1" HorizontalAlignment="Stretch" Visibility="Collapsed" >Cancel</core:Button>
+				<core:Button Name="button2" HorizontalAlignment="Stretch" Visibility="Collapsed" >Other</core:Button>
+			</core:Panel>
+		</Grid>
+	</Grid>
+</UserControl>

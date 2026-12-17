@@ -1,0 +1,76 @@
+<UserControl x:Name="PersonTileImageUserControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XboxIdp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="XboxIdp.PersonTileImage">
+    <UserControl.Content>
+        <Grid>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="ImageStatusGroup">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition GeneratedDuration="0:0:0.35" />
+                    </VisualStateGroup.Transitions>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="ImageLoaded">
+                            <VisualState.Setters>
+                                <Setter Target="Image.Opacity" Value="1" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="ImageFailed">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimation Duration="0" TargetName="FallbackBackground" TargetProperty="(UIElement.Opacity)" To="1" />
+                                        <DoubleAnimation Duration="0" TargetName="FallbackImage" TargetProperty="(UIElement.Opacity)" To="1" />
+                                        <DoubleAnimation Duration="0" TargetName="FallbackIcon" TargetProperty="(UIElement.Opacity)" To="1" />
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="DefaultState" />
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Ellipse x:Name="FallbackBackground" AccessibilityView="Raw" Fill="#FF333333" />
+                <Ellipse x:Name="FallbackImage" AccessibilityView="Raw" Opacity="1">
+                    <Ellipse.Fill>
+                        <ImageBrush>
+                            <ImageBrush.ImageSource>
+                                <Binding Path="DefaultImage" ElementName="PersonTileImageUserControl" />
+                            </ImageBrush.ImageSource>
+                        </ImageBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <TextBlock x:Name="FallbackIcon"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    AccessibilityView="Raw"
+                    FontFamily="/Assets/segxsym.ttf#Segoe Xbox Symbol"
+                    Foreground="#FFCCCCCC"
+                    Opacity="1">
+                    <TextBlock.FontSize>
+                        <Binding Path="IconSize" ElementName="PersonTileImageUserControl" />
+                    </TextBlock.FontSize>
+                    <TextBlock.Text>
+                        <Binding Path="DefaultIcon" ElementName="PersonTileImageUserControl" />
+                    </TextBlock.Text>
+                    <TextBlock.Visibility>
+                        <Binding Path="DefaultIcon" ElementName="PersonTileImageUserControl" Converter="{StaticResource TextLengthToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <Ellipse x:Name="Image" AccessibilityView="Raw" Opacity="1">
+                    <Ellipse.Fill>
+                        <ImageBrush>
+                            <ImageBrush.ImageSource>
+                                <Binding Path="ImageSource" ElementName="PersonTileImageUserControl" />
+                            </ImageBrush.ImageSource>
+                        </ImageBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

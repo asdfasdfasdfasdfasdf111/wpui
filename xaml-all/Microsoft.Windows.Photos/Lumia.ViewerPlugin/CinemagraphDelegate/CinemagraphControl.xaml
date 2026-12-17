@@ -1,0 +1,29 @@
+﻿<!--
+ Copyright © 2012-2014 Microsoft Mobile. All rights reserved. 
+ This software, including documentation, is protected by copyright controlled by
+ Microsoft Mobile. All rights are reserved. Copying, including reproducing, storing,
+ adapting or translating, any or all of this material requires the prior written consent of
+ Microsoft Mobile. This material also contains confidential information which may not
+ be disclosed to others without the prior written consent of Microsoft Mobile. 
+-->
+<UserControl
+    x:Class="Lumia.ViewerPlugin.Delegate.Cinemagraph.CinemagraphControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Lumia.ViewerPlugin.Delegate.Cinemagraph"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    d:DesignHeight="600"
+    d:DesignWidth="800">
+
+    <Grid>
+        <Image x:ConnectionId='1' 
+            x:Name="PreviewImage" 
+            Visibility="Collapsed"
+            Source="{Binding PreviewImageSource, UpdateSourceTrigger=PropertyChanged}"/>
+        <Grid x:ConnectionId='2' x:Name="VideoHolder"/>
+        <Grid x:ConnectionId='3' x:Name="DebugOverlayHolder" />
+    </Grid>
+</UserControl>
+

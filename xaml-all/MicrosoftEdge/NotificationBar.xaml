@@ -1,0 +1,188 @@
+<UserControl x:Name="NotificationBarRoot"
+    xmlns:local="using:SpartanXAML"
+    xmlns:model="using:SpModel"
+    xmlns:viewmodel="using:SpModel.ViewModel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.NotificationBar">
+    <UserControl.Resources>
+        <viewmodel:NonEmptyStringToVisibilityConverter x:Key="NonEmptyStringToVisibilityConverter" />
+        <Style x:Key="NotificationBarActionStyle" TargetType="Button">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="MinWidth" Value="120" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+        <local:NotificationButtonDataTemplateSelector x:Key="NotificationButtonDataTemplateSelector" SimpleButtonTemplate="{StaticResource NotificationSimpleButtonTemplate}" DropdownButtonTemplate="{StaticResource NotificationDropdownButtonTemplate}" />
+        <Style x:Key="NotificationBarActionItemsHorizontalLayoutStyle" TargetType="ItemsControl">
+            <Setter Property="Row" Value="0" />
+            <Setter Property="RowSpan" Value="2" />
+            <Setter Property="Column" Value="2" />
+            <Setter Property="ColumnSpan" Value="1" />
+            <Setter Property="Margin" Value="-2" />
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <ItemsPanelTemplate.Template>
+                            <ItemsStackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate.Template>
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="NotificationDropdownButtonTemplate">
+            <DataTemplate.Template>
+                <local:NotificationDropdownButton x:Name="NotificationDropdownButtonRoot" Style="{StaticResource NotificationBarActionStyle}">
+                    <local:NotificationDropdownButton.FlyoutOpenedCommand>
+                        <Binding Path="FlyoutOpenedCommand" ElementName="NotificationBarRoot" />
+                    </local:NotificationDropdownButton.FlyoutOpenedCommand>
+                    <local:NotificationDropdownButton.FlyoutClosedCommand>
+                        <Binding Path="FlyoutClosedCommand" ElementName="NotificationBarRoot" />
+                    </local:NotificationDropdownButton.FlyoutClosedCommand>
+                    <local:NotificationDropdownButton.ActionCommand>
+                        <Binding Path="ActionCommand" ElementName="NotificationBarRoot" />
+                    </local:NotificationDropdownButton.ActionCommand>
+                    <local:NotificationDropdownButton.Content>
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel.Children>
+                                <TextBlock AccessibilityView="Raw" />
+                                <FontIcon Margin="4,2,0,0" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" FontSize="16">
+                                    <FontIcon.Glyph>
+                                        <Binding Path="FlyoutOpened" ElementName="NotificationDropdownButtonRoot" Converter="{StaticResource BoolToStringConverter}" ConverterParameter="|" />
+                                    </FontIcon.Glyph>
+                                </FontIcon>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </local:NotificationDropdownButton.Content>
+                </local:NotificationDropdownButton>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="NotificationSimpleButtonTemplate">
+            <DataTemplate.Template>
+                <Button Style="{StaticResource NotificationBarActionStyle}">
+                    <Button.Command>
+                        <Binding Path="ActionCommand" ElementName="NotificationBarRoot" />
+                    </Button.Command>
+                </Button>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <Style x:Key="NotificationBarActionItemsVerticalLayoutStyle" TargetType="ItemsControl">
+            <Setter Property="Row" Value="2" />
+            <Setter Property="RowSpan" Value="0" />
+            <Setter Property="Column" Value="0" />
+            <Setter Property="ColumnSpan" Value="4" />
+            <Setter Property="Margin" Value="-2,-2,18,4" />
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <ItemsPanelTemplate.Template>
+                            <ItemsStackPanel Orientation="Vertical" />
+                        </ItemsPanelTemplate.Template>
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <viewmodel:BoolToStringConverter x:Key="BoolToStringConverter" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <local:NotificationBarRootNode x:Name="m_rootNode" x:Uid="Notification"
+            Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
+            BorderThickness="2,2,2,0"
+            MinHeight="52"
+            MaxWidth="960"
+            Padding="22,4,2,4">
+            <local:NotificationBarRootNode.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </local:NotificationBarRootNode.RowDefinitions>
+            <local:NotificationBarRootNode.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </local:NotificationBarRootNode.ColumnDefinitions>
+            <local:NotificationBarRootNode.VisualStateGroups>
+                <VisualStateGroup x:Name="WarningStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NoWarning">
+                            <VisualState.Setters>
+                                <Setter Target="m_rootNode.BorderBrush" Value="{ThemeResource AppColorDefaultBrush}" />
+                                <Setter Target="m_warningIcon.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Warning">
+                            <VisualState.Setters>
+                                <Setter Target="m_rootNode.BorderBrush" Value="{ThemeResource NotificationWarningBorderBrush}" />
+                                <Setter Target="m_warningIcon.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="LayoutStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="HorizontalLayout">
+                            <VisualState.Setters>
+                                <Setter Target="m_actionItems.Style" Value="{StaticResource NotificationBarActionItemsHorizontalLayoutStyle}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="VerticalLayout">
+                            <VisualState.Setters>
+                                <Setter Target="m_actionItems.Style" Value="{StaticResource NotificationBarActionItemsVerticalLayoutStyle}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </local:NotificationBarRootNode.VisualStateGroups>
+            <local:NotificationBarRootNode.Children>
+                <FontIcon x:Name="m_warningIcon"
+                    Row="0"
+                    Column="0"
+                    Margin="0,0,12,0"
+                    Glyph=""
+                    Foreground="{ThemeResource NotificationWarningBorderBrush}"
+                    FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                <TextBlock x:Name="m_textBlock"
+                    Row="0"
+                    Column="1"
+                    Margin="0,6,24,6"
+                    MaxLines="3"
+                    VerticalAlignment="Center"
+                    TextWrapping="Wrap"
+                    TextTrimming="CharacterEllipsis"
+                    LiveSetting="Assertive" />
+                <HyperlinkButton Row="1" Column="1">
+                    <HyperlinkButton.Visibility>
+                        <Binding Path="ActionLinkText" ElementName="NotificationBarRoot" Converter="{StaticResource NonEmptyStringToVisibilityConverter}" />
+                    </HyperlinkButton.Visibility>
+                    <HyperlinkButton.Content>
+                        <TextBlock Margin="0,-12,24,6" VerticalAlignment="Top" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis">
+                            <TextBlock.Inlines>
+                                <Underline>
+                                    <Underline.Inlines>
+                                        <Run />
+                                    </Underline.Inlines>
+                                </Underline>
+                            </TextBlock.Inlines>
+                        </TextBlock>
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+                <local:NotificationActionItems x:Name="m_actionItems" ItemTemplateSelector="{StaticResource NotificationButtonDataTemplateSelector}" />
+                <Button x:Name="m_closeButton" x:Uid="Notification_CloseButton"
+                    Row="0"
+                    RowSpan="2"
+                    Column="3"
+                    Width="44"
+                    Height="44"
+                    Margin="2,0,0,0"
+                    Style="{StaticResource CloseButtonStyle}">
+                    <Button.Content>
+                        <FontIcon Glyph="" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                    </Button.Content>
+                </Button>
+            </local:NotificationBarRootNode.Children>
+        </local:NotificationBarRootNode>
+    </UserControl.Content>
+</UserControl>

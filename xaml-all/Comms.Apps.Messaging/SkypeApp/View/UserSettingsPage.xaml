@@ -1,0 +1,421 @@
+﻿<Page x:ConnectionId='1'
+    x:Class="Microsoft.Apps.SkypeApp.View.UserSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Microsoft.Apps.SkypeApp.SkypeApp.View"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.Controls"
+    xmlns:Converters="using:Microsoft.Apps.SkypeApp.Converters"
+    xmlns:Skype="using:Skype"
+    xmlns:SkypeViewModel="using:SkypeViewModel"
+    xmlns:Utilities="using:Microsoft.Apps.SkypeApp.Utilities"
+
+    AutomationProperties.AutomationId="UserSettingsPage"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+                                      
+    >
+
+    <Page.DataContext>
+        <SkypeViewModel:ViewModelLocator />
+    </Page.DataContext>
+
+    <Page.Resources>
+        <ResourceDictionary>
+
+            <Converters:StringEqualityToVisibility x:Key="StringEqualityToVisibility" />
+
+            <!--Start of Settings Page Signed In State-->
+            <ControlTemplate x:Key="UserSettingsPageSignedInView" TargetType="ContentControl">
+              
+                <ScrollViewer
+                    VerticalScrollMode="Auto"
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollMode="Disabled"
+                    VerticalAlignment="Stretch"
+                    >
+                    <StackPanel
+                        Orientation="Vertical"
+                        >
+
+                        <TextBlock
+                            x:Uid="UserSettings_Header"
+                            Style="{StaticResource TitleTextStyle}"
+                            FontWeight="Bold"
+                            AutomationProperties.AutomationId="UserSettings_Header"
+                            />
+
+                        <!--Start of User Profile Information on the Settings Page-->
+                        <TextBlock
+                            x:Uid="UserSettings_Account"
+                            Margin="0,36,0,12"
+                            Style="{StaticResource SubtitleTextStyle}"
+                            Foreground="{ThemeResource AppAccentBrush}"
+                            AutomationProperties.AutomationId="Account"
+                            />
+
+                        <TextBlock
+                            x:Uid="UserSettings_SignedInAs"
+                            HorizontalAlignment="Left"
+                            Margin="0,0,0,12"
+                            Style="{StaticResource BodyTextStyle}"
+                            AutomationProperties.AutomationId="UserSettings_SignedInAs"
+                            />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+
+                            <controls:Avatar
+                                Grid.Column="0"
+                                Grid.RowSpan="2"
+                                Style="{StaticResource AvatarControlSmallStyle}"
+                                Image="{Binding Avatar.Image}"
+                                AutomationProperties.AutomationId="UserSettings_Avatar"
+                                />
+
+                            <TextBlock
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Margin="24,0,12,0"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource BodyTextStyle}"
+                                Text="{Binding DisplayName}"
+                                TextWrapping="NoWrap"
+                                TextTrimming="CharacterEllipsis"
+                                AutomationProperties.AutomationId="UserSettings_DisplayName"
+                                />
+
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Margin="24,0,12,0"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left"
+                                Text="{Binding EmailAddress}"
+                                Style="{StaticResource CaptionTextStyle}"
+                                TextWrapping="NoWrap"
+                                TextTrimming="CharacterEllipsis"
+                                AutomationProperties.AutomationId="UserSettings_EmailAddress"
+                                />
+
+                            <HyperlinkButton
+                                x:Uid="UserSettings_UpdateProfile"
+                                Grid.Row="2"
+                                Grid.ColumnSpan="2"
+                                Margin="0,36,0,0"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource HyperlinkButtonStyle}"
+                                Command="{Binding UpdateProfile}"
+                                AutomationProperties.AutomationId="UserSettings_UpdateProfile"
+                                />
+
+                            <HyperlinkButton
+                                Grid.Row="3"
+                                Grid.ColumnSpan="2"
+                                Command="{Binding SignInWithSkypeName}"                       
+                                Foreground="{ThemeResource AppAccentBrush}"
+                                Visibility="{Binding ShowSignInWithSkypeNameLink, Converter={StaticResource BoolToVisibility}}"
+                                AutomationProperties.AutomationId="UserSettings_SignInWithSkypeName"
+                                >
+                                <TextBlock x:Uid="UserSettings_SignInWithSkypeNameBlock"
+                                    Foreground="{ThemeResource AppAccentBrush}"
+                                    Style="{StaticResource BodyTextStyle}"
+                                    />
+                            </HyperlinkButton>
+
+                            <HyperlinkButton
+                                Grid.Row="4"
+                                Grid.ColumnSpan="2"
+                                Command="{Binding SignOut}"                       
+                                Foreground="{ThemeResource AppAccentBrush}"
+                                AutomationProperties.AutomationId="UserSettings_SignOut"
+                                >
+                                <TextBlock x:Uid="UserSettings_SignOutBlock"
+                                    Foreground="{ThemeResource AppAccentBrush}"
+                                    Style="{StaticResource BodyTextStyle}"
+                                    />
+                            </HyperlinkButton>
+                        </Grid>
+                        <!--End of User Profile Information on the Settings Page-->
+
+                        <!--Start of Automatically Add Friends Section-->
+                        <TextBlock
+                            x:Uid="UserSettings_AddFriends"
+                            Margin="0, 36, 0, 12"
+                            Style="{StaticResource SubtitleTextStyle}"
+                            Foreground="{ThemeResource AppAccentBrush}"
+                            AutomationProperties.AutomationId="AddFriends"
+                            />
+
+                        <RadioButton
+                            AutomationProperties.AutomationId="AddFriends_GrantAdressBookAccess"
+                            IsChecked="{Binding IsAddressBookConsentGranted, Mode=TwoWay}"
+                            IsEnabled="{Binding IsEnabled}"
+                            GroupName="AddressBookConsent"
+                            >
+                            <TextBlock
+                                x:Uid="UserSettings_AddFriends_GrantAdressBookAccess"
+                                Style="{StaticResource BodyTextStyle}"
+                                />
+                        </RadioButton>
+
+                        <TextBlock
+                            x:Uid="UserSettings_AddFriends_GrantAdressBookAccess_Details"
+                            Style="{StaticResource BodyTextStyle}"
+                            Margin="28.5, 0, 0, 12"
+                            AutomationProperties.AutomationId="AddFriends_GrantAdressBookAccess_Details"
+                            />
+
+                        <RadioButton
+                            AutomationProperties.AutomationId="AddFriends_DenyAdressBookAccess"
+                            IsChecked="{Binding IsAddressBookConsentGranted, Mode=TwoWay, Converter={StaticResource NullableBooleanInverter}}"
+                            IsEnabled="{Binding IsEnabled}"
+                            GroupName="AddressBookConsent"
+                            >
+                            <TextBlock
+                                x:Uid="UserSettings_AddFriends_DenyAdressBookAccess"
+                                Style="{StaticResource BodyTextStyle}"
+                                />
+                        </RadioButton>
+
+                        <TextBlock
+                            x:Uid="UserSettings_AddFriends_DenyAdressBookAccess_Details"
+                            Style="{StaticResource BodyTextStyle}"
+                            AutomationProperties.AutomationId="AddFriends_DenyAdressBookAccess_Details"
+                            Margin="28.5, 0, 0, 12"
+                            />
+                        <!--End of Automatically Add Friends Section-->
+
+                        <!--Start of Manage how people find me Section-->
+                        <TextBlock 
+                            x:Uid="UserSettings_Profile"
+                            Margin="0, 36, 0, 12"
+                            Style="{StaticResource SubtitleTextStyle}"
+                            Foreground="{ThemeResource AppAccentBrush}"
+                            AutomationProperties.AutomationId="Profile"
+                            />
+
+                        <TextBlock
+                            x:Uid="UserSettings_Profile_Details"
+                            Style="{StaticResource BodyTextStyle}"
+                            AutomationProperties.AutomationId="Profile_Details"
+                            />
+
+                        <HyperlinkButton
+                            x:Uid="UserSettings_ProfileHyperLink"
+                            AutomationProperties.AutomationId="ProfileLink"
+                            NavigateUri="{Binding Path=ProfileLinkUri}"
+                            Foreground="{ThemeResource AppAccentBrush}"
+                            />
+                        <!--End of Manage how people find me Section-->
+
+                        <!--Start of Notifications Section-->
+                        <TextBlock x:Uid="UserSettings_NotificationsSection"
+                            Margin="0, 36, 0, 12"
+                            Style="{StaticResource SubtitleTextStyle}"
+                            Foreground="{ThemeResource AppAccentBrush}"
+                            AutomationProperties.AutomationId="NotificationsSection"
+                            />
+
+                        <ToggleSwitch x:Uid="UserSettings_ChatToastSwitch"
+                            IsOn="{Binding IsChatToastsEnabled, Mode=TwoWay}"
+                            Margin="0, 4, 0, 4"
+                            AutomationProperties.AutomationId="ChatToastSwitch"
+                            />
+
+                        <ToggleSwitch x:Uid="UserSettings_CallToastSwitch"
+                            IsOn="{Binding IsCallToastsEnabled, Mode=TwoWay}"
+                            Margin="0, 4, 0, 4"
+                            AutomationProperties.AutomationId="CallToastSwitch"
+                            />
+                        <!--End of Notifications Section-->
+
+                        <!--Start of Coexistence Selection Section-->
+                        <StackPanel Visibility="{Binding IsCoexistenceSelectionVisible, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}">
+                            <TextBlock x:Uid="UserSettings_CoexistenceSelectionHeader"
+                                Margin="0, 36, 0, 12"
+                                Style="{StaticResource SubtitleTextStyle}"
+                                Foreground="{ThemeResource AppAccentBrush}"
+                                AutomationProperties.AutomationId="CoexistenceSelectionHeader"
+                                />
+                            <TextBlock x:Uid="UserSettings_CoexistenceSelectionDetails"
+                                Margin="0, 4, 0, 4"
+                                TextWrapping="Wrap"
+                                Style="{StaticResource BodyTextStyle}"
+                                AutomationProperties.AutomationId="CoexistenceSelectionDetails"
+                                />
+                            <Button x:Uid="UserSettings_CoexistenceSelectionButton"
+                                Margin="0, 4, 0, 4"
+                                Command="{Binding SetAsDefaultClient}"
+                                AutomationProperties.AutomationId="CoexistenceSelectionButton"
+                                Style="{StaticResource RectangularButtonWithAccentBrushStyle}"
+                            />
+                        </StackPanel>
+                        <!--End of Coexistence Selection Section-->
+                    </StackPanel>
+                </ScrollViewer>
+            </ControlTemplate>
+            <!--End of Settings Page Signed In State-->
+
+            <!--Start of Settings Page Signed Out State-->
+            <ControlTemplate x:Key="UserSettingsPageSignedOutView" TargetType="ContentControl" >
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="Auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <ScrollViewer
+                        Grid.Row="0"
+                        Margin="0,104,0,0"
+                        VerticalScrollMode="Auto"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollMode="Disabled"
+                        VerticalAlignment="Stretch"
+                        >
+                        <StackPanel 
+                            >
+                            <!--Todo: As we cannot introduce a new string at this time, we are using an existing string but since it doesn't have a ".Text" specifier,
+                            we are adding the same string with different name in the WithheldFromLocalization Resources and loading it from the same. Clean up to add
+                            this string later in main resources file.-->
+                            <TextBlock
+                                Text="{Binding UserSettingsSignedOutText}"
+                                Style="{StaticResource SubHeaderTextStyle}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                AutomationProperties.AutomationId="UserSettings_SignedOut"
+                                />
+
+                            <!--  Avatar  -->
+                            <controls:Avatar
+                                Margin="0,24,0,0"
+                                Style="{StaticResource AvatarControlMediumStyle}"
+                                Image="{Binding Avatar.Image}"
+                                AutomationProperties.AutomationId="UserSettings_Avatar"
+                                />
+
+                            <TextBlock x:Uid="UserSettings_DisplayName"
+                                Text="{Binding DisplayName}"
+                                Margin="0,24,0,0"
+                                Style="{StaticResource BodyTextStyle}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                AutomationProperties.AutomationId="UserDisplayName"
+                                />
+
+                            <TextBlock x:Name="UserSettings_EmailAddress"
+                                Text="{Binding EmailAddress}"
+                                Style="{StaticResource CaptionTextStyle}"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                AutomationProperties.AutomationId="UserEmailAddress"
+                                />
+
+                            <TextBlock
+                                x:Uid="UserSettings_SignedOutContent"
+                                Margin="0,24,0,4"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource BodyTextStyle}"
+                                AutomationProperties.AutomationId="UserSettings_SignedOutContent"
+                                />
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!--Sign in button aligned to bottom of page-->
+                    <Button
+                        Grid.Row="1"
+                        x:Uid="UserSettings_SignInButton"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        Style="{StaticResource RectangularButtonWithAccentBrushStyle}"
+                        AutomationProperties.AutomationId="UserSettings_SignInButton"
+                        Command="{Binding SignIn}"                    
+                        />
+                </Grid>
+            </ControlTemplate>
+            <!--End of Settings Page Signed Out State-->
+
+            <!--Start of Settings Page Signing In State-->
+            <ControlTemplate x:Key="UserSettingsPageSigningInView" TargetType="ContentControl" >
+
+                <StackPanel
+                    Orientation="Vertical"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Margin="0,24,0,24"
+                    >
+                    <ProgressRing 
+                        AutomationProperties.AutomationId="SigningInProgressbar"
+                        IsActive="True"
+                        />
+                    <TextBlock 
+                        x:Uid="UserSettings_SigningIn"
+                        Margin="0,12,0,0"
+                        Style="{StaticResource BodyTextStyle}"
+                        />
+                </StackPanel>
+            </ControlTemplate>
+            <!--End of Settings Page Signing In State-->
+
+            <!--Start of Settings Page Signing Out State-->
+            <ControlTemplate x:Key="UserSettingsPageSigningOutView" TargetType="ContentControl" >
+                <StackPanel
+                    Orientation="Vertical"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Margin="0,24,0,24"
+                    >
+
+                    <ProgressRing 
+                        AutomationProperties.AutomationId="SigningOutProgressbar"
+                        IsActive="True"
+                        />
+                    <TextBlock 
+                        x:Uid="UserSettings_SigningOut"
+                        Margin="0,12,0,0"                    
+                        Style="{StaticResource BodyTextStyle}"
+                        />
+                </StackPanel>
+            </ControlTemplate>
+            <!--End of Settings Page Signing Out State-->
+
+            <Skype:LoginState x:Key="UserSettingsPageSignedIn" >IsSignedIn</Skype:LoginState>
+            <Skype:LoginState x:Key="UserSettingsPageSignedOut" >IsSignedOut</Skype:LoginState>
+            <Skype:LoginState x:Key="UserSettingsPageSigningIn" >IsSigningIn</Skype:LoginState>
+            <Skype:LoginState x:Key="UserSettingsPageSigningOut" >IsSigningOut</Skype:LoginState>
+            <Converters:KeyValueConverter x:Key="LoginStateToContent" DefaultValue="{StaticResource UserSettingsPageSignedOutView}">
+                <Converters:KeyValuePair Key="{StaticResource UserSettingsPageSignedIn}" Value="{StaticResource UserSettingsPageSignedInView}" />
+                <Converters:KeyValuePair Key="{StaticResource UserSettingsPageSignedOut}" Value="{StaticResource UserSettingsPageSignedOutView}" />
+                <Converters:KeyValuePair Key="{StaticResource UserSettingsPageSigningIn}" Value="{StaticResource UserSettingsPageSigningInView}" />
+                <Converters:KeyValuePair Key="{StaticResource UserSettingsPageSigningOut}" Value="{StaticResource UserSettingsPageSigningOutView}" />
+            </Converters:KeyValueConverter>
+
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid 
+        MaxWidth="640"
+        Margin="12, 0, 12, 24"
+        DataContext="{Binding UserSettingsViewModel}"
+        >
+
+        <ContentControl
+            IsTabStop="False"
+            Template="{Binding LoginState,
+            Converter={StaticResource LoginStateToContent}}"
+            />
+    </Grid>
+</Page>
+

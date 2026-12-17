@@ -1,0 +1,263 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sharedShell="using:MS.Entertainment.UI.Shell"
+    x:Class="MS.Entertainment.UI.Shell.ConsoleAppChrome">
+    <Page.Resources>
+        <KeyTime x:Key="HeaderButtonsStartKeyframe" Value="0.26" />
+        <KeyTime x:Key="HeaderButtonsFinalStopKeyframe" Value="0.58" />
+    </Page.Resources>
+    <Page.Content>
+        <Grid x:Name="MainGrid">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40" />
+                <RowDefinition Height="65" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="37" />
+                <ColumnDefinition Width="46" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="200" />
+            </Grid.ColumnDefinitions>
+            <Grid.Resources>
+                <ControlTemplate x:Key="PivotControlTempate" TargetType="ContentControl">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="MainGrid" Background="#00FFFFFF">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="HighlightStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="Highlighted">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="MainGrid" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource HighlightBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="Title" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource HighlightForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Button Style="{StaticResource StandardTextButtonStyle}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+                                    <Button.AutomationId>
+                                        <Binding Path="AutomationId" />
+                                    </Button.AutomationId>
+                                    <Button.Name>
+                                        <Binding Path="Title" />
+                                    </Button.Name>
+                                    <Button.Content>
+                                        <TextBlock x:Name="Title" Style="{StaticResource ConsoleBodyTextBlockStyle}" VerticalAlignment="Center" Foreground="{StaticResource ConsolePrimaryForegroundBrush}">
+                                            <TextBlock.Text>
+                                                <Binding Path="Title" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Button.Content>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Grid.Resources>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="HamburgerButtonState">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="HamburgerButtonNotVisible" />
+                        <VisualState x:Name="HamburgerButtonVisible">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="HamburgerButton" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="GamerTagState">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="GamerTagNotVisible" />
+                        <VisualState x:Name="GamerTagVisible">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="GamerTag" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="MenuItemsReadyStates">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition To="MenuItemsShown">
+                            <VisualTransition.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimationUsingKeyFrames TargetName="MenuItems" TargetProperty="(UserControl.Opacity)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <DiscreteDoubleKeyFrame KeyTime="{StaticResource HeaderButtonsStartKeyframe}" Value="0" />
+                                                <LinearDoubleKeyFrame KeyTime="{StaticResource HeaderButtonsFinalStopKeyframe}" Value="1" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="PivotBackground" TargetProperty="(UserControl.Opacity)">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                <DiscreteDoubleKeyFrame KeyTime="{StaticResource HeaderButtonsStartKeyframe}" Value="0" />
+                                                <LinearDoubleKeyFrame KeyTime="{StaticResource HeaderButtonsFinalStopKeyframe}" Value="1" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                        <DoubleAnimationUsingKeyFrames TargetName="MenuItemsTranslateTransform" TargetProperty="X">
+                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="-8" />
+                                                <DiscreteDoubleKeyFrame KeyTime="{StaticResource HeaderButtonsStartKeyframe}" Value="-8" />
+                                                <LinearDoubleKeyFrame KeyTime="{StaticResource HeaderButtonsFinalStopKeyframe}" Value="0" />
+                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                        </DoubleAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualTransition.Storyboard>
+                        </VisualTransition>
+                    </VisualStateGroup.Transitions>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="MenuItemsHidden" />
+                        <VisualState x:Name="MenuItemsShown">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="MenuItems" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="PivotBackground" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="MediaHostStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="MediaHostDefault" />
+                        <VisualState x:Name="MediaHostNotVisible">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimation Duration="0:0:1.75" TargetName="MediaHost" TargetProperty="Opacity" To="0" />
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="MediaHostVisible">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimation Duration="0:0:1.75" TargetName="MediaHost" TargetProperty="Opacity" To="1" />
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid x:Name="MediaHost"
+                    RowSpan="3"
+                    ColumnSpan="5"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Opacity="0">
+                    <Grid.RenderTransform>
+                        <TransformGroup>
+                            <TransformGroup.Children>
+                                <ScaleTransform />
+                                <TranslateTransform />
+                            </TransformGroup.Children>
+                        </TransformGroup>
+                    </Grid.RenderTransform>
+                </Grid>
+                <Frame x:Name="MainFrame" RowSpan="3" ColumnSpan="5" CacheSize="1" />
+                <Rectangle x:Name="PivotBackground"
+                    Row="0"
+                    RowSpan="3"
+                    Column="0"
+                    ColumnSpan="3"
+                    Fill="{ThemeResource ConsoleBackgroundBrush}"
+                    Stretch="Fill"
+                    Visibility="Collapsed" />
+                <Button x:Name="HamburgerButton"
+                    AutomationId="NavMenuButton"
+                    Style="{StaticResource StandardTextButtonStyle}"
+                    RowSpan="2"
+                    Column="1"
+                    Margin="2,35,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    HorizontalContentAlignment="Left"
+                    Foreground="{ThemeResource PrimaryForegroundLightBrush}"
+                    Visibility="Collapsed">
+                    <Button.Content>
+                        <commonControls:MvrFontIcon x:Name="HamburgerButtonGlyph" Width="{StaticResource AppChromeHeaderHeightDouble}" Height="{StaticResource AppChromeHeaderHeightDouble}" FontSize="26" GlyphName="GlobalNavButton" />
+                    </Button.Content>
+                </Button>
+                <StackPanel x:Name="MenuItems"
+                    Row="1"
+                    RowSpan="2"
+                    Column="2"
+                    Margin="5,28,10,0"
+                    Visibility="Collapsed">
+                    <StackPanel.RenderTransform>
+                        <TranslateTransform x:Name="MenuItemsTranslateTransform" />
+                    </StackPanel.RenderTransform>
+                    <StackPanel.Children>
+                        <ItemsControl x:Name="PivotList" AutomationId="PrimaryNavigationPivotsList" IsTabStop="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DataTemplate.Template>
+                                        <sharedShell:HighlightablePanel Template="{StaticResource PivotControlTempate}">
+                                            <sharedShell:HighlightablePanel.IsHighlighted>
+                                                <Binding Path="IsHighlighted" />
+                                            </sharedShell:HighlightablePanel.IsHighlighted>
+                                        </sharedShell:HighlightablePanel>
+                                    </DataTemplate.Template>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <controls:MeControl x:Name="MeControlContainer" HorizontalContentAlignment="Stretch" Foreground="{StaticResource ConsoleSecondaryForegroundBrush}" />
+                        <TextBlock x:Name="GamerTag" Style="{StaticResource ConsoleCaptionTextBlockStyle}" Foreground="{StaticResource ConsoleSecondaryForegroundBrush}" Visibility="Collapsed" />
+                    </StackPanel.Children>
+                </StackPanel>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

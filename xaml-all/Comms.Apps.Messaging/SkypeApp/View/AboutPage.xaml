@@ -1,0 +1,52 @@
+﻿<ContentDialog x:ConnectionId='1' x:Class="Microsoft.Apps.SkypeApp.View.AboutPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Controls="using:Microsoft.Apps.SkypeApp.Controls"
+    xmlns:SkypeViewModel="using:SkypeViewModel"
+                         
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+    >
+
+    <StackPanel>
+        <TextBlock
+            Text="{Binding ProductVersion}"
+            Foreground="{StaticResource DefaultTextPrimaryBrush}"
+            Style="{StaticResource FirstPartyAppBody}" 
+            Margin="0,12,0,0"
+            AutomationProperties.AutomationId="AboutProductVersion"
+            />
+
+        <TextBlock
+            x:Uid="AboutDialog_Copyright_1"
+            Foreground="{StaticResource DefaultTextPrimaryBrush}"
+            Style="{StaticResource FirstPartyAppBody}" 
+            Margin="0,12,0,0"
+            AutomationProperties.AutomationId="AboutCopyright1"
+            />
+
+        <TextBlock
+            x:Uid="AboutDialog_Copyright_2"
+            Foreground="{StaticResource DefaultTextPrimaryBrush}"
+            Style="{StaticResource FirstPartyAppBody}" 
+            AutomationProperties.AutomationId="AboutCopyright2"
+            Margin="0,12,0,0"
+            />
+
+        <TextBlock
+            TextWrapping="WrapWholeWords"
+            Foreground="{StaticResource DefaultTextPrimaryBrush}"
+            Style="{StaticResource FirstPartyAppBody}"
+            AutomationProperties.AutomationId="ServiceAgreement"
+            Margin="0,17,0,0"
+            >
+            <TextBlock.Inlines>
+                <Run x:Uid="AboutDialog_ServiceAgreement_1" />
+                <Hyperlink NavigateUri="http://go.microsoft.com/fwlink/?LinkID=530144" >
+                    <Run x:Uid="AboutDialog_ServiceAgreement_2" />
+                </Hyperlink>
+                <Run x:Uid="AboutDialog_ServiceAgreement_3"/>
+            </TextBlock.Inlines>
+        </TextBlock>
+    </StackPanel>
+</ContentDialog>
+

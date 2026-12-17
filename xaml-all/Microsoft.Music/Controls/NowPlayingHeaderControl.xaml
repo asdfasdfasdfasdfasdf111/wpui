@@ -1,0 +1,303 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:commonUtils="using:MS.Entertainment.Common.Utilities"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:musicControls="using:MS.Entertainment.Music.Controls"
+    x:Class="MS.Entertainment.Music.Controls.NowPlayingHeaderControl"
+    AutoFire="True">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="NowPlayingAlbumImageOverlayBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="HighContrastBackgroundBrush" Color="#00FFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <LinearGradientBrush x:Key="NowPlayingAlbumImageOverlayBrush" Opacity="0.6" StartPoint="0,0" EndPoint="0,1">
+                        <LinearGradientBrush.GradientStops>
+                            <GradientStop Color="#00000000" />
+                            <GradientStop Offset="1" Color="#FF000000" />
+                        </LinearGradientBrush.GradientStops>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="HighContrastBackgroundBrush" Color="#00FFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="NowPlayingAlbumImageOverlayBrush" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="HighContrastBackgroundBrush" Color="{ThemeResource ColorBlack}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Style TargetType="musicControls:NowPlayingVisualControl">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="musicControls:NowPlayingVisualControl">
+                            <ControlTemplate.Template>
+                                <Grid Background="{ThemeResource PrimaryBackgroundBrush}" FlowDirection="{StaticResource DefaultFlowDirection}" ManipulationMode="TranslateX,TranslateY,TranslateRailsX,TranslateRailsY">
+                                    <Grid.VisualStateGroups>
+                                        <VisualStateGroup x:Name="ViewportStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="CompactViewport" />
+                                                <VisualState x:Name="NormalViewport">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="TransportSpacer" TargetProperty="Visibility">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="AlbumArtImageControl" TargetProperty="LoadImage">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="True" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="AlbumInfoPanel" TargetProperty="Margin">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="12,0,24,24" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="MetadataPanel" TargetProperty="Margin">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="24,0,0,12" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                        <VisualStateGroup x:Name="ImageStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Artist" />
+                                                <VisualState x:Name="Album">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ImageControl" TargetProperty="(Grid.RowSpan)">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="1" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ImageControl" TargetProperty="VerticalAlignment">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="Center" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="ImageOverlay" TargetProperty="Fill">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource NowPlayingAlbumImageOverlayBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </Grid.VisualStateGroups>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <controls:ImageLoadControl x:Name="ImageControl" RowSpan="3" VerticalAlignment="Top" />
+                                        <commonControls:MvrFontIcon x:Name="DefaultAlbumIcon"
+                                            RowSpan="1"
+                                            Column="1"
+                                            VerticalAlignment="Center"
+                                            FontSize="188"
+                                            GlyphName="MusicAlbum"
+                                            Opacity="{ThemeResource PlaceholderIconOpacity}"
+                                            Visibility="Collapsed" />
+                                        <Rectangle x:Name="ImageOverlay" RowSpan="3" Fill="{StaticResource ArtworkOverlayBrush}" />
+                                        <Rectangle x:Name="HighContrastBackground" Row="1" RowSpan="2" Fill="{ThemeResource HighContrastBackgroundBrush}" />
+                                        <Grid x:Name="AlbumInfoPanel" Row="1">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <controls:LibraryItemImageLoadControl x:Name="AlbumArtImageControl" ImageHeight="188" ImageWidth="188" LoadImage="False" MediaItemType="1006">
+                                                    <controls:LibraryItemImageLoadControl.LibraryId>
+                                                        <Binding Path="AlbumDatabaseId" />
+                                                    </controls:LibraryItemImageLoadControl.LibraryId>
+                                                </controls:LibraryItemImageLoadControl>
+                                                <Button x:Name="MetadataButton" AutomationId="CurrentTrackAlbumNavigateButton" Style="{StaticResource BasicButtonStyle}" Column="1" VerticalAlignment="Bottom">
+                                                    <Button.Name>
+                                                        <Binding Path="MetadataAccessibilityText" />
+                                                    </Button.Name>
+                                                    <Button.AccessibilityView>
+                                                        <Binding Path="MetadataAccessibilityView" />
+                                                    </Button.AccessibilityView>
+                                                    <Button.Command>
+                                                        <Binding Path="NavigateToAlbum" />
+                                                    </Button.Command>
+                                                    <Button.CommandParameter>
+                                                        <Binding Path="NavigateToAlbumParameter" />
+                                                    </Button.CommandParameter>
+                                                    <Button.Content>
+                                                        <StackPanel x:Name="MetadataPanel" Margin="12,0,0,0">
+                                                            <StackPanel.Children>
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <StackPanel.Children>
+                                                                        <musicControls:TrackStatusIcon x:Name="TrackStatus"
+                                                                            Margin="0,8,0,0"
+                                                                            DisplayOnlyStreaming="true"
+                                                                            FontSize="21"
+                                                                            Foreground="{ThemeResource PrimaryForegroundLightBrush}"
+                                                                            MediaItemType="1007"
+                                                                            MetadataProvider="NowPlayingQueueMetadataProvider">
+                                                                            <musicControls:TrackStatusIcon.MediaId>
+                                                                                <Binding Path="PlaybackId" />
+                                                                            </musicControls:TrackStatusIcon.MediaId>
+                                                                        </musicControls:TrackStatusIcon>
+                                                                        <TextBlock x:Name="SongName"
+                                                                            AutomationId="SongName"
+                                                                            Style="{StaticResource BiDiSubtitleTextBlockStyle}"
+                                                                            Margin="0,10,0,3"
+                                                                            AccessibilityView="Raw"
+                                                                            Foreground="{ThemeResource PrimaryForegroundLightBrush}"
+                                                                            TextWrapping="NoWrap">
+                                                                            <TextBlock.Text>
+                                                                                <Binding Path="Title" />
+                                                                            </TextBlock.Text>
+                                                                        </TextBlock>
+                                                                    </StackPanel.Children>
+                                                                </StackPanel>
+                                                                <TextBlock x:Name="SongArtistAlbum"
+                                                                    AutomationId="SongArtistAlbum"
+                                                                    Style="{StaticResource BiDiBodyTextBlockStyle}"
+                                                                    Margin="0,0,0,5"
+                                                                    AccessibilityView="Raw"
+                                                                    Foreground="{ThemeResource PrimaryForegroundLightBrush}"
+                                                                    TextWrapping="NoWrap">
+                                                                    <TextBlock.Inlines>
+                                                                        <Run x:Name="ArtistName">
+                                                                            <Run.Text>
+                                                                                <Binding Path="ArtistName" />
+                                                                            </Run.Text>
+                                                                        </Run>
+                                                                        <Verbatim Value=" " />
+                                                                        <Run FontWeight="ExtraBold">
+                                                                            <Run.Text>
+                                                                                <Binding Path="ArtistAlbumNameSeparator" />
+                                                                            </Run.Text>
+                                                                        </Run>
+                                                                        <Verbatim Value=" " />
+                                                                        <Run x:Name="AlbumName">
+                                                                            <Run.Text>
+                                                                                <Binding Path="AlbumName" />
+                                                                            </Run.Text>
+                                                                        </Run>
+                                                                    </TextBlock.Inlines>
+                                                                </TextBlock>
+                                                            </StackPanel.Children>
+                                                        </StackPanel>
+                                                    </Button.Content>
+                                                </Button>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Rectangle x:Name="TransportSpacer" Row="2" Height="{StaticResource TransportControlsHeight}" />
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid Background="{ThemeResource SecondaryBackgroundBrush}">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="ViewportStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="CompactViewport" />
+                        <VisualState x:Name="NormalViewport">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="MediaTransportControls" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="ExpandHeaderIconStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="ExpandHeaderIconUp">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimation Duration="0:0:0.5" TargetName="ExpandHeaderIcon" TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="0" />
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="ExpandHeaderIconDown">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <DoubleAnimation Duration="0:0:0.5" TargetName="ExpandHeaderIcon" TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="180" />
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <musicControls:NowPlayingFlipView x:Name="FlipView" AutomationId="FlipView" RowSpan="3" FlowDirection="LeftToRight" UseTouchAnimationsForAllNavigation="False">
+                    <musicControls:NowPlayingFlipView.ItemContainerStyle>
+                        <Style TargetType="FlipViewItem">
+                            <Setter Property="AccessibilityView" Value="Raw" />
+                        </Style>
+                    </musicControls:NowPlayingFlipView.ItemContainerStyle>
+                    <musicControls:NowPlayingFlipView.ItemTemplate>
+                        <DataTemplate>
+                            <DataTemplate.Template>
+                                <musicControls:NowPlayingVisualControl x:Name="VisualControl" AutoFire="True" />
+                            </DataTemplate.Template>
+                        </DataTemplate>
+                    </musicControls:NowPlayingFlipView.ItemTemplate>
+                </musicControls:NowPlayingFlipView>
+                <musicControls:MediaTransportControls x:Name="MediaTransportControls" Row="1" IsDarkTheme="True" IsFullMode="True">
+                    <musicControls:MediaTransportControls.DataContext>
+                        <Binding Path="TransportControlsViewModel" />
+                    </musicControls:MediaTransportControls.DataContext>
+                </musicControls:MediaTransportControls>
+                <Button x:Name="ExpandHeaderButton"
+                    Style="{StaticResource StandardTextButtonStyle}"
+                    Row="2"
+                    Height="32"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center">
+                    <Button.Content>
+                        <commonControls:MvrFontIcon x:Name="ExpandHeaderIcon" FontSize="12" Foreground="{ThemeResource PrimaryForegroundLightBrush}" GlyphName="ChevronUp" RenderTransformOrigin="0.5,0.5">
+                            <commonControls:MvrFontIcon.RenderTransform>
+                                <RotateTransform x:Name="ExpandHeaderIconTransform" />
+                            </commonControls:MvrFontIcon.RenderTransform>
+                        </commonControls:MvrFontIcon>
+                    </Button.Content>
+                </Button>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,188 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:SpartanXAML"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:SpModel.ViewModel"
+    x:Class="SpartanXAML.PdfBar"
+    RequestedTheme="Dark">
+    <UserControl.Content>
+        <Grid x:Name="m_PdfBarMainGrid" Row="0" HorizontalAlignment="Stretch" MinHeight="44" Background="#00FFFFFF">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="PdfBarVisibility">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="ShowWithTimeout">
+                            <VisualState.Storyboard>
+                                <Storyboard x:Name="ShowPdfBarStoryBoard">
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames EnableDependentAnimation="True" TargetName="m_PdfBarInnerGrid" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                <DiscreteObjectKeyFrame KeyTime="5" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Show">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames EnableDependentAnimation="True" TargetName="m_PdfBarInnerGrid" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Hide">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames EnableDependentAnimation="True" TargetName="m_PdfBarInnerGrid" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                <DiscreteObjectKeyFrame KeyTime="3" Value="Collapsed" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="PdfActionsVisibility">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="ShowPdfButtons">
+                            <VisualState.Setters>
+                                <Setter Target="PdfActionCollectionFlyoutButton.Visibility" Value="Hidden" />
+                                <Setter Target="PdfActionCollectionFlyoutButton.IsEnabled" Value="false" />
+                                <Setter Target="PdfButtonSeperator.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="ShowPdfActionMenu">
+                            <VisualState.Setters>
+                                <Setter Target="PdfActionCollectionFlyoutButton.IsEnabled" Value="true" />
+                                <Setter Target="PdfActionCollectionFlyoutButton.Visibility" Value="Visible" />
+                                <Setter Target="Print.Visibility" Value="Collapsed" />
+                                <Setter Target="Save.Visibility" Value="Collapsed" />
+                                <Setter Target="FitWidth.Visibility" Value="Collapsed" />
+                                <Setter Target="FitPage.Visibility" Value="Collapsed" />
+                                <Setter Target="PdfButtonSeperator.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid x:Name="m_PdfBarInnerGrid"
+                    Row="0"
+                    HorizontalAlignment="Stretch"
+                    Background="{ThemeResource ReadingToolBackgroundBrush}"
+                    BorderBrush="{ThemeResource ReadingToolBorderBrush}"
+                    BorderThickness="0,0,0,1"
+                    Height="NaN">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <TextBox x:Name="GoToPage" x:Uid="PdfBarCurrentPage"
+                            Column="0"
+                            Margin="12,0,0,0"
+                            Style="{StaticResource ReadingToolTextBoxStyle}"
+                            AcceptsReturn="False"
+                            InputScope="CurrencyAmountAndSymbol" />
+                        <TextBlock x:Name="PageCountBlock" x:Uid="PdfBarPageCount"
+                            Column="1"
+                            Margin="10,0,60,0"
+                            VerticalAlignment="Center"
+                            Foreground="{ThemeResource ReadingToolPageTextBlockForegroundBrush}"
+                            Style="{StaticResource BodyTextBlockStyle}" />
+                        <Button x:Name="ZoomOut" x:Uid="PdfBarZoomOut" AutomationId="ZoomOutButton" Column="3" Style="{StaticResource ReadingToolButtonStyle}">
+                            <Button.IsEnabled>
+                                <Binding Path="ZoomOutEnabled" Mode="OneWay" />
+                            </Button.IsEnabled>
+                            <Button.Content>
+                                <FontIcon FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" Glyph="" Style="{StaticResource ReadingToolFontIconStyle}" />
+                            </Button.Content>
+                        </Button>
+                        <Button x:Name="ZoomIn" x:Uid="PdfBarZoomIn" AutomationId="ZoomInButton" Column="4" Style="{StaticResource ReadingToolButtonStyle}">
+                            <Button.IsEnabled>
+                                <Binding Path="ZoomInEnabled" Mode="OneWay" />
+                            </Button.IsEnabled>
+                            <Button.Content>
+                                <FontIcon FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" Glyph="" Style="{StaticResource ReadingToolFontIconStyle}" />
+                            </Button.Content>
+                        </Button>
+                        <RadioButton x:Name="FitPage" x:Uid="PdfBarFitPage" AutomationId="FitPageRadioButton" Column="5" Style="{StaticResource ReadingToolRadioButtonStyle}">
+                            <RadioButton.IsChecked>
+                                <Binding Path="FitToPageMode" Mode="TwoWay" />
+                            </RadioButton.IsChecked>
+                            <RadioButton.Content>
+                                <FontIcon FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" Glyph="" Style="{StaticResource ReadingToolFontIconStyle}" />
+                            </RadioButton.Content>
+                        </RadioButton>
+                        <RadioButton x:Name="FitWidth" x:Uid="PdfBarFitWidth" AutomationId="FitWidthRadioButton" Column="6" Style="{StaticResource ReadingToolRadioButtonStyle}">
+                            <RadioButton.IsChecked>
+                                <Binding Path="FitToWidthMode" Mode="TwoWay" />
+                            </RadioButton.IsChecked>
+                            <RadioButton.Content>
+                                <FontIcon FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" Glyph="" Style="{StaticResource ReadingToolFontIconStyle}" />
+                            </RadioButton.Content>
+                        </RadioButton>
+                        <Border x:Name="PdfButtonSeperator"
+                            Column="7"
+                            Height="28"
+                            Margin="10,0"
+                            BorderBrush="{ThemeResource ReadingToolBorderBrush}"
+                            BorderThickness="1,0,0,0" />
+                        <Button x:Name="Print" x:Uid="PdfBarPrint" AutomationId="PrintButton" Column="8" Style="{StaticResource ReadingToolButtonStyle}">
+                            <Button.IsEnabled>
+                                <Binding Path="PrintEnabled" Mode="OneWay" />
+                            </Button.IsEnabled>
+                            <Button.Content>
+                                <FontIcon FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" Glyph="" Style="{StaticResource ReadingToolFontIconStyle}" />
+                            </Button.Content>
+                        </Button>
+                        <Button x:Name="Save" x:Uid="PdfBarSave" AutomationId="SaveButton" Column="9" Style="{StaticResource ReadingToolButtonStyle}">
+                            <Button.IsEnabled>
+                                <Binding Path="SaveEnabled" Mode="OneWay" />
+                            </Button.IsEnabled>
+                            <Button.Content>
+                                <FontIcon FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" Glyph="" Style="{StaticResource ReadingToolFontIconStyle}" />
+                            </Button.Content>
+                        </Button>
+                        <ToggleButton x:Name="PdfActionCollectionFlyoutButton" x:Uid="PdfActionCollectionFlyoutButton" Column="9" Style="{StaticResource ReadingToolToggleButtonStyle}" Visibility="Collapsed">
+                            <ToggleButton.AttachedFlyout>
+                                <DeferredElement>
+                                    <MenuFlyout x:Name="PdfActionsMenu" x:Uid="PdfToolBarActionMenu" MenuFlyoutPresenterStyle="{ThemeResource PdfActionsMenuFlyoutStyle}">
+                                        <MenuFlyout.Items>
+                                            <ToggleMenuFlyoutItem x:Name="FitWidthActionsMenu" x:Uid="FitWidthPdfToolBarActionsMenu" />
+                                            <ToggleMenuFlyoutItem x:Name="FitPageActionsMenu" x:Uid="FitPagePdfToolBarActionsMenu" />
+                                            <MenuFlyoutSeparator />
+                                            <MenuFlyoutItem x:Name="PrintActionsMenu" x:Uid="PrintPdfToolBarActionsMenu" />
+                                            <MenuFlyoutItem x:Name="SaveActionsMenu" x:Uid="SavePdfToolBarActionsMenu" />
+                                        </MenuFlyout.Items>
+                                    </MenuFlyout>
+                                </DeferredElement>
+                            </ToggleButton.AttachedFlyout>
+                        </ToggleButton>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

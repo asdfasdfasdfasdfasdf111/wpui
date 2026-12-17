@@ -1,0 +1,79 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FeedbackApp.SIUFViews"
+    xmlns:conv="using:FeedbackApp.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="FeedbackApp.SIUFViews.SIUF_ThreePointQuestionView">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="SIUFPhoneStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <conv:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <TextBlock Row="0" Style="{StaticResource QuestionText}">
+                    <TextBlock.Text>
+                        <Binding Path="QuestionText" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <StackPanel Row="1">
+                    <StackPanel.Children>
+                        <RadioButton x:Name="RadioButtonPositive" Style="{StaticResource RadioButton}">
+                            <RadioButton.IsChecked>
+                                <Binding Path="ResultThreePoint" Mode="TwoWay" Converter="{StaticResource EnumToBooleanConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.ThreePoint.Positive" />
+                            </RadioButton.IsChecked>
+                            <RadioButton.Content>
+                                <Binding Path="AnchorTextPositive" Mode="OneWay" />
+                            </RadioButton.Content>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource RadioButton}">
+                            <RadioButton.IsChecked>
+                                <Binding Path="ResultThreePoint" Mode="TwoWay" Converter="{StaticResource EnumToBooleanConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.ThreePoint.Neutral" />
+                            </RadioButton.IsChecked>
+                            <RadioButton.Content>
+                                <Binding Path="AnchorTextNeutral" Mode="OneWay" />
+                            </RadioButton.Content>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource RadioButton}">
+                            <RadioButton.IsChecked>
+                                <Binding Path="ResultThreePoint" Mode="TwoWay" Converter="{StaticResource EnumToBooleanConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.ThreePoint.Negative" />
+                            </RadioButton.IsChecked>
+                            <RadioButton.Content>
+                                <Binding Path="AnchorTextNegative" Mode="OneWay" />
+                            </RadioButton.Content>
+                        </RadioButton>
+                    </StackPanel.Children>
+                </StackPanel>
+                <TextBlock x:Name="FollowUpQuestion" Row="2" Style="{StaticResource FollowUpQuestion}">
+                    <TextBlock.Text>
+                        <Binding Path="FollowUpQuestionText" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <StackPanel Row="3">
+                    <StackPanel.Children>
+                        <TextBox x:Name="FollowUpTextBox" x:Uid="/FeedbackApp.Resources/SIUF_FollowupQuestion_TextBox" Style="{StaticResource FollowUpQuestionTextBox}">
+                            <TextBox.Text>
+                                <Binding Path="FollowUpText" Mode="TwoWay" />
+                            </TextBox.Text>
+                            <TextBox.Name>
+                                <Binding Path="FollowUpQuestionText" />
+                            </TextBox.Name>
+                        </TextBox>
+                    </StackPanel.Children>
+                </StackPanel>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

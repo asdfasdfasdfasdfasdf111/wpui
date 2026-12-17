@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Double x:Key="NavMenuIconSize" Value="16" />
+    <Style x:Key="ContentHeaderTextBlockStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="SemiLight" />
+        <Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />
+    </Style>
+    <Style x:Key="CompactPageHeaderTextBlockStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style x:Key="BiDiCompactPageHeaderTextBlockStyle" BasedOn="{StaticResource CompactPageHeaderTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="TextReadingOrder" Value="DetectFromContent" />
+        <Setter Property="TextTrimming" Value="Clip" />
+    </Style>
+    <Style x:Key="BiDiContentHeaderTextBlockStyle" BasedOn="{StaticResource ContentHeaderTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="TextReadingOrder" Value="DetectFromContent" />
+        <Setter Property="TextTrimming" Value="Clip" />
+    </Style>
+    <Style x:Key="NormalPageHeaderTextBlockStyle" BasedOn="{StaticResource HeaderTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="Margin" Value="36,11,0,5" />
+    </Style>
+    <Style BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock" />
+</ResourceDictionary>

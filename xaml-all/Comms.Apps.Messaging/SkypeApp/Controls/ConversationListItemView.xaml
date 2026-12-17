@@ -1,0 +1,130 @@
+﻿<UserControl 
+    x:Class="Microsoft.Apps.SkypeApp.Controls.ConversationListItemView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:utilities="using:Microsoft.Apps.SkypeApp.Utilities"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.Controls"
+    xmlns:skypeViewModel="using:SkypeViewModel"
+    mc:Ignorable="d"
+    d:DataContext="{d:DesignInstance Type=skypeViewModel:ConversationListItemViewModel}"
+    >
+    <UserControl.Resources>
+        <Style x:Key="RecentMessagesText" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontWeight" Value="SemiLight" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="Gray" />
+        </Style>
+
+        <Style x:Key="RecentMessagesHeaderText" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Foreground" Value="{StaticResource SkypeBlackBrush}" />
+        </Style>
+    </UserControl.Resources>
+    
+    <Grid x:ConnectionId='1' 
+        Margin="12,8,3,8"
+        Background="Transparent"
+        utilities:BindingUtility.Tap="{Binding ConversationSelected}"
+                                                
+        >            
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <!-- TODO: (THRES-1411) Need APIs from Café to determine the read/unread status of this conversation for visibility of menu items-->
+        <!-- TODO: (THRES-1411) Need APIs from Café for AddToFavorites, HideConversation and MarkAsUnread -->
+        <FlyoutBase.AttachedFlyout>
+            <MenuFlyout>
+                <MenuFlyoutItem 
+                    x:Uid="MenuFlyoutItemAddToFavorites"
+                    AutomationProperties.AutomationId="MenuFlyoutItemAddToFavorites"
+                    AutomationProperties.Name="{Binding RelativeSource={RelativeSource Mode=Self}, Path=Text}"
+                    />
+                <MenuFlyoutItem 
+                    x:Uid="MenuFlyoutItemHideConversation"
+                    AutomationProperties.AutomationId="MenuFlyoutItemHideConversation"
+                    AutomationProperties.Name="{Binding RelativeSource={RelativeSource Mode=Self}, Path=Text}"
+                     />                
+                <MenuFlyoutItem 
+                    x:Uid="MenuFlyoutItemMarkAsRead"
+                    Command="{Binding Source.MarkAllActivitiesRead}" 
+                    AutomationProperties.AutomationId="MenuFlyoutItemMarkAsRead"
+                    AutomationProperties.Name="{Binding RelativeSource={RelativeSource Mode=Self}, Path=Text}"
+                    />
+                <MenuFlyoutItem 
+                    x:Uid="MenuFlyoutItemMarkAsUnread"
+                    Visibility="Collapsed"
+                    AutomationProperties.AutomationId="MenuFlyoutItemMarkAsUnread"
+                    AutomationProperties.Name="{Binding RelativeSource={RelativeSource Mode=Self}, Path=Text}"
+                    />
+            </MenuFlyout>
+        </FlyoutBase.AttachedFlyout>
+
+        <!--  Avatar  -->
+        <controls:Avatar
+            Grid.Column="0"
+            Grid.RowSpan="2"
+            Width="64"
+            Height="64"
+            Margin="0"
+            AutomationProperties.AutomationId="Avatar"
+            AutomationProperties.Name="{Binding Avatar}"
+            AutomationProperties.AccessibilityView="Raw"
+            />
+
+        <!--The header text of a recent message-->
+        <TextBlock
+            Grid.Row="0"
+            Grid.Column="1"
+            Height="32"
+            Margin="12,0,6,0"
+            VerticalAlignment="Bottom"
+            Style="{StaticResource RecentMessagesHeaderText}"
+            Text="{Binding Source.Topic}"
+            TextWrapping="NoWrap"
+            TextTrimming="CharacterEllipsis"
+            AutomationProperties.AutomationId="ConversationTitle"
+            AutomationProperties.Name="{Binding Source.Topic}"
+            AutomationProperties.AccessibilityView="Raw"
+            />
+
+        <!--The text of the last message in the conversation-->
+        <TextBlock
+            DataContext="{Binding LastMessage}"
+            Grid.Row="1"
+            Grid.Column="1"
+            Height="32"
+            Margin="12,0,6,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Text="{Binding Text}"
+            Style="{StaticResource RecentMessagesText}" 
+            TextWrapping="NoWrap"
+            TextTrimming="CharacterEllipsis"
+            AutomationProperties.AutomationId="LastMessage"
+            AutomationProperties.Name="{Binding Text}"
+            AutomationProperties.AccessibilityView="Raw"
+            />
+
+        <!--TextBlock for binding to unread message count when it is introduced in CAFÉ-->
+        <TextBlock
+            Grid.RowSpan="2"
+            Grid.Column="2"
+            MinWidth="10"
+            AutomationProperties.AutomationId="UnreadCount"
+            AutomationProperties.AccessibilityView="Raw"
+            />
+    </Grid>
+</UserControl>
+

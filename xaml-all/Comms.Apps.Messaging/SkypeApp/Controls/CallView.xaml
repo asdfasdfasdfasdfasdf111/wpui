@@ -1,0 +1,190 @@
+﻿<UserControl x:ConnectionId='1' x:Class="Microsoft.Apps.SkypeApp.Controls.CallView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.Controls"
+    xmlns:converters="using:Microsoft.Apps.SkypeApp.Converters"
+    xmlns:skypeViewModel="using:SkypeViewModel"
+    xmlns:utilities="using:Microsoft.Apps.SkypeApp.Utilities"
+                       
+                           
+    >
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <Style x:Key="RootGridDarkStyle" TargetType="Grid">
+                <Setter Property="Background" Value="{ThemeResource SkypeDarkBackgroundBrush}" />
+            </Style>
+            <Style x:Key="RootGridLightStyle" TargetType="Grid">
+                <Setter Property="Background" Value="{ThemeResource SkypeBlueBackgroundBrush}" />
+            </Style>
+            <skypeViewModel:CallViewState x:Key="CallViewStateBasic">Basic</skypeViewModel:CallViewState>
+            <skypeViewModel:CallViewState x:Key="CallViewStateUpgrade">Upgrade</skypeViewModel:CallViewState>
+            <converters:KeyValueConverter x:Key="ViewStateToRootGridStyle" DefaultValue="{StaticResource RootGridDarkStyle}" >
+                <converters:KeyValuePair Key="{StaticResource CallViewStateBasic}" Value="{StaticResource RootGridLightStyle}" />
+                <converters:KeyValuePair Key="{StaticResource CallViewStateUpgrade}" Value="{StaticResource RootGridLightStyle}" />
+            </converters:KeyValueConverter>
+            
+            <converters:KeyValueConverter x:Key="StateToVisibilityOfQualityFeedback" DefaultValue="Collapsed">
+                <converters:KeyValuePair Key="{StaticResource CallViewFeedback}" Value="Visible" />
+            </converters:KeyValueConverter>
+
+            <converters:KeyValueConverter x:Key="IsStackedToGridRowSpan">
+                <converters:KeyValuePair Key="{StaticResource True}" Value="1"/>
+                <converters:KeyValuePair Key="{StaticResource False}" Value="2"/>
+            </converters:KeyValueConverter>
+
+            <converters:KeyValueConverter x:Key="IsStackedToPreviewVideoBottomMargin">
+                <converters:KeyValuePair Key="{StaticResource True}">
+                    <converters:KeyValuePair.Value>
+                        <Thickness>24 24 24 0</Thickness>
+                    </converters:KeyValuePair.Value>
+                </converters:KeyValuePair>
+                <converters:KeyValuePair Key="{StaticResource False}">
+                    <converters:KeyValuePair.Value>
+                        <Thickness>24</Thickness>
+                    </converters:KeyValuePair.Value>
+                </converters:KeyValuePair>
+            </converters:KeyValueConverter>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- The -30 margin is for covering the status bar -->
+    <Grid 
+        Margin="0,-30,0,0"
+        Style="{Binding ViewState, 
+            Converter={StaticResource ViewStateToRootGridStyle},
+            FallbackValue={StaticResource RootGridDarkStyle}}"
+        >
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="2" 
+                        Orientation="Vertical" 
+                        VerticalAlignment="Center" 
+                        HorizontalAlignment="Center">
+                <!-- Remote audio avatar -->
+                <controls:CompositeAccessibleProxy
+                    Visibility="{Binding IsCallAvatarVisible, Converter={StaticResource BoolToVisibility}, FallbackValue=Visible}"
+                    AutomationProperties.AutomationId="AvatarInCall"
+                    >
+                    <controls:CallAvatar 
+                        AnimationState="{Binding Conversation.CallingService.CallState}" 
+                        IsFakeCallPage="{StaticResource False}"
+                        />
+                </controls:CompositeAccessibleProxy>
+
+                <!-- Call quality feedback -->
+                <controls:QualityFeedback 
+                    Margin="10,10,10,10"
+                    Visibility="{Binding ViewState, Converter={StaticResource StateToVisibilityOfQualityFeedback}, FallbackValue=Collapsed}"
+                    />
+                
+                <!-- Tap to resume button -->
+                <Button 
+                    Visibility="{Binding CanResumeCall, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}"
+                    Style="{ThemeResource InvisibleButtonStyle}"
+                    Command="{Binding ResumeCall}"
+                    HorizontalAlignment="Center"
+                    Margin="5"
+                    >
+                    <TextBlock x:Uid="TapToResumeInfo"
+                               Style="{ThemeResource BodyTextBlockStyle}"
+                               Foreground="{ThemeResource SkypeWhiteBrush}"
+                               AutomationProperties.AutomationId="TapToResumeInfo"
+                               />
+                </Button>
+            </StackPanel>
+
+            <!-- Remote video -->
+            <controls:CompositeAccessibleProxy
+                Grid.Row="1"
+                Grid.RowSpan="3"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Visibility="{Binding IsRemoteVideoVisible, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}"
+                AutomationProperties.AutomationId="RemoteVideo"
+                AutomationProperties.AccessibilityView="Raw"
+                >
+                <controls:SkypeVideo
+                    VideoResourceRegistration="{Binding RemoteVideoSource}" 
+                    Content="{Binding RemoteVideoSource.Panel}"
+                    />
+            </controls:CompositeAccessibleProxy>
+
+            <!-- Preview video -->
+            <controls:CompositeAccessibleProxy
+                Grid.Row="2"
+                Grid.RowSpan="{Binding IsPreviewVideoStacked, Converter={StaticResource IsStackedToGridRowSpan}}"
+                Margin="{Binding IsPreviewVideoStacked, Converter={StaticResource IsStackedToPreviewVideoBottomMargin}}"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Visibility="{Binding IsPreviewVideoVisible, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}"
+                AutomationProperties.AutomationId="PreviewVideo"
+                AutomationProperties.AccessibilityView="Raw"
+                >
+                <!-- The border is here for the semitransparent border around the preview video
+                    but the black background of the Border control is here only for whole area of control to be tappable -->
+                <Border
+                    BorderThickness="4"
+                    BorderBrush="{ThemeResource PreviewVideoBorderBrush}"
+                    Background="{ThemeResource PreviewVideoBackgroundBrush}"
+                    >
+                    <controls:SkypeVideo
+                        VideoResourceRegistration="{Binding PreviewVideoSource}"
+                        Content="{Binding PreviewVideoSource.Panel}"
+                        Height="{Binding PreviewVideoHeight}"
+                        Width="{Binding PreviewVideoWidth}"
+                        />
+                </Border>
+            </controls:CompositeAccessibleProxy>
+
+            <!-- Header area (name, duration, home button) -->
+            <StackPanel 
+                Grid.Row="1" 
+                VerticalAlignment="Top"
+                >
+                <Border Height="30" 
+                        Background="{ThemeResource HeaderBackgroundBrush}"
+                        Visibility="{Binding ActiveCallToolbarViewModel.HasMultipleActiveCalls, Converter={StaticResource InvertedBoolToVisibility}, FallbackValue=Visible}"
+                        />
+                <controls:CallHeader
+                    VerticalAlignment="Top"
+                    MinHeight="72"
+                    Padding="0,12,0,12"
+                    Background="{ThemeResource HeaderBackgroundBrush}"
+                    Foreground="{ThemeResource SkypeLightTextForegroundBrush}"
+                    CallingStatus="{Binding Conversation.CallingService.CallState}"
+                    CallingName="{Binding Conversation.Topic}"
+                    />
+                <StackPanel 
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Stretch"
+                    Height="2"
+                    Background="{ThemeResource HeaderBarBrush}"
+                    Orientation="Vertical"
+                    />
+            </StackPanel>
+            
+            <!-- Call on hold toolbar -->
+            <controls:ActiveCallToolbar 
+                Grid.Row="0"
+                DataContext="{Binding ActiveCallToolbarViewModel}"
+                Visibility="{Binding HasMultipleActiveCalls, Converter={StaticResource BoolToVisibility}, FallbackValue=Collapsed}"
+                />
+
+            <!-- call controls -->
+            <controls:CallControls x:ConnectionId='2' 
+                x:Name="SkypeToSkypeCallControls"
+                VerticalAlignment="Bottom"
+                Grid.Row="3"
+                HorizontalAlignment="Center"
+                />
+        </Grid>
+    </Grid>
+</UserControl>
+

@@ -1,0 +1,404 @@
+<common:SearchPageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FeedbackApp.UIF.Views"
+    xmlns:common="using:FeedbackApp.Common"
+    xmlns:conv="using:FeedbackApp.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sampleData="using:FeedbackApp.UIF.SampleData"
+    x:Class="FeedbackApp.UIF.Views.ContextSelectionPage"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <common:SearchPageBase.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="UIFPhoneStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <conv:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <conv:LoadingStateToVisibilityConverter x:Key="LoadingStateToVisibilityConverter" />
+            <conv:ReverseEnumToVisibilityConverter x:Key="ReverseEnumToVisibilityConverter" />
+            <conv:LoadingStateToBooleanConverter x:Key="LoadingStateToBooleanConverter" />
+            <conv:EnumToVisibilityConverter x:Key="EnumToVisibilityConverter" />
+            <conv:RelativeTimeConverter x:Key="RelativeTimeConverter" />
+            <conv:ReverseBooleanToVisibilityConverter x:Key="ReverseBooleanToVisibilityConverter" />
+            <conv:TextLineReduceConverter x:Key="TextLineReduceConverter" />
+            <Style x:Name="UpvoteButton" x:Key="UpvoteButton" TargetType="HyperlinkButton">
+                <Setter Property="Foreground" Value="{ThemeResource HyperlinkForegroundThemeBrush}" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="HyperlinkButton">
+                            <ControlTemplate.Template>
+                                <Grid>
+                                    <Grid.VisualStateGroups>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualStateGroup.States>
+                                                <VisualState x:Name="Normal">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="UpvoteIconButton" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource LinkColor}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="UpvoteText" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource LinkColor}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                                <VisualState x:Name="Pressed" />
+                                                <VisualState x:Name="Disabled">
+                                                    <VisualState.Storyboard>
+                                                        <Storyboard>
+                                                            <Storyboard.Children>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="UpvoteIconButton" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource HyperlinkDisabledThemeBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                                <ObjectAnimationUsingKeyFrames TargetName="UpvoteText" TargetProperty="Foreground">
+                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource HyperlinkDisabledThemeBrush}" />
+                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                </ObjectAnimationUsingKeyFrames>
+                                                            </Storyboard.Children>
+                                                        </Storyboard>
+                                                    </VisualState.Storyboard>
+                                                </VisualState>
+                                            </VisualStateGroup.States>
+                                        </VisualStateGroup>
+                                    </Grid.VisualStateGroups>
+                                    <Grid.Children>
+                                        <StackPanel Orientation="Horizontal">
+                                            <StackPanel.Children>
+                                                <common:SegoeFontIcon x:Name="UpvoteIconButton" GlyphName="Add" GlyphSize="Small" VerticalAlignment="Center" Margin="0,0,1,0" />
+                                                <HyperlinkButton x:Name="UpvoteText" FontSize="16" Margin="4,1,0,0" FontWeight="Normal" Style="{StaticResource TextBlockButtonStyle}">
+                                                    <HyperlinkButton.Command>
+                                                        <Binding Path="DataContext.FeedbackMeTooCommand" ElementName="SearchListResults" />
+                                                    </HyperlinkButton.Command>
+                                                    <HyperlinkButton.CommandParameter>
+                                                        <Binding />
+                                                    </HyperlinkButton.CommandParameter>
+                                                    <HyperlinkButton.Content>
+                                                        <Binding Path="PlusOneString" />
+                                                    </HyperlinkButton.Content>
+                                                </HyperlinkButton>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </Grid.Children>
+                                </Grid>
+                            </ControlTemplate.Template>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="PlusOneFontStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Foreground" Value="#FF808080" />
+                <Setter Property="FontWeight" Value="Bold" />
+            </Style>
+            <DataTemplate x:Key="FeedbackItemTemplate">
+                <DataTemplate.Template>
+                    <Border
+                        BorderBrush="#FF808080"
+                        BorderThickness="0,0,0,0.5"
+                        HorizontalAlignment="Stretch"
+                        Margin="0,5"
+                        Background="{ThemeResource PhoneWhiteBG}">
+                        <Border.Visibility>
+                            <Binding Path="ShouldBeDisplayed" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                        </Border.Visibility>
+                        <Border.Child>
+                            <Grid Margin="8,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.Children>
+                                    <RichTextBlock FontSize="16" Foreground="{ThemeResource GrayTextColor}" TextWrapping="WrapWholeWords">
+                                        <RichTextBlock.Blocks>
+                                            <Paragraph FontFamily="Segoe UI">
+                                                <Paragraph.Inlines>
+                                                    <Run>
+                                                        <Run.Text>
+                                                            <Binding Path="L1L2String" />
+                                                        </Run.Text>
+                                                    </Run>
+                                                    <Verbatim Value=" " />
+                                                    <Run Text="-" />
+                                                    <Verbatim Value=" " />
+                                                    <Run>
+                                                        <Run.Text>
+                                                            <Binding Path="FeedbackItem.TimeFirstReported" Converter="{StaticResource RelativeTimeConverter}" />
+                                                        </Run.Text>
+                                                    </Run>
+                                                </Paragraph.Inlines>
+                                            </Paragraph>
+                                        </RichTextBlock.Blocks>
+                                    </RichTextBlock>
+                                    <StackPanel Row="1">
+                                        <StackPanel.Children>
+                                            <TextBlock TextWrapping="Wrap" TextTrimming="WordEllipsis" VerticalAlignment="Top" FontSize="18">
+                                                <TextBlock.Text>
+                                                    <Binding Path="FeedbackItem.Text" Converter="{StaticResource TextLineReduceConverter}" />
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Vertical" Row="2" Margin="0,5,0,0">
+                                        <StackPanel.Children>
+                                            <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PlusOneCandidatesPage_CompletedTag" Text="zCOMPLETED" Style="{StaticResource CompletedLabel}">
+                                                <TextBlock.Visibility>
+                                                    <Binding Path="TalkBackStatusEnum" Converter="{StaticResource EnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.FeedbackTalkBackStatus.Completed" />
+                                                </TextBlock.Visibility>
+                                            </TextBlock>
+                                            <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PlusOneCandidatesPage_InvestigatingTag" Text="zINVESTIGATED" Style="{StaticResource InvestigatingLabel}">
+                                                <TextBlock.Visibility>
+                                                    <Binding Path="TalkBackStatusEnum" Converter="{StaticResource EnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.FeedbackTalkBackStatus.Investigating" />
+                                                </TextBlock.Visibility>
+                                            </TextBlock>
+                                            <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PlusOneCandidatesPage_ReceivedTag" Text="zRECEIVED" Style="{StaticResource ReceivedLabel}">
+                                                <TextBlock.Visibility>
+                                                    <Binding Path="TalkBackStatusEnum" Converter="{StaticResource EnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.FeedbackTalkBackStatus.None" />
+                                                </TextBlock.Visibility>
+                                            </TextBlock>
+                                        </StackPanel.Children>
+                                    </StackPanel>
+                                    <Grid Row="3" HorizontalAlignment="Left" Margin="0,0,0,9">
+                                        <Grid.Children>
+                                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                                <StackPanel.Children>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <StackPanel.Visibility>
+                                                            <Binding Path="TalkBackStatusEnum" Converter="{StaticResource ReverseEnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.FeedbackTalkBackStatus.Completed" />
+                                                        </StackPanel.Visibility>
+                                                        <StackPanel.Children>
+                                                            <HyperlinkButton x:Name="MeTooHyperlink" Style="{StaticResource UpvoteButton}" Margin="0,0,23,0">
+                                                                <HyperlinkButton.IsEnabled>
+                                                                    <Binding Path="CanSubmitFeedback" />
+                                                                </HyperlinkButton.IsEnabled>
+                                                            </HyperlinkButton>
+                                                        </StackPanel.Children>
+                                                    </StackPanel>
+                                                    <HyperlinkButton Foreground="{ThemeResource LinkColor}" Margin="0" Style="{StaticResource TextBlockButtonStyle}">
+                                                        <HyperlinkButton.Command>
+                                                            <Binding Path="DataContext.FeedbackSelectedCommand" ElementName="SearchListResults" />
+                                                        </HyperlinkButton.Command>
+                                                        <HyperlinkButton.CommandParameter>
+                                                            <Binding />
+                                                        </HyperlinkButton.CommandParameter>
+                                                        <HyperlinkButton.Visibility>
+                                                            <Binding Path="HasLearnMoreLink" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                        </HyperlinkButton.Visibility>
+                                                        <HyperlinkButton.Content>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <StackPanel.Children>
+                                                                    <common:SegoeFontIcon x:Name="MoreInfoButton"
+                                                                        GlyphName="Info"
+                                                                        GlyphSize="Small"
+                                                                        BorderBrush="{ThemeResource LinkColor}"
+                                                                        IsEnabled="True"
+                                                                        VerticalAlignment="Center"
+                                                                        Margin="0,-1,0,0" />
+                                                                    <TextBlock x:Name="MoreInfoText" x:Uid="/FeedbackApp.Resources/UIF_PlusOneCandidatesPage_MoreInfo" Text="More info" FontSize="16" Margin="3,0,0,0" FontWeight="Normal" />
+                                                                </StackPanel.Children>
+                                                            </StackPanel>
+                                                        </HyperlinkButton.Content>
+                                                    </HyperlinkButton>
+                                                </StackPanel.Children>
+                                            </StackPanel>
+                                        </Grid.Children>
+                                    </Grid>
+                                </Grid.Children>
+                            </Grid>
+                        </Border.Child>
+                    </Border>
+                </DataTemplate.Template>
+            </DataTemplate>
+        </ResourceDictionary>
+    </common:SearchPageBase.Resources>
+    <common:SearchPageBase.Content>
+        <Grid x:Name="LayoutRoot" Background="{ThemeResource PhoneWhiteBG}">
+            <Grid.Children>
+                <StackPanel x:Name="URIFeedbackErrorPanel" ZIndex="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <StackPanel.Visibility>
+                        <Binding Path="ShowURIFeedbackAccessDenied" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <Border BorderThickness="1" BorderBrush="#FFC4C4C4" Background="{ThemeResource PhoneWhiteBG}" Padding="15">
+                            <Border.Child>
+                                <StackPanel Margin="0">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_ContextSelectionPage_SharingFeedbackError"
+                                            TextWrapping="Wrap"
+                                            HorizontalAlignment="Left"
+                                            FontSize="14.667"
+                                            Margin="0,5,0,20"
+                                            Text="Your account doesn't have access to this feedback"
+                                            Style="{StaticResource BaseTextBlockStyle}" />
+                                        <StackPanel Margin="0" Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <StackPanel.Children>
+                                                <Button x:Uid="/FeedbackApp.Resources/UIF_Dialog_OkButton" Margin="0" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Yes">
+                                                    <Button.Command>
+                                                        <Binding Path="DismissUriNavigateErrorCommand" />
+                                                    </Button.Command>
+                                                </Button>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Border.Child>
+                        </Border>
+                    </StackPanel.Children>
+                </StackPanel>
+                <Grid Margin="0">
+                    <Grid.ChildrenTransitions>
+                        <TransitionCollection>
+                            <EntranceThemeTransition />
+                        </TransitionCollection>
+                    </Grid.ChildrenTransitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <TextBox x:Name="textBox" x:Uid="/FeedbackApp.Resources/UIF_Shared_AreaSearch"
+                            VerticalAlignment="Center"
+                            Height="NaN"
+                            MaxHeight="100"
+                            Row="0"
+                            AcceptsReturn="False"
+                            PreventKeyboardDisplayOnProgrammaticFocus="True"
+                            Margin="20,10,20,0">
+                            <TextBox.Text>
+                                <Binding Path="Description" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" />
+                            </TextBox.Text>
+                        </TextBox>
+                        <Grid Style="{StaticResource ErrorBox}" Row="1">
+                            <Grid.Visibility>
+                                <Binding Path="PageState" ConverterParameter="Error" Converter="{StaticResource LoadingStateToVisibilityConverter}" />
+                            </Grid.Visibility>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_ConnectionError"
+                                    Style="{StaticResource ErrorLabel}"
+                                    Text="Error Message"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    FontSize="13" />
+                                <Button x:Uid="/FeedbackApp.Resources/UIF_Shared_Reload"
+                                    Column="1"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Margin="5,3,10,3"
+                                    FontSize="13">
+                                    <Button.Command>
+                                        <Binding Path="ReInitializeCommand" />
+                                    </Button.Command>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                        <ListView x:Name="SearchListResults"
+                            Row="2"
+                            ItemTemplate="{StaticResource FeedbackItemTemplate}"
+                            IsItemClickEnabled="True"
+                            IsRightTapEnabled="False"
+                            SelectionMode="None"
+                            HorizontalAlignment="Stretch"
+                            Margin="0,10,0,15">
+                            <ListView.ItemsSource>
+                                <Binding Path="FeedbackItems" Mode="TwoWay" />
+                            </ListView.ItemsSource>
+                            <ListView.Command>
+                                <Binding Path="FeedbackSelectedCommand" />
+                            </ListView.Command>
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                        </ListView>
+                        <CommandBar x:Name="CommandBar" Row="3">
+                            <CommandBar.PrimaryCommands>
+                                <AppBarButton x:Uid="/FeedbackApp.Resources/UIF_Shared_New" Icon="Add" Label="New">
+                                    <AppBarButton.IsEnabled>
+                                        <Binding Path="IsDataLoaded" />
+                                    </AppBarButton.IsEnabled>
+                                    <AppBarButton.Command>
+                                        <Binding Path="NewIssueCommand" />
+                                    </AppBarButton.Command>
+                                </AppBarButton>
+                                <AppBarButton x:Uid="/FeedbackApp.Resources/UIF_ContextSelection_FilterLabel" Icon="Filter" Label="Sort">
+                                    <AppBarButton.IsEnabled>
+                                        <Binding Path="IsDataLoaded" />
+                                    </AppBarButton.IsEnabled>
+                                    <AppBarButton.Command>
+                                        <Binding Path="NavigateOptionSelectionCommand" />
+                                    </AppBarButton.Command>
+                                </AppBarButton>
+                            </CommandBar.PrimaryCommands>
+                            <CommandBar.SecondaryCommands>
+                                <AppBarButton x:Uid="/FeedbackApp.Resources/UIF_Shared_UploadData" Label="-- Upload feedback data">
+                                    <AppBarButton.Command>
+                                        <Binding Path="NavigateUploadFilesCommand" />
+                                    </AppBarButton.Command>
+                                </AppBarButton>
+                                <AppBarButton x:Uid="/FeedbackApp.Resources/UIF_Shared_RateWindows" Label="-- Rate Windows">
+                                    <AppBarButton.Command>
+                                        <Binding Path="NavigateToSIUFCommand" />
+                                    </AppBarButton.Command>
+                                </AppBarButton>
+                            </CommandBar.SecondaryCommands>
+                        </CommandBar>
+                    </Grid.Children>
+                </Grid>
+                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PlusOneCandidatesPage_BeFirstToAddFeedback"
+                    Margin="20"
+                    Style="{StaticResource BaseTextBlockStyle}"
+                    Foreground="{ThemeResource GrayTextColor}"
+                    TextWrapping="WrapWholeWords"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Text="Be the first to send us feedback about this topic">
+                    <TextBlock.Visibility>
+                        <Binding Path="ShowNoResults" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel.Visibility>
+                        <Binding Path="PageState" ConverterParameter="Loading" Converter="{StaticResource LoadingStateToVisibilityConverter}" />
+                    </StackPanel.Visibility>
+                    <StackPanel.Children>
+                        <ProgressRing
+                            Background="#00FFFFFF"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Margin="10,5"
+                            Width="100"
+                            Height="100">
+                            <ProgressRing.IsActive>
+                                <Binding Path="PageState" ConverterParameter="Loading" Converter="{StaticResource LoadingStateToBooleanConverter}" />
+                            </ProgressRing.IsActive>
+                        </ProgressRing>
+                    </StackPanel.Children>
+                </StackPanel>
+            </Grid.Children>
+        </Grid>
+    </common:SearchPageBase.Content>
+</common:SearchPageBase>

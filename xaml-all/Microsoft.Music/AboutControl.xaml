@@ -1,0 +1,38 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.Controls.AboutControl">
+    <UserControl.Content>
+        <StackPanel>
+            <StackPanel.Children>
+                <TextBlock x:Name="Version" Style="{StaticResource BodyTextBlockStyle}" Margin="0,0,0,8" Foreground="{ThemeResource PrimaryForegroundBrush}" />
+                <TextBlock x:Name="Copyright" Style="{StaticResource BodyTextBlockStyle}" Margin="0,0,0,8" Foreground="{ThemeResource PrimaryForegroundBrush}">
+                    <TextBlock.Text>
+                        <CustomResource ResourceKey="IDS_SETTINGS_ABOUT_COPYRIGHT" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock x:Name="CopyrightDescription"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    MaxWidth="572"
+                    Margin="0,0,0,8"
+                    HorizontalAlignment="Left"
+                    Opacity="{ThemeResource SecondaryForegroundOpacity}"
+                    TextWrapping="WrapWholeWords" />
+                <TextBlock x:Name="CorrelationVector"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    MaxWidth="572"
+                    Margin="0,0,0,8"
+                    HorizontalAlignment="Left"
+                    Opacity="{ThemeResource SecondaryForegroundOpacity}"
+                    TextWrapping="WrapWholeWords" />
+                <TextBlock x:Name="OnlineContentLabel" Style="{StaticResource SubheaderTextBlockStyle}" Margin="0,24,0,8" Foreground="{ThemeResource PrimaryForegroundBrush}" />
+                <HyperlinkButton x:Name="TermsOfServiceLink" Margin="0,0,0,4" />
+                <HyperlinkButton x:Name="PrivacyStatementLink" Margin="0,0,0,4" />
+                <HyperlinkButton x:Name="CodeOfConductLink" Margin="0,0,0,4" />
+                <HyperlinkButton x:Name="ImprintLink" Margin="0" Visibility="Collapsed" />
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

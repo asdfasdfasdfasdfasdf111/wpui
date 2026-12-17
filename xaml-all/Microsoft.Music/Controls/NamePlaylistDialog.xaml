@@ -1,0 +1,21 @@
+<ContentDialog
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.Music.Controls.NamePlaylistDialog"
+    Style="{StaticResource DefaultContentDialogStyle}">
+    <ContentDialog.Content>
+        <Grid Margin="0,6,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <TextBlock AccessibilityView="Raw" Opacity="0" Text="wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww" TextWrapping="NoWrap" />
+                <TextBox x:Name="playlistName" MaxLength="255" InputScope="Text" />
+                <TextBlock x:Name="errorTextBlock" Style="{StaticResource BiDiBodyTextBlockStyle}" Row="1" Margin="0,8,0,0" Visibility="Collapsed" />
+            </Grid.Children>
+        </Grid>
+    </ContentDialog.Content>
+</ContentDialog>

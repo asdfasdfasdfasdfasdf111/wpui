@@ -1,0 +1,47 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonUtils="using:MS.Entertainment.Common.Utilities"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.UI.Pages.PerformancePage"
+    AutoFire="True">
+    <Page.Content>
+        <controls:PageChrome Title="Performance">
+            <controls:PageChrome.VisualStateGroups>
+                <VisualStateGroup x:Name="ViewportStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="CompactViewport" />
+                        <VisualState x:Name="NormalViewport">
+                            <VisualState.Setters>
+                                <Setter Target="Container.Margin" Value="36" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </controls:PageChrome.VisualStateGroups>
+            <controls:PageChrome.Content>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Style="{StaticResource HeaderFooterAwareScrollViewerStyle}">
+                    <ScrollViewer.Content>
+                        <StackPanel x:Name="Container" Margin="12">
+                            <StackPanel.Children>
+                                <TextBox
+                                    MaxWidth="572"
+                                    HorizontalAlignment="Left"
+                                    FontSize="12"
+                                    Foreground="{ThemeResource PrimaryForegroundBrush}"
+                                    IsReadOnly="True"
+                                    TextWrapping="Wrap">
+                                    <TextBox.Text>
+                                        <Binding Path="PerfResults" />
+                                    </TextBox.Text>
+                                </TextBox>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+            </controls:PageChrome.Content>
+        </controls:PageChrome>
+    </Page.Content>
+</Page>

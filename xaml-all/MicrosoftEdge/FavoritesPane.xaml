@@ -1,0 +1,309 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:viewmodels="using:SpModel.ViewModel"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.FavoritesPane">
+    <Page.Resources>
+        <ResourceDictionary>
+            <viewmodels:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <Style x:Key="BaseTextBlockStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="TextTrimming" Value="None" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="LineStackingStrategy" Value="MaxHeight" />
+                <Setter Property="TextLineBounds" Value="Full" />
+                <Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />
+            </Style>
+            <viewmodels:UrlTrimmingConverter x:Key="UrlTrimmingConverter" />
+            <viewmodels:RandomAccessStreamToBitmapImageConverter x:Key="RandomAccessStreamToBitmapImageConverter" />
+            <viewmodels:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" />
+            <Style x:Key="SubPaneTitleTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                <Setter Property="Foreground" Value="{ThemeResource SubPaneTitleForegroundBrush}" />
+                <Setter Property="CharacterSpacing" Value="75" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Padding" Value="12" />
+            </Style>
+            <DataTemplate x:Key="ListTemplate">
+                <DataTemplate.Template>
+                    <Grid MinHeight="48" HorizontalAlignment="Stretch">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.AttachedFlyout>
+                            <MenuFlyout>
+                                <MenuFlyout.Items>
+                                    <MenuFlyoutItem x:Name="m_newTabContextMenuItem" x:Uid="PaneContextMenu_OpenLinkInNewTab">
+                                        <MenuFlyoutItem.Visibility>
+                                            <Binding Path="IsFolder" Converter="{StaticResource InverseBooleanToVisibilityConverter}" />
+                                        </MenuFlyoutItem.Visibility>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem x:Uid="PaneContextMenu_CreateNewFolder" />
+                                    <MenuFlyoutItem x:Name="m_renameContextMenuItem" x:Uid="PaneContextMenu_Rename">
+                                        <MenuFlyoutItem.Visibility>
+                                            <Binding Path="CanBeEdited" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                        </MenuFlyoutItem.Visibility>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem x:Name="m_removeContextMenuItem" x:Uid="PaneContextMenu_Remove">
+                                        <MenuFlyoutItem.Visibility>
+                                            <Binding Path="CanBeEdited" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                        </MenuFlyoutItem.Visibility>
+                                    </MenuFlyoutItem>
+                                </MenuFlyout.Items>
+                            </MenuFlyout>
+                        </Grid.AttachedFlyout>
+                        <Grid.Children>
+                            <Grid VerticalAlignment="Top" Margin="0,12" Column="0">
+                                <Grid.Visibility>
+                                    <Binding Path="DisplayFavicon" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </Grid.Visibility>
+                                <Grid.Children>
+                                    <Rectangle Fill="{ThemeResource DoubleSplitViewBorderBrush}" Height="24" Width="24" Opacity="0.3" />
+                                    <Image VerticalAlignment="Center" HorizontalAlignment="Center" Stretch="None" Opacity="1">
+                                        <Image.Source>
+                                            <Binding Path="FaviconStream" Mode="OneWay" Converter="{StaticResource RandomAccessStreamToBitmapImageConverter}" />
+                                        </Image.Source>
+                                    </Image>
+                                </Grid.Children>
+                            </Grid>
+                            <Grid Column="0" VerticalAlignment="Top" Margin="0,12">
+                                <Grid.Visibility>
+                                    <Binding Path="IsFolder" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </Grid.Visibility>
+                                <Grid.Children>
+                                    <FontIcon
+                                        Glyph=""
+                                        VerticalAlignment="Top"
+                                        FontSize="24"
+                                        Style="{ThemeResource FolderBrushListItemStyle}"
+                                        FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                                    <FontIcon
+                                        Glyph=""
+                                        VerticalAlignment="Top"
+                                        FontSize="24"
+                                        Style="{ThemeResource FolderOutlineBrushListItemStyle}"
+                                        FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                                </Grid.Children>
+                            </Grid>
+                            <FontIcon
+                                Column="0"
+                                Glyph=""
+                                VerticalAlignment="Top"
+                                FontSize="24"
+                                Margin="0,12"
+                                Style="{ThemeResource DefaultFaviconListItemStyle}"
+                                FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets">
+                                <FontIcon.Visibility>
+                                    <Binding Path="DisplayDefaultFavicon" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                </FontIcon.Visibility>
+                            </FontIcon>
+                            <StackPanel x:Name="m_favTextPanel"
+                                Column="1"
+                                Visibility="Visible"
+                                Orientation="Vertical"
+                                VerticalAlignment="Top"
+                                Margin="12,6,0,6">
+                                <StackPanel.Children>
+                                    <TextBlock Style="{ThemeResource HubListItemPrimaryStyle}" TextWrapping="NoWrap" TextTrimming="Clip" />
+                                    <TextBlock Style="{ThemeResource HubListItemSecondaryStyle}" TextWrapping="NoWrap" TextTrimming="Clip">
+                                        <TextBlock.Text>
+                                            <Binding Path="URL" Converter="{StaticResource UrlTrimmingConverter}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel.Children>
+                            </StackPanel>
+                            <TextBox x:Name="m_renameTextBox"
+                                Column="1"
+                                Margin="10,0,0,0"
+                                MaxLength="512"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Stretch"
+                                TextWrapping="NoWrap"
+                                Visibility="Collapsed" />
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Page.Resources>
+    <Page.Content>
+        <Grid Height="NaN">
+            <Grid.Children>
+                <Grid HorizontalAlignment="Stretch" Background="{ThemeResource HubPaneBackgroundBrush}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="44" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <Border Row="0" BorderBrush="{ThemeResource DoubleSplitViewBorderBrush}" BorderThickness="0,0,0,1">
+                            <Border.Child>
+                                <Grid>
+                                    <Grid.Children>
+                                        <StackPanel Height="44" Margin="0,0,16,0" Orientation="Horizontal" Background="#00FFFFFF">
+                                            <StackPanel.Children>
+                                                <TextBlock x:Uid="Hub_FavoritesPivot_Title" MinHeight="44" HorizontalAlignment="Left" VerticalAlignment="Top" Style="{StaticResource SubPaneTitleTextBlockStyle}">
+                                                    <TextBlock.Visibility>
+                                                        <Binding Path="IsPaneAtRoot" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                    </TextBlock.Visibility>
+                                                </TextBlock>
+                                                <Button x:Name="m_chevronBack" x:Uid="FavoritePane_RootIcon"
+                                                    Style="{StaticResource BreadcrumbStyle}"
+                                                    Width="44"
+                                                    Height="44"
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Center"
+                                                    FontSize="10"
+                                                    FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets">
+                                                    <Button.Visibility>
+                                                        <Binding Path="IsPaneAtRoot" Converter="{StaticResource InverseBooleanToVisibilityConverter}" />
+                                                    </Button.Visibility>
+                                                </Button>
+                                                <Grid Width="10">
+                                                    <Grid.Visibility>
+                                                        <Binding Path="IsPaneAtRoot" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                    </Grid.Visibility>
+                                                </Grid>
+                                                <HyperlinkButton x:Name="m_parentFolderName"
+                                                    Style="{StaticResource FavoritesHeaderHyperlinkStyle}"
+                                                    VerticalAlignment="Center"
+                                                    Height="44"
+                                                    MaxWidth="142"
+                                                    MinWidth="44"
+                                                    Margin="2,0,0,0"
+                                                    AllowDrop="True">
+                                                    <HyperlinkButton.Visibility>
+                                                        <Binding Path="IsPaneAtRoot" Converter="{StaticResource InverseBooleanToVisibilityConverter}" />
+                                                    </HyperlinkButton.Visibility>
+                                                </HyperlinkButton>
+                                                <FontIcon x:Name="m_chevronRight" x:Uid="FavoritesPane_ForwardArrowIcon"
+                                                    Width="32"
+                                                    Height="44"
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Center"
+                                                    FontSize="10"
+                                                    Margin="10,16"
+                                                    FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets"
+                                                    Foreground="{ThemeResource FavoritesBreadcrumbColorBrush}">
+                                                    <FontIcon.Visibility>
+                                                        <Binding Path="IsPaneAtRoot" Converter="{StaticResource InverseBooleanToVisibilityConverter}" />
+                                                    </FontIcon.Visibility>
+                                                </FontIcon>
+                                                <HyperlinkButton x:Name="m_currentFolderName"
+                                                    Style="{StaticResource BreadcrumbHyperlinkStyle}"
+                                                    IsTabStop="False"
+                                                    Height="44"
+                                                    MaxWidth="142"
+                                                    MinWidth="44"
+                                                    Foreground="{ThemeResource FavoritesBreadcrumbColorBrush}">
+                                                    <HyperlinkButton.Visibility>
+                                                        <Binding Path="IsPaneAtRoot" Converter="{StaticResource InverseBooleanToVisibilityConverter}" />
+                                                    </HyperlinkButton.Visibility>
+                                                </HyperlinkButton>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                        <HyperlinkButton x:Name="m_favoritesSettingsButton" VerticalAlignment="Center" Height="44" HorizontalAlignment="Right" Margin="5,0">
+                                            <HyperlinkButton.Visibility>
+                                                <Binding Path="DisplayFavoritesSettingsLink" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                            </HyperlinkButton.Visibility>
+                                            <HyperlinkButton.Content>
+                                                <TextBlock x:Uid="FavoritePane_Settings" Style="{StaticResource CaptionAltTextBlockStyle}" />
+                                            </HyperlinkButton.Content>
+                                        </HyperlinkButton>
+                                    </Grid.Children>
+                                </Grid>
+                            </Border.Child>
+                        </Border>
+                        <Grid Row="1">
+                            <Grid.Visibility>
+                                <Binding Path="ZeroFavorites" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </Grid.Visibility>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Uid="Hub_FavoritesPivot_EmptyHeader"
+                                    Row="0"
+                                    Margin="12,12,12,0"
+                                    Style="{StaticResource SubtitleTextBlockStyle}"
+                                    Foreground="{ThemeResource HubItemEmptyStringBrush}"
+                                    MaxLines="2"
+                                    TextWrapping="WrapWholeWords" />
+                                <TextBlock x:Name="m_emptyString" x:Uid="Hub_FavoritesPivot_Empty"
+                                    Row="1"
+                                    Margin="12,10,12,0"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    Foreground="{ThemeResource HubItemEmptyStringBrush}"
+                                    MaxLines="3"
+                                    TextWrapping="WrapWholeWords"
+                                    LiveSetting="Assertive" />
+                                <Button x:Name="m_importFavoritesButton" Row="2" Margin="12,20,0,20">
+                                    <Button.Visibility>
+                                        <Binding Path="DisplayImportFavorites" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </Button.Visibility>
+                                    <Button.Content>
+                                        <TextBlock x:Uid="FavoritePane_Import" />
+                                    </Button.Content>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                        <ListView x:Name="m_journalListView"
+                            Row="1"
+                            VerticalScrollBarVisibility="Auto"
+                            VerticalScrollMode="Enabled"
+                            Height="NaN"
+                            Width="NaN"
+                            CanDragItems="True"
+                            CanReorderItems="True"
+                            AllowDrop="True"
+                            HorizontalAlignment="Stretch"
+                            SelectionMode="None"
+                            IsItemClickEnabled="True"
+                            VerticalAlignment="Stretch"
+                            TabNavigation="Once"
+                            ItemTemplate="{StaticResource ListTemplate}"
+                            Top="44">
+                            <ListView.Visibility>
+                                <Binding Path="ZeroFavorites" Converter="{StaticResource InverseBooleanToVisibilityConverter}" />
+                            </ListView.Visibility>
+                            <ListView.AttachedFlyout>
+                                <MenuFlyout>
+                                    <MenuFlyout.Items>
+                                        <MenuFlyoutItem x:Uid="PaneContextMenu_CreateNewFolder" />
+                                    </MenuFlyout.Items>
+                                </MenuFlyout>
+                            </ListView.AttachedFlyout>
+                            <ListView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ItemsPanelTemplate.Template>
+                                        <ItemsStackPanel Orientation="Vertical" HorizontalAlignment="Stretch" />
+                                    </ItemsPanelTemplate.Template>
+                                </ItemsPanelTemplate>
+                            </ListView.ItemsPanel>
+                            <ListView.ItemContainerTransitions>
+                                <TransitionCollection>
+                                    <AddDeleteThemeTransition />
+                                    <ContentThemeTransition />
+                                    <ReorderThemeTransition />
+                                </TransitionCollection>
+                            </ListView.ItemContainerTransitions>
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="IsTabStop" Value="True" />
+                                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                                    <Setter Property="AllowDrop" Value="True" />
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                        </ListView>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

@@ -1,0 +1,173 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:musicControls="using:MS.Entertainment.Music.Controls">
+    <Style x:Key="RadioStyle" BasedOn="{StaticResource DefaultModuleWithItemsControlStyle}" TargetType="controls:ModuleWithItemsControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:ModuleWithItemsControl">
+                    <ControlTemplate.Template>
+                        <Grid>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="ViewportStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="CompactViewport" />
+                                        <VisualState x:Name="NormalViewport" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Button Style="{StaticResource StandardTextButtonStyle}" Margin="12,22,0,8">
+                                    <Button.AutomationId>
+                                        <Binding Path="Title" />
+                                    </Button.AutomationId>
+                                    <Button.Content>
+                                        <TextBlock Style="{StaticResource SubheaderTextBlockStyle}" AccessibilityView="Raw" Foreground="{StaticResource PrimaryForegroundBrush}" TextWrapping="NoWrap">
+                                            <TextBlock.Text>
+                                                <Binding Path="Title" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Button.Content>
+                                </Button>
+                                <ContentControl x:Name="EmptyContainer" Style="{StaticResource EmptyContainerStretchStyle}" Row="1" ColumnSpan="2" IsTabStop="False" />
+                                <ContentControl x:Name="ErrorContainer" Style="{StaticResource EmptyContainerStretchStyle}" Row="1" ColumnSpan="2" IsTabStop="False" />
+                                <ContentControl x:Name="LoadingContainer" Style="{StaticResource EmptyContainerStretchStyle}" Row="1" ColumnSpan="2" IsTabStop="False" />
+                                <ListView x:Name="ModuleListView"
+                                    Style="{StaticResource HeaderFooterAwareListViewStyle}"
+                                    Row="1"
+                                    ColumnSpan="2"
+                                    Margin="0,8"
+                                    IsItemClickEnabled="True"
+                                    SelectionMode="None">
+                                    <ListView.AutomationId>
+                                        <TemplateBinding Property="ListAutomationId" />
+                                    </ListView.AutomationId>
+                                    <ListView.ItemContainerStyle>
+                                        <TemplateBinding Property="ListItemContainerStyle" />
+                                    </ListView.ItemContainerStyle>
+                                    <ListView.ItemTemplate>
+                                        <TemplateBinding Property="ListItemTemplate" />
+                                    </ListView.ItemTemplate>
+                                    <ListView.ItemsPanel>
+                                        <TemplateBinding Property="ListItemsPanelTemplate" />
+                                    </ListView.ItemsPanel>
+                                </ListView>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="RadioListItemControlStyle" TargetType="musicControls:RadioListItemControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="musicControls:RadioListItemControl">
+                    <ControlTemplate.Template>
+                        <RelativePanel x:Name="RootContainer" Background="#00FFFFFF">
+                            <RelativePanel.VisualStateGroups>
+                                <VisualStateGroup x:Name="ViewportStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="CompactViewport" />
+                                        <VisualState x:Name="NormalViewport">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootContainer.Width" Value="140" />
+                                                <Setter Target="ImageControl.Width" Value="140" />
+                                                <Setter Target="ImageControl.Height" Value="140" />
+                                                <Setter Target="Title.Style" Value="{StaticResource BiDiBodyTextBlockStyle}" />
+                                                <Setter Target="TrackCount.Style" Value="{StaticResource BiDiCaptionAltTextBlockStyle}" />
+                                                <Setter Target="TextContainerPlaceholder.Visibility" Value="Visible" />
+                                                <Setter Target="TextContainer.(RelativePanel.RightOf)" Value="" />
+                                                <Setter Target="TextContainer.(RelativePanel.AlignVerticalCenterWith)" Value="" />
+                                                <Setter Target="TextContainer.(RelativePanel.Below)" Value="ImageContainer" />
+                                                <Setter Target="TextContainer.Margin" Value="0,4,0,0" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="RadioListItemControl">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Default" />
+                                        <VisualState x:Name="NonCircleCrop">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="ImageControl" TargetProperty="UseImageBrush">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0:0:0" TargetName="ImageControl" TargetProperty="Style">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource NonCircularLibraryItemImageLoadControl}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </RelativePanel.VisualStateGroups>
+                            <RelativePanel.Children>
+                                <Grid x:Name="ImageContainer">
+                                    <Grid.Children>
+                                        <controls:LibraryItemImageLoadControl x:Name="ImageControl"
+                                            Style="{StaticResource CircularImageLoadControlWithBackground}"
+                                            Width="92"
+                                            Height="92"
+                                            ImageHeight="140"
+                                            ImageWidth="140"
+                                            UseImageBrush="True" />
+                                        <Rectangle Fill="{StaticResource ImageOverlayForIconBrush}" />
+                                        <commonControls:MvrFontIcon x:Name="RadioIcon" Style="{StaticResource PlayOverlayIconStyle}" GlyphName="Radio" />
+                                        <Button x:Name="StartRadioButton" Style="{StaticResource StandardTextButtonStyle}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                                    </Grid.Children>
+                                </Grid>
+                                <StackPanel x:Name="TextContainerPlaceholder" Margin="0,4,0,0" Below="ImageContainer" Visibility="Collapsed">
+                                    <StackPanel.Children>
+                                        <TextBlock
+                                            Style="{StaticResource BiDiBodyTextBlockStyle}"
+                                            AccessibilityView="Raw"
+                                            MaxLines="2"
+                                            Opacity="0"
+                                            Text="Xg
+Xg" />
+                                        <TextBlock
+                                            Style="{StaticResource BiDiCaptionAltTextBlockStyle}"
+                                            AccessibilityView="Raw"
+                                            Opacity="0"
+                                            Text="Xg"
+                                            TextWrapping="NoWrap"
+                                            Visibility="Collapsed" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel x:Name="TextContainer" Margin="12,0,0,0" AlignRightWithPanel="True" AlignVerticalCenterWith="ImageContainer" RightOf="ImageContainer">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="Title"
+                                            Style="{StaticResource BiDiSubtitleTextBlockStyle}"
+                                            AccessibilityView="Raw"
+                                            MaxLines="2"
+                                            Opacity="0"
+                                            OpticalMarginAlignment="TrimSideBearings"
+                                            TextLineBounds="Tight" />
+                                        <TextBlock x:Name="SecondaryText"
+                                            Style="{StaticResource BiDiBodyTextBlockStyle}"
+                                            Margin="0,8"
+                                            AccessibilityView="Raw"
+                                            Opacity="0"
+                                            OpticalMarginAlignment="TrimSideBearings"
+                                            TextLineBounds="Tight"
+                                            TextWrapping="NoWrap" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </RelativePanel.Children>
+                        </RelativePanel>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

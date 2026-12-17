@@ -1,0 +1,36 @@
+<ContentDialog
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:videoControls="using:MS.Entertainment.Video.Controls"
+    x:Class="MS.Entertainment.Video.MaxDevicesRegisteredErrorDialog"
+    Style="{StaticResource DefaultContentDialogStyle}">
+    <ContentDialog.Content>
+        <StackPanel x:Name="Content">
+            <StackPanel.Children>
+                <TextBlock Style="{StaticResource BodyTextBlockStyle}" Margin="0,10,0,0">
+                    <TextBlock.Text>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_DEVICEDOMAIN_DEVICELIMIT_ERROR_MESSAGE_1" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <TextBlock Style="{StaticResource BodyTextBlockStyle}" Margin="0,10">
+                    <TextBlock.Text>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_DEVICEDOMAIN_DEVICELIMIT_ERROR_MESSAGE_2" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <HyperlinkButton x:Name="ShowDevicesLink">
+                    <HyperlinkButton.Content>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_DEVICEDOMAIN_DEVICELIMIT_ERROR_SHOWDEVICES_LINK" />
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+                <ProgressRing x:Name="LoadingIndicator" Width="60" Height="60" IsActive="True" Visibility="Collapsed" />
+                <TextBlock x:Name="ErrorText" Margin="0,10,0,0" Opacity="{ThemeResource SecondaryForegroundOpacity}" Visibility="Collapsed">
+                    <TextBlock.Text>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_DEVICEDOMAIN_DOWNLOAD_NOTIFICATION_UNREACHABLE" />
+                    </TextBlock.Text>
+                </TextBlock>
+            </StackPanel.Children>
+        </StackPanel>
+    </ContentDialog.Content>
+</ContentDialog>

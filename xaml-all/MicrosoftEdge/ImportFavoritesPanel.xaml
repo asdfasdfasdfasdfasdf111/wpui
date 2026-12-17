@@ -1,0 +1,72 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:viewmodels="using:SpModel.ViewModel"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.ImportFavoritesPanel">
+    <UserControl.Resources>
+        <viewmodels:InverseBooleanConverter x:Key="InverseBoolean" />
+        <viewmodels:BooleanToVisibilityConverter x:Key="ProgressBarVisibility" />
+        <viewmodels:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Border BorderThickness="0" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+            <Border.Child>
+                <Grid>
+                    <Grid.Children>
+                        <StackPanel Margin="0,8,0,0">
+                            <StackPanel.Children>
+                                <CheckBox x:Name="m_ieCheckbox" x:Uid="ImportFavorites_ImportFromIE11_Checkbox" Margin="0,12" Content="_Internet Explorer">
+                                    <CheckBox.IsEnabled>
+                                        <Binding Path="IsImporting" Converter="{StaticResource InverseBoolean}" />
+                                    </CheckBox.IsEnabled>
+                                    <CheckBox.IsChecked>
+                                        <Binding Path="IsIE11Selected" Mode="TwoWay" />
+                                    </CheckBox.IsChecked>
+                                    <CheckBox.Visibility>
+                                        <Binding Path="IsIE11FavoritesExist" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </CheckBox.Visibility>
+                                </CheckBox>
+                                <CheckBox x:Name="m_chromeCheckbox" x:Uid="ImportFavorites_ImportFromChrome_Checkbox" Margin="0,0,0,12" Content="_Chrome">
+                                    <CheckBox.IsEnabled>
+                                        <Binding Path="IsImporting" Converter="{StaticResource InverseBoolean}" />
+                                    </CheckBox.IsEnabled>
+                                    <CheckBox.IsChecked>
+                                        <Binding Path="IsChromeSelected" Mode="TwoWay" />
+                                    </CheckBox.IsChecked>
+                                    <CheckBox.Visibility>
+                                        <Binding Path="IsChromeFavoritesExist" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </CheckBox.Visibility>
+                                </CheckBox>
+                                <Button x:Name="m_ImportButton" x:Uid="ImportFavorites_Import_Button" Content="_Import" Width="146" Margin="0,16,4,12">
+                                    <Button.IsEnabled>
+                                        <Binding Path="IsImportEnabled" />
+                                    </Button.IsEnabled>
+                                </Button>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <StackPanel x:Name="m_importingStatusPanel" Height="NaN" VerticalAlignment="Top" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+                            <StackPanel.Visibility>
+                                <Binding Path="ImportingStatusPanelVisible" Converter="{StaticResource ProgressBarVisibility}" />
+                            </StackPanel.Visibility>
+                            <StackPanel.Children>
+                                <ProgressBar x:Name="m_importingProgress" HorizontalContentAlignment="Stretch" Margin="0" IsIndeterminate="True">
+                                    <ProgressBar.Visibility>
+                                        <Binding Path="IsImporting" Converter="{StaticResource ProgressBarVisibility}" />
+                                    </ProgressBar.Visibility>
+                                </ProgressBar>
+                                <TextBlock x:Name="m_importingStatus" Margin="0,8,0,0" TextWrapping="Wrap" LiveSetting="Assertive">
+                                    <TextBlock.Text>
+                                        <Binding Path="ImportingStatus" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Grid.Children>
+                </Grid>
+            </Border.Child>
+        </Border>
+    </UserControl.Content>
+</UserControl>

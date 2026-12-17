@@ -1,0 +1,126 @@
+<ContentDialog
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.ElevationContentDialog"
+    IsTextScaleFactorEnabled="False"
+    FullSizeDesired="False"
+    RequestedTheme="Light">
+    <ContentDialog.Resources>
+        <Style x:Key="ContainerStyle" TargetType="StackPanel">
+            <Setter Property="Width" Value="394" />
+            <Setter Property="Background" Value="{ThemeResource ApplicationPageBackgroundThemeBrush}" />
+        </Style>
+        <Style x:Key="HeadingTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="BaseTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#FF000000" />
+            <Setter Property="FontFamily" Value="Segoe UI Regular" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <Style x:Key="HeadingRowStyle" TargetType="Border">
+            <Setter Property="Padding" Value="24,24,24,0" />
+        </Style>
+        <Style x:Key="DescriptionRowStyle" TargetType="Border">
+            <Setter Property="Padding" Value="24,10,24,0" />
+        </Style>
+        <Style x:Key="NamePublisherLabelTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="NamePublisherRowStyle" TargetType="Border">
+            <Setter Property="Padding" Value="24,20,24,0" />
+        </Style>
+        <Style x:Key="ButtonsRowStyle" TargetType="Border">
+            <Setter Property="Padding" Value="24" />
+        </Style>
+        <Style x:Key="DescriptionTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+            <Setter Property="TextWrapping" Value="WrapWholeWords" />
+        </Style>
+        <Style x:Key="NamePublisherTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextStyle}">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="Padding" Value="16,0,0,0" />
+        </Style>
+        <Style x:Key="ButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FFD3D3D3" />
+            <Setter Property="Foreground" Value="#FF000000" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="2,0" />
+            <Setter Property="FontFamily" Value="Segoe UI Regular" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+    </ContentDialog.Resources>
+    <ContentDialog.Content>
+        <StackPanel Style="{StaticResource ContainerStyle}">
+            <StackPanel.Children>
+                <Border Style="{StaticResource HeadingRowStyle}">
+                    <Border.Child>
+                        <TextBlock x:Uid="ElevationDialog_Heading" Style="{StaticResource HeadingTextStyle}" />
+                    </Border.Child>
+                </Border>
+                <Border Style="{StaticResource DescriptionRowStyle}">
+                    <Border.Child>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <FontIcon
+                                    Column="0"
+                                    Glyph=""
+                                    FontSize="24"
+                                    Margin="0,0,12,0"
+                                    FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                                <TextBlock x:Name="m_description" Column="1" Style="{StaticResource DescriptionTextStyle}" />
+                            </Grid.Children>
+                        </Grid>
+                    </Border.Child>
+                </Border>
+                <Border Style="{StaticResource NamePublisherRowStyle}">
+                    <Border.Child>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Uid="ElevationDialog_AppName" Row="0" Column="0" Style="{StaticResource NamePublisherLabelTextStyle}" />
+                                <TextBlock x:Uid="ElevationDialog_Publisher" Row="1" Column="0" Style="{StaticResource NamePublisherLabelTextStyle}" />
+                                <TextBlock x:Name="m_appName" Row="0" Column="1" Style="{StaticResource NamePublisherTextStyle}" />
+                                <TextBlock x:Name="m_appPublisher" Row="1" Column="1" Style="{StaticResource NamePublisherTextStyle}" />
+                            </Grid.Children>
+                        </Grid>
+                    </Border.Child>
+                </Border>
+                <Border Style="{StaticResource ButtonsRowStyle}">
+                    <Border.Child>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Uid="ElevationDialog_AllowOnce" Column="0" Style="{StaticResource ButtonStyle}" />
+                                <Button x:Uid="ElevationDialog_AllowAlways" Column="1" Style="{StaticResource ButtonStyle}" />
+                                <Button x:Uid="ElevationDialog_DoNotAllow" Column="2" Style="{StaticResource ButtonStyle}" Background="#FF808080" TabIndex="0" />
+                            </Grid.Children>
+                        </Grid>
+                    </Border.Child>
+                </Border>
+            </StackPanel.Children>
+        </StackPanel>
+    </ContentDialog.Content>
+</ContentDialog>

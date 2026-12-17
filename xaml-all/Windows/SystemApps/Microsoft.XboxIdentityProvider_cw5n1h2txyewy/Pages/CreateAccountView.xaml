@@ -1,0 +1,322 @@
+<local:BaseView
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XboxIdp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="XboxIdp.CreateAccountView">
+    <local:BaseView.VisualState>
+        <Binding Path="VisualState" Mode="TwoWay" />
+    </local:BaseView.VisualState>
+    <local:BaseView.Content>
+        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            <Grid.Background>
+                <Binding Source="{StaticResource ThemedBackgroundXboxGreenColorBrush}" Converter="{StaticResource ThemeBrushConverter}" />
+            </Grid.Background>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="VisualStateGroup">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Begin">
+                            <VisualState.Storyboard>
+                                <Storyboard x:Name="SplashAnimationStoryboard" BeginTime="0:0:1.2">
+                                    <Storyboard.Children>
+                                        <DoubleAnimation Duration="0" TargetName="ContentRegion" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)" To="160" />
+                                        <DoubleAnimation Duration="0" TargetName="AvatarImage" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)" To="160" />
+                                        <DoubleAnimation Duration="0" TargetName="GamerInfoSection" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)" To="160" />
+                                        <DoubleAnimation Duration="0:0:0.6" TargetName="HeaderText" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)" To="-160">
+                                            <DoubleAnimation.EasingFunction>
+                                                <ExponentialEase EasingMode="EaseIn" Exponent="7" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation
+                                            BeginTime="0:0:0.467"
+                                            Duration="0:0:0.133"
+                                            TargetName="CreateUserBackSplash"
+                                            TargetProperty="(UIElement.Opacity)"
+                                            To="0" />
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="End">
+                            <VisualState.Storyboard>
+                                <Storyboard x:Name="FinishAnimationStoryboard">
+                                    <Storyboard.Children>
+                                        <DoubleAnimation Duration="0:0:0.6" TargetName="ContentRegion" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)" To="0">
+                                            <DoubleAnimation.EasingFunction>
+                                                <ExponentialEase EasingMode="EaseOut" Exponent="7" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation
+                                            BeginTime="0:0:0.3"
+                                            Duration="0:0:0.6"
+                                            TargetName="AvatarImage"
+                                            TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)"
+                                            To="0">
+                                            <DoubleAnimation.EasingFunction>
+                                                <ExponentialEase EasingMode="EaseOut" Exponent="7" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Duration="0:0:0.6" TargetName="GamerInfoSection" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)" To="0">
+                                            <DoubleAnimation.EasingFunction>
+                                                <ExponentialEase EasingMode="EaseOut" Exponent="7" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Duration="0:0:0.3" TargetName="CreateAccountDetails" TargetProperty="(UIElement.Opacity)" To="1" />
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup>
+                    <VisualStateGroup.States>
+                        <VisualState>
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="500" />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState>
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="0" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="AvatarImage.Visibility" Value="Collapsed" />
+                                <Setter Target="SwitchAccountStackPanel.Margin" Value="0,40,0,0" />
+                                <Setter Target="SplashAvatarImage.Margin" Value="-20,-20,0,0" />
+                                <Setter Target="CreateGamertagHeadingTextBlock.Style" Value="{StaticResource TitleStyle}" />
+                                <Setter Target="CreateGamertagDescriptionTextBlock.Style" Value="{StaticResource MobileTitleStyle}" />
+                                <Setter Target="ClickNextToAgreeTextBlock.Style" Value="{StaticResource MobileTitleStyle}" />
+                                <Setter Target="PrivacyToULinkButtonTextBlock.Style" Value="{StaticResource MobileHyperLinkStyle}" />
+                                <Setter Target="PrivacyStatementLinkButtonTextBlock.Style" Value="{StaticResource MobileHyperLinkStyle}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid x:Name="CreateUserBackSplash" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{StaticResource XboxGreenColor}">
+                    <Grid.Children>
+                        <StackPanel x:Name="HeaderText" Margin="10" Orientation="Vertical">
+                            <StackPanel.RenderTransform>
+                                <CompositeTransform />
+                            </StackPanel.RenderTransform>
+                            <StackPanel.Children>
+                                <TextBlock
+                                    Margin="0,10"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    AccessibilityView="Raw"
+                                    FontFamily="/Assets/segxsym.ttf#Segoe Xbox Symbol"
+                                    FontSize="35"
+                                    Style="{StaticResource IconStyle}"
+                                    Text="{StaticResource Icons_Xenon}" />
+                                <TextBlock x:Name="HiNameText"
+                                    Margin="0,20"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    AccessibilityView="Raw"
+                                    Style="{StaticResource HeaderStyle}"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextAlignment="Center">
+                                    <TextBlock.Text>
+                                        <Binding Path="WelcomeString" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <Image x:Name="SplashAvatarImage"
+                            Margin="0,0,0,-20"
+                            Width="368"
+                            Height="460"
+                            AccessibilityView="Raw"
+                            Source="/Assets/Avatars/welcome_new_user_avatar.png" />
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="CreateAccountDetails" Opacity="0">
+                    <Grid.Children>
+                        <local:SwitchPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                            <local:SwitchPanel.CurrentState>
+                                <Binding Path="CurrentState" />
+                            </local:SwitchPanel.CurrentState>
+                            <local:SwitchPanel.Items>
+                                <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <StackPanel x:Name="ContentRegion" Row="0" Margin="25,15,25,10" Orientation="Vertical">
+                                            <StackPanel.RenderTransform>
+                                                <CompositeTransform />
+                                            </StackPanel.RenderTransform>
+                                            <StackPanel.Children>
+                                                <ProgressBar
+                                                    Row="3"
+                                                    ColumnSpan="2"
+                                                    HorizontalAlignment="Stretch"
+                                                    Foreground="{StaticResource ForegroundColor}"
+                                                    IsIndeterminate="True">
+                                                    <ProgressBar.IsEnabled>
+                                                        <Binding Path="IsBusy" />
+                                                    </ProgressBar.IsEnabled>
+                                                    <ProgressBar.Visibility>
+                                                        <Binding Path="IsBusy" Converter="{StaticResource VisibilityConverter}" />
+                                                    </ProgressBar.Visibility>
+                                                </ProgressBar>
+                                                <StackPanel x:Name="GamerInfoSection">
+                                                    <StackPanel.RenderTransform>
+                                                        <CompositeTransform />
+                                                    </StackPanel.RenderTransform>
+                                                    <StackPanel.Children>
+                                                        <TextBlock x:Name="CreateGamertagHeadingTextBlock" x:Uid="CreateGamertagHeading" Margin="0" VerticalAlignment="Top" Style="{StaticResource HeaderStyle}" TextWrapping="WrapWholeWords" />
+                                                        <TextBlock x:Name="CreateGamertagDescriptionTextBlock" x:Uid="CreateGamertagDescription" Margin="0,20,0,0" Style="{StaticResource TitleStyle}" TextWrapping="WrapWholeWords" />
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                                <Grid Row="1" VerticalAlignment="Bottom">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="*" />
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.Children>
+                                                        <StackPanel x:Name="SwitchAccountStackPanel" Margin="0,60,0,0">
+                                                            <StackPanel.Children>
+                                                                <TextBlock x:Name="CreateGamertagSwitchAccountTextBlock" x:Uid="CreateGamertagSwitchAccount" Style="{StaticResource TitleStyle}" TextWrapping="Wrap" />
+                                                                <Button Style="{StaticResource SecondaryButtonStyle}">
+                                                                    <Button.Name>
+                                                                        <Binding Path="ChangeAccountAccessibilityName" />
+                                                                    </Button.Name>
+                                                                    <Button.Command>
+                                                                        <Binding Path="ChangeAccountCommand" />
+                                                                    </Button.Command>
+                                                                    <Button.Content>
+                                                                        <TextBlock Style="{StaticResource SecondaryButtonTitleStyle}">
+                                                                            <TextBlock.Inlines>
+                                                                                <Underline>
+                                                                                    <Underline.Inlines>
+                                                                                        <Run x:Uid="CreateGamertagSwitchAccountDescription" />
+                                                                                    </Underline.Inlines>
+                                                                                </Underline>
+                                                                            </TextBlock.Inlines>
+                                                                        </TextBlock>
+                                                                    </Button.Content>
+                                                                </Button>
+                                                            </StackPanel.Children>
+                                                        </StackPanel>
+                                                        <StackPanel x:Name="ClickToAgreeStackPanel" Row="1" Margin="0,10,0,0" Orientation="Vertical">
+                                                            <StackPanel.Children>
+                                                                <TextBlock x:Name="ClickNextToAgreeTextBlock" x:Uid="PrivacyTouClickNextToAgree" Margin="0,20,0,0" Style="{StaticResource TitleStyle}" TextWrapping="Wrap" />
+                                                                <HyperlinkButton x:Name="PrivacyToULinkButton" Column="0" Margin="0,0,20,0">
+                                                                    <HyperlinkButton.NavigateUri>
+                                                                        <Binding Path="TermsOfUseUrl" />
+                                                                    </HyperlinkButton.NavigateUri>
+                                                                    <HyperlinkButton.Content>
+                                                                        <TextBlock x:Name="PrivacyToULinkButtonTextBlock" Style="{StaticResource HyperLinkStyle}">
+                                                                            <TextBlock.Inlines>
+                                                                                <Underline>
+                                                                                    <Underline.Inlines>
+                                                                                        <Run x:Uid="PrivacyTouReadItHere" />
+                                                                                    </Underline.Inlines>
+                                                                                </Underline>
+                                                                            </TextBlock.Inlines>
+                                                                        </TextBlock>
+                                                                    </HyperlinkButton.Content>
+                                                                </HyperlinkButton>
+                                                                <HyperlinkButton x:Name="PrivacyStatementLinkButton">
+                                                                    <HyperlinkButton.NavigateUri>
+                                                                        <Binding Path="PrivacyStatementUrl" />
+                                                                    </HyperlinkButton.NavigateUri>
+                                                                    <HyperlinkButton.Content>
+                                                                        <TextBlock x:Name="PrivacyStatementLinkButtonTextBlock" Style="{StaticResource HyperLinkStyle}">
+                                                                            <TextBlock.Inlines>
+                                                                                <Underline>
+                                                                                    <Underline.Inlines>
+                                                                                        <Run x:Uid="PrivacyTouPrivacyStatement" />
+                                                                                    </Underline.Inlines>
+                                                                                </Underline>
+                                                                            </TextBlock.Inlines>
+                                                                        </TextBlock>
+                                                                    </HyperlinkButton.Content>
+                                                                </HyperlinkButton>
+                                                            </StackPanel.Children>
+                                                        </StackPanel>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                        <Grid x:Name="ButtonRegion" Row="2" Height="72" Background="#00FFFFFF">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="4" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <Button x:Name="NextButton"
+                                                    Column="0"
+                                                    Margin="20,20,0,20"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Stretch"
+                                                    Background="#30FFFFFF"
+                                                    Style="{StaticResource ButtonStyle}">
+                                                    <Button.Command>
+                                                        <Binding Path="NextCommand" />
+                                                    </Button.Command>
+                                                    <Button.IsEnabled>
+                                                        <Binding Path="IsNotBusy" />
+                                                    </Button.IsEnabled>
+                                                    <Button.Content>
+                                                        <TextBlock x:Uid="Next" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource TitleStyle}" />
+                                                    </Button.Content>
+                                                </Button>
+                                                <Button
+                                                    Column="2"
+                                                    Margin="0,20,20,20"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Stretch"
+                                                    Background="#1AFFFFFF"
+                                                    Style="{StaticResource ButtonStyle}">
+                                                    <Button.Command>
+                                                        <Binding Path="CancelCommand" />
+                                                    </Button.Command>
+                                                    <Button.IsEnabled>
+                                                        <Binding Path="IsNotBusy" />
+                                                    </Button.IsEnabled>
+                                                    <Button.Content>
+                                                        <TextBlock x:Uid="Cancel" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource TitleStyle}" />
+                                                    </Button.Content>
+                                                </Button>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Image x:Name="AvatarImage"
+                                            Margin="0"
+                                            Width="368"
+                                            Height="460"
+                                            HorizontalAlignment="Right"
+                                            AccessibilityView="Raw"
+                                            Source="/Assets/Avatars/new_user_create_avatar.png">
+                                            <Image.RenderTransform>
+                                                <CompositeTransform />
+                                            </Image.RenderTransform>
+                                        </Image>
+                                    </Grid.Children>
+                                </Grid>
+                                <local:GenericVeto ShowChangeUser="False">
+                                    <local:GenericVeto.AcceptCommand>
+                                        <Binding Path="ErrorAcceptCommand" />
+                                    </local:GenericVeto.AcceptCommand>
+                                    <local:GenericVeto.CancelCommand>
+                                        <Binding Path="CancelCommand" />
+                                    </local:GenericVeto.CancelCommand>
+                                    <local:GenericVeto.Veto>
+                                        <Binding Path="ErrorCode" />
+                                    </local:GenericVeto.Veto>
+                                </local:GenericVeto>
+                            </local:SwitchPanel.Items>
+                        </local:SwitchPanel>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </local:BaseView.Content>
+</local:BaseView>

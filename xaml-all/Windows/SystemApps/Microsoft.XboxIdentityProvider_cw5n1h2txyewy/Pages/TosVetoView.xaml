@@ -1,0 +1,160 @@
+<local:BaseView
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XboxIdp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="XboxIdp.TosVetoView">
+    <local:BaseView.Content>
+        <local:SwitchPanel>
+            <local:SwitchPanel.CurrentState>
+                <Binding Path="CurrentState" />
+            </local:SwitchPanel.CurrentState>
+            <local:SwitchPanel.Items>
+                <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <Grid.Background>
+                        <Binding Path="Usercolor" Converter="{StaticResource StringToBrushConverter}" ConverterParameter="{StaticResource ThemedBackgroundXboxGreenColorBrush}" />
+                    </Grid.Background>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.VisualStateGroups>
+                        <VisualStateGroup>
+                            <VisualStateGroup.States>
+                                <VisualState>
+                                    <VisualState.StateTriggers>
+                                        <AdaptiveTrigger MinWindowWidth="500" />
+                                    </VisualState.StateTriggers>
+                                    <VisualState.Setters>
+                                        <Setter Target="PrivacyTouHeadingTextBlock.Style" Value="{StaticResource HeaderStyle}" />
+                                        <Setter Target="CreateGamertagSwitchAccountTextBlock.Style" Value="{StaticResource TitleStyle}" />
+                                        <Setter Target="PrivacySettingTitleTextBlock.Style" Value="{StaticResource TitleStyle}" />
+                                        <Setter Target="PrivacyTouHeadingTextBlock.Margin" Value="0,10,0,40" />
+                                        <Setter Target="PrivacyTouClickNextToAgreeTextBlock.Style" Value="SubTitleStyle" />
+                                        <Setter Target="PrivacyTouClickNextToAgreeTextBlock.Margin" Value="0,30,0,0" />
+                                        <Setter Target="PrivacyTouReadItHereLinkTextBlock.Style" Value="HyperLinkSecondaryStyle" />
+                                        <Setter Target="PrivacyTouPrivacyStatementLinkTextBlock.Style" Value="HyperLinkSecondaryStyle" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState>
+                                    <VisualState.StateTriggers>
+                                        <AdaptiveTrigger MinWindowWidth="0" />
+                                    </VisualState.StateTriggers>
+                                    <VisualState.Setters>
+                                        <Setter Target="PrivacyTouHeadingTextBlock.Style" Value="{StaticResource TitleStyle}" />
+                                        <Setter Target="PrivacySettingTitleTextBlock.Style" Value="{StaticResource MobileTitleStyle}" />
+                                        <Setter Target="CreateGamertagSwitchAccountTextBlock.Style" Value="{StaticResource MobileSmallerTitleStyle}" />
+                                        <Setter Target="PrivacyTouHeadingTextBlock.Margin" Value="0,10,0,20" />
+                                        <Setter Target="PrivacyTouClickNextToAgreeTextBlock.Style" Value="MobileSubTitleStyle" />
+                                        <Setter Target="PrivacyTouClickNextToAgreeTextBlock.Margin" Value="0,10,0,0" />
+                                        <Setter Target="PrivacyTouReadItHereLinkTextBlock.Style" Value="MobileHyperLinkSecondaryStyle" />
+                                        <Setter Target="PrivacyTouPrivacyStatementLinkTextBlock.Style" Value="MobileHyperLinkSecondaryStyle" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup.States>
+                        </VisualStateGroup>
+                    </Grid.VisualStateGroups>
+                    <Grid.Children>
+                        <StackPanel x:Name="ContentRegion" Row="0" Margin="25,10" Orientation="Vertical">
+                            <StackPanel.Children>
+                                <TextBlock x:Name="PrivacyTouHeadingTextBlock" x:Uid="PrivacyTouHeading" Row="0" Margin="0,10,0,40" HorizontalAlignment="Left" Style="{StaticResource HeaderStyle}" />
+                                <StackPanel Margin="0,30,0,0" Orientation="Vertical">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="PrivacyTouClickNextToAgreeTextBlock" x:Uid="PrivacyTouClickNextToAgree" Style="{StaticResource SubTitleStyle}" TextWrapping="Wrap" />
+                                        <HyperlinkButton>
+                                            <HyperlinkButton.NavigateUri>
+                                                <Binding Path="TermsOfUseUrl" />
+                                            </HyperlinkButton.NavigateUri>
+                                            <HyperlinkButton.Content>
+                                                <TextBlock x:Name="PrivacyTouReadItHereLinkTextBlock" Style="{StaticResource HyperLinkSecondaryStyle}">
+                                                    <TextBlock.Inlines>
+                                                        <Underline>
+                                                            <Underline.Inlines>
+                                                                <Run x:Uid="PrivacyTouReadItHere" />
+                                                            </Underline.Inlines>
+                                                        </Underline>
+                                                    </TextBlock.Inlines>
+                                                </TextBlock>
+                                            </HyperlinkButton.Content>
+                                        </HyperlinkButton>
+                                        <HyperlinkButton>
+                                            <HyperlinkButton.NavigateUri>
+                                                <Binding Path="PrivacyStatementUrl" />
+                                            </HyperlinkButton.NavigateUri>
+                                            <HyperlinkButton.Content>
+                                                <TextBlock x:Name="PrivacyTouPrivacyStatementLinkTextBlock" Style="{StaticResource HyperLinkSecondaryStyle}">
+                                                    <TextBlock.Inlines>
+                                                        <Underline>
+                                                            <Underline.Inlines>
+                                                                <Run x:Uid="PrivacyTouPrivacyStatement" />
+                                                            </Underline.Inlines>
+                                                        </Underline>
+                                                    </TextBlock.Inlines>
+                                                </TextBlock>
+                                            </HyperlinkButton.Content>
+                                        </HyperlinkButton>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <Grid x:Name="ButtonRegion" Row="3" Height="72" Background="#00FFFFFF">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="4" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Name="AcceptButton"
+                                    Column="0"
+                                    Margin="20,20,0,20"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Background="#30FFFFFF"
+                                    Style="{StaticResource ButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="AcceptTosCommand" />
+                                    </Button.Command>
+                                    <Button.IsEnabled>
+                                        <Binding Path="IsNotBusy" />
+                                    </Button.IsEnabled>
+                                    <Button.Content>
+                                        <TextBlock x:Uid="Next" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource TitleStyle}" />
+                                    </Button.Content>
+                                </Button>
+                                <Button
+                                    Column="2"
+                                    Margin="0,20,20,20"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Background="#1AFFFFFF"
+                                    Style="{StaticResource ButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="CancelCommand" />
+                                    </Button.Command>
+                                    <Button.IsEnabled>
+                                        <Binding Path="IsNotBusy" />
+                                    </Button.IsEnabled>
+                                    <Button.Content>
+                                        <TextBlock x:Uid="Cancel" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource TitleStyle}" />
+                                    </Button.Content>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+                <local:GenericVeto>
+                    <local:GenericVeto.AcceptCommand>
+                        <Binding Path="ErrorAcceptCommand" />
+                    </local:GenericVeto.AcceptCommand>
+                    <local:GenericVeto.CancelCommand>
+                        <Binding Path="CancelCommand" />
+                    </local:GenericVeto.CancelCommand>
+                    <local:GenericVeto.Veto>
+                        <Binding Path="ErrorCode" />
+                    </local:GenericVeto.Veto>
+                </local:GenericVeto>
+            </local:SwitchPanel.Items>
+        </local:SwitchPanel>
+    </local:BaseView.Content>
+</local:BaseView>

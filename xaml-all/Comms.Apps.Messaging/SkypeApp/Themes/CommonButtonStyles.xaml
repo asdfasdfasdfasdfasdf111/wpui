@@ -1,0 +1,726 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Microsoft.Apps.SkypeApp.SkypeApp.Themes">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="CommonColors.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <CornerRadius x:Key="ButtonCornerRadius">24</CornerRadius>
+
+            <SolidColorBrush x:Key="RestBlueColor" Color="{StaticResource SkypeBlue1Color}" />
+            <SolidColorBrush x:Key="HoverBlueColor" Color="{StaticResource bgBlueShade1}" />
+            <SolidColorBrush x:Key="DownBlueColor" Color="{StaticResource bgBlueShade2}" />
+            <SolidColorBrush x:Key="RestDarkerBlueColor" Color="{StaticResource bgBlueShade9}" />
+            <SolidColorBrush x:Key="HoverDarkerBlueColor" Color="{StaticResource bgBlueShade10}" />
+            <SolidColorBrush x:Key="DownDarkerBlueColor" Color="{StaticResource bgBlueShade6}" />
+            <SolidColorBrush x:Key="SecondaryRestBlueColor" Color="{StaticResource SkypeBlue2Color}" />
+            <SolidColorBrush x:Key="SecondaryHoverBlueColor" Color="{StaticResource bgBlueShade7}" />
+            <SolidColorBrush x:Key="SecondaryDownBlueColor" Color="{StaticResource bgBlueShade8}" />
+            <SolidColorBrush x:Key="RestGreenColor" Color="{StaticResource bgGreen}" />
+            <SolidColorBrush x:Key="HoverGreenColor" Color="{StaticResource bgGreenDark}" />
+            <SolidColorBrush x:Key="DownGreenColor" Color="{StaticResource bgGreenDarker}" />
+            <SolidColorBrush x:Key="DisabledWhiteText" Color="{StaticResource bgWhiteHalfTransparent}" />
+            <SolidColorBrush x:Key="RectBorderColor" Color="Transparent" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <CornerRadius x:Key="ButtonCornerRadius">0</CornerRadius>
+
+            <!--
+                High Contrast Colors for SkypePrimaryButtonStyle, SkypeSecondaryButtonStyle 
+                and SkypeGreenButtonStyle.
+            -->
+            <SolidColorBrush x:Key="RestBlueColor" Color="{StaticResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="HoverBlueColor" Color="Transparent" />
+            <SolidColorBrush x:Key="DownBlueColor" Color="{StaticResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="RestDarkerBlueColor" Color="{StaticResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="HoverDarkerBlueColor" Color="Transparent" />
+            <SolidColorBrush x:Key="DownDarkerBlueColor" Color="{StaticResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="SecondaryRestBlueColor" Color="{StaticResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="SecondaryHoverBlueColor" Color="Transparent" />
+            <SolidColorBrush x:Key="SecondaryDownBlueColor" Color="{StaticResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="RestGreenColor" Color="{StaticResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="HoverGreenColor" Color="Transparent" />
+            <SolidColorBrush x:Key="DownGreenColor" Color="{StaticResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="DisabledWhiteText" Color="{StaticResource bgWhiteHalfTransparent}" />
+            <SolidColorBrush x:Key="RectBorderColor" Color="{StaticResource bgWhite}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!--  Button Text Appearances  -->
+    <Style x:Key="SkypeRoundedEdgesButtonTextStyle" TargetType="TextBlock" >
+        <Setter Property="Foreground" Value="{StaticResource bgWhite}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="MaxLines" Value="1" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="Padding" Value="24,4,24,8" />
+    </Style>
+
+    <!--  SkypePrimaryButtonStyle  -->
+    <Style x:Key="SkypePrimaryButtonStyle" TargetType="Button" >
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="{StaticResource RestBlueColor}" />
+        <Setter Property="MinHeight" Value="42" />
+        <Setter Property="Template" >
+            <Setter.Value>
+
+                <ControlTemplate TargetType="Button" >
+                    <Grid Background="Transparent" >
+
+                        <VisualStateManager.VisualStateGroups>
+
+                            <VisualStateGroup x:Name="CommonStates" >
+
+                                <VisualState x:Name="Normal" />
+
+                                <VisualState x:Name="PointerOver" >
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="ButtonBackground"
+                                            Storyboard.TargetProperty="Background"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource HoverBlueColor}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Pressed" >
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="ButtonBackground"
+                                            Storyboard.TargetProperty="Background"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource DownBlueColor}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="ButtonBackground"
+                                            Storyboard.TargetProperty="BorderBrush"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource DownBlueColor}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Disabled" >
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="TextContainer"
+                                            Storyboard.TargetProperty="Foreground"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource DisabledWhiteText}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="FocusStates" >
+
+                                <VisualState x:Name="Focused" >
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="KeyboardFocusRect"
+                                            Storyboard.TargetProperty="Visibility"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="Visible"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Unfocused" />
+
+                                <VisualState x:Name="PointerFocused" />
+
+                            </VisualStateGroup>
+
+                        </VisualStateManager.VisualStateGroups>
+
+                        <!--<Grid x:Name="KeyboardFocusRect" Visibility="Collapsed" >
+                            <Rectangle
+                                Margin="-8"
+                                Stroke="{StaticResource bgBlack}"
+                                StrokeDashArray="1"
+                                StrokeDashOffset="1"
+                                StrokeThickness="2"
+                                />
+                            <Rectangle
+                                Margin="-8"
+                                Stroke="{StaticResource bgWhite}"
+                                StrokeDashArray="1"
+                                StrokeThickness="2"
+                                />
+                        </Grid>-->
+
+                        <Rectangle x:Name="RecBorder"
+                            Margin="-4"
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch"
+                            Stroke="{StaticResource RectBorderColor}"
+                            StrokeThickness="4"
+                            />
+
+                        <Border x:Name="ButtonBackground"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{StaticResource ButtonCornerRadius}"
+                            >
+                            <TextBlock x:Name="TextContainer"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource SkypeRoundedEdgesButtonTextStyle}"
+                                Text="{TemplateBinding Content}"
+                                />
+                        </Border>
+
+                    </Grid>
+                </ControlTemplate>
+
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  SkypeDarkerPrimaryButtonStyle  -->
+    <Style x:Key="SkypeDarkerPrimaryButtonStyle" TargetType="Button" >
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="{StaticResource RestDarkerBlueColor}" />
+        <Setter Property="MinHeight" Value="42" />
+        <Setter Property="Template" >
+            <Setter.Value>
+
+                <ControlTemplate TargetType="Button" >
+                    <Grid Background="Transparent" >
+
+                        <VisualStateManager.VisualStateGroups>
+
+                            <VisualStateGroup x:Name="CommonStates" >
+
+                                <VisualState x:Name="Normal" />
+
+                                <VisualState x:Name="PointerOver" >
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="ButtonBackground"
+                                            Storyboard.TargetProperty="Background"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource HoverDarkerBlueColor}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Pressed" >
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="ButtonBackground"
+                                            Storyboard.TargetProperty="Background"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource DownDarkerBlueColor}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="ButtonBackground"
+                                            Storyboard.TargetProperty="BorderBrush"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource DownDarkerBlueColor}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Disabled" >
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="TextContainer"
+                                            Storyboard.TargetProperty="Foreground"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource DisabledWhiteText}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="FocusStates" >
+
+                                <VisualState x:Name="Focused" >
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="KeyboardFocusRect"
+                                            Storyboard.TargetProperty="Visibility"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="Visible"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Unfocused" />
+
+                                <VisualState x:Name="PointerFocused" />
+
+                            </VisualStateGroup>
+
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid x:Name="KeyboardFocusRect" Visibility="Collapsed" >
+                            <Rectangle
+                                Margin="-8"
+                                Stroke="{StaticResource bgBlack}"
+                                StrokeDashArray="1"
+                                StrokeDashOffset="1"
+                                StrokeThickness="2"
+                                />
+                            <Rectangle
+                                Margin="-8"
+                                Stroke="{StaticResource bgWhite}"
+                                StrokeDashArray="1"
+                                StrokeThickness="2"
+                                />
+                        </Grid>
+
+                        <Rectangle x:Name="RecBorder"
+                            Margin="-4"
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch"
+                            Stroke="{StaticResource RectBorderColor}"
+                            StrokeThickness="4"
+                            />
+
+                        <Border x:Name="ButtonBackground"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{StaticResource ButtonCornerRadius}"
+                            >
+                            <TextBlock x:Name="TextContainer"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource SkypeRoundedEdgesButtonTextStyle}"
+                                Text="{TemplateBinding Content}"
+                                />
+                        </Border>
+
+                    </Grid>
+                </ControlTemplate>
+
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  SkypeSecondaryButtonStyle  -->
+    <Style x:Key="SkypeSecondaryButtonStyle" TargetType="Button">
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="{StaticResource SecondaryRestBlueColor}" />
+        <Setter Property="MinHeight" Value="42" />
+        <Setter Property="Template">
+            <Setter.Value>
+
+                <ControlTemplate TargetType="Button">
+
+                    <Grid Background="Transparent">
+
+                        <VisualStateManager.VisualStateGroups>
+
+                            <VisualStateGroup x:Name="CommonStates">
+
+                                <VisualState x:Name="Normal" />
+
+                                <VisualState x:Name="PointerOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames 
+                                            Storyboard.TargetName="ButtonBackground"
+                                            Storyboard.TargetProperty="Background"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource SecondaryHoverBlueColor}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="ButtonBackground"
+                                            Storyboard.TargetProperty="Background"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource SecondaryDownBlueColor}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="ButtonBackground"
+                                            Storyboard.TargetProperty="BorderBrush"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource SecondaryDownBlueColor}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="TextContainer"
+                                            Storyboard.TargetProperty="Foreground"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource DisabledWhiteText}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="FocusStates">
+                                <VisualState x:Name="Focused">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="KeyboardFocusRect"
+                                            Storyboard.TargetProperty="Visibility"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="0"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Unfocused" />
+                                <VisualState x:Name="PointerFocused" />
+
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid x:Name="KeyboardFocusRect" Visibility="Collapsed">
+
+                            <Rectangle
+                                Margin="-8"
+                                Stroke="{StaticResource bgBlack}"
+                                StrokeDashArray="1"
+                                StrokeDashOffset="1"
+                                StrokeThickness="2"
+                                />
+
+                            <Rectangle
+                                Margin="-8"
+                                Stroke="{StaticResource bgWhite}"
+                                StrokeDashArray="1"
+                                StrokeThickness="2"
+                                />
+
+                        </Grid>
+
+                        <Rectangle x:Name="RecBorder"
+                            Margin="-4"
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch"
+                            Stroke="{StaticResource RectBorderColor}"
+                            StrokeThickness="4"
+                            />
+
+                        <Border x:Name="ButtonBackground"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{StaticResource ButtonCornerRadius}"
+                            >
+
+                            <TextBlock x:Name="TextContainer"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                FontFamily="Segoe UI"
+                                FontSize="17"
+                                FontWeight="Bold"
+                                Foreground="{StaticResource bgWhite}"
+                                Style="{StaticResource SkypeRoundedEdgesButtonTextStyle}"
+                                Text="{TemplateBinding Content}"
+                                />
+
+                        </Border>
+
+                    </Grid>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  SkypeGreenButtonStyle  -->
+    <Style x:Key="SkypeGreenButtonStyle" TargetType="Button">
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="{StaticResource RestGreenColor}" />
+        <Setter Property="MinHeight" Value="42" />
+        <Setter Property="Template">
+            <Setter.Value>
+
+                <ControlTemplate TargetType="Button">
+
+                    <Grid Background="Transparent">
+
+                        <VisualStateManager.VisualStateGroups>
+
+                            <VisualStateGroup x:Name="CommonStates">
+
+                                <VisualState x:Name="Normal" />
+
+                                <VisualState x:Name="PointerOver">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="ButtonBackground"
+                                            Storyboard.TargetProperty="Background"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource HoverGreenColor}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="ButtonBackground"
+                                            Storyboard.TargetProperty="Background"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource DownGreenColor}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="ButtonBackground"
+                                            Storyboard.TargetProperty="BorderBrush"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource DownGreenColor}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="TextContainer"
+                                            Storyboard.TargetProperty="Foreground"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="{StaticResource DisabledWhiteText}"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="FocusStates">
+                                <VisualState x:Name="Focused">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="KeyboardFocusRect"
+                                            Storyboard.TargetProperty="Visibility"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="0"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Unfocused" />
+
+                                <VisualState x:Name="PointerFocused" />
+
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid x:Name="KeyboardFocusRect" Visibility="Collapsed">
+
+                            <Rectangle
+                                Margin="-8"
+                                Stroke="{StaticResource bgBlack}"
+                                StrokeDashArray="1"
+                                StrokeDashOffset="1"
+                                StrokeThickness="2" 
+                                />
+
+                            <Rectangle
+                                Margin="-8"
+                                Stroke="{StaticResource bgWhite}"
+                                StrokeDashArray="1"
+                                StrokeThickness="2"
+                                />
+
+                        </Grid>
+
+                        <Rectangle x:Name="RecBorder"
+                            Margin="-4"
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch"
+                            Stroke="{StaticResource RectBorderColor}"
+                            StrokeThickness="4"
+                            />
+
+                        <Border x:Name="ButtonBackground"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{StaticResource ButtonCornerRadius}"
+                            Padding="4"
+                            >
+
+                            <TextBlock x:Name="TextContainer"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                FontFamily="Segoe UI"
+                                FontSize="17"
+                                FontWeight="Bold"
+                                Foreground="{StaticResource bgWhite}"
+                                Style="{StaticResource SkypeRoundedEdgesButtonTextStyle}"
+                                Text="{TemplateBinding Content}"
+                                />
+
+                        </Border>
+
+                    </Grid>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  SkypeTransparentButtonStyle  -->
+    <Style x:Key="SkypeTransparentButtonStyle" TargetType="Button">
+        <Setter Property="Template">
+            <Setter.Value>
+
+                <ControlTemplate TargetType="Button">
+
+                    <Grid Background="Transparent">
+
+                        <VisualStateManager.VisualStateGroups>
+
+                            <VisualStateGroup x:Name="CommonStates">
+
+                                <VisualState x:Name="Normal" />
+
+                                <VisualState x:Name="PointerOver" />
+
+                                <VisualState x:Name="Pressed" />
+
+                                <VisualState x:Name="Disabled" />
+
+                            </VisualStateGroup>
+
+                            <VisualStateGroup x:Name="FocusStates">
+
+                                <VisualState x:Name="Focused">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="KeyboardFocusRect"
+                                            Storyboard.TargetProperty="Visibility"
+                                            >
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0"
+                                                Value="0"
+                                                />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Unfocused" />
+
+                                <VisualState x:Name="PointerFocused" />
+
+                            </VisualStateGroup>
+
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Grid x:Name="KeyboardFocusRect" Visibility="Collapsed">
+
+                            <Rectangle
+                                Margin="-4"
+                                Stroke="{StaticResource bgBlack}"
+                                StrokeDashArray="1"
+                                StrokeDashOffset="1"
+                                StrokeThickness="2"
+                                />
+
+                            <Rectangle
+                                Margin="-4"
+                                Stroke="{StaticResource bgWhite}"
+                                StrokeDashArray="1"
+                                StrokeThickness="2"
+                                />
+
+                        </Grid>
+
+                        <TextBlock x:Name="TextContainer"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            FontFamily="Segoe UI"
+                            FontSize="17"
+                            FontWeight="Bold"
+                            Foreground="{StaticResource bgWhite}"
+                            Style="{StaticResource SkypeRoundedEdgesButtonTextStyle}"
+                            Text="{TemplateBinding Content}"
+                            />
+
+                    </Grid>
+
+                </ControlTemplate>
+
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

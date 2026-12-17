@@ -1,0 +1,152 @@
+﻿<skypeControls:SkypePage x:ConnectionId='1'
+    x:Class="Microsoft.Apps.SkypeApp.View.ContactSearchResultPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Microsoft.Apps.SkypeApp.View"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:skypeViewModel="using:SkypeViewModel"
+    xmlns:converters="using:Microsoft.Apps.SkypeApp.Converters"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.View.Controls"
+    xmlns:skypeControls="using:Microsoft.Apps.SkypeApp.Controls"
+    mc:Ignorable="d"
+                         
+    >
+    
+    <Page.DataContext>
+        <skypeViewModel:ViewModelLocator />
+    </Page.DataContext>
+
+    <Grid
+        Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+        DataContext="{Binding ContactSearchViewModel}"
+        >
+
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:ConnectionId='2' x:Name="ViewStates" >
+
+                <VisualState x:ConnectionId='3' x:Name="ViewState_NoResults">
+                    <Storyboard>
+                        <!--show these-->
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="noResultsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Duration="0:0:1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="noResultsText">
+                            <EasingDoubleKeyFrame KeyTime="0:0:0.250" Value="1"/>
+                        </DoubleAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="openSearchLink">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Duration="0:0:1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="openSearchLink">
+                            <EasingDoubleKeyFrame KeyTime="0:0:0.250" Value="1"/>
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <!--hide these-->
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="searchResults">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="searchResults">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+                <VisualState x:ConnectionId='4' x:Name="ViewState_ShowResults">
+                    <Storyboard>
+                        <!--show this-->
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="searchResults">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <DoubleAnimationUsingKeyFrames Duration="0:0:1" Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="searchResults">
+                            <EasingDoubleKeyFrame KeyTime="0:0:0.250" Value="1"/>
+                        </DoubleAnimationUsingKeyFrames>
+
+                        <!--hide these-->
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="noResultsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="noResultsText">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Visibility)" Storyboard.TargetName="openSearchLink">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                        </ObjectAnimationUsingKeyFrames>
+                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.Opacity)" Storyboard.TargetName="openSearchLink">
+                            <DiscreteObjectKeyFrame KeyTime="0" Value="0"/>
+                        </ObjectAnimationUsingKeyFrames>
+                    </Storyboard>
+                </VisualState>
+
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        
+        <StackPanel
+            Margin="12,0,12,0"
+            Grid.Row="0"
+            >
+            
+            <!-- title and description area -->
+            <TextBlock
+                x:Uid="ContactSearchTitle"
+                Margin="0,12,0,16"
+                Foreground="{ThemeResource SystemColorWindowTextColor}"
+                Text="SuggestedContactTitle"
+                Style="{StaticResource FirstPartyAppBaseAlt}"
+                TextWrapping="WrapWholeWords"
+                AutomationProperties.AutomationId="SearchTitle"
+                />
+
+            <!-- no results text -->
+            <TextBlock x:ConnectionId='7'
+                x:Name="noResultsText"
+                x:Uid="ContactSearchNoResult"
+                Margin="0,18,0,0"
+                Foreground="{ThemeResource SystemColorWindowTextColor}"
+                Style="{StaticResource FirstPartyAppBody}"
+                TextWrapping="WrapWholeWords"
+                Visibility="Visible"
+                AutomationProperties.AutomationId="NoResultsText"
+                />
+
+            <!-- no results navigation hyperlink -->
+            <HyperlinkButton x:ConnectionId='8'
+                Margin="0,12,0,0"
+                x:Name="openSearchLink"
+                x:Uid="ContactSearchSearchAgainHyperlink"
+                Command="{Binding OpenSearch}"
+                Style="{StaticResource HyperlinkButtonStyle}"
+                Visibility="Visible"
+                AutomationProperties.AutomationId="OpenSearch"
+                />
+        </StackPanel>
+        
+        <controls:PersonResultList x:ConnectionId='5'
+            x:Name="searchResults"
+            Margin="0,18,0,12"
+            Grid.Row="1"
+            Results="{Binding SearchResults}"
+            ResultsLoading="{Binding Searching}"
+            SelectionMode="Single"
+            Visibility="Visible"
+            IsItemClickEnabled="True"
+            AutomationProperties.AccessibilityView="Raw"
+            />
+
+        <Popup x:ConnectionId='6'
+            x:Uid="ContactSendInvitePopup"
+            x:Name="sendInvitePopup"
+            IsLightDismissEnabled="true"
+            AutomationProperties.AutomationId="SendInvitePopup"
+            >
+            <ContentControl Style="{StaticResource SendInvitePopupStyle}"/>
+        </Popup>
+
+    </Grid>
+
+</skypeControls:SkypePage>
+

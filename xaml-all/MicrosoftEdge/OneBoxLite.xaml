@@ -1,0 +1,138 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:viewmodels="using:SpModel.ViewModel"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.OneBoxLite">
+    <UserControl.Resources>
+        <DataTemplate x:Key="OneBoxLiteTwoLineTemplate">
+            <DataTemplate.Template>
+                <Grid MinHeight="64">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <FontIcon
+                            Column="0"
+                            MinHeight="16"
+                            Width="16"
+                            FontSize="16"
+                            VerticalAlignment="Top"
+                            Margin="0,14,0,0"
+                            Style="{ThemeResource DefaultFaviconListItemStyle}"
+                            FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                        <StackPanel Orientation="Vertical" Column="1" Margin="12,11,0,13">
+                            <StackPanel.Children>
+                                <TextBlock
+                                    VerticalAlignment="Top"
+                                    HorizontalAlignment="Left"
+                                    Style="{ThemeResource OneBoxLiteListItemPrimaryStyle}"
+                                    TextWrapping="NoWrap"
+                                    TextTrimming="Clip" />
+                                <TextBlock
+                                    VerticalAlignment="Top"
+                                    HorizontalAlignment="Left"
+                                    Style="{ThemeResource OneBoxLiteListItemSecondaryStyle}"
+                                    TextWrapping="NoWrap"
+                                    TextTrimming="Clip" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Grid.Children>
+                </Grid>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <Style x:Key="StretchedListViewItemStyle" TargetType="ListViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <DataTemplate x:Key="OneBoxLiteOneLineTemplate">
+            <DataTemplate.Template>
+                <Grid MinHeight="44">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <FontIcon
+                            Column="0"
+                            MinHeight="16"
+                            Width="16"
+                            FontSize="16"
+                            VerticalAlignment="Top"
+                            Margin="0,14,12,0"
+                            Style="{ThemeResource DefaultFaviconListItemStyle}"
+                            FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                        <TextBlock
+                            Column="1"
+                            Margin="0,11,0,13"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Left"
+                            Style="{ThemeResource OneBoxLiteListItemSecondaryStyle}"
+                            TextWrapping="NoWrap"
+                            TextTrimming="Clip" />
+                        <TextBlock
+                            Column="2"
+                            Margin="0,11,12,13"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            TextAlignment="Right"
+                            Style="{ThemeResource OneBoxLiteListItemSecondaryStyle}"
+                            TextWrapping="NoWrap"
+                            TextTrimming="Clip" />
+                    </Grid.Children>
+                </Grid>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <DataTemplate x:Key="OneBoxLiteOneLineSearchItemTemplate">
+            <DataTemplate.Template>
+                <Grid MinHeight="44">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <FontIcon
+                            Column="0"
+                            MinHeight="16"
+                            Width="16"
+                            FontSize="16"
+                            VerticalAlignment="Top"
+                            Margin="0,14,12,0"
+                            Style="{ThemeResource DefaultFaviconListItemStyle}"
+                            FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                        <TextBlock
+                            Column="2"
+                            Margin="0,11,12,13"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Left"
+                            TextAlignment="Right"
+                            Style="{ThemeResource OneBoxLiteListItemSecondaryStyle}"
+                            TextWrapping="NoWrap"
+                            TextTrimming="Clip" />
+                    </Grid.Children>
+                </Grid>
+            </DataTemplate.Template>
+        </DataTemplate>
+        <local:OneBoxLiteDataTemplateSelector x:Key="OneBoxLiteDataTemplateSelector" OneLineDataTemplate="{StaticResource OneBoxLiteOneLineTemplate}" OneBoxLiteOneLineSearchItemTemplate="{StaticResource OneBoxLiteOneLineSearchItemTemplate}" TwoLineDataTemplate="{StaticResource OneBoxLiteTwoLineTemplate}" />
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Border x:Name="m_oneBoxLiteBorder" BorderBrush="{ThemeResource AddressBarOneBoxBorderBrush}" BorderThickness="1,0,1,1">
+            <Border.Child>
+                <Grid RequestedTheme="Light" Background="{ThemeResource AddressBarActiveBackgroundBrush}">
+                    <Grid.Children>
+                        <ListView x:Name="m_oneBoxListView" SelectionMode="Single" IsItemClickEnabled="True" ItemContainerStyle="{StaticResource StretchedListViewItemStyle}" ItemTemplateSelector="{StaticResource OneBoxLiteDataTemplateSelector}">
+                            <ListView.ItemContainerTransitions>
+                                <TransitionCollection>
+                                    <EntranceThemeTransition />
+                                </TransitionCollection>
+                            </ListView.ItemContainerTransitions>
+                        </ListView>
+                    </Grid.Children>
+                </Grid>
+            </Border.Child>
+        </Border>
+    </UserControl.Content>
+</UserControl>

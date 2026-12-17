@@ -1,0 +1,34 @@
+<music:DetailPageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:music="using:MS.Entertainment.Music"
+    xmlns:musicControls="using:MS.Entertainment.Music.Controls"
+    xmlns:utils="using:MS.Entertainment.Utilities"
+    x:Class="MS.Entertainment.Music.PlaylistDetailPage">
+    <music:DetailPageBase.Content>
+        <controls:PageChromeWithSelection x:Name="PageChrome">
+            <controls:PageChromeWithSelection.Content>
+                <Grid>
+                    <Grid.Children>
+                        <ContentControl x:Name="EmptyContainer" Style="{StaticResource EmptyContainerStretchStyle}" IsTabStop="False" />
+                        <ListView x:Name="TrackDetailsListView" Style="{StaticResource CompactBasicListViewStyle}" IsItemClickEnabled="True" Focus="True" SelectionMode="None">
+                            <ListView.Header>
+                                <musicControls:PlaylistBasicInfoControl x:Name="PlaylistBasicInfoModule" />
+                            </ListView.Header>
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <DataTemplate.Template>
+                                        <musicControls:PlaylistTrackListItemControl Style="{StaticResource TrackListItemWithArtistAndAlbumStyle}" />
+                                    </DataTemplate.Template>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid.Children>
+                </Grid>
+            </controls:PageChromeWithSelection.Content>
+        </controls:PageChromeWithSelection>
+    </music:DetailPageBase.Content>
+</music:DetailPageBase>

@@ -1,0 +1,68 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.UI.Controls.WhatsNewDisplay">
+    <UserControl.Resources>
+        <DataTemplate x:Key="BulletTemplate">
+            <DataTemplate.Template>
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <TextBlock
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            Margin="0,0,4,0"
+                            HorizontalAlignment="Center"
+                            Foreground="{ThemeResource PrimaryForegroundBrush}"
+                            Text="•" />
+                        <TextBlock Style="{StaticResource BodyTextBlockStyle}" Column="1" Margin="0,0,12,0" Foreground="{ThemeResource PrimaryForegroundBrush}">
+                            <TextBlock.Text>
+                                <Binding />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </Grid.Children>
+                </Grid>
+            </DataTemplate.Template>
+        </DataTemplate>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Popup x:Name="DisplayPopup" IsLightDismissEnabled="True">
+            <Popup.Child>
+                <Border x:Name="DisplayPopupBorder" Background="{ThemeResource PrimaryBackgroundBrush}" BorderBrush="{ThemeResource AccentBrush}" BorderThickness="1" Padding="12">
+                    <Border.Child>
+                        <Grid x:Name="DisplayPopupLayoutRoot">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Name="TitleTextBlock" Style="{StaticResource BodyTextBlockStyle}" Margin="0,0,0,12" Opacity="{ThemeResource SecondaryForegroundOpacity}" />
+                                <ScrollViewer
+                                    Row="1"
+                                    HorizontalScrollBarVisibility="Disabled"
+                                    HorizontalScrollMode="Disabled"
+                                    VerticalScrollBarVisibility="Auto"
+                                    VerticalScrollMode="Auto"
+                                    ZoomMode="Disabled">
+                                    <ScrollViewer.Content>
+                                        <ItemsControl x:Name="NewFeaturesItemsControl" ItemTemplate="{StaticResource BulletTemplate}" />
+                                    </ScrollViewer.Content>
+                                </ScrollViewer>
+                                <HyperlinkButton x:Name="FullNotesLink" Row="2" Foreground="{ThemeResource AccentBrush}" Visibility="Collapsed">
+                                    <HyperlinkButton.Content>
+                                        <CustomResource ResourceKey="IDS_WHATSNEW_POPUP_LINK" />
+                                    </HyperlinkButton.Content>
+                                </HyperlinkButton>
+                            </Grid.Children>
+                        </Grid>
+                    </Border.Child>
+                </Border>
+            </Popup.Child>
+        </Popup>
+    </UserControl.Content>
+</UserControl>

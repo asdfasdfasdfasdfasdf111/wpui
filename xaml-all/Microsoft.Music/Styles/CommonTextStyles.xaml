@@ -1,0 +1,47 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Double x:Key="CaptionFontSize" Value="12" />
+    <Double x:Key="CaptionAltFontSize" Value="13" />
+    <Style x:Key="BiDiBodyTextBlockStyle" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="TextReadingOrder" Value="DetectFromContent" />
+        <Setter Property="TextTrimming" Value="Clip" />
+    </Style>
+    <Style x:Key="SubheaderTextBlockStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />
+    </Style>
+    <Double x:Key="BodyFontSize" Value="15" />
+    <Style x:Key="BiDiCaptionAltTextBlockStyle" BasedOn="{StaticResource CaptionAltTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="TextReadingOrder" Value="DetectFromContent" />
+        <Setter Property="TextTrimming" Value="Clip" />
+    </Style>
+    <Style x:Key="BiDiCaptionTextBlockStyle" BasedOn="{StaticResource CaptionTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="TextReadingOrder" Value="DetectFromContent" />
+        <Setter Property="TextTrimming" Value="Clip" />
+    </Style>
+    <Style x:Key="BiDiTitleTextBlockStyle" BasedOn="{StaticResource TitleTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="TextReadingOrder" Value="DetectFromContent" />
+        <Setter Property="TextTrimming" Value="Clip" />
+    </Style>
+    <Style x:Key="CaptionAltTextBlockStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource CaptionAltFontSize}" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style x:Key="BiDiSubtitleTextBlockStyle" BasedOn="{StaticResource SubtitleTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="TextReadingOrder" Value="DetectFromContent" />
+        <Setter Property="TextTrimming" Value="Clip" />
+    </Style>
+    <Style x:Key="BiDiSubheaderTextBlockStyle" BasedOn="{StaticResource SubheaderTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="TextReadingOrder" Value="DetectFromContent" />
+        <Setter Property="TextTrimming" Value="Clip" />
+    </Style>
+    <Style x:Key="HeaderTextBlockStyle" BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="34" />
+        <Setter Property="FontWeight" Value="Light" />
+        <Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />
+    </Style>
+    <Style x:Key="BiDiHeaderTextBlockStyle" BasedOn="{StaticResource HeaderTextBlockStyle}" TargetType="TextBlock">
+        <Setter Property="TextReadingOrder" Value="DetectFromContent" />
+        <Setter Property="TextTrimming" Value="Clip" />
+    </Style>
+</ResourceDictionary>

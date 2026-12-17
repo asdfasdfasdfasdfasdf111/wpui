@@ -1,0 +1,79 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="AccentForegroundThemeBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <Double x:Key="SecondaryForegroundOpacity" Value="1" />
+            <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <Thickness x:Key="MainFilterBarPopupBorderThickness" Value="0,0,1,0" />
+            <SolidColorBrush x:Key="AccentSecondaryForegroundThemeBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="PrimaryForegroundLightBrush" Color="{StaticResource ColorWhite}" />
+            <SolidColorBrush x:Key="AccentBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="ButtonThemedForegroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="ButtonThemedForegroundPressBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+            <SolidColorBrush x:Key="ButtonBackgroundLightBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="ButtonBackgroundLightPressBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="BodyBackgroundStroke" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="GalleryListViewItemPlaceholderFillBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="HighContrastBackgroundFillBrush" Color="{StaticResource ColorBlack}" />
+            <SolidColorBrush x:Key="PaddleBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="PaddleForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="HyperlinkButtonHoverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="SearchGroupSelectedBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="AccentForegroundThemeBrush" Color="{StaticResource ColorWhite}" />
+            <Double x:Key="SecondaryForegroundOpacity" Value="0.6" />
+            <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <Thickness x:Key="MainFilterBarPopupBorderThickness" Value="0" />
+            <SolidColorBrush x:Key="AccentSecondaryForegroundThemeBrush" Opacity="0.6" Color="{StaticResource ColorWhite}" />
+            <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="{StaticResource SystemChromeWhiteColor}" />
+            <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="{StaticResource SystemChromeLowColor}" />
+            <SolidColorBrush x:Key="PrimaryForegroundLightBrush" Color="{StaticResource ColorWhite}" />
+            <SolidColorBrush x:Key="AccentBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="ButtonThemedForegroundBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="ButtonThemedForegroundPressBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="ButtonBackgroundLightBrush" Color="{StaticResource ColorLight20}" />
+            <SolidColorBrush x:Key="ButtonBackgroundLightPressBrush" Color="{StaticResource ColorLight30}" />
+            <SolidColorBrush x:Key="BodyBackgroundStroke" Color="{StaticResource ColorLight30}" />
+            <SolidColorBrush x:Key="GalleryListViewItemPlaceholderFillBrush" Color="{StaticResource ColorLight20}" />
+            <SolidColorBrush x:Key="HighContrastBackgroundFillBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="PaddleBackgroundBrush" Color="#FFF1F1F1" />
+            <SolidColorBrush x:Key="PaddleForegroundBrush" Color="{StaticResource SystemBaseMediumHighColor}" />
+            <SolidColorBrush x:Key="HyperlinkButtonHoverBrush" Color="{StaticResource SystemBaseMediumHighColor}" />
+            <SolidColorBrush x:Key="SearchGroupSelectedBrush" Color="{StaticResource SystemBaseHighColor}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="AccentForegroundThemeBrush" Color="{StaticResource ColorWhite}" />
+            <Double x:Key="SecondaryForegroundOpacity" Value="0.6" />
+            <SolidColorBrush x:Key="PrimaryForegroundBrush" Color="{StaticResource SystemBaseHighColor}" />
+            <Thickness x:Key="MainFilterBarPopupBorderThickness" Value="0" />
+            <SolidColorBrush x:Key="AccentSecondaryForegroundThemeBrush" Opacity="0.6" Color="{StaticResource ColorWhite}" />
+            <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="{StaticResource SystemChromeBlackHighColor}" />
+            <SolidColorBrush x:Key="SecondaryBackgroundBrush" Color="{StaticResource SystemChromeLowColor}" />
+            <SolidColorBrush x:Key="PrimaryForegroundLightBrush" Color="{StaticResource ColorWhite}" />
+            <SolidColorBrush x:Key="AccentBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="ButtonThemedForegroundBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="ButtonThemedForegroundPressBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="ButtonBackgroundLightBrush" Color="{StaticResource ColorDark20}" />
+            <SolidColorBrush x:Key="ButtonBackgroundLightPressBrush" Color="{StaticResource ColorDark30}" />
+            <SolidColorBrush x:Key="BodyBackgroundStroke" Color="{StaticResource ColorDark10}" />
+            <SolidColorBrush x:Key="GalleryListViewItemPlaceholderFillBrush" Color="{StaticResource ColorDark20}" />
+            <SolidColorBrush x:Key="HighContrastBackgroundFillBrush" Color="#00FFFFFF" />
+            <SolidColorBrush x:Key="PaddleBackgroundBrush" Color="#FF161616" />
+            <SolidColorBrush x:Key="PaddleForegroundBrush" Color="{StaticResource SystemBaseMediumHighColor}" />
+            <SolidColorBrush x:Key="HyperlinkButtonHoverBrush" Color="{StaticResource SystemBaseMediumLowColor}" />
+            <SolidColorBrush x:Key="SearchGroupSelectedBrush" Color="{StaticResource SystemBaseHighColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <Color x:Key="ColorWhite" Value="#FFFFFFFF" />
+    <Color x:Key="ColorLight30" Value="#FFD3D3D3" />
+    <Color x:Key="ColorBlack" Value="#FF000000" />
+    <Color x:Key="ColorRed" Value="#FFE81123" />
+    <Color x:Key="ColorDark10" Value="#FF404040" />
+    <Color x:Key="ColorLight10" Value="#FFF0F0F0" />
+    <Color x:Key="ColorLight20" Value="#FFE6E7E8" />
+    <Color x:Key="ColorDark20" Value="#FF2D2D2D" />
+    <Color x:Key="ColorDark30" Value="#FF222222" />
+</ResourceDictionary>

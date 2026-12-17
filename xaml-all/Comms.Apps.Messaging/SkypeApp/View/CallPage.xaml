@@ -1,0 +1,13 @@
+﻿<controls:SkypePage x:ConnectionId='1' x:Class="Microsoft.Apps.SkypeApp.View.CallPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.Controls"
+    AutomationProperties.AutomationId="ConversationPage"
+                           
+                       
+    >
+    <Grid>
+        <controls:CallView DataContext="{Binding RealCallViewModel}"/>
+    </Grid>
+</controls:SkypePage>
+

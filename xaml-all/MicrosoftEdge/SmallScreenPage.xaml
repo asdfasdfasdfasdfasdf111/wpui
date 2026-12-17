@@ -1,0 +1,239 @@
+<Page x:Name="m_smallScreenPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="using:SpartanXAML"
+    xmlns:viewmodels="using:SpModel.ViewModel"
+    x:Class="SpartanXAML.SmallScreenPage"
+    Background="{ThemeResource SpartanStatusBarBackground}">
+    <Page.Resources>
+        <Storyboard x:Name="FindOnPageInvocation" x:Key="FindOnPageInvocation">
+            <Storyboard.Children>
+                <ObjectAnimationUsingKeyFrames Duration="0" TargetName="FindOnPageOverlay" TargetProperty="Visibility">
+                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                        <DiscreteObjectKeyFrame Value="Visible" KeyTime="0" />
+                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                </ObjectAnimationUsingKeyFrames>
+            </Storyboard.Children>
+        </Storyboard>
+        <Storyboard x:Name="m_oneBoxStoryboard" x:Key="m_oneBoxStoryboard">
+            <Storyboard.Children>
+                <DoubleAnimationUsingKeyFrames TargetName="m_oneBoxBorder" TargetProperty="Height" EnableDependentAnimation="True">
+                    <DoubleAnimationUsingKeyFrames.KeyFrames>
+                        <SplineDoubleKeyFrame x:Name="m_oneBoxAnimationKeyFrame" KeyTime="0.3" KeySpline="0.1,0.9,0.2,1" Value="0" />
+                    </DoubleAnimationUsingKeyFrames.KeyFrames>
+                </DoubleAnimationUsingKeyFrames>
+            </Storyboard.Children>
+        </Storyboard>
+        <Storyboard x:Name="m_newTabStoryboard" x:Key="m_newTabStoryboard">
+            <Storyboard.Children>
+                <ColorAnimationUsingKeyFrames TargetName="m_tabsButtonBrush" BeginTime="00:00:00" TargetProperty="Color" FillBehavior="Stop">
+                    <ColorAnimationUsingKeyFrames.KeyFrames>
+                        <SplineColorKeyFrame KeySpline="0.33, 0, 0.67, 1" KeyTime="0.4" Value="{ThemeResource SystemAccentColor}" />
+                        <LinearColorKeyFrame KeyTime="1.65" Value="#00FFFFFF" />
+                    </ColorAnimationUsingKeyFrames.KeyFrames>
+                </ColorAnimationUsingKeyFrames>
+            </Storyboard.Children>
+        </Storyboard>
+        <viewmodels:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </Page.Resources>
+    <Page.BottomAppBar>
+        <local:SpartanCommandBar x:Name="m_SpartanCommandBar" Style="{StaticResource SpartanCommandBar}" HorizontalContentAlignment="Stretch">
+            <local:SpartanCommandBar.Content>
+                <StackPanel x:Name="m_framePanel" Orientation="Vertical">
+                    <StackPanel.Children>
+                        <DeferredElement>
+                            <local:FindOnPageBar x:Name="m_findOnPage" Visibility="Collapsed" />
+                        </DeferredElement>
+                        <StackPanel x:Name="m_frameIconMenu"
+                            Visibility="Collapsed"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Stretch"
+                            Orientation="Horizontal"
+                            Margin="0,0,-40,0">
+                            <StackPanel.Children>
+                                <AppBarButton x:Name="m_appBarButton_Favorites" x:Uid="AppBarButton_Favorites">
+                                    <AppBarButton.Icon>
+                                        <FontIcon FontSize="{StaticResource AppBarIconSizeMobile}" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" Glyph="" />
+                                    </AppBarButton.Icon>
+                                </AppBarButton>
+                                <AppBarButton x:Name="m_appBarButton_ReadingList" x:Uid="AppBarButton_ReadingList">
+                                    <AppBarButton.Icon>
+                                        <FontIcon FontSize="{StaticResource AppBarIconSizeMobile}" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" Glyph="" />
+                                    </AppBarButton.Icon>
+                                </AppBarButton>
+                                <AppBarButton x:Name="m_appBarButton_History" x:Uid="AppBarButton_History">
+                                    <AppBarButton.Icon>
+                                        <FontIcon FontSize="{StaticResource AppBarIconSizeMobile}" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" Glyph="" />
+                                    </AppBarButton.Icon>
+                                </AppBarButton>
+                                <AppBarButton x:Name="m_appBarButton_Downloads" x:Uid="AppBarButton_Downloads">
+                                    <AppBarButton.Icon>
+                                        <FontIcon FontSize="{StaticResource AppBarIconSizeMobile}" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" Glyph="" />
+                                    </AppBarButton.Icon>
+                                </AppBarButton>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <Grid x:Name="m_frameAddressBar" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Name="m_tabsButton" x:Uid="AppBarButton_Tabs" Column="0" Style="{StaticResource TabsButtonStyleMobile}">
+                                    <Button.Background>
+                                        <SolidColorBrush x:Name="m_tabsButtonBrush" />
+                                    </Button.Background>
+                                    <Button.Content>
+                                        <FontIcon FontSize="{StaticResource TabsButtonIconSizeMobile}" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" Glyph="" />
+                                    </Button.Content>
+                                </Button>
+                                <Rectangle x:Name="m_leftPipe"
+                                    Column="1"
+                                    Height="28"
+                                    Width="1"
+                                    Margin="0"
+                                    Fill="{ThemeResource PipeColorBrush}" />
+                                <local:TravelBar x:Name="m_travelBar"
+                                    Column="2"
+                                    BackButtonVisibility="Collapsed"
+                                    ForwardButtonVisibility="Collapsed"
+                                    StopRefreshIconSize="{StaticResource AppBarIconSizeMobile}"
+                                    BackButtonStyle="{StaticResource TravelBarBackButtonStyleMobile}"
+                                    ForwardButtonStyle="{StaticResource TravelBarForwardButtonStyleMobile}"
+                                    StopRefreshButtonStyle="{StaticResource TravelBarStopRefreshButtonStyleMobile}"
+                                    RelayoutOnSizeChanged="false" />
+                                <local:LeftBadgeBox x:Name="m_leftBadgeBox" Column="3" VerticalAlignment="Center" VerticalContentAlignment="Center" />
+                                <local:AddressEditBox x:Name="m_addressBox"
+                                    Column="4"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch"
+                                    Visibility="Visible"
+                                    OneBoxType="OneBoxLitePopup">
+                                    <local:AddressEditBox.EditBoxTextFormatter>
+                                        <Binding Path="EditBoxTextFormatter" />
+                                    </local:AddressEditBox.EditBoxTextFormatter>
+                                    <local:AddressEditBox.CurrentAddressEditBoxContent>
+                                        <Binding Path="CurrentAddressEditBoxContent" Mode="OneWay" />
+                                    </local:AddressEditBox.CurrentAddressEditBoxContent>
+                                </local:AddressEditBox>
+                                <Button x:Name="m_dummyButton"
+                                    IsTabStop="False"
+                                    Width="0"
+                                    Height="0"
+                                    Background="#00000000"
+                                    BorderBrush="#00000000"
+                                    BorderThickness="0"
+                                    AccessibilityView="Raw" />
+                                <local:RightBadgeBox x:Name="m_rightBadgeBox" Column="5" VerticalAlignment="Center" VerticalContentAlignment="Center" />
+                                <ToggleButton x:Name="m_readButton" x:Uid="ReadingView_Button" Column="6" Style="{StaticResource ReadToggleButtonStyleMobile}">
+                                    <ToggleButton.IsEnabled>
+                                        <Binding Path="IsReadingViewEligible" />
+                                    </ToggleButton.IsEnabled>
+                                    <ToggleButton.Name>
+                                        <Binding Path="AutomationName" Mode="OneWay" />
+                                    </ToggleButton.Name>
+                                    <ToggleButton.IsChecked>
+                                        <Binding Path="IsReadingViewActive" Mode="TwoWay" />
+                                    </ToggleButton.IsChecked>
+                                    <ToggleButton.Content>
+                                        <FontIcon Glyph="" Style="{StaticResource ReadButtonFontIconStyleMobile}" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                                    </ToggleButton.Content>
+                                </ToggleButton>
+                                <Rectangle x:Name="m_rightPipe"
+                                    Column="7"
+                                    Height="28"
+                                    Width="1"
+                                    Margin="0"
+                                    Fill="{ThemeResource PipeColorBrush}" />
+                                <local:TabProgressBar x:Name="m_tabProgressBar" Margin="0,-1,-50,0" Column="0" ColumnSpan="8" VerticalAlignment="Top">
+                                    <local:TabProgressBar.ProgressBarStartTime>
+                                        <Binding Path="SelectedTabLoadingProgressStartTime" Mode="TwoWay" />
+                                    </local:TabProgressBar.ProgressBarStartTime>
+                                    <local:TabProgressBar.ProgressBarCompleteTime>
+                                        <Binding Path="SelectedTabLoadingProgressCompleteTime" Mode="TwoWay" />
+                                    </local:TabProgressBar.ProgressBarCompleteTime>
+                                </local:TabProgressBar>
+                            </Grid.Children>
+                        </Grid>
+                    </StackPanel.Children>
+                </StackPanel>
+            </local:SpartanCommandBar.Content>
+            <local:SpartanCommandBar.SecondaryCommands>
+                <AppBarButton x:Name="m_share_AppBarButton" x:Uid="Share_Mobile">
+                    <AppBarButton.IsEnabled>
+                        <Binding Path="Enabled" />
+                    </AppBarButton.IsEnabled>
+                </AppBarButton>
+                <AppBarButton x:Name="SavePdf" x:Uid="SavePdf_Mobile" Visibility="Collapsed">
+                    <AppBarButton.IsEnabled>
+                        <Binding Path="PdfBarVM.SaveEnabled" Mode="OneWay" />
+                    </AppBarButton.IsEnabled>
+                </AppBarButton>
+                <AppBarSeparator x:Name="PdfSeparator" Visibility="Collapsed" />
+                <AppBarButton x:Name="m_addToFavorites_AppBarButton" x:Uid="AddToFavorites_Mobile" />
+                <AppBarButton x:Name="m_addToReadingList_AppBarButton" x:Uid="AddToReadingList_Mobile" />
+                <AppBarButton x:Name="m_findOnPage_AppBarButton" x:Uid="FindOnPage_Mobile" />
+                <AppBarButton x:Name="m_pinToStart_AppBarButton" x:Uid="PinToStart_Mobile">
+                    <AppBarButton.Visibility>
+                        <Binding Path="Experimental_PinToStartEnabled" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                    </AppBarButton.Visibility>
+                </AppBarButton>
+                <AppBarButton x:Name="m_settings_AppBarButton" x:Uid="Settings_Mobile">
+                    <AppBarButton.IsEnabled>
+                        <Binding Path="IsSettingsEnabled" />
+                    </AppBarButton.IsEnabled>
+                </AppBarButton>
+                <AppBarButton x:Name="m_feedback_AppBarButton" x:Uid="Feedback_Mobile" />
+            </local:SpartanCommandBar.SecondaryCommands>
+        </local:SpartanCommandBar>
+    </Page.BottomAppBar>
+    <Page.Content>
+        <Grid Background="{ThemeResource SpartanMobileFrameBackground}">
+            <Grid.Children>
+                <local:DCompVisualElement x:Name="m_tabContentDCompVisualElement" />
+                <Grid x:Name="m_lightDismissRegion"
+                    VerticalAlignment="Stretch"
+                    HorizontalAlignment="Stretch"
+                    Background="#FF000000"
+                    Opacity="0.5"
+                    Visibility="Collapsed"
+                    IsHitTestVisible="False"
+                    IsTapEnabled="False" />
+                <CommandBar x:Name="FindCommandBar" ClosedDisplayMode="Compact" Visibility="Collapsed" VerticalAlignment="Bottom">
+                    <CommandBar.PrimaryCommands>
+                        <AppBarButton x:Uid="FindOnPage_Previous_Button" FontFamily="Segoe UI Symbol">
+                            <AppBarButton.Icon>
+                                <FontIcon FontFamily="Segoe UI Symbol" Glyph="" />
+                            </AppBarButton.Icon>
+                        </AppBarButton>
+                        <AppBarButton x:Uid="FindOnPage_Next_Button" FontFamily="Segoe UI Symbol">
+                            <AppBarButton.Icon>
+                                <FontIcon FontFamily="Segoe UI Symbol" Glyph="" />
+                            </AppBarButton.Icon>
+                        </AppBarButton>
+                    </CommandBar.PrimaryCommands>
+                </CommandBar>
+                <Border x:Name="m_oneBoxBorder" BorderBrush="{ThemeResource AddressBarOneBoxBorderBrush}" BorderThickness="0,0,1,0">
+                    <Border.Child>
+                        <Popup x:Name="m_oneBoxPopup" IsLightDismissEnabled="False">
+                            <Popup.Child>
+                                <local:OneBoxLite x:Name="m_oneBoxLite" ShowOneLineItem="false" />
+                            </Popup.Child>
+                        </Popup>
+                    </Border.Child>
+                </Border>
+                <DeferredElement>
+                    <local:PdfBarSmallScreen x:Name="m_pdfBar" VerticalAlignment="Top" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Visibility="Collapsed" />
+                </DeferredElement>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

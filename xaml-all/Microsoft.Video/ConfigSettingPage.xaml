@@ -1,0 +1,43 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.UI.Pages.ConfigSettingPage">
+    <Page.Content>
+        <StackPanel>
+            <StackPanel.Children>
+                <TextBlock>
+                    <TextBlock.Inlines>
+                        <Verbatim Value="Config Setting Page" />
+                    </TextBlock.Inlines>
+                </TextBlock>
+                <TextBlock>
+                    <TextBlock.Inlines>
+                        <Verbatim Value="Restart Required After Setting Values" />
+                    </TextBlock.Inlines>
+                </TextBlock>
+                <TextBlock x:Name="TitleText" />
+                <TextBlock>
+                    <TextBlock.Inlines>
+                        <Verbatim Value="Config Value To Set" />
+                    </TextBlock.Inlines>
+                </TextBlock>
+                <TextBox x:Name="ConfigToSetTextBox" />
+                <TextBlock>
+                    <TextBlock.Inlines>
+                        <Verbatim Value="Value To Set" />
+                    </TextBlock.Inlines>
+                </TextBlock>
+                <TextBox x:Name="ValueToSetTextBox" />
+                <TextBlock>
+                    <TextBlock.Inlines>
+                        <Verbatim Value="DataType To Set" />
+                    </TextBlock.Inlines>
+                </TextBlock>
+                <TextBox x:Name="DataTypeToSetTextBox" />
+                <Button Content="Set Config Value" />
+            </StackPanel.Children>
+        </StackPanel>
+    </Page.Content>
+</Page>

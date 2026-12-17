@@ -1,0 +1,33 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FeedbackApp.UIF.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="FeedbackApp.UIF.Controls.ThankYouControl"
+    Background="#FFE8E8E8">
+    <UserControl.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition />
+                <RowDefinition Height="60.833" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_ThankYouControl_Title" Text="Thank you" FontSize="38" Margin="0,10,0,30" />
+                <TextBlock
+                    HorizontalAlignment="Left"
+                    TextWrapping="Wrap"
+                    VerticalAlignment="Top"
+                    Row="1"
+                    FontSize="16">
+                    <TextBlock.Inlines>
+                        <Run x:Uid="/FeedbackApp.Resources/UIF_ThankYouControl_PageContentPart1" />
+                        <LineBreak />
+                        <Run />
+                    </TextBlock.Inlines>
+                </TextBlock>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

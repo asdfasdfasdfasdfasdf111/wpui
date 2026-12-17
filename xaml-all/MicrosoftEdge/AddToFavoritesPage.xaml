@@ -1,0 +1,21 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.AddToFavoritesPage"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Page.Content>
+        <ScrollViewer>
+            <ScrollViewer.Content>
+                <StackPanel>
+                    <StackPanel.Children>
+                        <TextBlock x:Uid="Hub_FavoritesPivot_Title" Style="{StaticResource ReadingListSaveDialogueTextBlockStyle}" Margin="12,6,12,20" />
+                        <local:SaveFavoritesForm x:Name="m_saveFavoritesForm" />
+                    </StackPanel.Children>
+                </StackPanel>
+            </ScrollViewer.Content>
+        </ScrollViewer>
+    </Page.Content>
+</Page>

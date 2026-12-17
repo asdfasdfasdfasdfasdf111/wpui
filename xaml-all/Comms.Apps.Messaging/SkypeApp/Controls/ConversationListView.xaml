@@ -1,0 +1,75 @@
+﻿<UserControl x:ConnectionId='1' x:Class="Microsoft.Apps.SkypeApp.Controls.ConversationListView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Controls="using:Microsoft.Apps.SkypeApp.Controls"
+    
+                       
+    >
+
+    <Grid Margin="12,0,0,0">
+        <Grid.Resources>
+            <DataTemplate x:Key="ConversationListItemTemplate">
+                <Controls:ConversationListItemView />
+            </DataTemplate>
+        </Grid.Resources>            
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        
+        <Controls:AccessibleListView x:ConnectionId='2' x:Name="RecentConversationsList"
+            Grid.Row="1"
+            Margin="0,6,-4,6"
+            ItemsSource="{Binding ConversationList}"
+            ItemTemplate="{StaticResource ConversationListItemTemplate}"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            SelectionMode="None"
+            ScrollViewer.IsHorizontalScrollChainingEnabled="False"
+            ScrollViewer.VerticalScrollMode="Auto"
+            ScrollViewer.VerticalScrollBarVisibility="Auto"
+            ScrollViewer.HorizontalScrollMode="Disabled"
+            ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+            AutomationProperties.AutomationId="RecentConversationsList"
+            >
+        </Controls:AccessibleListView>
+
+        <!--  Empty view stackpanel; should not be shown once the count exceeds zero  -->
+        <StackPanel
+            Margin="0,116,0,0"
+            Grid.Row="1" 
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"
+            Orientation="Vertical"
+            Visibility="{Binding Source.RecentConversations.Count, 
+                Converter={StaticResource CountToVisibility}, 
+                FallbackValue=Visible}"
+            >
+
+            <!--No messages graphic path-->
+            <Path 
+                HorizontalAlignment="Center"
+                Data="F1M86.997,40.232L33.003,40.232C30.513,40.232 28.506,37.722 28.506,35.232 28.506,32.752 30.513,30.232 33.003,30.232L86.997,30.232C89.487,30.232 91.494,32.752 91.494,35.232 91.494,37.722 89.487,40.232 86.997,40.232 M71.997,60.232L33.003,60.232C30.513,60.232 28.506,57.716 28.506,55.232 28.506,52.752 30.513,50.232 33.003,50.232L71.997,50.232C74.487,50.232 76.494,52.752 76.494,55.232 76.494,57.716 74.487,60.232 71.997,60.232 M118.052,29.766C114.824,15.913 103.623,5.151 89.531,2.573 79.951,0.884 70.068,0 60,0 49.932,0 40.059,0.884 30.469,2.573 16.377,5.151 5.176,15.913 1.953,29.766 0.674,34.629 0,39.736 0,45 0,50.264 0.674,55.366 1.953,60.23 5.176,74.078 16.392,84.843 30.484,87.421 40.074,89.117 50.03,88.873 60.03,88.873L60.03,105.742C60.03,108.232 61.936,110.244 64.413,110.244 65.442,110.244 66.03,109.888 67.03,109.312L67.03,109.316 102.983,81.875C110.399,76.884 115.913,69.214 118.003,60.23 119.277,55.366 119.976,50.264 119.976,45 119.976,39.736 119.326,34.629 118.052,29.766"
+                Fill="{StaticResource SkypeBlueBrush}"
+                FlowDirection="LeftToRight"
+                Stretch="None" 
+                />
+
+            <TextBlock
+                x:Uid="EmptyTimeline"
+                Margin="18,28,18,0"
+                HorizontalAlignment="Center"
+                LineHeight="30"
+                LineStackingStrategy="BlockLineHeight"
+                Foreground="{StaticResource SkypeBlueBrush}"
+                TextAlignment="Center"
+                TextWrapping="Wrap" 
+                />
+        </StackPanel>
+    </Grid>
+</UserControl>
+

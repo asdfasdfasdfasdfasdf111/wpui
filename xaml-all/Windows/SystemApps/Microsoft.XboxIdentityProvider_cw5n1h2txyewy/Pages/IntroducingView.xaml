@@ -1,0 +1,314 @@
+<local:BaseView x:Name="IntroducingViewRoot"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XboxIdp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="XboxIdp.IntroducingView">
+    <local:BaseView.Content>
+        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            <Grid.Background>
+                <Binding Path="Usercolor" Converter="{StaticResource StringToBrushConverter}" ConverterParameter="{StaticResource ThemedBackgroundXboxGreenColorBrush}" />
+            </Grid.Background>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup>
+                    <VisualStateGroup.States>
+                        <VisualState>
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="500" />
+                            </VisualState.StateTriggers>
+                        </VisualState>
+                        <VisualState>
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="0" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="AvatarImageView.Margin" Value="0,24,0,0" />
+                                <Setter Target="ChangeGamerTagButton.Margin" Value="40,-6,0,0" />
+                                <Setter Target="CheckGamerTagButton.(Grid.Column)" Value="0" />
+                                <Setter Target="CheckGamerTagButton.(Grid.Row)" Value="1" />
+                                <Setter Target="CheckGamerTagButton.Margin" Value="0,8,0,8" />
+                                <Setter Target="ChangeGamertagTextBox.FontSize" Value="13" />
+                                <Setter Target="ChangeGamertagTitleTextBlock.Style" Value="{StaticResource TitleStyle}" />
+                                <Setter Target="ChangeGamertagConstraintsTextBlock.FontSize" Value="13" />
+                                <Setter Target="ChangeGamertagFreeNoticeTextBlock.FontSize" Value="13" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <local:SwitchPanel HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <local:SwitchPanel.CurrentState>
+                        <Binding Path="CurrentState" />
+                    </local:SwitchPanel.CurrentState>
+                    <local:SwitchPanel.Items>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Grid x:Name="ContentRegion" Row="0" Margin="25,10,25,0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="IntroducingHeadingTextBlock" x:Uid="IntroducingHeading" Row="0" TextWrapping="WrapWholeWords" Style="{StaticResource HeaderStyle}" />
+                                        <local:GamerInfo Row="1" Margin="0,10,0,0" GamerScoreVisibility="Collapsed" />
+                                        <Button x:Name="ChangeGamerTagButton" Row="2" Margin="40,-6,0,10" VerticalAlignment="Top" Style="{StaticResource SecondaryButtonStyle}">
+                                            <Button.Name>
+                                                <Binding Path="ChangeGamertagText" ElementName="IntroducingViewRoot" />
+                                            </Button.Name>
+                                            <Button.Command>
+                                                <Binding Path="ShowChangeGamertag" />
+                                            </Button.Command>
+                                            <Button.Visibility>
+                                                <Binding Path="CanChangeGamertag" Converter="{StaticResource VisibilityConverter}" />
+                                            </Button.Visibility>
+                                            <Button.Content>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <StackPanel.Children>
+                                                        <TextBlock
+                                                            Margin="0,0,3,0"
+                                                            HorizontalAlignment="Left"
+                                                            VerticalAlignment="Center"
+                                                            AccessibilityView="Raw"
+                                                            FontFamily="/Assets/segxsym.ttf#Segoe Xbox Symbol"
+                                                            FontSize="16"
+                                                            Style="{StaticResource IconStyle}"
+                                                            Text="{StaticResource Icons_Edit}" />
+                                                        <TextBlock x:Uid="ChangeGamertag" VerticalAlignment="Center" Style="{StaticResource TitleStyle}" />
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </Button.Content>
+                                        </Button>
+                                        <local:GamerPrivacy Row="3" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Image x:Name="AvatarImageView" x:Uid="AvatarImage" Row="1" Margin="0,34,0,-22" AccessibilityView="Raw" Source="/Assets/Avatars/new_user_avatars.png" />
+                                <Grid x:Name="ButtonRegion" Row="2" Height="72">
+                                    <Grid.Background>
+                                        <Binding Path="SecondaryUserColor" Converter="{StaticResource StringToBrushConverter}" ConverterParameter="{StaticResource ThemedBackgroundSecondaryColorBrush}" />
+                                    </Grid.Background>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="4" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <Button x:Name="AcceptButton"
+                                            Column="2"
+                                            Height="32"
+                                            Margin="0,20,20,20"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            Background="#30FFFFFF"
+                                            Style="{StaticResource ButtonStyle}">
+                                            <Button.Command>
+                                                <Binding Path="AcceptCommand" />
+                                            </Button.Command>
+                                            <Button.Content>
+                                                <TextBlock x:Uid="IntroducingCloseButton" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource TitleStyle}" />
+                                            </Button.Content>
+                                        </Button>
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <StackPanel Margin="25,10,25,0" Orientation="Vertical">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="ChangeGamertagTitleTextBlock" x:Uid="ChangeGamertagTitle" Style="{StaticResource HeaderStyle}" />
+                                        <TextBlock x:Name="ChangeGamertagFreeNoticeTextBlock" x:Uid="ChangeGamertagFreeNotice" Margin="0,8,0,0" Style="{StaticResource SubTitleStyle}" TextWrapping="Wrap" />
+                                        <TextBlock x:Name="ChangeGamertagConstraintsTextBlock" x:Uid="ChangeGamertagConstraints" Margin="0,8,0,0" Style="{StaticResource SubTitleStyle}" TextWrapping="Wrap" />
+                                        <Grid x:Uid="CheckAvailGrid" Margin="0,10,0,0">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="4" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <TextBox x:Name="ChangeGamertagTextBox" x:Uid="ChangeGamertagPlaceholder"
+                                                    Column="0"
+                                                    FontSize="15"
+                                                    Height="32"
+                                                    Row="0"
+                                                    HorizontalAlignment="Stretch"
+                                                    AcceptsReturn="False"
+                                                    BorderThickness="0"
+                                                    MaxLength="15"
+                                                    HorizontalScrollBarVisibility="Auto"
+                                                    VerticalScrollBarVisibility="Disabled"
+                                                    ZoomMode="Disabled"
+                                                    TextWrapping="NoWrap">
+                                                    <TextBox.Name>
+                                                        <Binding ElementName="IntroducingViewRoot" Path="ChangeGamertagPlaceholderText" />
+                                                    </TextBox.Name>
+                                                    <TextBox.IsEnabled>
+                                                        <Binding Path="CanEditGamertag" />
+                                                    </TextBox.IsEnabled>
+                                                    <TextBox.Text>
+                                                        <Binding Path="NewGamertag" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" />
+                                                    </TextBox.Text>
+                                                </TextBox>
+                                                <Button x:Name="CheckGamerTagButton" x:Uid="CheckGamertagAvailabilityButton"
+                                                    Height="32"
+                                                    Column="2"
+                                                    Row="0"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Stretch"
+                                                    Background="#30FFFFFF"
+                                                    Style="{StaticResource ButtonStyle}">
+                                                    <Button.Command>
+                                                        <Binding Path="ReserveGamertag" />
+                                                    </Button.Command>
+                                                    <Button.Content>
+                                                        <TextBlock x:Uid="ChangeGamertagCheckAvailability" Margin="20,0" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource TitleStyle}" />
+                                                    </Button.Content>
+                                                </Button>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <local:SwitchPanel Height="20" Margin="0,4,0,0" HorizontalAlignment="Stretch" VerticalContentAlignment="Top">
+                                            <local:SwitchPanel.CurrentState>
+                                                <Binding Path="ChangeGamertagState" />
+                                            </local:SwitchPanel.CurrentState>
+                                            <local:SwitchPanel.Items>
+                                                <Grid />
+                                                <ProgressBar IsIndeterminate="True" Style="{StaticResource ProgressBarStyle}" />
+                                                <StackPanel Orientation="Horizontal">
+                                                    <StackPanel.Children>
+                                                        <TextBlock
+                                                            Margin="0,-2,4,0"
+                                                            FontSize="12"
+                                                            VerticalAlignment="Center"
+                                                            AccessibilityView="Raw"
+                                                            Style="{StaticResource IconStyle}"
+                                                            Text="{StaticResource Icons_Accept}" />
+                                                        <TextBlock x:Uid="ChangeGamertagAvailable" FontSize="13" Style="{StaticResource TitleStyle}" />
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <StackPanel.Children>
+                                                        <TextBlock
+                                                            Margin="0,-2,4,0"
+                                                            VerticalAlignment="Center"
+                                                            FontSize="12"
+                                                            AccessibilityView="Raw"
+                                                            Style="{StaticResource IconStyle}"
+                                                            Text="{StaticResource Icons_Info16}" />
+                                                        <TextBlock x:Uid="ChangeGamertagAlreadyTaken" FontSize="13" Style="{StaticResource TitleStyle}" />
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                                <TextBlock x:Uid="ChangeGamertagServiceError" FontSize="13" Style="{StaticResource TitleStyle}" />
+                                            </local:SwitchPanel.Items>
+                                        </local:SwitchPanel>
+                                        <TextBlock x:Uid="ChangeGamertagSuggestionsTitle" Margin="0,10,0,0" Style="{StaticResource TitleStyle}" />
+                                        <local:CommandListView x:Name="SuggestedGamertagsList"
+                                            Margin="-5,8,10,0"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Stretch"
+                                            ItemContainerStyle="{StaticResource ListViewItemStyle}"
+                                            VerticalScrollBarVisibility="Auto">
+                                            <local:CommandListView.Command>
+                                                <Binding Path="SelectSuggestedGamertag" />
+                                            </local:CommandListView.Command>
+                                            <local:CommandListView.ItemsSource>
+                                                <Binding Path="GamertagSuggestions" />
+                                            </local:CommandListView.ItemsSource>
+                                            <local:CommandListView.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <ItemsPanelTemplate.Template>
+                                                        <ItemsWrapGrid HorizontalAlignment="Stretch" MaximumRowsOrColumns="2" ItemWidth="130" Orientation="Horizontal" />
+                                                    </ItemsPanelTemplate.Template>
+                                                </ItemsPanelTemplate>
+                                            </local:CommandListView.ItemsPanel>
+                                            <local:CommandListView.ItemTemplate>
+                                                <DataTemplate>
+                                                    <DataTemplate.Template>
+                                                        <TextBlock
+                                                            Margin="5"
+                                                            FontSize="13"
+                                                            HorizontalAlignment="Left"
+                                                            Style="{StaticResource TitleStyle}"
+                                                            TextTrimming="CharacterEllipsis"
+                                                            TextWrapping="NoWrap">
+                                                            <TextBlock.Text>
+                                                                <Binding />
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                    </DataTemplate.Template>
+                                                </DataTemplate>
+                                            </local:CommandListView.ItemTemplate>
+                                        </local:CommandListView>
+                                        <Button Margin="0" Style="{StaticResource SecondaryButtonStyle}">
+                                            <Button.Command>
+                                                <Binding Path="RefreshSuggestedGamertags" />
+                                            </Button.Command>
+                                            <Button.Content>
+                                                <TextBlock x:Uid="ChangeGamertagSuggestionsRefresh" Style="{StaticResource TitleStyle}" />
+                                            </Button.Content>
+                                        </Button>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <Grid Row="2" Height="74" Background="#00FFFFFF">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="4" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <Button x:Name="ClaimGamertagButton"
+                                            Column="0"
+                                            Margin="20,20,0,20"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            Height="32"
+                                            Background="#30FFFFFF"
+                                            Style="{StaticResource ButtonStyle}">
+                                            <Button.Command>
+                                                <Binding Path="ClaimGamertag" />
+                                            </Button.Command>
+                                            <Button.Content>
+                                                <TextBlock x:Uid="ChangeGamertagClaim" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource TitleStyle}" />
+                                            </Button.Content>
+                                        </Button>
+                                        <Button
+                                            Column="2"
+                                            Margin="0,20,20,20"
+                                            Height="32"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            Background="#30FFFFFF"
+                                            Style="{StaticResource ButtonStyle}">
+                                            <Button.Command>
+                                                <Binding Path="CancelChangeGamertag" />
+                                            </Button.Command>
+                                            <Button.Content>
+                                                <TextBlock x:Uid="Cancel" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource TitleStyle}" />
+                                            </Button.Content>
+                                        </Button>
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </local:SwitchPanel.Items>
+                </local:SwitchPanel>
+            </Grid.Children>
+        </Grid>
+    </local:BaseView.Content>
+</local:BaseView>

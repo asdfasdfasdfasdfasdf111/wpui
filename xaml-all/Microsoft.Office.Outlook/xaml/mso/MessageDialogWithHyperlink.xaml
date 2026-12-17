@@ -1,0 +1,23 @@
+<!--
+	Copyright (c) Microsoft. All rights reserved.
+-->
+
+<UserControl
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:mox="using:MOX"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<UserControl.Resources>
+		<ResourceDictionary Source="/xaml/view/styles/MsoCustomDialogStyles.xaml" />
+	</UserControl.Resources>
+	<StackPanel>
+		<TextBlock Name="tbLiveContent"
+							 Style="{StaticResource BodyTextStyle}"
+							 Text="{Binding BodyText}"
+							 AutomationProperties.Name="{Binding Path=Text, RelativeSource={RelativeSource Self}}"
+							 AutomationProperties.AutomationId="HyperlinkDialogTextContent"
+							 AutomationProperties.LiveSetting="Assertive" />
+		<HyperlinkButton Style="{StaticResource LargeHyperlinkButton}" NavigateUri="{Binding Uri}" Visibility="{Binding LinkLabel, Converter={StaticResource NullToVisibility}}">
+			<TextBlock Style="{StaticResource LargeHyperlinkText}" Text="{Binding LinkLabel}" />
+		</HyperlinkButton>
+	</StackPanel>
+</UserControl>

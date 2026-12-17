@@ -1,0 +1,88 @@
+<uiPages:DownloadsPage
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonUtils="using:MS.Entertainment.Common.Utilities"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:uiPages="using:MS.Entertainment.UI.Pages"
+    xmlns:videoControls="using:MS.Entertainment.Video.Controls"
+    x:Class="MS.Entertainment.Video.VideoDownloadsPage"
+    AutoFire="True">
+    <uiPages:DownloadsPage.Content>
+        <controls:PageChrome AutomationIdentifier="VideoDownloadsPage">
+            <controls:PageChrome.Title>
+                <CustomResource ResourceKey="IDS_DOWNLOADS_TITLE_UC" />
+            </controls:PageChrome.Title>
+            <controls:PageChrome.VisualStateGroups>
+                <VisualStateGroup x:Name="ViewportStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="CompactViewport" />
+                        <VisualState x:Name="NormalViewport">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="NormalViewportPageTitle" TargetProperty="Visibility">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="DownloadsList" TargetProperty="Margin">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="36,0,36,0" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames TargetName="CommandList" TargetProperty="Margin">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0,12,0,32" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </controls:PageChrome.VisualStateGroups>
+            <controls:PageChrome.Content>
+                <Grid x:Name="DownloadListContainer">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <TextBlock x:Name="NormalViewportPageTitle"
+                            AutomationId="VideoDownloadsPage"
+                            Style="{StaticResource NormalPageHeaderTextBlockStyle}"
+                            Foreground="{ThemeResource PrimaryForegroundBrush}"
+                            IsHitTestVisible="False"
+                            Visibility="Collapsed">
+                            <TextBlock.Text>
+                                <CustomResource ResourceKey="IDS_DOWNLOADS_TITLE" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <ContentControl x:Name="EmptyContainer" Style="{StaticResource EmptyContainerStretchStyle}" Row="1" IsTabStop="False" />
+                        <ListView x:Name="DownloadsList"
+                            AutomationId="DownloadList"
+                            Row="1"
+                            Style="{StaticResource HeaderFooterAwareListViewStyle}"
+                            IsItemClickEnabled="False"
+                            ItemContainerStyle="{StaticResource DownloadListViewItemContainerStyle}"
+                            SelectionMode="None">
+                            <ListView.Header>
+                                <ItemsControl x:Name="CommandList" Style="{StaticResource BasicCommandButtonItemsControl}" Margin="12" />
+                            </ListView.Header>
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <DataTemplate.Template>
+                                        <videoControls:DownloadVideoListItemControl />
+                                    </DataTemplate.Template>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid.Children>
+                </Grid>
+            </controls:PageChrome.Content>
+        </controls:PageChrome>
+    </uiPages:DownloadsPage.Content>
+</uiPages:DownloadsPage>

@@ -1,0 +1,53 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="using:Office.UI.Xaml.Core"
+    xmlns:word="using:Office.UI.Xaml.Word"
+    xmlns:o="http://schemas.microsoft.com/office/xaml/2013"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Office.UI.Xaml.Word.ResumeReadCalloutControl">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/xaml/view/styles/MsoSettingsUIStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <core:Flyout x:Name="m_xmFlyout"
+            DismissOnTapOutside="false"
+            DismissOnDeactivation="false"
+            DismissOnEscape="false"
+            SurfaceType="ManualDismiss"
+            FocusOption="NoFocus">
+            <core:Flyout.FlyoutContent>
+                <Border BorderThickness="1">
+                    <Border.Background>
+                        <CustomResource ResourceKey=":mso_brush:2800" />
+                    </Border.Background>
+                    <Border.Child>
+                        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsTapEnabled="True">
+                            <Grid.Children>
+                                <StackPanel Orientation="Vertical" MaxWidth="300">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="m_txblResumeReadHeader" Padding="0" Margin="19,4,19,0" TextWrapping="Wrap">
+                                            <TextBlock.Text>
+                                                <CustomResource ResourceKey=":string:Word.idsResumeReadingCalloutDocumentHeaderWinRT" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                        <TextBlock x:Name="m_txblResumeReadPickup" Padding="0" Margin="19,11,19,0">
+                                            <TextBlock.Text>
+                                                <CustomResource ResourceKey=":string:Word.idsResumeReadingCalloutDocumentPickUpLeftOffWinRT" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                        <TextBlock Margin="19,11,19,15" TextWrapping="Wrap" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                    </Border.Child>
+                </Border>
+            </core:Flyout.FlyoutContent>
+        </core:Flyout>
+    </UserControl.Content>
+</UserControl>

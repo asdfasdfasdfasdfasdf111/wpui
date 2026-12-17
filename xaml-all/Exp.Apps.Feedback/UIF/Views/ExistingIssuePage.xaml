@@ -1,0 +1,755 @@
+<common:PageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FeedbackApp.UIF.Views"
+    xmlns:common="using:FeedbackApp.Common"
+    xmlns:conv="using:FeedbackApp.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sampleData="using:FeedbackApp.UIF.SampleData"
+    x:Class="FeedbackApp.UIF.Views.ExistingIssuePage"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <common:PageBase.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="UIFPhoneStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <conv:LoadingStateToVisibilityConverter x:Key="LoadingStateToVisibilityConverter" />
+            <conv:ReverseEnumToVisibilityConverter x:Key="ReverseEnumToVisibilityConverter" />
+            <conv:LoadingStateToBooleanConverter x:Key="LoadingStateToBooleanConverter" />
+            <conv:EnumToVisibilityConverter x:Key="EnumToVisibilityConverter" />
+            <Style x:Name="ExtraInfoTextStyle" x:Key="ExtraInfoTextStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Foreground" Value="{ThemeResource GrayTextColor}" />
+                <Setter Property="Margin" Value="0,7,0,0" />
+            </Style>
+            <conv:RelativeTimeConverter x:Key="RelativeTimeConverter" />
+            <Style x:Key="ButtonFontStyle" TargetType="HyperlinkButton" BasedOn="{StaticResource TextBlockButtonStyle}">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Foreground" Value="{ThemeResource LinkColor}" />
+                <Setter Property="FontWeight" Value="Bold" />
+            </Style>
+            <ItemsPanelTemplate x:Key="ScreenshotsItemsPanel">
+                <ItemsPanelTemplate.Template>
+                    <WrapGrid Orientation="Horizontal" Margin="5" />
+                </ItemsPanelTemplate.Template>
+            </ItemsPanelTemplate>
+            <DataTemplate x:Key="ScreenshotItemTemplate">
+                <DataTemplate.Template>
+                    <Grid MaxWidth="130" Margin="5">
+                        <Grid.Children>
+                            <Image>
+                                <Image.Source>
+                                    <Binding Mode="OneWay" />
+                                </Image.Source>
+                            </Image>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <DataTemplate x:Key="ReproTraceItemTemplate">
+                <DataTemplate.Template>
+                    <Grid MaxWidth="100" Margin="5">
+                        <Grid.Children>
+                            <Image Height="50" Width="40">
+                                <Image.Source>
+                                    <Binding Mode="OneWay" />
+                                </Image.Source>
+                            </Image>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+        </ResourceDictionary>
+    </common:PageBase.Resources>
+    <common:PageBase.Content>
+        <Grid x:Name="LayoutRoot" Background="{ThemeResource PhoneWhiteBG}">
+            <Grid.Children>
+                <StackPanel x:Name="SharingErrorPanel" ZIndex="2" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <StackPanel.Children>
+                        <Border BorderThickness="1" BorderBrush="#FFC4C4C4" Background="{ThemeResource PhoneWhiteBG}" Padding="15">
+                            <Border.Child>
+                                <StackPanel Margin="0">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_ShareSentenceError"
+                                            TextWrapping="Wrap"
+                                            HorizontalAlignment="Left"
+                                            FontSize="14.667"
+                                            Margin="0,5,0,20"
+                                            Text="Something went wrong with sharing... please try again." />
+                                        <StackPanel Margin="0" Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <StackPanel.Children>
+                                                <Button x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_ShareOkButton" Margin="0" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Ok" />
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Border.Child>
+                        </Border>
+                    </StackPanel.Children>
+                </StackPanel>
+                <StackPanel x:Name="SharingInternalFeedbackPanel" ZIndex="2" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <StackPanel.Children>
+                        <Border BorderThickness="1" BorderBrush="#FFC4C4C4" Background="{ThemeResource PhoneWhiteBG}" Padding="15">
+                            <Border.Child>
+                                <StackPanel Margin="0">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_ShareInternalFeedback"
+                                            TextWrapping="Wrap"
+                                            HorizontalAlignment="Left"
+                                            FontSize="14.667"
+                                            Margin="0,5,0,20"
+                                            Text="Are you sure you want to share internal feedback?" />
+                                        <StackPanel Margin="0" Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <StackPanel.Children>
+                                                <Button x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_YesButton" Margin="0,0,5,0" HorizontalAlignment="Right" VerticalAlignment="Center" Content="Yes" />
+                                                <Button x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_NoButton" Margin="0,0,5,0" HorizontalAlignment="Right" VerticalAlignment="Center" Content="No" />
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Border.Child>
+                        </Border>
+                    </StackPanel.Children>
+                </StackPanel>
+                <Grid>
+                    <Grid.ChildrenTransitions>
+                        <TransitionCollection>
+                            <EntranceThemeTransition />
+                        </TransitionCollection>
+                    </Grid.ChildrenTransitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <StackPanel
+                            Orientation="Vertical"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Margin="0,5,0,0"
+                            Row="0">
+                            <StackPanel.Visibility>
+                                <Binding Path="SubmitState" Converter="{StaticResource LoadingStateToVisibilityConverter}" ConverterParameter="Loading" />
+                            </StackPanel.Visibility>
+                            <StackPanel.Children>
+                                <ProgressBar HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0,2">
+                                    <ProgressBar.IsIndeterminate>
+                                        <Binding Path="SubmitState" Converter="{StaticResource LoadingStateToBooleanConverter}" ConverterParameter="Loading" />
+                                    </ProgressBar.IsIndeterminate>
+                                </ProgressBar>
+                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_SubmitLoadingText" Margin="10,2" HorizontalAlignment="Left" FontSize="14.667" VerticalAlignment="Center" />
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <ScrollViewer Row="1" VerticalScrollMode="Auto" Height="NaN">
+                            <ScrollViewer.Content>
+                                <ContentControl x:Name="ExistingIssueControls" IsEnabled="True" HorizontalAlignment="Stretch" Margin="20,15,20,0">
+                                    <ContentControl.Content>
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" />
+                                            </Grid.RowDefinitions>
+                                            <Grid.Children>
+                                                <StackPanel HorizontalAlignment="Stretch" Width="NaN" Row="0">
+                                                    <StackPanel.Children>
+                                                        <Border BorderThickness="0" BorderBrush="#00FFFFFF" Width="1000" />
+                                                        <StackPanel x:Name="MainFeedbackPanel" Background="{ThemeResource PhoneWhiteBG}">
+                                                            <StackPanel.Children>
+                                                                <RichTextBlock TextWrapping="WrapWholeWords">
+                                                                    <RichTextBlock.Visibility>
+                                                                        <Binding Path="DisplayFeedbackItem.IsProblem" Converter="{StaticResource ReverseBooleanToVisibilityConverter}" />
+                                                                    </RichTextBlock.Visibility>
+                                                                    <RichTextBlock.Blocks>
+                                                                        <Paragraph Foreground="{ThemeResource GrayTextColor}" FontSize="16">
+                                                                            <Paragraph.Inlines>
+                                                                                <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_Suggestion" Foreground="{ThemeResource YellowTextColor}" FontWeight="SemiBold" FontSize="13" />
+                                                                                <Verbatim Value=" " />
+                                                                                <Run>
+                                                                                    <Run.Text>
+                                                                                        <Binding Path="DisplayFeedbackItem.L1L2String" />
+                                                                                    </Run.Text>
+                                                                                </Run>
+                                                                                <Verbatim Value=" " />
+                                                                                <Run Text="-" />
+                                                                                <Verbatim Value=" " />
+                                                                                <Run>
+                                                                                    <Run.Text>
+                                                                                        <Binding Path="FeedbackItem.TimeFirstReported" Converter="{StaticResource RelativeTimeConverter}" />
+                                                                                    </Run.Text>
+                                                                                </Run>
+                                                                            </Paragraph.Inlines>
+                                                                        </Paragraph>
+                                                                    </RichTextBlock.Blocks>
+                                                                </RichTextBlock>
+                                                                <RichTextBlock TextWrapping="WrapWholeWords">
+                                                                    <RichTextBlock.Visibility>
+                                                                        <Binding Path="DisplayFeedbackItem.IsProblem" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                                    </RichTextBlock.Visibility>
+                                                                    <RichTextBlock.Blocks>
+                                                                        <Paragraph Foreground="{ThemeResource GrayTextColor}" FontSize="16">
+                                                                            <Paragraph.Inlines>
+                                                                                <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_Problem" Foreground="{ThemeResource RedTextColor}" FontWeight="SemiBold" FontSize="13" />
+                                                                                <Verbatim Value=" " />
+                                                                                <Run>
+                                                                                    <Run.Text>
+                                                                                        <Binding Path="DisplayFeedbackItem.L1L2String" />
+                                                                                    </Run.Text>
+                                                                                </Run>
+                                                                                <Verbatim Value=" " />
+                                                                                <Run Text="-" />
+                                                                                <Verbatim Value=" " />
+                                                                                <Run>
+                                                                                    <Run.Text>
+                                                                                        <Binding Path="FeedbackItem.TimeFirstReported" Converter="{StaticResource RelativeTimeConverter}" />
+                                                                                    </Run.Text>
+                                                                                </Run>
+                                                                            </Paragraph.Inlines>
+                                                                        </Paragraph>
+                                                                    </RichTextBlock.Blocks>
+                                                                </RichTextBlock>
+                                                                <TextBlock FontSize="18" Margin="0,5,0,0" TextWrapping="Wrap" VerticalAlignment="Top">
+                                                                    <TextBlock.Text>
+                                                                        <Binding Path="DisplayFeedbackItem.OriginalText" />
+                                                                    </TextBlock.Text>
+                                                                </TextBlock>
+                                                            </StackPanel.Children>
+                                                        </StackPanel>
+                                                        <Grid Margin="0,10,0,0">
+                                                            <Grid.Visibility>
+                                                                <Binding Path="DisplayFeedbackItem.CanSubmitFeedback" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                            </Grid.Visibility>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.Children>
+                                                                <StackPanel x:Name="AbusePanel"
+                                                                    Orientation="Horizontal"
+                                                                    HorizontalAlignment="Left"
+                                                                    Column="0"
+                                                                    Margin="0,1,20,0"
+                                                                    Visibility="Collapsed">
+                                                                    <StackPanel.Children>
+                                                                        <StackPanel Margin="0,7,5,0">
+                                                                            <StackPanel.Children>
+                                                                                <common:SegoeFontIcon GlyphName="Flag" GlyphSize="Small" Foreground="{ThemeResource LinkColor}" />
+                                                                            </StackPanel.Children>
+                                                                        </StackPanel>
+                                                                        <HyperlinkButton x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_ReportAbuseButtonContent" CommandParameter="{StaticResource TrueBoolean}" Content="Report abuse" Margin="0,-4,0,0" Style="{StaticResource ButtonFontStyle}">
+                                                                            <HyperlinkButton.Command>
+                                                                                <Binding Path="SubmitFeedbackCommand" />
+                                                                            </HyperlinkButton.Command>
+                                                                        </HyperlinkButton>
+                                                                    </StackPanel.Children>
+                                                                </StackPanel>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                        <StackPanel Orientation="Vertical" Margin="-1,1,0,3">
+                                                            <StackPanel.Visibility>
+                                                                <Binding Path="IsInternalUser" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                            </StackPanel.Visibility>
+                                                            <StackPanel.Children>
+                                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_HasBeenPromoted" FontWeight="SemiBold" Style="{StaticResource ExtraInfoTextStyle}" TextWrapping="WrapWholeWords">
+                                                                    <TextBlock.Visibility>
+                                                                        <Binding Path="DisplayIsFeedbackPromoted" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                                    </TextBlock.Visibility>
+                                                                </TextBlock>
+                                                                <StackPanel>
+                                                                    <StackPanel.Visibility>
+                                                                        <Binding Path="DisplayFeedbackItem.FeedbackItem.IsExternal" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                                    </StackPanel.Visibility>
+                                                                    <StackPanel.Children>
+                                                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_FromExternalInsiderUser" Style="{StaticResource ExtraInfoTextStyle}">
+                                                                            <TextBlock.Visibility>
+                                                                                <Binding Path="DisplayFeedbackItem.FeedbackItem.IsNonInsider" Converter="{StaticResource ReverseBooleanToVisibilityConverter}" />
+                                                                            </TextBlock.Visibility>
+                                                                        </TextBlock>
+                                                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_FromExternalNonInsiderUser" Style="{StaticResource ExtraInfoTextStyle}">
+                                                                            <TextBlock.Visibility>
+                                                                                <Binding Path="DisplayFeedbackItem.FeedbackItem.IsNonInsider" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                                            </TextBlock.Visibility>
+                                                                        </TextBlock>
+                                                                    </StackPanel.Children>
+                                                                </StackPanel>
+                                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_FromInternalUser" Style="{StaticResource ExtraInfoTextStyle}">
+                                                                    <TextBlock.Visibility>
+                                                                        <Binding Path="DisplayFeedbackItem.FeedbackItem.IsExternal" Converter="{StaticResource ReverseBooleanToVisibilityConverter}" />
+                                                                    </TextBlock.Visibility>
+                                                                </TextBlock>
+                                                                <RichTextBlock Margin="0,7,0,0" Foreground="{ThemeResource GrayTextColor}" FontSize="16">
+                                                                    <RichTextBlock.Blocks>
+                                                                        <Paragraph FontFamily="Segoe UI">
+                                                                            <Paragraph.Inlines>
+                                                                                <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_UpvotesReceivedLabel" />
+                                                                                <Verbatim Value=" " />
+                                                                                <Run>
+                                                                                    <Run.Text>
+                                                                                        <Binding Path="DisplayFeedbackItem.FeedbackItem.MinBuild" />
+                                                                                    </Run.Text>
+                                                                                </Run>
+                                                                                <Verbatim Value=" " />
+                                                                                <Run Text="-" />
+                                                                                <Verbatim Value=" " />
+                                                                                <Run>
+                                                                                    <Run.Text>
+                                                                                        <Binding Path="DisplayFeedbackItem.FeedbackItem.MaxBuild" />
+                                                                                    </Run.Text>
+                                                                                </Run>
+                                                                            </Paragraph.Inlines>
+                                                                        </Paragraph>
+                                                                    </RichTextBlock.Blocks>
+                                                                </RichTextBlock>
+                                                                <RichTextBlock Margin="0,7,0,0" Foreground="{ThemeResource GrayTextColor}" FontSize="16">
+                                                                    <RichTextBlock.Blocks>
+                                                                        <Paragraph FontFamily="Segoe UI">
+                                                                            <Paragraph.Inlines>
+                                                                                <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_LastUpvotedLabel" />
+                                                                                <Verbatim Value=" " />
+                                                                                <Run>
+                                                                                    <Run.Text>
+                                                                                        <Binding Path="DisplayFeedbackItem.FeedbackItem.TimeLastUpdated" Converter="{StaticResource RelativeTimeConverter}" />
+                                                                                    </Run.Text>
+                                                                                </Run>
+                                                                            </Paragraph.Inlines>
+                                                                        </Paragraph>
+                                                                    </RichTextBlock.Blocks>
+                                                                </RichTextBlock>
+                                                            </StackPanel.Children>
+                                                        </StackPanel>
+                                                        <TextBlock Margin="0,15,0,0" TextWrapping="WrapWholeWords" FontSize="16" Foreground="{ThemeResource GrayTextColor}">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="FeedbackStatusString" />
+                                                            </TextBlock.Text>
+                                                            <TextBlock.Visibility>
+                                                                <Binding Path="DisplayFeedbackStatusString" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                            </TextBlock.Visibility>
+                                                        </TextBlock>
+                                                        <Grid x:Name="CompletedCurrentBuild" Background="{ThemeResource GrayBG}" Margin="0,10,0,0" Visibility="Collapsed">
+                                                            <Grid.Children>
+                                                                <Border BorderThickness="1" BorderBrush="#FFC4C4C4">
+                                                                    <Border.Child>
+                                                                        <StackPanel Orientation="Vertical" Margin="10">
+                                                                            <StackPanel.Children>
+                                                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PlusOneCandidatesPage_CompletedTag" Text="zCOMPLETED" Style="{StaticResource CompletedLabel}" Margin="0" TextWrapping="WrapWholeWords" />
+                                                                                <RichTextBlock Margin="0,15,0,20">
+                                                                                    <RichTextBlock.Visibility>
+                                                                                        <Binding Path="DisplayFeedbackItem.HasLearnMoreLink" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                                                    </RichTextBlock.Visibility>
+                                                                                    <RichTextBlock.Blocks>
+                                                                                        <Paragraph FontSize="16" FontFamily="Segoe UI">
+                                                                                            <Paragraph.Inlines>
+                                                                                                <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_CompletedCurrentBuild" Text="Sentence here" />
+                                                                                                <Verbatim Value=" " />
+                                                                                                <Hyperlink>
+                                                                                                    <Hyperlink.NavigateUri>
+                                                                                                        <Binding Path="FeedbackItem.FeedbackTalkBackStatusLink" />
+                                                                                                    </Hyperlink.NavigateUri>
+                                                                                                    <Hyperlink.Inlines>
+                                                                                                        <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_LearnMoreLink" Text="Learn more." Foreground="{ThemeResource LinkColor}" />
+                                                                                                    </Hyperlink.Inlines>
+                                                                                                </Hyperlink>
+                                                                                            </Paragraph.Inlines>
+                                                                                        </Paragraph>
+                                                                                    </RichTextBlock.Blocks>
+                                                                                </RichTextBlock>
+                                                                                <RichTextBlock Margin="0,15,0,20">
+                                                                                    <RichTextBlock.Visibility>
+                                                                                        <Binding Path="DisplayFeedbackItem.HasLearnMoreLink" Converter="{StaticResource ReverseBooleanToVisibilityConverter}" />
+                                                                                    </RichTextBlock.Visibility>
+                                                                                    <RichTextBlock.Blocks>
+                                                                                        <Paragraph FontSize="16" FontFamily="Segoe UI">
+                                                                                            <Paragraph.Inlines>
+                                                                                                <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_CompletedCurrentBuild" Text="Sentence here" />
+                                                                                            </Paragraph.Inlines>
+                                                                                        </Paragraph>
+                                                                                    </RichTextBlock.Blocks>
+                                                                                </RichTextBlock>
+                                                                            </StackPanel.Children>
+                                                                        </StackPanel>
+                                                                    </Border.Child>
+                                                                </Border>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                        <Grid x:Name="CompletedOlderBuild" Background="{ThemeResource GrayBG}" Margin="0,10,0,0" Visibility="Collapsed">
+                                                            <Grid.Children>
+                                                                <Border BorderThickness="1" BorderBrush="#FFC4C4C4">
+                                                                    <Border.Child>
+                                                                        <StackPanel Orientation="Vertical" Margin="10">
+                                                                            <StackPanel.Children>
+                                                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PlusOneCandidatesPage_CompletedTag" Text="zCOMPLETED" Style="{StaticResource CompletedLabel}" Margin="0" TextWrapping="WrapWholeWords" />
+                                                                                <RichTextBlock Margin="0,15,0,20">
+                                                                                    <RichTextBlock.Visibility>
+                                                                                        <Binding Path="DisplayFeedbackItem.HasLearnMoreLink" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                                                    </RichTextBlock.Visibility>
+                                                                                    <RichTextBlock.Blocks>
+                                                                                        <Paragraph FontSize="16" FontFamily="Segoe UI">
+                                                                                            <Paragraph.Inlines>
+                                                                                                <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_CompletedOlderBuild" Text="Sentence here" />
+                                                                                                <Verbatim Value=" " />
+                                                                                                <Hyperlink>
+                                                                                                    <Hyperlink.NavigateUri>
+                                                                                                        <Binding Path="FeedbackItem.FeedbackTalkBackStatusLink" />
+                                                                                                    </Hyperlink.NavigateUri>
+                                                                                                    <Hyperlink.Inlines>
+                                                                                                        <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_LearnMoreLink" Text="Learn more." Foreground="{ThemeResource LinkColor}" />
+                                                                                                    </Hyperlink.Inlines>
+                                                                                                </Hyperlink>
+                                                                                            </Paragraph.Inlines>
+                                                                                        </Paragraph>
+                                                                                    </RichTextBlock.Blocks>
+                                                                                </RichTextBlock>
+                                                                                <RichTextBlock Margin="0,15,0,20">
+                                                                                    <RichTextBlock.Visibility>
+                                                                                        <Binding Path="DisplayFeedbackItem.HasLearnMoreLink" Converter="{StaticResource ReverseBooleanToVisibilityConverter}" />
+                                                                                    </RichTextBlock.Visibility>
+                                                                                    <RichTextBlock.Blocks>
+                                                                                        <Paragraph FontSize="16" FontFamily="Segoe UI">
+                                                                                            <Paragraph.Inlines>
+                                                                                                <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_CompletedOlderBuild" Text="Sentence here" />
+                                                                                            </Paragraph.Inlines>
+                                                                                        </Paragraph>
+                                                                                    </RichTextBlock.Blocks>
+                                                                                </RichTextBlock>
+                                                                            </StackPanel.Children>
+                                                                        </StackPanel>
+                                                                    </Border.Child>
+                                                                </Border>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                        <Grid x:Name="Investigating" Background="{ThemeResource GrayBG}" Margin="0,10,0,5">
+                                                            <Grid.Visibility>
+                                                                <Binding Path="DisplayFeedbackItem.TalkBackStatusEnum" Converter="{StaticResource EnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.FeedbackTalkBackStatus.Investigating" />
+                                                            </Grid.Visibility>
+                                                            <Grid.Children>
+                                                                <Border BorderThickness="1" BorderBrush="#FFC4C4C4">
+                                                                    <Border.Child>
+                                                                        <StackPanel Orientation="Vertical" Margin="10">
+                                                                            <StackPanel.Children>
+                                                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PlusOneCandidatesPage_InvestigatingTag" Text="zInvestigating" Style="{StaticResource InvestigatingLabel}" Margin="0" TextWrapping="WrapWholeWords" />
+                                                                                <RichTextBlock Margin="0,15,0,20">
+                                                                                    <RichTextBlock.Visibility>
+                                                                                        <Binding Path="DisplayFeedbackItem.HasLearnMoreLink" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                                                    </RichTextBlock.Visibility>
+                                                                                    <RichTextBlock.Blocks>
+                                                                                        <Paragraph FontSize="16" FontFamily="Segoe UI">
+                                                                                            <Paragraph.Inlines>
+                                                                                                <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_Investigating" Text="Sentence here" />
+                                                                                                <Verbatim Value=" " />
+                                                                                                <Hyperlink>
+                                                                                                    <Hyperlink.NavigateUri>
+                                                                                                        <Binding Path="FeedbackItem.FeedbackTalkBackStatusLink" />
+                                                                                                    </Hyperlink.NavigateUri>
+                                                                                                    <Hyperlink.Inlines>
+                                                                                                        <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_LearnMoreLink" Text="Learn more." Foreground="{ThemeResource LinkColor}" />
+                                                                                                    </Hyperlink.Inlines>
+                                                                                                </Hyperlink>
+                                                                                            </Paragraph.Inlines>
+                                                                                        </Paragraph>
+                                                                                    </RichTextBlock.Blocks>
+                                                                                </RichTextBlock>
+                                                                                <RichTextBlock Margin="0,15,0,20">
+                                                                                    <RichTextBlock.Visibility>
+                                                                                        <Binding Path="DisplayFeedbackItem.HasLearnMoreLink" Converter="{StaticResource ReverseBooleanToVisibilityConverter}" />
+                                                                                    </RichTextBlock.Visibility>
+                                                                                    <RichTextBlock.Blocks>
+                                                                                        <Paragraph FontSize="16" FontFamily="Segoe UI">
+                                                                                            <Paragraph.Inlines>
+                                                                                                <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_Investigating" Text="Sentence here" />
+                                                                                            </Paragraph.Inlines>
+                                                                                        </Paragraph>
+                                                                                    </RichTextBlock.Blocks>
+                                                                                </RichTextBlock>
+                                                                            </StackPanel.Children>
+                                                                        </StackPanel>
+                                                                    </Border.Child>
+                                                                </Border>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                        <Grid x:Name="Received" Background="{ThemeResource GrayBG}" Margin="0,10,0,5">
+                                                            <Grid.Visibility>
+                                                                <Binding Path="DisplayFeedbackItem.TalkBackStatusEnum" Converter="{StaticResource EnumToVisibilityConverter}" ConverterParameter="Microsoft.Windows.Internal.Feedback.FeedbackTalkBackStatus.None" />
+                                                            </Grid.Visibility>
+                                                            <Grid.Children>
+                                                                <Border BorderThickness="1" BorderBrush="#FFC4C4C4">
+                                                                    <Border.Child>
+                                                                        <StackPanel Orientation="Vertical" Margin="10">
+                                                                            <StackPanel.Children>
+                                                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_PlusOneCandidatesPage_ReceivedTag" Text="zInvestigating" Style="{StaticResource ReceivedLabel}" Margin="0" TextWrapping="WrapWholeWords" />
+                                                                                <StackPanel>
+                                                                                    <StackPanel.Visibility>
+                                                                                        <Binding Path="DisplayFeedbackItem.IsAuthor" Converter="{StaticResource ReverseBooleanToVisibilityConverter}" />
+                                                                                    </StackPanel.Visibility>
+                                                                                    <StackPanel.Children>
+                                                                                        <RichTextBlock Margin="0,15,0,20">
+                                                                                            <RichTextBlock.Visibility>
+                                                                                                <Binding Path="DisplayFeedbackItem.HasLearnMoreLink" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                                                            </RichTextBlock.Visibility>
+                                                                                            <RichTextBlock.Blocks>
+                                                                                                <Paragraph FontSize="16" FontFamily="Segoe UI">
+                                                                                                    <Paragraph.Inlines>
+                                                                                                        <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_ReceivedNonAuthor" Text="Sentence here" />
+                                                                                                        <Verbatim Value=" " />
+                                                                                                        <Hyperlink>
+                                                                                                            <Hyperlink.NavigateUri>
+                                                                                                                <Binding Path="FeedbackItem.FeedbackTalkBackStatusLink" />
+                                                                                                            </Hyperlink.NavigateUri>
+                                                                                                            <Hyperlink.Inlines>
+                                                                                                                <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_LearnMoreLink" Text="Learn more." Foreground="{ThemeResource LinkColor}" />
+                                                                                                            </Hyperlink.Inlines>
+                                                                                                        </Hyperlink>
+                                                                                                    </Paragraph.Inlines>
+                                                                                                </Paragraph>
+                                                                                            </RichTextBlock.Blocks>
+                                                                                        </RichTextBlock>
+                                                                                        <RichTextBlock Margin="0,15,0,20">
+                                                                                            <RichTextBlock.Visibility>
+                                                                                                <Binding Path="DisplayFeedbackItem.HasLearnMoreLink" Converter="{StaticResource ReverseBooleanToVisibilityConverter}" />
+                                                                                            </RichTextBlock.Visibility>
+                                                                                            <RichTextBlock.Blocks>
+                                                                                                <Paragraph FontSize="16" FontFamily="Segoe UI">
+                                                                                                    <Paragraph.Inlines>
+                                                                                                        <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_ReceivedNonAuthor" Text="Sentence here" />
+                                                                                                    </Paragraph.Inlines>
+                                                                                                </Paragraph>
+                                                                                            </RichTextBlock.Blocks>
+                                                                                        </RichTextBlock>
+                                                                                    </StackPanel.Children>
+                                                                                </StackPanel>
+                                                                                <StackPanel>
+                                                                                    <StackPanel.Visibility>
+                                                                                        <Binding Path="DisplayFeedbackItem.IsAuthor" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                                                    </StackPanel.Visibility>
+                                                                                    <StackPanel.Children>
+                                                                                        <RichTextBlock Margin="0,15,0,20">
+                                                                                            <RichTextBlock.Visibility>
+                                                                                                <Binding Path="DisplayFeedbackItem.HasLearnMoreLink" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                                                            </RichTextBlock.Visibility>
+                                                                                            <RichTextBlock.Blocks>
+                                                                                                <Paragraph FontSize="16" FontFamily="Segoe UI">
+                                                                                                    <Paragraph.Inlines>
+                                                                                                        <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_ReceivedAuthor" Text="Sentence here" />
+                                                                                                        <Verbatim Value=" " />
+                                                                                                        <Hyperlink>
+                                                                                                            <Hyperlink.NavigateUri>
+                                                                                                                <Binding Path="FeedbackItem.FeedbackTalkBackStatusLink" />
+                                                                                                            </Hyperlink.NavigateUri>
+                                                                                                            <Hyperlink.Inlines>
+                                                                                                                <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_LearnMoreLink" Text="Learn more." Foreground="{ThemeResource LinkColor}" />
+                                                                                                            </Hyperlink.Inlines>
+                                                                                                        </Hyperlink>
+                                                                                                    </Paragraph.Inlines>
+                                                                                                </Paragraph>
+                                                                                            </RichTextBlock.Blocks>
+                                                                                        </RichTextBlock>
+                                                                                        <RichTextBlock Margin="0,15,0,20">
+                                                                                            <RichTextBlock.Visibility>
+                                                                                                <Binding Path="DisplayFeedbackItem.HasLearnMoreLink" Converter="{StaticResource ReverseBooleanToVisibilityConverter}" />
+                                                                                            </RichTextBlock.Visibility>
+                                                                                            <RichTextBlock.Blocks>
+                                                                                                <Paragraph FontSize="16" FontFamily="Segoe UI">
+                                                                                                    <Paragraph.Inlines>
+                                                                                                        <Run x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_ReceivedAuthor" Text="Sentence here" />
+                                                                                                    </Paragraph.Inlines>
+                                                                                                </Paragraph>
+                                                                                            </RichTextBlock.Blocks>
+                                                                                        </RichTextBlock>
+                                                                                    </StackPanel.Children>
+                                                                                </StackPanel>
+                                                                            </StackPanel.Children>
+                                                                        </StackPanel>
+                                                                    </Border.Child>
+                                                                </Border>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                        <Grid x:Name="FakeTextBox" Background="{ThemeResource GrayBG}" Visibility="Collapsed" Margin="0,10,0,0">
+                                                            <Grid.Children>
+                                                                <Border BorderThickness="1" BorderBrush="#FFC4C4C4" HorizontalAlignment="Stretch">
+                                                                    <Border.Child>
+                                                                        <Grid Height="NaN">
+                                                                            <Grid.Children>
+                                                                                <TextBox x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_AddMoreInfoMobile" Margin="20" HorizontalAlignment="Stretch" />
+                                                                            </Grid.Children>
+                                                                        </Grid>
+                                                                    </Border.Child>
+                                                                </Border>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                                <Grid x:Name="AddDetailsGrid"
+                                                    Background="{ThemeResource GrayBG}"
+                                                    Margin="-20,15,-20,0"
+                                                    Visibility="Collapsed"
+                                                    VerticalAlignment="Stretch"
+                                                    Row="1">
+                                                    <Grid.Children>
+                                                        <Border BorderThickness="0,1" BorderBrush="#FFC4C4C4">
+                                                            <Border.Child>
+                                                                <StackPanel Margin="20,10,20,20">
+                                                                    <StackPanel.Children>
+                                                                        <TextBlock x:Name="pageTitle" x:Uid="/FeedbackApp.Resources/UIF_ExistingFeedback_Title" Style="{ThemeResource PageTitle}" Text="Add feedback details" TextWrapping="WrapWholeWords" TextTrimming="None" />
+                                                                        <TextBox x:Name="RealTextBox" x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_TextBox"
+                                                                            TextWrapping="Wrap"
+                                                                            VerticalAlignment="Stretch"
+                                                                            ColumnSpan="2"
+                                                                            Margin="0,15,0,5"
+                                                                            AcceptsReturn="True"
+                                                                            FontFamily="Global User Interface"
+                                                                            PlaceholderText="Add more info?"
+                                                                            MaxHeight="100"
+                                                                            HorizontalAlignment="Stretch">
+                                                                            <TextBox.Text>
+                                                                                <Binding Path="Description" UpdateSourceTrigger="PropertyChanged" Mode="TwoWay" />
+                                                                            </TextBox.Text>
+                                                                        </TextBox>
+                                                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_NewIssuePage_FeedbackIsPublic"
+                                                                            TextWrapping="Wrap"
+                                                                            HorizontalAlignment="Right"
+                                                                            TextAlignment="Right"
+                                                                            Text="Note your comments are public"
+                                                                            Style="{StaticResource ExtraInfoTextStyle}"
+                                                                            Margin="0" />
+                                                                        <StackPanel Orientation="Vertical">
+                                                                            <StackPanel.Visibility>
+                                                                                <Binding Path="IsInternalUser" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                                            </StackPanel.Visibility>
+                                                                            <StackPanel.Children>
+                                                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_InternalOnly" Text="Internal Only" Margin="0,15,0,0" HorizontalAlignment="Left" Style="{StaticResource PhoneFeedbackSubTitle}" />
+                                                                                <CheckBox>
+                                                                                    <CheckBox.IsChecked>
+                                                                                        <Binding Path="IsBug" Mode="TwoWay" />
+                                                                                    </CheckBox.IsChecked>
+                                                                                    <CheckBox.IsEnabled>
+                                                                                        <Binding Path="ShouldAllowFeedbackPromotion" />
+                                                                                    </CheckBox.IsEnabled>
+                                                                                    <CheckBox.Content>
+                                                                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_CheckBox_FeedbackIsBugPhone" Text="This is important. Make it a bug immediately." TextWrapping="Wrap" Foreground="{ThemeResource BlackTextColor}" />
+                                                                                    </CheckBox.Content>
+                                                                                </CheckBox>
+                                                                                <CheckBox>
+                                                                                    <CheckBox.IsChecked>
+                                                                                        <Binding Path="IsLocIssue" Mode="TwoWay" />
+                                                                                    </CheckBox.IsChecked>
+                                                                                    <CheckBox.Content>
+                                                                                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_CheckBox_FeedbackIsLocIssuePhone" Text="This is a text/localization issue" TextWrapping="Wrap" Foreground="{ThemeResource BlackTextColor}" />
+                                                                                    </CheckBox.Content>
+                                                                                </CheckBox>
+                                                                            </StackPanel.Children>
+                                                                        </StackPanel>
+                                                                        <ListView x:Name="ScreenshotsListView" ItemTemplate="{StaticResource ScreenshotItemTemplate}" ItemsPanel="{StaticResource ScreenshotsItemsPanel}" SelectionMode="Multiple" Margin="0,8">
+                                                                            <ListView.ItemsSource>
+                                                                                <Binding Path="Screenshots" Mode="TwoWay" />
+                                                                            </ListView.ItemsSource>
+                                                                        </ListView>
+                                                                        <StackPanel x:Name="ReproStackPanel" Margin="0" Orientation="Vertical">
+                                                                            <StackPanel.Visibility>
+                                                                                <Binding Path="IsReproProblem" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                                            </StackPanel.Visibility>
+                                                                            <StackPanel.Children>
+                                                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_ReproProblemTextBoxLabel"
+                                                                                    TextWrapping="Wrap"
+                                                                                    HorizontalAlignment="Left"
+                                                                                    FontSize="18"
+                                                                                    Margin="0,5,0,10"
+                                                                                    Text="Reproduce the Problem" />
+                                                                                <Button x:Name="ReproButton" x:Uid="/FeedbackApp.Resources/UIF_ReproStartButton" HorizontalAlignment="Left" VerticalAlignment="Center" Content="Reproduce">
+                                                                                    <Button.Command>
+                                                                                        <Binding Path="LaunchReproUICommand" />
+                                                                                    </Button.Command>
+                                                                                </Button>
+                                                                            </StackPanel.Children>
+                                                                        </StackPanel>
+                                                                        <StackPanel Margin="0" Orientation="Horizontal">
+                                                                            <StackPanel.Visibility>
+                                                                                <Binding Path="IsTraceFileCollected" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                                            </StackPanel.Visibility>
+                                                                            <StackPanel.Children>
+                                                                                <ListView x:Name="ReproTraceListView" ItemTemplate="{StaticResource ReproTraceItemTemplate}" ItemsPanel="{StaticResource ScreenshotsItemsPanel}" Margin="0" SelectionMode="Multiple">
+                                                                                    <ListView.ItemsSource>
+                                                                                        <Binding Path="ReproTrace" Mode="TwoWay" />
+                                                                                    </ListView.ItemsSource>
+                                                                                </ListView>
+                                                                            </StackPanel.Children>
+                                                                        </StackPanel>
+                                                                    </StackPanel.Children>
+                                                                </StackPanel>
+                                                            </Border.Child>
+                                                        </Border>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ContentControl.Content>
+                                </ContentControl>
+                            </ScrollViewer.Content>
+                        </ScrollViewer>
+                        <CommandBar Row="2">
+                            <CommandBar.PrimaryCommands>
+                                <AppBarButton x:Name="sendButton" x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_PlusOneButton" Icon="Send" Label="Send" CommandParameter="{StaticResource FalseBoolean}">
+                                    <AppBarButton.Command>
+                                        <Binding Path="SubmitFeedbackCommand" />
+                                    </AppBarButton.Command>
+                                </AppBarButton>
+                                <AppBarButton x:Name="screenshotButton" x:Uid="/FeedbackApp.Resources/UIF_ScreenshotAppBarButton" Icon="Camera" Label="Screenshot">
+                                    <AppBarButton.Command>
+                                        <Binding Path="LaunchScreenshotUICommand" />
+                                    </AppBarButton.Command>
+                                </AppBarButton>
+                                <AppBarButton x:Name="DeleteButton" x:Uid="/FeedbackApp.Resources/UIF_Shared_Delete" Icon="Delete" Label="Delete" Visibility="Collapsed" />
+                            </CommandBar.PrimaryCommands>
+                            <CommandBar.SecondaryCommands>
+                                <AppBarButton x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_ShareLabel" Label="Share">
+                                    <AppBarButton.Visibility>
+                                        <Binding Path="DisplaySharingInternalPrompt" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                    </AppBarButton.Visibility>
+                                </AppBarButton>
+                                <AppBarButton x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_ShareLabel" Label="Share">
+                                    <AppBarButton.Visibility>
+                                        <Binding Path="DisplaySharingInternalPrompt" Converter="{StaticResource ReverseBooleanToVisibilityConverter}" />
+                                    </AppBarButton.Visibility>
+                                </AppBarButton>
+                                <AppBarButton x:Uid="/FeedbackApp.Resources/UIF_ExistingIssuePage_CopyLabel" Label="Copy link to clipboard" />
+                            </CommandBar.SecondaryCommands>
+                        </CommandBar>
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <StackPanel.Visibility>
+                                <Binding Path="IsInRepro" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                            </StackPanel.Visibility>
+                            <StackPanel.Children>
+                                <Border BorderThickness="1" BorderBrush="#FFC4C4C4" Background="{ThemeResource PhoneWhiteBG}">
+                                    <Border.Child>
+                                        <StackPanel Margin="0">
+                                            <StackPanel.Children>
+                                                <TextBlock x:Uid="/FeedbackApp.Resources/UIF_Shared_ReproStopTextBoxLabel"
+                                                    HorizontalAlignment="Left"
+                                                    FontSize="18"
+                                                    Margin="5,5,5,10"
+                                                    Text="Reproduce the Problem"
+                                                    TextWrapping="WrapWholeWords" />
+                                                <StackPanel Margin="0,0,0,5" Orientation="Horizontal" HorizontalAlignment="Right">
+                                                    <StackPanel.Children>
+                                                        <Button x:Name="DoneReproButton" x:Uid="/FeedbackApp.Resources/UIF_ReproStopButton" Margin="10,0,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" Content="DoneReproduce">
+                                                            <Button.Command>
+                                                                <Binding Path="LaunchReproUICommand" />
+                                                            </Button.Command>
+                                                        </Button>
+                                                        <Button x:Name="CancelReproButton" x:Uid="/FeedbackApp.Resources/UIF_ReproCancelButton" Margin="10,0" HorizontalAlignment="Right" VerticalAlignment="Center" Content="CancelReproduce">
+                                                            <Button.Command>
+                                                                <Binding Path="LaunchCancelReproCommand" />
+                                                            </Button.Command>
+                                                        </Button>
+                                                    </StackPanel.Children>
+                                                </StackPanel>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </Border.Child>
+                                </Border>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </common:PageBase.Content>
+</common:PageBase>

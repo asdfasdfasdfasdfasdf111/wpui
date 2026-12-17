@@ -1,0 +1,33 @@
+<UserControl x:Name="DiagnosticsUserControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.Framework.DiagnosticsDialog">
+    <UserControl.Content>
+        <StackPanel>
+            <StackPanel.VisualStateGroups>
+                <VisualStateGroup>
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="ProgressHidden">
+                            <VisualState.Setters>
+                                <Setter Target="SavingDatabaseProgress.IsActive" Value="false" />
+                                <Setter Target="SavingDatabaseProgress.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="ProgressVisible">
+                            <VisualState.Setters>
+                                <Setter Target="SavingDatabaseProgress.IsActive" Value="true" />
+                                <Setter Target="SavingDatabaseProgress.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </StackPanel.VisualStateGroups>
+            <StackPanel.Children>
+                <TextBlock x:Name="MessageTextBlock" Style="{StaticResource BiDiBodyTextBlockStyle}" Foreground="{ThemeResource PrimaryForegroundBrush}" Margin="20" TextWrapping="Wrap" />
+                <ProgressRing x:Name="SavingDatabaseProgress" Height="60" Width="60" Margin="20" Foreground="{ThemeResource PrimaryForegroundBrush}" />
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,137 @@
+<UserControl x:Name="VideoSettingsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.Video.Controls.VideoSettingsControl"
+    Margin="12">
+    <UserControl.Content>
+        <StackPanel>
+            <StackPanel.VisualStateGroups>
+                <VisualStateGroup x:Name="SignInStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="SignedIn">
+                            <VisualState.Setters>
+                                <Setter Target="DeregisterDeviceLink.Visibility" Value="Visible" />
+                                <Setter Target="RestorePurchaseHistoryLink.Visibility" Value="Visible" />
+                                <Setter Target="DeviceGroupHelpLink.Visibility" Value="Visible" />
+                                <Setter Target="ViewRegisteredDevicesLink.Visibility" Value="Visible" />
+                                <Setter Target="DownloadQualityPanel.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="SignedOut">
+                            <VisualState.Setters>
+                                <Setter Target="DeregisterDeviceLink.Visibility" Value="Collapsed" />
+                                <Setter Target="RestorePurchaseHistoryLink.Visibility" Value="Collapsed" />
+                                <Setter Target="DeviceGroupHelpLink.Visibility" Value="Collapsed" />
+                                <Setter Target="ViewRegisteredDevicesLink.Visibility" Value="Collapsed" />
+                                <Setter Target="DownloadQualityPanel.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="NetworkStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Online">
+                            <VisualState.Setters>
+                                <Setter Target="DeregisterDeviceLink.IsEnabled" Value="True" />
+                                <Setter Target="RestorePurchaseHistoryLink.IsEnabled" Value="True" />
+                                <Setter Target="ViewRegisteredDevicesLink.IsEnabled" Value="True" />
+                                <Setter Target="DeviceGroupHelpLink.IsEnabled" Value="True" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Offline">
+                            <VisualState.Setters>
+                                <Setter Target="DeregisterDeviceLink.IsEnabled" Value="False" />
+                                <Setter Target="RestorePurchaseHistoryLink.IsEnabled" Value="False" />
+                                <Setter Target="ViewRegisteredDevicesLink.IsEnabled" Value="False" />
+                                <Setter Target="DeviceGroupHelpLink.IsEnabled" Value="False" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </StackPanel.VisualStateGroups>
+            <StackPanel.Children>
+                <StackPanel x:Name="DownloadQualityPanel">
+                    <StackPanel.Children>
+                        <TextBlock Style="{StaticResource ContentHeaderTextBlockStyle}" Margin="0,0,0,12">
+                            <TextBlock.Text>
+                                <CustomResource ResourceKey="IDS_VIDEO_TH_SETTINGS_DOWNLOAD_HEADING" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                        <RadioButton x:Name="RadioButtonHD">
+                            <RadioButton.Content>
+                                <CustomResource ResourceKey="IDS_VIDEO_TH_SETTINGS_DOWNLOAD_QUALITY_HD" />
+                            </RadioButton.Content>
+                        </RadioButton>
+                        <RadioButton x:Name="RadioButtonSD">
+                            <RadioButton.Content>
+                                <CustomResource ResourceKey="IDS_VIDEO_TH_SETTINGS_DOWNLOAD_QUALITY_SD" />
+                            </RadioButton.Content>
+                        </RadioButton>
+                        <RadioButton x:Name="RadioButtonAskEveryTime" Margin="0,0,0,26">
+                            <RadioButton.Content>
+                                <CustomResource ResourceKey="IDS_VIDEO_TH_SETTINGS_DOWNLOAD_QUALITY_ASK_EVERYTIME" />
+                            </RadioButton.Content>
+                        </RadioButton>
+                    </StackPanel.Children>
+                </StackPanel>
+                <TextBlock x:Name="DeviceGroupsHeading" Style="{StaticResource ContentHeaderTextBlockStyle}" Margin="0,0,0,12">
+                    <TextBlock.Text>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_DEVICEDOMAIN_SETTINGS_HEADER" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <HyperlinkButton x:Name="ViewRegisteredDevicesLink" AutomationId="ViewRegisteredDevicesLink">
+                    <HyperlinkButton.Content>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_DEVICEDOMAIN_REGISTEREDDEVICES_LINK" />
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+                <HyperlinkButton x:Name="DeregisterDeviceLink" AutomationId="DeregisterDeviceLink">
+                    <HyperlinkButton.Command>
+                        <Binding Path="DeregisterDeviceCommand" />
+                    </HyperlinkButton.Command>
+                    <HyperlinkButton.Content>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_DEVICEDOMAIN_UNREGISTERDEVICE_LINK" />
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+                <HyperlinkButton x:Name="DeviceGroupHelpLink" AutomationId="DeviceGroupHelpLink" Margin="0,0,0,26">
+                    <HyperlinkButton.Command>
+                        <Binding Path="DeviceGroupHelpCommand" />
+                    </HyperlinkButton.Command>
+                    <HyperlinkButton.Content>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_DEVICEDOMAIN_HELP_LINK" />
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+                <TextBlock x:Name="YourVideosHeading" Style="{StaticResource ContentHeaderTextBlockStyle}" Margin="0,0,0,12">
+                    <TextBlock.Text>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_SETTINGS_YOUR_VIDEOS_HEADING" />
+                    </TextBlock.Text>
+                </TextBlock>
+                <HyperlinkButton x:Name="RestorePurchaseHistoryLink" AutomationId="RestorePurchaseHistoryLink">
+                    <HyperlinkButton.Command>
+                        <Binding />
+                    </HyperlinkButton.Command>
+                    <HyperlinkButton.Content>
+                        <Binding Path="Label" />
+                    </HyperlinkButton.Content>
+                    <HyperlinkButton.DataContext>
+                        <Binding Path="RestorePurchaseHistoryCommand" />
+                    </HyperlinkButton.DataContext>
+                </HyperlinkButton>
+                <HyperlinkButton x:Name="AddMyDisneyPurchasesLink" AutomationId="AddMyDisneyPurchasesLink" Visibility="Collapsed">
+                    <HyperlinkButton.Content>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_SETTINGS_DMA_ADD_PURCHASES" />
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+                <HyperlinkButton x:Name="ManageFoldersLink" AutomationId="manageLibraryFolder" Visibility="Collapsed">
+                    <HyperlinkButton.Command>
+                        <Binding Path="ManageFoldersCommand" />
+                    </HyperlinkButton.Command>
+                    <HyperlinkButton.Content>
+                        <CustomResource ResourceKey="IDS_VIDEO_TH_MANAGE_FOLDERS_LINK" />
+                    </HyperlinkButton.Content>
+                </HyperlinkButton>
+            </StackPanel.Children>
+        </StackPanel>
+    </UserControl.Content>
+</UserControl>

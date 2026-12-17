@@ -1,0 +1,109 @@
+<local:BaseView
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XboxIdp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="XboxIdp.SpopVetoView">
+    <local:BaseView.Content>
+        <Grid>
+            <Grid.Background>
+                <Binding Source="{StaticResource ThemedErrorBackgroundColorBrush}" Converter="{StaticResource ThemeBrushConverter}" />
+            </Grid.Background>
+            <Grid.Children>
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <TextBlock x:Uid="SpopVetoHeading"
+                            Row="0"
+                            Column="0"
+                            ColumnSpan="2"
+                            Margin="0,0,0,30"
+                            Style="{StaticResource HeaderStyle}"
+                            TextWrapping="WrapWholeWords" />
+                        <Button
+                            Row="1"
+                            Column="0"
+                            ColumnSpan="2"
+                            Margin="0,0,0,15"
+                            Style="{StaticResource ChromelessButton}">
+                            <Button.Name>
+                                <Binding Path="LocalPlayAccessibilityName" />
+                            </Button.Name>
+                            <Button.Command>
+                                <Binding Path="PlayLocalCommand" />
+                            </Button.Command>
+                            <Button.IsEnabled>
+                                <Binding Path="IsNotBusy" />
+                            </Button.IsEnabled>
+                            <Button.Content>
+                                <StackPanel Orientation="Vertical">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Uid="SpopVetoOption1Header" Style="{StaticResource TitleStyle}" TextWrapping="WrapWholeWords" />
+                                        <TextBlock x:Uid="SpopVetoOption1SubHeader" FontSize="12" Style="{StaticResource SubTitleStyle}" TextWrapping="WrapWholeWords" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Button.Content>
+                        </Button>
+                        <Button
+                            Row="2"
+                            Column="0"
+                            ColumnSpan="2"
+                            VerticalAlignment="Top"
+                            Style="{StaticResource ChromelessButton}">
+                            <Button.Command>
+                                <Binding Path="ChangeAccountCommand" />
+                            </Button.Command>
+                            <Button.IsEnabled>
+                                <Binding Path="IsNotBusy" />
+                            </Button.IsEnabled>
+                            <Button.Content>
+                                <TextBlock x:Uid="SpopVetoOption2Header" Style="{StaticResource TitleStyle}" TextWrapping="WrapWholeWords" />
+                            </Button.Content>
+                        </Button>
+                        <ProgressBar
+                            Row="3"
+                            ColumnSpan="2"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Foreground="#FFFFFFFF"
+                            IsIndeterminate="True">
+                            <ProgressBar.IsEnabled>
+                                <Binding Path="IsBusy" />
+                            </ProgressBar.IsEnabled>
+                            <ProgressBar.Visibility>
+                                <Binding Path="IsBusy" Converter="{StaticResource VisibilityConverter}" />
+                            </ProgressBar.Visibility>
+                        </ProgressBar>
+                        <Button x:Name="CancelButton"
+                            Row="4"
+                            Column="1"
+                            Height="36"
+                            Margin="0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Background="#30FFFFFF"
+                            Style="{StaticResource ButtonStyle}">
+                            <Button.Command>
+                                <Binding Path="CancelCommand" />
+                            </Button.Command>
+                            <Button.Content>
+                                <TextBlock x:Uid="VetoCancel" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="Segoe UI" Style="{StaticResource TitleStyle}" />
+                            </Button.Content>
+                        </Button>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </local:BaseView.Content>
+</local:BaseView>

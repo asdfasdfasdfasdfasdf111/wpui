@@ -1,0 +1,38 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Converters="using:Microsoft.Apps.SkypeApp.Converters"
+    xmlns:Skype="using:Skype"
+    xmlns:SkypeViewModel="using:SkypeViewModel"
+    >
+
+    <Skype:CallState x:Key="Unknown" >UNKNOWN</Skype:CallState>
+    <Skype:CallState x:Key="Failed" >ERROR_IN_LIVE</Skype:CallState>
+    <Skype:CallState x:Key="Finished" >INACTIVE</Skype:CallState>
+    <Skype:CallState x:Key="InProgress" >LIVE</Skype:CallState>
+    <Skype:CallState x:Key="Initializing" >PRE_LIVE</Skype:CallState>
+    <Skype:CallState x:Key="OnHoldLocal">LIVE_HOLD_LOCAL</Skype:CallState>
+    <Skype:CallState x:Key="OnHoldRemote">LIVE_HOLD_REMOTE</Skype:CallState>
+    <Skype:CallState x:Key="RingingIn" >INCOMING_CALL</Skype:CallState>
+    <Skype:CallState x:Key="RingingOut" >PRE_LIVE</Skype:CallState>
+
+    <Converters:KeyValueConverter x:Key="CallStateToText">
+        <Converters:KeyValuePair x:Uid="CallState_Ended" Key="{StaticResource Finished}" />
+        <Converters:KeyValuePair x:Uid="CallState_Failed" Key="{StaticResource Failed}" />
+        <Converters:KeyValuePair x:Uid="CallState_InProgress" Key="{StaticResource InProgress}" />
+        <Converters:KeyValuePair x:Uid="CallState_Initializing" Key="{StaticResource Unknown}" />
+        <Converters:KeyValuePair x:Uid="CallState_Initializing" Key="{StaticResource Initializing}" />
+        <Converters:KeyValuePair x:Uid="CallState_OnHoldLocal" Key="{StaticResource OnHoldLocal}" />
+        <Converters:KeyValuePair x:Uid="CallState_OnHoldRemote" Key="{StaticResource OnHoldRemote}" />
+        <Converters:KeyValuePair x:Uid="CallState_Ringing" Key="{StaticResource RingingIn}" />
+        <Converters:KeyValuePair x:Uid="CallState_RingingOut" Key="{StaticResource RingingOut}" />
+    </Converters:KeyValueConverter>
+
+    <!-- Call view states -->
+    <SkypeViewModel:CallViewState x:Key="CallViewBasic">Basic</SkypeViewModel:CallViewState>
+    <SkypeViewModel:CallViewState x:Key="CallViewInProgress">InProgress</SkypeViewModel:CallViewState>
+    <SkypeViewModel:CallViewState x:Key="CallViewUpgrade">Upgrade</SkypeViewModel:CallViewState>
+    <SkypeViewModel:CallViewState x:Key="CallViewUpgradeConfirmation">UpgradeConfirmation</SkypeViewModel:CallViewState>
+    <SkypeViewModel:CallViewState x:Key="CallViewFeedback">QualityFeedback</SkypeViewModel:CallViewState>
+</ResourceDictionary>
+

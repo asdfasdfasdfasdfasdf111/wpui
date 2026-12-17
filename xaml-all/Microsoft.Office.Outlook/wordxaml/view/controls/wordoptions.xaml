@@ -1,0 +1,24 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="using:Office.UI.Xaml.Core"
+    xmlns:word="using:Office.UI.Xaml.Word"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:o="http://schemas.microsoft.com/office/xaml/2013"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Office.UI.Xaml.Word.WordOptions">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/xaml/view/styles/MsoSettingsUIStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <core:Panel>
+            <core:Panel.Layout>
+                <core:StackLayout Orientation="Vertical" />
+            </core:Panel.Layout>
+        </core:Panel>
+    </UserControl.Content>
+</UserControl>

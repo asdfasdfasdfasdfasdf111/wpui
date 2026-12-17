@@ -1,0 +1,147 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="Microsoft.ContactSupport.Views.RemoteAssistanceTestPage">
+    <Page.DataContext>
+        <Binding Source="{StaticResource Locator}" Path="RemoteAssistanceTestPage" />
+    </Page.DataContext>
+    <Page.Style>
+        <Binding Source="{StaticResource PageStyle}" />
+    </Page.Style>
+    <Page.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <ScrollViewer Style="{StaticResource ScrollViewerStyle}" Background="#FFFFFFFF">
+                    <ScrollViewer.Content>
+                        <StackPanel>
+                            <StackPanel.Children>
+                                <TextBlock Text="Remote Assistance Text Page" Style="{StaticResource TitleTextStyle}" />
+                                <StackPanel Style="{StaticResource ControlButtonStackPanelStyle}">
+                                    <StackPanel.Children>
+                                        <Button Style="{StaticResource ControlButtonStyle}">
+                                            <Button.Content>
+                                                <Binding Path="StartStopButtonContent" />
+                                            </Button.Content>
+                                            <Button.Command>
+                                                <Binding Path="StartStopSharingCommand" />
+                                            </Button.Command>
+                                        </Button>
+                                        <Button Style="{StaticResource ControlButtonStyle}">
+                                            <Button.Content>
+                                                <Binding Path="PauseResumeButtonContent" />
+                                            </Button.Content>
+                                            <Button.Command>
+                                                <Binding Path="PauseResumeSharingCommand" />
+                                            </Button.Command>
+                                            <Button.IsEnabled>
+                                                <Binding Path="SharingStarted" />
+                                            </Button.IsEnabled>
+                                        </Button>
+                                        <TextBlock Text="Mode:" Style="{StaticResource TestPageTextBlockStyle}" />
+                                        <ComboBox Style="{StaticResource ComboBoxStyle}">
+                                            <ComboBox.ItemsSource>
+                                                <Binding Path="SharingModes" />
+                                            </ComboBox.ItemsSource>
+                                            <ComboBox.SelectedItem>
+                                                <Binding Path="CurrentMode" Mode="OneTime" />
+                                            </ComboBox.SelectedItem>
+                                            <ComboBox.IsEnabled>
+                                                <Binding Path="SharingStarted" />
+                                            </ComboBox.IsEnabled>
+                                        </ComboBox>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <TextBlock Text="Relay Guid:" Style="{StaticResource TestPageTextBlockStyle}" />
+                                <TextBox Style="{StaticResource TestPageEditTextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding Path="RelayGuid" UpdateSourceTrigger="PropertyChanged" Mode="TwoWay" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBlock Text="Relay Host URI:" Style="{StaticResource TestPageTextBlockStyle}" />
+                                <TextBox Style="{StaticResource TestPageEditTextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding Path="RelayHost" UpdateSourceTrigger="PropertyChanged" Mode="TwoWay" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBlock Text="Connection string:" Style="{StaticResource TestPageTextBlockStyle}" />
+                                <TextBox Style="{StaticResource TestPageTextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding Path="ConnectionString" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBlock Text="Group:" Style="{StaticResource TestPageTextBlockStyle}" />
+                                <TextBox Style="{StaticResource TestPageTextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding Path="Group" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBlock Text="Password:" Style="{StaticResource TestPageTextBlockStyle}" />
+                                <TextBox Style="{StaticResource TestPageTextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding Path="Password" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBlock Text="Debug:" Style="{StaticResource TestPageTextBlockStyle}" />
+                                <TextBox Style="{StaticResource TestPageTextBoxStyle}">
+                                    <TextBox.Text>
+                                        <Binding Path="DebugInfo" />
+                                    </TextBox.Text>
+                                </TextBox>
+                                <TextBlock Text="Brush Size:" Style="{StaticResource TestPageTextBlockStyle}" />
+                                <Slider Minimum="1" Maximum="64" Style="{StaticResource TestPageSliderStyle}">
+                                    <Slider.Value>
+                                        <Binding Path="BrushSize" Mode="TwoWay" />
+                                    </Slider.Value>
+                                </Slider>
+                                <TextBlock Text="Brush Color:" Style="{StaticResource TestPageTextBlockStyle}" />
+                                <ComboBox Style="{StaticResource ComboBoxStyle}">
+                                    <ComboBox.ItemsSource>
+                                        <Binding Path="BrushColorList" />
+                                    </ComboBox.ItemsSource>
+                                    <ComboBox.SelectedItem>
+                                        <Binding Path="BrushColor" Mode="TwoWay" />
+                                    </ComboBox.SelectedItem>
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <DataTemplate.Template>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.Children>
+                                                        <Rectangle Style="{StaticResource TestPageColorPreviewRectStyle}">
+                                                            <Rectangle.Fill>
+                                                                <Binding Path="Name" />
+                                                            </Rectangle.Fill>
+                                                        </Rectangle>
+                                                        <TextBlock Column="1" Style="{StaticResource TestPageColorPreviewTextStyle}">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="Name" />
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </DataTemplate.Template>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                                <Button Content="Clear Annotations" Style="{StaticResource ControlButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="ClearScreenCommand" />
+                                    </Button.Command>
+                                </Button>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </ScrollViewer.Content>
+                </ScrollViewer>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

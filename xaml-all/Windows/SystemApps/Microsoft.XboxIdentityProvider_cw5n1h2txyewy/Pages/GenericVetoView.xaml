@@ -1,0 +1,24 @@
+<local:BaseView
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XboxIdp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="XboxIdp.GenericVetoView">
+    <local:BaseView.Content>
+        <local:GenericVeto x:Name="GenericVetoControl">
+            <local:GenericVeto.AcceptCommand>
+                <Binding Path="AcceptCommand" />
+            </local:GenericVeto.AcceptCommand>
+            <local:GenericVeto.CancelCommand>
+                <Binding Path="CancelCommand" />
+            </local:GenericVeto.CancelCommand>
+            <local:GenericVeto.ForceOffline>
+                <Binding Path="ForceOffline" />
+            </local:GenericVeto.ForceOffline>
+            <local:GenericVeto.Veto>
+                <Binding Path="Veto" />
+            </local:GenericVeto.Veto>
+        </local:GenericVeto>
+    </local:BaseView.Content>
+</local:BaseView>

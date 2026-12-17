@@ -1,0 +1,84 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:musicControls="using:MS.Entertainment.Music.Controls">
+    <Style TargetType="musicControls:PlaylistListItemControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="musicControls:PlaylistListItemControl">
+                    <ControlTemplate.Template>
+                        <RelativePanel x:Name="RootContainer" Background="#00FFFFFF">
+                            <RelativePanel.VisualStateGroups>
+                                <VisualStateGroup x:Name="ViewportStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="CompactViewport" />
+                                        <VisualState x:Name="NormalViewport">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootContainer.Width" Value="140" />
+                                                <Setter Target="ImageControl.Width" Value="140" />
+                                                <Setter Target="ImageControl.Height" Value="140" />
+                                                <Setter Target="Title.Style" Value="{StaticResource BiDiBodyTextBlockStyle}" />
+                                                <Setter Target="TrackCount.Style" Value="{StaticResource BiDiCaptionAltTextBlockStyle}" />
+                                                <Setter Target="TextContainerPlaceholder.Visibility" Value="Visible" />
+                                                <Setter Target="TextContainer.(RelativePanel.RightOf)" Value="" />
+                                                <Setter Target="TextContainer.(RelativePanel.AlignVerticalCenterWith)" Value="" />
+                                                <Setter Target="TextContainer.(RelativePanel.Below)" Value="ImageContainer" />
+                                                <Setter Target="TextContainer.Margin" Value="0,4,0,0" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </RelativePanel.VisualStateGroups>
+                            <RelativePanel.Children>
+                                <Grid x:Name="ImageContainer">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="8" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <Rectangle Height="4" Margin="8,0,8,4" Fill="{ThemeResource PlaylistImageShadowTwoBrush}" />
+                                        <Rectangle Height="4" Margin="4,4,4,0" Fill="{ThemeResource PlaylistImageShadowOneBrush}" />
+                                        <controls:LibraryItemImageLoadControl x:Name="ImageControl"
+                                            Row="1"
+                                            Width="92"
+                                            Height="92"
+                                            ImageHeight="140"
+                                            ImageWidth="140" />
+                                        <Rectangle Row="1" Fill="{StaticResource ImageOverlayForIconBrush}" />
+                                        <commonControls:MvrFontIcon x:Name="PlayIcon" Style="{StaticResource PlayOverlayIconStyle}" Row="1" GlyphName="Play" />
+                                        <Button x:Name="PlayButton" Style="{StaticResource StandardTextButtonStyle}" Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                                    </Grid.Children>
+                                </Grid>
+                                <StackPanel x:Name="TextContainerPlaceholder" Margin="0,4,0,0" Below="ImageContainer" Visibility="Collapsed">
+                                    <StackPanel.Children>
+                                        <TextBlock
+                                            Style="{StaticResource BiDiBodyTextBlockStyle}"
+                                            AccessibilityView="Raw"
+                                            MaxLines="2"
+                                            Opacity="0"
+                                            Text="Xg
+Xg" />
+                                        <TextBlock
+                                            Style="{StaticResource BiDiCaptionAltTextBlockStyle}"
+                                            AccessibilityView="Raw"
+                                            Opacity="0"
+                                            Text="Xg"
+                                            TextWrapping="NoWrap" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <StackPanel x:Name="TextContainer" Margin="12,0,0,0" AlignRightWithPanel="True" AlignVerticalCenterWith="ImageContainer" RightOf="ImageContainer">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="Title" Style="{StaticResource BiDiSubtitleTextBlockStyle}" AccessibilityView="Raw" MaxLines="2" Opacity="0" />
+                                        <TextBlock x:Name="TrackCount" Style="{StaticResource BiDiBodyTextBlockStyle}" AccessibilityView="Raw" Opacity="0" TextWrapping="NoWrap" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </RelativePanel.Children>
+                        </RelativePanel>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

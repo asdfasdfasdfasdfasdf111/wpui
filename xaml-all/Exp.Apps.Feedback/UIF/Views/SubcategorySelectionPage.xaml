@@ -1,0 +1,71 @@
+<common:PageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FeedbackApp.UIF.Views"
+    xmlns:common="using:FeedbackApp.Common"
+    xmlns:conv="using:FeedbackApp.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sampleData="using:FeedbackApp.UIF.SampleData"
+    x:Class="FeedbackApp.UIF.Views.SubcategorySelectionPage"
+    Background="#FF000000">
+    <common:PageBase.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="UIFPhoneStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="ScreenshotItemTemplate">
+                <DataTemplate.Template>
+                    <Grid MaxWidth="170" Margin="5">
+                        <Grid.Children>
+                            <Image>
+                                <Image.Source>
+                                    <Binding Mode="OneWay" />
+                                </Image.Source>
+                            </Image>
+                        </Grid.Children>
+                    </Grid>
+                </DataTemplate.Template>
+            </DataTemplate>
+            <ItemsPanelTemplate x:Key="ScreenshotsItemsPanel">
+                <ItemsPanelTemplate.Template>
+                    <WrapGrid Orientation="Horizontal" />
+                </ItemsPanelTemplate.Template>
+            </ItemsPanelTemplate>
+            <conv:LoadingStateToBooleanConverter x:Key="LoadingStateToBooleanConverter" />
+            <conv:LoadingStateToVisibilityConverter x:Key="LoadingStateToVisibilityConverter" />
+        </ResourceDictionary>
+    </common:PageBase.Resources>
+    <common:PageBase.Content>
+        <Grid x:Name="LayoutRoot" Background="#FFE8E8E8">
+            <Grid.ChildrenTransitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition />
+                </TransitionCollection>
+            </Grid.ChildrenTransitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <StackPanel Row="0" Margin="19,15,0,0">
+                    <StackPanel.Children>
+                        <TextBlock x:Uid="/FeedbackApp.Resources/UIF_SubcategorySelectionTitle" Text="Subcategories" Margin="0,-6.5,0,26.5" Style="{StaticResource PageTitle}" CharacterSpacing="{ThemeResource PivotHeaderItemCharacterSpacing}" />
+                    </StackPanel.Children>
+                </StackPanel>
+                <Grid x:Name="ContentRoot" Row="1" Margin="19,9.5,19,0">
+                    <Grid.Children>
+                        <ListView Background="#FFE8E8E8" FontSize="25" FontWeight="Light" SelectionMode="Single">
+                            <ListView.ItemsSource>
+                                <Binding Path="FeaturesList" />
+                            </ListView.ItemsSource>
+                            <ListView.SelectedItem>
+                                <Binding Path="FeatureItem" Mode="TwoWay" />
+                            </ListView.SelectedItem>
+                        </ListView>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </common:PageBase.Content>
+</common:PageBase>

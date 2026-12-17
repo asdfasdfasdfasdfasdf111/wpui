@@ -1,0 +1,133 @@
+﻿<UserControl x:Class="Microsoft.Apps.SkypeApp.Controls.QualityFeedback"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Converters="using:Microsoft.Apps.SkypeApp.Converters"
+    xmlns:SkypeViewModel="using:SkypeViewModel"
+    >
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <x:String x:Key="StarGlyph">&#xE113;</x:String>
+
+            <Style x:Key="StarIconStyle" TargetType="Button">
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="6,12,6,12"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal"/>
+                                        <VisualState x:Name="MouseOver"/>
+                                        <VisualState x:Name="Pressed" />
+                                        <VisualState x:Name="Disabled" />
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="FocusStates">
+                                        <VisualState x:Name="Focused" />
+                                        <VisualState x:Name="Unfocused" />
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+
+                                <FontIcon
+                                    FontFamily="{StaticResource SkypeFont}"
+                                    Glyph="{StaticResource StarGlyph}" 
+                                    Foreground="{TemplateBinding Foreground}"
+                                    FontSize="48"
+                                    AutomationProperties.AutomationId="StarFontIcon"
+                                    />
+                                <!--Todo: AutomationId-->
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="StarButtonDefaultStyle"
+                TargetType="Button"
+                BasedOn="{StaticResource StarIconStyle}"
+                >
+                <Setter Property="Foreground" Value="{ThemeResource FeedbackDefaultStarBrush}" />
+            </Style>
+            <Style x:Key="StarButtonSelectedStyle"
+                TargetType="Button"
+                BasedOn="{StaticResource StarIconStyle}"
+                >
+                <Setter Property="Foreground" Value="{ThemeResource FeedbackSelectedStarBrush}" />
+            </Style>
+            <Style x:Key="StarButtonSentStyle"
+                TargetType="Button"
+                BasedOn="{StaticResource StarIconStyle}"
+                >
+                <Setter Property="Foreground" Value="{ThemeResource FeedbackSentStarBrush}" />
+            </Style>
+
+            <SkypeViewModel:StarStatus x:Key="StarStatusNotSelected">NotSelected</SkypeViewModel:StarStatus>
+            <SkypeViewModel:StarStatus x:Key="StarStatusSelected">Selected</SkypeViewModel:StarStatus>
+            <SkypeViewModel:StarStatus x:Key="StarStatusSent">Sent</SkypeViewModel:StarStatus>
+            <Converters:KeyValueConverter x:Key="StarStateToStyleConverter">
+                <Converters:KeyValuePair Key="{StaticResource StarStatusNotSelected}" Value="{StaticResource StarButtonDefaultStyle}" />
+                <Converters:KeyValuePair Key="{StaticResource StarStatusSelected}" Value="{ThemeResource StarButtonSelectedStyle}" />
+                <Converters:KeyValuePair Key="{StaticResource StarStatusSent}" Value="{ThemeResource StarButtonSentStyle}" />
+            </Converters:KeyValueConverter>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid DataContext="{Binding QualityFeedbackViewModel}">
+        <Grid HorizontalAlignment="Center" MinHeight="120">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{Binding ShortDescription}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Bottom"
+                       Style="{StaticResource FirstPartyAppTitle}"
+                       Foreground="{ThemeResource ForegroundButtonBrush}"
+                       />
+            <TextBlock Grid.Row="1"
+                       Text="{Binding LongDescription}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Bottom"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"
+                       LineHeight="26"
+                       Style="{StaticResource FirstPartyAppBody}"
+                       Foreground="{ThemeResource ForegroundButtonBrush}"
+                       />
+            <StackPanel Grid.Row="2"
+                        Orientation="Horizontal" 
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        >
+                <Button x:Uid="QualityFeedback_OneStarButton"
+                    Style="{Binding StarState[0], Converter={StaticResource StarStateToStyleConverter}}" 
+                    Command="{Binding OnStarClicked}" 
+                    CommandParameter="1"
+                    />
+                <Button x:Uid="QualityFeedback_TwoStarsButton"
+                    Style="{Binding StarState[1], Converter={StaticResource StarStateToStyleConverter}}" 
+                    Command="{Binding OnStarClicked}" 
+                    CommandParameter="2"
+                    />
+                <Button x:Uid="QualityFeedback_ThreeStarsButton"
+                    Style="{Binding StarState[2], Converter={StaticResource StarStateToStyleConverter}}" 
+                    Command="{Binding OnStarClicked}" 
+                    CommandParameter="3"
+                    />
+                <Button x:Uid="QualityFeedback_FourStarsButton"
+                    Style="{Binding StarState[3], Converter={StaticResource StarStateToStyleConverter}}" 
+                    Command="{Binding OnStarClicked}" 
+                    CommandParameter="4"
+                    />
+                <Button x:Uid="QualityFeedback_FiveStarsButton"
+                    Style="{Binding StarState[4], Converter={StaticResource StarStateToStyleConverter}}" 
+                    Command="{Binding OnStarClicked}" 
+                    CommandParameter="5"
+                    />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>
+

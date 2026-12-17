@@ -1,0 +1,131 @@
+﻿<UserControl
+    x:Class="Microsoft.Apps.SkypeApp.Controls.SkypeCallHistoryPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:converters="using:Microsoft.Apps.SkypeApp.Converters"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.Controls"
+    xmlns:vm="using:SkypeViewModel"
+    mc:Ignorable="d"
+    d:DesignHeight="300"
+    d:DesignWidth="400">
+
+    <UserControl.Resources>
+        <MenuFlyout x:Key="SkypeCallHistoryItemFlyout">
+            <MenuFlyoutItem x:Uid="GoToDetailsMenu"
+                            AutomationProperties.AutomationId="GoToDetails"
+                            Command="{Binding GoToDetailsPage}" />
+        </MenuFlyout>
+        <converters:BoolToGlyphConverter x:Key="skypeCallTypeGlyphConverter"
+                                         GlyphTrue="{StaticResource VideoGlyph}"
+                                         GlyphFalse="{StaticResource PhoneGlyph}" />
+
+        <!--  Collapsed call history  -->
+        <DataTemplate x:Key="SkypeCallHistoryItemTemplate"
+                                                              >
+            <Grid Style="{StaticResource SkypeCallHistoryListItemGridStyle}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Button x:ConnectionId='1' AutomationProperties.AutomationId="SkypeCallHistoryItems"
+                        AutomationProperties.Name="{Binding AutomationName}"
+                        Style="{StaticResource InvisibleButtonStyle}"
+                        Margin="0"
+                        FlyoutBase.AttachedFlyout="{StaticResource SkypeCallHistoryItemFlyout}"
+                                                       
+                                               
+                        IsTapEnabled="{Binding IsNumberActionable, Mode=OneWay}"
+                                           
+                            >
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <controls:PersonPicture
+                            Width="48"
+                            Height="48"
+                            Margin="12,11,0,11"
+                            PersonDisplayName="{Binding CallIdentifier}"
+                            PersonImage="{Binding Avatar.Image}"
+                            HorizontalAlignment="Left"
+                            FlowDirection="LeftToRight"
+                            />
+
+                        <!--  TODO: move atts to style  -->
+                        <StackPanel Grid.Column="2"
+                                    Margin="0,16,0,17"
+                                    >
+
+                            <Grid HorizontalAlignment="Left">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock AutomationProperties.AutomationId="SkypeCallIdentifierTextBlock"
+                                           AutomationProperties.Name="{Binding CallIdentifier, Mode=OneWay}"
+                                           Style="{Binding Mode=OneWay, Converter={StaticResource skypeCallHistoryItemIdentifierStyleConverter}}"
+                                           AutomationProperties.AccessibilityView="Raw"
+                                           Text="{Binding CallIdentifier, Mode=OneWay}"
+                                               />
+                            </Grid>
+
+                            <Grid Margin="0,3,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock AutomationProperties.AutomationId="CallHistoryItemDetails"
+                                           Grid.Column="0"
+                                           Style="{Binding Mode=OneWay, Converter={StaticResource skypeCallHistoryItemDetailsStyleConverter}}"
+                                           AutomationProperties.AccessibilityView="Raw"
+                                           Text="{Binding CallDetails, Mode=OneWay}"
+                                               />
+                            </Grid>
+
+                        </StackPanel>
+                    </Grid>
+                </Button>
+
+                <Button x:Uid="SkypeCallHistoryItemContactButton"
+                        AutomationProperties.AutomationId="SkypeContactIcon"
+                        Grid.Column="1"
+                        Style="{StaticResource SkypeCallHistoryContactDetailsButtonStyle}"
+                        Command="{Binding GoToContactCard}"
+                        IsEnabled="{Binding IsCallerActionable, Mode=OneWay}"
+                        Foreground="{ThemeResource SystemColorWindowTextColor}"
+                                  >
+                    <TextBlock FontFamily="{StaticResource SkypeCallsGlyphFont}"
+                               FontSize="24"
+                               Text="{StaticResource ContactInfoGlyph}"
+                               AutomationProperties.AccessibilityView="Raw"
+                               />
+                </Button>
+            </Grid>
+        </DataTemplate>
+
+        <controls:SkypeCallHistoryItemTemplateSelector x:Key="TemplateSelector"
+                                                       NormalTemplate="{StaticResource SkypeCallHistoryItemTemplate}"
+            />
+    </UserControl.Resources>
+    <Grid>
+
+        <controls:AccessibleListView x:ConnectionId='2' x:Name="skypeCallHistoryList"
+                  AutomationProperties.AutomationId="SkypeCallHistoryPanel"
+                  Grid.Row="1"
+                  FooterTemplate="{StaticResource ListViewFooterTemplate}"
+                  ItemContainerStyle="{StaticResource SkypeCallHistoryListItemContainerStyle}"
+                  ItemTemplateSelector="{StaticResource TemplateSelector}"
+                  ItemsSource="{Binding SkypeCallHistoryVM.List, Mode=OneWay}"
+                  Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+                                     />
+    </Grid>
+</UserControl>
+

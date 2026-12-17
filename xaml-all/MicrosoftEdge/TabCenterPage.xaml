@@ -1,0 +1,128 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:viewmodels="using:SpModel.ViewModel"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.TabCenterPage"
+    Background="{ThemeResource TabCenterPageBackgroundBrush}">
+    <Page.Resources>
+        <ResourceDictionary>
+            <Style x:Key="TabCenterPivotItemStyle" TargetType="PivotItem">
+                <Setter Property="Margin" Value="0,-58,0,0" />
+                <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+            </Style>
+            <viewmodels:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        </ResourceDictionary>
+    </Page.Resources>
+    <Page.Content>
+        <Grid>
+            <Grid.Children>
+                <Pivot x:Name="m_pivot" Margin="0,-1,0,0">
+                    <Pivot.Resources>
+                        <ResourceDictionary>
+                            <ItemsPanelTemplate x:Key="PortraitItemPanelTemplate">
+                                <ItemsPanelTemplate.Template>
+                                    <ItemsWrapGrid MaximumRowsOrColumns="2" Orientation="Horizontal" HorizontalAlignment="Stretch" />
+                                </ItemsPanelTemplate.Template>
+                            </ItemsPanelTemplate>
+                            <ItemsPanelTemplate x:Key="LandscapeItemPanelTemplate">
+                                <ItemsPanelTemplate.Template>
+                                    <ItemsWrapGrid MaximumRowsOrColumns="3" Orientation="Horizontal" HorizontalAlignment="Stretch" />
+                                </ItemsPanelTemplate.Template>
+                            </ItemsPanelTemplate>
+                            <Style x:Key="ListViewItemStyle" TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Margin" Value="12,12,0,0" />
+                                <Setter Property="AccessibilityView" Value="Raw" />
+                                <Setter Property="IsTabStop" Value="False" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListViewItem">
+                                            <ControlTemplate.Template>
+                                                <ListViewItemPresenter ContentMargin="0" />
+                                            </ControlTemplate.Template>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ResourceDictionary>
+                    </Pivot.Resources>
+                    <Pivot.Title>
+                        <TextBlock x:Uid="TabsCenter_PivotTitle" />
+                    </Pivot.Title>
+                    <Pivot.Items>
+                        <PivotItem Style="{StaticResource TabCenterPivotItemStyle}" AccessibilityView="Raw">
+                            <PivotItem.Content>
+                                <ListView x:Name="m_tabsList" SelectionMode="None">
+                                    <ListView.ItemContainerTransitions>
+                                        <TransitionCollection>
+                                            <AddDeleteThemeTransition />
+                                        </TransitionCollection>
+                                    </ListView.ItemContainerTransitions>
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <DataTemplate.Template>
+                                                <local:TabThumbnailItem>
+                                                    <local:TabThumbnailItem.Title>
+                                                        <Binding Path="Title" />
+                                                    </local:TabThumbnailItem.Title>
+                                                    <local:TabThumbnailItem.Close>
+                                                        <Binding Path="Close" />
+                                                    </local:TabThumbnailItem.Close>
+                                                    <local:TabThumbnailItem.IsClosing>
+                                                        <Binding Path="IsClosing" />
+                                                    </local:TabThumbnailItem.IsClosing>
+                                                    <local:TabThumbnailItem.IsClosed>
+                                                        <Binding Path="IsClosed" />
+                                                    </local:TabThumbnailItem.IsClosed>
+                                                    <local:TabThumbnailItem.IsInPrivate>
+                                                        <Binding Path="IsInPrivate" />
+                                                    </local:TabThumbnailItem.IsInPrivate>
+                                                    <local:TabThumbnailItem.IsSelected>
+                                                        <Binding Path="IsSelectedOrHovered" Mode="OneWay" />
+                                                    </local:TabThumbnailItem.IsSelected>
+                                                    <local:TabThumbnailItem.Select>
+                                                        <Binding Path="Select" />
+                                                    </local:TabThumbnailItem.Select>
+                                                    <local:TabThumbnailItem.TabImageStream>
+                                                        <Binding Path="TabImageStream" />
+                                                    </local:TabThumbnailItem.TabImageStream>
+                                                </local:TabThumbnailItem>
+                                            </DataTemplate.Template>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </PivotItem.Content>
+                        </PivotItem>
+                    </Pivot.Items>
+                </Pivot>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+    <Page.BottomAppBar>
+        <CommandBar>
+            <CommandBar.PrimaryCommands>
+                <AppBarButton x:Name="m_newTabButton" x:Uid="TabsCenter_NewTabButton">
+                    <AppBarButton.Icon>
+                        <FontIcon FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" Glyph="" />
+                    </AppBarButton.Icon>
+                </AppBarButton>
+            </CommandBar.PrimaryCommands>
+            <CommandBar.SecondaryCommands>
+                <AppBarButton x:Name="m_createNewInPrivateTab" x:Uid="TabsCenter_NewInPrivateTabButton" />
+                <AppBarButton x:Name="m_closeAllTabsButton" x:Uid="TabsCenter_CloseAllTabsButton">
+                    <AppBarButton.Command>
+                        <Binding Path="CloseAllTabs" />
+                    </AppBarButton.Command>
+                </AppBarButton>
+                <AppBarButton x:Name="m_closeAllInPrivateTab" x:Uid="TabsCenter_CloseAllInPrivateTabsButton">
+                    <AppBarButton.Command>
+                        <Binding Path="CloseAllInPrivateTabs" />
+                    </AppBarButton.Command>
+                </AppBarButton>
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+    </Page.BottomAppBar>
+</Page>

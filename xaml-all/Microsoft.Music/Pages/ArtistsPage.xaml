@@ -1,0 +1,83 @@
+<pages:SemanticZoomPageBase
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonUtils="using:MS.Entertainment.Common.Utilities"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:musicControls="using:MS.Entertainment.Music.Controls"
+    xmlns:pages="using:MS.Entertainment.UI.Pages"
+    xmlns:sharedControls="using:MS.Entertainment.UI.Controls"
+    xmlns:utils="using:MS.Entertainment.Utilities"
+    x:Class="MS.Entertainment.Music.ArtistsPage"
+    AutoFire="True">
+    <pages:SemanticZoomPageBase.Resources>
+        <ResourceDictionary>
+            <CollectionViewSource x:Name="cvs" x:Key="cvs" IsSourceGrouped="True" ItemsPath="Items" />
+        </ResourceDictionary>
+    </pages:SemanticZoomPageBase.Resources>
+    <pages:SemanticZoomPageBase.Content>
+        <controls:PageChromeWithSelection x:Name="PageChrome" AutomationIdentifier="ArtistsPage">
+            <controls:PageChromeWithSelection.Title>
+                <CustomResource ResourceKey="IDS_MUSIC_ARTISTS_PIVOT_UC" />
+            </controls:PageChromeWithSelection.Title>
+            <controls:PageChromeWithSelection.VisualStateGroups>
+                <VisualStateGroup x:Name="ViewportStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="CompactViewport" />
+                        <VisualState x:Name="NormalViewport">
+                            <VisualState.Storyboard>
+                                <Storyboard>
+                                    <Storyboard.Children>
+                                        <ObjectAnimationUsingKeyFrames TargetName="ZoomedIn" TargetProperty="Style">
+                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GroupedGalleryListViewStyle}" />
+                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </controls:PageChromeWithSelection.VisualStateGroups>
+            <controls:PageChromeWithSelection.Content>
+                <Grid>
+                    <Grid.Children>
+                        <ContentControl x:Name="CollectionUpdateContainer" Style="{StaticResource EmptyContainerStretchStyle}" IsTabStop="False" />
+                        <ContentControl x:Name="EmptyContainer" Style="{StaticResource EmptyContainerStretchStyle}" IsTabStop="False" />
+                        <SemanticZoom x:Name="SemanticZoom" AutomationId="ArtistsPageSemanticZoom">
+                            <SemanticZoom.Name>
+                                <CustomResource ResourceKey="IDS_ARTIST_VIEW_ACC_ARTISTLIST" />
+                            </SemanticZoom.Name>
+                            <SemanticZoom.ZoomedOutView>
+                                <GridView x:Name="ZoomedOut" Style="{StaticResource GroupNamesGridViewStyle}" />
+                            </SemanticZoom.ZoomedOutView>
+                            <SemanticZoom.ZoomedInView>
+                                <ListView x:Name="ZoomedIn"
+                                    AutomationId="ArtistsList"
+                                    Style="{StaticResource CompactGroupedGalleryListViewStyle}"
+                                    HeaderTemplate="{StaticResource RefineAndShuffleTemplate}"
+                                    IsItemClickEnabled="True"
+                                    IsVerticalScrollChainingEnabled="False"
+                                    SelectionMode="None"
+                                    ShowsScrollingPlaceholders="False"
+                                    Focus="True">
+                                    <ListView.ItemsSource>
+                                        <Binding Source="{StaticResource cvs}" />
+                                    </ListView.ItemsSource>
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <DataTemplate.Template>
+                                                <musicControls:ArtistListItemControl Style="{StaticResource ArtistListItemStyle}" />
+                                            </DataTemplate.Template>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </SemanticZoom.ZoomedInView>
+                        </SemanticZoom>
+                    </Grid.Children>
+                </Grid>
+            </controls:PageChromeWithSelection.Content>
+        </controls:PageChromeWithSelection>
+    </pages:SemanticZoomPageBase.Content>
+</pages:SemanticZoomPageBase>

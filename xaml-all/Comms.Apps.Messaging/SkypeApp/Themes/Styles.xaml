@@ -1,0 +1,1246 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:Microsoft.Apps.SkypeApp.Converters"
+    xmlns:controls="using:Microsoft.Apps.SkypeApp.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:skype="using:Skype"
+    mc:Ignorable="d"
+    >
+
+    <ResourceDictionary.MergedDictionaries>        
+        <ResourceDictionary Source="CommonColors.xaml"/>
+        <ResourceDictionary Source="CommonButtonStyles.xaml"/>
+        <ResourceDictionary Source="CommonPopupStyles.xaml"/>
+        <ResourceDictionary Source="CallState.xaml"/>
+        <ResourceDictionary Source="CommonGlyphs.xaml"/>
+        <ResourceDictionary Source="CustomControls.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Brushes -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Default">
+            <SolidColorBrush x:Key="SkypeWhiteBrush" Color="{StaticResource SkypeWhiteColor}"/>
+            <SolidColorBrush x:Key="SkypeWhite36PercentBrush" Opacity=".36" Color="{StaticResource SkypeWhiteColor}"/>
+            <SolidColorBrush x:Key="SkypeBlackBrush" Color="{StaticResource SkypeBlackColor}"/>
+            <SolidColorBrush x:Key="SkypeBlueBrush" Color="{StaticResource SkypeBlue1Color}" />
+            <SolidColorBrush x:Key="SkypeDarkBackgroundBrush" Color="{StaticResource SkypeDarkBlue1Color}" />
+            <SolidColorBrush x:Key="SkypeBlueBackgroundBrush" Color="{StaticResource bgBlueShade2}" />
+            <SolidColorBrush x:Key="SkypeLightBackgroundBrush" Color="{StaticResource SkypeWhiteColor}" />
+            <SolidColorBrush x:Key="SkypeBlueButtonBackgroundBrush" Color="{StaticResource SkypeBlue1Color}" />
+            <SolidColorBrush x:Key="SkypeBlueButtonPressedBackgroundBrush" Color="{StaticResource SkypeDarkBlue3Color}" />
+            <SolidColorBrush x:Key="SkypeDarkTextForegroundBrush" Color="{StaticResource SkypeBlackColor}" />
+            <SolidColorBrush x:Key="SkypeLightTextForegroundBrush" Color="{StaticResource SkypeWhiteColor}" />
+            <SolidColorBrush x:Key="SkypeButtonDisabledBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="AppAccentBrush" Color="{ThemeResource SystemColorControlAccentColor}" />
+            <SolidColorBrush x:Key="RectangularButtonBackgroundBrush" Color="{ThemeResource SystemColorControlAccentColor}" />
+            <SolidColorBrush x:Key="RectangularButtonForegroundBrush" Color="{ThemeResource SystemChromeWhiteColor}" />
+            <!-- CallHeader -->
+            <SolidColorBrush x:Key="HeaderBackgroundBrush" Opacity=".36" Color="{StaticResource SkypeBlackColor}" />
+            <SolidColorBrush x:Key="CallHeaderTitleBrush" Color="{StaticResource SkypeWhiteColor}"/>
+            <SolidColorBrush x:Key="CallHeaderBaseBrush" Color="{StaticResource SkypeWhiteColor}"/>
+            <SolidColorBrush x:Key="HeaderIconBrush" Color="{StaticResource SkypeWhiteColor}"/>
+            <SolidColorBrush x:Key="HeaderBarBrush" Color="Transparent" />
+            <SolidColorBrush x:Key="CallToolbarBackgroundBrush" Color="{ThemeResource SkypeBlue10Color}"/>
+            <!-- Button Brush Colors and State Colors -->
+            <SolidColorBrush x:Key="BackgroundButtonBrush" Color="{ThemeResource SkypeBlue1Color}" />
+            <SolidColorBrush x:Key="ForegroundButtonBrush" Color="{ThemeResource SkypeWhiteColor}" />
+            <SolidColorBrush x:Key="EndCallButtonBrush" Color="#E82523" />
+            <!---for some reason the updated colors won't work {ThemeResource SkypeRed1Color}-->
+            <SolidColorBrush x:Key="EndCallButtonHoverBrush" Color="#D5211F" />
+            <!---for some reason the updated colors won't work {ThemeResource SkypeRed2Color}-->
+            <SolidColorBrush x:Key="EndCallButtonPressedBrush" Color="#AF1917" />
+            <!---for some reason the updated colors won't work {ThemeResource SkypeRed3Color}-->
+            <SolidColorBrush x:Key="EndCallFocusedButtonBrush" Color="#E82523" />
+            <SolidColorBrush x:Key="EndCallDisabledButtonBrush" Color="#E82523" Opacity="0.5" />
+            <SolidColorBrush x:Key="BorderButtonBrush" Color="{ThemeResource SkypeBlack10PercentTransparentColor}" />
+            <SolidColorBrush x:Key="ButtonHoverBrush" Color="#01A1DD" />
+            <!---for some reason the updated colors won't work {ThemeResource SkypeBlue2Color}-->
+            <SolidColorBrush x:Key="ButtonPressedBrush" Color="#0083B4" />
+            <!---for some reason the updated colors won't work {ThemeResource SkypeBlue3Color}-->
+            <SolidColorBrush x:Key="BorderDisabledButtonBrush" Color="{StaticResource SkypeBlack10PercentTransparentColor}" />
+            <SolidColorBrush x:Key="BackgroundDisabledButtonBrush" Color="{ThemeResource SkypeBlue1Color}" Opacity="0.5" />
+            <SolidColorBrush x:Key="ForegroundDisabledButtonBrush" Color="{ThemeResource SkypeWhiteColor}" Opacity="0.5" />
+            <SolidColorBrush x:Key="BorderFocusedButtonBrush" Color="{ThemeResource SkypeBlack10PercentTransparentColor}" />
+            <SolidColorBrush x:Key="BackgroundFocusedButtonBrush" Color="{ThemeResource SkypeBlue1Color}"  />
+            <SolidColorBrush x:Key="ForegroundFocusedButtonBrush" Color="{StaticResource SkypeWhiteColor}" />
+            <SolidColorBrush x:Key="BorderPressedButtonBrush" Color="{StaticResource bgBlueShade6}" />
+            <SolidColorBrush x:Key="BackgroundPressedButtonBrush" Color="{StaticResource bgBlueShade6}" />
+            <SolidColorBrush x:Key="ToggledButtonForegroundBrush" Color="{StaticResource bgBlueShade2}" />
+            <SolidColorBrush x:Key="ToggledButtonBackgroundBrush" Color="{StaticResource SkypeWhiteColor}" />
+            <!-- Avatar Brush Colors -->
+            <SolidColorBrush x:Key="AvatarBackgroundBrush" Color="{StaticResource SkypeWhiteColor}"/>
+            <SolidColorBrush x:Key="AvatarForegroundBrush" Color="{StaticResource SkypeWhiteColor}"/>
+            <SolidColorBrush x:Key="AvatarCircleBackgroundBrush" Color="{StaticResource SkypeBlueTint60Color}"/>
+            <SolidColorBrush x:Key="AvatarStrokeBrush" Color="{StaticResource SkypeTransparent}"/>
+            <!-- Call quality feedback colors -->
+            <SolidColorBrush x:Key="FeedbackDefaultStarBrush" Color="#667486"/>
+            <SolidColorBrush x:Key="FeedbackSelectedStarBrush" Color="#FCD116"/>
+            <SolidColorBrush x:Key="FeedbackSentStarBrush" Color="{StaticResource SkypeYellow1Color}"/>
+            <!-- Video -->
+            <SolidColorBrush x:Key="PreviewVideoBorderBrush" Color="{StaticResource SkypeBlack10PercentTransparentColor}" />
+            <SolidColorBrush x:Key="PreviewVideoBackgroundBrush" Color="{StaticResource SkypeBlackColor}" />
+            <!-- system colors (non-skype branded pages) -->
+            <SolidColorBrush x:Key="DefaultTextPrimaryBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+            <SolidColorBrush x:Key="DefaultTextAccentBrush" Color="{ThemeResource SystemColorControlAccentColor}"/>
+            <SolidColorBrush x:Key="DefaultTextSecondaryBrush" Color="{ThemeResource SystemBaseMediumColor}"/>
+            <SolidColorBrush x:Key="DefaultTextDisabledBrush" Color="{ThemeResource bgGrayMid}"/>
+            <SolidColorBrush x:Key="DefaultPrimaryBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="DefaultAltBackgroundBrush" Color="{ThemeResource SystemAltHighColor}" />
+            <SolidColorBrush x:Key="DefaultDetailsDividerBrush" Color="{ThemeResource SystemBaseLowColor}" />
+            <SolidColorBrush x:Key="DefaultButtonDisabledBrush" Color="{ThemeResource SystemControlDisabledAccentBrush}" />
+            <SolidColorBrush x:Key="DefaultBorderAccentBrush" Color="{ThemeResource SystemColorControlAccentColor}"/>
+            <SolidColorBrush x:Key="DefaultHighlightTextColor" Color="{ThemeResource SystemColorHighlightTextColor}"/>
+        </ResourceDictionary>
+        
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="SkypeWhiteBrush" Color="{StaticResource SkypeWhiteColor}"/>
+            <SolidColorBrush x:Key="SkypeWhite36PercentBrush" Opacity=".36" Color="{StaticResource SkypeWhiteColor}"/>
+            <SolidColorBrush x:Key="SkypeBlackBrush" Color="{StaticResource SkypeBlackColor}"/>
+            <SolidColorBrush x:Key="SkypeBlueBrush" Color="{StaticResource SkypeWhiteColor}" />
+            <SolidColorBrush x:Key="SkypeDarkBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SkypeBlueBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SkypeLightBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="SkypeBlueButtonBackgroundBrush" Color="{StaticResource SkypeDarkGrayColor}" />
+            <SolidColorBrush x:Key="SkypeBlueButtonPressedBackgroundBrush" Color="{StaticResource SkypeDarkGrayColor}" />
+            <SolidColorBrush x:Key="SkypeButtonDisabledBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="SkypeDarkTextForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="SkypeLightTextForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="AppAccentBrush" Color="{ThemeResource SystemColorControlAccentColor}" />
+            <SolidColorBrush x:Key="RectangularButtonBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="RectangularButtonForegroundBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <!-- CallHeader -->
+            <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="CallHeaderTitleBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+            <SolidColorBrush x:Key="CallHeaderBaseBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+            <SolidColorBrush x:Key="HeaderIconBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+            <SolidColorBrush x:Key="HeaderBarBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="CallToolbarBackgroundBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+            <!-- Button Brush -->
+            <SolidColorBrush x:Key="BackgroundButtonBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="ForegroundButtonBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="EndCallButtonBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="EndCallButtonHoverBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="EndCallButtonPressedBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="EndCallFocusedButtonBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="EndCallDisabledButtonBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="BorderButtonBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
+            <SolidColorBrush x:Key="ButtonPressedBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="ButtonHoverBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="BorderPressedButtonBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="BackgroundPressedButtonBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="BorderDisabledButtonBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="BackgroundDisabledButtonBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
+            <SolidColorBrush x:Key="ForegroundDisabledButtonBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+            <SolidColorBrush x:Key="BorderFocusedButtonBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="BackgroundFocusedButtonBrush" Color="{ThemeResource SystemColorHighlightColor}"  />
+            <SolidColorBrush x:Key="ForegroundFocusedButtonBrush" Color="{StaticResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="ToggledButtonForegroundBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+            <SolidColorBrush x:Key="ToggledButtonBackgroundBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <!-- Avatar Brush Colors -->
+            <SolidColorBrush x:Key="AvatarBackgroundBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+            <SolidColorBrush x:Key="AvatarForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+            <SolidColorBrush x:Key="AvatarCircleBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}"/>
+            <SolidColorBrush x:Key="AvatarStrokeBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+            <!-- TODO: Review HC call quality feedback colors -->
+            <SolidColorBrush x:Key="FeedbackDefaultStarBrush" Color="{ThemeResource SystemColorGrayTextColor}"/>
+            <SolidColorBrush x:Key="FeedbackSelectedStarBrush" Color="{ThemeResource SystemColorHotlightColor}"/>
+            <SolidColorBrush x:Key="FeedbackSentStarBrush" Color="{ThemeResource SystemColorHighlightColor}"/>
+            <!-- Video -->
+            <SolidColorBrush x:Key="PreviewVideoBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="PreviewVideoBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <!-- system colors (non-skype branded pages) -->
+            <SolidColorBrush x:Key="DefaultTextPrimaryBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+            <SolidColorBrush x:Key="DefaultTextAccentBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+            <SolidColorBrush x:Key="DefaultTextSecondaryBrush" Color="{ThemeResource SystemColorWindowTextColor}"/>
+            <SolidColorBrush x:Key="DefaultTextDisabledBrush" Color="{ThemeResource SystemColorGrayTextColor}"/>
+            <SolidColorBrush x:Key="DefaultPrimaryBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="DefaultAltBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="DefaultDetailsDividerBrush" Color="{ThemeResource SystemBaseLowColor}" />
+            <SolidColorBrush x:Key="DefaultButtonDisabledBrush" Color="{ThemeResource SystemControlDisabledAccentBrush}" />
+            <SolidColorBrush x:Key="DefaultBorderAccentBrush" Color="{ThemeResource SystemColorControlAccentColor}"/>
+            <SolidColorBrush x:Key="DefaultHighlightTextColor" Color="{ThemeResource SystemColorHighlightTextColor}"/>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- Converters  -->
+    <converters:CountToVisibility x:Key="CountToVisibility" />
+    <converters:BoolToVisibility x:Key="BoolToVisibility" />
+    <converters:InvertedBoolToVisibility x:Key="InvertedBoolToVisibility" />
+    <converters:BooleanInverter x:Key="BooleanInverter" />
+    <converters:NullableBooleanInverter x:Key="NullableBooleanInverter" />
+    <converters:StringToVisibility x:Key="StringToVisibility" />
+    <converters:StringToVisibility x:Key="InvertedStringToVisibility" InvertVisibility="True"/>
+    <converters:ObjectValueToVisibility x:Key="ObjectValueToVisibility" />
+
+    <x:Boolean x:Key="True">True</x:Boolean>
+    <x:Boolean x:Key="False">False</x:Boolean>
+
+    <!-- Constants for CallControl -->
+    <CornerRadius x:Key="ButtonCornerRadius">27</CornerRadius>
+    <Thickness x:Key="BorderThickness">3</Thickness>
+
+    <!-- Font and Text Appearances -->    
+
+    <Style x:Key="FirstPartyAppHeader" TargetType="TextBlock">
+        <Setter Property="Style" Value="{ThemeResource HeaderTextBlockStyle}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Light" />
+        <Setter Property="FontSize" Value="46" />
+        <Setter Property="LineHeight" Value="56" />
+        <Setter Property="LineStackingStrategy" Value="BaselineToBaseline" />
+    </Style>
+    <Style x:Key="FirstPartyAppSubheader" TargetType="TextBlock">
+        <Setter Property="Style" Value="{ThemeResource SubheaderTextBlockStyle}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Light" />
+        <Setter Property="FontSize" Value="34" />
+        <Setter Property="LineHeight" Value="40" />
+        <Setter Property="LineStackingStrategy" Value="BaselineToBaseline" />
+    </Style>
+    <Style x:Key="FirstPartyAppTitle" TargetType="TextBlock">
+        <Setter Property="Style" Value="{ThemeResource TitleTextBlockStyle}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="SemiLight" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="LineHeight" Value="28" />
+        <Setter Property="LineStackingStrategy" Value="BaselineToBaseline" />
+    </Style>
+    <Style x:Key="FirstPartyAppSubTitle" TargetType="TextBlock">
+        <Setter Property="Style" Value="{ThemeResource SubtitleTextBlockStyle}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="LineHeight" Value="24" />
+        <Setter Property="LineStackingStrategy" Value="BaselineToBaseline" />
+    </Style>
+    <Style x:Key="FirstPartyAppSubTitleAlt" TargetType="TextBlock">
+        <Setter Property="Style" Value="{ThemeResource SubtitleTextBlockStyle}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="LineHeight" Value="22" />
+        <Setter Property="LineStackingStrategy" Value="BaselineToBaseline" />
+    </Style>
+    <Style x:Key="FirstPartyAppBase" TargetType="TextBlock">
+        <Setter Property="Style" Value="{ThemeResource BaseTextBlockStyle}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="LineHeight" Value="20" />
+        <Setter Property="LineStackingStrategy" Value="BaselineToBaseline" />
+    </Style>
+    <Style x:Key="FirstPartyAppBaseAlt" TargetType="TextBlock">
+        <Setter Property="Style" Value="{ThemeResource BaseTextBlockStyle}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="LineHeight" Value="20" />
+        <Setter Property="LineStackingStrategy" Value="BaselineToBaseline" />
+    </Style>
+    <Style x:Key="FirstPartyAppBody" TargetType="TextBlock">
+        <Setter Property="Style" Value="{ThemeResource BodyTextBlockStyle}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="LineHeight" Value="20" />
+        <Setter Property="LineStackingStrategy" Value="BaselineToBaseline" />
+    </Style>
+    <Style x:Key="FirstPartyAppCaption" TargetType="TextBlock">
+        <Setter Property="Style" Value="{ThemeResource CaptionTextBlockStyle}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="LineHeight" Value="14" />
+        <Setter Property="LineStackingStrategy" Value="BaselineToBaseline" />
+    </Style>
+    <Style x:Key="FirstPartyAppCaptionAlt" TargetType="TextBlock">
+        <Setter Property="Style" Value="{ThemeResource CaptionTextBlockStyle}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="LineHeight" Value="16" />
+        <Setter Property="LineStackingStrategy" Value="BaselineToBaseline" />
+    </Style>
+
+    <!-- This Style needs to align with one of the Above - Used in ContactsSearchPage -->
+    <Style x:Key="FirstPartyAppTextEntry" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+
+    <Style x:Key="FirstPartyAppSuggestEntry" TargetType="AutoSuggestBox">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+
+    <!-- CallHeader Styles -->
+    <Style x:Key="NameTextStyle" TargetType="TextBlock" BasedOn="{StaticResource FirstPartyAppTitle}">
+        <Setter Property="MaxLines" Value="1" />
+        <Setter Property="TextTrimming" Value="Clip" />
+        <Setter Property="Foreground" Value="{ThemeResource CallHeaderTitleBrush}" />
+    </Style>
+    <Style x:Key="StatusTextStyle" TargetType="TextBlock" BasedOn="{StaticResource FirstPartyAppBody}">
+        <Setter Property="MaxLines" Value="1" />
+        <Setter Property="TextTrimming" Value="Clip" />
+        <Setter Property="Foreground" Value="{ThemeResource CallHeaderBaseBrush}" />
+    </Style>
+
+    <!-- Control Templates -->
+    <ControlTemplate x:Key="SkypeDefaultBlue" TargetType="Button" >
+        <Grid Background="Transparent" >
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates" >
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="Background">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonHoverBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed" >
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="Background">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ButtonPressedBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Focused">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="BorderBrush">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource BorderFocusedButtonBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="Background">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource BackgroundFocusedButtonBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="Foreground">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ForegroundFocusedButtonBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="BorderBrush">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource BorderDisabledButtonBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="Background">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource BackgroundDisabledButtonBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="Foreground">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ForegroundDisabledButtonBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter
+                            x:Name="ContentPresenter"
+                            CornerRadius="{StaticResource ButtonCornerRadius}"
+                            BorderBrush="{ThemeResource BorderButtonBrush}"
+                            BorderThickness="{StaticResource BorderThickness}"
+                            Background="{TemplateBinding Background}"
+                            Content="{TemplateBinding Content}"
+                            ContentTransitions="{TemplateBinding ContentTransitions}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            AutomationProperties.AccessibilityView="Raw"
+                            />
+        </Grid>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SkypeDefaultRed" TargetType="Button">
+        <Grid x:Name="RootGrid">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates" >
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="Background">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource EndCallButtonHoverBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Pressed" >
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="Background">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource EndCallButtonPressedBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Focused">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="BorderBrush">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource BorderFocusedButtonBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="Background">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource EndCallFocusedButtonBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="Foreground">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ForegroundFocusedButtonBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="BorderBrush">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource BorderDisabledButtonBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="Background">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource EndCallDisabledButtonBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
+                                                           Storyboard.TargetProperty="Foreground">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ForegroundDisabledButtonBrush}" />
+                            </ObjectAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter
+                            x:Name="ContentPresenter"
+                            CornerRadius="{StaticResource ButtonCornerRadius}"
+                            BorderBrush="{ThemeResource BorderButtonBrush}"
+                            BorderThickness="{StaticResource BorderThickness}"
+                            Background="{TemplateBinding Background}"
+                            Content="{TemplateBinding Content}"
+                            ContentTransitions="{TemplateBinding ContentTransitions}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            AutomationProperties.AccessibilityView="Raw"
+                            />
+        </Grid>
+    </ControlTemplate>
+
+    <!--  SkypeButtonStyle  -->
+    <Style x:Key="SkypeButtonStyle" TargetType="Button" >
+        <Setter Property="Background" Value="{ThemeResource BackgroundButtonBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource ForegroundButtonBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource BorderButtonBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource BorderThickness}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontFamily" Value="{StaticResource SkypeFont}" />
+        <Setter Property="FontWeight" Value="Thin" />
+        <Setter Property="FontSize" Value="48" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+        <Setter Property="Template" Value="{ThemeResource SkypeDefaultBlue}" />
+    </Style>
+
+    <Style x:Key="DialogButtonStyle" TargetType="Button">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="SkypeToggleButtonStyle" TargetType="Button" BasedOn="{StaticResource SkypeButtonStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource ToggledButtonForegroundBrush}" />
+        <Setter Property="Background" Value="{ThemeResource ToggledButtonBackgroundBrush}" />
+    </Style>
+
+    <!-- Style for video button when video is ON (flowing). Shows "camera" fonticon -->
+    <Style x:Key="VideoButtonOnStyle" TargetType="Button" BasedOn="{StaticResource SkypeButtonStyle}">
+        <Setter Property="Content" Value="&#xE102;"/>
+        <Setter Property="AutomationProperties.Name" Value="Turn off video" x:Uid="CallVideoBtnOnStyleAccName" />
+        <Setter Property="AutomationProperties.AutomationId" Value="TurnOffVideoButton" />
+    </Style>
+
+    <!-- Style for video button when video is OFF (not flowing). Shows "crossed camera" fonticon -->
+    <Style x:Key="VideoButtonOffStyle" TargetType="Button" BasedOn="{StaticResource SkypeButtonStyle}">
+        <Setter Property="Content" Value="&#xE103;"/>
+        <Setter Property="AutomationProperties.Name" Value="Turn on video" x:Uid="CallVideoBtnOffStyleAccName" />
+        <Setter Property="AutomationProperties.AutomationId" Value="TurnOnVideoButton" />
+    </Style>
+
+    <!-- Style for mute button when we're not muted. Shows "microphone" fonticon -->
+    <Style x:Key="MuteButtonUnmutedStyle" TargetType="Button" BasedOn="{StaticResource SkypeButtonStyle}">
+        <Setter Property="Content" Value="&#xE106;"/>
+        <Setter Property="AutomationProperties.Name" Value="Mute" x:Uid="CallMuteBtnStyleAccName" />
+        <Setter Property="AutomationProperties.AutomationId" Value="MuteButton" />
+    </Style>
+
+    <!-- Style for mute button when we're muted. Shows "crossed microphone" fonticon -->
+    <Style x:Key="MuteButtonMutedStyle" TargetType="Button" BasedOn="{StaticResource SkypeButtonStyle}">
+        <Setter Property="Content" Value="&#xE107;"/>
+        <Setter Property="AutomationProperties.Name" Value="Unmute" x:Uid="CallUnmuteBtnStyleAccName" />
+        <Setter Property="AutomationProperties.AutomationId" Value="UnmuteButton" />
+    </Style>
+
+    <!-- Style for loud speaker button when it's ON. Shows "speaker" fonticon -->
+    <Style x:Key="LoudSpeakerOnButtonStyle" TargetType="Button" BasedOn="{StaticResource SkypeButtonStyle}">
+        <Setter Property="Content" Value="&#xE400;"/>
+        <Setter Property="AutomationProperties.Name" Value="Turn off loud speaker" x:Uid="LoudSpeakBtnOnStyleAccName" />
+        <Setter Property="AutomationProperties.AutomationId" Value="TurnOffLoudSpeakerButton" />
+    </Style>
+
+    <!-- Style for loud speaker button when it's OFF. Shows "crossed speaker" fonticon -->
+    <Style x:Key="LoudSpeakerOffButtonStyle" TargetType="Button" BasedOn="{StaticResource SkypeButtonStyle}">
+        <Setter Property="Content" Value="&#xE403;"/>
+        <Setter Property="AutomationProperties.Name" Value="Turn on loud speaker" x:Uid="LoudSpeakBtnOffStyleAccName" />
+        <Setter Property="AutomationProperties.AutomationId" Value="TurnOnLoudSpeakerButton" />
+    </Style>
+
+    <Style x:Key="SendChatButtonStyle" TargetType="Button" BasedOn="{StaticResource SkypeButtonStyle}">
+        <Setter Property="Content" Value="&#xE323;"/>
+    </Style>
+
+    <!-- End Call Button (Red) -->
+    <Style x:Key="EndCallButtonStyle" TargetType="Button" BasedOn="{StaticResource SkypeButtonStyle}">
+        <Setter Property="Content" Value="&#xE101;"/>
+        <Setter Property="Background" Value="{ThemeResource EndCallButtonBrush}" />
+        <Setter Property="AutomationProperties.Name" Value="End Call" x:Uid="CallEndCallBtnStyleAccName" />
+        <Setter Property="Template" Value="{ThemeResource SkypeDefaultRed}" />
+    </Style>
+
+    <Style x:Key="SkypeCallsListItemIconButtonStyle" TargetType="Button" >
+        <Setter Property="Width" Value="24"/>
+        <Setter Property="Height" Value="24"/>
+        <Setter Property="Template" >
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <FontIcon
+                            FontSize="24"
+                            FontFamily="{ThemeResource SkypeCallsGlyphFont}"
+                            Glyph="{TemplateBinding Content}"
+                            />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SkypeFontIconButtonStyle" TargetType="Button" >
+        <Setter Property="Width" Value="48"/>
+        <Setter Property="Height" Value="48"/>
+        <Setter Property="Template" >
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>                        
+                        <FontIcon
+                            FontSize="48"                        
+                            FontFamily="{ThemeResource SkypeFont}"
+                            Glyph="{TemplateBinding Content}"
+                            />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Hamburger button -->
+    <Style x:Key="HamburgerButtonStyle" TargetType="Button" BasedOn="{StaticResource SkypeFontIconButtonStyle}">
+        <Setter Property="Content" Value="&#xE30A;"/>
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="Foreground" Value="{ThemeResource HeaderIconBrush}"/>
+    </Style>
+
+    <!-- Unlock button -->
+    <Style x:Key="UnlockButtonStyle" TargetType="Button" BasedOn="{StaticResource SkypeFontIconButtonStyle}">
+        <Setter Property="Content" Value="&#xE609;"/>
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="Foreground" Value="{ThemeResource HeaderIconBrush}"/>
+    </Style>
+
+    <!-- Conversation header Chat bubble button -->
+    <Style x:Key="ChatBubbleButtonStyle" TargetType="Button" BasedOn="{StaticResource SkypeFontIconButtonStyle}">
+        <Setter Property="Content" Value="&#xE300;"/>
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="Foreground" Value="{ThemeResource HeaderIconBrush}" />
+    </Style>
+
+    <!-- Conversation header FullScreenOn button -->
+    <Style x:Key="FullScreenOnButtonStyle" TargetType="Button" >
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Foreground" Value="{ThemeResource HeaderIconBrush}" />
+        <Setter Property="Template" >
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Height="48"
+                          Width="48"
+                          HorizontalAlignment="Left"
+                          >
+                        <FontIcon
+                            FontSize="48"                        
+                            FontFamily="{ThemeResource SkypeFont}"
+                            Glyph="&#xE404;"
+                            />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Conversation header FullScreenOff button -->
+    <Style x:Key="FullScreenOffButtonStyle" TargetType="Button" >
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Foreground" Value="{ThemeResource HeaderIconBrush}" />
+        <Setter Property="Template" >
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Height="48"
+                          Width="48"
+                          HorizontalAlignment="Left"
+                          >
+                        <FontIcon
+                            FontSize="48"                        
+                            FontFamily="{ThemeResource SkypeFont}"
+                            Glyph="&#xE405;"
+                            />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Rounded Button -->
+    <Style x:Key="RoundedBlueOnBlueButtonStyle" TargetType="Button">
+        <Setter Property="BorderBrush" Value="{ThemeResource SkypeWhiteBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource SkypeWhiteBrush}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="SemiLight" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent"
+                        HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
+                        Width="{TemplateBinding Width}"
+                        Height="{TemplateBinding Height}"
+                        >
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="MouseOver" />
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames 
+                                            Storyboard.TargetName="ButtonEllipse" 
+                                            Storyboard.TargetProperty="(Shape.Fill)"
+                                            >
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SkypeBlueButtonPressedBackgroundBrush}"/>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ButtonEllipse"  Storyboard.TargetProperty="(Shape.Opacity)">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="0.5"/>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="FocusStates">
+                                <VisualState x:Name="Focused">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames 
+                                            Storyboard.TargetName="FocusVisual" 
+                                            Storyboard.TargetProperty="Visibility"
+                                            >
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Unfocused">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames 
+                                            Storyboard.TargetName="FocusVisual" 
+                                            Storyboard.TargetProperty="Visibility"
+                                            >
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed"/>
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Rectangle Name="FocusVisual" 
+                            Visibility="Collapsed"
+                            Margin="2" 
+                            Stroke="{TemplateBinding Foreground}"
+                            StrokeThickness="1" 
+                            StrokeDashArray="1.5 1.5"
+                            />
+                        <Ellipse Name="ButtonEllipse"
+                            Fill="{ThemeResource SkypeBlueButtonBackgroundBrush}"
+                            />
+                        <ContentPresenter/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="MessageTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="SemiLight" />
+        <Setter Property="Foreground" Value="{ThemeResource SkypeBlackBrush}" />
+        <Setter Property="Margin" Value="10" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <DataTemplate x:Key="MessageItemSentByMeTemplate">
+        <Grid
+            Margin="40,0,10,0"
+            Background="LightBlue"
+            HorizontalAlignment="Right"
+            >
+            <TextBlock 
+                Style="{StaticResource MessageTextStyle}"
+                Text="{Binding Text}"
+                TextTrimming="WordEllipsis"
+                />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="MessageItemSentByOthersTemplate">
+        <Grid Margin="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <FontIcon
+                VerticalAlignment="Top"
+                Grid.Column="0"
+                Margin="0"
+                FontSize="48"
+                FontFamily="{ThemeResource SkypeFont}"
+                Glyph="&#xF210;"
+                Foreground="{ThemeResource SkypeBlueBrush}"
+                />
+            <Grid
+                Grid.Column="1"
+                HorizontalAlignment="Left"
+                Margin="10,0,40,0"
+                Background="LightSkyBlue"
+                >
+                <TextBlock 
+                    Style="{StaticResource MessageTextStyle}"
+                    Text="{Binding Text}"
+                    />
+            </Grid>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="MessageItemInlineTemplate">
+        <TextBlock
+            HorizontalAlignment="Center"
+            Style="{StaticResource MessageTextStyle}"
+            Text="{Binding Text}"
+            />
+    </DataTemplate>
+
+    <!--  Segoe MDL2 Font  -->
+    <FontFamily x:Key="SkypeSetupConfirmationFont">ms-appx:///SkypeApp/Assets/SkypMDL2.ttf#Skype MDL2 Assets</FontFamily>
+    
+    <Style x:Key="ListItemDisplayText" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="SemiLight" />
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="Foreground" Value="{ThemeResource SystemColorWindowTextColor}" />
+    </Style>
+
+    <Style x:Key="ListItemSecondaryDisplayText" TargetType="TextBlock" >
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="SemiLight" />
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="Foreground" Value="{ThemeResource DefaultTextSecondaryBrush}" />
+    </Style>
+
+    <Style x:Key="ListItemTertiaryDisplayText" TargetType="TextBlock" >
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="10" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontWeight" Value="SemiLight" />
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="Foreground" Value="{ThemeResource DefaultTextSecondaryBrush}" />
+    </Style>
+
+    <Style x:Key="HeaderTextStyle" TargetType="TextBlock" >
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{ThemeResource SkypeLightTextForegroundBrush}" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontFamily" Value="{ThemeResource SkypeFont}" />
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style x:Key="VerticalList" TargetType="GridView" >
+        <Setter Property="ScrollViewer.IsHorizontalScrollChainingEnabled" Value="False" />
+        <Setter Property="ScrollViewer.VerticalScrollMode" Value="Auto" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Disabled" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Hidden" />
+    </Style>
+
+    <!-- Rectangular Button Style -->
+    <Style x:Key="RectangularButtonStyle" TargetType="Button">
+        <Setter Property="MinWidth" Value="120"/>
+    </Style>
+
+    <Style x:Key="RectangularButtonWithAccentBrushStyle" TargetType="Button">
+        <Setter Property="MinWidth" Value="120"/>
+        <Setter Property="Background" Value="{ThemeResource RectangularButtonBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource RectangularButtonForegroundBrush}" />
+    </Style>
+
+    <!-- Ellipse used to display a Medium (96*96) size Avatar Style -->
+    <Style x:Key="AvatarControlMediumStyle" TargetType="controls:Avatar">
+        <Setter Property="Width" Value="96"/>
+        <Setter Property="Height" Value="96"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="AutomationProperties.AccessibilityView" Value="Raw"/>
+    </Style>
+
+    <!-- Ellipse used to display a Small (48*48) size Avatar Style -->
+    <Style x:Key="AvatarControlSmallStyle" TargetType="controls:Avatar">
+        <Setter Property="Width" Value="48"/>
+        <Setter Property="Height" Value="48"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="AutomationProperties.AccessibilityView" Value="Raw"/>
+    </Style>
+
+    <!-- FontIcon Style -->
+    <Style x:Key="FontIconStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="24"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="FontFamily" Value="{ThemeResource SkypeSetupConfirmationFont}"/>
+        <Setter Property="AutomationProperties.AccessibilityView" Value="Raw"/>
+    </Style>
+
+    <!-- Phone number and code entry text input Style -->
+    <Style x:Key="NumberTextBoxStyle" TargetType="TextBox">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="MaxWidth" Value="570"/>
+    </Style>
+
+    <!-- Subheader Text Style -->
+    <Style x:Key="SubHeaderTextStyle" TargetType="TextBlock" BasedOn="{StaticResource SubheaderTextBlockStyle}">
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="TextAlignment" Value="Left"/>
+    </Style>
+
+    <!-- Title Text Style -->
+    <Style x:Key="TitleTextStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}">
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="TextAlignment" Value="Left"/>
+    </Style>
+
+    <!-- Subtitle Text Style -->
+    <Style x:Key="SubtitleTextStyle" TargetType="TextBlock" BasedOn="{StaticResource SubtitleTextBlockStyle}">
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="TextAlignment" Value="Left"/>
+    </Style>
+    
+    <!-- Body Text Style -->
+    <Style x:Key="BodyTextStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="TextAlignment" Value="Left"/>
+    </Style>
+
+    <!-- Caption Text Style -->
+    <Style x:Key="CaptionTextStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="TextAlignment" Value="Left"/>
+    </Style>
+
+    <!-- Text Error Style -->
+    <Style x:Key="TextErrorStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyTextBlockStyle}">
+        <Setter Property="Foreground" Value="{ThemeResource SystemColorHotlightColor}" />
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="TextAlignment" Value="Left"/>
+    </Style>
+
+    <!-- Hyperlink Button Style -->
+    <Style x:Key="HyperlinkButtonStyle" TargetType="HyperlinkButton">
+        <Setter Property="Foreground" Value="{ThemeResource SystemColorControlAccentColor}"/>
+    </Style>
+    
+    <!-- Templates -->
+    <DataTemplate x:Key="ZoomedOutGroupHeader">
+        <Grid
+            Margin="5"
+            Width="80"
+            Height="80"
+            Background="DeepSkyBlue"
+            >
+            <TextBlock
+                TextAlignment="Center"
+                Style="{StaticResource ListItemDisplayText}"
+                Foreground="White"
+                FontWeight="Bold"
+                Text="{Binding Group.Name}"
+                />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate x:Key="PersonItem" >
+        <StackPanel
+            Orientation="Horizontal"
+            Margin="5"
+            Width="280"
+            Height="48"
+            >
+            <controls:Avatar
+                Width="48"
+                Height="48"
+                Margin="0"
+                AutomationProperties.AutomationId="Avatar"
+                AutomationProperties.AccessibilityView="Raw"
+                Image="{Binding Avatar.Image}"
+                />
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock
+                    Grid.Column="1"
+                    Grid.Row="0"
+                    Margin="5"
+                    Style="{StaticResource ListItemDisplayText}"
+                    Text="{Binding DisplayName}"
+                    AutomationProperties.AutomationId="ListItemDisplayName"
+                    />
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ZoomedInGroupHeader" >
+        <Border
+            Margin="5"
+            Width="40"
+            Height="40"
+            Background="{ThemeResource SkypeBlueBrush}"
+            >
+            <TextBlock
+                TextAlignment="Center"
+                Style="{StaticResource ListItemDisplayText}"
+                Foreground="{ThemeResource SkypeWhiteBrush}"
+                Text="{Binding Name}"
+                />
+        </Border>
+    </DataTemplate>
+
+    <!--  Style of the BrandingText on the VideoApp MainPage  -->
+    <Style x:Key="SkypeCallingMDL2AssetsStyle"
+        TargetType="TextBlock"
+        >
+        <Setter Property="FontFamily" Value="{ThemeResource SkypeCallsGlyphFont}" />
+    </Style>
+
+    <Style x:Key="SkypeCallDetailsSmallGlyph"
+        BasedOn="{StaticResource SkypeCallingMDL2AssetsStyle}"
+        TargetType="TextBlock"
+        >
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <Style x:Key="SkypeCallDetailsLargeGlyph"
+        BasedOn="{StaticResource SkypeCallingMDL2AssetsStyle}"
+        TargetType="TextBlock"
+        >
+        <Setter Property="FontSize" Value="24" />
+    </Style>
+    
+    <Style x:Key="MainPageSelectedContentStyle"
+        TargetType="ContentControl"
+        >
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <!--  Style of the list item used in filtered/collapsed call history and call details  -->
+    <Style x:Key="SkypeCallHistoryListItemGridStyle"
+        TargetType="Grid"
+        >
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <ControlTemplate x:Key="InvisibleButtonTemplate"
+        TargetType="Button"
+        >
+        <Grid x:Name="Grid"
+            Background="Transparent"
+            >
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualStateGroup.Transitions>
+                        <VisualTransition From="Pressed" To="PointerOver">
+                            <Storyboard>
+                                <PointerUpThemeAnimation Storyboard.TargetName="Grid" />
+                            </Storyboard>
+                        </VisualTransition>
+                        <VisualTransition From="PointerOver" To="Normal">
+                            <Storyboard>
+                                <PointerUpThemeAnimation Storyboard.TargetName="Grid" />
+                            </Storyboard>
+                        </VisualTransition>
+                        <VisualTransition From="Pressed" To="Normal">
+                            <Storyboard>
+                                <PointerUpThemeAnimation Storyboard.TargetName="Grid" />
+                            </Storyboard>
+                        </VisualTransition>
+                    </VisualStateGroup.Transitions>
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver" />
+                    <VisualState x:Name="Pressed">
+                        <Storyboard>
+                            <PointerDownThemeAnimation Storyboard.TargetName="Grid" />
+                        </Storyboard>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <Storyboard>
+                            <ObjectAnimationUsingKeyFrames 
+                                Storyboard.TargetName="ContentPresenter"
+                                Storyboard.TargetProperty="Foreground">
+                                <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                            </ObjectAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+
+            <Border x:Name="Border"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                >
+                <ContentPresenter x:Name="ContentPresenter"
+                    Margin="{TemplateBinding Padding}"
+                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                    AutomationProperties.AccessibilityView="Raw"
+                    Content="{TemplateBinding Content}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                    Foreground="{TemplateBinding Foreground}" 
+                    />
+            </Border>
+        </Grid>
+    </ControlTemplate>
+
+    <Style x:Key="InvisibleButtonStyle"
+        TargetType="Button"
+        >
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template" Value="{StaticResource InvisibleButtonTemplate}" />
+    </Style>
+    
+    <!--  Style of the empty list message  -->
+    <Style x:Key="EmptyListMessageStyle"
+        BasedOn="{StaticResource BodyTextBlockStyle}"
+        TargetType="TextBlock"
+        >
+        <Setter Property="Margin" Value="12,12,12,0" />
+        <Setter Property="Foreground" Value="{ThemeResource SystemColorWindowTextColor}" />
+    </Style>
+
+    <!--  * This Footer footer template is required for all listviews to match Threshold specs - http://osguni/?Lvl010=6876&id=19284 *  -->
+    <DataTemplate x:Key="ListViewFooterTemplate">
+        <Grid Height="84" />
+    </DataTemplate>
+
+    <Style x:Key="SkypeCallsAppBarButton"
+        TargetType="AppBarButton"
+        >
+        <Setter Property="FontFamily" Value="Segoe UI Symbol" />
+    </Style>
+
+    <!--  Call history  -->
+
+    <!--  Contact ellipse style  -->
+    <Style x:Key="SkypeCallHistoryContactImageEllipseStyle"
+        TargetType="Ellipse"
+        >
+        <Setter Property="Height" Value="48" />
+        <Setter Property="Margin" Value="12,12,0,0" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Fill" Value="{ThemeResource ContactImageEllipseBrush}" />
+    </Style>
+  
+    <!--  Style of the call history contact details button  -->
+    <Style x:Key="SkypeCallHistoryContactDetailsButtonStyle"
+        BasedOn="{StaticResource InvisibleButtonStyle}"
+        TargetType="Button"
+        >
+        <Setter Property="MaxHeight" Value="48" />
+        <Setter Property="Padding" Value="16,0,16,0" />
+    </Style>
+
+    <!--  Style of the first line on an item in filtered/collapsed call history  -->
+    <!--  and call details for normal skype calls  -->
+    <Style x:Key="SkypeCallHistoryItemIdentifierStyle"
+        BasedOn="{StaticResource BodyTextBlockStyle}"
+        TargetType="TextBlock"
+        >
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="Margin" Value="0,0,4,0" />
+        <Setter Property="Foreground" Value="{ThemeResource SystemColorWindowTextColor}" />
+    </Style>
+
+    <!--  Style of the first line on an item in filtered/collapsed call history  -->
+    <!--  and call details for disabled skype calls  -->
+    <Style x:Key="DisabledSkypeCallHistoryItemIdentifierStyle"
+        BasedOn="{StaticResource SkypeCallHistoryContactDetailsButtonStyle}"
+        TargetType="TextBlock"
+        >
+        <Setter Property="Foreground" Value="{ThemeResource DefaultTextSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="Margin" Value="0,0,4,0" />
+    </Style>
+
+    <!--  Style of the second and third line on an item in filtered/collapsed call history  -->
+    <!--  and call details for normal skype calls  -->
+    <Style x:Key="SkypeCallHistoryItemDetailsStyle"
+        BasedOn="{StaticResource CaptionTextBlockStyle}"
+        TargetType="TextBlock"
+        >
+        <Setter Property="Foreground" Value="{ThemeResource DefaultTextSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+
+    <Style x:Key="SkypeCallDetailsItemDetailsStyle"
+        BasedOn="{StaticResource CaptionTextBlockStyle}"
+        TargetType="TextBlock"
+        >
+        <Setter Property="Foreground" Value="{ThemeResource DefaultTextSecondaryBrush}" />
+    </Style>
+
+    <!--  Style of the second and third line on an item in filtered/collapsed call history  -->
+    <!--  and call details for missed skype calls  -->
+    <Style x:Key="MissedSkypeCallHistoryItemDetailsStyle"
+        BasedOn="{StaticResource SkypeCallHistoryItemDetailsStyle}"
+        TargetType="TextBlock"
+        >
+        <Setter Property="Foreground" Value="{ThemeResource DefaultTextAccentBrush}" />
+    </Style>
+
+    <Style x:Key="MissedSkypeCallDetailsItemDetailsStyle"
+        BasedOn="{StaticResource CaptionTextBlockStyle}"
+        TargetType="TextBlock"
+        >
+        <Setter Property="Foreground" Value="{ThemeResource DefaultTextAccentBrush}" />
+    </Style>
+
+    <!--  Style of the second and third line on an item in filtered/collapsed call history  -->
+    <!--  and call details for disabled skype calls  -->
+    <Style x:Key="DisabledSkypeCallHistoryItemDetailsStyle"
+        BasedOn="{StaticResource SkypeCallHistoryItemDetailsStyle}"
+        TargetType="TextBlock"
+        >
+        <Setter Property="Foreground" Value="{ThemeResource DefaultTextSecondaryBrush}" />
+    </Style>
+
+    <Style x:Key="DisabledSkypeCallDetailsItemDetailsStyle"
+        BasedOn="{StaticResource CaptionTextBlockStyle}"
+        TargetType="TextBlock"
+        >
+        <Setter Property="Foreground" Value="{ThemeResource DefaultTextSecondaryBrush}" />
+    </Style>
+
+    <!--  Style of the list item used in callhistory  -->
+    <Style x:Key="SkypeCallHistoryListViewStyle"
+        TargetType="ListView">
+        <!--  Remove the add animation to speed up "filter"  -->
+        <Setter Property="ItemContainerTransitions">
+            <Setter.Value>
+                <TransitionCollection>
+                    <EntranceThemeTransition IsStaggeringEnabled="False" />
+                </TransitionCollection>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SkypeCallDetailsItemDetailsGlyphStyle"
+        BasedOn="{StaticResource SkypeCallDetailsSmallGlyph}"
+        TargetType="TextBlock"
+        >
+        <Setter Property="Foreground" Value="{ThemeResource DefaultTextAccentBrush}" />
+    </Style>
+
+    <!--  Style of the list item used in filtered/collapsed call history and call details  -->
+    <Style x:Key="SkypeCallHistoryListItemContainerStyle"
+        TargetType="ListViewItem"
+        >
+        <Setter Property="AutomationProperties.AccessibilityView" Value="Raw" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="MinHeight" Value="72" />
+        <Setter Property="Padding" Value="0" />
+    </Style>  
+
+    <converters:CallHistoryItemStyleConverter x:Key="skypeCallHistoryItemIdentifierStyleConverter"
+        DisabledStyle="{StaticResource DisabledSkypeCallHistoryItemIdentifierStyle}"
+        MissedStyle="{StaticResource SkypeCallHistoryItemIdentifierStyle}"
+        NormalStyle="{StaticResource SkypeCallHistoryItemIdentifierStyle}" />
+
+    <converters:CallHistoryItemStyleConverter x:Key="skypeCallHistoryItemDetailsStyleConverter"
+        DisabledStyle="{StaticResource DisabledSkypeCallHistoryItemDetailsStyle}"
+        MissedStyle="{StaticResource MissedSkypeCallHistoryItemDetailsStyle}"
+        NormalStyle="{StaticResource SkypeCallHistoryItemDetailsStyle}" />
+
+    <converters:CallHistoryItemStyleConverter x:Key="skypeCallDetailsItemDetailsStyleConverter"
+        DisabledStyle="{StaticResource DisabledSkypeCallDetailsItemDetailsStyle}"
+        MissedStyle="{StaticResource MissedSkypeCallDetailsItemDetailsStyle}"
+        NormalStyle="{StaticResource SkypeCallDetailsItemDetailsStyle}" />
+
+    <converters:EnterCodeButtonStyleConverter x:Key="SetupEnterCodeButtonStyleConverter"
+        SelectedStyle="{StaticResource RectangularButtonWithAccentBrushStyle}"
+        NormalStyle="{StaticResource RectangularButtonStyle}" />
+
+</ResourceDictionary>
+

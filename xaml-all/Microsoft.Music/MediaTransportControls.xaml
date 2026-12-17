@@ -1,0 +1,218 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:musicControls="using:MS.Entertainment.Music.Controls"
+    xmlns:mvm="MS.Entertainment.Music.ViewModel"
+    x:Class="MS.Entertainment.Music.Controls.MediaTransportControls"
+    FlowDirection="LeftToRight">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <Double x:Key="ButtonOnIndicatorOpacity" Value="0.2" />
+                    <SolidColorBrush x:Key="ButtonOnIndicatorFill" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="ButtonOnIndicatorStroke" Color="#00FFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <Double x:Key="ButtonOnIndicatorOpacity" Value="1" />
+                    <SolidColorBrush x:Key="ButtonOnIndicatorFill" Color="#00FFFFFF" />
+                    <SolidColorBrush x:Key="ButtonOnIndicatorStroke" Color="{ThemeResource SystemColorWindowTextColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Style x:Key="ButtonOnIndicatorEllipseStyle" TargetType="Ellipse">
+                <Setter Property="Margin" Value="6" />
+                <Setter Property="Fill" Value="{ThemeResource ButtonOnIndicatorFill}" />
+                <Setter Property="Stroke" Value="{ThemeResource ButtonOnIndicatorStroke}" />
+                <Setter Property="Opacity" Value="{ThemeResource ButtonOnIndicatorOpacity}" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <UserControl.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="48" />
+                <RowDefinition Height="48" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="ThemeStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="DarkTheme">
+                            <VisualState.Setters>
+                                <Setter Target="m_previousButton.Background" Value="White" />
+                                <Setter Target="PlayPauseButton.Background" Value="White" />
+                                <Setter Target="m_nextButton.Background" Value="White" />
+                                <Setter Target="RepeatButton.Background" Value="White" />
+                                <Setter Target="ShuffleButton.Background" Value="White" />
+                                <Setter Target="MoreButton.Background" Value="White" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid x:Name="SeekBar" ColumnSpan="6" Margin="12,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Resources>
+                        <musicControls:MediaTransportControlsSliderToolTipConverter x:Key="ToolTipConverter" />
+                    </Grid.Resources>
+                    <Grid.Children>
+                        <TextBlock x:Name="m_elapsedTimeTextBlock"
+                            Style="{StaticResource MTCTimeTextBlockStyle}"
+                            MinWidth="24"
+                            Margin="0,0,10,0"
+                            VerticalAlignment="Center"
+                            Foreground="{ThemeResource PrimaryForegroundLightBrush}" />
+                        <Slider x:Name="m_scrubberSlider"
+                            Style="{StaticResource SeekbarSliderStyle}"
+                            Column="1"
+                            Margin="0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Maximum="400"
+                            Minimum="0"
+                            SmallChange="50"
+                            ThumbToolTipValueConverter="{StaticResource ToolTipConverter}"
+                            Value="0">
+                            <Slider.Name>
+                                <CustomResource ResourceKey="IDS_TRANSPORT_CONTROLS_SEEKBAR_LABEL" />
+                            </Slider.Name>
+                            <Slider.IsEnabled>
+                                <Binding Path="IsPlayPauseEnabled" />
+                            </Slider.IsEnabled>
+                        </Slider>
+                        <ProgressBar x:Name="m_progressBar"
+                            Column="1"
+                            Margin="0,2,0,0"
+                            Foreground="{ThemeResource PrimaryForegroundLightBrush}"
+                            IsIndeterminate="True"
+                            IsTabStop="False"
+                            Maximum="100"
+                            Opacity="{ThemeResource SecondaryForegroundOpacity}" />
+                        <TextBlock x:Name="m_durationTextBlock"
+                            Style="{StaticResource MTCTimeTextBlockStyle}"
+                            Column="2"
+                            MinWidth="24"
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center"
+                            Foreground="{ThemeResource PrimaryForegroundLightBrush}"
+                            TextAlignment="Right">
+                            <TextBlock.Text>
+                                <Binding Path="TrackDurationString" />
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </Grid.Children>
+                </Grid>
+                <Button x:Name="m_previousButton" AutomationId="PreviousButton" Style="{StaticResource MediaTransportControlButtonStyle}" Row="1" HorizontalAlignment="Center">
+                    <Button.Name>
+                        <CustomResource ResourceKey="IDS_TRANSPORT_CONTROLS_SKIP_TO_PREVIOUS_SONG_ACCESSIBILITY_LABEL" />
+                    </Button.Name>
+                    <Button.IsEnabled>
+                        <Binding Path="IsPlayPauseEnabled" />
+                    </Button.IsEnabled>
+                    <Button.Content>
+                        <commonControls:MvrFontIcon Style="{StaticResource MediaTransportControlFontIconStyle}" GlyphName="Previous" />
+                    </Button.Content>
+                </Button>
+                <Button x:Name="PlayPauseButton"
+                    AutomationId="PlayPauseButton"
+                    Style="{StaticResource MediaTransportControlButtonStyle}"
+                    Row="1"
+                    Column="1"
+                    HorizontalAlignment="Center">
+                    <Button.IsEnabled>
+                        <Binding Path="IsPlayPauseEnabled" />
+                    </Button.IsEnabled>
+                    <Button.Content>
+                        <commonControls:MvrFontIcon Style="{StaticResource MediaTransportControlFontIconStyle}">
+                            <commonControls:MvrFontIcon.GlyphName>
+                                <Binding Path="PlayButtonGlyph" Mode="OneWay" />
+                            </commonControls:MvrFontIcon.GlyphName>
+                        </commonControls:MvrFontIcon>
+                    </Button.Content>
+                </Button>
+                <Button x:Name="m_nextButton"
+                    AutomationId="NextButton"
+                    Style="{StaticResource MediaTransportControlButtonStyle}"
+                    Row="1"
+                    Column="2"
+                    HorizontalAlignment="Center">
+                    <Button.Name>
+                        <CustomResource ResourceKey="IDS_TRANSPORT_CONTROLS_SKIP_TO_NEXT_SONG_ACCESSIBILITY_LABEL" />
+                    </Button.Name>
+                    <Button.IsEnabled>
+                        <Binding Path="IsPlayPauseEnabled" />
+                    </Button.IsEnabled>
+                    <Button.Content>
+                        <commonControls:MvrFontIcon Style="{StaticResource MediaTransportControlFontIconStyle}" GlyphName="Next" />
+                    </Button.Content>
+                </Button>
+                <Button x:Name="RepeatButton"
+                    AutomationId="RepeatButton"
+                    Style="{StaticResource MediaTransportControlButtonStyle}"
+                    Row="1"
+                    Column="3"
+                    HorizontalAlignment="Center">
+                    <Button.IsEnabled>
+                        <Binding Path="IsPlayPauseEnabled" />
+                    </Button.IsEnabled>
+                    <Button.Content>
+                        <Grid>
+                            <Grid.Children>
+                                <Ellipse Style="{StaticResource ButtonOnIndicatorEllipseStyle}" />
+                                <commonControls:MvrFontIcon Style="{StaticResource MediaTransportControlFontIconStyle}" />
+                            </Grid.Children>
+                        </Grid>
+                    </Button.Content>
+                </Button>
+                <Button x:Name="ShuffleButton"
+                    AutomationId="ShuffleButton"
+                    Style="{StaticResource MediaTransportControlButtonStyle}"
+                    Row="1"
+                    Column="4"
+                    HorizontalAlignment="Center">
+                    <Button.IsEnabled>
+                        <Binding Path="IsPlayPauseEnabled" />
+                    </Button.IsEnabled>
+                    <Button.Content>
+                        <Grid>
+                            <Grid.Children>
+                                <Ellipse Style="{StaticResource ButtonOnIndicatorEllipseStyle}" />
+                                <commonControls:MvrFontIcon Style="{StaticResource MediaTransportControlFontIconStyle}" />
+                            </Grid.Children>
+                        </Grid>
+                    </Button.Content>
+                </Button>
+                <Button x:Name="MoreButton"
+                    AutomationId="MoreButton"
+                    Style="{StaticResource MediaTransportControlButtonStyle}"
+                    Row="1"
+                    Column="5"
+                    HorizontalAlignment="Center"
+                    Visibility="Collapsed">
+                    <Button.Name>
+                        <CustomResource ResourceKey="IDS_TRANSPORT_CONTROLS_MORE_ACTIONS_ACCESSIBILITY_LABEL" />
+                    </Button.Name>
+                    <Button.Content>
+                        <commonControls:MvrFontIcon Style="{StaticResource MediaTransportControlFontIconStyle}" GlyphName="More" />
+                    </Button.Content>
+                </Button>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

@@ -1,0 +1,35 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FeedbackApp.UIF.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="FeedbackApp.UIF.Views.UnderConstruction"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <Page.Content>
+        <Grid x:Name="LayoutRoot">
+            <Grid.ChildrenTransitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition />
+                </TransitionCollection>
+            </Grid.ChildrenTransitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <StackPanel Row="0" Margin="19,0,0,0">
+                    <StackPanel.Children>
+                        <TextBlock Text="Windows Feedback" Style="{ThemeResource TitleTextBlockStyle}" Margin="0,12,0,0" />
+                        <TextBlock Text="Under construction" Margin="0,-6.5,0,26.5" Style="{ThemeResource HeaderTextBlockStyle}" CharacterSpacing="{ThemeResource PivotHeaderItemCharacterSpacing}" />
+                    </StackPanel.Children>
+                </StackPanel>
+                <Grid x:Name="ContentRoot" Row="1" Margin="19,9.5,19,0">
+                    <Grid.Children>
+                        <TextBlock Text="The new user initiated feedback (UIF) experience is still under construction (but will be available soon). In the mean time, please continue to use Feedback Hub to send feedback on Mobile." FontSize="16" TextWrapping="Wrap" />
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

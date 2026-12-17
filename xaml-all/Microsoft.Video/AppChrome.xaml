@@ -1,0 +1,353 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:commonUtils="using:MS.Entertainment.Common.Utilities"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sharedShell="using:MS.Entertainment.UI.Shell"
+    xmlns:utils="using:MS.Entertainment.Utilities"
+    x:Class="MS.Entertainment.UI.Shell.AppChrome"
+    Background="{ThemeResource SecondaryBackgroundBrush}"
+    AutoFire="True">
+    <Page.Resources>
+        <Style x:Key="HamburgerButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#00FFFFFF" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ControlTemplate.Template>
+                            <Grid Background="#00FFFFFF">
+                                <Grid.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualStateGroup.States>
+                                            <VisualState x:Name="Normal" />
+                                            <VisualState x:Name="PointerOver">
+                                                <VisualState.Storyboard>
+                                                    <Storyboard>
+                                                        <Storyboard.Children>
+                                                            <ObjectAnimationUsingKeyFrames TargetName="DisplayBounds" TargetProperty="Background">
+                                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlBackgroundListLowBrush}" />
+                                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                            </ObjectAnimationUsingKeyFrames>
+                                                            <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="BorderBrush">
+                                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumLowBrush}" />
+                                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                            </ObjectAnimationUsingKeyFrames>
+                                                            <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseHighBrush}" />
+                                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                            </ObjectAnimationUsingKeyFrames>
+                                                        </Storyboard.Children>
+                                                    </Storyboard>
+                                                </VisualState.Storyboard>
+                                            </VisualState>
+                                            <VisualState x:Name="Pressed">
+                                                <VisualState.Storyboard>
+                                                    <Storyboard>
+                                                        <Storyboard.Children>
+                                                            <ObjectAnimationUsingKeyFrames TargetName="DisplayBounds" TargetProperty="Background">
+                                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlBackgroundListMediumBrush}" />
+                                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                            </ObjectAnimationUsingKeyFrames>
+                                                            <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="BorderBrush">
+                                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightTransparentBrush}" />
+                                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                            </ObjectAnimationUsingKeyFrames>
+                                                            <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseHighBrush}" />
+                                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                            </ObjectAnimationUsingKeyFrames>
+                                                            <PointerDownThemeAnimation TargetName="DisplayBounds" />
+                                                        </Storyboard.Children>
+                                                    </Storyboard>
+                                                </VisualState.Storyboard>
+                                            </VisualState>
+                                            <VisualState x:Name="Disabled">
+                                                <VisualState.Storyboard>
+                                                    <Storyboard>
+                                                        <Storyboard.Children>
+                                                            <ObjectAnimationUsingKeyFrames TargetName="DisplayBounds" TargetProperty="Background">
+                                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlBackgroundBaseLowBrush}" />
+                                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                            </ObjectAnimationUsingKeyFrames>
+                                                            <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseLowBrush}" />
+                                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                            </ObjectAnimationUsingKeyFrames>
+                                                            <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="BorderBrush">
+                                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledTransparentBrush}" />
+                                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                            </ObjectAnimationUsingKeyFrames>
+                                                        </Storyboard.Children>
+                                                    </Storyboard>
+                                                </VisualState.Storyboard>
+                                            </VisualState>
+                                        </VisualStateGroup.States>
+                                    </VisualStateGroup>
+                                </Grid.VisualStateGroups>
+                                <Grid.Children>
+                                    <Grid x:Name="DisplayBounds" Margin="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                                        <Grid.Children>
+                                            <ContentPresenter x:Name="ContentPresenter"
+                                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                AccessibilityView="Raw"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                Content="{TemplateBinding Content}"
+                                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                ContentTransitions="{TemplateBinding ContentTransitions}" />
+                                        </Grid.Children>
+                                    </Grid>
+                                </Grid.Children>
+                            </Grid>
+                        </ControlTemplate.Template>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <ControlTemplate x:Key="DownloadCountControlCompactTemplate" TargetType="commonControls:DownloadCountControl">
+            <ControlTemplate.Template>
+                <Button x:Name="NavigateToDownloadManagerButton"
+                    AutomationId="DownloadCountControlButton"
+                    Style="{StaticResource ListButtonStyle}"
+                    Width="48"
+                    Height="48"
+                    Margin="-10,0,0,0">
+                    <Button.VisualStateGroups>
+                        <VisualStateGroup x:Name="DownloadManagerStates">
+                            <VisualStateGroup.States>
+                                <VisualState x:Name="NotDownloading">
+                                    <VisualState.Setters>
+                                        <Setter Target="NavigateToDownloadManagerButton.Visibility" Value="Collapsed" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="DownloadActive" />
+                                <VisualState x:Name="DownloadError" />
+                            </VisualStateGroup.States>
+                        </VisualStateGroup>
+                    </Button.VisualStateGroups>
+                    <Button.Content>
+                        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <commonControls:MvrFontIcon x:Name="DownloadGlyph" Column="1" VerticalAlignment="Center" FontSize="18" GlyphName="Download" />
+                                <TextBlock x:Name="NumberOfActiveDownloads" Column="2" VerticalAlignment="Center" FontWeight="SemiBold" />
+                            </Grid.Children>
+                        </Grid>
+                    </Button.Content>
+                </Button>
+            </ControlTemplate.Template>
+        </ControlTemplate>
+        <Style x:Key="DownloadCountControlCompactStyle" TargetType="commonControls:DownloadCountControl">
+            <Setter Property="Template" Value="{StaticResource DownloadCountControlCompactTemplate}" />
+        </Style>
+    </Page.Resources>
+    <Page.Content>
+        <Grid x:Name="MainGrid" Background="{ThemeResource SecondaryBackgroundBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition x:Name="HeaderRow" Height="{StaticResource AppChromeHeaderHeight}" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="ViewportStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="LargeViewport" />
+                        <VisualState x:Name="NormalViewport">
+                            <VisualState.Setters>
+                                <Setter Target="PivotSplitView.OpenPaneLength" Value="{StaticResource NonWideSplitViewPaneLength}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="CompactViewport">
+                            <VisualState.Setters>
+                                <Setter Target="ToastNotificationStack.(Grid.Column)" Value="0" />
+                                <Setter Target="ToastNotificationStack.(Grid.Row)" Value="1" />
+                                <Setter Target="ToastNotificationStack.Margin" Value="0" />
+                                <Setter Target="CompactTitleBarButtonContainer.Visibility" Value="Visible" />
+                                <Setter Target="PaneNavMenuButton.Visibility" Value="Visible" />
+                                <Setter Target="SplitViewPaneFooter.Visibility" Value="Collapsed" />
+                                <Setter Target="PageBackground.(Grid.Row)" Value="1" />
+                                <Setter Target="PageBackground.(Grid.RowSpan)" Value="1" />
+                                <Setter Target="PivotSplitView.OpenPaneLength" Value="{StaticResource NonWideSplitViewPaneLength}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="AppChromeStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="NormalAppChromeState" />
+                        <VisualState x:Name="RestrictiveAppChromeState">
+                            <VisualState.Setters>
+                                <Setter Target="HeaderRow.MaxHeight" Value="0" />
+                                <Setter Target="PaneHeaderRow.MaxHeight" Value="0" />
+                                <Setter Target="SplitViewPaneGrid.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="FooterVisibilityStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="FooterVisible" />
+                        <VisualState x:Name="FooterCollapsed">
+                            <VisualState.Setters>
+                                <Setter Target="FooterContent.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup x:Name="HeaderVisibilityStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="HeaderVisible" />
+                        <VisualState x:Name="HeaderCollapsed">
+                            <VisualState.Setters>
+                                <Setter Target="HeaderGrid.Visibility" Value="Collapsed" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Rectangle x:Name="PageBackground" RowSpan="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Fill="{ThemeResource PrimaryBackgroundBrush}" />
+                <sharedShell:SplitViewWithExposedTransform x:Name="PivotSplitView" RowSpan="3">
+                    <sharedShell:SplitViewWithExposedTransform.Background>
+                        <NullExtension />
+                    </sharedShell:SplitViewWithExposedTransform.Background>
+                    <sharedShell:SplitViewWithExposedTransform.PaneBackground>
+                        <NullExtension />
+                    </sharedShell:SplitViewWithExposedTransform.PaneBackground>
+                    <sharedShell:SplitViewWithExposedTransform.Pane>
+                        <Grid x:Name="SplitViewPaneGrid" Background="{ThemeResource SecondaryBackgroundBrush}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition x:Name="PaneHeaderRow" Height="{StaticResource AppChromeHeaderHeight}" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Button x:Name="PaneNavMenuButton"
+                                    AutomationId="PaneNavMenuButton"
+                                    Style="{StaticResource BasicButtonStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Visibility="Collapsed">
+                                    <Button.Name>
+                                        <CustomResource ResourceKey="IDS_NAV_PANE_LABEL" />
+                                    </Button.Name>
+                                    <Button.ToolTip>
+                                        <CustomResource ResourceKey="IDS_NAV_PANE_LABEL" />
+                                    </Button.ToolTip>
+                                </Button>
+                                <ContentControl x:Name="PaneContent"
+                                    Row="1"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    IsTabStop="False" />
+                                <Border x:Name="SplitViewPaneFooter" Row="2" BindHeight="SizeBinding_AppChromeFooter" />
+                            </Grid.Children>
+                        </Grid>
+                    </sharedShell:SplitViewWithExposedTransform.Pane>
+                    <sharedShell:SplitViewWithExposedTransform.Content>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="{StaticResource AppChromeHeaderHeight}" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Frame x:Name="MainFrame" Row="0" RowSpan="2" ColumnSpan="2" CacheSize="1">
+                                    <Frame.ContentTransitions>
+                                        <TransitionCollection>
+                                            <NavigationThemeTransition />
+                                        </TransitionCollection>
+                                    </Frame.ContentTransitions>
+                                </Frame>
+                                <StackPanel x:Name="ToastNotificationStack" Row="0" RowSpan="2" Column="1" Margin="0,24,24,0">
+                                    <StackPanel.Children>
+                                        <ContentControl x:Name="ToastProgressNotifier" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+                                        <ContentControl x:Name="ToastInformationNotifier" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" IsTabStop="False" />
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </Grid.Children>
+                        </Grid>
+                    </sharedShell:SplitViewWithExposedTransform.Content>
+                </sharedShell:SplitViewWithExposedTransform>
+                <Grid x:Name="HeaderGrid">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Children>
+                        <Button x:Name="HamburgerButton" AutomationId="NavMenuButton" Style="{StaticResource ListButtonStyle}" VerticalAlignment="Bottom">
+                            <Button.Name>
+                                <CustomResource ResourceKey="IDS_NAV_PANE_LABEL" />
+                            </Button.Name>
+                            <Button.ToolTip>
+                                <CustomResource ResourceKey="IDS_NAV_PANE_LABEL" />
+                            </Button.ToolTip>
+                            <Button.Content>
+                                <commonControls:MvrFontIcon Width="{StaticResource AppChromeHeaderHeightDouble}" Height="{StaticResource AppChromeHeaderHeightDouble}" FontSize="20" GlyphName="GlobalNavButton" />
+                            </Button.Content>
+                        </Button>
+                        <StackPanel x:Name="CompactTitleBarButtonContainer"
+                            Column="1"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Visibility="Collapsed">
+                            <StackPanel.Children>
+                                <ContentControl x:Name="DownloadCountControl" IsTabStop="False" />
+                                <Border BindWidth="SizeBinding_ChromeTitleBarButtons" />
+                                <Button x:Name="SearchButton" AutomationId="SearchButtonActivator" Style="{StaticResource ListButtonStyle}" HorizontalContentAlignment="Right">
+                                    <Button.Name>
+                                        <CustomResource ResourceKey="IDS_GLOBAL_COMMAND_SEARCH" />
+                                    </Button.Name>
+                                    <Button.Content>
+                                        <commonControls:MvrFontIcon x:Name="SearchButtonGlyph" Width="{StaticResource AppChromeHeaderHeightDouble}" Height="{StaticResource AppChromeHeaderHeightDouble}" FontSize="18" GlyphName="Search" />
+                                    </Button.Content>
+                                </Button>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Grid.Children>
+                </Grid>
+                <ContentControl x:Name="SearchBoxContent"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Stretch"
+                    IsTabStop="False" />
+                <ContentControl x:Name="FooterContent"
+                    Row="2"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    IsTabStop="False"
+                    SourceOf="SizeBinding_AppChromeFooter">
+                    <ContentControl.Clip>
+                        <RectangleGeometry x:Name="AppChromeFooterClipRectangle" />
+                    </ContentControl.Clip>
+                </ContentControl>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

@@ -1,0 +1,123 @@
+<UserControl x:Name="GenericVetoUserControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XboxIdp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="XboxIdp.GenericVeto">
+    <UserControl.Content>
+        <Grid>
+            <Grid.Background>
+                <Binding Source="{StaticResource ThemedErrorBackgroundColorBrush}" Converter="{StaticResource ThemeBrushConverter}" />
+            </Grid.Background>
+            <Grid.Children>
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <TextBlock x:Name="TitleTextBlock" Row="0" Margin="0,0,0,30" Style="{StaticResource HeaderStyle}" TextWrapping="WrapWholeWords" />
+                        <StackPanel Row="1" Margin="0,0,0,10" Orientation="Vertical">
+                            <StackPanel.Children>
+                                <TextBlock x:Name="DescriptionTextBlock" Margin="0,0,0,5" Style="{StaticResource SubTitleStyle}" TextWrapping="WrapWholeWords">
+                                    <TextBlock.Visibility>
+                                        <Binding Path="ShowHelpDescription" ElementName="GenericVetoUserControl" Converter="{StaticResource VisibilityConverter}" />
+                                    </TextBlock.Visibility>
+                                </TextBlock>
+                                <Button x:Name="XboxComButton" Margin="0,5" Style="{StaticResource ChromelessButton}">
+                                    <Button.Command>
+                                        <Binding Path="LinkCommand" ElementName="GenericVetoUserControl" />
+                                    </Button.Command>
+                                    <Button.Content>
+                                        <TextBlock Margin="0,5,0,10" Style="{StaticResource HyperLinkSecondaryStyle}">
+                                            <TextBlock.Inlines>
+                                                <Underline>
+                                                    <Underline.Inlines>
+                                                        <Run x:Uid="BannedVetoLink" />
+                                                    </Underline.Inlines>
+                                                </Underline>
+                                            </TextBlock.Inlines>
+                                        </TextBlock>
+                                    </Button.Content>
+                                </Button>
+                                <HyperlinkButton NavigateUri="http://go.microsoft.com/fwlink/?LinkID=613585">
+                                    <HyperlinkButton.Visibility>
+                                        <Binding Path="Veto" Converter="{StaticResource TextLengthToVisibilityConverter}" ElementName="GenericVetoUserControl" />
+                                    </HyperlinkButton.Visibility>
+                                    <HyperlinkButton.Content>
+                                        <TextBlock Margin="0,0,0,10" Style="{StaticResource SubTitleStyle}" TextWrapping="WrapWholeWords">
+                                            <TextBlock.Text>
+                                                <Binding Path="Veto" ElementName="GenericVetoUserControl" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </HyperlinkButton.Content>
+                                </HyperlinkButton>
+                                <StackPanel x:Name="SwitchAccountPanel" Margin="0,30,0,10" VerticalAlignment="Bottom">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="CreateGamertagSwitchAccountTextBlock" x:Uid="HowYouLookSwitchAccountHeading" Style="{StaticResource TitleStyle}" TextWrapping="Wrap" />
+                                        <Button Style="{StaticResource SecondaryButtonStyle}">
+                                            <Button.Name>
+                                                <Binding Path="ChangeAccountAccessibilityName" />
+                                            </Button.Name>
+                                            <Button.Command>
+                                                <Binding Path="ChangeAccountCommand" />
+                                            </Button.Command>
+                                            <Button.Content>
+                                                <TextBlock Style="{StaticResource SecondaryButtonTitleStyle}">
+                                                    <TextBlock.Inlines>
+                                                        <Underline>
+                                                            <Underline.Inlines>
+                                                                <Run x:Uid="CreateGamertagSwitchAccountDescription" />
+                                                            </Underline.Inlines>
+                                                        </Underline>
+                                                    </TextBlock.Inlines>
+                                                </TextBlock>
+                                            </Button.Content>
+                                        </Button>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <Grid x:Name="ButtonRegion" Row="3" Height="36">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="4" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Name="AcceptButton"
+                                    Column="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Background="#30FFFFFF"
+                                    Style="{StaticResource ButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="AcceptCommand" ElementName="GenericVetoUserControl" />
+                                    </Button.Command>
+                                    <Button.Content>
+                                        <TextBlock x:Uid="VetoTryAgain" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource TitleStyle}" />
+                                    </Button.Content>
+                                </Button>
+                                <Button
+                                    Column="2"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Background="#1AFFFFFF"
+                                    Style="{StaticResource ButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="CancelCommand" ElementName="GenericVetoUserControl" />
+                                    </Button.Command>
+                                    <Button.Content>
+                                        <TextBlock x:Uid="VetoCancel" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource TitleStyle}" />
+                                    </Button.Content>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </UserControl.Content>
+</UserControl>

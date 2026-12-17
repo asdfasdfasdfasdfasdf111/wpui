@@ -1,0 +1,72 @@
+<ContentDialog x:Name="m_informationDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.InformationDialog"
+    Style="{StaticResource DefaultContentDialogStyle}"
+    IsTextScaleFactorEnabled="False"
+    FullSizeDesired="False"
+    Background="{ThemeResource NavbarDefaultBackgroundBrush}">
+    <ContentDialog.Content>
+        <StackPanel x:Name="m_rootPanel" Style="{StaticResource DialogRootContainerStyle}">
+            <StackPanel.Children>
+                <local:StackPanelWithAutomationPeer x:Name="m_captionMessageAutomationGroup" LiveSetting="Assertive">
+                    <local:StackPanelWithAutomationPeer.Children>
+                        <Border>
+                            <Border.Child>
+                                <TextBlock x:Name="m_caption" Style="{StaticResource DialogCaptionTextBlockStyle}" />
+                            </Border.Child>
+                        </Border>
+                        <Border x:Name="m_messageBorder" Style="{StaticResource DialogMessageRowStyle}">
+                            <Border.Child>
+                                <ScrollViewer Style="{StaticResource DialogMessageScrollViewStyle}" IsTabStop="True" TabIndex="5" AccessibilityView="Raw">
+                                    <ScrollViewer.Content>
+                                        <TextBlock x:Name="m_message" Style="{StaticResource DialogMessageTextBlockStyle}" />
+                                    </ScrollViewer.Content>
+                                </ScrollViewer>
+                            </Border.Child>
+                        </Border>
+                    </local:StackPanelWithAutomationPeer.Children>
+                </local:StackPanelWithAutomationPeer>
+                <Border x:Name="m_checkBoxBorder" Style="{StaticResource DialogCheckBoxRowStyle}">
+                    <Border.Child>
+                        <CheckBox x:Name="m_checkBox" TabIndex="4">
+                            <CheckBox.Content>
+                                <TextBlock x:Name="m_checkBoxText" Style="{StaticResource DialogBaseTextBlockStyle}" />
+                            </CheckBox.Content>
+                        </CheckBox>
+                    </Border.Child>
+                </Border>
+                <Border x:Name="m_checkBoxSeparatedBorder" Style="{StaticResource DialogCheckBoxRowStyleSeparated}">
+                    <Border.Child>
+                        <CheckBox x:Name="m_checkBoxSeparated" TabIndex="4" Style="{StaticResource DialogCheckboxStyleSeparated}">
+                            <CheckBox.Content>
+                                <TextBlock x:Name="m_checkBoxTextSeparated" Style="{StaticResource DialogCheckBoxTextBlockStyle}" />
+                            </CheckBox.Content>
+                        </CheckBox>
+                    </Border.Child>
+                </Border>
+                <Border Style="{StaticResource DialogButtonsRowStyle}">
+                    <Border.Child>
+                        <Grid x:Name="m_buttonsGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="4" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="4" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Name="m_button0" Column="0" TabIndex="1" HorizontalAlignment="Stretch" />
+                                <Button x:Name="m_button1" Column="2" TabIndex="2" HorizontalAlignment="Stretch" />
+                                <Button x:Name="m_button2" Column="4" TabIndex="3" HorizontalAlignment="Stretch" />
+                            </Grid.Children>
+                        </Grid>
+                    </Border.Child>
+                </Border>
+            </StackPanel.Children>
+        </StackPanel>
+    </ContentDialog.Content>
+</ContentDialog>

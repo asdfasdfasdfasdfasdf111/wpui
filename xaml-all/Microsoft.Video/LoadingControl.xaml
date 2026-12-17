@@ -1,0 +1,32 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="MS.Entertainment.Controls.LoadingControl">
+    <UserControl.Content>
+        <Popup x:Name="LoadingControlPopup">
+            <Popup.VisualStateGroups>
+                <VisualStateGroup x:Name="BackgroundMode">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="TransparentBackground" />
+                        <VisualState x:Name="SolidBackground">
+                            <VisualState.Setters>
+                                <Setter Target="BackgroundRectangle.Visibility" Value="Visible" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Popup.VisualStateGroups>
+            <Popup.Child>
+                <Grid x:Name="LoadingControlPopupLayoutRoot">
+                    <Grid.Children>
+                        <Rectangle x:Name="BackgroundRectangle" Fill="{ThemeResource PrimaryBackgroundBrush}" Visibility="Collapsed" />
+                        <ProgressRing x:Name="LoadingProgress" Width="60" Height="60" Foreground="{ThemeResource PrimaryForegroundBrush}" />
+                    </Grid.Children>
+                </Grid>
+            </Popup.Child>
+        </Popup>
+    </UserControl.Content>
+</UserControl>

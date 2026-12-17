@@ -1,0 +1,233 @@
+<local:BaseView
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XboxIdp"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="XboxIdp.WelcomeView">
+    <local:BaseView.VisualState>
+        <Binding Path="VisualState" Mode="TwoWay" />
+    </local:BaseView.VisualState>
+    <local:BaseView.Content>
+        <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{StaticResource XboxGreenColor}">
+            <Grid.VisualStateGroups>
+                <VisualStateGroup x:Name="VisualStateGroup">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="Begin">
+                            <VisualState.Storyboard>
+                                <Storyboard x:Name="SplashAnimationStoryboard" BeginTime="0:0:1.2">
+                                    <Storyboard.Children>
+                                        <DoubleAnimation Duration="0" TargetName="ContentRegion" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)" To="160" />
+                                        <DoubleAnimation Duration="0" TargetName="GamerInfoSection" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)" To="260" />
+                                        <DoubleAnimation Duration="0:0:0.6" TargetName="HeaderText" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)" To="-160">
+                                            <DoubleAnimation.EasingFunction>
+                                                <ExponentialEase EasingMode="EaseIn" Exponent="7" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation
+                                            BeginTime="0:0:0.467"
+                                            Duration="0:0:0.133"
+                                            TargetName="WelcomeBackSplash"
+                                            TargetProperty="(UIElement.Opacity)"
+                                            To="0" />
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="End">
+                            <VisualState.Storyboard>
+                                <Storyboard x:Name="FinishAnimationStoryboard">
+                                    <Storyboard.Children>
+                                        <DoubleAnimation Duration="0:0:0.6" TargetName="ContentRegion" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)" To="0">
+                                            <DoubleAnimation.EasingFunction>
+                                                <ExponentialEase EasingMode="EaseOut" Exponent="7" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Duration="0:0:0.6" TargetName="GamerInfoSection" TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateX)" To="0">
+                                            <DoubleAnimation.EasingFunction>
+                                                <ExponentialEase EasingMode="EaseOut" Exponent="7" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Duration="0:0:0.3" TargetName="HeresHowYouLookContainer" TargetProperty="(UIElement.Opacity)" To="1" />
+                                    </Storyboard.Children>
+                                </Storyboard>
+                            </VisualState.Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Finish">
+                            <VisualState.Setters>
+                                <Setter Target="ContentRegion.Opacity" Value="1" />
+                                <Setter Target="WelcomeBackSplash.Opacity" Value="0" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+                <VisualStateGroup>
+                    <VisualStateGroup.States>
+                        <VisualState>
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="500" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="HowYouLookTextBlock.Style" Value="{StaticResource HeaderStyle}" />
+                                <Setter Target="PersonTileImageUserControl.Width" Value="240" />
+                                <Setter Target="PersonTileImageUserControl.Height" Value="240" />
+                                <Setter Target="PersonTileImageUserControl.Margin" Value="10,40,0,10" />
+                                <Setter Target="CreateGamertagSwitchAccountTextBlock.Style" Value="{StaticResource TitleStyle}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState>
+                            <VisualState.StateTriggers>
+                                <AdaptiveTrigger MinWindowWidth="0" />
+                            </VisualState.StateTriggers>
+                            <VisualState.Setters>
+                                <Setter Target="HowYouLookTextBlock.Style" Value="{StaticResource SubTitleStyle}" />
+                                <Setter Target="PersonTileImageUserControl.Width" Value="80" />
+                                <Setter Target="PersonTileImageUserControl.Height" Value="80" />
+                                <Setter Target="PersonTileImageUserControl.Margin" Value="10,20,0,10" />
+                                <Setter Target="CreateGamertagSwitchAccountTextBlock.Style" Value="{StaticResource MobileSmallerTitleStyle}" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </Grid.VisualStateGroups>
+            <Grid.Children>
+                <Grid x:Name="WelcomeBackSplash" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{StaticResource XboxGreenColor}">
+                    <Grid.RenderTransform>
+                        <CompositeTransform />
+                    </Grid.RenderTransform>
+                    <Grid.Children>
+                        <StackPanel x:Name="HeaderText" Margin="10" Orientation="Vertical">
+                            <StackPanel.RenderTransform>
+                                <CompositeTransform />
+                            </StackPanel.RenderTransform>
+                            <StackPanel.Children>
+                                <TextBlock
+                                    Margin="0,10"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    AccessibilityView="Raw"
+                                    FontFamily="/Assets/segxsym.ttf#Segoe Xbox Symbol"
+                                    FontSize="35"
+                                    Style="{StaticResource IconStyle}"
+                                    Text="{StaticResource Icons_Xenon}" />
+                                <StackPanel x:Name="NameContainer" HorizontalAlignment="Stretch" Orientation="Horizontal" RenderTransformOrigin="0.5,0.5">
+                                    <StackPanel.RenderTransform>
+                                        <CompositeTransform />
+                                    </StackPanel.RenderTransform>
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="WelcomeNameText"
+                                            HorizontalAlignment="Stretch"
+                                            AccessibilityView="Raw"
+                                            Style="{StaticResource HeaderStyle}"
+                                            TextAlignment="Center"
+                                            TextWrapping="WrapWholeWords">
+                                            <TextBlock.Width>
+                                                <Binding Path="ActualWidth" ElementName="NameContainer" />
+                                            </TextBlock.Width>
+                                            <TextBlock.Text>
+                                                <Binding Path="WelcomeString" />
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                                <Grid HorizontalAlignment="Center" VerticalAlignment="Top" Background="#00FFFFFF" BorderBrush="#00FFFFFF">
+                                    <Grid.Children>
+                                        <local:PersonTileImage
+                                            Column="0"
+                                            Width="240"
+                                            Height="240"
+                                            Margin="10,40,0,10"
+                                            DefaultIcon="{StaticResource Icons_Player}"
+                                            IconSize="36">
+                                            <local:PersonTileImage.ImageSource>
+                                                <Binding Path="Gamerpic" />
+                                            </local:PersonTileImage.ImageSource>
+                                        </local:PersonTileImage>
+                                    </Grid.Children>
+                                </Grid>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </Grid.Children>
+                </Grid>
+                <Grid x:Name="HeresHowYouLookContainer" Opacity="0">
+                    <Grid.Background>
+                        <Binding Path="Usercolor" Converter="{StaticResource StringToBrushConverter}" ConverterParameter="{StaticResource ThemedBackgroundXboxGreenColorBrush}" />
+                    </Grid.Background>
+                    <Grid.RenderTransform>
+                        <CompositeTransform />
+                    </Grid.RenderTransform>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Children>
+                        <StackPanel x:Name="ContentRegion" Row="0" Margin="25,10" Orientation="Vertical">
+                            <StackPanel.RenderTransform>
+                                <CompositeTransform />
+                            </StackPanel.RenderTransform>
+                            <StackPanel.Children>
+                                <TextBlock x:Name="HowYouLookTextBlock" x:Uid="HowYouLook" Style="{StaticResource HeaderStyle}" TextWrapping="WrapWholeWords" />
+                                <Grid x:Name="GamerInfoSection">
+                                    <Grid.RenderTransform>
+                                        <CompositeTransform />
+                                    </Grid.RenderTransform>
+                                    <Grid.Children>
+                                        <local:GamerInfo Margin="0,20,0,10" GamerScoreVisibility="Visible" />
+                                    </Grid.Children>
+                                </Grid>
+                                <local:GamerPrivacy />
+                                <StackPanel Margin="0,10,0,0">
+                                    <StackPanel.Children>
+                                        <TextBlock x:Name="CreateGamertagSwitchAccountTextBlock" x:Uid="HowYouLookSwitchAccountHeading" Style="{StaticResource TitleStyle}" TextWrapping="Wrap" />
+                                        <Button Style="{StaticResource SecondaryButtonStyle}">
+                                            <Button.Name>
+                                                <Binding Path="ChangeAccountAccessibilityName" />
+                                            </Button.Name>
+                                            <Button.Command>
+                                                <Binding Path="ChangeAccountCommand" />
+                                            </Button.Command>
+                                            <Button.Content>
+                                                <TextBlock Style="{StaticResource SecondaryButtonTitleStyle}">
+                                                    <TextBlock.Inlines>
+                                                        <Underline>
+                                                            <Underline.Inlines>
+                                                                <Run x:Uid="CreateGamertagSwitchAccountDescription" />
+                                                            </Underline.Inlines>
+                                                        </Underline>
+                                                    </TextBlock.Inlines>
+                                                </TextBlock>
+                                            </Button.Content>
+                                        </Button>
+                                    </StackPanel.Children>
+                                </StackPanel>
+                            </StackPanel.Children>
+                        </StackPanel>
+                        <Grid x:Name="ButtonRegion" Row="1" Height="72" Background="#00FFFFFF">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <Button x:Name="AcceptButton"
+                                    Column="1"
+                                    Margin="20"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Background="#30FFFFFF"
+                                    IsEnabled="False"
+                                    Style="{StaticResource ButtonStyle}">
+                                    <Button.Command>
+                                        <Binding Path="AcceptCommand" />
+                                    </Button.Command>
+                                    <Button.Content>
+                                        <TextBlock x:Uid="IntroducingCloseButton" HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource TitleStyle}" />
+                                    </Button.Content>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </Grid.Children>
+                </Grid>
+            </Grid.Children>
+        </Grid>
+    </local:BaseView.Content>
+</local:BaseView>

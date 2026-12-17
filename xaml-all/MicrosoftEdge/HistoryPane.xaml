@@ -1,0 +1,395 @@
+<Page
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SpartanXAML"
+    xmlns:viewmodels="using:SpModel.ViewModel"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Class="SpartanXAML.HistoryPane">
+    <Page.Resources>
+        <viewmodels:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <Style x:Key="HistoryDeleteGroupButtonStyle" TargetType="Button" BasedOn="{StaticResource CloseButtonStyle}">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Width" Value="44" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+        <Style x:Key="StretchedListViewItemStyle" TargetType="ListViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style x:Key="BaseTextBlockStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="TextTrimming" Value="None" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="LineStackingStrategy" Value="MaxHeight" />
+            <Setter Property="TextLineBounds" Value="Full" />
+            <Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />
+        </Style>
+        <CollectionViewSource x:Name="m_historyCollectionViewSource" x:Key="m_historyCollectionViewSource" IsSourceGrouped="True" ItemsPath="HistoryDisplayed" />
+        <viewmodels:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" />
+        <viewmodels:RandomAccessStreamToBitmapImageConverter x:Key="RandomAccessStreamToBitmapImageConverter" />
+        <Style x:Key="HistoryGroupHeaderFontIconStyle" TargetType="FontIcon">
+            <Setter Property="Margin" Value="2,0,0,0" />
+            <Setter Property="Height" Value="12" />
+            <Setter Property="Width" Value="12" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Foreground" Value="{ThemeResource HistoryGroupHeaderFontIconBrush}" />
+        </Style>
+        <Style x:Key="SubPaneTitleTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+            <Setter Property="Foreground" Value="{ThemeResource SubPaneTitleForegroundBrush}" />
+            <Setter Property="CharacterSpacing" Value="75" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+        <Style x:Key="HistoryDeleteButtonStyle" TargetType="Button">
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Width" Value="44" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="IsTabStop" Value="False" />
+            <Setter Property="Foreground" Value="{ThemeResource HistoryButtonOnAppBackgroundRestBrush}" />
+            <Setter Property="Background" Value="#00FFFFFF" />
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ControlTemplate.Template>
+                            <Grid x:Name="LayoutRoot">
+                                <Grid.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualStateGroup.States>
+                                            <VisualState x:Name="Normal">
+                                                <VisualState.Setters>
+                                                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource HistoryButtonOnAppBackgroundRestBrush}" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="PointerOver">
+                                                <VisualState.Setters>
+                                                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource HistoryHoverCloseButtonForegroundBrush}" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                            <VisualState x:Name="Pressed">
+                                                <VisualState.Setters>
+                                                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource PressedCloseButtonForegroundBrush}" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup.States>
+                                    </VisualStateGroup>
+                                </Grid.VisualStateGroups>
+                                <Grid.Children>
+                                    <Border x:Name="Border" Margin="0" Background="{TemplateBinding Background}" Padding="0">
+                                        <Border.Child>
+                                            <ContentPresenter x:Name="ContentPresenter"
+                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                AccessibilityView="Raw"
+                                                Content="{TemplateBinding Content}"
+                                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                ContentTransitions="{TemplateBinding ContentTransitions}" />
+                                        </Border.Child>
+                                    </Border>
+                                </Grid.Children>
+                            </Grid>
+                        </ControlTemplate.Template>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="StretchedGroupStyle" TargetType="ListViewHeaderItem">
+            <Setter Property="IsTabStop" Value="True" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="MinHeight" Value="10" />
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewHeaderItem">
+                        <ControlTemplate.Template>
+                            <Grid Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                <Grid.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualStateGroup.States>
+                                            <VisualState x:Name="Normal" />
+                                            <VisualState x:Name="PointerOver">
+                                                <VisualState.Storyboard>
+                                                    <Storyboard>
+                                                        <Storyboard.Children>
+                                                            <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+                                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                            </ObjectAnimationUsingKeyFrames>
+                                                        </Storyboard.Children>
+                                                    </Storyboard>
+                                                </VisualState.Storyboard>
+                                            </VisualState>
+                                            <VisualState x:Name="Pressed">
+                                                <VisualState.Storyboard>
+                                                    <Storyboard>
+                                                        <Storyboard.Children>
+                                                            <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlForegroundBaseMediumLowBrush}" />
+                                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                            </ObjectAnimationUsingKeyFrames>
+                                                        </Storyboard.Children>
+                                                    </Storyboard>
+                                                </VisualState.Storyboard>
+                                            </VisualState>
+                                            <VisualState x:Name="Disabled">
+                                                <VisualState.Storyboard>
+                                                    <Storyboard>
+                                                        <Storyboard.Children>
+                                                            <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlForegroundBaseLowBrush}" />
+                                                                </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                            </ObjectAnimationUsingKeyFrames>
+                                                        </Storyboard.Children>
+                                                    </Storyboard>
+                                                </VisualState.Storyboard>
+                                            </VisualState>
+                                        </VisualStateGroup.States>
+                                    </VisualStateGroup>
+                                </Grid.VisualStateGroups>
+                                <Grid.Children>
+                                    <ContentPresenter x:Name="ContentPresenter"
+                                        Margin="12,0,0,0"
+                                        Padding="0"
+                                        MinHeight="{TemplateBinding MinHeight}"
+                                        Content="{TemplateBinding Content}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                        ContentTransitions="{TemplateBinding ContentTransitions}"
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        Foreground="{ThemeResource SystemControlHighlightAccentBrush}" />
+                                </Grid.Children>
+                            </Grid>
+                        </ControlTemplate.Template>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+    <Page.Content>
+        <Grid Background="{ThemeResource HubPaneBackgroundBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.Children>
+                <Border Row="0" BorderBrush="{ThemeResource ContentSeparatorBrush}" BorderThickness="0,0,0,1">
+                    <Border.Child>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.Children>
+                                <TextBlock x:Uid="Hub_HistoryPivot_Title"
+                                    MinHeight="44"
+                                    Column="0"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    Style="{StaticResource SubPaneTitleTextBlockStyle}" />
+                                <HyperlinkButton
+                                    Column="2"
+                                    VerticalAlignment="Top"
+                                    HorizontalAlignment="Right"
+                                    Margin="0,0,12,0"
+                                    MinHeight="44"
+                                    Foreground="{ThemeResource AppColorDefaultBrush}">
+                                    <HyperlinkButton.Content>
+                                        <TextBlock x:Uid="HistoryPane_ClearAll" VerticalAlignment="Center" Style="{StaticResource CaptionAltTextBlockStyle}" />
+                                    </HyperlinkButton.Content>
+                                </HyperlinkButton>
+                                <Button x:Name="m_dummyButton"
+                                    Column="2"
+                                    IsTabStop="False"
+                                    Width="0"
+                                    Height="0"
+                                    Background="#00000000"
+                                    BorderBrush="#00000000"
+                                    BorderThickness="0"
+                                    AccessibilityView="Raw" />
+                            </Grid.Children>
+                        </Grid>
+                    </Border.Child>
+                </Border>
+                <TextBlock x:Name="m_emptyString" x:Uid="Hub_HistoryPivot_Empty" Row="1" Margin="12,16,12,0" Style="{StaticResource BodyTextBlockStyle}" LiveSetting="Assertive">
+                    <TextBlock.Visibility>
+                        <Binding Path="IsEmpty" Converter="{StaticResource BooleanToVisibilityConverter}" Mode="OneWay" />
+                    </TextBlock.Visibility>
+                </TextBlock>
+                <ListView x:Name="m_historyPaneListView"
+                    Row="1"
+                    SelectionMode="None"
+                    IsItemClickEnabled="True"
+                    TabNavigation="Once"
+                    ItemContainerStyle="{StaticResource StretchedListViewItemStyle}"
+                    HorizontalContentAlignment="Stretch">
+                    <ListView.ItemsSource>
+                        <Binding Source="{StaticResource m_historyCollectionViewSource}" Mode="OneWay" />
+                    </ListView.ItemsSource>
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <DataTemplate.Template>
+                                <Grid MinHeight="48">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.AttachedFlyout>
+                                        <MenuFlyout>
+                                            <MenuFlyout.Items>
+                                                <MenuFlyoutItem x:Uid="PaneContextMenu_OpenLinkInNewTab" />
+                                                <MenuFlyoutItem x:Name="m_openLinkInNewWindowMenuFlyout" x:Uid="PaneContextMenu_OpenLinkInNewWindow" />
+                                                <MenuFlyoutItem x:Uid="PaneContextMenu_Delete" />
+                                                <MenuFlyoutItem x:Name="m_deleteByDomainMenuFlyout" />
+                                            </MenuFlyout.Items>
+                                        </MenuFlyout>
+                                    </Grid.AttachedFlyout>
+                                    <Grid.Children>
+                                        <Image
+                                            Column="0"
+                                            MinHeight="16"
+                                            Width="16"
+                                            VerticalAlignment="Top"
+                                            Margin="0,9,0,0">
+                                            <Image.Source>
+                                                <Binding Path="Favicon" Mode="OneWay" Converter="{StaticResource RandomAccessStreamToBitmapImageConverter}" />
+                                            </Image.Source>
+                                            <Image.Visibility>
+                                                <Binding Path="DisplayDefaultFavicon" Converter="{StaticResource InverseBooleanToVisibilityConverter}" />
+                                            </Image.Visibility>
+                                        </Image>
+                                        <FontIcon
+                                            Glyph=""
+                                            Column="0"
+                                            MinHeight="16"
+                                            Width="16"
+                                            FontSize="16"
+                                            VerticalAlignment="Top"
+                                            Margin="0,9,0,0"
+                                            Style="{ThemeResource DefaultFaviconListItemStyle}"
+                                            FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets">
+                                            <FontIcon.Visibility>
+                                                <Binding Path="DisplayDefaultFavicon" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                            </FontIcon.Visibility>
+                                        </FontIcon>
+                                        <StackPanel Orientation="Vertical" Column="1" Margin="12,6,0,0">
+                                            <StackPanel.Children>
+                                                <TextBlock
+                                                    VerticalAlignment="Top"
+                                                    HorizontalAlignment="Left"
+                                                    Style="{ThemeResource HubListItemPrimaryStyle}"
+                                                    TextWrapping="NoWrap"
+                                                    TextTrimming="Clip" />
+                                                <TextBlock x:Name="m_historyItemURL"
+                                                    VerticalAlignment="Top"
+                                                    HorizontalAlignment="Left"
+                                                    Style="{ThemeResource HubListItemSecondaryStyle}"
+                                                    TextWrapping="NoWrap"
+                                                    TextTrimming="Clip" />
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                        <Grid x:Name="m_timeAndDeleteGrid" Column="2">
+                                            <Grid.Children>
+                                                <TextBlock x:Name="m_timestamp"
+                                                    Margin="12,6,0,0"
+                                                    Width="60"
+                                                    VerticalAlignment="Top"
+                                                    HorizontalAlignment="Right"
+                                                    Style="{ThemeResource HubListItemSecondaryStyle}"
+                                                    TextAlignment="Right" />
+                                                <Button x:Name="m_deleteButton" Style="{StaticResource HistoryDeleteButtonStyle}">
+                                                    <Button.Content>
+                                                        <FontIcon Glyph="" FontSize="10" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                                                    </Button.Content>
+                                                </Button>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Grid.Children>
+                                </Grid>
+                            </DataTemplate.Template>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                    <ListView.ItemContainerTransitions>
+                        <TransitionCollection>
+                            <AddDeleteThemeTransition />
+                            <ContentThemeTransition />
+                            <ReorderThemeTransition />
+                        </TransitionCollection>
+                    </ListView.ItemContainerTransitions>
+                    <ListView.GroupStyle>
+                        <GroupStyle HeaderContainerStyle="{StaticResource StretchedGroupStyle}">
+                            <GroupStyle.HeaderTemplate>
+                                <DataTemplate>
+                                    <DataTemplate.Template>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.AttachedFlyout>
+                                                <MenuFlyout>
+                                                    <MenuFlyout.Items>
+                                                        <MenuFlyoutItem x:Uid="PaneContextMenu_ExpandAll" />
+                                                        <MenuFlyoutItem x:Uid="PaneContextMenu_CollapseAll" />
+                                                    </MenuFlyout.Items>
+                                                </MenuFlyout>
+                                            </Grid.AttachedFlyout>
+                                            <Grid.Children>
+                                                <FontIcon x:Uid="HistoryPane_OpenedGroup" Column="0" Style="{StaticResource HistoryGroupHeaderFontIconStyle}" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" FontSize="12">
+                                                    <FontIcon.Visibility>
+                                                        <Binding Path="GroupOpen" Converter="{StaticResource BooleanToVisibilityConverter}" />
+                                                    </FontIcon.Visibility>
+                                                </FontIcon>
+                                                <FontIcon x:Uid="HistoryPane_ClosedGroup" Column="0" Style="{StaticResource HistoryGroupHeaderFontIconStyle}" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" FontSize="12">
+                                                    <FontIcon.Visibility>
+                                                        <Binding Path="GroupOpen" Converter="{StaticResource InverseBooleanToVisibilityConverter}" />
+                                                    </FontIcon.Visibility>
+                                                </FontIcon>
+                                                <TextBlock
+                                                    Column="1"
+                                                    Margin="14,0,0,0"
+                                                    VerticalAlignment="Center"
+                                                    Style="{StaticResource CaptionAltTextBlockStyle}"
+                                                    Foreground="{ThemeResource HistoryGroupHeaderFontIconBrush}" />
+                                                <Button x:Name="m_deleteGroupButton" x:Uid="HistoryPane_Delete"
+                                                    Column="2"
+                                                    Margin="0,0,12,0"
+                                                    IsTabStop="True"
+                                                    VerticalAlignment="Center"
+                                                    Style="{StaticResource HistoryDeleteGroupButtonStyle}">
+                                                    <Button.Content>
+                                                        <FontIcon Glyph="" FontSize="10" FontFamily="ms-appx:///Assets/Fonts/BrowserMDL.ttf#Browser MDL2 Assets" />
+                                                    </Button.Content>
+                                                </Button>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </DataTemplate.Template>
+                                </DataTemplate>
+                            </GroupStyle.HeaderTemplate>
+                        </GroupStyle>
+                    </ListView.GroupStyle>
+                </ListView>
+            </Grid.Children>
+        </Grid>
+    </Page.Content>
+</Page>

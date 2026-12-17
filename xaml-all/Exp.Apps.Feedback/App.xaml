@@ -1,0 +1,14 @@
+<Application
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="using:FeedbackApp.Converters"
+    xmlns:local="using:FeedbackApp"
+    x:Class="FeedbackApp.App"
+    RequestedTheme="Light">
+    <Application.Resources>
+        <Boolean x:Key="TrueBoolean" Value="True" />
+        <Boolean x:Key="FalseBoolean" Value="False" />
+        <conv:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <conv:ReverseBooleanToVisibilityConverter x:Key="ReverseBooleanToVisibilityConverter" />
+    </Application.Resources>
+</Application>

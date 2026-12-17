@@ -1,0 +1,155 @@
+<pages:MediaItemsListPage
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:MS.Entertainment.Controls"
+    xmlns:commonControls="using:MS.Entertainment.Common.Controls"
+    xmlns:musicControls="using:MS.Entertainment.Music.Controls"
+    xmlns:pages="using:MS.Entertainment.UI.Pages"
+    x:Class="MS.Entertainment.Music.ExploreGalleryPage">
+    <pages:MediaItemsListPage.Resources>
+        <Style x:Key="SongSearchModuleStyle" BasedOn="{StaticResource ListAllSearchResultsModuleStyle}" TargetType="controls:ModuleWithItemsControl">
+            <Setter Property="ListItemTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <DataTemplate.Template>
+                            <musicControls:ServiceSongListItemControl Style="{StaticResource TrackListItemWithArtistAndAlbumStyle}" />
+                        </DataTemplate.Template>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="AlbumModuleStyle" BasedOn="{StaticResource NoTitleModuleStyle}" TargetType="controls:ModuleWithItemsControl">
+            <Setter Property="ListItemContainerStyle" Value="{StaticResource AlbumItemContainerStyle}" />
+            <Setter Property="ListItemTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <DataTemplate.Template>
+                            <musicControls:ServiceAlbumListItemControl />
+                        </DataTemplate.Template>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ListItemsPanelTemplate">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <ItemsPanelTemplate.Template>
+                            <ItemsWrapGrid Orientation="Horizontal" />
+                        </ItemsPanelTemplate.Template>
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="AlbumSearchModuleStyle" BasedOn="{StaticResource ListAllSearchResultsModuleStyle}" TargetType="controls:ModuleWithItemsControl">
+            <Setter Property="ListItemContainerStyle" Value="{StaticResource AlbumItemContainerStyle}" />
+            <Setter Property="ListItemTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <DataTemplate.Template>
+                            <musicControls:ServiceAlbumListItemControl />
+                        </DataTemplate.Template>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ListItemsPanelTemplate">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <ItemsPanelTemplate.Template>
+                            <ItemsWrapGrid Orientation="Horizontal" />
+                        </ItemsPanelTemplate.Template>
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ArtistModuleStyle" BasedOn="{StaticResource NoTitleModuleStyle}" TargetType="controls:ModuleWithItemsControl">
+            <Setter Property="ListItemContainerStyle" Value="{StaticResource TileSearchResultsItemContainerStyle}" />
+            <Setter Property="ListItemTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <DataTemplate.Template>
+                            <musicControls:ServiceArtistListItemControl Style="{StaticResource ArtistListItemStyle}" />
+                        </DataTemplate.Template>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="ListItemsPanelTemplate">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <ItemsPanelTemplate.Template>
+                            <ItemsWrapGrid Orientation="Horizontal" />
+                        </ItemsPanelTemplate.Template>
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="LargeViewportArtistModuleStyle" BasedOn="{StaticResource ArtistModuleStyle}" TargetType="controls:ModuleWithItemsControl">
+            <Setter Property="ListItemContainerStyle" Value="{StaticResource GalleryListViewItemContainerStyle}" />
+        </Style>
+        <Style x:Key="NormalViewportArtistModuleStyle" BasedOn="{StaticResource ArtistModuleStyle}" TargetType="controls:ModuleWithItemsControl">
+            <Setter Property="ListItemContainerStyle" Value="{StaticResource GalleryListViewItemContainerStyle}" />
+        </Style>
+        <Style x:Key="SongModuleStyle" BasedOn="{StaticResource NoTitleModuleStyle}" TargetType="controls:ModuleWithItemsControl">
+            <Setter Property="ListItemTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <DataTemplate.Template>
+                            <musicControls:ServiceSongListItemControl Style="{StaticResource TrackListItemWithArtistAndAlbumStyle}" />
+                        </DataTemplate.Template>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="FilteringTemplate">
+            <DataTemplate.Template>
+                <commonControls:FilterButton x:Name="FilterButton">
+                    <commonControls:FilterButton.RefineTitle>
+                        <CustomResource ResourceKey="IDS_SORT_FILTER_REFINE_SC" />
+                    </commonControls:FilterButton.RefineTitle>
+                    <commonControls:FilterButton.RefineButtonLabel>
+                        <CustomResource ResourceKey="IDS_SORT_FILTER_REFINE_BY" />
+                    </commonControls:FilterButton.RefineButtonLabel>
+                    <commonControls:FilterButton.SeparatorCharacter>
+                        <CustomResource ResourceKey="IDS_FILTERBUTTON_SEPARATOR" />
+                    </commonControls:FilterButton.SeparatorCharacter>
+                    <commonControls:FilterButton.CancelSelectionButtonAccessibleName>
+                        <CustomResource ResourceKey="IDS_MUSIC_FILTER_CLEAR" />
+                    </commonControls:FilterButton.CancelSelectionButtonAccessibleName>
+                    <commonControls:FilterButton.DismissSelectionExpandButtonAccessibleName>
+                        <CustomResource ResourceKey="IDS_MUSIC_FILTER_EXPAND" />
+                    </commonControls:FilterButton.DismissSelectionExpandButtonAccessibleName>
+                    <commonControls:FilterButton.DismissSelectionCollapseButtonAccessibleName>
+                        <CustomResource ResourceKey="IDS_MUSIC_FILTER_COLLAPSE" />
+                    </commonControls:FilterButton.DismissSelectionCollapseButtonAccessibleName>
+                </commonControls:FilterButton>
+            </DataTemplate.Template>
+        </DataTemplate>
+    </pages:MediaItemsListPage.Resources>
+    <pages:MediaItemsListPage.Content>
+        <controls:PageChromeWithSelection x:Name="PageChrome">
+            <controls:PageChromeWithSelection.VisualStateGroups>
+                <VisualStateGroup x:Name="ViewportStates">
+                    <VisualStateGroup.States>
+                        <VisualState x:Name="CompactViewport" />
+                        <VisualState x:Name="NormalViewport" />
+                        <VisualState x:Name="LargeViewport" />
+                    </VisualStateGroup.States>
+                </VisualStateGroup>
+            </controls:PageChromeWithSelection.VisualStateGroups>
+            <controls:PageChromeWithSelection.Content>
+                <Grid>
+                    <Grid.Children>
+                        <ContentControl x:Name="EmptyContainer" Style="{StaticResource EmptyContainerStretchStyle}" IsTabStop="False" />
+                        <ContentControl x:Name="ErrorContainer" Style="{StaticResource EmptyContainerStretchStyle}" IsTabStop="False" />
+                        <controls:ModuleWithItemsControl x:Name="ExploreList"
+                            FocusGroup="ExploreList"
+                            Style="{StaticResource NoTitleModuleStyle}"
+                            ListOrientation="Vertical"
+                            ListOrientationScrollable="True"
+                            ListAutomationId="ExploreGallery" />
+                    </Grid.Children>
+                </Grid>
+            </controls:PageChromeWithSelection.Content>
+        </controls:PageChromeWithSelection>
+    </pages:MediaItemsListPage.Content>
+</pages:MediaItemsListPage>
