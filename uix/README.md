@@ -285,3 +285,17 @@ ReadString()  uri  → 若为空再读 u32 binaryDataTable
 - 顺手确认了字符串有 4 字节前缀（hash/长度之类），所以取 `offset+4` 起步才是 ReadString 的起点
 - 现存偏差：WP10 的 TOC 比 Zune 多/少字段（第 3 个 u32 = 0x8000000N 带标志位），对象区读法还得再对一次
 - 下一步：用 dt.get() 把 uib_32 里 0x515 / 0x541 / 0x558 … 那 21 个下标翻出来 → 应该就是 alias/类型名表
+
+## uib_32 的 21 个名字解出来了（本轮）
+按 entry = `int32 strIdx | u16 n | int32 strIdx | u8 1`（11 字节/条，从 0x43 起 21 条）：
+```
+ConvertTileSize, Template_Flip_FlipDuration, GetNonWrappedSmallContent5Text, GetLargeContentText,
+highContrastContent, OnWaitToStartAnimating, IconCountIndicatorMove, TemplateFolderBase, gridModel,
+ProviderLogoAnimationLarge, GetConflictIndicatorImage, AnimatedMaskEffect, BackgroundCrossFadeHide,
+ResetOnShortNameChangeAnimation, GetPhotoGraphic36Uri, TemplatePeopleModern, ContactPhotoUri,
+TemplateDefault, TemplateSearch, TemplateAgileStore, BackgroundImageUri
+```
+→ 一眼能认出来：**TemplateDefault / TemplateSearch / TemplateAgileStore / TemplatePeopleModern / TemplateFolderBase
+就是开始屏的磁贴模板类型名**；其余是动画/属性/方法名。
+→ 这段表 = 「导出类型表」(Zune 里叫 TypeExportDeclarations)，WP10 的字段顺序和 Zune 版略有出入（多了一列 n / 一个 flag 字节）
+- 解析完后 p=298，文件 312 → 还剩 14 字节（后面应该是更多表/结束标记）
