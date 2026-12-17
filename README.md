@@ -127,3 +127,12 @@ UI 以 HTML 形态引用（后端协议随意，网页即可）。
 - `shell/actioncenter.html` —— 操作中心：6 个快捷开关（WLAN/蓝牙/飞行模式/电池节电/屏幕旋转/位置）+ 4 条通知
 - `shell/index.html` —— 三块壳截图总览；`hub.html` 第⑦卡改为指向它
 - 都是手绘 mock（UIX 没解）
+
+## 原装 Start 布局（本轮，回应「原装」）
+- 找到 `ProgramData/Microsoft/Provisioning/StartLayout.ppkg`（WIM，XPRESS）→ `wimlib` 解包 → `LayoutModification.xml`
+  → **20 个磁贴，Column 0–4 / Row 0–10（6 列 × 12 行），尺寸 1x1×4 / 4x2×1 / 2x2×15**
+  例：电话(0,0) 入门(1,0) 消息(0,1) 相机(1,1) 天气(2,0 4x2) 照片(0,2) 邮件(2,2) 日历(4,2) 商店(0,4) 设置(2,4) Edge(4,4)
+  音乐(0,6) 地图(2,6) Xbox(4,6) 文件(0,8) 计算器(2,8) 闹钟(4,8) 人脉(0,10) 便签(2,10) Cortana(4,10)
+- `shell/start.html` 重写：按 XML 逐条生成网格（`grid-column: col+1 / span w`），
+  图标用 `Windows/Fonts/segmdl2.ttf`（Segoe MDL2 Assets）+ 主题色（#0078D7/#00838F/#107C10/#B4009E/#CA5010/#5C2D91/#C50F1F/#4A4A4A）
+- 字体也拷进 `fonts/`（segmdl2.ttf、segoeui.ttf）；旧的通用网格 mock 改名 `shell/start-mock.html`
