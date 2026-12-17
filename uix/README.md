@@ -112,3 +112,11 @@
   例 uib_05: field1=0x2eb6(11958), field2=0x6449(25673), field3=0x500(5)
 - 之后：`u8 len(0x1e) + 0x80 + "res://StartMenu!_DataTable.uib"` 字符串
 - field1 不指向 blob 内任何明显 section 边界（在 uib_01 的 722 处是普通数据）
+
+## uixmobile.dll（本轮）
+- 导出 49 个：**UIXGetSchemaFactory @0x210e5**、一堆 `ThemeGet*`（accent/主题/字体缩放）、`RunApplication`、`NavigationLaunch*`、`CreateUixListFilterer`…
+- 反编译 `UIXGetSchemaFactory(100210e5)`：注册 schema 工厂对象（FUN_1001b568(0x1c) 分配、FUN_100211c0 包装），**不是 markup 反序列化**
+- uixrender.dll 导出 269 个全是 `SpXxx`（Splash 渲染引擎：SpBitmapLoadBuffer / SpCreateObject / SpDx11CompileEffect…）
+- 结论：UIX 的反序列化路径还没找到；候选还剩
+  `UIXInitializeApplication(0x10002421)` / `UIXInitializeForToolOnly(0x100a7359)` / `UIXRunApplication(0x10017541)` 里
+  以及 uixn 内部与 schema 注册相关的函数
