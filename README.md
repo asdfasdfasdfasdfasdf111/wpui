@@ -157,3 +157,8 @@ UI 以 HTML 形态引用（后端协议随意，网页即可）。
   OneNote/People/Xbox Logo/Cortana StoreLogo/FileExplorer SquareTile150/HxMail/HxCalendar），剩下 6 个仍用 MDL2 字形
   （天气/Edge/音乐/消息/电话…没有对应 logo 图）
 - 底色仍是主题色板（#0078D7 等），坐标/尺寸全部来自原装 XML
+
+## tile logo 补齐（本轮）
+- 又从 appx 里挖到 3 个：`MSNWeather__Weather_TileMediumSquare`（天气）、
+  `MicrosoftEdge__MicrosoftEdgeSquare150x150`（Edge）、`MicrosoftMusic__Logo`（音乐）
+- 现在 **17/20** 磁贴是真 logo，只剩「消息」用 MDL2 字形（Messaging 包里只有 Skype 的 tile）
