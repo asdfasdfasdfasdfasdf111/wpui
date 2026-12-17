@@ -272,3 +272,16 @@ ReadString()  uri  → 若为空再读 u32 binaryDataTable
   → **这就是 48 个 uib 共享的字符串表**（StartMenu!_DataTable.uib）✓
 - 小坑：ReadString 起点比我们算的 offset 差 2~4 字节（要再对齐一下），但字符串内容已经能读出来
 - 下一步：给 `uix_parse.py` 加 GetStringByIndex()，把 uib_01 / uib_32 里那些 int32 下标翻译成名字
+
+## uix_parse.py 上线：字符串下标可以翻译了（本轮）
+- 新文件 `uix_parse.py`：`DataTable`（读 uib_47）+ `ByteCode`（ReadString 等），`dt.get(index)` → 字符串
+- 验证（对就是 UIX 的属性/符号名）：
+  ```
+  1301 -> ConvertTileSize
+  1345 -> Template_Flip_FlipDuration
+  1368 -> GetNonWrappedSmallContent5Text
+  1    -> ApplicationsListHelper
+  ```
+- 顺手确认了字符串有 4 字节前缀（hash/长度之类），所以取 `offset+4` 起步才是 ReadString 的起点
+- 现存偏差：WP10 的 TOC 比 Zune 多/少字段（第 3 个 u32 = 0x8000000N 带标志位），对象区读法还得再对一次
+- 下一步：用 dt.get() 把 uib_32 里 0x515 / 0x541 / 0x558 … 那 21 个下标翻出来 → 应该就是 alias/类型名表
