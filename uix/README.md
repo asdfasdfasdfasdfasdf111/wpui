@@ -27,3 +27,15 @@
   a/b 与 blob 长度同量级（例：uib_01 span=856，a=0x2d2=722，b=0x353=851 ≈ span-5）
   OobeAssets 的 CONSTANTS.UIX：a=b=0x250b=9483 = 文件长度
 - 手机 WDP（192.168.1.40）本轮 ping 不通 → 拿不到真机截图做对照
+
+## UIB 内部观察（本轮）
+- 48 个 startmenu UIB 里只有一部分带 ASCII 名：
+  - uib_10/12/25/26 = **Direct2D 效果图**（`ScreenColorElement.Color`、`ImageElem.Image`、`g_texImageElem0`、
+    `g_Sampler0`、`DefaultImage.UVTransformMatrix`、`g_matUVTransformMatr1` …）→ 磁贴的着色/UV 变换
+  - uib_21 = 常量（`MinimumPremierTileShowDuration` …）
+  - uib_46 = 内嵌字体（`pOS/2`、`head`、`hmtx` 是 TTF 表）
+  - uib_47 (219KB) = 位图/压缩图
+- uib_32（312 B）里是「值 + 索引」表：`15 05 00 00 | 01 00 | 15 05 00 00 | 01 | 41 05 00 00 | 02 00 | …`
+  → 结构像 (u32 value, u16 index 0..21) 的映射表
+- 结论：UIX = 布局模板 + D2D 效果图 + 常量 + 字体的混合容器，
+  **没有自描述属性名**（不像 XAML），要还原开始屏幕的布局还得把模板字节码（GRIDCELL/TILETEMPLATEADAPTIVE）解出来
