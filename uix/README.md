@@ -68,3 +68,14 @@
   （Ghidra 进程属主 token 读不到 sysctl_errno_22）→ 该次查询没跑成；已手动 pkill 清掉残留
 - 下一步：换一种调用方式（直接 analyzeHeadless + 脚本，或每次只跑一个 function 查询）避开 cleanup bug；
   目标：找到读 UIB 的函数（搜 "res://" 处理、0x0509 常量、`UIB\x1a` 魔数比较）
+
+## Ghidra headless 打通（本轮）
+- `analyzeHeadless` 直接跑 uixn.dll 成功（项目 `/tmp/ghproj_uix/uixn`，import 一次后可 `-process uixn.dll -noanalysis -postScript` 反复用）
+- ⚠️ 本机 Ghidra **没有 PyGhidra**（Jython 不可用）→ 脚本必须写 **Java**（`GhidraScript` 子类，文件名=类名）
+- ⚠️ Ghidra 会缓存脚本源路径：改过的同名脚本会报 "Failed to find script in any script directory" → **换个类名**再来
+- 脚本产物（都在 /tmp/uixs）：UixFind.java（串→函数）、UixDecomp2.java（反编译）、UixMagic2.java（立即数扫描）
+- 结果：
+  - `uib`/`res://` 相关串：`UIBEncoder`、`UIX:Repeater`、`UIX:Scroller`、`UIX:Host`、
+    `Resource not found: res://{0}!{1}`、`res://UIXn!AcquiringImage.png` 等 13 条；只有 1 个函数引用（FUN_100a6ae0 = 一大坨初始化，不是解析器）
+  - 立即数扫 `0x1a424955`（'UIB\x1a'）→ **0 命中**；`0x509` → 4 个函数（FUN_10011d54 / 10072dc0 / 10092f20 / 100bdaf8），看反编译都像是别的错误码/上限判断，不像 UIB 解析
+- 结论：解析器不是靠字面量比较魔数 → 得换思路（比如从 `UIXGetSchemaFactory` / 导出的 API 顺着找，或直接从资源加载路径 `res://` 入手）
