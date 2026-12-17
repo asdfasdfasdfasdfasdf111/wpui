@@ -136,3 +136,10 @@ UI 以 HTML 形态引用（后端协议随意，网页即可）。
 - `shell/start.html` 重写：按 XML 逐条生成网格（`grid-column: col+1 / span w`），
   图标用 `Windows/Fonts/segmdl2.ttf`（Segoe MDL2 Assets）+ 主题色（#0078D7/#00838F/#107C10/#B4009E/#CA5010/#5C2D91/#C50F1F/#4A4A4A）
 - 字体也拷进 `fonts/`（segmdl2.ttf、segoeui.ttf）；旧的通用网格 mock 改名 `shell/start-mock.html`
+
+## 原装：锁屏壁纸 + 主题色（本轮）
+- `Windows/System32/lockscreen/1080x1920/` 里 6 张原装锁屏图（1080×1920）：`img5..img9.jpg`、`Kidzone.jpg`
+  → 拷到 `WPUI/lockscreen/`；`shell/lockscreen.html` 改用 `img5.jpg`（Windows 10 hero 图）做壁纸
+- `0000_ThemeResources.xaml` 里抽出 20 个 Phone* 主题色 → `WPUI/theme.json`
+  （`PhoneForegroundColor #DE000000`、`PhoneBackgroundColor #FFFFFFFF`、`PhoneChromeColor #FFDDDDDD`、`PhoneSubtleColor #66000000` …）
+  → W10M 默认是**浅色主题**（白底黑字），我的壳 mock 目前是深色底，这只是「观感」不是原装值
