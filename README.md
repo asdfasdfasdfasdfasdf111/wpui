@@ -114,3 +114,10 @@ UI 以 HTML 形态引用（后端协议随意，网页即可）。
 - `viewer.html` 现在会自动列出该页的 VisualState 按钮，`&state=名字` 可直接指定
 - 已验证：`Microsoft.Music/PrimaryPivots.xaml` 的 `SearchPivotCollapsed` → `#SearchSuggestionControl` 变 `display:none`
 - 坑：`"KeyFrame"` 是 8 个字符，`slice(-7)` 永远不匹配（改成 endsWith）
+
+## ⑦ 开始屏幕（壳）手绘 mock（本轮）
+- `tiles/` —— 从所有 appx + SystemApps 的 Assets 里抽出 **174 个 tile/logo 图标**
+- `shell/start.html` —— WP10M 开始屏幕：状态栏（21:06 / LTE / 信号 / 82%）+ 4 列磁贴网格，
+  电话/短信/人脉/Cortana/照片（medium）+ 相机/商店/地图/计算器/闹钟/秒表/录音机/OneNote（small），磁贴底色 #0078D4
+- 截图 `shell/start.png`
+- 这是「手绘」，不是 UIX 解码（UIX 二进制还没解）
