@@ -1,5 +1,10 @@
 # WPUI — Windows Phone (W10M 10586) UI 解包
 
+仓库: https://github.com/asdfasdfasdfasdfasdf111/wpui
+入口页: hub.html
+
+# WPUI — Windows Phone (W10M 10586) UI 解包
+
 目标：做一个 **Linux 内核 + 驱动**（来自该机型的安卓刷机包）的底座，上面只保留 **WP 的 UI 层**，
 UI 以 HTML 形态引用（后端协议随意，网页即可）。
 
