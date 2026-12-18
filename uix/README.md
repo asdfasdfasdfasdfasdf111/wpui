@@ -791,3 +791,58 @@ other 6.2% / construct 5.7% / method 4.6%。
 - 478 条变长 member 表（0x16f..0xb79，上轮）：typeIdx 多是 65534/22/23/26… —— 与 1317 成员表不是同一套索引，待定。
 - `idTable`（per-file u16 n1 + n1×u32）与 typeRefs 的 `tag`/`val` 含义。
 - 各块里出现的 `0x15`=21（`15 00`）常量、`0x4a4a` 补齐、`ff…` 哨兵结构（`0x84/0x12c/0x1d4` 三块）未完全拆。
+
+---
+
+## 三轮：TypeImports 找到 + symbol block（local_4c0）解出（2026-12 补）
+
+### A. `TypeImports` = uib_47 那张 478 条的变长表（0x16f..0xb79，上轮叫 memberImports）
+上轮把它当“member import”是错的。它就是 Zune `DepersistTypeImportTable` 的 WP10 版：
+```
+u16 dependentIndex          0xfffe == MarkupSystem.UIXGlobal；否则 = 83 条依赖表的下标
+name                        DataTable 索引；dependent==0xfffe 时用 u16 索引（2B），否则 u32（4B）
+```
+- 计数 478（`0x16f: de 01`），正好有 478 条（0..477）；上轮 1317 member 表的 `typeIndex`
+  **最大值 = 477**、1317 表里 234 个 typeIndex 全 ≤477 → 两个表同一索引空间（typeIndex 就是 TypeImports 下标）。
+- 名称↔依赖 URI 逐一吻合（用 dep 字段翻 83 URI 表）：
+  · idx 232 → dep 60 = `res://UIXMobile!Label.uix` → `Label`
+  · idx 425 → dep 77 = `res://UIXMobile!EditBox.uix` → `EditBox`
+  · idx 350 → dep 48 = `res://UIXMobile!List.uix` → `List`
+  · idx 173 → dep 22 = `res://StartMenu!Styles.uix` → `Styles`
+  · idx 383 → dep 71 = `res://StartMenu!Controls.uix` → `BorderlessButtonStyle`
+  · idx 477 → dep 82 = `res://StartMenu!Main.uix` → `CatastrophicErrorHelper`
+- **op1/op2 typeIndex 分布**（uib_disasm 统计）：
+  · uib_01：只有 1 个值 **21**（8 次）→ `TypeImports[21] = (UIXGlobal, 'GetBackgroundColor')`
+  · uib_00：53 个值，4..382；top: 189 `downloadState`、232 `Label`、4 `ClearButton`、64 `List`、
+    173 `Styles`、140 `AppListModel`、131 `MenuCommand`、350 `List`、382 `State`、425 `EditBox`
+  · uib_02: 45,64,232,239,383；uib_03: 4,16,46,60,64,92,111,115；uib_05: 4..425
+  （`GetBackgroundColor`/`downloadState` 看着像属性名，但它们确实在 TypeImports 表里且是 UIXGlobal——照实记）
+- 接口：`parse_uib('startmenu/uib_47.bin')[0]['typeImports']` → `{'count':478,'records':[{'typeIdx'=depIdx,'nameIdx','name','wide','dependent'}]}`
+  （旧 key `memberImports` 保留为 alias）。`uix_sections.py` 的摘要也会打 `[i] name <- depUri`。
+
+### B. symbol 表（op8/9/10/11/46 的 `local_4c0` 下标）：每个 export 一个 symbol block
+uib_01 的 unknown 区里 3 个块，**正好 = typeRefs 的 3 个导出**（0x84 / 0x12c / 0x1d4）：
+```
+u32 n
+n × (u16 index (0..n-1) | u16 origin)          origin == 1（== Zune SymbolOrigin.Properties）
+u32 byteLen (== 6*n)
+n × (u32 nameIdx | u16 0x0100)                 symbol 名（DataTable ReadString）
+```
+- `0x84`: n=2 → `Width`, `Height`  ← CellSize（typeRefs[0]）
+  `0x84: 02 00 00 00 | 00 00 01 00 01 00 01 00 | 0c 00 00 00 | dd 00 00 00 00 01 de 00 00 00 00 01`
+  （0x0c=12=6*2；0xdd=221 Width、0xde=222 Height）
+- `0x12c`: n=2 → `X`, `Y` ← CellLocation（223/224）
+- `0x1d4`: n=4 → `Left`, `Top`, `Right`, `Bottom` ← CellRectangle（225..228）
+  `0x1d4: 04 00 00 00 | 00 00 01 00 01 00 01 00 02 00 01 00 03 00 01 00 | 18 00 00 00 | e1..e4 ×6B`
+  （0x18=24=6*4）
+- **对象区对得上**：uib_01 disasm 里 op8 `LookupSymbol 0200`(=2 Right)→`0000`(=0 Left)→op32 `1500 02`
+  然后 `0300`(3 Bottom)→`0100`(1 Top)→op32 → 正是 Right−Left / Bottom−Top 两个减法（CellRectangle 的宽高）；
+  说明 op8/11/46 的 u16 下标 = 本块 symbols 的下标。符号顺序 (0..3) = (Left,Top,Right,Bottom) ✓
+- `uix_sections.scan_symbol_blocks(d, lo, hi, dt)`：按签名扫描，结果在 `parse_uib(...)['symbolBlocks']`
+  （`{'offset','count','symbols':[{'index','origin','nameIdx','name'}],'end'}`）。
+- ⚠ 不是每个文件都恰好 n2 块：uib_00 有 22 个 typeRefs 却只扫到 5 块
+  （0xe94:20 `PageModel…`、0x21f0:7 `Visible…`、0x2350:1 `AppListIconShadeOpacity`、0x26cc:2 `AccessibleName,UIPeer`、
+  0x2acc:5 `RecentlyAddedSize…`）→ **块↔export 的对应规则还没定**（uib_01 是顺序对应）。
+- 块后还有 length 前缀的子表没解：uib_01 0x204 `30 00 00 00`(48) → `04 00 00 00` + 4×11B
+  `(nameIdx, 01, 15 00, k, 01 00)`；再 `04 00 00 00` + 4×u32 名（112,74,78,110 = Background/ClearAllButton/Border/GroupHeader）；
+  `04 00`(u16) + 4×15B …。里面反复出现的 `15 00`(=21) 还不知含义（是 TypeImports[21]='GetBackgroundColor'？没想通）。

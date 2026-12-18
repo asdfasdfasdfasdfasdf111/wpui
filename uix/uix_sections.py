@@ -171,10 +171,19 @@ def parse_datatable_file(d):
             wide = True
         recs.append({"typeIdx": t, "nameIdx": ni, "name": dt.get(ni),
                      "wide": wide})
-    out["memberImports"] = {
+    out["typeImports"] = {
         "zeroHeader": list(z), "offset": zero_off + 8, "count": m,
         "end": p, "records": recs,
     }
+    # 478 records = Zune's TypeImportTable: (u16 dependentIndex -> dep uri,
+    # or 0xfffe == MarkupSystem.UIXGlobal), then the type name (DataTable string,
+    # stored u16-wide when dependent is UIXGlobal, u32-wide otherwise).
+    deps_list = deps
+    for rec in recs:
+        t = rec["typeIdx"]
+        rec["dependent"] = ("UIXGlobal" if t == 0xFFFE
+                            else deps_list[t] if t < len(deps_list) else None)
+    out["memberImports"] = out["typeImports"]   # alias (older name, same dict)
 
     # padding 0x4a up to a 4-byte boundary (observed 0xb79 -> 0xb7c)
     pad = 0
@@ -278,6 +287,48 @@ class SharedImports:
 
 
 # --------------------------------------------------------------------------- #
+# per-export symbol blocks (uib_01: 0x84 / 0x12c / 0x1d4)
+# --------------------------------------------------------------------------- #
+def scan_symbol_blocks(d, lo, hi, dt, max_n=300):
+    """Find the WP10 symbol block:
+
+        u32 n
+        n x (u16 index (0..n-1), u16 origin)     -- origin 1 == SymbolOrigin.Properties
+        u32 byteLen  (== 6*n)
+        n x (u32 nameIdx, u16 0x0100)            -- symbol names (DataTable strings)
+
+    uib_01: 0x84 -> 2 syms [Width,Height] (CellSize), 0x12c -> [X,Y] (CellLocation),
+            0x1d4 -> 4 syms [Left,Top,Right,Bottom] (CellRectangle).
+    """
+    out = []
+    p = lo
+    while p < hi - 8:
+        n = struct.unpack_from("<I", d, p)[0]
+        if 1 <= n <= max_n and p + 4 + 4 * n + 4 + 6 * n <= hi:
+            ok = True
+            for i in range(n):
+                a, b = struct.unpack_from("<HH", d, p + 4 + 4 * i)
+                if a != i or b > 9:
+                    ok = False
+                    break
+            if ok and struct.unpack_from("<I", d, p + 4 + 4 * n)[0] == 6 * n:
+                q = p + 8 + 4 * n
+                syms = []
+                for i in range(n):
+                    ni, fl = struct.unpack_from("<IH", d, q + 6 * i)
+                    syms.append({"index": i,
+                                 "origin": struct.unpack_from("<H", d, p + 6 + 4 * i)[0],
+                                 "nameIdx": ni, "flag": fl,
+                                 "name": dt.get(ni) if dt else None})
+                out.append({"offset": p, "count": n, "symbols": syms,
+                            "end": q + 6 * n})
+                p = q + 6 * n
+                continue
+        p += 1
+    return out
+
+
+# --------------------------------------------------------------------------- #
 # normal (shared-DataTable) uib file
 # --------------------------------------------------------------------------- #
 def parse_uib_file(d, dt, name=""):
@@ -303,6 +354,9 @@ def parse_uib_file(d, dt, name=""):
         refs.append({"nameIdx": idx, "name": dt.get(idx) if dt else None,
                      "tag": tag, "val": val})
     out["sections"]["typeRefs"] = {"count": n2, "records": refs}
+
+    # --- per-export symbol blocks (found by shape; e.g. uib_01 x3) ------------
+    out["symbolBlocks"] = scan_symbol_blocks(d, p, hdr["objectStart"], dt)
 
     # --- uib_32 only: u32 ?, u16 21, 21 * 11-byte template records ----------
     #   rec = u32 strIdx | u16 k (1..n, == dependency index) | u32 strIdx | u8 1
@@ -381,10 +435,14 @@ def _summary(out):
                      % (dt["offset"], dt["stringBlobSize"], dt["stringCount"], dt["consistent"]))
     if "dependencies" in out:
         lines.append("  dependencies: %d" % out["dependencies"]["count"])
-    if "memberImports" in out:
-        mi = out["memberImports"]
-        lines.append("  memberImports: %d records, end=%#x, pad4a=%d"
-                     % (mi["count"], mi["end"], mi["pad4a"]))
+    if "typeImports" in out:
+        ti = out["typeImports"]
+        lines.append("  typeImports: %d records, end=%#x, pad4a=%d"
+                     % (ti["count"], ti["end"], ti["pad4a"]))
+        for i in (0, 4, 21, 232):
+            if i < ti["count"]:
+                r = ti["records"][i]
+                lines.append("      [%d] %r  <- %s" % (i, r["name"], r["dependent"]))
     if "sharedImports" in out:
         si = out["sharedImports"]
         lines.append("  sharedImports: %d members @%#x, %d ids @%#x, parallel=%s"
@@ -403,6 +461,11 @@ def _summary(out):
         for r in tr["records"][:12]:
             lines.append("      %#06x %-32r tag=%#06x val=%#x"
                          % (r["nameIdx"], r["name"], r["tag"], r["val"]))
+    if out.get("symbolBlocks"):
+        for sb in out["symbolBlocks"]:
+            lines.append("  symbolBlock @%#x: %d symbols %s"
+                         % (sb["offset"], sb["count"],
+                            [x["name"] for x in sb["symbols"]][:12]))
     if "templateTable" in sec:
         tt = sec["templateTable"]
         lines.append("  templateTable: %d (prefixU32=%#x)" % (tt["count"], tt["prefixU32"]))
