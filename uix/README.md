@@ -984,3 +984,56 @@ python3 uix_vm.py --selftest              # 48/48 通过
 ```
 输出行格式：`pc  opcode名字  字段=#下标 "名字"  |sp 进入->退出`；带引号的名字是
 TypeImports / members / symbolBlocks 里查到的真名；`const=#N` 没有名字（常量表未解，见上）。
+
+---
+
+## 四轮：入口 offset 表（没找到）、op32 的 u16 空间、members.typeIndex 复核（2026-12 补）
+
+### A. 「export → 入口 offset」表：**没找到**（负结果 + 排除记录）
+- uib_01 对象区 129B，按 `ReturnValue(40)/ReturnVoid(41)` 切出的块起点（相对 objectStart）不是 3 段而是 **5 段**：
+  `0, 27, 54, 65, 76`（→ 段长 27/27/11/11/53）。uib_36 有 **28 段**：
+  `0,31,32,...,42,46,50,51,55,56,60,64,68,72,74,78,84,86,94,108`（连续 31..42 = 一串小 getter）。
+- 把这串数用 u32/u16 序列去 uib_01 / uib_36 的表区里找 → **0 命中**（任何 2-3 个连续值都没有）。
+  把表区里所有 `u32 < objLen` 的值列出来也只命中 DataTable 名字下标 (52,44,48,50 / 112,74,78,110) 之类。
+- 排除：`typeRefs[i].val`(0x938f11b0 这种) 不是 offset；`tag` 不是；`idTable` 不是；
+  每 export 块里 11B/15B 记录里的 `15 00`(21) 不是（四条都同一个值）。
+- 唯一存疑线索：uib_36 里有两张 **`0x08000000|v` 的 (v,index) 表**：
+  `0x754: 1a 00 00 00`=26 条 → (0xffffffff, 0x80000000+i) ×25 + 尾 (0x080000ac, 0x7fffffff)；
+  `0x828: 19 00 00 00`=25 条 → `(0x08000000,0),(0x0800003e,1),(0x08000040,2),…,(0x080000a8,24)`，
+  v = 0,62,64,66,68,70,72,74,76,78,80,82,84,92,100,102,110,112,120,128,136,144,148,156,168。
+  v 有 7 个正好是上面的块起点(64/68/72/74/78/84)，但其它（62/66/70/76/80/...）不是指令边界 → **不是入口表**；
+  0x0800xxxx 这种值在 uib_01 也出现（0x295: 0x0800006c=108、0x2a4: 0x08000082=130、0x2a7: 0x08000108=264 → 又超 129），
+  更像 **line/column 打包**（`v>>22` 恒为 0x20）或另一套编号，未定。
+- 结论：WP10 可能不做「按入口表逐个方法跑」，而是靠**对象区顺序**（块顺序 = 方法顺序）——VM 现用的覆盖式扫描
+  可能已经等价；要证实得靠 uixn 里按什么游标起跑（本轮没做）。
+
+### B. op32 的 u16（Zune 的 opHost = TypeImports 索引）：**不是 TypeImports 空间**
+把 48 文件所有 op32 的 `(host, OpKind)` 交叉表按 kind 归类（`uix_disasm` 全量 10348 次）：
+
+| host | 次数 | kind 分布 | 像什么 |
+|---|---|---|---|
+| 4 | 980 | `&&`450 `!`368 `\|\|`155（+6 个 !=/==） | **Boolean** |
+| 16 | 454 | `+ - * / %` + `!= < > <= >=` + neg | **整数**（Int32?） |
+| 21 | 293 | `+ - * / %` + `< > == <= >=` | **数值**（Double?） |
+| 55 | 132 | 只有 `==`103 `!=`29 | 字符串/枚举 |
+| 62 / 45 / 52 / 283 / 54 / 50 / 103 / 17 / 183 / 115 / 373 / 113 / 87 … | 各 <100 | **只有 `==`/`!=`** | 枚举（103=`StartBackgroundMode`、283=`AppAvailabilityState` 这种确实像 enum） |
+
+- 与 TypeImports(478) 对照：`host=4`→`ClearButton`、`16`→`EnterpriseManaged`、`21`→`GetBackgroundColor`（不可能）；
+  但 `103→StartBackgroundMode`、`283→AppAvailabilityState` 这类**枚举名又是对的**。
+  **同一个 u16 值域里，小值（4/16/21）撞进了内建类型的槽，说明 op32 的 u16 是另一张“内建/原语 TypeSchema”表**（uib 文件里没有名字），
+  而不是 478 条 TypeImports 的下标。判据：`op35 TypeOf` 的 u16 **完美**落回 TypeImports 真类型名
+  （255 `GridCellHost`, 330 `TemplateCycleEx`, 331 `TemplateGames`, …），且 op35 的值集合与 op32 值集合 **交集 0**；
+  op30/31（VerifyTypeCast/ConvertType）的 u16 分布和 op32 **一模一样**（16/21/50/54/45/62…）→ 这四个 op 共用这张“内建类型表”。
+- 可用的经验映射（供 VM 换名字）：**4=bool, 16=int, 21=double/numeric**；其余都是“只支持 ==/!=”的枚举类。
+- op1 ConstructObject 的 u16 多数像 TypeImports（uib_36 `0x41`=65 → `CellRectangle` ✓、uib_00 232 `Label` ✓），
+  但也和 op32 值集合重叠 28 个（含 4/16/21）→ **op1 的 u16 可能也是同一个“混合空间”**，待别证。
+
+### C. `members[i].typeIndex` 当“属主类型” 65.4%：不是错，是 **FindProperty 的目标类型**
+- 看名字分布就清楚：同一个 name 有多条、属主各不相同 —— `Name` 有 8 条：
+  28→`ApplicationsListGroupHeader`、37→`LocalizedControlType`、48→`Width`、96→`StateNames`、98→`ShowIndicator`、
+  305→`Source`、533→`inRecentlyInstalledList`、723→`PageState`。
+  这正是 Zune `PropertyImports` 的语义：`type = MapIndexToType(u16); prop = type.FindProperty(name)`（**声明/可查类型**，可走基类）；
+- 属主表 top：`Styles`(98)、`StringId`(82)、`Animations`(72)、`StartPageModel`(60)、`StaticResources`(59)、`PeopleModel`(44)…
+  都是“**属性从哪类查**”，不是“运行时对象是谁”。
+- 所以 VM 里那 2197 条 warning 应理解为「对象类型 != FindProperty 的查找类型」的 normal case（继承/上下文/把属性挂在别的类上），
+  **不要把 typeIndex 当 owner 断言**；`uix_vm` 可以只把它当候选名字来源。
