@@ -185,6 +185,22 @@ static void draw_start(SDL_Renderer *ren) {
         if (it->label[0]) draw_text(ren, g_face, it->label, it->x + 10, it->y + it->h - 34, 26, 255, 255, 255);
     }
     draw_text(ren, g_face, "14:26", 24, 58, 28, 255, 255, 255);
+    /* status bar: signal bars + battery (top-right) */
+    for (int i = 0; i < 4; i++) {
+        int bh = 8 + i * 5;
+        SDL_Rect b = { W - 150 + i * 12, 62 - bh, 8, bh };
+        SDL_SetRenderDrawColor(ren, 255, 255, 255, 255);
+        SDL_RenderFillRect(ren, &b);
+    }
+    {
+        SDL_Rect bo = { W - 90, 40, 44, 22 };
+        SDL_SetRenderDrawColor(ren, 255, 255, 255, 255);
+        SDL_RenderDrawRect(ren, &bo);
+        SDL_Rect bf = { bo.x + 3, bo.y + 3, 30, 16 };
+        SDL_RenderFillRect(ren, &bf);
+        SDL_Rect bn = { bo.x + bo.w, bo.y + 6, 4, 10 };
+        SDL_RenderFillRect(ren, &bn);
+    }
 }
 
 static void draw_app(SDL_Renderer *ren) {
