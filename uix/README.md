@@ -1822,3 +1822,122 @@ properties/methods 后按记录长度推进）；记录后半段=剩余 57% 段�
   平移过 0..2000 也找不到基址（最好 34/131）→ 同一结论。
 - 下一步：走 op51 `(a,b)` 的 listenerIndex 区间 → 找 listener 记录表里那些 script id 的存储形态，
   确认 WP 是否把「脚本地址」换成了另一种索引（比如 listener/script 表下标）。
+
+
+---
+
+## 七轮：type-id 尾部核查（>300）+ op35 不用 0xFFFE 的含义 + ShellChrome 常量表对账（2026-12-18 补）
+
+配套数据：`uix_typeid_tail.json`（300..321 逐条 evidence/verdict）。
+
+### A. `uix_typeids.NAMES` 里 id>=300 的逐条核查（5 模块常量表 + op32 host + Zune 枚举比对）
+
+用到的 14 个（其余 8 个 5 模块里没出现过 → 只有名字池、没旁证：303 SharedSizePolicy、304 ShortcutHandlerCommand、
+306 SnapshotPolicy、311 SurfaceType、312 SystemSoundEvent、317 UnderlinePattern、319 WindowState、321 None）：
+
+| id | 名字 | n | 观测值 | 判据 | 结论 |
+|---:|---|---:|---|---|---|
+| 300 | RelativeEdge | 1 | {1} | Zune `enum RelativeEdge {Near=0, Far=1}` ⊂ ✓ | 可信 |
+| 301 | RepeatPolicy | 2 | {0,3} | Zune `{Never0,WhenTooBig1,WhenTooSmall2,Always3}` ⊂ ✓ | 可信 |
+| 302 | SetForegroundWindowMode | 2 | {0,2} | 无同名 Zune 枚举，只有 i32 枚举形状 | 弱 |
+| 305 | SizingPolicy | 5 | {1,3} | Zune `{SizeToContent0,SizeToChildren1,SizeToConstraint2}`（3 超出→WP 多一项）；**property 名直中 'SizingPolicy' ×13** | 可信 |
+| 307 | StackPriority | 2 | {1,2} | Zune `{Low0,Medium1,High2}` ✓ | 可信 |
+| 308 | StretchingPolicy | 15 | {0,1,2,3} | Zune `{None0,Fill1,Uniform2,UniformToFill3}` **全一致**；**property 名直中 ×23** | 很强 |
+| 309 | StripAlignment | 9 | {0,1,2} | Zune `{Near0,Center1,Far2}` ✓ | 可信 |
+| 310 | SubmitPolicy | 0(1) | — | 只在 uixmobile 被 op1 `ConstructObject` 1 次，无常量 | 弱 |
+| 313 | TextBounds | 7 | {0,4,5,7} | Zune 位标志 `{Full0,AlignToAscender1,AlignToBaseline2,TrimLeftSideBearing4,Tight7}` ⊂ ✓（5=4\|1） | 可信 |
+| 314 | TextFlowDirection | 4 | {0,1} | 无 Zune 同名枚举；**property 名直中 'TextFlowDirection' ×4** | 中 |
+| 315 | TimeSourcePolicy | 2 | {1} | 无 Zune 同名枚举；**property 名直中 'TimeSourcePolicy' ×3** | 中 |
+| 316 | TransformAttribute | 10 | {0,1,3,4,6} | Zune `{Index0,Width1,Height2,X3,Y4}`（6 超出→WP 扩展） | 可信(有扩展) |
+| 318 | WindowInteractionState | 6 | {0,1,3} | 无同名 Zune 枚举 | 弱 |
+| 320 | ZoomPolicy | 1 | {1} | 无同名 Zune 枚举 | 弱 |
+
+小结：**8 个可信/很强**（300,301,305,307,308,309,313,316），**2 个中**（314,315，property 名直中），
+**4 个弱**（302,310,318,320，只有 enum 形状+名字），**8 个无证据**（未用到）。`321 None` 这个名字本身可疑（不像类型名）。
+注意「同名 Zune 枚举」的取值集合多数**完全一致**（StretchingPolicy 0..3、StripAlignment 0..2、StackPriority、RepeatPolicy、
+TextBounds、RelativeEdge），个别 WP 比 Zune 多值（SizingPolicy 多了 3、TransformAttribute 多了 6）→ WP 的枚举有扩展，
+**不是名字/编号错**。
+
+### B. 「op35 (TypeOf) 完全不用 0xFFFE」的含义
+
+- **op35 的 u16 仍然是 TypeImports 下标**（不是另一张表）：解析出 195 个不同名字
+  （GroupContainer 14、ListHeaderOrFooter 9、ZoomerContent 8、ListGroupHeader 7、MessageBoxCustomContent 6、
+   PivotPane 4、GridCellHost 3、ScrollablePage 3 …），全是 `res://…uix` / `dll://` 里导出的具名类型。
+- **dep 分类（279 次，5 模块）**：`res://` 268、`dll://` 11、**UIXGlobal 0**。
+- **上下文**：op35 之后紧跟 `PropertyInitialize`（prop 名 `ItemType`/`GroupHeaderType`/`HeaderType`/`FooterType`/`Type`/
+  `ContentType`/`BackgroundType`…）、`Operation`（拿 TypeSchema 做比较）、`MethodInvoke(Static)`（把 Type 当实参传）。
+  即 **op35 = 把某个「具名类型」的 TypeSchema 对象压栈**，用来给「类型值属性」赋值或比较。
+- 这类值**只会是 markup（res://）或 dll 类型**（`ItemType="ApplicationListItem"` 这种），
+  **不会**是 UIXGlobal 的 Boolean/Int32/Single/String 这种内建原语（没人写 `ItemType="Int32"`）→ 所以永远看不到 0xFFFE。
+  **不是另一张表、也没有漏解。**
+- 顺带修正上一轮的口径：上一轮「op35 ∩ op32 值集 = 0」是**同模块按 code** 算的；按**名字**算 227 个 op32 host 名
+  和 195 个 op35 类型名**只交 3 个**（EditFieldModel、PersonaHost、StaticTextFieldModel）——两者本来就是两套用途。
+
+### C. ShellChrome 常量表 × name 池对账（找新 id）
+
+- ShellChrome（`uib_104.bin`, 1888 条常量 / 137 个 type code）：`dep==0xFFFE` 的 **65 个 id（5..318）全部解析出名字，
+  0 个越界、0 个 unnamed**（没有 id ≥ 322 的；id<17 的只出现一个 5）。
+- **18 个 id 是 startmenu 常量表里没出现过的（新命名）**：
+
+| id | 名字 | kind | 观测值 | 旁证 |
+|---:|---|---|---|---|
+| 63 | Double | f64 | 0.45, 0.0, 100.0 | 8B double ✓（名字坐实） |
+| 123 | Int64 | (8B int) | (-1,-1)= -1, (0,0)=0 | 形状器判 i32x2，名字纠正为 i64 ✓ |
+| 108 | Font | u32+f32x2 | (5947, 19.5, 0.0), (5947, 22.5, 0.0) | 像 (字体id, 字号, ?) |
+| 282 | HostStatus | f32(0.0) | 0.0 | 单值 0 → 形状器歧义判 f32；名字说应是 enum |
+| 249 | AccessiblePatterns | i32 | 1 | 枚举 |
+| 252 | AccessibleVisibility | i32 | 1, 0 | 枚举 |
+| 254 | AlphaOperation | i32 | 4, 1 | Zune `AlphaOperation` 枚举 ✓ |
+| 258 | ClickCount | i32 | 0, 1 | Zune `{Single0,Double1}` ✓ |
+| 259 | ClickType | i32 | 1 | Zune `LeftMouse=1` ✓ |
+| 263 | ContentPositioningPolicy | i32 | 1 | Zune `{RespectPaddingAndLocking0,ShowMaximalContent1}` ✓ |
+| 269 | DragHandlerOrientation | i32 | 2 | 枚举 |
+| 274 | EdgeGestureEdges | i32 | 1,0,2 | 枚举 |
+| 278 | FocusChangeReason | i32 | 6 | Zune `Key = Tab|Directional = 0x6` ✓✓ |
+| 279 | FontStyles | i32 | 4 | Zune `{None0,Bold1,Italic2,Underline4}` ✓ |
+| 286 | InputScope | i32 | 64,66,65,31,5 | 枚举 |
+| 302 | SetForegroundWindowMode | i32 | 2, 0 | 同 A |
+| 307 | StackPriority | i32 | 1, 2 | 同 A |
+| 318 | WindowInteractionState | i32 | 0, 1 | 同 A |
+
+- 另一个**跨模块但 startmenu 常量表里也有的** id 5 = **AnchorEdge**（37 条，形状 `u32+f32+f32`）——Zune 的
+  `AnchorEdge` 正是 `new AnchorEdge(id, 0.0f)` 这种 (int, float) 结构，而且这些常量被赋给
+  `AnchorLayoutInput.Left/Bottom/Right`（prop 名命中 Left×23、Bottom×22、Right×22）→ 名字成立；
+  这也说明「id 5 不是枚举而是 struct」，形状器给 `u32+f32x2` 是对的。
+- 覆盖统计：5 模块常量表里共 79 个 distinct UIXGlobal id；各模块 TypeImports 里共 215 个（322 里剩 107 个没用到）；
+  最大 id 320 < 322 → **没有发现需要再扩 name 池的 id**。
+- 归纳：**名字池方向是对的**（新命中的 18 个里 9 个能拿 Zune 枚举值集直接对上）；`kind` 形状器在「全 0 / 单值 0」
+  这种退化 payload 上会歧义（282 HostStatus 判 f32、123 Int64 判 i32x2）→ **名字反过来能修 kind**。
+
+---
+
+## class 边界落地：trees 按 class 重切（2026-12-18 晚 3）
+
+**用的表**：`uix/classwise.json`（agent-1）的 `blobs[<relpath>].export_records[]`
+（`{class, initProps, initLocals, initContent, initialEval[], finalEval[], refresh[]}`，
+偏移**相对 objectStart**，和 jump target 同一坐标）。里面 class 的锚点在 pc 上是**按
+typeRefs 顺序连续**的 → 取「每个 class 的最小锚点」当 class 边界，pc 落点就判出 class。
+
+`uix_tree.py` 的改动：
+- `class_starts(path)`：单 class blob → `[(0, name)]`；多 class 且有带 class 名的
+  export_records → `[(min_anchor, name), …]`（升序）；**没 class 名的 record（uib_00 那种）不猜**
+  （试过用 classwise 的 segment 投票补，uib_00 会全投给 AppListModel → 全是错的，已撤）。
+- `TreeVM`：每个 class 一个 **`this`**（以前 12 个 class 共用 1 个，`this.Content` 只能攒成 list）；
+  `Node.cls` 记所属 class；块首按 `class_of(pc)` 设 `cur_class`。
+- 输出：`nodes[*].class`、顶层 `classGroups: {Class: {nodes, roots, this, content}}`、
+  `classwise: true/false`；`meta.note` 写明来源。
+
+**结果（我这批 113 棵里 53 棵有 class 分组，26 棵多 class）**：
+- `STARTPAGE` 12 组（=typeRefs 12 个 ✓）：`StartPage` 38 个节点（content→Panorama 那棵树）、
+  `StartPanoBackgroundPane` 17、`DarkenEffect` 15、`PanoramaNavigation` 10、
+  `GridHelper` 6、`PanoramaBackgroundModel` 5、`QuickLaunchPane` 4、`ApplicationListPane` 3、
+  `HidingPanoramaPane` 2、`BackgroundParallaxWrapper` 2、`StartPagePanoramaStyle` 1、
+  `AccessiblePanoramaNavigation` 1。
+- `TILETEMPLATEDEFAULT` 1 组：`TemplateDefault`（9 个节点，content→n3）✓。
+- 其它大块：`LIST` 55 class→54 组、`PAGE` 46→45、`DEVICELOCKPOLICYUI` 21→21、
+  `PIVOT` 16→16、`TIMEPICKER` 11→11、`CHECKBOX` 4→4、`PICKERBOX` 5→5。
+- 4 棵有 `(unassigned)` 组（锚点没盖到的段：LOCKAPP / PERSONAHOST / SLIDER + 1）。
+- **还没 class 分组的 47 棵**（本批 113 − 53）：`APPLICATIONSPAGE`（22 class 但 9 条 record 的
+  `class` 字段是 null）、`GRIDCELL` 等 —— record 在但没对上 class 名，仍走「共用 this」、
+  `classGroups: null, classwise: false`。等 classwise 把 record→class 配全（或 record 扫描放宽）再跑一遍
+  同一条命令即可：`python3 uix_tree.py --batch`。

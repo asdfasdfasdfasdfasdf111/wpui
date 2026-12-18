@@ -14,7 +14,7 @@
 | 有树的 blob | **200**（192 个有对象区 + 8 个空） |
 | 有对象区但无树 | 331 |
 | 树按 dll | ShellChrome 104 · startmenu 47 · uixmobile 49 |
-| 树合计 | nodes 9245 · roots 5082 · classes 1350 |
+| 树合计 | nodes 9239 · roots 5076 · classes 1350 |
 
 ---
 
@@ -221,15 +221,15 @@ ShellChrome 的 `KEYPAD*`（有树）+ 电话的 keypad + FingerKB.dll 的 13 �
 |---|---|---|---|---:|---|
 | ANIMATIONS | uixmobile | uib_00 | [ANIMATIONS.html](tree_view/ANIMATIONS.html) | 727 | 有树 |
 | LIST | uixmobile | uib_17 | [LIST.html](tree_view/LIST.html) | 415 | 有树 |
-| STYLES__uixmobile | uixmobile | uib_38 | [STYLES__uixmobile.html](tree_view/STYLES__uixmobile.html) | 397 | 有树 |
+| STYLES__uixmobile | uixmobile | uib_38 | [STYLES__uixmobile.html](tree_view/STYLES__uixmobile.html) | 396 | 有树 |
 | PAGE | uixmobile | uib_22 | [PAGE.html](tree_view/PAGE.html) | 209 | 有树 |
-| PANORAMA | uixmobile | uib_21 | [PANORAMA.html](tree_view/PANORAMA.html) | 167 | 有树 |
+| PANORAMA | uixmobile | uib_21 | [PANORAMA.html](tree_view/PANORAMA.html) | 166 | 有树 |
 | EDITBOX | uixmobile | uib_12 | [EDITBOX.html](tree_view/EDITBOX.html) | 129 | 有树 |
-| ZOOMER | uixmobile | uib_47 | [ZOOMER.html](tree_view/ZOOMER.html) | 115 | 有树 |
+| ZOOMER | uixmobile | uib_47 | [ZOOMER.html](tree_view/ZOOMER.html) | 114 | 有树 |
 | PIVOT | uixmobile | uib_26 | [PIVOT.html](tree_view/PIVOT.html) | 100 | 有树 |
 | SCROLLER | uixmobile | uib_33 | [SCROLLER.html](tree_view/SCROLLER.html) | 88 | 有树 |
-| MESSAGEBOXBASE | uixmobile | uib_20 | [MESSAGEBOXBASE.html](tree_view/MESSAGEBOXBASE.html) | 67 | 有树 |
-| POPUPCONTROL | uixmobile | uib_27 | [POPUPCONTROL.html](tree_view/POPUPCONTROL.html) | 63 | 有树 |
+| MESSAGEBOXBASE | uixmobile | uib_20 | [MESSAGEBOXBASE.html](tree_view/MESSAGEBOXBASE.html) | 66 | 有树 |
+| POPUPCONTROL | uixmobile | uib_27 | [POPUPCONTROL.html](tree_view/POPUPCONTROL.html) | 62 | 有树 |
 | SLIDER | uixmobile | uib_36 | [SLIDER.html](tree_view/SLIDER.html) | 57 | 有树 |
 | DATEPICKER | uixmobile | uib_11 | [DATEPICKER.html](tree_view/DATEPICKER.html) | 55 | 有树 |
 | LISTPICKER | uixmobile | uib_18 | [LISTPICKER.html](tree_view/LISTPICKER.html) | 54 | 有树 |
@@ -245,8 +245,8 @@ ShellChrome 的 `KEYPAD*`（有树）+ 电话的 keypad + FingerKB.dll 的 13 �
 | LINK | uixmobile | uib_16 | [LINK.html](tree_view/LINK.html) | 33 | 有树 |
 | LABEL | uixmobile | uib_14 | [LABEL.html](tree_view/LABEL.html) | 32 | 有树 |
 | SPACER | uixmobile | uib_37 | [SPACER.html](tree_view/SPACER.html) | 26 | 有树 |
-| RATING | uixmobile | uib_30 | [RATING.html](tree_view/RATING.html) | 24 | 有树 |
 | PICKERBOX | uixmobile | uib_24 | [PICKERBOX.html](tree_view/PICKERBOX.html) | 23 | 有树 |
+| RATING | uixmobile | uib_30 | [RATING.html](tree_view/RATING.html) | 23 | 有树 |
 | FOCUSRECT | uixmobile | uib_48 | [FOCUSRECT.html](tree_view/FOCUSRECT.html) | 22 | 有树 |
 | AUTOSUGGEST | uixmobile | uib_03 | [AUTOSUGGEST.html](tree_view/AUTOSUGGEST.html) | 21 | 有树 |
 | FRAME | uixmobile | uib_13 | [FRAME.html](tree_view/FRAME.html) | 19 | 有树 |
@@ -341,12 +341,12 @@ ShellChrome 里还没在上面出现的界面（附录 A 是 3 个 dll 的全量
 |---:|---|---|---|---:|---:|---:|---:|
 | 1 | [ANIMATIONS](tree_view/ANIMATIONS.html) | uixmobile | uib_00 | 727 | 292 | 18 | 5621 |
 | 2 | [LIST](tree_view/LIST.html) | uixmobile | uib_17 | 415 | 264 | 55 | 10516 |
-| 3 | [STYLES__uixmobile](tree_view/STYLES__uixmobile.html) | uixmobile | uib_38 | 397 | 394 | 198 | 6150 |
+| 3 | [STYLES__uixmobile](tree_view/STYLES__uixmobile.html) | uixmobile | uib_38 | 396 | 393 | 198 | 6150 |
 | 4 | [TILETEMPLATEGAMES](tree_view/TILETEMPLATEGAMES.html) | startmenu | uib_22 | 238 | 29 | 4 | 2262 |
 | 5 | [PAGE](tree_view/PAGE.html) | uixmobile | uib_22 | 209 | 156 | 46 | 4310 |
 | 6 | [TASKSWITCHER](tree_view/TASKSWITCHER.html) | ShellChrome | uib_83 | 182 | 93 | 12 | 4815 |
 | 7 | [STYLES](tree_view/STYLES.html) | startmenu | uib_12 | 180 | 92 | 19 | 1720 |
-| 8 | [PANORAMA](tree_view/PANORAMA.html) | uixmobile | uib_21 | 167 | 102 | 26 | 4391 |
+| 8 | [PANORAMA](tree_view/PANORAMA.html) | uixmobile | uib_21 | 166 | 101 | 26 | 4391 |
 | 9 | [TILETEMPLATEMUSICVIDEOMODERN](tree_view/TILETEMPLATEMUSICVIDEOMODERN.html) | startmenu | uib_26 | 165 | 37 | 3 | 1774 |
 | 10 | [SIP](tree_view/SIP.html) | ShellChrome | uib_63 | 164 | 63 | 5 | 4024 |
 | 11 | [TILETEMPLATEMUSICVIDEO](tree_view/TILETEMPLATEMUSICVIDEO.html) | startmenu | uib_25 | 161 | 35 | 3 | 1609 |
@@ -359,20 +359,20 @@ ShellChrome 里还没在上面出现的界面（附录 A 是 3 个 dll 的全量
 
 | # | 名字 | dll | blob | roots | nodes | classes |
 |---:|---|---|---|---:|---:|---:|
-| 1 | [STYLES__uixmobile](tree_view/STYLES__uixmobile.html) | uixmobile | uib_38 | 394 | 397 | 198 |
+| 1 | [STYLES__uixmobile](tree_view/STYLES__uixmobile.html) | uixmobile | uib_38 | 393 | 396 | 198 |
 | 2 | [ANIMATIONS](tree_view/ANIMATIONS.html) | uixmobile | uib_00 | 292 | 727 | 18 |
 | 3 | [LIST](tree_view/LIST.html) | uixmobile | uib_17 | 264 | 415 | 55 |
 | 4 | [PAGE](tree_view/PAGE.html) | uixmobile | uib_22 | 156 | 209 | 46 |
 | 5 | [DATA__ShellChrome](tree_view/DATA__ShellChrome.html) | ShellChrome | uib_18 | 109 | 110 | 12 |
-| 6 | [PANORAMA](tree_view/PANORAMA.html) | uixmobile | uib_21 | 102 | 167 | 26 |
-| 7 | [EDITBOX](tree_view/EDITBOX.html) | uixmobile | uib_12 | 101 | 129 | 8 |
+| 6 | [EDITBOX](tree_view/EDITBOX.html) | uixmobile | uib_12 | 101 | 129 | 8 |
+| 7 | [PANORAMA](tree_view/PANORAMA.html) | uixmobile | uib_21 | 101 | 166 | 26 |
 | 8 | [TASKSWITCHER](tree_view/TASKSWITCHER.html) | ShellChrome | uib_83 | 93 | 182 | 12 |
 | 9 | [STYLES](tree_view/STYLES.html) | startmenu | uib_12 | 92 | 180 | 19 |
 | 10 | [STYLES__ShellChrome](tree_view/STYLES__ShellChrome.html) | ShellChrome | uib_69 | 91 | 101 | 51 |
 | 11 | [APPLICATIONBAR__ShellChrome](tree_view/APPLICATIONBAR__ShellChrome.html) | ShellChrome | uib_05 | 89 | 159 | 17 |
 | 12 | [STEERINGWHEEL](tree_view/STEERINGWHEEL.html) | ShellChrome | uib_66 | 84 | 125 | 10 |
 | 13 | [FRAME__ShellChrome](tree_view/FRAME__ShellChrome.html) | ShellChrome | uib_29 | 78 | 101 | 5 |
-| 14 | [ZOOMER](tree_view/ZOOMER.html) | uixmobile | uib_47 | 78 | 115 | 11 |
+| 14 | [ZOOMER](tree_view/ZOOMER.html) | uixmobile | uib_47 | 77 | 114 | 11 |
 | 15 | [GRIDCELL](tree_view/GRIDCELL.html) | startmenu | uib_38 | 76 | 128 | 6 |
 
 ---
@@ -536,15 +536,15 @@ ShellChrome 里还没在上面出现的界面（附录 A 是 3 个 dll 的全量
 | [TOKENTEMPLATES](tree_view/TOKENTEMPLATES.html) | startmenu | uib_32 | 1 | 1 | 0 | 0 | 空 |
 | [ANIMATIONS](tree_view/ANIMATIONS.html) | uixmobile | uib_00 | 727 | 292 | 18 | 5621 | 有树 |
 | [LIST](tree_view/LIST.html) | uixmobile | uib_17 | 415 | 264 | 55 | 10516 | 有树 |
-| [STYLES__uixmobile](tree_view/STYLES__uixmobile.html) | uixmobile | uib_38 | 397 | 394 | 198 | 6150 | 有树 |
+| [STYLES__uixmobile](tree_view/STYLES__uixmobile.html) | uixmobile | uib_38 | 396 | 393 | 198 | 6150 | 有树 |
 | [PAGE](tree_view/PAGE.html) | uixmobile | uib_22 | 209 | 156 | 46 | 4310 | 有树 |
-| [PANORAMA](tree_view/PANORAMA.html) | uixmobile | uib_21 | 167 | 102 | 26 | 4391 | 有树 |
+| [PANORAMA](tree_view/PANORAMA.html) | uixmobile | uib_21 | 166 | 101 | 26 | 4391 | 有树 |
 | [EDITBOX](tree_view/EDITBOX.html) | uixmobile | uib_12 | 129 | 101 | 8 | 3526 | 有树 |
-| [ZOOMER](tree_view/ZOOMER.html) | uixmobile | uib_47 | 115 | 78 | 11 | 2726 | 有树 |
+| [ZOOMER](tree_view/ZOOMER.html) | uixmobile | uib_47 | 114 | 77 | 11 | 2726 | 有树 |
 | [PIVOT](tree_view/PIVOT.html) | uixmobile | uib_26 | 100 | 64 | 16 | 2368 | 有树 |
 | [SCROLLER](tree_view/SCROLLER.html) | uixmobile | uib_33 | 88 | 59 | 13 | 2746 | 有树 |
-| [MESSAGEBOXBASE](tree_view/MESSAGEBOXBASE.html) | uixmobile | uib_20 | 67 | 34 | 12 | 1334 | 有树 |
-| [POPUPCONTROL](tree_view/POPUPCONTROL.html) | uixmobile | uib_27 | 63 | 42 | 11 | 1277 | 有树 |
+| [MESSAGEBOXBASE](tree_view/MESSAGEBOXBASE.html) | uixmobile | uib_20 | 66 | 33 | 12 | 1334 | 有树 |
+| [POPUPCONTROL](tree_view/POPUPCONTROL.html) | uixmobile | uib_27 | 62 | 41 | 11 | 1277 | 有树 |
 | [SLIDER](tree_view/SLIDER.html) | uixmobile | uib_36 | 57 | 25 | 3 | 1015 | 有树 |
 | [DATEPICKER](tree_view/DATEPICKER.html) | uixmobile | uib_11 | 55 | 33 | 20 | 1524 | 有树 |
 | [LISTPICKER](tree_view/LISTPICKER.html) | uixmobile | uib_18 | 54 | 40 | 9 | 1258 | 有树 |
@@ -560,8 +560,8 @@ ShellChrome 里还没在上面出现的界面（附录 A 是 3 个 dll 的全量
 | [LINK](tree_view/LINK.html) | uixmobile | uib_16 | 33 | 17 | 7 | 554 | 有树 |
 | [LABEL](tree_view/LABEL.html) | uixmobile | uib_14 | 32 | 17 | 10 | 997 | 有树 |
 | [SPACER](tree_view/SPACER.html) | uixmobile | uib_37 | 26 | 25 | 4 | 815 | 有树 |
-| [RATING](tree_view/RATING.html) | uixmobile | uib_30 | 24 | 12 | 5 | 440 | 有树 |
 | [PICKERBOX](tree_view/PICKERBOX.html) | uixmobile | uib_24 | 23 | 16 | 5 | 610 | 有树 |
+| [RATING](tree_view/RATING.html) | uixmobile | uib_30 | 23 | 11 | 5 | 440 | 有树 |
 | [FOCUSRECT](tree_view/FOCUSRECT.html) | uixmobile | uib_48 | 22 | 8 | 4 | 220 | 有树 |
 | [AUTOSUGGEST](tree_view/AUTOSUGGEST.html) | uixmobile | uib_03 | 21 | 15 | 4 | 522 | 有树 |
 | [FRAME](tree_view/FRAME.html) | uixmobile | uib_13 | 19 | 11 | 4 | 472 | 有树 |
