@@ -1,0 +1,158 @@
+{
+ "name": "THEMEDGRAPHIC.UIX",
+ "dll": "uixmobile.dll",
+ "index": 41,
+ "relpath": "sysui/blobs/uixmobile/uib_41.bin",
+ "objectStart": 562,
+ "objectEnd": 808,
+ "insns": 76,
+ "steps": 69,
+ "constructs": [
+  {
+   "pc": 156,
+   "type": 87,
+   "name": "X",
+   "dep": ""
+  },
+  {
+   "pc": 169,
+   "type": 88,
+   "name": "GridInteractivityHelper",
+   "dep": "GridDragModel"
+  },
+  {
+   "pc": 182,
+   "type": 89,
+   "name": "DisplaceDirection",
+   "dep": "FolderGridModel"
+  },
+  {
+   "pc": 195,
+   "type": 89,
+   "name": "DisplaceDirection",
+   "dep": "FolderGridModel"
+  },
+  {
+   "pc": 202,
+   "type": 542,
+   "name": "type#542",
+   "dep": ""
+  }
+ ],
+ "props": [
+  {
+   "pc": 28,
+   "prop": 45,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:sym#1"
+  },
+  {
+   "pc": 67,
+   "prop": 357,
+   "name": "CellHide",
+   "how": "set",
+   "value": "unk:sym#2"
+  },
+  {
+   "pc": 77,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "unk:sym#3"
+  },
+  {
+   "pc": 87,
+   "prop": 248,
+   "name": "LoadImagesSynchronously",
+   "how": "set",
+   "value": "unk:sym#4"
+  },
+  {
+   "pc": 97,
+   "prop": 359,
+   "name": "TimeScale",
+   "how": "set",
+   "value": "unk:sym#5"
+  },
+  {
+   "pc": 208,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#31"
+  },
+  {
+   "pc": 217,
+   "prop": 357,
+   "name": "CellHide",
+   "how": "set",
+   "value": "obj@4:type#87"
+  },
+  {
+   "pc": 223,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "obj@5:type#88"
+  },
+  {
+   "pc": 229,
+   "prop": 248,
+   "name": "LoadImagesSynchronously",
+   "how": "set",
+   "value": "obj@6:type#89"
+  },
+  {
+   "pc": 235,
+   "prop": 359,
+   "name": "TimeScale",
+   "how": "set",
+   "value": "obj@7:type#89"
+  },
+  {
+   "pc": 238,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "obj@8:type#542[sym#6]"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 0,
+   "op": 26,
+   "method": 299,
+   "name": "ContributesToWidth",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 10,
+   "index": 309,
+   "name_candidate": "ViewLastTokenAfterQuickLaunchVisible"
+  },
+  {
+   "pc": 39,
+   "index": 576,
+   "name_candidate": "EnterpriseManagedGlyph"
+  },
+  {
+   "pc": 205,
+   "index": 31,
+   "name_candidate": "AppListListStyle"
+  }
+ ],
+ "counts": {
+  "constructs": 5,
+  "props": 11,
+  "methods": 1,
+  "consts": 3,
+  "listens": 2,
+  "writes": 7,
+  "ops": 1,
+  "forks": 6
+ },
+ "note": "uix_vm.py trace; facts: constructed=5 props=11 calls=1 listens=2 writes=7 ops=1; warnings=5 :: pc=208: prop#13(ClientSize) owner type=156 'PanoramaScrollPosition' != object type=542 '?' | pc=217: prop#357(CellHide) owner type=259 'Animations' != object type=542 '?' | pc=223: prop#358(Magnitude) owner type=37 'Width' != object type=542 '?' | pc=229: prop#248(LoadImagesSynchronously) owner type=96 'MetroIconCountIndicator' != object type=542 '?' | pc=235: prop#359(TimeScale) owner type=37 'Width' != object type=542 '?'"
+}

@@ -1,0 +1,694 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 43,
+ "name": "RADIOBUTTON.UIX",
+ "dll": "uixmobile.dll",
+ "index": 29,
+ "relpath": "sysui/blobs/uixmobile/uib_29.bin",
+ "objectStart": 2382,
+ "objectEnd": 4033,
+ "insns": 451,
+ "steps": 415,
+ "constructs": [
+  {
+   "pc": 7,
+   "type": 9,
+   "name": "NormalTitleStyle",
+   "dep": "res://StartMenu!Styles.uix"
+  },
+  {
+   "pc": 540,
+   "type": 249,
+   "name": "PhysicallyVisible",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 556,
+   "type": 250,
+   "name": "DefaultFocusCellIndex",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 566,
+   "type": 547,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 596,
+   "type": 542,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 638,
+   "type": 542,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 656,
+   "type": 545,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 1075,
+   "type": 9,
+   "name": "NormalTitleStyle",
+   "dep": "res://StartMenu!Styles.uix"
+  },
+  {
+   "pc": 1131,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1279,
+   "type": 64,
+   "name": "List",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1292,
+   "type": 9,
+   "name": "NormalTitleStyle",
+   "dep": "res://StartMenu!Styles.uix"
+  },
+  {
+   "pc": 1312,
+   "type": 547,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 1321,
+   "type": 548,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 1363,
+   "type": 555,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 1406,
+   "type": 250,
+   "name": "DefaultFocusCellIndex",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1425,
+   "type": 252,
+   "name": "StringId",
+   "dep": "res://UIXMobileRes!SplashStrings.uix"
+  },
+  {
+   "pc": 1554,
+   "type": 9,
+   "name": "NormalTitleStyle",
+   "dep": "res://StartMenu!Styles.uix"
+  },
+  {
+   "pc": 1641,
+   "type": 253,
+   "name": "Bottom",
+   "dep": "UIXGlobal"
+  }
+ ],
+ "props": [
+  {
+   "pc": 36,
+   "prop": 89,
+   "name": "SolidSecondaryAccentHighContrast",
+   "how": "set",
+   "value": "unk:prop#1687(<-obj@1:type#9)"
+  },
+  {
+   "pc": 49,
+   "prop": 39,
+   "name": "Options",
+   "how": "set",
+   "value": "unk:prop#1688(<-obj@1:type#9)"
+  },
+  {
+   "pc": 59,
+   "prop": 1689,
+   "name": null,
+   "how": "set",
+   "value": "obj@1:type#9"
+  },
+  {
+   "pc": 78,
+   "prop": 85,
+   "name": "RunBackground",
+   "how": "set",
+   "value": "unk:prop#1698(<-unk:prop#1682(<-unk:sym#2))"
+  },
+  {
+   "pc": 324,
+   "prop": 1689,
+   "name": null,
+   "how": "set",
+   "value": "obj@1:type#9"
+  },
+  {
+   "pc": 370,
+   "prop": 204,
+   "name": "FontFaceSemiLight",
+   "how": "set",
+   "value": "unk:cast#15"
+  },
+  {
+   "pc": 385,
+   "prop": 45,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:prop#1690(<-unk:prop#1682(<-unk:sym#2))"
+  },
+  {
+   "pc": 400,
+   "prop": 45,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:prop#1691(<-unk:prop#1682(<-unk:sym#2))"
+  },
+  {
+   "pc": 415,
+   "prop": 75,
+   "name": "Bottom",
+   "how": "set",
+   "value": "unk:prop#1692(<-unk:prop#1682(<-unk:sym#2))"
+  },
+  {
+   "pc": 572,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#19"
+  },
+  {
+   "pc": 581,
+   "prop": 90,
+   "name": "MediumBorder",
+   "how": "set",
+   "value": "const#43"
+  },
+  {
+   "pc": 587,
+   "prop": 68,
+   "name": "BottomPadding",
+   "how": "set",
+   "value": "const#44"
+  },
+  {
+   "pc": 593,
+   "prop": 69,
+   "name": "LeftPadding",
+   "how": "set",
+   "value": "unk:staticprop#1681"
+  },
+  {
+   "pc": 602,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#35"
+  },
+  {
+   "pc": 617,
+   "prop": 69,
+   "name": "LeftPadding",
+   "how": "set",
+   "value": "unk:prop#1683(<-unk:prop#1682(<-obj@3:type#250))"
+  },
+  {
+   "pc": 629,
+   "prop": 118,
+   "name": "IsPrimary",
+   "how": "set",
+   "value": "unk:prop#1683(<-unk:prop#1682(<-obj@3:type#250))"
+  },
+  {
+   "pc": 635,
+   "prop": 55,
+   "name": "ValueTransformer",
+   "how": "set",
+   "value": "unk:staticprop#1684"
+  },
+  {
+   "pc": 644,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#529"
+  },
+  {
+   "pc": 650,
+   "prop": 71,
+   "name": "ScrollerPadding",
+   "how": "add",
+   "value": "obj@6:type#542[sym#3]"
+  },
+  {
+   "pc": 653,
+   "prop": 92,
+   "name": "SolidForegroundAccent",
+   "how": "add",
+   "value": "obj@5:type#542[sym#4]"
+  },
+  {
+   "pc": 662,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#22"
+  },
+  {
+   "pc": 671,
+   "prop": 110,
+   "name": "AccentHighContrastBlack",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 677,
+   "prop": 72,
+   "name": "Left",
+   "how": "set",
+   "value": "const#23"
+  },
+  {
+   "pc": 683,
+   "prop": 147,
+   "name": "Y",
+   "how": "set",
+   "value": "const#40"
+  },
+  {
+   "pc": 689,
+   "prop": 112,
+   "name": "BorderBlackFilledIfHighContrast",
+   "how": "set",
+   "value": "unk:staticprop#1685"
+  },
+  {
+   "pc": 695,
+   "prop": 55,
+   "name": "ValueTransformer",
+   "how": "set",
+   "value": "unk:staticprop#1686"
+  },
+  {
+   "pc": 698,
+   "prop": 92,
+   "name": "SolidForegroundAccent",
+   "how": "add",
+   "value": "obj@7:type#545[sym#5]"
+  },
+  {
+   "pc": 701,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "obj@4:type#547[sym#6]"
+  },
+  {
+   "pc": 1064,
+   "prop": 1689,
+   "name": null,
+   "how": "set",
+   "value": "unk:member#0"
+  },
+  {
+   "pc": 1151,
+   "prop": 164,
+   "name": "Style",
+   "how": "set",
+   "value": "unk:prop#224(<-obj@8:type#9)"
+  },
+  {
+   "pc": 1161,
+   "prop": 1682,
+   "name": null,
+   "how": "set",
+   "value": "const#530"
+  },
+  {
+   "pc": 1171,
+   "prop": 104,
+   "name": "ThemeStyles",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 1188,
+   "prop": 105,
+   "name": "HighContrast",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:call#45)"
+  },
+  {
+   "pc": 1318,
+   "prop": 90,
+   "name": "MediumBorder",
+   "how": "set",
+   "value": "const#25"
+  },
+  {
+   "pc": 1327,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#26"
+  },
+  {
+   "pc": 1336,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "unk:staticprop#991"
+  },
+  {
+   "pc": 1342,
+   "prop": 93,
+   "name": "NineGrid",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 1348,
+   "prop": 94,
+   "name": "BaseBlackColor",
+   "how": "set",
+   "value": "const#26"
+  },
+  {
+   "pc": 1354,
+   "prop": 98,
+   "name": "Name",
+   "how": "set",
+   "value": "const#29"
+  },
+  {
+   "pc": 1360,
+   "prop": 92,
+   "name": "SolidForegroundAccent",
+   "how": "add",
+   "value": "obj@13:type#548[sym#4]"
+  },
+  {
+   "pc": 1369,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#531"
+  },
+  {
+   "pc": 1378,
+   "prop": 163,
+   "name": "AutomationId",
+   "how": "set",
+   "value": "const#531"
+  },
+  {
+   "pc": 1384,
+   "prop": 68,
+   "name": "BottomPadding",
+   "how": "set",
+   "value": "const#42"
+  },
+  {
+   "pc": 1390,
+   "prop": 90,
+   "name": "MediumBorder",
+   "how": "set",
+   "value": "const#25"
+  },
+  {
+   "pc": 1396,
+   "prop": 166,
+   "name": "StretchingPolicy",
+   "how": "set",
+   "value": "const#55"
+  },
+  {
+   "pc": 1399,
+   "prop": 92,
+   "name": "SolidForegroundAccent",
+   "how": "add",
+   "value": "obj@14:type#555[sym#5]"
+  },
+  {
+   "pc": 1402,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "obj@12:type#547"
+  },
+  {
+   "pc": 1412,
+   "prop": 1682,
+   "name": null,
+   "how": "set",
+   "value": "unk:staticprop#1705"
+  },
+  {
+   "pc": 1434,
+   "prop": 1706,
+   "name": null,
+   "how": "set",
+   "value": "unk:RelationalEquals(unk:prop#1689(<-const#11))"
+  },
+  {
+   "pc": 1440,
+   "prop": 1707,
+   "name": null,
+   "how": "set",
+   "value": "obj@10:type#64"
+  },
+  {
+   "pc": 1446,
+   "prop": 1708,
+   "name": null,
+   "how": "set",
+   "value": "obj@15:type#250"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 82,
+   "op": 24,
+   "method": 470,
+   "name": "SmallTileHide",
+   "argc": 0
+  },
+  {
+   "pc": 88,
+   "op": 24,
+   "method": 470,
+   "name": "SmallTileHide",
+   "argc": 0
+  },
+  {
+   "pc": 800,
+   "op": 24,
+   "method": 33,
+   "name": "Interpolation",
+   "argc": 1
+  },
+  {
+   "pc": 810,
+   "op": 24,
+   "method": 33,
+   "name": "Interpolation",
+   "argc": 1
+  },
+  {
+   "pc": 1117,
+   "op": 26,
+   "method": 31,
+   "name": "Time",
+   "argc": 1
+  },
+  {
+   "pc": 1177,
+   "op": 26,
+   "method": 45,
+   "name": "Value",
+   "argc": 1
+  },
+  {
+   "pc": 1471,
+   "op": 24,
+   "method": 33,
+   "name": "Interpolation",
+   "argc": 1
+  },
+  {
+   "pc": 1596,
+   "op": 26,
+   "method": 31,
+   "name": "Time",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 20,
+   "index": 11
+  },
+  {
+   "pc": 569,
+   "index": 19
+  },
+  {
+   "pc": 578,
+   "index": 43
+  },
+  {
+   "pc": 584,
+   "index": 44
+  },
+  {
+   "pc": 599,
+   "index": 35
+  },
+  {
+   "pc": 641,
+   "index": 529
+  },
+  {
+   "pc": 659,
+   "index": 22
+  },
+  {
+   "pc": 668,
+   "index": 11
+  },
+  {
+   "pc": 674,
+   "index": 23
+  },
+  {
+   "pc": 680,
+   "index": 40
+  },
+  {
+   "pc": 797,
+   "index": 228
+  },
+  {
+   "pc": 807,
+   "index": 229
+  },
+  {
+   "pc": 1088,
+   "index": 11
+  },
+  {
+   "pc": 1101,
+   "index": 530
+  },
+  {
+   "pc": 1315,
+   "index": 25
+  },
+  {
+   "pc": 1324,
+   "index": 26
+  },
+  {
+   "pc": 1339,
+   "index": 11
+  },
+  {
+   "pc": 1345,
+   "index": 26
+  },
+  {
+   "pc": 1351,
+   "index": 29
+  },
+  {
+   "pc": 1366,
+   "index": 531
+  },
+  {
+   "pc": 1375,
+   "index": 531
+  },
+  {
+   "pc": 1381,
+   "index": 42
+  },
+  {
+   "pc": 1387,
+   "index": 25
+  },
+  {
+   "pc": 1393,
+   "index": 55
+  },
+  {
+   "pc": 1468,
+   "index": 216
+  },
+  {
+   "pc": 1537,
+   "index": 532
+  },
+  {
+   "pc": 1567,
+   "index": 11
+  },
+  {
+   "pc": 1580,
+   "index": 304
+  },
+  {
+   "pc": 1610,
+   "index": 13
+  },
+  {
+   "pc": 1623,
+   "index": 11
+  }
+ ],
+ "counts": {
+  "constructs": 18,
+  "props": 51,
+  "methods": 8,
+  "consts": 30,
+  "listens": 30,
+  "writes": 27,
+  "ops": 7
+ },
+ "note": "uix_vm.py trace; facts: constructed=18 props=51 calls=8 listens=30 writes=27 ops=7",
+ "warnings": [
+  "pc=572: prop#13(ClientSize) owner type=156 'PanoramaScrollPosition' != object type=547 '?'",
+  "pc=581: prop#90(MediumBorder) owner type=179 'Backgrounds' != object type=547 '?'",
+  "pc=587: prop#68(BottomPadding) owner type=42 'PaddedScrollerStyle' != object type=547 '?'",
+  "pc=593: prop#69(LeftPadding) owner type=42 'PaddedScrollerStyle' != object type=547 '?'",
+  "pc=602: prop#13(ClientSize) owner type=156 'PanoramaScrollPosition' != object type=542 '?'",
+  "pc=617: prop#69(LeftPadding) owner type=42 'PaddedScrollerStyle' != object type=542 '?'",
+  "pc=629: prop#118(IsPrimary) owner type=50 'Token' != object type=542 '?'",
+  "pc=635: prop#55(ValueTransformer) owner type=36 'Height' != object type=542 '?'",
+  "pc=644: prop#13(ClientSize) owner type=156 'PanoramaScrollPosition' != object type=542 '?'",
+  "pc=662: prop#13(ClientSize) owner type=156 'PanoramaScrollPosition' != object type=545 '?'",
+  "pc=671: prop#110(AccentHighContrastBlack) owner type=8 'ThemeStyles' != object type=545 '?'",
+  "pc=677: prop#72(Left) owner type=22 'private_ListProperties' != object type=545 '?'",
+  "pc=683: prop#147(Y) owner type=197 'image' != object type=545 '?'",
+  "pc=689: prop#112(BorderBlackFilledIfHighContrast) owner type=8 'ThemeStyles' != object type=545 '?'",
+  "pc=695: prop#55(ValueTransformer) owner type=36 'Height' != object type=545 '?'",
+  "pc=1171: prop#104(ThemeStyles) owner type=173 'Styles' != object type=4 'ClearButton'",
+  "pc=1188: prop#105(HighContrast) owner type=8 'ThemeStyles' != object type=4 'ClearButton'",
+  "pc=1318: prop#90(MediumBorder) owner type=179 'Backgrounds' != object type=547 '?'",
+  "pc=1327: prop#13(ClientSize) owner type=156 'PanoramaScrollPosition' != object type=548 '?'",
+  "pc=1336: prop#96(Name) owner type=48 'StateNames' != object type=548 '?'"
+ ],
+ "warnCount": 28
+}

@@ -105,7 +105,7 @@ def decode_operands(op, b):
 
 
 def decode_object_section(data, obj_start, obj_end):
-    ins, p = disasm(data, obj_start, obj_end)
+    ins, p = disasm(data, obj_start, obj_end, maxn=400000)
     out = []
     if p != obj_end:
         raise ValueError("disasm did not reach objectEnd (%d != %d)" % (p, obj_end))

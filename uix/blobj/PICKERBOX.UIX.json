@@ -1,0 +1,988 @@
+{
+ "name": "PICKERBOX.UIX",
+ "dll": "uixmobile.dll",
+ "index": 24,
+ "relpath": "sysui/blobs/uixmobile/uib_24.bin",
+ "objectStart": 2806,
+ "objectEnd": 4884,
+ "insns": 610,
+ "steps": 569,
+ "constructs": [
+  {
+   "pc": 23,
+   "type": 51,
+   "name": "GroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 482,
+   "type": 68,
+   "name": "NavigationDirection",
+   "dep": "GridModel"
+  },
+  {
+   "pc": 520,
+   "type": 9,
+   "name": "NormalTitleStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 583,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 633,
+   "type": 5,
+   "name": "QuickLaunchScrollerStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 646,
+   "type": 5,
+   "name": "QuickLaunchScrollerStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 679,
+   "type": 184,
+   "name": "TileContentUtils",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 1257,
+   "type": 570,
+   "name": "",
+   "dep": ""
+  },
+  {
+   "pc": 1396,
+   "type": 5,
+   "name": "QuickLaunchScrollerStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 1408,
+   "type": 185,
+   "name": "Resources",
+   "dep": "SplashStrings"
+  },
+  {
+   "pc": 1897,
+   "type": 185,
+   "name": "Resources",
+   "dep": "SplashStrings"
+  },
+  {
+   "pc": 1920,
+   "type": 83,
+   "name": "MediumSizeTileImageButtonStyle",
+   "dep": "GridDrag"
+  },
+  {
+   "pc": 1936,
+   "type": 51,
+   "name": "GroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1955,
+   "type": 547,
+   "name": "",
+   "dep": ""
+  },
+  {
+   "pc": 1982,
+   "type": 39,
+   "name": "PageAnimationContext",
+   "dep": "Page"
+  },
+  {
+   "pc": 2034,
+   "type": 545,
+   "name": "",
+   "dep": ""
+  }
+ ],
+ "props": [
+  {
+   "pc": 35,
+   "prop": 212,
+   "name": "IsPremierTileVisibleWithinFolder",
+   "how": "set",
+   "value": "unk:prop#212(<-unk:prop#1082(<-unk:staticprop#1081))"
+  },
+  {
+   "pc": 47,
+   "prop": 211,
+   "name": "AnimationsEnabled",
+   "how": "set",
+   "value": "unk:prop#211(<-unk:prop#1082(<-unk:staticprop#1081))"
+  },
+  {
+   "pc": 53,
+   "prop": 213,
+   "name": "IsCustomTemplate",
+   "how": "set",
+   "value": "const#340"
+  },
+  {
+   "pc": 102,
+   "prop": 240,
+   "name": "TileTemplateMetroCountLargeContentSpacing",
+   "how": "set",
+   "value": "obj@2:type#305"
+  },
+  {
+   "pc": 125,
+   "prop": 1087,
+   "name": "START_PAGE_ACCESSIBLE_UNNAMED_FOLDER_TITLE",
+   "how": "set",
+   "value": "unk:prop#1082(<-unk:staticprop#1081)"
+  },
+  {
+   "pc": 135,
+   "prop": 614,
+   "name": "Image08Uri",
+   "how": "set",
+   "value": "unk:sym#3"
+  },
+  {
+   "pc": 145,
+   "prop": 1091,
+   "name": "ControlType",
+   "how": "set",
+   "value": "unk:sym#14"
+  },
+  {
+   "pc": 155,
+   "prop": 1088,
+   "name": "Patterns",
+   "how": "set",
+   "value": "unk:sym#6"
+  },
+  {
+   "pc": 165,
+   "prop": 1089,
+   "name": "AccessibleName",
+   "how": "set",
+   "value": "unk:sym#7"
+  },
+  {
+   "pc": 175,
+   "prop": 639,
+   "name": "Image33Uri",
+   "how": "set",
+   "value": "unk:sym#4"
+  },
+  {
+   "pc": 185,
+   "prop": 673,
+   "name": "LargeHeaderStyle",
+   "how": "set",
+   "value": "unk:sym#12"
+  },
+  {
+   "pc": 195,
+   "prop": 1096,
+   "name": "GridItem_RowSpan",
+   "how": "set",
+   "value": "unk:sym#13"
+  },
+  {
+   "pc": 244,
+   "prop": 638,
+   "name": "Image32Uri",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:prop#239(<-unk:prop#1085(<-unk:sym#17)))"
+  },
+  {
+   "pc": 295,
+   "prop": 614,
+   "name": "Image08Uri",
+   "how": "set",
+   "value": "unk:call#31"
+  },
+  {
+   "pc": 429,
+   "prop": 1087,
+   "name": "START_PAGE_ACCESSIBLE_UNNAMED_FOLDER_TITLE",
+   "how": "set",
+   "value": "unk:prop#1082(<-unk:staticprop#1081)"
+  },
+  {
+   "pc": 488,
+   "prop": 239,
+   "name": "TileTemplateMetroCountLargeContentPadding",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 494,
+   "prop": 240,
+   "name": "TileTemplateMetroCountLargeContentSpacing",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 685,
+   "prop": 672,
+   "name": "NormalTitleStyle",
+   "how": "set",
+   "value": "unk:sym#16"
+  },
+  {
+   "pc": 691,
+   "prop": 1085,
+   "name": "START_PAGE_TALL150x310_TILE_ACCESSIBLE_SIZE",
+   "how": "set",
+   "value": "obj@3:type#68"
+  },
+  {
+   "pc": 697,
+   "prop": 1086,
+   "name": "START_PAGE_SQUARE310x310_TILE_ACCESSIBLE_SIZE",
+   "how": "set",
+   "value": "type#655"
+  },
+  {
+   "pc": 703,
+   "prop": 1087,
+   "name": "START_PAGE_ACCESSIBLE_UNNAMED_FOLDER_TITLE",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 709,
+   "prop": 613,
+   "name": "Image07Uri",
+   "how": "set",
+   "value": "type#657"
+  },
+  {
+   "pc": 715,
+   "prop": 1088,
+   "name": "Patterns",
+   "how": "set",
+   "value": "const#13"
+  },
+  {
+   "pc": 721,
+   "prop": 1089,
+   "name": "AccessibleName",
+   "how": "set",
+   "value": "type#85"
+  },
+  {
+   "pc": 727,
+   "prop": 1090,
+   "name": "Enabled",
+   "how": "set",
+   "value": "obj@5:type#4"
+  },
+  {
+   "pc": 733,
+   "prop": 1091,
+   "name": "ControlType",
+   "how": "set",
+   "value": "unk:staticprop#1083"
+  },
+  {
+   "pc": 739,
+   "prop": 1092,
+   "name": "LocalizedControlType",
+   "how": "set",
+   "value": "unk:staticprop#1084"
+  },
+  {
+   "pc": 745,
+   "prop": 1093,
+   "name": "ExpandCollapse_ExpandCollapseState",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 751,
+   "prop": 1094,
+   "name": "GridItem_Row",
+   "how": "set",
+   "value": "type#224"
+  },
+  {
+   "pc": 757,
+   "prop": 1095,
+   "name": "GridItem_Column",
+   "how": "set",
+   "value": "type#224"
+  },
+  {
+   "pc": 872,
+   "prop": 239,
+   "name": "TileTemplateMetroCountLargeContentPadding",
+   "how": "set",
+   "value": "unk:prop#239(<-unk:prop#1085(<-null))"
+  },
+  {
+   "pc": 891,
+   "prop": 1117,
+   "name": "RearrangeActive",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:prop#239(<-unk:prop#1085(<-null)))"
+  },
+  {
+   "pc": 923,
+   "prop": 295,
+   "name": "GridGroupHeaderHeight",
+   "how": "set",
+   "value": "unk:prop#295(<-unk:prop#1085(<-null))"
+  },
+  {
+   "pc": 1059,
+   "prop": 269,
+   "name": "CurrentValue",
+   "how": "set",
+   "value": "unk:prop#1087(<-null)"
+  },
+  {
+   "pc": 1143,
+   "prop": 641,
+   "name": "Image35Uri",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 1211,
+   "prop": 295,
+   "name": "GridGroupHeaderHeight",
+   "how": "set",
+   "value": "unk:prop#295(<-unk:prop#254(<-obj@4:type#9))"
+  },
+  {
+   "pc": 1263,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#100"
+  },
+  {
+   "pc": 1272,
+   "prop": 94,
+   "name": "BaseBlackColor",
+   "how": "set",
+   "value": "const#100"
+  },
+  {
+   "pc": 1281,
+   "prop": 269,
+   "name": "CurrentValue",
+   "how": "set",
+   "value": "unk:prop#1087(<-null)"
+  },
+  {
+   "pc": 1290,
+   "prop": 252,
+   "name": "Content",
+   "how": "set",
+   "value": "unk:prop#1086(<-null)"
+  },
+  {
+   "pc": 1299,
+   "prop": 256,
+   "name": "WordWrap",
+   "how": "set",
+   "value": "unk:prop#1088(<-null)"
+  },
+  {
+   "pc": 1308,
+   "prop": 258,
+   "name": "IsLargeWithContent",
+   "how": "set",
+   "value": "unk:prop#1089(<-null)"
+  },
+  {
+   "pc": 1317,
+   "prop": 1108,
+   "name": "ScrollerStyle",
+   "how": "set",
+   "value": "unk:prop#1090(<-null)"
+  },
+  {
+   "pc": 1326,
+   "prop": 264,
+   "name": "IconChangeShow",
+   "how": "set",
+   "value": "unk:prop#1091(<-null)"
+  },
+  {
+   "pc": 1335,
+   "prop": 1109,
+   "name": "QuickLaunchScrollerStyle",
+   "how": "set",
+   "value": "unk:prop#1092(<-null)"
+  },
+  {
+   "pc": 1344,
+   "prop": 1110,
+   "name": "ScrollerPositionKey",
+   "how": "set",
+   "value": "unk:prop#1093(<-null)"
+  },
+  {
+   "pc": 1353,
+   "prop": 1111,
+   "name": "GridScrollPosition",
+   "how": "set",
+   "value": "unk:prop#1094(<-null)"
+  },
+  {
+   "pc": 1362,
+   "prop": 260,
+   "name": "SmallTitleStyle",
+   "how": "set",
+   "value": "unk:prop#1095(<-null)"
+  },
+  {
+   "pc": 1368,
+   "prop": 1112,
+   "name": "RepeaterMargins",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 1374,
+   "prop": 1113,
+   "name": "QuickLaunchRepeaterMargins",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 1380,
+   "prop": 1114,
+   "name": "NavigateInvokedFromOutsideExpandedFolder",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 1386,
+   "prop": 1115,
+   "name": "GridModel",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 1392,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "obj@10:type#570[sym#3]"
+  },
+  {
+   "pc": 1402,
+   "prop": 215,
+   "name": "HasTall150x310",
+   "how": "set",
+   "value": "const#84"
+  },
+  {
+   "pc": 1417,
+   "prop": 1100,
+   "name": "CellPositionerType",
+   "how": "set",
+   "value": "unk:prop#1086(<-null)"
+  },
+  {
+   "pc": 1423,
+   "prop": 1101,
+   "name": "CellHostType",
+   "how": "set",
+   "value": "unk:staticprop#1102"
+  },
+  {
+   "pc": 1432,
+   "prop": 1103,
+   "name": "ExpandedGroupHeaderType",
+   "how": "set",
+   "value": "unk:prop#1104(<-null)"
+  },
+  {
+   "pc": 1438,
+   "prop": 1105,
+   "name": "CellClickHandler",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 1444,
+   "prop": 1106,
+   "name": "GridModel",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 1450,
+   "prop": 1107,
+   "name": "ScrollModel",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 1476,
+   "prop": 105,
+   "name": "HighContrast",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:prop#239(<-type#85))"
+  },
+  {
+   "pc": 1486,
+   "prop": 89,
+   "name": "SolidSecondaryAccentHighContrast",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 1496,
+   "prop": 793,
+   "name": "IsJumpListFullyClosed",
+   "how": "set",
+   "value": "obj@5:type#4"
+  },
+  {
+   "pc": 1506,
+   "prop": 740,
+   "name": "GroupSelector",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 1593,
+   "prop": 75,
+   "name": "Bottom",
+   "how": "set",
+   "value": "unk:prop#1126(<-unk:prop#1103(<-obj@11:type#5))"
+  },
+  {
+   "pc": 1657,
+   "prop": 85,
+   "name": "RunBackground",
+   "how": "set",
+   "value": "unk:staticprop#1128"
+  },
+  {
+   "pc": 1715,
+   "prop": 333,
+   "name": "Enabled",
+   "how": "set",
+   "value": "unk:prop#336(<-unk:prop#306(<-type#224))"
+  },
+  {
+   "pc": 1724,
+   "prop": 331,
+   "name": "IsResizable",
+   "how": "set",
+   "value": "const#341"
+  },
+  {
+   "pc": 1733,
+   "prop": 57,
+   "name": "Add",
+   "how": "set",
+   "value": "unk:staticprop#1131"
+  },
+  {
+   "pc": 1942,
+   "prop": 212,
+   "name": "IsPremierTileVisibleWithinFolder",
+   "how": "set",
+   "value": "unk:staticprop#645"
+  },
+  {
+   "pc": 1948,
+   "prop": 211,
+   "name": "AnimationsEnabled",
+   "how": "set",
+   "value": "unk:staticprop#1120"
+  },
+  {
+   "pc": 1961,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#19"
+  },
+  {
+   "pc": 1970,
+   "prop": 90,
+   "name": "MediumBorder",
+   "how": "set",
+   "value": "const#43"
+  },
+  {
+   "pc": 1979,
+   "prop": 69,
+   "name": "LeftPadding",
+   "how": "set",
+   "value": "unk:prop#1122(<-unk:staticprop#1121)"
+  },
+  {
+   "pc": 1988,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#345"
+  },
+  {
+   "pc": 1997,
+   "prop": 94,
+   "name": "BaseBlackColor",
+   "how": "set",
+   "value": "const#346"
+  },
+  {
+   "pc": 2003,
+   "prop": 87,
+   "name": "BackgroundStyles",
+   "how": "set",
+   "value": "const#254"
+  },
+  {
+   "pc": 2025,
+   "prop": 55,
+   "name": "ValueTransformer",
+   "how": "set",
+   "value": "unk:MathSubtract(unk:prop#1123(<-unk:staticprop#1121))"
+  },
+  {
+   "pc": 2031,
+   "prop": 92,
+   "name": "SolidForegroundAccent",
+   "how": "add",
+   "value": "obj@17:type#39[sym#4]"
+  },
+  {
+   "pc": 2040,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#22"
+  },
+  {
+   "pc": 2049,
+   "prop": 72,
+   "name": "Left",
+   "how": "set",
+   "value": "const#23"
+  },
+  {
+   "pc": 2055,
+   "prop": 112,
+   "name": "BorderBlackFilledIfHighContrast",
+   "how": "set",
+   "value": "unk:staticprop#1124"
+  },
+  {
+   "pc": 2064,
+   "prop": 55,
+   "name": "ValueTransformer",
+   "how": "set",
+   "value": "unk:prop#1125(<-unk:staticprop#1121)"
+  },
+  {
+   "pc": 2067,
+   "prop": 92,
+   "name": "SolidForegroundAccent",
+   "how": "add",
+   "value": "obj@19:type#545[sym#5]"
+  },
+  {
+   "pc": 2070,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "obj@16:type#547[sym#6]"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 63,
+   "op": 26,
+   "method": 92,
+   "name": "SolidForegroundAccent",
+   "argc": 1
+  },
+  {
+   "pc": 215,
+   "op": 26,
+   "method": 92,
+   "name": "SolidForegroundAccent",
+   "argc": 1
+  },
+  {
+   "pc": 250,
+   "op": 26,
+   "method": 45,
+   "name": "Value",
+   "argc": 1
+  },
+  {
+   "pc": 276,
+   "op": 26,
+   "method": 31,
+   "name": "Time",
+   "argc": 1
+  },
+  {
+   "pc": 313,
+   "op": 26,
+   "method": 350,
+   "name": "AccessibleName",
+   "argc": 1
+  },
+  {
+   "pc": 329,
+   "op": 24,
+   "method": 107,
+   "name": "Size",
+   "argc": 0
+  },
+  {
+   "pc": 435,
+   "op": 26,
+   "method": 350,
+   "name": "AccessibleName",
+   "argc": 1
+  },
+  {
+   "pc": 451,
+   "op": 24,
+   "method": 100,
+   "name": "UVRefVisual",
+   "argc": 0
+  },
+  {
+   "pc": 459,
+   "op": 24,
+   "method": 107,
+   "name": "Size",
+   "argc": 0
+  },
+  {
+   "pc": 811,
+   "op": 24,
+   "method": 211,
+   "name": "AnimationsEnabled",
+   "argc": 0
+  },
+  {
+   "pc": 833,
+   "op": 24,
+   "method": 21,
+   "name": "FontFaceNormal",
+   "argc": 0
+  },
+  {
+   "pc": 844,
+   "op": 26,
+   "method": 92,
+   "name": "SolidForegroundAccent",
+   "argc": 1
+  },
+  {
+   "pc": 1002,
+   "op": 24,
+   "method": 353,
+   "name": "LocalizedControlType",
+   "argc": 1
+  },
+  {
+   "pc": 1024,
+   "op": 24,
+   "method": 354,
+   "name": "FlowDirection",
+   "argc": 2
+  },
+  {
+   "pc": 1149,
+   "op": 24,
+   "method": 107,
+   "name": "Size",
+   "argc": 0
+  },
+  {
+   "pc": 1159,
+   "op": 26,
+   "method": 92,
+   "name": "SolidForegroundAccent",
+   "argc": 1
+  },
+  {
+   "pc": 1178,
+   "op": 24,
+   "method": 351,
+   "name": "Enabled",
+   "argc": 0
+  },
+  {
+   "pc": 1548,
+   "op": 24,
+   "method": 113,
+   "name": "ApplicationTitle",
+   "argc": 0
+  },
+  {
+   "pc": 1622,
+   "op": 24,
+   "method": 121,
+   "name": "Content",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 50,
+   "index": 340,
+   "name_candidate": "StaticResources"
+  },
+  {
+   "pc": 485,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 544,
+   "index": 13,
+   "name_candidate": "ApplicationListItem"
+  },
+  {
+   "pc": 557,
+   "index": 13,
+   "name_candidate": "ApplicationListItem"
+  },
+  {
+   "pc": 946,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 974,
+   "index": 45,
+   "name_candidate": "groupIndex"
+  },
+  {
+   "pc": 1137,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 1234,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 1260,
+   "index": 100,
+   "name_candidate": "Index"
+  },
+  {
+   "pc": 1269,
+   "index": 100,
+   "name_candidate": "Index"
+  },
+  {
+   "pc": 1365,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 1371,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 1377,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 1383,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 1399,
+   "index": 84,
+   "name_candidate": "ScrollerStyle"
+  },
+  {
+   "pc": 1435,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 1441,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 1447,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 1718,
+   "index": 341,
+   "name_candidate": "EmphasizedLargeHigh"
+  },
+  {
+   "pc": 1877,
+   "index": 342,
+   "name_candidate": "FlipDuration"
+  },
+  {
+   "pc": 1958,
+   "index": 19,
+   "name_candidate": "ChevronButton"
+  },
+  {
+   "pc": 1967,
+   "index": 43,
+   "name_candidate": "index"
+  },
+  {
+   "pc": 1985,
+   "index": 345,
+   "name_candidate": "FrontPanelContentModel"
+  },
+  {
+   "pc": 1994,
+   "index": 346,
+   "name_candidate": "FrontPanelContentMargins"
+  },
+  {
+   "pc": 2000,
+   "index": 254,
+   "name_candidate": "InEscalator"
+  },
+  {
+   "pc": 2037,
+   "index": 22,
+   "name_candidate": "item"
+  },
+  {
+   "pc": 2046,
+   "index": 23,
+   "name_candidate": "appItem"
+  }
+ ],
+ "counts": {
+  "constructs": 16,
+  "props": 85,
+  "methods": 19,
+  "consts": 27,
+  "listens": 18,
+  "writes": 30,
+  "ops": 21,
+  "forks": 23
+ },
+ "note": "uix_vm.py trace; facts: constructed=16 props=85 calls=19 listens=18 writes=30 ops=21; warnings=59 :: pc=35: prop#212(IsPremierTileVisibleWithinFolder) owner type=50 'Token' != object type=51 'GroupHeader' | pc=47: prop#211(AnimationsEnabled) owner type=221 'UninstallMessageBox' != object type=51 'GroupHeader' | pc=53: prop#213(IsCustomTemplate) owner type=50 'Token' != object type=51 'GroupHeader' | pc=102: prop#240(TileTemplateMetroCountLargeContentSpacing) owner type=173 'Styles' != object type=51 'GroupHeader' | pc=488: prop#239(TileTemplateMetroCountLargeContentPadding) owner type=173 'Styles' != object type=68 'NavigationDirection'"
+}
