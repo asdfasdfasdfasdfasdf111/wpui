@@ -122,3 +122,18 @@ fca55e1b… → （未找到）
 4. 最后按包名前缀兜底（…Stub / …phone）
 `tile_art.py` 从 appx 里取 `Square150x150Logo`（含 `.scale-*`）→ `native/tiles/<pkg>.png` → **16/20 有图**
 还差 4 块：CortanaMobileApp（在 SystemApps 目录，不是 appx）、889eb42f…（xap）、2x2（GUID 没解析出来）、OneDriveWPB（OneDriveWPB↔Microsoft.OneDrive 的别名没找到）
+
+## 磁贴里的白图标太小（已改）
+- 之前 `main.c` 把磁贴图缩到 `side*6/10`（60%）→ 白图标看着很小，是我拍的，不是逆向。
+- 现在按 WP 的用法：`Square150x150Logo` **整格铺满**（`if (dw > side) 缩到 side`）。
+- 磁贴模板的**结构**（逆向 TILETEMPLATEDEFAULT 树）：
+  ```
+  this:TemplateDefault → Content → GroupHeader "Root"
+      ├ HighContrastBorder (StretchingPolicy 1)
+      └ BackgroundGraphic (Layout=Dock, HorizontalAlignment 1)
+          ├ BadgeCountOrGlyph "Badge"  Alignment=[3,3]  LayoutInput=Right   (右下)
+          └ downloadState "ShortNameTextPanel" Alignment=[1,3] LayoutInput=Client (左下)
+              └ Invoke_Invoke "ShortNameText"  Style→RecentlyAlpha(FontSize=?static.TileTemplateTileTitleFontSize)
+  ```
+  → 模板规定：Badge 右下、ShortNameText 左下、字号取常量 `TileTemplateTileTitleFontSize`。
+- **还没按模板树画**：现在只是「图铺满 + 左下文字」；badge / 字号常量 还没接。

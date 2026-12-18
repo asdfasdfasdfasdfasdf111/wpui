@@ -179,7 +179,7 @@ static void draw_start(SDL_Renderer *ren) {
                 int tw, th; SDL_QueryTexture(t, 0, 0, &tw, &th);
                 int side = it->w < it->h ? it->w : it->h;
                 int dw = tw, dh = th;
-                if (dw > side * 6 / 10) { dh = dh * (side * 6 / 10) / dw; dw = side * 6 / 10; }
+                if (dw > side) { dh = dh * side / dw; dw = side; }
                 SDL_Rect dst = { it->x + (it->w - dw) / 2, it->y + (it->h - dh) / 2, dw, dh };
                 SDL_RenderCopy(ren, t, NULL, &dst);
                 SDL_DestroyTexture(t); SDL_FreeSurface(s);
