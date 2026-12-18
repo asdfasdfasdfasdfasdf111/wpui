@@ -3,6 +3,8 @@
 // Build: cc main.c -o wpui $(sdl2-config --cflags --libs) -lpng
 #include <SDL2/SDL.h>
 #include <png.h>
+#include <ft2build.h>
+#include FT_FREETYPE_H
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -76,6 +78,64 @@ static void hexcolor(const char *s, Uint8 *r, Uint8 *g, Uint8 *b) {
     *r = (v >> 16) & 255; *g = (v >> 8) & 255; *b = v & 255;
 }
 
+
+/* ---------- text via freetype ---------- */
+static FT_Library g_ft;
+static FT_Face g_face;      /* UI text (segoeui / msyh) */
+static FT_Face g_icons;     /* Segoe MDL2 Assets (glyphs) */
+
+static int ft_init(const char *text_font, const char *icon_font) {
+    if (FT_Init_FreeType(&g_ft)) return 0;
+    if (FT_New_Face(g_ft, text_font, 0, &g_face)) { fprintf(stderr, "font? %s\n", text_font); return 0; }
+    if (icon_font) FT_New_Face(g_ft, icon_font, 0, &g_icons);
+    return 1;
+}
+
+static unsigned utf8_next(const char **ps) {
+    const unsigned char *s = (const unsigned char *)*ps;
+    unsigned c = *s++;
+    if (c >= 0xF0) { c = ((c & 7) << 18) | ((s[0] & 63) << 12) | ((s[1] & 63) << 6) | (s[2] & 63); s += 3; }
+    else if (c >= 0xE0) { c = ((c & 15) << 12) | ((s[0] & 63) << 6) | (s[1] & 63); s += 2; }
+    else if (c >= 0xC0) { c = ((c & 31) << 6) | (s[0] & 63); s += 1; }
+    *ps = (const char *)s;
+    return c;
+}
+
+/* draw a UTF-8 string with freetype; returns advance width */
+static int draw_text(SDL_Renderer *ren, FT_Face face, const char *txt, int x, int y, int px,
+                     Uint8 r, Uint8 g, Uint8 b) {
+    if (!face) return 0;
+    FT_Set_Pixel_Sizes(face, 0, px);
+    int pen = x;
+    while (*txt) {
+        unsigned cp = utf8_next(&txt);
+        if (cp == '\n') continue;
+        if (FT_Load_Char(face, cp, FT_LOAD_RENDER)) continue;
+        FT_GlyphSlot gl = face->glyph;
+        int bw = gl->bitmap.width, bh = gl->bitmap.rows;
+        if (bw && bh) {
+            SDL_Surface *s = SDL_CreateRGBSurfaceWithFormat(0, bw, bh, 32, SDL_PIXELFORMAT_ARGB8888);
+            SDL_LockSurface(s);
+            for (int yy = 0; yy < bh; yy++) {
+                unsigned char *src = gl->bitmap.buffer + yy * gl->bitmap.pitch;
+                Uint32 *dst = (Uint32 *)((unsigned char *)s->pixels + yy * s->pitch);
+                for (int xx = 0; xx < bw; xx++) {
+                    Uint8 a = src[xx];
+                    dst[xx] = ((Uint32)a << 24) | ((Uint32)r << 16) | ((Uint32)g << 8) | b;
+                }
+            }
+            SDL_UnlockSurface(s);
+            SDL_Texture *t = SDL_CreateTextureFromSurface(ren, s);
+            SDL_Rect dst = { pen + gl->bitmap_left, y - gl->bitmap_top, bw, bh };
+            SDL_RenderCopy(ren, t, NULL, &dst);
+            SDL_DestroyTexture(t);
+            SDL_FreeSurface(s);
+        }
+        pen += gl->advance.x >> 6;
+    }
+    return pen - x;
+}
+
 /* ---------- PNG via libpng ---------- */
 static SDL_Surface *load_png(const char *path) {
     FILE *fp = fopen(path, "rb"); if (!fp) return NULL;
@@ -100,6 +160,8 @@ int main(int argc, char **argv) {
     const char *scene = argc > 1 ? argv[1] : "scene.json";
     const char *shot  = argc > 2 ? argv[2] : NULL;
     load_scene(scene);
+    ft_init(argc > 3 ? argv[3] : "../fonts/segoeui.ttf",
+            argc > 4 ? argv[4] : "../fonts/segmdl2.ttf");
     if (SDL_Init(SDL_INIT_VIDEO) != 0) { fprintf(stderr, "SDL: %s\n", SDL_GetError()); return 1; }
     SDL_Window *win = SDL_CreateWindow("WPUI", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
                                        W, H, SDL_WINDOW_HIDDEN);
@@ -127,6 +189,12 @@ int main(int argc, char **argv) {
             }
         }
     }
+    /* tile labels (bottom-left, white) + status bar clock */
+    for (int i = 0; i < nitems; i++) {
+        Item *it = &items[i];
+        if (it->label[0]) draw_text(ren, g_face, it->label, it->x + 10, it->y + it->h - 34, 26, 255, 255, 255);
+    }
+    draw_text(ren, g_face, "14:26", 24, 58, 28, 255, 255, 255);
     SDL_RenderPresent(ren);
     if (shot) {
         SDL_Surface *out = SDL_CreateRGBSurfaceWithFormat(0, W, H, 32, SDL_PIXELFORMAT_ARGB8888);

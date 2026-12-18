@@ -28,3 +28,10 @@ SDL_VIDEODRIVER=dummy ./wpui scene.json shot.bmp
 ## 为什么不是安卓/不是网页
 - 安卓：不是我们要的系统（用户明确：Linux 内核的独立 OS，不是安卓）
 - 网页：只是前期看效果用的原型（`../uix/render/*.html`），最终要落到原生壳
+
+## 文字层（freetype）
+- `main.c` 加 freetype：`draw_text()` 用 UTF-8 逐码点 `FT_Load_Char` → ARGB surface → texture 贴到 renderer
+- 字体来自镜像：`../fonts/msyh.ttc`（微软雅黑，中文标签）、`../fonts/segmdl2.ttf`（MDL2 图标）、`../fonts/segoeui.ttf`
+- 现在画：磁贴左下角标签 + 顶部时钟（14:26）
+- 编译：`cc -O2 main.c -o wpui -I/opt/homebrew/include -I/opt/homebrew/include/freetype2 -L/opt/homebrew/lib -lSDL2 -lpng -lz -lfreetype`
+- 运行：`SDL_VIDEODRIVER=dummy ./wpui scene.json shot.bmp ../fonts/msyh.ttc ../fonts/segmdl2.ttf`
