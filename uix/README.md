@@ -740,3 +740,54 @@ other 6.2% / construct 5.7% / method 4.6%。
 - opcode 家族划分（construct/symbol/property/method/...）是照 `name_guess` 粗分的，仅供排序，不是语义结论。
 - 名字对齐只到「blob ↔ .uix 名」这一层；`uixNames` 里的 `.uix` 名和 blob 里内嵌的字符串（如 startmenu uib_10 的
   Direct2D 效果名）之间的引用关系还没解。
+
+---
+
+## 二轮：`uix_parse.py` DataTable 修正 + uib_47 共享 import 表（2026-12 补）
+
+### 0. `uix_parse.py` 已按上一轮口径改对（DataTable）
+现在 `DataTable.__init__` 读 `u32 stringBlobSize` + `u32 stringCount`（75843 / 3173）、
+`base = off + 8`、`offsets[count+1]`（相对 base，末项 == blobSize），`get(i)` 直接
+`base+offsets[i]` 读 ReadString（不再靠 p+4 模糊 delta）。
+验证：`python3 uix_parse.py` → count 3173，`get(0)='ApplicationsListHelper'`，`get(218)='CellSize'`，
+`get(219)='CellLocation'`，`get(220)='CellRectangle'`，`get(1301)='TemplateFlip'`。
+
+### 1. uib_47 里找到共享的 member 表（1317 条）+ 平行 id 表（1317 条）
+```
+0x48a8: 25 05 00 00            u32 count = 1317
+0x48ac: 00 00 | 73 09 00 00     每条 6B: u16 typeIndex, u32 nameIdx   (1317 条 → 0x678a)
+        00 00 | 74 09 00 00     → (0,'Shared'), (0,'Disposable'), (3,'Patterns'), (0,'Properties'),
+        03 00 | 75 09 00 00       (153,'SystemColors'), (154,'XboxColor'), (17,'Source'), (17,'TintColor') …
+0x0c00: 25 05 00 00            u32 count = 1317（与上表等长、typeIndex 逐条相同）
+0x0c04: 00 00 00 00 | 5f 00 00 80
+        00 00 00 00 | 58 00 00 80   每条 8B: u32 typeIndex, u32 id
+```
+- 两个 1317 表的 `typeIndex` 序列**逐条相同**（已程序校验 `typeIndexParallel=True`）；
+  成员表给名字（DataTable 翻），id 表给一个 `0x80000000|n` 型的 id（或 0x10000/0x1fd 这类小值）——含义待定。
+- **验证它确实是 op12/16/24 的索引表**：拿 uib_00 对象区（`uix_disasm.py` 反汇编）的
+  op12 操作数（propertyIndex，0..926）去查：11→(64,'Priority')，28→(31,'Name')，29→(31,'Type')，
+  121→(2,'Content')，153→(172,'Enabled')，344→(239,'ClickType')，926→(380,'Style')；
+  op16 / op24 的索引落进去同样都是合法属性名（Name/Type/Keyframes/CenterPointPercent/Value/…）。
+  → 可当 `imports.members[i] -> {'typeIndex', 'nameIdx', 'name'}` 用。
+- 访问接口（uix_sections.py）：`si = parse_uib('startmenu/uib_47.bin')[0]['sharedImports']`；
+  或 `imp = uix_sections.SharedImports(uib47_out); imp.members[i] / imp.ids[i] / imp.resolve(i)`。
+
+### 2. uib_01 的引用索引翻出来长什么样
+- op1 `ConstructObject 15 00` → typeIndex=**21**。uib_01 自己的 `typeRefs` 只有 3 条
+  （CellSize/CellLocation/CellRectangle，见上一轮）→ 21 不在里面，**`TypeImports` 表还没找到**（见 §4）。
+  若硬套上面 1317 成员表：members[21] = (153,'FontFaceNormal') —— 看不出是类型名，**不确定，别当结论**。
+- op8/op11/op46 的 `0000/0100/0200/0300` = `local_4c0` 的 **symbol 表**下标（0..3）；
+  uib_01 里正好有 4 个 symbol：块 C 头 `0x1d4: 04 00 00 00`，后面是 (0,1)(1,1)(2,1)(3,1)
+  （`0x1d8: 00 00 01 00 01 00 01 00 02 00 01 00 03 00 01 00`）→ 4 条。**符号表本体还没完全对齐**。
+- 上一轮的 `typeRefs`（每文件 `u16 n2 + n2×(u32 strIdx,u16 tag,u32 val)`）更像**本文件导出的类型/symbol 声明**：
+  uib_00 = 22 个类名（ApplicationsListHelper…），uib_01 = 3 个（CellSize/CellLocation/CellRectangle），
+  uib_32 = 0（21 个模板名在另一张表里）。uib_01 之后 3 块（0x84/0x12c/0x1d4 起）也刚好 3 个，
+  头分别带 2/2/4 个 (k,1) 对 —— 和「3 个 export 各自的 definition」对得上（Zune DepersistTypeExportDefinitions）。
+
+### 3. 还没解（下一步）
+- **TypeImports 表**（op1/op2/op6/op12 的 typeIndex 空间）：uib_00 里 op1 用到 0..382，uib_01 用到 21；
+  在 uib_47 0x169..0x48a8 及 0x678a..0xd0a8 里没找到明显等长表（扫过 6/8/10B、u16/u32 计数多种形状）。
+  候选：0x0c00 的 id 列（0x80000xxx = 全局模块 id？）、uib_47 尾 129349 后 46 偏移块、或 per-file export 表。
+- 478 条变长 member 表（0x16f..0xb79，上轮）：typeIdx 多是 65534/22/23/26… —— 与 1317 成员表不是同一套索引，待定。
+- `idTable`（per-file u16 n1 + n1×u32）与 typeRefs 的 `tag`/`val` 含义。
+- 各块里出现的 `0x15`=21（`15 00`）常量、`0x4a4a` 补齐、`ff…` 哨兵结构（`0x84/0x12c/0x1d4` 三块）未完全拆。

@@ -1,6 +1,18 @@
 #!/usr/bin/env python3
 """UIX (Microsoft.Iris Markup) UIB reader — WP10 build (version 0x509).
-Format reference: ZuneDev/MicrosoftIris (UIX/Microsoft/Iris/Markup/CompiledMarkupLoader.cs, ByteCodeReader.cs)."""
+Format reference: ZuneDev/MicrosoftIris (UIX/Microsoft/Iris/Markup/CompiledMarkupLoader.cs, ByteCodeReader.cs).
+
+NOTE (2026-12 fix): the shared string table layout was wrong before.  At
+binaryDataTableOffset the WP10 file stores
+
+    u32 stringBlobSize      (byte length of the string blob; NOT the count)
+    u32 stringCount         (3173 for startmenu/uib_47.bin)
+    u32 offsets[count+1]    relative to off+8; offsets[count] == stringBlobSize
+    ... ReadString payloads ...
+
+(the old code read `count=75843` = stringBlobSize, and used base=off+4.)
+See uix_sections.py for the other table sections and README §「对象区以外的表」.
+"""
 import struct, sys, os
 
 SH = os.path.join(os.path.dirname(__file__), 'startmenu')
@@ -27,39 +39,45 @@ class ByteCode:
         return s
 
 class DataTable:
-    """uib_47: the shared string table (res://StartMenu!_DataTable.uib)"""
+    """uib_47: the shared string table (res://StartMenu!_DataTable.uib).
+
+    WP10 layout (corrected):  stringBlobSize u32, stringCount u32,
+    offsets[count+1] u32 (relative to off+8), then the ReadString payloads.
+    """
     def __init__(self, path=None):
         path = path or os.path.join(SH, 'uib_47.bin')
         d = open(path, 'rb').read()
         self.d = d
-        bc = ByteCode(d, 21)
-        uri = bc.string()          # NULL
-        assert uri is None
+        bc = ByteCode(d, 21)       # header(21) ; uri is NULL for uib_47
+        uri = bc.string()
+        assert uri is None, uri
         off = bc.u32()             # binaryDataTableOffset
         self.off = off
-        self.count = struct.unpack_from('<i', d, off)[0]
-        self.base = off + 4        # offset array base
+        self.blob_size, self.count = struct.unpack_from('<II', d, off)
+        self.base = off + 8        # offsets are relative to here
+        self._offsets = [struct.unpack_from('<I', d, self.base + i*4)[0]
+                         for i in range(self.count + 1)]
         self.cache = {}
+
     def offsets(self, i):
-        return struct.unpack_from('<I', self.d, self.base + i*4)[0]
+        return self._offsets[i]
+
     def raw(self, i):
-        o = self.offsets(i)
-        return self.base + o
+        return self.base + self._offsets[i]
+
     def get(self, i):
         if i in self.cache: return self.cache[i]
-        p = self.raw(i)
-        for delta in (0, 4, 2):
-            try:
-                s = ByteCode(self.d, p+delta).string()
-            except Exception:
-                continue
-            if s and all(31 < ord(c) < 0x3000 for c in s[:20]) and '\ufffd' not in s:
-                self.cache[i] = s; return s
         s = None
+        if 0 <= i < self.count:
+            try:
+                s = ByteCode(self.d, self.raw(i)).string()
+            except Exception:
+                s = None
         self.cache[i] = s; return s
 
 if __name__ == '__main__':
     dt = DataTable()
-    print('count', dt.count, 'base', dt.base)
-    for i in (0, 1, 2, 3, 1301, 0x541, 0x558):
+    print('blobSize', dt.blob_size, 'count', dt.count, 'check',
+          dt.offsets(dt.count) == dt.blob_size)
+    for i in (0, 1, 2, 3, 1301, 218, 219, 220):
         print(i, repr(dt.get(i)))

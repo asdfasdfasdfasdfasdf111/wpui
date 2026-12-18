@@ -183,6 +183,9 @@ def parse_datatable_file(d):
         pad += 1
     out["memberImports"]["pad4a"] = pad
 
+    # ---- shared import tables (WP10): two parallel 1317-entry arrays ---------
+    out["sharedImports"] = parse_shared_import_tables(d, dt)
+
     # everything else is not decoded yet: report raw bytes in two windows
     out["unknown"] = []
     if p < off:
@@ -215,6 +218,63 @@ def _unknown_block(d, start, end, name):
         "hex": raw.hex(),
         "hex_preview": raw[:64].hex(),
     }
+
+
+# --------------------------------------------------------------------------- #
+# uib_47 shared import tables (WP10)
+# --------------------------------------------------------------------------- #
+SHARED_MEMBER_OFF = 0x48A8   # u32 count=1317 ; 1317 x (u16 typeIdx, u32 nameIdx)
+SHARED_TYPEID_OFF = 0xC00    # u32 count=1317 ; 1317 x (u32 typeIdx, u32 id/val)
+                             #   same typeIdx sequence as the member table
+
+
+def parse_shared_import_tables(d, dt):
+    """uib_47's 1317-entry member (property-ish) table and its parallel id array.
+
+    record @0x48a8 : u16 typeIdx, u32 nameIdx  (name -> DataTable string)
+    record @0xc00  : u32 typeIdx, u32 id       (id: 0x80000000|n or a small value)
+    """
+    n = struct.unpack_from("<I", d, SHARED_MEMBER_OFF)[0]
+    members = []
+    for i in range(n):
+        t, ni = struct.unpack_from("<HI", d, SHARED_MEMBER_OFF + 4 + 6 * i)
+        members.append({"typeIndex": t, "nameIdx": ni,
+                        "name": dt.get(ni) if dt else None})
+    n2 = struct.unpack_from("<I", d, SHARED_TYPEID_OFF)[0]
+    ids = []
+    for i in range(n2):
+        t, v = struct.unpack_from("<II", d, SHARED_TYPEID_OFF + 4 + 8 * i)
+        ids.append({"typeIndex": t, "value": v})
+    parallel = (n == n2 and all(members[i]["typeIndex"] == ids[i]["typeIndex"]
+                                for i in range(n)))
+    return {"memberOffset": SHARED_MEMBER_OFF, "count": n,
+            "members": members,
+            "typeIdOffset": SHARED_TYPEID_OFF, "typeIdCount": n2,
+            "typeIds": ids, "typeIndexParallel": parallel}
+
+
+class SharedImports:
+    """Access helper for uib_47's shared import tables.
+
+        imp = SharedImports(parse_uib('startmenu/uib_47.bin')[0])
+        imp.members[i]  -> {'typeIndex': int, 'nameIdx': int, 'name': str}
+        imp.ids[i]      -> {'typeIndex': int, 'value': int}
+        imp.resolve(i)  -> (typeIndex, name)
+    """
+
+    def __init__(self, uib47_out):
+        si = uib47_out["sharedImports"]
+        self.count = si["count"]
+        self.members = si["members"]
+        self.ids = si["typeIds"]
+        self.typeIndexParallel = si["typeIndexParallel"]
+
+    def __len__(self):
+        return self.count
+
+    def resolve(self, i):
+        m = self.members[i]
+        return m["typeIndex"], m["name"]
 
 
 # --------------------------------------------------------------------------- #
@@ -325,6 +385,14 @@ def _summary(out):
         mi = out["memberImports"]
         lines.append("  memberImports: %d records, end=%#x, pad4a=%d"
                      % (mi["count"], mi["end"], mi["pad4a"]))
+    if "sharedImports" in out:
+        si = out["sharedImports"]
+        lines.append("  sharedImports: %d members @%#x, %d ids @%#x, parallel=%s"
+                     % (si["count"], si["memberOffset"], si["typeIdCount"],
+                        si["typeIdOffset"], si["typeIndexParallel"]))
+        for m in si["members"][:6]:
+            lines.append("      [%d] type=%d %r" % (si["members"].index(m),
+                                                    m["typeIndex"], m["name"]))
     sec = out.get("sections", {})
     if "idTable" in sec:
         lines.append("  idTable: %d ids %s" % (sec["idTable"]["count"],
