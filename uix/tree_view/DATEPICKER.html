@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UIX 对象树 · DATEPICKER</title>
+<style>
+:root{--bg:#f5f5f8;--fg:#1c1c22;--muted:#6a6a78;--line:#d9d9e2;--accent:#2b6cb0;--sel:#dcecff;--hover:#eef3fb;}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+     color:var(--fg);background:var(--bg);display:flex;flex-direction:column}
+header{padding:8px 14px;border-bottom:1px solid var(--line);background:#fff}
+h1{font-size:16px;margin:0 0 2px}
+h1 .nm{color:var(--accent)}
+.stats{font-size:12px;color:var(--muted)}
+.stats b{color:var(--fg)}
+.warn{margin-top:4px;font-size:11.5px;color:#7a4b00;background:#fff6df;border:1px solid #f0dca6;
+      border-radius:4px;padding:4px 6px;white-space:normal}
+main{flex:1;display:flex;min-height:0}
+aside{width:46%;min-width:320px;max-width:60%;border-right:1px solid var(--line);display:flex;flex-direction:column;background:#fff}
+.tools{padding:6px 8px;border-bottom:1px solid var(--line);display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.tools input{flex:1;min-width:120px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:4px}
+.tools button{font:inherit;padding:3px 7px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer}
+.tools button:hover{background:var(--hover)}
+#find{font-size:11.5px;color:var(--muted);padding:3px 8px;border-bottom:1px solid var(--line);display:none}
+#find .hit{padding:1px 4px;cursor:pointer;color:var(--fg)}
+#find .hit:hover{background:var(--hover)}
+#tree{overflow:auto;flex:1;padding:4px 0 20px}
+.n{white-space:nowrap}
+.row{display:flex;gap:4px;align-items:baseline;padding:0 6px 0 4px;cursor:pointer;border-radius:3px}
+.row:hover{background:var(--hover)}
+.row.sel{background:var(--sel)}
+.tw{display:inline-block;width:11px;text-align:center;color:var(--muted);flex:none}
+.nid{color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+.nty{font-weight:600}
+.nc{color:var(--muted);font-size:11px}
+.kids{margin-left:14px;border-left:1px dotted #c9c9d4;padding-left:2px}
+section#detail{flex:1;overflow:auto;padding:10px 16px 40px}
+h2{font-size:15px;margin:0 0 2px}
+h2 .t{color:var(--accent)}
+.sub{color:var(--muted);font-size:12px;margin-bottom:6px}
+.crumb{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.crumb a{color:var(--accent);cursor:pointer}
+h3{font-size:12.5px;margin:14px 0 4px;border-bottom:1px solid var(--line);padding-bottom:2px}
+table.props{border-collapse:collapse;width:100%;table-layout:fixed}
+table.props td{padding:2px 6px;border-bottom:1px solid #ececf3;vertical-align:top;word-break:break-word}
+table.props td.k{width:26%;font-weight:600}
+table.props tr:hover{background:var(--hover)}
+a.ref{color:var(--accent);cursor:pointer;text-decoration:underline dotted;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+.muted{color:var(--muted)}
+.blank{color:var(--muted);padding:20px}
+code{background:#f0f0f5;padding:0 3px;border-radius:3px}
+.tag{display:inline-block;background:#eef3fb;border:1px solid #cfe0f5;border-radius:3px;padding:0 4px;font-size:11px}
+footer{font-size:11px;color:var(--muted);padding:4px 14px;border-top:1px solid var(--line);background:#fff}
+</style>
+</head>
+<body>
+<header><h1>UIX 对象树 — <span class="nm">DATEPICKER</span></h1><div class="stats">nodes <b>55</b> · roots <b>33</b> · classes <b>20</b> · source <code>sysui/blobs/uixmobile/uib_11.bin</code> · insns 1524; steps 1345; warnCount 0 · blob uixmobile.dll#11</div><div class="warn">⚠ <b>这是逆向来的对象树（近似）</b>：由 <code>uix_tree.py</code> 在 <code>uix_vm</code> 之上「执行」UIX 对象区字节码得到，不是运行时真对象树。没有 export 入口偏移表 → 按控制流块扫描；分支条件多为 UNK；没有真类型系统（静态属性/方法返回值为 <code>?</code>）；同一 blob 的多个 class 共用一个 <code>this</code>。节点 id 的编号只是创建顺序 <code>n1..nN</code>。</div></header>
+<main><aside><div class="tools"><input id="q" type="search" placeholder="搜索 type / 属性名 / 值 / 节点 id"><button id="exp" title="展开全部">展开</button><button id="col" title="折叠全部">折叠</button><button id="rootsonly" title="只展开 roots">roots</button></div><div id="find"></div><div id="tree"></div></aside><section id="detail"></section></main><footer>uix_tree.py (uix-tree/1) → tree_view.py · 左：树（点 ▸ 展开，点名字看详情）· 右：props / Children / pc · 树里的“子节点”= props 里值恰好是节点 id 的项（Children/Content/Source/… 都算）。</footer><script>window.__TREE__ = {"schema":"uix-tree-view/1","name":"DATEPICKER","source":"sysui/blobs/uixmobile/uib_11.bin","meta":{"insns":1524,"steps":1345,"nodes":55,"roots":33,"warnCount":0,"note":"approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"},"classes":["StaticResources","DateTimePickerBase","DatePicker","AccessibleDateTimePicker","PickerButton","DateBox","DateBoxPrivate","DateBoxContent","AccessibleDateBoxContent","DatePickerControlModel","DatePickerWheelItemContent","AccessibleDatePickerWheelItemContent","TwoLineWheelItemContent","AccessibleTwoLineWheelItemContent","DayWheelItemContent","AccessibleDayWheelItemContent","MonthWheelItemContent","AccessibleMonthWheelItemContent","YearWheelItemContent","Globals"],"roots":["n1","n2","n3","n4","n5","n6","n8","n9","n15","n16","n17","n18","n19","n22","n31","n33","n34","n35","n36","n37","n38","n40","n43","n44","n45","n46","n47","n48","n50","n51","n53","n54","n55"],"rootInfo":[{"id":"n1","type":"this:DATEPICKER","name":null,"subtree":17},{"id":"n2","type":"ThresholdDialogExit","name":null,"subtree":1},{"id":"n3","type":"ThresholdDialogExit","name":null,"subtree":1},{"id":"n4","type":"ThresholdDialogExit","name":null,"subtree":1},{"id":"n5","type":"customTwistOutTime","name":null,"subtree":1},{"id":"n6","type":"customTwistOutTime","name":null,"subtree":1},{"id":"n8","type":"PageAnimationBuilder","name":null,"subtree":1},{"id":"n9","type":"PageAnimationBuilder","name":null,"subtree":1},{"id":"n15","type":"DateBox","name":null,"subtree":3},{"id":"n16","type":"RotateShow","name":null,"subtree":1},{"id":"n17","type":"ListScrollerContentHideAnimation","name":null,"subtree":1},{"id":"n18","type":"customTwistOutTime","name":null,"subtree":1},{"id":"n19","type":"customTwistOutTime","name":null,"subtree":1},{"id":"n22","type":"DateBoxPrivate","name":null,"subtree":2},{"id":"n31","type":"WheelModel","name":null,"subtree":3},{"id":"n33","type":"WheelModel","name":null,"subtree":4},{"id":"n34","type":"AppToAppBackwardInInverseAlpha","name":null,"subtree":1},{"id":"n35","type":"SearchBarContext","name":null,"subtree":1},{"id":"n36","type":"AppToAppBackwardOutInverseAlpha","name":null,"subtree":1},{"id":"n37","type":"customTwistOutTime","name":null,"subtree":1},{"id":"n38","type":"customTwistOutTime","name":null,"subtree":1},{"id":"n40","type":"AppToAppBackwardOutInverseAlpha","name":null,"subtree":1},{"id":"n43","type":"HideNow","name":null,"subtree":1},{"id":"n44","type":"HideNow","name":null,"subtree":1},{"id":"n45","type":"SlideDownFadeOut","name":null,"subtree":1},{"id":"n46","type":"lastKeyframeTime","name":null,"subtree":1},{"id":"n47","type":"HideNow","name":null,"subtree":1},{"id":"n48","type":"customTwistOutTime","name":null,"subtree":1},{"id":"n50","type":"AppToAppBackwardOutInverseAlpha","name":null,"subtree":1},{"id":"n51","type":"AppToAppBackwardOutInverseAlpha","name":null,"subtree":1},{"id":"n53","type":"HideNow","name":null,"subtree":1},{"id":"n54","type":"SearchBarContext","name":null,"subtree":1},{"id":"n55","type":"SearchBarContext","name":null,"subtree":1}],"nodes":{"n1":{"type":"this:DATEPICKER","typeIndex":null,"props":{"Content":["n7","n10","n25","n39","n49"]},"pc":null},"n2":{"type":"ThresholdDialogExit","typeIndex":51,"props":{"FontName":"?static.FontFaceSemiBold","FontSize":"?static.DatePickerBoxFontSize"},"pc":7},"n3":{"type":"ThresholdDialogExit","typeIndex":51,"props":{"FontName":"?static.FontFaceSemiBold","FontSize":"?static.DatePickerBoxSubTextFontSize"},"pc":32},"n4":{"type":"ThresholdDialogExit","typeIndex":51,"props":{"FontName":"?static.FontFaceNormal","FontSize":"?static.DatePickerBoxSubTextFontSize"},"pc":57},"n5":{"type":"customTwistOutTime","typeIndex":9,"props":{},"pc":116},"n6":{"type":"customTwistOutTime","typeIndex":9,"props":{},"pc":129},"n7":{"type":"Button","typeIndex":30,"props":{"Name":"Date"},"pc":136},"n8":{"type":"PageAnimationBuilder","typeIndex":4,"props":{},"pc":768},"n9":{"type":"PageAnimationBuilder","typeIndex":4,"props":{},"pc":781},"n10":{"type":"InsertSlideInAnimationEnabled","typeIndex":547,"props":{"Name":"RootPanel","Layout":"VerticalFlow","Children":["n11","n12","n13"]},"pc":801},"n11":{"type":"Label","typeIndex":548,"props":{"Name":"TitleLabel","WordWrap":true,"AutomationId":"TitleLabel","AccessibleVisibility":2,"Margins":[0.0,0.0,0.0,12.0]},"pc":819},"n12":{"type":"PickerButton","typeIndex":612,"props":{"Name":"Button","Clicked":"?sym#12","AutomationId":"PickerButton","AccessibleVisibility":2},"pc":861},"n13":{"type":"Label","typeIndex":548,"props":{"Name":"DescriptionLabel","Margins":"?static.ControlDescriptionMargin","Style":"?static.ControlDescription","AutomationId":"DescriptionLabel","AccessibleVisibility":2},"pc":897},"n14":{"type":"PopupManager","typeIndex":47,"props":{"ViewProperties":"?get","MinimumSize":"n23"},"pc":957},"n15":{"type":"DateBox","typeIndex":611,"props":{"PopupManager":"n14"},"pc":978},"n16":{"type":"RotateShow","typeIndex":5,"props":{},"pc":993},"n17":{"type":"ListScrollerContentHideAnimation","typeIndex":130,"props":{"Title":false,"DoneButtonText":1,"IsInWizard":"?call.CheckmarkDisabled","ShowDayWheel":true,"Date":"?prop#671"},"pc":1217},"n18":{"type":"customTwistOutTime","typeIndex":9,"props":{},"pc":1237},"n19":{"type":"customTwistOutTime","typeIndex":9,"props":{},"pc":1250},"n20":{"type":"PageAnimationBuilder","typeIndex":4,"props":{"SelectedIndex":"?MathSubtract","Active":false,"RepeaterMargins":"n24"},"pc":1545},"n21":{"type":"RotateShow","typeIndex":5,"props":{"Margins":"?static.DatePickerTwoWheelMargins","Padding":"?MathAdd"},"pc":1558},"n22":{"type":"DateBoxPrivate","typeIndex":132,"props":{"Date":null,"BoxContentType":"?typeof#134","PopupManager":"?MathAdd","DoneButtonPressed":"n21","Visible":false},"pc":1565},"n23":{"type":"TwistInTimeSingleSlice","typeIndex":114,"props":{},"pc":1795},"n24":{"type":"AppToAppBackwardOutInverseAlpha","typeIndex":13,"props":{},"pc":2530},"n25":{"type":"InsertSlideInAnimationEnabled","typeIndex":547,"props":{"Name":"Background","Layout":"Dock","Alignment":[2,2],"Children":["n26","n27","n28"]},"pc":2826},"n26":{"type":"WheelScroller","typeIndex":116,"props":{"Name":"DoneButtonPressed","ContentModel":true,"AutomationId":"MonthWheel","AccessibleName":"?call.Content","MinimumSize":"?static.DatePickerWheelSize","MaximumSize":"?static.DatePickerWheelSize"},"pc":2850},"n27":{"type":"WheelScroller","typeIndex":116,"props":{"Name":"Box","ContentModel":false,"AutomationId":"DayWheel","AccessibleName":"?call.Content","MinimumSize":"?static.DatePickerWheelSize","MaximumSize":"?static.DatePickerWheelSize"},"pc":2902},"n28":{"type":"WheelScroller","typeIndex":116,"props":{"Name":"YearWheel","ContentModel":"n20","AutomationId":"YearWheel","AccessibleName":"?call.Content","MinimumSize":"?static.DatePickerWheelSize","MaximumSize":"?static.DatePickerWheelSize"},"pc":2954},"n29":{"type":"DatePickerControlModel","typeIndex":616,"props":{"Enabled":true,"ReferenceSize":"n30"},"pc":3010},"n30":{"type":"TwistInTimeSingleSlice","typeIndex":114,"props":{},"pc":3111},"n31":{"type":"WheelModel","typeIndex":112,"props":{"Source":"?prop#677","ItemType":"?typeof#140","ControlModel":"n29","Wrapping":true},"pc":3126},"n32":{"type":"WheelModel","typeIndex":112,"props":{"Source":"?static.Months","ItemType":"?typeof#142","ControlModel":"n29","Wrapping":true},"pc":3162},"n33":{"type":"WheelModel","typeIndex":112,"props":{"Source":"?static.Years","ItemType":"?typeof#617","ControlModel":"n29","Style":"?MathAdd","Content":"?static.Today","Vertical":true,"Margins":"n32","Alignment":[3,1],"LayoutInput":"Right"},"pc":3195},"n34":{"type":"AppToAppBackwardInInverseAlpha","typeIndex":10,"props":{},"pc":3681},"n35":{"type":"SearchBarContext","typeIndex":43,"props":{},"pc":3694},"n36":{"type":"AppToAppBackwardOutInverseAlpha","typeIndex":13,"props":{},"pc":3924},"n37":{"type":"customTwistOutTime","typeIndex":9,"props":{},"pc":3969},"n38":{"type":"customTwistOutTime","typeIndex":9,"props":{"NamedStyles":"?MathAdd"},"pc":3982},"n39":{"type":"DrillBackwardOut","typeIndex":542,"props":{"Name":"DoneButtonPressed","Layout":"Dock","Margins":"?MathSubtract","Animations":["?static.WheelContentAlpha"],"Children":["n41","n42"]},"pc":3989},"n40":{"type":"AppToAppBackwardOutInverseAlpha","typeIndex":13,"props":{},"pc":4013},"n41":{"type":"Label","typeIndex":548,"props":{"Name":"private_IsInWizard","BoundsType":7,"AccessibleVisibility":2,"Animations":["?static.UpdatingShow","?static.UpdatingHide"]},"pc":4032},"n42":{"type":"Label","typeIndex":548,"props":{"Name":"PopupManager","LineAlignment":0,"BoundsType":7,"LayoutInput":"Bottom","AccessibleVisibility":2,"Animations":["?static.UpdatingShow","?static.UpdatingHide"]},"pc":4074},"n43":{"type":"HideNow","typeIndex":127,"props":{},"pc":4268},"n44":{"type":"HideNow","typeIndex":127,"props":{},"pc":4396},"n45":{"type":"SlideDownFadeOut","typeIndex":160,"props":{"Source":{"GroupHeaderType":"n46"}},"pc":4496},"n46":{"type":"lastKeyframeTime","typeIndex":208,"props":{"Vertical":false},"pc":4499},"n47":{"type":"HideNow","typeIndex":127,"props":{},"pc":4541},"n48":{"type":"customTwistOutTime","typeIndex":9,"props":{},"pc":4618},"n49":{"type":"DrillBackwardOut","typeIndex":542,"props":{"Name":"ShowDayWheel","Margins":"?MathSubtract","Padding":"?MathAdd","Children":["n52"],"Animations":["?static.WheelContentAlpha"]},"pc":4625},"n50":{"type":"AppToAppBackwardOutInverseAlpha","typeIndex":13,"props":{},"pc":4643},"n51":{"type":"AppToAppBackwardOutInverseAlpha","typeIndex":13,"props":{},"pc":4662},"n52":{"type":"staggerIndex","typeIndex":545,"props":{"Name":"EALocale/IsVisible","LineAlignment":0,"BoundsType":7,"CharacterSpacing":"?static.DatePickerYearCharacterSpacing","Font":"?static.BoxFont"},"pc":4675},"n53":{"type":"HideNow","typeIndex":127,"props":{},"pc":5039},"n54":{"type":"SearchBarContext","typeIndex":43,"props":{},"pc":5059},"n55":{"type":"SearchBarContext","typeIndex":43,"props":{},"pc":5072}},"typePc":{"GroupHeader":[7,32,57],"NormalTitleStyle":[116,129,1237,1250,3969,3982,4618],"AccessibleClearButton":[136],"ClearButton":[768,781,1545],"TransparentButtonStyle":[957],"QuickLaunchScrollerStyle":[993,1558],"ContextMenu":[1565],"KeyFocusable":[2850,2902,2954],"PopupManager":[3126,3162,3195],"NormalTextStyle":[3681],"ButtonStyle":[3694,5059,5072],"Shade":[4496],"ReaderboardText":[4499]},"blob":{"insns":1524,"steps":1508,"counts":{"constructs":42,"props":184,"methods":52,"consts":116,"listens":42,"writes":106,"ops":79},"dll":"uixmobile.dll","index":11,"note":"uix_vm.py trace; facts: constructed=42 props=184 calls=52 listens=42 writes=106 ops=79"},"dll":"uixmobile.dll","hasPc":true,"file":"DATEPICKER.html"};</script><script>
+const D = window.__TREE__;
+const nodes = D.nodes;
+const idset = new Set(Object.keys(nodes));
+const roots = D.roots || [];
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* ---- 引用关系：props 里指向节点 id 的值就是“子节点” ---- */
+const refsOf = {}, backOf = {}, kidsOf = {};
+for (const id of Object.keys(nodes)) {
+  const n = nodes[id] || {};
+  const rr = [];
+  for (const [p, v] of Object.entries(n.props || {})) {
+    if (typeof v === 'string' && idset.has(v)) rr.push({prop: p, target: v});
+    else if (Array.isArray(v)) for (const x of v) if (typeof x === 'string' && idset.has(x)) rr.push({prop: p, target: x});
+  }
+  refsOf[id] = rr;
+  for (const r of rr) (backOf[r.target] = backOf[r.target] || []).push({from: id, prop: r.prop});
+  const seen = new Set(), ks = [];
+  for (const r of rr) if (!seen.has(r.target)) { seen.add(r.target); ks.push(r.target); }
+  kidsOf[id] = ks;
+}
+const parentOf = {};
+for (const id of Object.keys(nodes)) for (const k of (kidsOf[id] || [])) if (!(k in parentOf)) parentOf[k] = id;
+
+/* 从 roots 可达到的节点 / 孤儿 */
+const reach = new Set(); { const st = [...roots];
+  while (st.length) { const x = st.pop(); if (reach.has(x)) continue; reach.add(x);
+    for (const k of (kidsOf[x] || [])) if (!reach.has(k)) st.push(k); } }
+const orphans = Object.keys(nodes).filter(id => !reach.has(id));
+
+let selected = null;
+let q = '';
+const expanded = new Set(roots);       /* 默认展开 root 这一层 */
+const rootSet = new Set(roots);
+const rootInfo = {}; (D.rootInfo || []).forEach(r => rootInfo[r.id] = r);
+
+const treeEl = document.getElementById('tree');
+const findEl = document.getElementById('find');
+const detailEl = document.getElementById('detail');
+const qEl = document.getElementById('q');
+
+function matchList() {
+  const qq = q.trim().toLowerCase();
+  if (!qq) return null;
+  const out = [];
+  for (const id of Object.keys(nodes)) {
+    const n = nodes[id] || {}; const why = [];
+    if (id.toLowerCase().includes(qq)) why.push('id');
+    if ((n.type || '').toLowerCase().includes(qq)) why.push('type');
+    for (const [p, v] of Object.entries(n.props || {})) {
+      if (p.toLowerCase().includes(qq)) why.push('prop:' + p);
+      else if (typeof v === 'string' && v.toLowerCase().includes(qq)) why.push('val:' + p);
+      else if (Array.isArray(v) && v.some(x => typeof x === 'string' && x.toLowerCase().includes(qq))) why.push('val:' + p);
+    }
+    if (why.length) out.push({id: id, why: why.slice(0, 3)});
+  }
+  return out;
+}
+
+function ancestorsOf(id) {
+  const s = new Set(); let cur = id, n = 0;
+  while (cur && n++ < 500) { s.add(cur); cur = parentOf[cur]; }
+  return s;
+}
+
+function treeHTML(ids, vis, path, seen) {
+  let h = '';
+  for (const id of ids) {
+    if (vis && !vis.has(id)) continue;
+    if (seen.has(id)) {                    /* DAG 里的重复引用 / 回环：只画一行占位，不再展开 */
+      const cyc = path.has(id);
+      h += `<div class="n" data-id="${esc(id)}"><div class="row"><span class="tw">${cyc ? '↺' : '↗'}</span>`
+         + `<span class="nid">${esc(id)}</span><span class="nty muted">${esc((nodes[id] || {}).type || '')}</span>`
+         + `<span class="nc">${cyc ? '(cycle)' : '(重复引用，已见上方)'}</span></div></div>`;
+      continue;
+    }
+    seen.add(id);
+    const n = nodes[id] || {};
+    const ks = kidsOf[id] || [];
+    const isExp = vis ? vis.has(id) : expanded.has(id);
+    h += `<div class="n" data-id="${esc(id)}"><div class="row${id === selected ? ' sel' : ''}">`
+       + `<span class="tw">${ks.length ? (isExp ? '▾' : '▸') : '·'}</span>`
+       + `<span class="nid">${esc(id)}</span><span class="nty">${esc(n.type || '')}</span>`
+       + (ks.length ? `<span class="nc">${ks.length}</span>` : '')
+       + `</div>`;
+    if (isExp && ks.length) {
+      path.add(id);
+      h += `<div class="kids">` + treeHTML(ks, vis, path, seen) + `</div>`;
+      path.delete(id);
+    }
+    h += `</div>`;
+  }
+  return h;
+}
+
+function renderTree() {
+  const m = matchList();
+  let vis = null, hits = '';
+  if (m) {
+    vis = new Set();
+    for (const x of m) for (const a of ancestorsOf(x.id)) vis.add(a);
+    hits = `${m.length} 个匹配（树里显示匹配 + 它们的祖先）：` +
+      m.slice(0, 200).map(x => `<div class="hit" data-id="${esc(x.id)}">${esc(x.id)} <b>${esc((nodes[x.id] || {}).type || '')}</b> <span class="muted">${esc(x.why.join(', '))}</span></div>`).join('');
+    findEl.style.display = m.length ? 'block' : 'none';
+    findEl.innerHTML = hits;
+  } else {
+    findEl.style.display = 'none'; findEl.innerHTML = '';
+  }
+  const seen = new Set();
+  let h = treeHTML(roots, vis, new Set(), seen);
+  if (!vis && orphans.length) {
+    h += `<div class="n"><div class="row"><span class="tw">·</span><span class="nty muted">非 root 可达 (${orphans.length})</span></div><div class="kids">`
+       + treeHTML(orphans, null, new Set(), seen) + `</div></div>`;
+  }
+  treeEl.innerHTML = h || '<div class="blank">没有匹配</div>';
+}
+
+function fmtVal(v) {
+  const LIM = 110;
+  if (v === null) return '<span class="muted">null</span>';
+  if (Array.isArray(v)) {
+    if (!v.length) return '[]';
+    const items = v.map(x => (typeof x === 'string' && idset.has(x))
+      ? `<a class="ref" data-id="${esc(x)}">${esc(x)}</a>` : esc(shortScalar(x)));
+    const N = 24;
+    let s = items.slice(0, N).join(', ');
+    if (items.length > N) s += `, … <span class="muted">+${items.length - N}</span>`;
+    return '[' + s + ']';
+  }
+  if (typeof v === 'string' && idset.has(v)) return `<a class="ref" data-id="${esc(v)}">${esc(v)}</a>`;
+  if (typeof v === 'object') return esc(JSON.stringify(v).slice(0, LIM));
+  let s = (typeof v === 'string') ? ('"' + v + '"') : String(v);
+  if (s.length > LIM) return `<span title="${esc(s)}">${esc(s.slice(0, LIM))}…<span class="muted"> (${s.length} chars)</span></span>`;
+  return esc(s);
+}
+function shortScalar(x) {
+  if (x === null) return 'null';
+  if (typeof x === 'string') return x.length > 60 ? x.slice(0, 60) + '…' : ('"' + x + '"');
+  if (typeof x === 'object') return JSON.stringify(x).slice(0, 60);
+  return String(x);
+}
+
+function crumb(id) {
+  const ch = []; let cur = id, n = 0;
+  while (cur && n++ < 100) { ch.unshift(cur); cur = parentOf[cur]; }
+  return ch.map(x => x === id ? `<b>${esc(x)}</b>` : `<a data-id="${esc(x)}">${esc(x)}</a>`).join(' › ');
+}
+
+function renderDetail() {
+  if (!selected) { detailEl.innerHTML = '<div class="blank">← 左边点一个节点（或搜索）看它的 props / Children / pc。</div>'; return; }
+  const id = selected, n = nodes[id] || {}, ks = kidsOf[id] || [];
+  const tp = (D.typePc && n.type && D.typePc[n.type]) || null;
+  const back = backOf[id] || [];
+  let h = `<h2>${esc(id)} · <span class="t">${esc(n.type || '?')}</span></h2>`;
+  h += `<div class="sub">typeIndex ${n.typeIndex === null || n.typeIndex === undefined ? '—' : esc(n.typeIndex)}`
+     + (n.pc !== undefined && n.pc !== null ? ` · 构造 pc <b>${esc(n.pc)}</b>` : '')
+     + ` · props ${Object.keys(n.props || {}).length} · 子节点 ${ks.length}`
+     + (rootSet.has(id) ? ` · <span class="tag">root</span>` : '') + `</div>`;
+  h += `<div class="crumb">路径: ${crumb(id)}</div>`;
+  if (tp) h += `<div class="sub">这个 type 在 bytecode 里被构造的 pc: <code>${tp.join(', ')}</code> (${tp.length} 次，来自 blobj constructs)</div>`;
+  else h += `<div class="sub muted">该 type 在 blobj constructs 里没有同名记录（type 名可能来自成员名，或未落到 blobj）</div>`;
+
+  h += `<h3>props (${Object.keys(n.props || {}).length})</h3>`;
+  const pk = Object.keys(n.props || {});
+  if (!pk.length) h += '<div class="muted">（无属性）</div>';
+  else {
+    h += '<table class="props">';
+    for (const p of pk) h += `<tr><td class="k">${esc(p)}</td><td>${fmtVal(n.props[p])}</td></tr>`;
+    h += '</table>';
+  }
+
+  h += `<h3>Children (${ks.length})</h3>`;
+  if (!ks.length) h += '<div class="muted">（无）</div>';
+  else {
+    h += '<table class="props">';
+    for (const r of (refsOf[id] || [])) h += `<tr><td class="k">${esc(r.prop)}</td><td><a class="ref" data-id="${esc(r.target)}">${esc(r.target)}</a></td></tr>`;
+    h += '</table>';
+  }
+
+  h += `<h3>被引用 (${back.length})</h3>`;
+  if (!back.length) h += '<div class="muted">（无 —— 所以它是 root/孤儿）</div>';
+  else {
+    h += '<table class="props">';
+    for (const b of back) h += `<tr><td class="k">${esc(b.from)}.${esc(b.prop)}</td><td><a class="ref" data-id="${esc(b.from)}">${esc(b.from)}</a></td></tr>`;
+    h += '</table>';
+  }
+  detailEl.innerHTML = h;
+}
+
+function select(id) {
+  if (!idset.has(id)) return;
+  selected = id;
+  if (!expanded.has(id)) expanded.add(id);
+  renderTree(); renderDetail();
+  /* 展开祖先，让选中的节点在树里可见 */
+  let cur = parentOf[id], n = 0;
+  while (cur && n++ < 200) { expanded.add(cur); cur = parentOf[cur]; }
+}
+
+treeEl.addEventListener('click', (e) => {
+  const row = e.target.closest('.row');
+  if (!row) return;
+  const box = row.parentElement;
+  const id = box && box.dataset ? box.dataset.id : null;
+  if (e.target.closest('.tw')) {
+    if (id) { if (expanded.has(id)) expanded.delete(id); else expanded.add(id); renderTree(); }
+    return;
+  }
+  if (id) select(id);
+});
+detailEl.addEventListener('click', (e) => {
+  const a = e.target.closest('a.ref, .crumb a');
+  if (a && a.dataset && a.dataset.id) select(a.dataset.id);
+});
+findEl.addEventListener('click', (e) => {
+  const hit = e.target.closest('.hit');
+  if (hit && hit.dataset.id) select(hit.dataset.id);
+});
+
+qEl.addEventListener('input', () => { q = qEl.value; renderTree(); });
+document.getElementById('exp').addEventListener('click', () => { for (const id of Object.keys(nodes)) expanded.add(id); renderTree(); });
+document.getElementById('col').addEventListener('click', () => { expanded.clear(); renderTree(); });
+document.getElementById('rootsonly').addEventListener('click', () => { expanded.clear(); for (const r of roots) expanded.add(r); renderTree(); });
+
+renderTree(); renderDetail();
+if (roots.length) select(roots[0]);
+</script>
+</body>
+</html>

@@ -28,6 +28,9 @@ h1 .nm{color:var(--accent);margin-left:6px}
 .legend{display:flex;gap:5px 10px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;color:var(--dim)}
 .legend .lg{display:inline-flex;align-items:center;gap:4px}
 .legend i{width:9px;height:9px;display:inline-block}
+.legend .more{display:none}
+.legend.open .more{display:inline-flex}
+.legend .lgbtn{font:inherit;font-size:10.5px;color:var(--dim);background:none;border:1px dashed #33383e;cursor:pointer;padding:0 5px}
 main{padding:14px 16px 30px;max-width:1500px}
 section{margin-bottom:22px}
 h2{font-size:11.5px;font-weight:600;color:var(--dim);letter-spacing:.09em;text-transform:uppercase;
@@ -64,7 +67,7 @@ h2 .c{color:#5b636b}
 .chip.more{color:var(--dim);background:transparent;border-style:dashed}
 .props.collapsed > .chip.extra{display:none}
 
-.kids{margin-left:11px;padding-left:9px;border-left:1px solid color-mix(in srgb,var(--c,#888) 34%,#181b1f)}
+.kids{margin-left:12px;padding-left:10px;border-left:2px solid color-mix(in srgb,var(--c,#888) 42%,#15181c)}
 .collapsed > .kids{display:none}
 .via{font-size:10px;color:#6c757e;letter-spacing:.04em;margin:5px 0 2px;text-transform:uppercase}
 .via.soft{color:#7a6a9a}
@@ -95,7 +98,7 @@ body.searching .node.hit > .head{box-shadow:inset 0 0 0 1px var(--accent)}
     <input id="q" type="search" placeholder="搜索 type / 属性 / 值 / 节点 id">
     <span id="hitcount"></span>
   </div>
-  <div class="legend"><span class="lg"><i style="background:#b69cff"></i>GroupHeader ×3</span><span class="lg"><i style="background:#ffc857"></i>BadgeCountOrGlyph ×1</span><span class="lg"><i style="background:#ff9f43"></i>Invoke_Invoke ×1</span><span class="lg"><i style="background:#ff9f43"></i>RecentlyAlpha ×1</span><span class="lg"><i style="background:#9aa7b5"></i>downloadState ×1</span><span class="lg"><i style="background:#ff7ad9"></i>moving ×1</span><span class="lg"><i style="background:#ffffff"></i>this:TILETEMPLATEDEFAULT ×1</span></div>
+  <div class="legend"><span class="lg" title="GroupHeader"><i style="background:#b69cff"></i>GroupHeader ×3</span><span class="lg" title="BadgeCountOrGlyph"><i style="background:#ffc857"></i>BadgeCountOrGlyph ×1</span><span class="lg" title="Invoke_Invoke"><i style="background:#ff9f43"></i>Invoke_Invoke ×1</span><span class="lg" title="RecentlyAlpha"><i style="background:#ff9f43"></i>RecentlyAlpha ×1</span><span class="lg" title="downloadState"><i style="background:#9aa7b5"></i>downloadState ×1</span><span class="lg" title="moving"><i style="background:#ff7ad9"></i>moving ×1</span><span class="lg" title="this:TILETEMPLATEDEFAULT"><i style="background:#ffffff"></i>this:TILETEMPLATEDEFAULT ×1</span></div>
 </header>
 <main>
   <section>
@@ -108,7 +111,7 @@ body.searching .node.hit > .head{box-shadow:inset 0 0 0 1px var(--accent)}
   <span>左色条 = 节点 type；<code>→ nX</code> 是单值引用（点它跳转）；<code>⇒</code> = 被引用对象（挂在引用者下面）</span>
   <span>uix-tree/1 · 近似对象树（VM 实跑，非编译器导出）</span>
 </footer>
-<script id="data" type="application/json">{"nodes":{"n1":{"t":"this:TILETEMPLATEDEFAULT","ti":null,"child":[["Content",["n3"]]],"link":[],"scalar":[]},"n2":{"t":"moving","ti":54,"child":[],"link":[],"scalar":[]},"n3":{"t":"GroupHeader","ti":51,"child":[["Children",["n4","n5"]]],"link":[],"scalar":[["Name","Root"]]},"n4":{"t":"GroupHeader","ti":51,"child":[],"link":[],"scalar":[["Name","HighContrastBorder"],["StretchingPolicy",1]]},"n5":{"t":"GroupHeader","ti":51,"child":[["Children",["n6","n7"]]],"link":[],"scalar":[["Name","BackgroundGraphic"],["HorizontalAlignment",1],["Layout","Dock"]]},"n6":{"t":"BadgeCountOrGlyph","ti":202,"child":[],"link":[],"scalar":[["Name","Badge"],["Alignment",[3,3]],["LayoutInput","Right"],["TileSize","?sym#3"],["IsWithinFolder","?sym#4"],["AutomationId","NotificationIndicator"]]},"n7":{"t":"downloadState","ti":189,"child":[["Children",["n8"]]],"link":[],"scalar":[["Name","ShortNameTextPanel"],["Alignment",[1,3]],["LayoutInput","Client"]]},"n8":{"t":"Invoke_Invoke","ti":191,"child":[],"link":[["Style","n9"]],"scalar":[["Name","ShortNameText"],["BoundsType",7]]},"n9":{"t":"RecentlyAlpha","ti":63,"child":[],"link":[],"scalar":[["FontFace","?static.FontFaceNormal"],["FontSize","?static.TileTemplateTileTitleFontSize"]]}},"roots":["n1","n2"],"attached":{"n9":{"p":"n8","prop":"Style"}},"unattached":[],"colors":{"this:TILETEMPLATEDEFAULT":"#ffffff","moving":"#ff7ad9","GroupHeader":"#b69cff","BadgeCountOrGlyph":"#ffc857","downloadState":"#9aa7b5","Invoke_Invoke":"#ff9f43","RecentlyAlpha":"#ff9f43"}}</script>
+<script id="data" type="application/json">{"nodes":{"n1":{"t":"this:TILETEMPLATEDEFAULT","ti":null,"child":[["Content",["n3"]]],"link":[],"scalar":[]},"n2":{"t":"moving","ti":54,"child":[],"link":[],"scalar":[]},"n3":{"t":"GroupHeader","ti":51,"child":[["Children",["n4","n5"]]],"link":[],"scalar":[["Name","Root"]]},"n4":{"t":"GroupHeader","ti":51,"child":[],"link":[],"scalar":[["Name","HighContrastBorder"],["StretchingPolicy",1]]},"n5":{"t":"GroupHeader","ti":51,"child":[["Children",["n6","n7"]]],"link":[],"scalar":[["Name","BackgroundGraphic"],["HorizontalAlignment",1],["Layout","Dock"]]},"n6":{"t":"BadgeCountOrGlyph","ti":202,"child":[],"link":[],"scalar":[["Name","Badge"],["Alignment",[3,3]],["LayoutInput","Right"],["TileSize","?sym#3"],["IsWithinFolder","?sym#4"],["AutomationId","NotificationIndicator"]]},"n7":{"t":"downloadState","ti":189,"child":[["Children",["n8"]]],"link":[],"scalar":[["Name","ShortNameTextPanel"],["Alignment",[1,3]],["LayoutInput","Client"]]},"n8":{"t":"Invoke_Invoke","ti":191,"child":[],"link":[["Style","n9"]],"scalar":[["Name","ShortNameText"],["BoundsType",7]]},"n9":{"t":"RecentlyAlpha","ti":63,"child":[],"link":[],"scalar":[["FontFace","?static.FontFaceNormal"],["FontSize","?static.TileTemplateTileTitleFontSize"]]}},"roots":["n1","n2"],"attached":{"n9":{"p":"n8","prop":"Style"}},"unattached":[],"colors":{"this:TILETEMPLATEDEFAULT":"#ffffff","moving":"#ff7ad9","GroupHeader":"#b69cff","BadgeCountOrGlyph":"#ffc857","downloadState":"#9aa7b5","Invoke_Invoke":"#ff9f43","RecentlyAlpha":"#ff9f43"},"keyProps":["Width","Height","Layout","LayoutInput","Alignment","Margins","Padding","MinimumSize","MaximumSize","Style","Orientation","Visible","AutomationId","Source","Value","Type","FontSize","FontFace","Time","Interpolation","Key","Stretch","Margin"]}</script>
 <script>
 (function(){
   var D = JSON.parse(document.getElementById('data').textContent);
@@ -153,8 +156,9 @@ body.searching .node.hit > .head{box-shadow:inset 0 0 0 1px var(--accent)}
     var scal = (n.scalar||[]).slice();
     scal.forEach(function(kv){ if (kv[0] === 'Name' && typeof kv[1] === 'string') name = kv[1]; });
     scal = scal.filter(function(kv){ return !(kv[0] === 'Name'); });
+    var KP = D.keyProps || [];
     scal.sort(function(a,b){
-      var ia = KEY_PROPS.indexOf(a[0]), ib = KEY_PROPS.indexOf(b[0]);
+      var ia = KP.indexOf(a[0]), ib = KP.indexOf(b[0]);
       return (ia<0?999:ia) - (ib<0?999:ib);
     });
     var MAXC = 8;
@@ -240,6 +244,9 @@ body.searching .node.hit > .head{box-shadow:inset 0 0 0 1px var(--accent)}
       nd.querySelector(':scope > .head .tw').textContent = c ? '▸' : '▾';
     });
   }
+  var lgb = document.getElementById('lgbtn');
+  if (lgb) lgb.onclick = function(){ var el = lgb.parentElement; el.classList.toggle('open');
+    lgb.style.display = el.classList.contains('open') ? 'none' : ''; };
   document.getElementById('exp').onclick = function(){ setAll(false); };
   document.getElementById('col').onclick = function(){ setAll(true); };
   document.getElementById('dep').onclick = function(){ collapseDepth(1); };
@@ -268,9 +275,9 @@ body.searching .node.hit > .head{box-shadow:inset 0 0 0 1px var(--accent)}
   box.addEventListener('input', function(){ search(box.value); });
   box.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ box.value=''; search(''); } });
 
-  // 初始：折到第 2 层以内（干净点）
+  // 初始：折到第 2 层以内（干净点）；#expand 全部展开（截图/分享用）
   collapseDepth(2);
-  if (rootIds.length && host.firstElementChild) host.firstElementChild.classList.add('sel');
+  if (location.hash === '#expand') setAll(false);
 })();
 </script>
 </body>

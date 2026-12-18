@@ -1357,3 +1357,67 @@ python3 uix_tree.py startmenu/uib_31.bin
   （TASKSWITCHER 93 roots / SIP 63 / PAGE 112 / LIST 211 …）→ 多段没连起来；
   看结构可以，不能当精确控件树。大块：ANIMATIONS 727 节点、STYLES__uixmobile 396、LIST 362、
   TASKSWITCHER 182、STYLES(startmenu) 180、PANORAMA 166、SIP 164。
+
+---
+
+## 五轮：class 边界 / export 入口偏移表 —— 死磕后的新线索（2026-12 补）
+
+### 0. 从写侧（Zune）看到的两个硬事实
+- `MarkupEncoder.EncodeClass`（UIX/Microsoft/Iris/Markup/MarkupEncoder.cs:52-105）：**每个 class 连续写**
+  `actions → listener refresh → methods → InitializeProperties(ReturnVoid) → InitializeContent(ReturnVoid) → InitializeLocalsInput…(ReturnVoid)`，
+  接着下一个 class。→ 一个 class 的代码块就是「一段连续以 ReturnVoid 收尾」的 run，**顺序 = exportTable 顺序**。
+- `MarkupTypeSchema.EncodeScriptOffsetAsId(off) => off | _typeDepth << 27`（MarkupTypeSchema.cs:377）；
+  `_typeDepth` = 叠层深度（根类 1，派生 = base.depth+1，行 111/116）。
+  这把「脚本 id」标到两处：`MethodExport.SetCodeOffset(...)`（MarkupEncoder.cs:746）、
+  `ListenerEncodeMode.ScriptId/RefreshId`。
+
+### 1. 于是去 WP10 文件里找 `off | depth<<27`：**有！**（量很大）
+- 把 `v>>27∈[1,15] && v&0x7ffffff < objLen` 的 u32 全扫一遍：
+  · uib_00: 130 个（0x310..0x3cb 为主），**用 `ff ff ff ff`(=-1) 分隔成 7 组**（组长 1,17,2,9,8,1,2）；
+    `0x310: 46 03 00 08 | ff ff ff ff | 94 02 00 08 | 92 04 00 08 | …`（= 838 | (1<<27)）
+  · uib_36: 两组大表（0x43a..0x580 与 0x82c..0x8f0），各 ~25–26 条，值 0..168
+  · uib_01: 6 个，全在 block C 尾巴：`0x295: 6c 00 00 08`(108)、`0x298: 08 00 00 08`(8)、
+    `0x2a4: 82 00 00 08`(130)、`0x2b4`、`0x2bc`（重复）。
+- **`-1` 分组的组数 ≠ class 数**（uib_00: 44 组 vs 22 class；uib_01: 3 vs 3；uib_36: 36 vs 1）
+  → 这些更像「evaluate/listener refresh 的 offset 数组」，不是 class 表。
+
+### 2. 但它们**不是**「对象区字节偏移」
+- uib_00 的 130 个 v，落在 uix_disasm 指令边界上的只有 **43/130 ≈ 28%**（= 随机命中率）；
+  · `v±1..±4` 都试：无系统偏差（34/47/27/30/43/38/32/41/44）；
+  · 全局平移 s=0..600 扫：最好 49/130（s=46）→ 不是同一坐标系；
+  · uib_01 的 108 / 130 也都不在边界上（边界是 …,102,109,112,115,122,125,128；108=109-1，130=len+1）。
+- 结论：`v` 可能是「编译器中间缓冲区里的 offset / script id」，或 WP 的深度位另有所指；
+  **这条还不能当 class 边界用**。
+
+### 3. 其它还试过、都不成立的（负结果，别再重复）
+- uib_01 的 chunk 起点 `[0,27,54,65,76]`（按 ReturnVoid/ReturnValue 切；真实有 **5 段**不是 3）与 `129`：
+  在 uib_01 里以 `u16/u32` 原始、`×2/×4`、`+1`、补数（129-v）、绝对地址（+722）、
+  `0x80000000|v`、`0x08000000|v`、`depth<<27|v`（同 depth）做序列搜索 → **0 命中**（连两个连续值的 pair 都没有）。
+- uib_36 的 28 段同理。
+- `typeRefs[i]` 的 `u16 tag`（uib_01 三条都 0x0102）与 `u32 val`（0x938f11b0 …）都不像 offset（val≈hash）。
+- 「typeDepth」也没有：若把 tag 当 typeDepth = 258 不合 Zune（u16 但 ≤ 少量层数）。
+
+### 4. 顺带发现的 per-export 块内部（uib_01 block C，0x1d4..0x2d2）
+```
+0x1d4  04 00 00 00            n=4
+0x1d8  4×(u16 idx, u16 origin=1)      (0,1)(1,1)(2,1)(3,1)
+0x1e8  18 00 00 00 (=24=6*4)  + 4×6B (u32 nameIdx, u16 0x0100) → Left,Top,Right,Bottom
+0x204  30 00 00 00 (=48)      ┐ 0x208: 04 00 00 00 (=4) + 4×11B
+0x238  04 00 00 00 + 4×u32    │   11B = name,01,15 00,k,01 00 ; k=0..3
+0x24c  04 00 (u16) + 4×15B    │   15B = 11B + 一个 u32 0（插在 01 后）
+0x28e  02 00 ... : 2×15B     ← 名字是 dd/de = **Width / Height**（block A 的符号！）
+       + 0x0800006c / 0x08000082（= 上面那些 script id）
+0x2b0  02 00 00 00 + 2×(id, 0x7fffffff)  → 像 [start, INT_MAX] 的区间表
+```
+- 即：block C 的尾巴引用了 **Width/Height**（block A 的符号名），并且每条带一个 `0x080000xx` 的 script id
+  （108、130）→ 很像「**计算属性/求值器**：Width↔108、Height↔130」；而 uib_01 里算 Width 的正是 c2(54..64)、
+  Height 是 c3(65..75) → **这两个 id 不对应它们的 pc**（见 §2）。
+- 注意 `15 00`(=21) 在 11B/15B 记录里反复出现，和 op32 host 一样，属「内建类型索引空间」（见四轮 §B）。
+
+### 5. 下一步建议
+- 去看 uixn 里读 export definition 的那个读函数（对应 Zune DepersistTypeExportDefinitions），
+  确认 WP 是否把 init*Offset 换成了 depth-tagged id；若确实是它，就能用 `v>>27` 当 class 深度、
+  用 `v&0x7ffffff` 当「某种 offset」。
+- 现成的 class 边界只能靠**符号块 + chunk 顺序**的启发式（uix_vm 现行）：
+  uib_01 判为 c0→blockA(Width/Height), c1→blockB(X/Y), c2..c4→blockC(Left/Top/Right/Bottom)，
+  与 typeRefs 顺序一致；Block C 尾巴出现 Width/Height 说明「跨 block 引用」仍可能，别当强断言。

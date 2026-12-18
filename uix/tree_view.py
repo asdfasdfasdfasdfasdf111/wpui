@@ -49,25 +49,49 @@ def node_pcs(doc):
         return {}
 
 
+_BLOB_INDEX = None
+
+
+def _blob_index():
+    """relpath -> 精简 blobj 记录（只留构造 pc/摘要），只扫一遍目录（--all 时 200 个树用）。"""
+    global _BLOB_INDEX
+    if _BLOB_INDEX is None:
+        _BLOB_INDEX = {}
+        if os.path.isdir(BLOBS):
+            for fn in sorted(os.listdir(BLOBS)):
+                if not fn.endswith(".json"):
+                    continue
+                try:
+                    with open(os.path.join(BLOBS, fn), "r", encoding="utf-8") as f:
+                        d = json.load(f)
+                except Exception:
+                    continue
+                rp = d.get("relpath")
+                if rp:
+                    _BLOB_INDEX[rp] = {
+                        "insns": d.get("insns"), "steps": d.get("steps"),
+                        "counts": d.get("counts"), "dll": d.get("dll"),
+                        "index": d.get("index"), "note": d.get("note"),
+                        "constructs": d.get("constructs") or [],
+                    }
+    return _BLOB_INDEX
+
+
 def find_blobj(doc):
-    """按 relpath == source 找 blobj/*.json。"""
-    if not os.path.isdir(BLOBS):
-        return None
-    try:
-        for fn in sorted(os.listdir(BLOBS)):
-            if not fn.endswith(".json"):
-                continue
-            p = os.path.join(BLOBS, fn)
-            try:
-                with open(p, "r", encoding="utf-8") as f:
-                    d = json.load(f)
-            except Exception:
-                continue
-            if d.get("relpath") == doc.get("source"):
-                return d
-    except Exception:
-        return None
-    return None
+    """按 relpath == source 找 blobj 记录。"""
+    return _blob_index().get(doc.get("source"))
+
+
+def dll_of_source(src):
+    """'sysui/blobs/ShellChrome/uib_93.bin' -> 'ShellChrome.dll'; 'startmenu/uib_10.bin' -> 'startmenu.dll'."""
+    parts = (src or "").split("/")
+    if "blobs" in parts:
+        i = parts.index("blobs")
+        if i + 1 < len(parts) and parts[i + 1]:
+            return parts[i + 1] + ".dll"
+    if parts and parts[0]:
+        return parts[0].replace(".dll", "") + ".dll"
+    return "?"
 
 
 def enrich(doc, use_pc=True, use_blobj=True):
@@ -108,6 +132,7 @@ def enrich(doc, use_pc=True, use_blobj=True):
         "nodes": nodes,
         "typePc": type_pc,
         "blob": blob,
+        "dll": (blob or {}).get("dll") or dll_of_source(doc.get("source")),
         "hasPc": bool(pc),
     }
     return data
@@ -463,47 +488,168 @@ def render_html(data):
 INDEX_CSS = """
 :root{--bg:#f5f5f8;--fg:#1c1c22;--muted:#6a6a78;--line:#d9d9e2;--accent:#2b6cb0;}
 body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
-header{padding:16px 22px;background:#fff;border-bottom:1px solid var(--line)}
+header{padding:14px 22px;background:#fff;border-bottom:1px solid var(--line)}
 h1{margin:0 0 4px;font-size:20px}
 .note{font-size:12.5px;color:#7a4b00;background:#fff6df;border:1px solid #f0dca6;border-radius:5px;padding:8px 10px;margin-top:8px;max-width:900px}
-main{padding:18px 22px;max-width:1100px}
+.tools{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 22px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools input{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:5px;min-width:260px;flex:1;max-width:420px}
+.tools select,.tools button{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:5px;background:#fff}
+.tools button{cursor:pointer}
+.tools button:hover{background:#eef3fb}
+#cnt{color:var(--muted);font-size:12.5px}
+main{padding:10px 22px 30px}
+.grp{margin:14px 0 22px}
+.gh{font-size:15px;font-weight:700;padding:4px 0;border-bottom:2px solid var(--accent);margin-bottom:2px}
+.gh .sub{font-weight:400;color:var(--muted);font-size:12px;margin-left:8px}
 table{border-collapse:collapse;width:100%;background:#fff}
-th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
-th{background:#f0f0f6;font-size:12px;color:var(--muted);font-weight:600}
-td.num{text-align:right;font-variant-numeric:tabular-nums}
-a{color:var(--accent)}
-code{background:#eeeef4;border-radius:3px;padding:0 3px;font-size:12px}
+th,td{padding:4px 9px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+th{background:#f0f0f6;font-size:12px;color:var(--muted);font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
+th:hover{color:var(--fg)}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.nm a{font-weight:700;text-decoration:none}
+td.nm a:hover{text-decoration:underline}
+td.src{color:var(--muted);font-size:11.5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+td.dll{color:var(--muted);font-size:12px}
+.k0{color:var(--accent)} .muted{color:var(--muted)}
 footer{padding:10px 22px;color:var(--muted);font-size:12px}
+"""
+
+INDEX_JS = r"""
+const T = window.__INDEX__;
+const $ = id => document.getElementById(id);
+let q = "", sortKey = "name", sortDir = 1, groupBy = "dll";
+const KEYS = ["name", "dll", "nodes", "roots", "classes", "insns", "steps", "source"];
+const BUCKET_ORDER = ["0 (空)", "1-9", "10-49", "50-99", "100-249", "250-499", "500+"];
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function cmp(a, b){
+  const k = sortKey;
+  if (k === "name" || k === "dll" || k === "source") {
+    return String(a[k] || "").localeCompare(String(b[k] || "")) * sortDir;
+  }
+  return ((a[k] || 0) - (b[k] || 0)) * sortDir;
+}
+function bucket(n){
+  if (!n) return "0 (空)";
+  if (n < 10) return "1-9";
+  if (n < 50) return "10-49";
+  if (n < 100) return "50-99";
+  if (n < 250) return "100-249";
+  if (n < 500) return "250-499";
+  return "500+";
+}
+function matches(r){
+  if (!q) return true;
+  return (r.name + " " + r.file + " " + r.dll + " " + r.source).toLowerCase().indexOf(q) >= 0;
+}
+function headHTML(){
+  const cols = [["name","名字"],["dll","dll"],["nodes","nodes"],["roots","roots"],["classes","classes"],
+                ["insns","insns"],["steps","steps"],["source","source"]];
+  return "<tr>" + cols.map(([k, t]) => {
+    const num = ["nodes","roots","classes","insns","steps"].indexOf(k) >= 0;
+    const ind = (k === sortKey) ? (sortDir > 0 ? " ▲" : " ▼") : "";
+    return `<th class="${num ? "num" : ""}" data-k="${k}">${t}${ind}</th>`;
+  }).join("") + "</tr>";
+}
+function rowHTML(r){
+  return "<tr>"
+    + `<td class="nm"><a href="${esc(r.file)}">${esc(r.name)}</a>`
+      + (r.file !== r.name + ".html" ? ` <span class="muted">(${esc(r.file.replace(/\.html$/, ""))})</span>` : "")
+      + "</td>"
+    + `<td class="dll">${esc(r.dll)}</td>`
+    + `<td class="num">${r.nodes}</td><td class="num">${r.roots}</td><td class="num">${r.classes}</td>`
+    + `<td class="num">${r.insns}</td><td class="num">${r.steps}</td>`
+    + `<td class="src">${esc(r.source)}</td></tr>`;
+}
+function render(){
+  const rows = T.filter(matches).slice().sort(cmp);
+  const sumN = rows.reduce((a, r) => a + r.nodes, 0);
+  $("cnt").textContent = `${rows.length} / ${T.length} 个树 · ${sumN.toLocaleString()} 个节点（当前筛选）`;
+  let h = "";
+  const hd = headHTML();
+  if (groupBy === "none") {
+    h += `<div class="grp"><div class="gh">全部<span class="sub">${rows.length} 个 · ${sumN} 节点</span></div>`
+       + `<table><thead>${hd}</thead><tbody>${rows.map(rowHTML).join("")}</tbody></table></div>`;
+  } else {
+    let groups = {};
+    for (const r of rows) { const k = (groupBy === "dll") ? r.dll : bucket(r.nodes); (groups[k] = groups[k] || []).push(r); }
+    let keys = Object.keys(groups);
+    if (groupBy === "size") keys.sort((a, b) => BUCKET_ORDER.indexOf(a) - BUCKET_ORDER.indexOf(b));
+    else keys.sort((a, b) => a.localeCompare(b));
+    for (const k of keys) {
+      const g = groups[k];
+      const sn = g.reduce((a, r) => a + r.nodes, 0);
+      h += `<div class="grp"><div class="gh">${esc(k)}<span class="sub">${g.length} 个 · ${sn} 节点</span></div>`
+         + `<table><thead>${hd}</thead><tbody>${g.map(rowHTML).join("")}</tbody></table></div>`;
+    }
+    if (!keys.length) h = `<div class="muted">没有匹配 “${esc(q)}” 的树</div>`;
+  }
+  $("list").innerHTML = h;
+}
+$("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+$("sort").addEventListener("change", e => { sortKey = e.target.value; render(); });
+$("dir").addEventListener("click", () => { sortDir = -sortDir; $("dir").textContent = sortDir > 0 ? "升序 ▲" : "降序 ▼"; render(); });
+$("grp").addEventListener("change", e => { groupBy = e.target.value; render(); });
+$("list").addEventListener("click", e => {
+  const th = e.target.closest("th[data-k]");
+  if (th) { const k = th.dataset.k; if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = (k === "nodes" || k === "roots" || k === "classes" || k === "insns" || k === "steps") ? -1 : 1; } $("sort").value = k; render(); }
+});
+render();
 """
 
 
 def render_index(datas):
-    rows = []
+    """全量可搜索/可排序导航（按 dll / 节点数桶 归组）。"""
+    items = []
     for d in datas:
         meta = d.get("meta") or {}
-        rows.append(
-            "<tr><td><a href=\"%s.html\"><b>%s</b></a></td><td><code>%s</code></td>"
-            "<td class=num>%d</td><td class=num>%d</td><td class=num>%d</td>"
-            "<td class=num>%s</td><td class=num>%s</td><td>%s</td></tr>" % (
-                esc_html(d["name"]), esc_html(d["name"]), esc_html(d.get("source") or ""),
-                len(d.get("nodes") or {}), len(d.get("roots") or []), len(d.get("classes") or []),
-                esc_html(meta.get("insns", "")), esc_html(meta.get("steps", "")),
-                esc_html((meta.get("note") or "")[:120])))
-    body = (
+        items.append({
+            "name": d.get("name") or "",
+            "file": d.get("file") or ((d.get("name") or "") + ".html"),
+            "dll": d.get("dll") or "?",
+            "source": d.get("source") or "",
+            "nodes": len(d.get("nodes") or {}),
+            "roots": len(d.get("roots") or []),
+            "classes": len(d.get("classes") or []),
+            "insns": meta.get("insns") or 0,
+            "steps": meta.get("steps") or 0,
+        })
+    by_dll = {}
+    for it in items:
+        by_dll.setdefault(it["dll"], 0)
+        by_dll[it["dll"]] += 1
+    total_nodes = sum(it["nodes"] for it in items)
+    data_js = json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    data_js = data_js.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    dll_txt = " · ".join("%s %d" % (k, v) for k, v in sorted(by_dll.items()))
+    html_s = (
         "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
         "<title>UIX 对象树可视化 — 索引</title>\n<style>%s</style>\n</head>\n<body>\n"
-        "<header><h1>UIX 对象树可视化 — 索引</h1>"
-        "<div>由 <code>tree_view.py</code> 生成：把 <code>trees/*.json</code>（uix-tree/1）变成单文件 HTML，数据内联，file:// 直接开。</div>"
+        "<header><h1>UIX 对象树可视化 — 全量索引（%d 个树）</h1>"
+        "<div>由 <code>tree_view.py</code> 生成：把 <code>trees/*.json</code>（uix-tree/1）变成单文件 HTML，数据内联，file:// 直接开。"
+        "共 <b>%d</b> 个树 · <b>%s</b> 个节点 · %s</div>"
         "<div class=\"note\">⚠ <b>这是逆向来的对象树（近似）</b>，不是运行时真对象树："
         "由 uix_tree.py 在 uix_vm 之上「执行」UIX 对象区字节码（块级覆盖扫描，无 export 入口表）；"
         "分支条件多为 UNK、没有真类型系统、同 blob 的多个 class 共用一个 <code>this</code>。</div></header>\n"
-        "<main><table><thead><tr><th>树</th><th>source</th><th>nodes</th><th>roots</th><th>classes</th>"
-        "<th>insns</th><th>steps</th><th>meta.note</th></tr></thead><tbody>%s</tbody></table>"
-        "<p>每页：左侧可折叠树（节点显示 type）· 右侧 props / Children / 被引用 / pc · 顶部有搜索框（type / 属性名 / 值 / 节点 id）。</p>"
-        "</main><footer>uix/tree_view/index.html</footer></body></html>\n"
-    ) % (INDEX_CSS, "\n".join(rows))
-    return body
+        "<div class=\"tools\">"
+        "<input id=\"q\" type=\"search\" placeholder=\"搜索 名字 / dll / source\">"
+        "<select id=\"sort\">"
+        "<option value=\"name\">按名字</option><option value=\"nodes\">按 nodes</option>"
+        "<option value=\"roots\">按 roots</option><option value=\"classes\">按 classes</option>"
+        "<option value=\"insns\">按 insns</option><option value=\"steps\">按 steps</option>"
+        "<option value=\"dll\">按 dll</option></select>"
+        "<button id=\"dir\">升序 ▲</button>"
+        "<select id=\"grp\"><option value=\"dll\">按 dll 归组</option>"
+        "<option value=\"size\">按节点数桶归组</option><option value=\"none\">不分组</option></select>"
+        "<span id=\"cnt\"></span></div>\n"
+        "<main><div id=\"list\"></div></main>\n"
+        "<footer>uix/tree_view/index.html · 表头可点排序 · 每页：左树 + 右详情（props / Children / 被引用 / pc）+ 顶部搜索</footer>\n"
+        "<script>window.__INDEX__ = " + data_js + ";</script>\n"
+        "<script>" + INDEX_JS + "</script>\n"
+        "</body></html>\n"
+    ) % (INDEX_CSS, len(items), len(items), total_nodes, dll_txt)
+    return html_s
 
 
 # --------------------------------------------------------------------------- #
@@ -537,6 +683,7 @@ def main(argv):
         doc = load_tree(p)
         data = enrich(doc, use_pc=use_pc, use_blobj=use_blobj)
         out = os.path.join(OUTDIR, os.path.splitext(os.path.basename(p))[0] + ".html")
+        data["file"] = os.path.basename(out)
         html_s = render_html(data)
         with open(out, "w", encoding="utf-8") as f:
             f.write(html_s)

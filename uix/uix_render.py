@@ -200,6 +200,9 @@ h1 .nm{color:var(--accent);margin-left:6px}
 .legend{display:flex;gap:5px 10px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;color:var(--dim)}
 .legend .lg{display:inline-flex;align-items:center;gap:4px}
 .legend i{width:9px;height:9px;display:inline-block}
+.legend .more{display:none}
+.legend.open .more{display:inline-flex}
+.legend .lgbtn{font:inherit;font-size:10.5px;color:var(--dim);background:none;border:1px dashed #33383e;cursor:pointer;padding:0 5px}
 main{padding:14px 16px 30px;max-width:1500px}
 section{margin-bottom:22px}
 h2{font-size:11.5px;font-weight:600;color:var(--dim);letter-spacing:.09em;text-transform:uppercase;
@@ -236,7 +239,7 @@ h2 .c{color:#5b636b}
 .chip.more{color:var(--dim);background:transparent;border-style:dashed}
 .props.collapsed > .chip.extra{display:none}
 
-.kids{margin-left:11px;padding-left:9px;border-left:1px solid color-mix(in srgb,var(--c,#888) 34%,#181b1f)}
+.kids{margin-left:12px;padding-left:10px;border-left:2px solid color-mix(in srgb,var(--c,#888) 42%,#15181c)}
 .collapsed > .kids{display:none}
 .via{font-size:10px;color:#6c757e;letter-spacing:.04em;margin:5px 0 2px;text-transform:uppercase}
 .via.soft{color:#7a6a9a}
@@ -299,8 +302,9 @@ JS = r"""
     var scal = (n.scalar||[]).slice();
     scal.forEach(function(kv){ if (kv[0] === 'Name' && typeof kv[1] === 'string') name = kv[1]; });
     scal = scal.filter(function(kv){ return !(kv[0] === 'Name'); });
+    var KP = D.keyProps || [];
     scal.sort(function(a,b){
-      var ia = KEY_PROPS.indexOf(a[0]), ib = KEY_PROPS.indexOf(b[0]);
+      var ia = KP.indexOf(a[0]), ib = KP.indexOf(b[0]);
       return (ia<0?999:ia) - (ib<0?999:ib);
     });
     var MAXC = 8;
@@ -386,6 +390,9 @@ JS = r"""
       nd.querySelector(':scope > .head .tw').textContent = c ? '▸' : '▾';
     });
   }
+  var lgb = document.getElementById('lgbtn');
+  if (lgb) lgb.onclick = function(){ var el = lgb.parentElement; el.classList.toggle('open');
+    lgb.style.display = el.classList.contains('open') ? 'none' : ''; };
   document.getElementById('exp').onclick = function(){ setAll(false); };
   document.getElementById('col').onclick = function(){ setAll(true); };
   document.getElementById('dep').onclick = function(){ collapseDepth(1); };
@@ -414,9 +421,9 @@ JS = r"""
   box.addEventListener('input', function(){ search(box.value); });
   box.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ box.value=''; search(''); } });
 
-  // 初始：折到第 2 层以内（干净点）
+  // 初始：折到第 2 层以内（干净点）；#expand 全部展开（截图/分享用）
   collapseDepth(2);
-  if (rootIds.length && host.firstElementChild) host.firstElementChild.classList.add('sel');
+  if (location.hash === '#expand') setAll(false);
 })();
 """
 
@@ -433,14 +440,21 @@ def render_html(doc, model):
     counts = model["counts"]
     colors = model["colors"]
 
-    legend = "".join(
-        '<span class="lg"><i style="background:%s"></i>%s ×%d</span>' % (colors[t], esc_html(t), c)
-        for t, c in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
+    items = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    LEGEND_CAP = 12
+    legend_parts = []
+    for i, (t, c) in enumerate(items):
+        cls = "lg" if i < LEGEND_CAP else "lg more"
+        legend_parts.append('<span class="%s" title="%s"><i style="background:%s"></i>%s ×%d</span>'
+                            % (cls, esc_html(t), colors[t], esc_html(t), c))
+    legend = "".join(legend_parts)
+    if len(items) > LEGEND_CAP:
+        legend += '<button class="lgbtn" id="lgbtn">＋%d 类型</button>' % (len(items) - LEGEND_CAP)
     classes_s = " · ".join(esc_html(c) for c in classes) if classes else "-"
 
     data = json.dumps({
         "nodes": model["nodes"], "roots": model["roots"], "attached": model["attached"],
-        "unattached": model["unattached"], "colors": colors,
+        "unattached": model["unattached"], "colors": colors, "keyProps": KEY_PROPS,
     }, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     stats = []

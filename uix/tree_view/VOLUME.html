@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UIX 对象树 · VOLUME</title>
+<style>
+:root{--bg:#f5f5f8;--fg:#1c1c22;--muted:#6a6a78;--line:#d9d9e2;--accent:#2b6cb0;--sel:#dcecff;--hover:#eef3fb;}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+     color:var(--fg);background:var(--bg);display:flex;flex-direction:column}
+header{padding:8px 14px;border-bottom:1px solid var(--line);background:#fff}
+h1{font-size:16px;margin:0 0 2px}
+h1 .nm{color:var(--accent)}
+.stats{font-size:12px;color:var(--muted)}
+.stats b{color:var(--fg)}
+.warn{margin-top:4px;font-size:11.5px;color:#7a4b00;background:#fff6df;border:1px solid #f0dca6;
+      border-radius:4px;padding:4px 6px;white-space:normal}
+main{flex:1;display:flex;min-height:0}
+aside{width:46%;min-width:320px;max-width:60%;border-right:1px solid var(--line);display:flex;flex-direction:column;background:#fff}
+.tools{padding:6px 8px;border-bottom:1px solid var(--line);display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.tools input{flex:1;min-width:120px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:4px}
+.tools button{font:inherit;padding:3px 7px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer}
+.tools button:hover{background:var(--hover)}
+#find{font-size:11.5px;color:var(--muted);padding:3px 8px;border-bottom:1px solid var(--line);display:none}
+#find .hit{padding:1px 4px;cursor:pointer;color:var(--fg)}
+#find .hit:hover{background:var(--hover)}
+#tree{overflow:auto;flex:1;padding:4px 0 20px}
+.n{white-space:nowrap}
+.row{display:flex;gap:4px;align-items:baseline;padding:0 6px 0 4px;cursor:pointer;border-radius:3px}
+.row:hover{background:var(--hover)}
+.row.sel{background:var(--sel)}
+.tw{display:inline-block;width:11px;text-align:center;color:var(--muted);flex:none}
+.nid{color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+.nty{font-weight:600}
+.nc{color:var(--muted);font-size:11px}
+.kids{margin-left:14px;border-left:1px dotted #c9c9d4;padding-left:2px}
+section#detail{flex:1;overflow:auto;padding:10px 16px 40px}
+h2{font-size:15px;margin:0 0 2px}
+h2 .t{color:var(--accent)}
+.sub{color:var(--muted);font-size:12px;margin-bottom:6px}
+.crumb{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.crumb a{color:var(--accent);cursor:pointer}
+h3{font-size:12.5px;margin:14px 0 4px;border-bottom:1px solid var(--line);padding-bottom:2px}
+table.props{border-collapse:collapse;width:100%;table-layout:fixed}
+table.props td{padding:2px 6px;border-bottom:1px solid #ececf3;vertical-align:top;word-break:break-word}
+table.props td.k{width:26%;font-weight:600}
+table.props tr:hover{background:var(--hover)}
+a.ref{color:var(--accent);cursor:pointer;text-decoration:underline dotted;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+.muted{color:var(--muted)}
+.blank{color:var(--muted);padding:20px}
+code{background:#f0f0f5;padding:0 3px;border-radius:3px}
+.tag{display:inline-block;background:#eef3fb;border:1px solid #cfe0f5;border-radius:3px;padding:0 4px;font-size:11px}
+footer{font-size:11px;color:var(--muted);padding:4px 14px;border-top:1px solid var(--line);background:#fff}
+</style>
+</head>
+<body>
+<header><h1>UIX 对象树 — <span class="nm">VOLUME</span></h1><div class="stats">nodes <b>109</b> · roots <b>42</b> · classes <b>15</b> · source <code>sysui/blobs/ShellChrome/uib_92.bin</code> · insns 2564; steps 2086; warnCount 0 · blob ShellChrome.dll#92</div><div class="warn">⚠ <b>这是逆向来的对象树（近似）</b>：由 <code>uix_tree.py</code> 在 <code>uix_vm</code> 之上「执行」UIX 对象区字节码得到，不是运行时真对象树。没有 export 入口偏移表 → 按控制流块扫描；分支条件多为 UNK；没有真类型系统（静态属性/方法返回值为 <code>?</code>）；同一 blob 的多个 class 共用一个 <code>this</code>。节点 id 的编号只是创建顺序 <code>n1..nN</code>。</div></header>
+<main><aside><div class="tools"><input id="q" type="search" placeholder="搜索 type / 属性名 / 值 / 节点 id"><button id="exp" title="展开全部">展开</button><button id="col" title="折叠全部">折叠</button><button id="rootsonly" title="只展开 roots">roots</button></div><div id="find"></div><div id="tree"></div></aside><section id="detail"></section></main><footer>uix_tree.py (uix-tree/1) → tree_view.py · 左：树（点 ▸ 展开，点名字看详情）· 右：props / Children / pc · 树里的“子节点”= props 里值恰好是节点 id 的项（Children/Content/Source/… 都算）。</footer><script>window.__TREE__ = {"schema":"uix-tree-view/1","name":"VOLUME","source":"sysui/blobs/ShellChrome/uib_92.bin","meta":{"insns":2564,"steps":2086,"nodes":109,"roots":42,"warnCount":0,"note":"approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"},"classes":["StaticResources","VolumeComponentInfo","VolumeControl","Volume","VolumeSliderUI","VolumeLevelWrapper","AccessibleVolumeLevelWrapper","VolumeLevel","AccessibleVolumeLevel","RingerToggle","Styles","UVCSliderStyle","TransparentButtonStyle","VibrateLabelStyle","VolumeUIDelgateCommand"],"roots":["n1","n3","n4","n5","n9","n10","n11","n12","n13","n19","n40","n41","n42","n44","n45","n46","n47","n48","n49","n50","n51","n52","n54","n57","n58","n59","n68","n69","n71","n77","n81","n82","n83","n84","n85","n90","n95","n99","n106","n107","n108","n109"],"rootInfo":[{"id":"n1","type":"this:VOLUME","name":null,"subtree":47},{"id":"n3","type":"Handlebar","name":null,"subtree":1},{"id":"n4","type":"NocenterPanel","name":null,"subtree":1},{"id":"n5","type":"Handlebar","name":null,"subtree":1},{"id":"n9","type":"InMiniMode","name":null,"subtree":1},{"id":"n10","type":"ScaleAnimation","name":null,"subtree":1},{"id":"n11","type":"navBarHeight","name":null,"subtree":1},{"id":"n12","type":"ApplicationBarUIAProxy","name":null,"subtree":1},{"id":"n13","type":"RawMoveAnimation","name":null,"subtree":1},{"id":"n19","type":"navBarHeight","name":null,"subtree":1},{"id":"n40","type":"navBarHeight","name":null,"subtree":1},{"id":"n41","type":"navBarHeight","name":null,"subtree":1},{"id":"n42","type":"navBarHeight","name":null,"subtree":1},{"id":"n44","type":"navBarHeight","name":null,"subtree":1},{"id":"n45","type":"navBarHeight","name":null,"subtree":1},{"id":"n46","type":"navBarHeight","name":null,"subtree":1},{"id":"n47","type":"navBarHeight","name":null,"subtree":2},{"id":"n48","type":"navBarHeight","name":null,"subtree":1},{"id":"n49","type":"navBarHeight","name":null,"subtree":3},{"id":"n50","type":"navBarHeight","name":null,"subtree":1},{"id":"n51","type":"navBarHeight","name":null,"subtree":1},{"id":"n52","type":"Styles","name":null,"subtree":1},{"id":"n54","type":"RawMoveAnimation","name":null,"subtree":1},{"id":"n57","type":"navBarHeight","name":null,"subtree":1},{"id":"n58","type":"NocenterPanel","name":null,"subtree":1},{"id":"n59","type":"navBarHeight","name":null,"subtree":1},{"id":"n68","type":"Styles","name":null,"subtree":1},{"id":"n69","type":"navBarHeight","name":null,"subtree":1},{"id":"n71","type":"navBarHeight","name":null,"subtree":1},{"id":"n77","type":"RawMoveAnimation","name":null,"subtree":2},{"id":"n81","type":"Styles","name":null,"subtree":1},{"id":"n82","type":"UVCSliderStyle","name":null,"subtree":1},{"id":"n83","type":"TransparentButtonStyle","name":null,"subtree":1},{"id":"n84","type":"VibrateLabelStyle","name":null,"subtree":1},{"id":"n85","type":"ExitMenu","name":"VolumeShow","subtree":5},{"id":"n90","type":"ExitMenu","name":"VolumeHide","subtree":5},{"id":"n95","type":"ExitMenu","name":"VolumeElementShow","subtree":4},{"id":"n99","type":"ExitMenu","name":"ToggleShow","subtree":7},{"id":"n106","type":"totalSystemTrayHeight","name":null,"subtree":1},{"id":"n107","type":"totalSystemTrayHeight","name":null,"subtree":1},{"id":"n108","type":"totalSystemTrayHeight","name":null,"subtree":1},{"id":"n109","type":"HandlebarMaximizedBottomEdge","name":null,"subtree":1}],"nodes":{"n1":{"type":"this:VOLUME","typeIndex":null,"props":{"Content":["n6","n20","n60","n72","n73","n78"],"Input":["n53","n70"]},"pc":null},"n2":{"type":"Handlebar","typeIndex":11,"props":{"VolumeVisible":"?get"},"pc":19},"n3":{"type":"Handlebar","typeIndex":11,"props":{},"pc":47},"n4":{"type":"NocenterPanel","typeIndex":6,"props":{},"pc":1240},"n5":{"type":"Handlebar","typeIndex":11,"props":{},"pc":1536},"n6":{"type":"private_UpdateNocenterPanelMaximumHeight","typeIndex":167,"props":{"Name":"Root","Children":["n7"]},"pc":2248},"n7":{"type":"private_UpdateNocenterPanelMaximumHeight","typeIndex":167,"props":{"Children":["n8"]},"pc":2260},"n8":{"type":"Volume","typeIndex":885,"props":{"Name":"ContentArea","Model":"?MathAdd","AutomationId":"Volume","FrameState":"n2","Alignment":[4,1],"Hide":"?sym#11"},"pc":2263},"n9":{"type":"InMiniMode","typeIndex":233,"props":{"Interval":2500,"AutoRepeat":false},"pc":2388},"n10":{"type":"ScaleAnimation","typeIndex":265,"props":{},"pc":2406},"n11":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":2412},"n12":{"type":"ApplicationBarUIAProxy","typeIndex":9,"props":{},"pc":4035},"n13":{"type":"RawMoveAnimation","typeIndex":55,"props":{"Source":"glyphs://Segoe MDL2 Assets,16px!E70E","TintColor":"?static.BaseHighColor"},"pc":4876},"n14":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":4919},"n15":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":4932},"n16":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":4945},"n17":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":4958},"n18":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":4971},"n19":{"type":"navBarHeight","typeIndex":19,"props":{"Foreground":"?get","Content":true},"pc":4984},"n20":{"type":"private_UpdateNocenterPanelMaximumHeight","typeIndex":167,"props":{"Name":"VolumeControl","Layout":"VerticalFlow","Margins":[0.0,-16.0,0.0,0.0],"Padding":"n21","Animations":["?get","?get","n22"],"Children":["n25","n32","n33","n38"]},"pc":5004},"n21":{"type":"Handlebar","typeIndex":11,"props":{},"pc":5040},"n22":{"type":"AnimDuration","typeIndex":15,"props":{"Type":4,"Keyframes":["n23","n24"]},"pc":5067},"n23":{"type":"AccessibleApplicationBar","typeIndex":159,"props":{"Time":0.0,"RelativeTo":1,"Interpolation":[3,100.0]},"pc":5076},"n24":{"type":"AccessibleApplicationBar","typeIndex":159,"props":{"Time":0.30000001192092896,"RelativeTo":3},"pc":5100},"n25":{"type":"private_UpdateNocenterPanelMaximumHeight","typeIndex":167,"props":{"Layout":"VerticalFlow","Name":"SliderPanel","Children":["n26","n27","n31"]},"pc":5121},"n26":{"type":"VolumeSliderUI","typeIndex":889,"props":{"Name":"RingerSliderUI","AutomationId":"RingerSliderUI","ImageSource":"glyphs://Segoe MDL2 Assets,24px!EA8F","Model":"?MathAdd","SetVolume":"?sym#20","VolumeMaxAmount":"?get","VolumeLabel":"?call.Assets_DefaultMenuItemStylerPadding","ImageClicked":"?sym#14","ChevronClicked":"?sym#13"},"pc":5139},"n27":{"type":"VolumeSliderUI","typeIndex":889,"props":{"Name":"MediaSliderUI","AutomationId":"MediaSliderUI","ImageSource":"glyphs://Segoe MDL2 Assets,24px!E995","Model":"?MathAdd","SetVolume":"?sym#19","VolumeMaxAmount":"?get","VolumeLabel":"?call.Assets_DefaultMenuItemStylerPadding","ImageClicked":"?sym#16","ChevronClicked":"?sym#13","Animations":["n28"]},"pc":5212},"n28":{"type":"AnimDuration","typeIndex":15,"props":{"Type":3,"Keyframes":["n29","n30"]},"pc":5279},"n29":{"type":"SipOverlayInfo","typeIndex":153,"props":{"Time":0.0,"RelativeTo":1,"Interpolation":[3,100.0]},"pc":5288},"n30":{"type":"SipOverlayInfo","typeIndex":153,"props":{"Time":0.30000001192092896,"RelativeTo":3},"pc":5312},"n31":{"type":"VolumeSliderUI","typeIndex":889,"props":{"Name":"InCallSliderUI","AutomationId":"InCallSliderUI","ImageSource":"glyphs://Segoe MDL2 Assets,24px!E717","Model":"?MathAdd","SetVolume":"?sym#21","VolumeMaxAmount":"?get","MinSliderVolume":1.0,"VolumeLabel":"?call.Assets_DefaultMenuItemStylerPadding","ChevronClicked":"?sym#13","Visible":false},"pc":5339},"n32":{"type":"MediaControls","typeIndex":890,"props":{"Name":"MediaControls","Alignment":[2,1],"HeadsetTapped":"n15","HeadsetDoubleTapped":"n16","HeadsetTripleTapped":"n17","GoToTrackInvoked":"n18","Visible":false},"pc":5421},"n33":{"type":"private_UpdateNocenterPanelMaximumHeight","typeIndex":167,"props":{"Name":"ToggleSettingsPanel","Layout":"Dock","Children":["n34","n35"],"Animations":["?get"]},"pc":5475},"n34":{"type":"RingerToggle","typeIndex":891,"props":{"Name":"VibrateToggle","AutomationId":"VibrateToggle","HitTestMargins":"?static.AlignedLeftHitTestMargins","ImageSource":"glyphs://Segoe MDL2 Assets,16px!E877","OnClicked":"?sym#18","Caption":"?call.Assets_DefaultMenuItemStylerPadding","LayoutInput":"Left","ChildAlignment":[1,2]},"pc":5493},"n35":{"type":"private_UpdateNocenterPanelMaximumHeight","typeIndex":167,"props":{"Name":"RingerToggleChevronPanel","Layout":"VerticalFlow","LayoutInput":"Right","Children":["n36","n37"]},"pc":5557},"n36":{"type":"RingerToggle","typeIndex":891,"props":{"Name":"RingerToggle","AutomationId":"RingerToggle","ImageSource":"glyphs://Segoe MDL2 Assets,16px!EA8F","OnClicked":"?static.Angle90","Caption":"?call.Assets_DefaultMenuItemStylerPadding","ChildAlignment":[3,2],"HitTestMargins":"?static.AlignedRightHitTestMargins"},"pc":5581},"n37":{"type":"NoKeyFocusImageButton","typeIndex":892,"props":{"Name":"ChevronUp","AutomationId":"ChevronUp","ChildAlignment":[3,2],"HitTestMargins":"?static.AlignedRightHitTestMargins","Image":"glyphs://Segoe MDL2 Assets,16px!E70E","Alignment":[3,3],"Clicked":"?sym#14","Style":"?get","MinimumSize":"?static.ImageButtonSize","MaximumSize":"?static.ImageButtonSize"},"pc":5639},"n38":{"type":"private_UpdateNocenterPanelMaximumHeight","typeIndex":167,"props":{"Name":"HighContrastStroke","Alignment":[4,3],"Background":"?static.BaseHighColor","Margins":"n39","MinimumSize":[0.0,1.0]},"pc":5729},"n39":{"type":"Handlebar","typeIndex":11,"props":{},"pc":5773},"n40":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":5795},"n41":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":5801},"n42":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":5807},"n43":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":5813},"n44":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":5819},"n45":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":5825},"n46":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":5831},"n47":{"type":"navBarHeight","typeIndex":19,"props":{"Visible":"?LogicalAnd","Image":"n56"},"pc":5837},"n48":{"type":"navBarHeight","typeIndex":19,"props":{"Content":"?call.SystemTray_IconRepeaterSpacingExtended","Style":"?static.ThresholdBody","Foreground":"?get"},"pc":5843},"n49":{"type":"navBarHeight","typeIndex":19,"props":{"Image":"n55"},"pc":5849},"n50":{"type":"navBarHeight","typeIndex":19,"props":{"Value":"?call.MediumHigh"},"pc":5855},"n51":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":5861},"n52":{"type":"Styles","typeIndex":887,"props":{},"pc":5867},"n53":{"type":"actionCenterUIType","typeIndex":236,"props":{"Name":"Dragger","Handle":false,"HandlerStage":6,"BeginDragPolicy":0},"pc":5873},"n54":{"type":"RawMoveAnimation","typeIndex":55,"props":{},"pc":5936},"n55":{"type":"RawMoveAnimation","typeIndex":55,"props":{"Source":"n14","TintColor":"?static.BaseHighColor"},"pc":6377},"n56":{"type":"RawMoveAnimation","typeIndex":55,"props":{"Source":"glyphs://Segoe MDL2 Assets,16px!E70D","TintColor":"?static.BaseHighColor"},"pc":6398},"n57":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":6717},"n58":{"type":"NocenterPanel","typeIndex":6,"props":{"ClickType":9},"pc":6730},"n59":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":6756},"n60":{"type":"private_UpdateNocenterPanelMaximumHeight","typeIndex":167,"props":{"Name":"SliderVolumePanel","Layout":"VerticalFlow","Children":["n61","n64"],"Animations":["?prop#2696"]},"pc":6763},"n61":{"type":"private_UpdateNocenterPanelMaximumHeight","typeIndex":167,"props":{"Layout":"Dock","Children":["n62","n63"]},"pc":6781},"n62":{"type":"NoKeyFocusImageButton","typeIndex":892,"props":{"Name":"ChevronDown","AutomationId":"ChevronDown","ChildAlignment":[3,2],"HitTestMargins":"?static.AlignedRightHitTestMargins","LayoutInput":"Right","Image":"glyphs://Segoe MDL2 Assets,16px!E70E","Margins":[0.0,0.0,0.0,-16.0],"Alignment":[3,1],"Style":"?prop#2670","Visible":false,"MinimumSize":"?static.ImageButtonSize","MaximumSize":"?static.ImageButtonSize"},"pc":6790},"n63":{"type":"Label","typeIndex":218,"props":{"Name":"VolumeTypeLabel","LayoutInput":"Client","Margins":[0.0,13.0,0.0,4.0],"AutomationId":"VolumeTypeLabel"},"pc":6877},"n64":{"type":"private_UpdateNocenterPanelMaximumHeight","typeIndex":167,"props":{"Name":"SliderPanel","Layout":"Dock","Children":["n65","n66","n67"],"Animations":["?prop#2696"]},"pc":6916},"n65":{"type":"NoKeyFocusImageButton","typeIndex":892,"props":{"Name":"SliderImageButton","AutomationId":"SliderImageButton","Image":"glyphs://Segoe MDL2 Assets,24px!E717","Clicked":"n43","Style":"?prop#2670","LayoutInput":"Left","HitTestMargins":"?static.AlignedLeftHitTestMargins","MinimumSize":"?static.ImageButtonSize","MaximumSize":"?static.ImageButtonSize"},"pc":6934},"n66":{"type":"NoKeyFocusSlider","typeIndex":893,"props":{"Name":"VolumeSlider","Style":"?prop#2695","LayoutInput":"Client","Margins":[24.0,0.0,24.0,12.0],"AutomationId":"VolumeSlider"},"pc":7003},"n67":{"type":"VolumeLevelWrapper","typeIndex":789,"props":{"Name":"VolumeLevelWrapper","LayoutInput":"Right"},"pc":7048},"n68":{"type":"Styles","typeIndex":887,"props":{},"pc":7097},"n69":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":7103},"n70":{"type":"CommandScrollQuactionIntoView","typeIndex":165,"props":{"Name":"Clicker","ClickType":9,"Handle":false},"pc":7122},"n71":{"type":"navBarHeight","typeIndex":19,"props":{},"pc":7164},"n72":{"type":"VolumeLevel","typeIndex":787,"props":{"Name":"CurrentVolumeSize"},"pc":7182},"n73":{"type":"private_UpdateNocenterPanelMaximumHeight","typeIndex":167,"props":{"ChildAlignment":[3,2],"MinimumSize":"?static.CurrentVolumeSize","MaximumSize":"?static.CurrentVolumeSize","Children":["n74","n75"]},"pc":7398},"n74":{"type":"Label","typeIndex":218,"props":{"Name":"CurrentVolumeSize","Alignment":[3,2],"AutomationId":"LeftVolume","AccessibleVisibility":2},"pc":7419},"n75":{"type":"Label","typeIndex":218,"props":{"Name":"AlignedLeftHitTestMargins","AutomationId":"RightVolume","AccessibleVisibility":2,"Visible":false},"pc":7455},"n76":{"type":"ApplicationBarSmallLabelStyle","typeIndex":29,"props":{},"pc":7694},"n77":{"type":"RawMoveAnimation","typeIndex":55,"props":{"Source":"n76","TintColor":"?get"},"pc":7788},"n78":{"type":"private_UpdateNocenterPanelMaximumHeight","typeIndex":167,"props":{"Name":"Background","Layout":"HorizontalFlow","Children":["n79","n80"]},"pc":7910},"n79":{"type":"AlphaAnimation","typeIndex":215,"props":{"Name":"Graphic","Content":"glyphs://Segoe MDL2 Assets,16px!E877","Margins":[0.0,0.0,6.0,0.0],"StretchingPolicy":2},"pc":7928},"n80":{"type":"Label","typeIndex":218,"props":{"Name":"ToggleLabel","AutomationId":"ToggleLabel","WordWrap":true,"MaximumLines":2,"Alignment":[1,2],"Style":"?static.VibrateLabelStyle"},"pc":7961},"n81":{"type":"Styles","typeIndex":887,"props":{},"pc":8013},"n82":{"type":"UVCSliderStyle","typeIndex":791,"props":{},"pc":8057},"n83":{"type":"TransparentButtonStyle","typeIndex":792,"props":{},"pc":8073},"n84":{"type":"VibrateLabelStyle","typeIndex":793,"props":{},"pc":8089},"n85":{"type":"ExitMenu","typeIndex":24,"props":{"Name":"VolumeShow","Attribute":1,"Magnitude":1.0,"Source":"n86"},"pc":8105},"n86":{"type":"AnimDuration","typeIndex":15,"props":{"Type":1,"Keyframes":["n87","n88","n89"]},"pc":8126},"n87":{"type":"SipHost","typeIndex":158,"props":{"Time":0.0,"Value":-1.0,"Interpolation":[3,150.0]},"pc":8135},"n88":{"type":"SipHost","typeIndex":158,"props":{"Time":0.15000000596046448,"Value":0.10999999940395355,"Interpolation":[3,10.0]},"pc":8159},"n89":{"type":"SipHost","typeIndex":158,"props":{"Time":0.25,"Value":0.0},"pc":8183},"n90":{"type":"ExitMenu","typeIndex":24,"props":{"Name":"VolumeHide","Attribute":1,"Magnitude":1.0,"Source":"n91"},"pc":8214},"n91":{"type":"AnimDuration","typeIndex":15,"props":{"Type":2,"Keyframes":["n92","n93","n94"]},"pc":8235},"n92":{"type":"SipHost","typeIndex":158,"props":{"Time":0.0,"Value":0.0},"pc":8244},"n93":{"type":"SipHost","typeIndex":158,"props":{"Time":0.10000000149011612,"Value":0.0,"Interpolation":[2,10.0]},"pc":8262},"n94":{"type":"SipHost","typeIndex":158,"props":{"Time":0.30000001192092896,"Value":-1.0},"pc":8286},"n95":{"type":"ExitMenu","typeIndex":24,"props":{"Name":"VolumeElementShow","Attribute":1,"Magnitude":1.0,"Source":"n96"},"pc":8317},"n96":{"type":"AnimDuration","typeIndex":15,"props":{"Type":1,"Keyframes":["n97","n98"]},"pc":8338},"n97":{"type":"SipHost","typeIndex":158,"props":{"Time":0.0,"Value":-1.0,"Interpolation":[3,100.0]},"pc":8347},"n98":{"type":"SipHost","typeIndex":158,"props":{"Time":0.30000001192092896,"Value":0.0},"pc":8371},"n99":{"type":"ExitMenu","typeIndex":24,"props":{"Name":"ToggleShow","Attribute":1,"Magnitude":1.0,"Source":"n100"},"pc":8402},"n100":{"type":"AnimDuration","typeIndex":15,"props":{"Type":1,"Keyframes":["n101","n102","n103","n104","n105"]},"pc":8423},"n101":{"type":"SipHost","typeIndex":158,"props":{"Time":0.0,"Value":-1.0,"Interpolation":[3,100.0]},"pc":8432},"n102":{"type":"ActionCenterPanelWidth","typeIndex":173,"props":{"Time":0.0,"Value":0.0},"pc":8456},"n103":{"type":"ActionCenterPanelWidth","typeIndex":173,"props":{"Time":0.10000000149011612,"Value":0.0},"pc":8474},"n104":{"type":"ActionCenterPanelWidth","typeIndex":173,"props":{"Time":0.23000000417232513,"Value":1.0},"pc":8492},"n105":{"type":"SipHost","typeIndex":158,"props":{"Time":0.30000001192092896,"Value":0.0},"pc":8510},"n106":{"type":"totalSystemTrayHeight","typeIndex":21,"props":{},"pc":8541},"n107":{"type":"totalSystemTrayHeight","typeIndex":21,"props":{},"pc":8656},"n108":{"type":"totalSystemTrayHeight","typeIndex":21,"props":{},"pc":8669},"n109":{"type":"HandlebarMaximizedBottomEdge","typeIndex":8,"props":{"FontName":"ctrl:Styles.FontFaceNormal","FontSize":9.75},"pc":8801}},"typePc":{"ApplicationsListStyle":[1240,6730],"SingleClicker":[2248,2260,5004,5121,5475,5557,5729,6763,6781,6916,7398,7910],"type#885":[2263],"LabelBase":[2388],"StartWasInForeground":[2406],"SearchBarTransparentStyle":[2412,4919,4932,4945,4958,4971,4984,5795,5801,5807,5813,5819,5825,5831,5837,5843,5849,5855,5861,6717,6756,7103,7164],"TileSize":[4876,6377,6398,7788],"AppListIconShadeOpacity":[5067,5279,8126,8235,8338,8423],"RelaunchParametersAvailable":[5076,5100],"type#889":[5139,5212,5339],"Styles":[5288,5312,8135,8159,8183,8244,8262,8286,8347,8371,8432,8456,8474,8492,8510],"type#890":[5421],"type#891":[5493,5581],"type#892":[5639,6790,6934],"type#887":[5867,7097,8013],"TemplateMetroCountModern":[5873],"InEscalator":[6877,7419,7455,7961],"type#893":[7003],"type#789":[7048],"Animations":[7122],"type#787":[7182],"private_Clicking":[7694],"ScrollQuickLaunchToTop":[7928],"type#791":[8057],"type#792":[8073],"type#793":[8089],"EditBuddyButtonStyle":[8105,8214,8317,8402],"GetBackgroundColor":[8541,8656,8669],"ThemeStyles":[8801]},"blob":{"insns":2564,"steps":2088,"counts":{"constructs":101,"props":352,"methods":80,"consts":322,"listens":82,"writes":106,"ops":82,"forks":56},"dll":"ShellChrome.dll","index":92,"note":"uix_vm.py trace; facts: constructed=101 props=352 calls=80 listens=82 writes=106 ops=82; warnings=192 :: pc=2254: prop#158(Alignment) owner type=48 'StateNames' != object type=167 'SingleClicker' | pc=2269: prop#158(Alignment) owner type=48 'StateNames' != object type=885 '?' | pc=2284: prop#179(MaximumLines) owner type=208 'ReaderboardText' != object type=885 '?' | pc=2296: prop#164(Style) owner type=191 'Invoke_Invoke' != object type=885 '?' | pc=2394: prop#276(SmallTitleStyle) owner type=237 'StaticResources' != object type=233 'LabelBase'"},"dll":"ShellChrome.dll","hasPc":true,"file":"VOLUME.html"};</script><script>
+const D = window.__TREE__;
+const nodes = D.nodes;
+const idset = new Set(Object.keys(nodes));
+const roots = D.roots || [];
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* ---- 引用关系：props 里指向节点 id 的值就是“子节点” ---- */
+const refsOf = {}, backOf = {}, kidsOf = {};
+for (const id of Object.keys(nodes)) {
+  const n = nodes[id] || {};
+  const rr = [];
+  for (const [p, v] of Object.entries(n.props || {})) {
+    if (typeof v === 'string' && idset.has(v)) rr.push({prop: p, target: v});
+    else if (Array.isArray(v)) for (const x of v) if (typeof x === 'string' && idset.has(x)) rr.push({prop: p, target: x});
+  }
+  refsOf[id] = rr;
+  for (const r of rr) (backOf[r.target] = backOf[r.target] || []).push({from: id, prop: r.prop});
+  const seen = new Set(), ks = [];
+  for (const r of rr) if (!seen.has(r.target)) { seen.add(r.target); ks.push(r.target); }
+  kidsOf[id] = ks;
+}
+const parentOf = {};
+for (const id of Object.keys(nodes)) for (const k of (kidsOf[id] || [])) if (!(k in parentOf)) parentOf[k] = id;
+
+/* 从 roots 可达到的节点 / 孤儿 */
+const reach = new Set(); { const st = [...roots];
+  while (st.length) { const x = st.pop(); if (reach.has(x)) continue; reach.add(x);
+    for (const k of (kidsOf[x] || [])) if (!reach.has(k)) st.push(k); } }
+const orphans = Object.keys(nodes).filter(id => !reach.has(id));
+
+let selected = null;
+let q = '';
+const expanded = new Set(roots);       /* 默认展开 root 这一层 */
+const rootSet = new Set(roots);
+const rootInfo = {}; (D.rootInfo || []).forEach(r => rootInfo[r.id] = r);
+
+const treeEl = document.getElementById('tree');
+const findEl = document.getElementById('find');
+const detailEl = document.getElementById('detail');
+const qEl = document.getElementById('q');
+
+function matchList() {
+  const qq = q.trim().toLowerCase();
+  if (!qq) return null;
+  const out = [];
+  for (const id of Object.keys(nodes)) {
+    const n = nodes[id] || {}; const why = [];
+    if (id.toLowerCase().includes(qq)) why.push('id');
+    if ((n.type || '').toLowerCase().includes(qq)) why.push('type');
+    for (const [p, v] of Object.entries(n.props || {})) {
+      if (p.toLowerCase().includes(qq)) why.push('prop:' + p);
+      else if (typeof v === 'string' && v.toLowerCase().includes(qq)) why.push('val:' + p);
+      else if (Array.isArray(v) && v.some(x => typeof x === 'string' && x.toLowerCase().includes(qq))) why.push('val:' + p);
+    }
+    if (why.length) out.push({id: id, why: why.slice(0, 3)});
+  }
+  return out;
+}
+
+function ancestorsOf(id) {
+  const s = new Set(); let cur = id, n = 0;
+  while (cur && n++ < 500) { s.add(cur); cur = parentOf[cur]; }
+  return s;
+}
+
+function treeHTML(ids, vis, path, seen) {
+  let h = '';
+  for (const id of ids) {
+    if (vis && !vis.has(id)) continue;
+    if (seen.has(id)) {                    /* DAG 里的重复引用 / 回环：只画一行占位，不再展开 */
+      const cyc = path.has(id);
+      h += `<div class="n" data-id="${esc(id)}"><div class="row"><span class="tw">${cyc ? '↺' : '↗'}</span>`
+         + `<span class="nid">${esc(id)}</span><span class="nty muted">${esc((nodes[id] || {}).type || '')}</span>`
+         + `<span class="nc">${cyc ? '(cycle)' : '(重复引用，已见上方)'}</span></div></div>`;
+      continue;
+    }
+    seen.add(id);
+    const n = nodes[id] || {};
+    const ks = kidsOf[id] || [];
+    const isExp = vis ? vis.has(id) : expanded.has(id);
+    h += `<div class="n" data-id="${esc(id)}"><div class="row${id === selected ? ' sel' : ''}">`
+       + `<span class="tw">${ks.length ? (isExp ? '▾' : '▸') : '·'}</span>`
+       + `<span class="nid">${esc(id)}</span><span class="nty">${esc(n.type || '')}</span>`
+       + (ks.length ? `<span class="nc">${ks.length}</span>` : '')
+       + `</div>`;
+    if (isExp && ks.length) {
+      path.add(id);
+      h += `<div class="kids">` + treeHTML(ks, vis, path, seen) + `</div>`;
+      path.delete(id);
+    }
+    h += `</div>`;
+  }
+  return h;
+}
+
+function renderTree() {
+  const m = matchList();
+  let vis = null, hits = '';
+  if (m) {
+    vis = new Set();
+    for (const x of m) for (const a of ancestorsOf(x.id)) vis.add(a);
+    hits = `${m.length} 个匹配（树里显示匹配 + 它们的祖先）：` +
+      m.slice(0, 200).map(x => `<div class="hit" data-id="${esc(x.id)}">${esc(x.id)} <b>${esc((nodes[x.id] || {}).type || '')}</b> <span class="muted">${esc(x.why.join(', '))}</span></div>`).join('');
+    findEl.style.display = m.length ? 'block' : 'none';
+    findEl.innerHTML = hits;
+  } else {
+    findEl.style.display = 'none'; findEl.innerHTML = '';
+  }
+  const seen = new Set();
+  let h = treeHTML(roots, vis, new Set(), seen);
+  if (!vis && orphans.length) {
+    h += `<div class="n"><div class="row"><span class="tw">·</span><span class="nty muted">非 root 可达 (${orphans.length})</span></div><div class="kids">`
+       + treeHTML(orphans, null, new Set(), seen) + `</div></div>`;
+  }
+  treeEl.innerHTML = h || '<div class="blank">没有匹配</div>';
+}
+
+function fmtVal(v) {
+  const LIM = 110;
+  if (v === null) return '<span class="muted">null</span>';
+  if (Array.isArray(v)) {
+    if (!v.length) return '[]';
+    const items = v.map(x => (typeof x === 'string' && idset.has(x))
+      ? `<a class="ref" data-id="${esc(x)}">${esc(x)}</a>` : esc(shortScalar(x)));
+    const N = 24;
+    let s = items.slice(0, N).join(', ');
+    if (items.length > N) s += `, … <span class="muted">+${items.length - N}</span>`;
+    return '[' + s + ']';
+  }
+  if (typeof v === 'string' && idset.has(v)) return `<a class="ref" data-id="${esc(v)}">${esc(v)}</a>`;
+  if (typeof v === 'object') return esc(JSON.stringify(v).slice(0, LIM));
+  let s = (typeof v === 'string') ? ('"' + v + '"') : String(v);
+  if (s.length > LIM) return `<span title="${esc(s)}">${esc(s.slice(0, LIM))}…<span class="muted"> (${s.length} chars)</span></span>`;
+  return esc(s);
+}
+function shortScalar(x) {
+  if (x === null) return 'null';
+  if (typeof x === 'string') return x.length > 60 ? x.slice(0, 60) + '…' : ('"' + x + '"');
+  if (typeof x === 'object') return JSON.stringify(x).slice(0, 60);
+  return String(x);
+}
+
+function crumb(id) {
+  const ch = []; let cur = id, n = 0;
+  while (cur && n++ < 100) { ch.unshift(cur); cur = parentOf[cur]; }
+  return ch.map(x => x === id ? `<b>${esc(x)}</b>` : `<a data-id="${esc(x)}">${esc(x)}</a>`).join(' › ');
+}
+
+function renderDetail() {
+  if (!selected) { detailEl.innerHTML = '<div class="blank">← 左边点一个节点（或搜索）看它的 props / Children / pc。</div>'; return; }
+  const id = selected, n = nodes[id] || {}, ks = kidsOf[id] || [];
+  const tp = (D.typePc && n.type && D.typePc[n.type]) || null;
+  const back = backOf[id] || [];
+  let h = `<h2>${esc(id)} · <span class="t">${esc(n.type || '?')}</span></h2>`;
+  h += `<div class="sub">typeIndex ${n.typeIndex === null || n.typeIndex === undefined ? '—' : esc(n.typeIndex)}`
+     + (n.pc !== undefined && n.pc !== null ? ` · 构造 pc <b>${esc(n.pc)}</b>` : '')
+     + ` · props ${Object.keys(n.props || {}).length} · 子节点 ${ks.length}`
+     + (rootSet.has(id) ? ` · <span class="tag">root</span>` : '') + `</div>`;
+  h += `<div class="crumb">路径: ${crumb(id)}</div>`;
+  if (tp) h += `<div class="sub">这个 type 在 bytecode 里被构造的 pc: <code>${tp.join(', ')}</code> (${tp.length} 次，来自 blobj constructs)</div>`;
+  else h += `<div class="sub muted">该 type 在 blobj constructs 里没有同名记录（type 名可能来自成员名，或未落到 blobj）</div>`;
+
+  h += `<h3>props (${Object.keys(n.props || {}).length})</h3>`;
+  const pk = Object.keys(n.props || {});
+  if (!pk.length) h += '<div class="muted">（无属性）</div>';
+  else {
+    h += '<table class="props">';
+    for (const p of pk) h += `<tr><td class="k">${esc(p)}</td><td>${fmtVal(n.props[p])}</td></tr>`;
+    h += '</table>';
+  }
+
+  h += `<h3>Children (${ks.length})</h3>`;
+  if (!ks.length) h += '<div class="muted">（无）</div>';
+  else {
+    h += '<table class="props">';
+    for (const r of (refsOf[id] || [])) h += `<tr><td class="k">${esc(r.prop)}</td><td><a class="ref" data-id="${esc(r.target)}">${esc(r.target)}</a></td></tr>`;
+    h += '</table>';
+  }
+
+  h += `<h3>被引用 (${back.length})</h3>`;
+  if (!back.length) h += '<div class="muted">（无 —— 所以它是 root/孤儿）</div>';
+  else {
+    h += '<table class="props">';
+    for (const b of back) h += `<tr><td class="k">${esc(b.from)}.${esc(b.prop)}</td><td><a class="ref" data-id="${esc(b.from)}">${esc(b.from)}</a></td></tr>`;
+    h += '</table>';
+  }
+  detailEl.innerHTML = h;
+}
+
+function select(id) {
+  if (!idset.has(id)) return;
+  selected = id;
+  if (!expanded.has(id)) expanded.add(id);
+  renderTree(); renderDetail();
+  /* 展开祖先，让选中的节点在树里可见 */
+  let cur = parentOf[id], n = 0;
+  while (cur && n++ < 200) { expanded.add(cur); cur = parentOf[cur]; }
+}
+
+treeEl.addEventListener('click', (e) => {
+  const row = e.target.closest('.row');
+  if (!row) return;
+  const box = row.parentElement;
+  const id = box && box.dataset ? box.dataset.id : null;
+  if (e.target.closest('.tw')) {
+    if (id) { if (expanded.has(id)) expanded.delete(id); else expanded.add(id); renderTree(); }
+    return;
+  }
+  if (id) select(id);
+});
+detailEl.addEventListener('click', (e) => {
+  const a = e.target.closest('a.ref, .crumb a');
+  if (a && a.dataset && a.dataset.id) select(a.dataset.id);
+});
+findEl.addEventListener('click', (e) => {
+  const hit = e.target.closest('.hit');
+  if (hit && hit.dataset.id) select(hit.dataset.id);
+});
+
+qEl.addEventListener('input', () => { q = qEl.value; renderTree(); });
+document.getElementById('exp').addEventListener('click', () => { for (const id of Object.keys(nodes)) expanded.add(id); renderTree(); });
+document.getElementById('col').addEventListener('click', () => { expanded.clear(); renderTree(); });
+document.getElementById('rootsonly').addEventListener('click', () => { expanded.clear(); for (const r of roots) expanded.add(r); renderTree(); });
+
+renderTree(); renderDetail();
+if (roots.length) select(roots[0]);
+</script>
+</body>
+</html>
