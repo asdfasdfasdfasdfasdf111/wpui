@@ -1037,3 +1037,143 @@ TypeImports / members / symbolBlocks 里查到的真名；`const=#N` 没有名�
   都是“**属性从哪类查**”，不是“运行时对象是谁”。
 - 所以 VM 里那 2197 条 warning 应理解为「对象类型 != FindProperty 的查找类型」的 normal case（继承/上下文/把属性挂在别的类上），
   **不要把 typeIndex 当 owner 断言**；`uix_vm` 可以只把它当候选名字来源。
+
+
+---
+
+## 五轮：常量表（op37 PushConstant 的 u16）解出 —— 在共享 DataTable 里（`uix_consts.py`，2026-12-18）
+
+**结论：解开了。** 常量表不在 blob 里，而在每个模块的**共享 DataTable 文件**里
+（startmenu = `startmenu/uib_47.bin` @ `0x8fa2`，1364 条）；布局与 Zune
+`CompiledMarkupLoader.DepersistConstantsTable()` 的 **fixed-memory 分支**逐字段一致。
+`uix_consts.get_constant(i)` 能给值；`uix_vm.py --trace` 的 `PushConstant` 行现在直接打真实值
+（`const=#333 = 0 (i32)`）。`uix_vm.py --selftest` 仍 **48/48**，`uix_consts.py --selftest` 15/15。
+
+### A. Zune 4.8 的格式（参照，`UIX/Microsoft/Iris/Markup/CompiledMarkupLoader.cs`）
+
+`MarkupConstantsTable` = `object[] _runtimeList` + `MarkupConstantPersist[] _persistList`
+（`Persist = {Mode, Data, Type}`）；`MarkupConstantPersistMode` 只有 **3 个**：
+
+| 值 | 名 | 载荷 |
+|---|---|---|
+| 0 | Binary | `typeSchema.DecodeBinary(reader)`（字节数由类型定） |
+| 1 | FromString | DataTable 字符串下标（int32）→ `typeSchema.TypeConverter(str)` |
+| 2 | Canonical | DataTable 字符串下标 → `typeSchema.FindCanonicalInstance(name)` |
+
+所以「有多少种常量」**不是**一张 tag 开关表——`u16 typeImportIndex` 指到一个 `TypeSchema`，
+由它的 `DecodeBinary` 决定二进制长度。Zune 常见原语（`*Schema.DecodeBinary`）：
+Boolean 1B、Byte 1B、Int32 4B、Int64 8B、Single 4B、Double 8B、String(`ReadString`)、
+Color 4B ARGB u32、TimeSpan/DateTime 8B、Vector2 8B、Vector3 12B、Vector4 16B、
+Size/Point 8B、Inset 16B、ItemAlignment 2B(两枚 1B enum)、Rotation(Vector3+float)…
+
+`DepersistConstantsTable()`：
+```
+ushort constantCount = ReadUInt16();  if (<=0) return;
+非 fixed-memory 路径:  跳过 (count+1)*4 字节偏移表, 然后逐条 DepersistConstant → 值直接进 runtimeList
+fixed-memory 路径:   size = ReadUInt32(CurrentOffset + count*4);
+                     ByteCodeReader over [CurrentAddress, size)  // 偏移相对 CurrentAddress
+                     Get(index): CurrentOffset = index*4; off = ReadUInt32(); 再解一条
+```
+`DepersistConstant(reader)` = `u16 typeImportIndex; u8 mode;` + payload（同上表）。
+
+### B. WP10 10586 的位置 + 布局（实测）
+
+**位置：Datatable 文件尾部**（blob 的头部 `uri != NULL` 表示它用共享 DataTable；常量也在共享对象里——
+这正对应 Zune 把 `MarkupConstantsTable` 挂在 `MarkupBinaryDataTable` 上）。
+
+- 头：`u16 count` → `count>=8` 时是一张真表；随后 `(count+1) × u32 offsets`
+  （**相对 offsets 数组起点**的字节偏移，`offsets[0] == 4*(count+1)` 恒成立，off[count] = 表尾）
+  → 与 Zune fixed-memory 分支完全同形（那边 `Get(index)` 也是 `index*4` 取 u32 相对偏移）。
+- 记录 i = `[offsets[i], offsets[i+1])`：`u16 typeIndex` | `u8 mode`(0/1/2，同 Zune 序号) | payload。
+  记录总长 = `offsets[i+1]-offsets[i]` = 3 + payload；**不用猜 payload 长度，偏移表直接给**。
+- `mode` 分布（startmenu）：Binary 887 / FromString 472 / Canonical 5。
+- 8 张表（`uix_consts.find_constants_table` 按形状扫，`table_for_datatable/table_for_blob` 按目录找 datatable）：
+
+| 模块 | datatable | table off | count | modes(B/F/C) | 最大 op37 下标 |
+|---|---|---|---:|---|---:|
+| startmenu | uib_47.bin | 0x8fa2 | 1364 | 887/472/5 | 1362 |
+| ShellChrome | sysui/blobs/ShellChrome/uib_104.bin | 0x126bc | 1888 | 791/1091/6 | 1887 |
+| uixmobile | uib_49.bin | 0x11408 | 1197 | 516/676/5 | 1196 |
+| PhoneShellUI | uib_23.bin | 0x4f0c | 593 | 245/344/4 | 592 |
+| ShellFrameRes | uib_01.bin | 0x14e | 453 | 452/1/0 | 0（只 1 次 op37）|
+| ShellControls | uib_20.bin | 0x33f4 | 431 | 279/148/4 | 430 |
+| PhoneShellUIRes | uib_01.bin | 0x14e | 262 | 261/1/0 | 0 |
+| uixmobileres | uib_01.bin | 0x14e | 77 | 76/1/0 | 0 |
+
+- **`count ≈ 最大 op37 下标 + 1`**：5 个有代码的模块里 4 个是恰好 `max+1`（1887/1888、1196/1197、
+  592/593、430/431），startmenu 差 1（1362/1364，两条没用上）→ 表就是 op37 的那张。
+- **`typeIndex` 值域 = 该模块 typeImports 的 count**：startmenu 用到的 max type=475 (<478)，
+  ShellChrome 975/978、uixmobile 814/835、PhoneShellUI 284/299、ShellControls 227/233。
+- 4 个 `*Res`（资源）datatable 的常量几乎全是 4B int（资源 id：`0x2713`、`0x1f40`…），
+  外加 1 条 FromString `'ShellFrameRes.dll'` 之类 —— 顺手印证 mode=1 是字符串下标。
+
+### C. `typeIndex` 不能当「类型名」用 → 改用 payload 形状 + op32 交叉验证 定 kind
+
+跟上一节（四轮）说的一致：`op32 opHost` 的 u16 是另一张「内建类型」空间；
+**常量表的 `typeIndex` 和它一模一样**（同一值域，且 LogicalNot 的 host=4 ⇔ 常量的 4 号是 1 字节 bool …）。
+那张「内建类型表」的名字在 WP10 里读不出来（478 条 TypeImports 里 4=`ClearButton`、16=`EnterpriseManaged`、
+21=`GetBackgroundColor`、45=`private_Click` —— 是数据字段名，不是类型名；它们和 uib 的 symbol 块名同源）。
+所以 kind 由 **payload 形状**判（`uix_consts.infer_kind`，按 `typeIndex` 缓存）：
+
+| payload | kind | 例（startmenu） |
+|---|---|---|
+| 1B | `bool`（值只在 {0,1}）/ `u8` | type 4：True/False；type 116：0/1/3 |
+| 2B | `u8x2` | type 193 (ItemAlignment 双枚举: (1,1),(1,3),(2,2)…) |
+| 4B | `f32` / `color`(ARGB) / `i32` | 16→f32；7→color(#33000000…)；21→i32(0/1/2/100/50000/-1) |
+| 8B | `f64` / `f32x2` / `i32x2` / `i64` | 15/23/70/197→f32x2；ShellChrome 357→f64(0.45,100.0) |
+| 12B | `f32x3` / `u32+f32x2` / `i32x3` | 32→f32x3；238→(u32,f32,f32)（`0xc04` + 1.0/0.0…） |
+| 16B | `f32x4` / `i32x4` | 22→f32x4；PhoneShellUI 26→(2,2,2,2)；ShellControls 185→(10,10,10,10) |
+| 17B | `f32x4+u8` | type 169（4×f32 + 1 字节） |
+| 20B | `u32+f32x4` | —（变长 type 的 4 浮点那档） |
+| 变长（同 code 多长度） | `var` = `u32 + k×f32`，k=(len-4)/4 | 161（22 条, k=0/1/2/4）、ShellChrome 155、uixmobile 522、PhoneShellUI 100、ShellControls 131 |
+
+`color` 的判据：`u==0 或 u>=0x01000000`（小整数不会落进来）；每模块恰好一个 color code。
+**op32 交叉验证（全对上）**：LogicalAnd/Or/Not 的 host 恒是「1 字节 bool 那个 code」；
+MathAdd/Subtract/Multiply/Divide 的 host 是 f32/i32/str/f32x4 的 code；
+Relational* 的 host 是 i32/f32/str/bool/color 的 code —— 5 个模块、上万条 op32 全对上，
+说明「payload 形状 -> kind」这套判法方向正确（也顺带证明常量的 typeIndex 与 op32 的 host 同一张表）。
+
+### D. 验证
+
+- **uib_36（CellRectangle）**：`PushConstant 333/398` → `0` / `1`（i32）；57/62 → `True`/`False`（bool）。
+  4 条 `PropertyInitialize` 得 **Left=0, Top=0, Right=1, Bottom=1**（`CellRectangle`，type 65）——
+  即网格里的单位矩形（uib_01 里 CellRectangle 的符号表也是 Left/Top/Right/Bottom）。
+  ⚠ 不是 0/0/100/100；同模块 ShellChrome 的 CellRectangle 用的是 1,3,8,9,15,18,96,105 这类整数 →
+  CellRectangle 是**整数格坐标**（不是百分比）。
+- **uib_00（APPLICATIONSPAGE）**：152 个 distinct 常量（363 次 op37）解出 1.0/2.0/0.5/0.4/16/1.5、
+  `#33000000`(color)、(0,1)/(1,1)/(0,0,0,1)(f32x2/f32x4)、100/50000/-1(i32)、
+  `'Root'`、`'VerticalFlow'`、`'SearchBarUI'`、`'SearchBar'`、`'List'`、`'ApplicationList'`、
+  `'PageState'`、`'RecentlyInstalledHeader'`、`'ClearAllButton'`、`'Dock'`、`'Anchor'`、
+  `'glyphs://Segoe MDL2 Assets,12px!E70D'`、`'{0}{1}{2}'`、`'||'`、`' '`、`''` …
+  全是**控件/符号名**（跟 symbol 块、控件树名字对得上），不是本地化文本。
+- ⚠ 「Applications 标题」**不是**常量：`DataTable #26 = 'Applications'` 不在任何常量里
+  （全 startmenu 常量池里带 'Applications' 的 FromString 只有 #1292 `'ApplicationsPage'`，
+  被 uib_10 用；uib_00 没用）。标题应是运行时资源/符号名，不是 constant。
+- 全量：8 张表 6265 条常量 **0 条解码错误**；5 个有代码模块的 op37 下标全部 < count（已进 selftest）。
+
+### E. 工具 / 跑法
+
+新文件 **`uix_consts.py`**：
+```
+uix_consts.get_constant(333)                  # 默认 startmenu -> 0
+t = uix_consts.table_for_blob('startmenu/uib_00.bin')   # 按目录找同模块 datatable 的表
+t.count; t.raw(i) -> (typeIndex, mode, payload); t.kind(i); t.get(i); t.describe(i)
+t.kind_of_type(16) -> 'f32'
+python3 uix_consts.py startmenu/uib_47.bin 333 398 57   # 打印指定下标
+python3 uix_consts.py startmenu/uib_47.bin              # 摘要（modes/kinds/前 10 条）
+python3 uix_consts.py --selftest                        # 15/15
+```
+`uix_vm.py` 的改动（最小侵入、try/except 兜住，别人改也不会崩）：
+- `VM.__init__(..., consts=None)` + `VM.cval(i)`；`fmt` 里 `const=#N` 后接 ` = <值> (<kind>)`。
+- `load()` 里 `import uix_consts; consts = uix_consts.table_for_blob(path)`（失败 -> None）。
+- 复核：`python3 uix_vm.py --selftest` → **48 ok, 0 fail**；`--summary` 照旧。
+
+### F. 还没定 / 坑
+- **typeIndex 的名字**（= op32 的「内建类型表」）：读不出真实类型名（4 号在 TypeImports 里叫 `ClearButton`）。
+  kind 是**形状启发式**（`f32` vs `i32`、`f64` vs `f32x2`、`color` vs `i32` 都靠「像不像 float / 像不像 ARGB /
+  全小整数」），不是从 WP loader 反编译确认的；有 op32 的旁证但没直接证据。
+- `var`（161 等）里的 **u32 字段**语义没定（值 1/2/3/7/8；7 带 4 个 f32、1/2/3 带 1 个、8 带 2 个）。
+- `u32+f32x2`（238）和 `f32x4+u8`（169）的字段语义没定（像某个 data type 的 DecodeBinary）。
+- uixn 字符串里有 `ConstantsFlavor` / `ConstantsValueSet` / `ValidateConstantsTable_FlavoredValue`，
+  WP 编译器侧还有「flavor / 值集」概念；这 8 张表里**没看到** flavor 字段（表内无）。
+- 非 startmenu 模块没逐条 trace（只做了 count vs max op37、kind 分布、op32 host 对账）。

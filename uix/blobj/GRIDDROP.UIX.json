@@ -1,0 +1,561 @@
+{
+ "name": "GRIDDROP.UIX",
+ "dll": "startmenu.dll",
+ "index": 41,
+ "relpath": "startmenu/uib_41.bin",
+ "objectStart": 1086,
+ "objectEnd": 3772,
+ "insns": 782,
+ "steps": 348,
+ "constructs": [
+  {
+   "pc": 2417,
+   "type": 65,
+   "name": "CellRectangle",
+   "dep": "CellTypes"
+  },
+  {
+   "pc": 2524,
+   "type": 22,
+   "name": "private_ListProperties",
+   "dep": ""
+  },
+  {
+   "pc": 2531,
+   "type": 189,
+   "name": "downloadState",
+   "dep": ""
+  },
+  {
+   "pc": 2561,
+   "type": 88,
+   "name": "GridInteractivityHelper",
+   "dep": "GridDragModel"
+  },
+  {
+   "pc": 2570,
+   "type": 172,
+   "name": "CellRectangle",
+   "dep": ""
+  },
+  {
+   "pc": 2594,
+   "type": 70,
+   "name": "LabelContent",
+   "dep": ""
+  },
+  {
+   "pc": 2600,
+   "type": 72,
+   "name": "CellLocation",
+   "dep": "CellTypes"
+  },
+  {
+   "pc": 2609,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 2615,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": ""
+  },
+  {
+   "pc": 2621,
+   "type": 72,
+   "name": "CellLocation",
+   "dep": "CellTypes"
+  },
+  {
+   "pc": 2630,
+   "type": 72,
+   "name": "CellLocation",
+   "dep": "CellTypes"
+  },
+  {
+   "pc": 2652,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 2664,
+   "type": 398,
+   "name": "ChevronClicked",
+   "dep": ""
+  }
+ ],
+ "props": [
+  {
+   "pc": 6,
+   "prop": 181,
+   "name": "Padding",
+   "how": "set",
+   "value": "unk:sym#2"
+  },
+  {
+   "pc": 2426,
+   "prop": 282,
+   "name": "Left",
+   "how": "set",
+   "value": "unk:prop#289(<-unk:sym#10)"
+  },
+  {
+   "pc": 2435,
+   "prop": 283,
+   "name": "Top",
+   "how": "set",
+   "value": "unk:prop#290(<-unk:sym#10)"
+  },
+  {
+   "pc": 2455,
+   "prop": 284,
+   "name": "Right",
+   "how": "set",
+   "value": "unk:MathAdd(unk:prop#289(<-unk:sym#10))"
+  },
+  {
+   "pc": 2475,
+   "prop": 285,
+   "name": "Bottom",
+   "how": "set",
+   "value": "unk:MathAdd(unk:prop#290(<-unk:sym#10))"
+  },
+  {
+   "pc": 2537,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#212"
+  },
+  {
+   "pc": 2543,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@208:type#189[sym#13]"
+  },
+  {
+   "pc": 2576,
+   "prop": 61,
+   "name": "Interval",
+   "how": "set",
+   "value": "const#1178"
+  },
+  {
+   "pc": 2582,
+   "prop": 62,
+   "name": "AutoRepeat",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 2588,
+   "prop": 153,
+   "name": "Enabled",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 2643,
+   "prop": 289,
+   "name": "X",
+   "how": "set",
+   "value": "unk:MathNegate(unk:prop#380(<-unk:sym#0))"
+  },
+  {
+   "pc": 2658,
+   "prop": 11,
+   "name": "Priority",
+   "how": "set",
+   "value": "const#56"
+  },
+  {
+   "pc": 2670,
+   "prop": 305,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1179"
+  },
+  {
+   "pc": 2676,
+   "prop": 937,
+   "name": "AllowedDropActions",
+   "how": "set",
+   "value": "const#483"
+  },
+  {
+   "pc": 2679,
+   "prop": 304,
+   "name": "Input",
+   "how": "add",
+   "value": "obj@218:type#398"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 30,
+   "op": 24,
+   "method": 5,
+   "name": "XboxColor",
+   "argc": 0
+  },
+  {
+   "pc": 61,
+   "op": 24,
+   "method": 92,
+   "name": "SolidForegroundAccent",
+   "argc": 0
+  },
+  {
+   "pc": 96,
+   "op": 26,
+   "method": 75,
+   "name": "Bottom",
+   "argc": 1
+  },
+  {
+   "pc": 119,
+   "op": 26,
+   "method": 75,
+   "name": "Bottom",
+   "argc": 1
+  },
+  {
+   "pc": 184,
+   "op": 24,
+   "method": 5,
+   "name": "XboxColor",
+   "argc": 0
+  },
+  {
+   "pc": 189,
+   "op": 24,
+   "method": 349,
+   "name": "IDS_ACCESSIBLE_NAME_BUTTON",
+   "argc": 0
+  },
+  {
+   "pc": 243,
+   "op": 24,
+   "method": 136,
+   "name": "Fragments",
+   "argc": 2
+  },
+  {
+   "pc": 250,
+   "op": 24,
+   "method": 137,
+   "name": "Color",
+   "argc": 0
+  },
+  {
+   "pc": 257,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 325,
+   "op": 24,
+   "method": 140,
+   "name": "ChildAlignment",
+   "argc": 1
+  },
+  {
+   "pc": 357,
+   "op": 24,
+   "method": 84,
+   "name": "Color",
+   "argc": 1
+  },
+  {
+   "pc": 372,
+   "op": 24,
+   "method": 79,
+   "name": "ChromaReplacement",
+   "argc": 1
+  },
+  {
+   "pc": 417,
+   "op": 24,
+   "method": 348,
+   "name": "PressedBackgroundImage",
+   "argc": 1
+  },
+  {
+   "pc": 441,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 462,
+   "op": 24,
+   "method": 349,
+   "name": "IDS_ACCESSIBLE_NAME_BUTTON",
+   "argc": 0
+  },
+  {
+   "pc": 512,
+   "op": 24,
+   "method": 345,
+   "name": "Command",
+   "argc": 2
+  },
+  {
+   "pc": 557,
+   "op": 24,
+   "method": 348,
+   "name": "PressedBackgroundImage",
+   "argc": 1
+  },
+  {
+   "pc": 669,
+   "op": 24,
+   "method": 346,
+   "name": "Clicking",
+   "argc": 1
+  },
+  {
+   "pc": 691,
+   "op": 24,
+   "method": 351,
+   "name": "Enabled",
+   "argc": 1
+  },
+  {
+   "pc": 710,
+   "op": 24,
+   "method": 348,
+   "name": "PressedBackgroundImage",
+   "argc": 1
+  },
+  {
+   "pc": 740,
+   "op": 24,
+   "method": 348,
+   "name": "PressedBackgroundImage",
+   "argc": 1
+  },
+  {
+   "pc": 2397,
+   "op": 24,
+   "method": 92,
+   "name": "SolidForegroundAccent",
+   "argc": 0
+  },
+  {
+   "pc": 2410,
+   "op": 24,
+   "method": 73,
+   "name": "Top",
+   "argc": 1
+  },
+  {
+   "pc": 2447,
+   "op": 24,
+   "method": 69,
+   "name": "LeftPadding",
+   "argc": 0
+  },
+  {
+   "pc": 2467,
+   "op": 24,
+   "method": 70,
+   "name": "ScrollerNormalStyle",
+   "argc": 0
+  },
+  {
+   "pc": 2493,
+   "op": 24,
+   "method": 347,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 2501,
+   "op": 24,
+   "method": 348,
+   "name": "PressedBackgroundImage",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 138,
+   "index": 1176,
+   "name_candidate": "private_NavigateToForwardPositionKeyframe"
+  },
+  {
+   "pc": 156,
+   "index": 1177,
+   "name_candidate": "private_NavigateToForward"
+  },
+  {
+   "pc": 396,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 942,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 963,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 987,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 993,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 999,
+   "index": 398,
+   "name_candidate": "ClearAsyncImages"
+  },
+  {
+   "pc": 1005,
+   "index": 398,
+   "name_candidate": "ClearAsyncImages"
+  },
+  {
+   "pc": 1350,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 1362,
+   "index": 162,
+   "name_candidate": "isHighContrast"
+  },
+  {
+   "pc": 1370,
+   "index": 560,
+   "name_candidate": "RearrangeMode"
+  },
+  {
+   "pc": 1423,
+   "index": 398,
+   "name_candidate": "ClearAsyncImages"
+  },
+  {
+   "pc": 1501,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 1556,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 1677,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 1768,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 1839,
+   "index": 398,
+   "name_candidate": "ClearAsyncImages"
+  },
+  {
+   "pc": 2034,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 2070,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 2136,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 2177,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 2271,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 2310,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 2365,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 2534,
+   "index": 212,
+   "name_candidate": "Invoke_Invoke"
+  },
+  {
+   "pc": 2573,
+   "index": 1178,
+   "name_candidate": "private_NavigateToBackwardCompZ"
+  },
+  {
+   "pc": 2579,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 2585,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 2655,
+   "index": 56,
+   "name_candidate": "GetSortGroupCount"
+  },
+  {
+   "pc": 2667,
+   "index": 1179,
+   "name_candidate": "private_NavigateToBackwardPositionKeyframe"
+  },
+  {
+   "pc": 2673,
+   "index": 483,
+   "name_candidate": "SetPendingPosition"
+  }
+ ],
+ "counts": {
+  "constructs": 13,
+  "props": 15,
+  "methods": 27,
+  "consts": 32,
+  "listens": 11,
+  "writes": 19,
+  "ops": 32,
+  "forks": 3
+ },
+ "note": "uix_vm.py trace; facts: constructed=13 props=15 calls=27 listens=11 writes=19 ops=32; warnings=2 :: pc=2537: prop#96(Name) owner type=48 'StateNames' != object type=189 'downloadState' | pc=2670: prop#305(Name) owner type=240 'Source' != object type=398 'ChevronClicked'"
+}

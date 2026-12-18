@@ -1,0 +1,187 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 39,
+ "name": "COLOREDGRAPHIC.UIX",
+ "dll": "uixmobile.dll",
+ "index": 7,
+ "relpath": "sysui/blobs/uixmobile/uib_07.bin",
+ "objectStart": 546,
+ "objectEnd": 768,
+ "insns": 71,
+ "steps": 71,
+ "constructs": [
+  {
+   "pc": 0,
+   "type": 11,
+   "name": "LargeHeaderStyle",
+   "dep": "res://StartMenu!Styles.uix"
+  },
+  {
+   "pc": 110,
+   "type": 9,
+   "name": "NormalTitleStyle",
+   "dep": "res://StartMenu!Styles.uix"
+  },
+  {
+   "pc": 136,
+   "type": 87,
+   "name": "X",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 149,
+   "type": 88,
+   "name": "GridInteractivityHelper",
+   "dep": "res://StartMenu!GridDragModel.uix"
+  },
+  {
+   "pc": 162,
+   "type": 89,
+   "name": "DisplaceDirection",
+   "dep": "res://StartMenu!FolderGridModel.uix"
+  },
+  {
+   "pc": 175,
+   "type": 89,
+   "name": "DisplaceDirection",
+   "dep": "res://StartMenu!FolderGridModel.uix"
+  },
+  {
+   "pc": 182,
+   "type": 542,
+   "name": null,
+   "dep": null
+  }
+ ],
+ "props": [
+  {
+   "pc": 6,
+   "prop": 10,
+   "name": "Locals",
+   "how": "set",
+   "value": "unk:sym#0"
+  },
+  {
+   "pc": 33,
+   "prop": 360,
+   "name": "ShowNear",
+   "how": "set",
+   "value": "obj@15:type#6"
+  },
+  {
+   "pc": 39,
+   "prop": 45,
+   "name": "Value",
+   "how": "set",
+   "value": "obj@14:type#11"
+  },
+  {
+   "pc": 52,
+   "prop": 204,
+   "name": "FontFaceSemiLight",
+   "how": "set",
+   "value": "unk:prop#364(<-unk:sym#1)"
+  },
+  {
+   "pc": 62,
+   "prop": 357,
+   "name": "CellHide",
+   "how": "set",
+   "value": "unk:sym#2"
+  },
+  {
+   "pc": 72,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "unk:sym#3"
+  },
+  {
+   "pc": 82,
+   "prop": 248,
+   "name": "LoadImagesSynchronously",
+   "how": "set",
+   "value": "unk:sym#4"
+  },
+  {
+   "pc": 92,
+   "prop": 359,
+   "name": "TimeScale",
+   "how": "set",
+   "value": "unk:sym#5"
+  },
+  {
+   "pc": 188,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#31"
+  },
+  {
+   "pc": 197,
+   "prop": 357,
+   "name": "CellHide",
+   "how": "set",
+   "value": "obj@17:type#87"
+  },
+  {
+   "pc": 203,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "obj@18:type#88"
+  },
+  {
+   "pc": 209,
+   "prop": 248,
+   "name": "LoadImagesSynchronously",
+   "how": "set",
+   "value": "obj@19:type#89"
+  },
+  {
+   "pc": 215,
+   "prop": 359,
+   "name": "TimeScale",
+   "how": "set",
+   "value": "obj@20:type#89"
+  },
+  {
+   "pc": 218,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "obj@21:type#542[sym#6]"
+  }
+ ],
+ "methods": [],
+ "consts": [
+  {
+   "pc": 123,
+   "index": 103
+  },
+  {
+   "pc": 185,
+   "index": 31
+  }
+ ],
+ "counts": {
+  "constructs": 7,
+  "props": 14,
+  "methods": 0,
+  "consts": 2,
+  "listens": 0,
+  "writes": 6,
+  "ops": 0
+ },
+ "note": "uix_vm.py trace; facts: constructed=7 props=14 calls=0 listens=0 writes=6 ops=0",
+ "warnings": [
+  "pc=6: prop#10(Locals) owner type=0 'SearchBar' != object type=11 'LargeHeaderStyle'",
+  "pc=33: prop#360(ShowNear) owner type=225 'ApplicationOrderRefreshPending' != object type=11 'LargeHeaderStyle'",
+  "pc=188: prop#13(ClientSize) owner type=156 'PanoramaScrollPosition' != object type=542 '?'",
+  "pc=197: prop#357(CellHide) owner type=259 'Animations' != object type=542 '?'",
+  "pc=203: prop#358(Magnitude) owner type=37 'Width' != object type=542 '?'",
+  "pc=209: prop#248(LoadImagesSynchronously) owner type=96 'MetroIconCountIndicator' != object type=542 '?'",
+  "pc=215: prop#359(TimeScale) owner type=37 'Width' != object type=542 '?'"
+ ],
+ "warnCount": 7
+}

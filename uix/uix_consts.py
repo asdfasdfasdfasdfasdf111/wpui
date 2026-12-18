@@ -583,6 +583,9 @@ def _cli(argv):
     if t is None:
         print("no constants table for %s" % path)
         return 1
+    if t.info is None:
+        print("%s: count=0 (no constants table)" % t.path)
+        return 0
     print("%s: count=%d off=%#x end=%#x" % (t.path, t.count,
                                             t.info["offset"], t.info["end"]))
     if len(args) > 1:

@@ -1,0 +1,405 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 30,
+ "name": "READERBOARDTEXT.UIX",
+ "dll": "startmenu.dll",
+ "index": 9,
+ "relpath": "startmenu/uib_09.bin",
+ "objectStart": 614,
+ "objectEnd": 1001,
+ "insns": 125,
+ "steps": 125,
+ "constructs": [
+  {
+   "pc": 116,
+   "type": 45,
+   "name": "private_Click",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 129,
+   "type": 21,
+   "name": "GetBackgroundColor",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 136,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 148,
+   "type": 190,
+   "name": "ContainerHasKeyFocus",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 169,
+   "type": 191,
+   "name": "Invoke_Invoke",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 211,
+   "type": 46,
+   "name": "GetIndexForEntryPoint",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 214,
+   "type": 63,
+   "name": "RecentlyAlpha",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 261,
+   "type": 190,
+   "name": "ContainerHasKeyFocus",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 289,
+   "type": 195,
+   "name": "ClearRecentlyAddedListHandle",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 307,
+   "type": 22,
+   "name": "private_ListProperties",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 343,
+   "type": 37,
+   "name": "Width",
+   "dep": "UIXGlobal"
+  }
+ ],
+ "props": [
+  {
+   "pc": 14,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:call#14)"
+  },
+  {
+   "pc": 31,
+   "prop": 134,
+   "name": "Content",
+   "how": "set",
+   "value": "unk:call#23"
+  },
+  {
+   "pc": 44,
+   "prop": 135,
+   "name": "Source",
+   "how": "set",
+   "value": "unk:prop#136(<-unk:sym#4)"
+  },
+  {
+   "pc": 57,
+   "prop": 137,
+   "name": "Color",
+   "how": "set",
+   "value": "unk:prop#138(<-unk:staticprop#104)"
+  },
+  {
+   "pc": 67,
+   "prop": 139,
+   "name": "MaximumLines",
+   "how": "set",
+   "value": "unk:sym#1"
+  },
+  {
+   "pc": 142,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#212"
+  },
+  {
+   "pc": 154,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#213"
+  },
+  {
+   "pc": 163,
+   "prop": 123,
+   "name": "ContentName",
+   "how": "set",
+   "value": "const#214"
+  },
+  {
+   "pc": 166,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@82:type#190[sym#3]"
+  },
+  {
+   "pc": 175,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#215"
+  },
+  {
+   "pc": 184,
+   "prop": 124,
+   "name": "BoundsType",
+   "how": "set",
+   "value": "const#216"
+  },
+  {
+   "pc": 190,
+   "prop": 125,
+   "name": "LineSpacing",
+   "how": "set",
+   "value": "unk:staticprop#27"
+  },
+  {
+   "pc": 196,
+   "prop": 126,
+   "name": "WordWrap",
+   "how": "set",
+   "value": "const#57"
+  },
+  {
+   "pc": 202,
+   "prop": 127,
+   "name": "DisableEmergencyBreaks",
+   "how": "set",
+   "value": "const#57"
+  },
+  {
+   "pc": 208,
+   "prop": 128,
+   "name": "FadeSize",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 220,
+   "prop": 130,
+   "name": "FontFace",
+   "how": "set",
+   "value": "unk:staticprop#21"
+  },
+  {
+   "pc": 226,
+   "prop": 131,
+   "name": "FontSize",
+   "how": "set",
+   "value": "unk:staticprop#26"
+  },
+  {
+   "pc": 232,
+   "prop": 132,
+   "name": "Fragment",
+   "how": "set",
+   "value": "const#57"
+  },
+  {
+   "pc": 235,
+   "prop": 65535,
+   "name": null,
+   "how": "dictadd",
+   "value": "obj@85:type#63"
+  },
+  {
+   "pc": 240,
+   "prop": 129,
+   "name": "NamedStyles",
+   "how": "set",
+   "value": "obj@84:type#46"
+  },
+  {
+   "pc": 243,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@83:type#191[sym#4]"
+  },
+  {
+   "pc": 246,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@81:type#189[sym#5]"
+  },
+  {
+   "pc": 267,
+   "prop": 140,
+   "name": "ChildAlignment",
+   "how": "set",
+   "value": "const#217"
+  },
+  {
+   "pc": 279,
+   "prop": 135,
+   "name": "Source",
+   "how": "set",
+   "value": "unk:prop#141(<-unk:sym#6)"
+  },
+  {
+   "pc": 285,
+   "prop": 123,
+   "name": "ContentName",
+   "how": "set",
+   "value": "const#218"
+  },
+  {
+   "pc": 298,
+   "prop": 142,
+   "name": "Data",
+   "how": "set",
+   "value": "unk:sym#6"
+  },
+  {
+   "pc": 304,
+   "prop": 143,
+   "name": "CenterPointPercent",
+   "how": "set",
+   "value": "const#219"
+  },
+  {
+   "pc": 322,
+   "prop": 72,
+   "name": "Left",
+   "how": "set",
+   "value": "unk:prop#146(<-unk:prop#145(<-unk:sym#6))"
+  },
+  {
+   "pc": 337,
+   "prop": 73,
+   "name": "Top",
+   "how": "set",
+   "value": "unk:prop#147(<-unk:prop#145(<-unk:sym#6))"
+  },
+  {
+   "pc": 340,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "obj@88:type#22"
+  },
+  {
+   "pc": 374,
+   "prop": 52,
+   "name": "Delay",
+   "how": "set",
+   "value": "unk:MathAdd(unk:MathMultiply(unk:cast#16))"
+  },
+  {
+   "pc": 380,
+   "prop": 53,
+   "name": "Source",
+   "how": "set",
+   "value": "unk:staticprop#152"
+  },
+  {
+   "pc": 383,
+   "prop": 148,
+   "name": "Animations",
+   "how": "add",
+   "value": "obj@89:type#37"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 3,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 24,
+   "op": 24,
+   "method": 23,
+   "name": "TileTemplateTileTitleFontSize",
+   "argc": 1
+  },
+  {
+   "pc": 250,
+   "op": 26,
+   "method": 1,
+   "name": "Disposable",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 139,
+   "index": 212
+  },
+  {
+   "pc": 151,
+   "index": 213
+  },
+  {
+   "pc": 160,
+   "index": 214
+  },
+  {
+   "pc": 172,
+   "index": 215
+  },
+  {
+   "pc": 181,
+   "index": 216
+  },
+  {
+   "pc": 193,
+   "index": 57
+  },
+  {
+   "pc": 199,
+   "index": 57
+  },
+  {
+   "pc": 205,
+   "index": 6
+  },
+  {
+   "pc": 229,
+   "index": 57
+  },
+  {
+   "pc": 264,
+   "index": 217
+  },
+  {
+   "pc": 282,
+   "index": 218
+  },
+  {
+   "pc": 301,
+   "index": 219
+  }
+ ],
+ "counts": {
+  "constructs": 11,
+  "props": 33,
+  "methods": 3,
+  "consts": 12,
+  "listens": 3,
+  "writes": 3,
+  "ops": 3
+ },
+ "note": "uix_vm.py trace; facts: constructed=11 props=33 calls=3 listens=3 writes=3 ops=3",
+ "warnings": [
+  "pc=142: prop#96(Name) owner type=48 'StateNames' != object type=189 'downloadState'",
+  "pc=154: prop#96(Name) owner type=48 'StateNames' != object type=190 'ContainerHasKeyFocus'",
+  "pc=175: prop#96(Name) owner type=48 'StateNames' != object type=191 'Invoke_Invoke'",
+  "pc=267: prop#140(ChildAlignment) owner type=48 'StateNames' != object type=190 'ContainerHasKeyFocus'",
+  "pc=304: prop#143(CenterPointPercent) owner type=48 'StateNames' != object type=195 'ClearRecentlyAddedListHandle'",
+  "pc=340: prop#144(Margins) owner type=48 'StateNames' != object type=195 'ClearRecentlyAddedListHandle'"
+ ],
+ "warnCount": 6
+}

@@ -1,0 +1,4925 @@
+{
+ "name": "FOLDERGRIDCELL.UIX",
+ "dll": "startmenu.dll",
+ "index": 45,
+ "relpath": "startmenu/uib_45.bin",
+ "objectStart": 2910,
+ "objectEnd": 9491,
+ "insns": 1967,
+ "steps": 1677,
+ "constructs": [
+  {
+   "pc": 964,
+   "type": 72,
+   "name": "CellLocation",
+   "dep": "CellTypes"
+  },
+  {
+   "pc": 2616,
+   "type": 46,
+   "name": "GetIndexForEntryPoint",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 2825,
+   "type": 65,
+   "name": "CellRectangle",
+   "dep": "CellTypes"
+  },
+  {
+   "pc": 3722,
+   "type": 15,
+   "name": "AppListIconShadeOpacity",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 3986,
+   "type": 67,
+   "name": "CellSize",
+   "dep": "CellTypes"
+  },
+  {
+   "pc": 4030,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4048,
+   "type": 51,
+   "name": "GroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4060,
+   "type": 225,
+   "name": "ApplicationOrderRefreshPending",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4078,
+   "type": 225,
+   "name": "ApplicationOrderRefreshPending",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4096,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4108,
+   "type": 51,
+   "name": "GroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4147,
+   "type": 278,
+   "name": "ColoredGraphic",
+   "dep": "ColoredGraphic"
+  },
+  {
+   "pc": 4180,
+   "type": 278,
+   "name": "ColoredGraphic",
+   "dep": "ColoredGraphic"
+  },
+  {
+   "pc": 4204,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4225,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4246,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4267,
+   "type": 205,
+   "name": "GroupHeaderDivider",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4297,
+   "type": 51,
+   "name": "GroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4379,
+   "type": 65,
+   "name": "CellRectangle",
+   "dep": "CellTypes"
+  },
+  {
+   "pc": 4402,
+   "type": 88,
+   "name": "GridInteractivityHelper",
+   "dep": "GridDragModel"
+  },
+  {
+   "pc": 4429,
+   "type": 97,
+   "name": "AsyncHelper",
+   "dep": "AsyncHelper"
+  },
+  {
+   "pc": 4438,
+   "type": 129,
+   "name": "StartPageModel",
+   "dep": "Data"
+  },
+  {
+   "pc": 4456,
+   "type": 172,
+   "name": "CellRectangle",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4480,
+   "type": 277,
+   "name": "Animations",
+   "dep": "FolderGridCell"
+  },
+  {
+   "pc": 4512,
+   "type": 37,
+   "name": "Width",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4551,
+   "type": 37,
+   "name": "Width",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4604,
+   "type": 21,
+   "name": "GetBackgroundColor",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4723,
+   "type": 30,
+   "name": "AccessibleClearButton",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4736,
+   "type": 92,
+   "name": "ApplicationItem",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4749,
+   "type": 30,
+   "name": "AccessibleClearButton",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4762,
+   "type": 94,
+   "name": "AppListListStyle",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4777,
+   "type": 54,
+   "name": "moving",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4817,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4826,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4850,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4878,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4887,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4911,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4939,
+   "type": 33,
+   "name": "LocalizedControlType",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 4960,
+   "type": 33,
+   "name": "LocalizedControlType",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5022,
+   "type": 33,
+   "name": "LocalizedControlType",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5043,
+   "type": 33,
+   "name": "LocalizedControlType",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5058,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5067,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5107,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5130,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5139,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5179,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5202,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5211,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5251,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5274,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5283,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5323,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5361,
+   "type": 33,
+   "name": "LocalizedControlType",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5382,
+   "type": 33,
+   "name": "LocalizedControlType",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5397,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5406,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5430,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5469,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5478,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5502,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5541,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5550,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5574,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5613,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5622,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5646,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5700,
+   "type": 33,
+   "name": "LocalizedControlType",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5721,
+   "type": 33,
+   "name": "LocalizedControlType",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5736,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5745,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5778,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5801,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5810,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5850,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5873,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5882,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5915,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5938,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5947,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 5987,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6025,
+   "type": 33,
+   "name": "LocalizedControlType",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6046,
+   "type": 33,
+   "name": "LocalizedControlType",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6061,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6070,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6094,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6126,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6135,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6159,
+   "type": 271,
+   "name": "DisableShowHideAnimations",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6198,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6207,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6231,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6263,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6272,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6296,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6350,
+   "type": 33,
+   "name": "LocalizedControlType",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6371,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6389,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6413,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6455,
+   "type": 33,
+   "name": "LocalizedControlType",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6476,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6494,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6521,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6554,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  }
+ ],
+ "props": [
+  {
+   "pc": 195,
+   "prop": 227,
+   "name": "MaximumSize",
+   "how": "set",
+   "value": "unk:sym#8"
+  },
+  {
+   "pc": 222,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 656,
+   "prop": 181,
+   "name": "Padding",
+   "how": "set",
+   "value": "const#175"
+  },
+  {
+   "pc": 684,
+   "prop": 244,
+   "name": "Alpha",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 693,
+   "prop": 465,
+   "name": "DeferredExpandCollapsePending",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 705,
+   "prop": 63,
+   "name": "Value",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 735,
+   "prop": 244,
+   "name": "Alpha",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 780,
+   "prop": 418,
+   "name": "Scale",
+   "how": "set",
+   "value": "obj@36:type#70"
+  },
+  {
+   "pc": 842,
+   "prop": 181,
+   "name": "Padding",
+   "how": "set",
+   "value": "obj@37:type#22"
+  },
+  {
+   "pc": 961,
+   "prop": 63,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:LogicalAnd(unk:LogicalAnd(unk:LogicalAnd(unk:LogicalAnd(unk:prop#133(<-unk:sym#35)))))"
+  },
+  {
+   "pc": 994,
+   "prop": 289,
+   "name": "X",
+   "how": "set",
+   "value": "unk:call#172"
+  },
+  {
+   "pc": 1024,
+   "prop": 290,
+   "name": "Y",
+   "how": "set",
+   "value": "unk:call#172"
+  },
+  {
+   "pc": 1086,
+   "prop": 244,
+   "name": "Alpha",
+   "how": "set",
+   "value": "unk:staticprop#475"
+  },
+  {
+   "pc": 1132,
+   "prop": 52,
+   "name": "Delay",
+   "how": "set",
+   "value": "unk:MathAdd(unk:MathMultiply(unk:cast#16))"
+  },
+  {
+   "pc": 1163,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "unk:MathAdd(const#0)"
+  },
+  {
+   "pc": 1172,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 1181,
+   "prop": 212,
+   "name": "IsPremierTileVisibleWithinFolder",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 1442,
+   "prop": 106,
+   "name": "Background",
+   "how": "set",
+   "value": "const#60"
+  },
+  {
+   "pc": 1451,
+   "prop": 106,
+   "name": "Background",
+   "how": "set",
+   "value": "const#60"
+  },
+  {
+   "pc": 1492,
+   "prop": 106,
+   "name": "Background",
+   "how": "set",
+   "value": "unk:prop#80(<-unk:staticprop#4)"
+  },
+  {
+   "pc": 1504,
+   "prop": 106,
+   "name": "Background",
+   "how": "set",
+   "value": "unk:prop#80(<-unk:staticprop#4)"
+  },
+  {
+   "pc": 1516,
+   "prop": 106,
+   "name": "Background",
+   "how": "set",
+   "value": "unk:prop#80(<-unk:staticprop#4)"
+  },
+  {
+   "pc": 1525,
+   "prop": 102,
+   "name": "Effect",
+   "how": "set",
+   "value": "unk:sym#13"
+  },
+  {
+   "pc": 1587,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:LogicalOr(unk:prop#481(<-unk:sym#1))"
+  },
+  {
+   "pc": 1704,
+   "prop": 244,
+   "name": "Alpha",
+   "how": "set",
+   "value": "unk:MathSubtract(const#0)"
+  },
+  {
+   "pc": 1813,
+   "prop": 170,
+   "name": "Content",
+   "how": "set",
+   "value": "unk:prop#177(<-unk:sym#14)"
+  },
+  {
+   "pc": 1822,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:LogicalOr(unk:RelationalEquals(unk:prop#482(<-unk:sym#1)))"
+  },
+  {
+   "pc": 1854,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:LogicalAnd(unk:LogicalNot(unk:prop#133(<-unk:sym#23)))"
+  },
+  {
+   "pc": 1866,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:prop#133(<-unk:sym#24)"
+  },
+  {
+   "pc": 1891,
+   "prop": 484,
+   "name": "Source",
+   "how": "set",
+   "value": "const#533"
+  },
+  {
+   "pc": 1900,
+   "prop": 484,
+   "name": "Source",
+   "how": "set",
+   "value": "const#534"
+  },
+  {
+   "pc": 1909,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "const#535"
+  },
+  {
+   "pc": 1974,
+   "prop": 244,
+   "name": "Alpha",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 2002,
+   "prop": 450,
+   "name": "Color",
+   "how": "set",
+   "value": "unk:prop#94(<-unk:staticprop#4)"
+  },
+  {
+   "pc": 2766,
+   "prop": 456,
+   "name": "ChosenIndex",
+   "how": "set",
+   "value": "unk:cast#21"
+  },
+  {
+   "pc": 2831,
+   "prop": 282,
+   "name": "Left",
+   "how": "set",
+   "value": "unk:MathModulus(unk:sym#5)"
+  },
+  {
+   "pc": 2837,
+   "prop": 283,
+   "name": "Top",
+   "how": "set",
+   "value": "unk:MathDivide(unk:sym#5)"
+  },
+  {
+   "pc": 2850,
+   "prop": 284,
+   "name": "Right",
+   "how": "set",
+   "value": "unk:MathAdd(unk:MathModulus(unk:sym#5))"
+  },
+  {
+   "pc": 2863,
+   "prop": 285,
+   "name": "Bottom",
+   "how": "set",
+   "value": "unk:MathAdd(unk:MathDivide(unk:sym#5))"
+  },
+  {
+   "pc": 2907,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "const#57"
+  },
+  {
+   "pc": 2976,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 3261,
+   "prop": 63,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:sym#42"
+  },
+  {
+   "pc": 3494,
+   "prop": 181,
+   "name": "Padding",
+   "how": "set",
+   "value": "obj@42:type#22"
+  },
+  {
+   "pc": 3503,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "obj@41:type#22"
+  },
+  {
+   "pc": 3547,
+   "prop": 170,
+   "name": "Content",
+   "how": "set",
+   "value": "unk:prop#111(<-unk:staticprop#104)"
+  },
+  {
+   "pc": 3559,
+   "prop": 106,
+   "name": "Background",
+   "how": "set",
+   "value": "unk:prop#94(<-unk:staticprop#4)"
+  },
+  {
+   "pc": 3718,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:LogicalOr(unk:LogicalOr(unk:RelationalEquals(unk:prop#192(<-unk:sym#1))))"
+  },
+  {
+   "pc": 3997,
+   "prop": 318,
+   "name": "Width",
+   "how": "set",
+   "value": "unk:cast#21"
+  },
+  {
+   "pc": 4008,
+   "prop": 319,
+   "name": "Height",
+   "how": "set",
+   "value": "unk:cast#21"
+  },
+  {
+   "pc": 4036,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#212"
+  },
+  {
+   "pc": 4045,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 4054,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#428"
+  },
+  {
+   "pc": 4066,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#547"
+  },
+  {
+   "pc": 4075,
+   "prop": 220,
+   "name": "Orientation",
+   "how": "set",
+   "value": "const#300"
+  },
+  {
+   "pc": 4084,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#548"
+  },
+  {
+   "pc": 4093,
+   "prop": 220,
+   "name": "Orientation",
+   "how": "set",
+   "value": "const#352"
+  },
+  {
+   "pc": 4102,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#302"
+  },
+  {
+   "pc": 4114,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#549"
+  },
+  {
+   "pc": 4123,
+   "prop": 362,
+   "name": "MinimumSize",
+   "how": "set",
+   "value": "unk:staticprop#448"
+  },
+  {
+   "pc": 4129,
+   "prop": 227,
+   "name": "MaximumSize",
+   "how": "set",
+   "value": "unk:staticprop#448"
+  },
+  {
+   "pc": 4135,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#296"
+  },
+  {
+   "pc": 4141,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "unk:staticprop#449"
+  },
+  {
+   "pc": 4144,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@52:type#51[sym#23]"
+  },
+  {
+   "pc": 4153,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#550"
+  },
+  {
+   "pc": 4165,
+   "prop": 450,
+   "name": "Color",
+   "how": "set",
+   "value": "unk:prop#95(<-unk:staticprop#4)"
+  },
+  {
+   "pc": 4171,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#296"
+  },
+  {
+   "pc": 4177,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@53:type#278[sym#24]"
+  },
+  {
+   "pc": 4186,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#551"
+  },
+  {
+   "pc": 4195,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#296"
+  },
+  {
+   "pc": 4201,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@54:type#278[sym#25]"
+  },
+  {
+   "pc": 4210,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#552"
+  },
+  {
+   "pc": 4219,
+   "prop": 244,
+   "name": "Alpha",
+   "how": "set",
+   "value": "unk:staticprop#451"
+  },
+  {
+   "pc": 4222,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@55:type#189[sym#26]"
+  },
+  {
+   "pc": 4231,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#553"
+  },
+  {
+   "pc": 4240,
+   "prop": 244,
+   "name": "Alpha",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 4243,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@56:type#189[sym#27]"
+  },
+  {
+   "pc": 4252,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#554"
+  },
+  {
+   "pc": 4261,
+   "prop": 148,
+   "name": "Animations",
+   "how": "add",
+   "value": "unk:staticprop#398"
+  },
+  {
+   "pc": 4264,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@57:type#189[sym#28]"
+  },
+  {
+   "pc": 4273,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#445"
+  },
+  {
+   "pc": 4282,
+   "prop": 163,
+   "name": "AutomationId",
+   "how": "set",
+   "value": "const#445"
+  },
+  {
+   "pc": 4285,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@58:type#205[sym#29]"
+  },
+  {
+   "pc": 4288,
+   "prop": 221,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@51:type#189[sym#30]"
+  },
+  {
+   "pc": 4291,
+   "prop": 221,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@50:type#225[sym#31]"
+  },
+  {
+   "pc": 4294,
+   "prop": 156,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@49:type#225[sym#32]"
+  },
+  {
+   "pc": 4303,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#555"
+  },
+  {
+   "pc": 4309,
+   "prop": 156,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@59:type#51[sym#33]"
+  },
+  {
+   "pc": 4312,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@48:type#51[sym#34]"
+  },
+  {
+   "pc": 4315,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@47:type#189[sym#35]"
+  },
+  {
+   "pc": 4462,
+   "prop": 62,
+   "name": "AutoRepeat",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 4468,
+   "prop": 153,
+   "name": "Enabled",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 4474,
+   "prop": 61,
+   "name": "Interval",
+   "how": "set",
+   "value": "const#556"
+  },
+  {
+   "pc": 4491,
+   "prop": 443,
+   "name": "CellDisplacement",
+   "how": "set",
+   "value": "unk:call#159"
+  },
+  {
+   "pc": 4497,
+   "prop": 444,
+   "name": "FolderCellSize",
+   "how": "set",
+   "value": "unk:sym#3"
+  },
+  {
+   "pc": 4503,
+   "prop": 445,
+   "name": "GridModel",
+   "how": "set",
+   "value": "unk:sym#0"
+  },
+  {
+   "pc": 4518,
+   "prop": 48,
+   "name": "Name",
+   "how": "set",
+   "value": "const#557"
+  },
+  {
+   "pc": 4527,
+   "prop": 53,
+   "name": "Source",
+   "how": "set",
+   "value": "unk:prop#446(<-obj@65:type#277)"
+  },
+  {
+   "pc": 4533,
+   "prop": 52,
+   "name": "Delay",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 4539,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 4545,
+   "prop": 359,
+   "name": "TimeScale",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 4557,
+   "prop": 48,
+   "name": "Name",
+   "how": "set",
+   "value": "const#558"
+  },
+  {
+   "pc": 4566,
+   "prop": 53,
+   "name": "Source",
+   "how": "set",
+   "value": "unk:prop#447(<-obj@65:type#277)"
+  },
+  {
+   "pc": 4572,
+   "prop": 52,
+   "name": "Delay",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 4578,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 4584,
+   "prop": 359,
+   "name": "TimeScale",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 4658,
+   "prop": 63,
+   "name": "Value",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 4709,
+   "prop": 63,
+   "name": "Value",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 4768,
+   "prop": 456,
+   "name": "ChosenIndex",
+   "how": "set",
+   "value": "const#333"
+  },
+  {
+   "pc": 4774,
+   "prop": 485,
+   "name": "Wrap",
+   "how": "set",
+   "value": "const#57"
+  },
+  {
+   "pc": 4783,
+   "prop": 65535,
+   "name": "",
+   "how": "add",
+   "value": "const#563"
+  },
+  {
+   "pc": 4789,
+   "prop": 65535,
+   "name": "",
+   "how": "add",
+   "value": "const#564"
+  },
+  {
+   "pc": 4795,
+   "prop": 65535,
+   "name": "",
+   "how": "add",
+   "value": "const#565"
+  },
+  {
+   "pc": 4801,
+   "prop": 65535,
+   "name": "",
+   "how": "add",
+   "value": "const#566"
+  },
+  {
+   "pc": 4804,
+   "prop": 486,
+   "name": "Options",
+   "how": "set",
+   "value": "obj@73:type#54"
+  },
+  {
+   "pc": 4823,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#567"
+  },
+  {
+   "pc": 4832,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 4838,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 4844,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 4847,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@75:type#271"
+  },
+  {
+   "pc": 4856,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 4862,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 4865,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@76:type#271"
+  },
+  {
+   "pc": 4884,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#568"
+  },
+  {
+   "pc": 4893,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 4899,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 4905,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 4908,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@78:type#170"
+  },
+  {
+   "pc": 4917,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 4923,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 4926,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@79:type#170"
+  },
+  {
+   "pc": 4945,
+   "prop": 37,
+   "name": "Name",
+   "how": "set",
+   "value": "const#569"
+  },
+  {
+   "pc": 4951,
+   "prop": 236,
+   "name": "ExpressionDelegate",
+   "how": "set",
+   "value": "method#173"
+  },
+  {
+   "pc": 4957,
+   "prop": 38,
+   "name": "Type",
+   "how": "set",
+   "value": "const#72"
+  },
+  {
+   "pc": 4966,
+   "prop": 37,
+   "name": "Name",
+   "how": "set",
+   "value": "const#381"
+  },
+  {
+   "pc": 4972,
+   "prop": 65,
+   "name": "Expression",
+   "how": "set",
+   "value": "obj@72:type#94"
+  },
+  {
+   "pc": 4978,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@74:type#31"
+  },
+  {
+   "pc": 4986,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@74:type#31"
+  },
+  {
+   "pc": 4994,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@77:type#31"
+  },
+  {
+   "pc": 5002,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@77:type#31"
+  },
+  {
+   "pc": 5007,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@81:type#33"
+  },
+  {
+   "pc": 5028,
+   "prop": 37,
+   "name": "Name",
+   "how": "set",
+   "value": "const#570"
+  },
+  {
+   "pc": 5034,
+   "prop": 236,
+   "name": "ExpressionDelegate",
+   "how": "set",
+   "value": "method#173"
+  },
+  {
+   "pc": 5040,
+   "prop": 38,
+   "name": "Type",
+   "how": "set",
+   "value": "const#78"
+  },
+  {
+   "pc": 5049,
+   "prop": 37,
+   "name": "Name",
+   "how": "set",
+   "value": "const#381"
+  },
+  {
+   "pc": 5055,
+   "prop": 65,
+   "name": "Expression",
+   "how": "set",
+   "value": "obj@72:type#94"
+  },
+  {
+   "pc": 5064,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#563"
+  },
+  {
+   "pc": 5073,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 5079,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5095,
+   "prop": 429,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:prop#17(<-unk:sym#5))"
+  },
+  {
+   "pc": 5101,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 5104,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@85:type#271"
+  },
+  {
+   "pc": 5113,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 5119,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 5122,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@86:type#271"
+  },
+  {
+   "pc": 5125,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@84:type#31"
+  },
+  {
+   "pc": 5136,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#564"
+  },
+  {
+   "pc": 5145,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 5151,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5167,
+   "prop": 429,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:prop#17(<-unk:sym#5))"
+  },
+  {
+   "pc": 5173,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 5176,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@88:type#271"
+  },
+  {
+   "pc": 5185,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 5191,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 5194,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@89:type#271"
+  },
+  {
+   "pc": 5197,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@87:type#31"
+  },
+  {
+   "pc": 5208,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#565"
+  },
+  {
+   "pc": 5217,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 5223,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5239,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:prop#46(<-unk:sym#5))"
+  },
+  {
+   "pc": 5245,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 5248,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@91:type#170"
+  },
+  {
+   "pc": 5257,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 5263,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 5266,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@92:type#170"
+  },
+  {
+   "pc": 5269,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@90:type#31"
+  },
+  {
+   "pc": 5280,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#566"
+  },
+  {
+   "pc": 5289,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 5295,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5311,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:prop#46(<-unk:sym#5))"
+  },
+  {
+   "pc": 5317,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 5320,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@94:type#170"
+  },
+  {
+   "pc": 5329,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 5335,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 5338,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@95:type#170"
+  },
+  {
+   "pc": 5341,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@93:type#31"
+  },
+  {
+   "pc": 5346,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@83:type#33"
+  },
+  {
+   "pc": 5367,
+   "prop": 37,
+   "name": "Name",
+   "how": "set",
+   "value": "const#571"
+  },
+  {
+   "pc": 5373,
+   "prop": 236,
+   "name": "ExpressionDelegate",
+   "how": "set",
+   "value": "method#173"
+  },
+  {
+   "pc": 5379,
+   "prop": 38,
+   "name": "Type",
+   "how": "set",
+   "value": "const#109"
+  },
+  {
+   "pc": 5388,
+   "prop": 37,
+   "name": "Name",
+   "how": "set",
+   "value": "const#381"
+  },
+  {
+   "pc": 5394,
+   "prop": 65,
+   "name": "Expression",
+   "how": "set",
+   "value": "obj@72:type#94"
+  },
+  {
+   "pc": 5403,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#563"
+  },
+  {
+   "pc": 5412,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 5418,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5424,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 5427,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@99:type#271"
+  },
+  {
+   "pc": 5436,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 5442,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5458,
+   "prop": 429,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:prop#17(<-unk:sym#5))"
+  },
+  {
+   "pc": 5461,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@100:type#271"
+  },
+  {
+   "pc": 5464,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@98:type#31"
+  },
+  {
+   "pc": 5475,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#564"
+  },
+  {
+   "pc": 5484,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 5490,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5496,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 5499,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@102:type#271"
+  },
+  {
+   "pc": 5508,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 5514,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5530,
+   "prop": 429,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:prop#17(<-unk:sym#5))"
+  },
+  {
+   "pc": 5533,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@103:type#271"
+  },
+  {
+   "pc": 5536,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@101:type#31"
+  },
+  {
+   "pc": 5547,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#565"
+  },
+  {
+   "pc": 5556,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 5562,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5568,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 5571,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@105:type#170"
+  },
+  {
+   "pc": 5580,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 5586,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5602,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:prop#46(<-unk:sym#5))"
+  },
+  {
+   "pc": 5605,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@106:type#170"
+  },
+  {
+   "pc": 5608,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@104:type#31"
+  },
+  {
+   "pc": 5619,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#566"
+  },
+  {
+   "pc": 5628,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 5634,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5640,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 5643,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@108:type#170"
+  },
+  {
+   "pc": 5652,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 5658,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5674,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:prop#46(<-unk:sym#5))"
+  },
+  {
+   "pc": 5677,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@109:type#170"
+  },
+  {
+   "pc": 5680,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@107:type#31"
+  },
+  {
+   "pc": 5685,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@97:type#33"
+  },
+  {
+   "pc": 5706,
+   "prop": 37,
+   "name": "Name",
+   "how": "set",
+   "value": "const#572"
+  },
+  {
+   "pc": 5712,
+   "prop": 236,
+   "name": "ExpressionDelegate",
+   "how": "set",
+   "value": "method#173"
+  },
+  {
+   "pc": 5718,
+   "prop": 38,
+   "name": "Type",
+   "how": "set",
+   "value": "const#78"
+  },
+  {
+   "pc": 5727,
+   "prop": 37,
+   "name": "Name",
+   "how": "set",
+   "value": "const#381"
+  },
+  {
+   "pc": 5733,
+   "prop": 65,
+   "name": "Expression",
+   "how": "set",
+   "value": "obj@72:type#94"
+  },
+  {
+   "pc": 5742,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#563"
+  },
+  {
+   "pc": 5751,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 5757,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5766,
+   "prop": 429,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:prop#17(<-unk:sym#5)"
+  },
+  {
+   "pc": 5772,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 5775,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@113:type#271"
+  },
+  {
+   "pc": 5784,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 5790,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 5793,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@114:type#271"
+  },
+  {
+   "pc": 5796,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@112:type#31"
+  },
+  {
+   "pc": 5807,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#564"
+  },
+  {
+   "pc": 5816,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 5822,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5838,
+   "prop": 429,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:prop#17(<-unk:sym#5))"
+  },
+  {
+   "pc": 5844,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 5847,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@116:type#271"
+  },
+  {
+   "pc": 5856,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 5862,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 5865,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@117:type#271"
+  },
+  {
+   "pc": 5868,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@115:type#31"
+  },
+  {
+   "pc": 5879,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#565"
+  },
+  {
+   "pc": 5888,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 5894,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5903,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:prop#46(<-unk:sym#5)"
+  },
+  {
+   "pc": 5909,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 5912,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@119:type#170"
+  },
+  {
+   "pc": 5921,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 5927,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 5930,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@120:type#170"
+  },
+  {
+   "pc": 5933,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@118:type#31"
+  },
+  {
+   "pc": 5944,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#566"
+  },
+  {
+   "pc": 5953,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 5959,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 5975,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:prop#46(<-unk:sym#5))"
+  },
+  {
+   "pc": 5981,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 5984,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@122:type#170"
+  },
+  {
+   "pc": 5993,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 5999,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 6002,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@123:type#170"
+  },
+  {
+   "pc": 6005,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@121:type#31"
+  },
+  {
+   "pc": 6010,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@111:type#33"
+  },
+  {
+   "pc": 6031,
+   "prop": 37,
+   "name": "Name",
+   "how": "set",
+   "value": "const#573"
+  },
+  {
+   "pc": 6037,
+   "prop": 236,
+   "name": "ExpressionDelegate",
+   "how": "set",
+   "value": "method#173"
+  },
+  {
+   "pc": 6043,
+   "prop": 38,
+   "name": "Type",
+   "how": "set",
+   "value": "const#109"
+  },
+  {
+   "pc": 6052,
+   "prop": 37,
+   "name": "Name",
+   "how": "set",
+   "value": "const#381"
+  },
+  {
+   "pc": 6058,
+   "prop": 65,
+   "name": "Expression",
+   "how": "set",
+   "value": "obj@72:type#94"
+  },
+  {
+   "pc": 6067,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#563"
+  },
+  {
+   "pc": 6076,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 6082,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6088,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 6091,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@127:type#271"
+  },
+  {
+   "pc": 6100,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 6106,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6115,
+   "prop": 429,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:prop#17(<-unk:sym#5)"
+  },
+  {
+   "pc": 6118,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@128:type#271"
+  },
+  {
+   "pc": 6121,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@126:type#31"
+  },
+  {
+   "pc": 6132,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#564"
+  },
+  {
+   "pc": 6141,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 6147,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6153,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 6156,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@130:type#271"
+  },
+  {
+   "pc": 6165,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 6171,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6187,
+   "prop": 429,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:prop#17(<-unk:sym#5))"
+  },
+  {
+   "pc": 6190,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@131:type#271"
+  },
+  {
+   "pc": 6193,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@129:type#31"
+  },
+  {
+   "pc": 6204,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#565"
+  },
+  {
+   "pc": 6213,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 6219,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6225,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 6228,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@133:type#170"
+  },
+  {
+   "pc": 6237,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 6243,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6252,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:prop#46(<-unk:sym#5)"
+  },
+  {
+   "pc": 6255,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@134:type#170"
+  },
+  {
+   "pc": 6258,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@132:type#31"
+  },
+  {
+   "pc": 6269,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#566"
+  },
+  {
+   "pc": 6278,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 6284,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6290,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 6293,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@136:type#170"
+  },
+  {
+   "pc": 6302,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 6308,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6324,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:prop#46(<-unk:sym#5))"
+  },
+  {
+   "pc": 6327,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@137:type#170"
+  },
+  {
+   "pc": 6330,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@135:type#31"
+  },
+  {
+   "pc": 6335,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@125:type#33"
+  },
+  {
+   "pc": 6356,
+   "prop": 37,
+   "name": "Name",
+   "how": "set",
+   "value": "const#574"
+  },
+  {
+   "pc": 6362,
+   "prop": 236,
+   "name": "ExpressionDelegate",
+   "how": "set",
+   "value": "method#174"
+  },
+  {
+   "pc": 6368,
+   "prop": 38,
+   "name": "Type",
+   "how": "set",
+   "value": "const#109"
+  },
+  {
+   "pc": 6377,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#381"
+  },
+  {
+   "pc": 6386,
+   "prop": 487,
+   "name": "LayerScope",
+   "how": "set",
+   "value": "unk:prop#488(<-unk:sym#3)"
+  },
+  {
+   "pc": 6395,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 6401,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6407,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#575"
+  },
+  {
+   "pc": 6410,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@140:type#170"
+  },
+  {
+   "pc": 6419,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#489"
+  },
+  {
+   "pc": 6425,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6434,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:prop#46(<-unk:sym#4)"
+  },
+  {
+   "pc": 6437,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@141:type#170"
+  },
+  {
+   "pc": 6440,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@139:type#31"
+  },
+  {
+   "pc": 6461,
+   "prop": 37,
+   "name": "Name",
+   "how": "set",
+   "value": "const#576"
+  },
+  {
+   "pc": 6467,
+   "prop": 236,
+   "name": "ExpressionDelegate",
+   "how": "set",
+   "value": "method#174"
+  },
+  {
+   "pc": 6473,
+   "prop": 38,
+   "name": "Type",
+   "how": "set",
+   "value": "const#78"
+  },
+  {
+   "pc": 6482,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#381"
+  },
+  {
+   "pc": 6491,
+   "prop": 487,
+   "name": "LayerScope",
+   "how": "set",
+   "value": "unk:prop#488(<-unk:sym#3)"
+  },
+  {
+   "pc": 6500,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 6509,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:prop#46(<-unk:sym#4)"
+  },
+  {
+   "pc": 6515,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6518,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@144:type#170"
+  },
+  {
+   "pc": 6527,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#489"
+  },
+  {
+   "pc": 6536,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:prop#46(<-unk:sym#4)"
+  },
+  {
+   "pc": 6542,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6548,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#81"
+  },
+  {
+   "pc": 6551,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@145:type#170"
+  },
+  {
+   "pc": 6560,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 6566,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 6569,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@146:type#170"
+  },
+  {
+   "pc": 6572,
+   "prop": 39,
+   "name": "Options",
+   "how": "dictadd",
+   "value": "obj@143:type#31"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 30,
+   "op": 24,
+   "method": 58,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 49,
+   "op": 24,
+   "method": 58,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 68,
+   "op": 24,
+   "method": 58,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 161,
+   "op": 24,
+   "method": 58,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 177,
+   "op": 24,
+   "method": 58,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 185,
+   "op": 24,
+   "method": 168,
+   "name": "ErrorImage",
+   "argc": 1
+  },
+  {
+   "pc": 490,
+   "op": 24,
+   "method": 169,
+   "name": "AccessibleText",
+   "argc": 1
+  },
+  {
+   "pc": 528,
+   "op": 24,
+   "method": 169,
+   "name": "AccessibleText",
+   "argc": 1
+  },
+  {
+   "pc": 584,
+   "op": 24,
+   "method": 170,
+   "name": "Content",
+   "argc": 1
+  },
+  {
+   "pc": 590,
+   "op": 24,
+   "method": 160,
+   "name": "BadgeType",
+   "argc": 0
+  },
+  {
+   "pc": 626,
+   "op": 24,
+   "method": 169,
+   "name": "AccessibleText",
+   "argc": 1
+  },
+  {
+   "pc": 709,
+   "op": 24,
+   "method": 171,
+   "name": "CountTextContent",
+   "argc": 0
+  },
+  {
+   "pc": 850,
+   "op": 24,
+   "method": 168,
+   "name": "ErrorImage",
+   "argc": 1
+  },
+  {
+   "pc": 990,
+   "op": 26,
+   "method": 172,
+   "name": "Content",
+   "argc": 1
+  },
+  {
+   "pc": 1020,
+   "op": 26,
+   "method": 172,
+   "name": "Content",
+   "argc": 1
+  },
+  {
+   "pc": 1048,
+   "op": 24,
+   "method": 171,
+   "name": "CountTextContent",
+   "argc": 0
+  },
+  {
+   "pc": 1419,
+   "op": 26,
+   "method": 99,
+   "name": "Image",
+   "argc": 0
+  },
+  {
+   "pc": 1529,
+   "op": 24,
+   "method": 171,
+   "name": "CountTextContent",
+   "argc": 0
+  },
+  {
+   "pc": 1800,
+   "op": 24,
+   "method": 46,
+   "name": "Height",
+   "argc": 3
+  },
+  {
+   "pc": 1945,
+   "op": 26,
+   "method": 99,
+   "name": "Image",
+   "argc": 0
+  },
+  {
+   "pc": 2590,
+   "op": 24,
+   "method": 161,
+   "name": "TileSize",
+   "argc": 0
+  },
+  {
+   "pc": 2609,
+   "op": 26,
+   "method": 162,
+   "name": "IsWithinFolder",
+   "argc": 2
+  },
+  {
+   "pc": 2631,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 2648,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 2662,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 2676,
+   "op": 26,
+   "method": 163,
+   "name": "AutomationId",
+   "argc": 1
+  },
+  {
+   "pc": 2680,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 2697,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 2711,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 2725,
+   "op": 24,
+   "method": 113,
+   "name": "ApplicationTitle",
+   "argc": 2
+  },
+  {
+   "pc": 2884,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 2892,
+   "op": 26,
+   "method": 164,
+   "name": "Style",
+   "argc": 3
+  },
+  {
+   "pc": 2930,
+   "op": 26,
+   "method": 165,
+   "name": "SizingPolicy",
+   "argc": 2
+  },
+  {
+   "pc": 2949,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 2957,
+   "op": 26,
+   "method": 166,
+   "name": "StretchingPolicy",
+   "argc": 3
+  },
+  {
+   "pc": 3136,
+   "op": 24,
+   "method": 159,
+   "name": "LayoutInput",
+   "argc": 1
+  },
+  {
+   "pc": 3507,
+   "op": 26,
+   "method": 99,
+   "name": "Image",
+   "argc": 0
+  },
+  {
+   "pc": 3516,
+   "op": 26,
+   "method": 167,
+   "name": "AcquiringImage",
+   "argc": 0
+  },
+  {
+   "pc": 3931,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 4025,
+   "op": 24,
+   "method": 64,
+   "name": "PageNavigationDirection",
+   "argc": 0
+  },
+  {
+   "pc": 4328,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 4336,
+   "op": 26,
+   "method": 154,
+   "name": "ReadyToCycleState",
+   "argc": 2
+  },
+  {
+   "pc": 4346,
+   "op": 26,
+   "method": 155,
+   "name": "Template_Flip_FlipDuration",
+   "argc": 1
+  },
+  {
+   "pc": 4354,
+   "op": 24,
+   "method": 156,
+   "name": "Children",
+   "argc": 0
+  },
+  {
+   "pc": 4364,
+   "op": 26,
+   "method": 157,
+   "name": "Layout",
+   "argc": 1
+  },
+  {
+   "pc": 4372,
+   "op": 24,
+   "method": 158,
+   "name": "Alignment",
+   "argc": 0
+  },
+  {
+   "pc": 4487,
+   "op": 24,
+   "method": 159,
+   "name": "LayoutInput",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 3,
+   "index": 191,
+   "name_candidate": "AutomationId"
+  },
+  {
+   "pc": 80,
+   "index": 193,
+   "name_candidate": "Visible"
+  },
+  {
+   "pc": 95,
+   "index": 195,
+   "name_candidate": "Status"
+  },
+  {
+   "pc": 182,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 204,
+   "index": 528,
+   "name_candidate": "groupVisibleTopAdjustment"
+  },
+  {
+   "pc": 216,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 258,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 280,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 487,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 494,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 525,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 537,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 547,
+   "index": 193,
+   "name_candidate": "Visible"
+  },
+  {
+   "pc": 562,
+   "index": 195,
+   "name_candidate": "Status"
+  },
+  {
+   "pc": 623,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 630,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 650,
+   "index": 175,
+   "name_candidate": "FocusScrollPosition"
+  },
+  {
+   "pc": 678,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 687,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 696,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 729,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 821,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 824,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 847,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 872,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 894,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 979,
+   "index": 398,
+   "name_candidate": "ClearAsyncImages"
+  },
+  {
+   "pc": 1009,
+   "index": 398,
+   "name_candidate": "ClearAsyncImages"
+  },
+  {
+   "pc": 1135,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 1166,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 1175,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 1235,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 1272,
+   "index": 528,
+   "name_candidate": "groupVisibleTopAdjustment"
+  },
+  {
+   "pc": 1288,
+   "index": 193,
+   "name_candidate": "Visible"
+  },
+  {
+   "pc": 1303,
+   "index": 195,
+   "name_candidate": "Status"
+  },
+  {
+   "pc": 1388,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 1407,
+   "index": 187,
+   "name_candidate": "UpdateContextMenu"
+  },
+  {
+   "pc": 1436,
+   "index": 60,
+   "name_candidate": "GetGroupIndexForEntryPoint"
+  },
+  {
+   "pc": 1445,
+   "index": 60,
+   "name_candidate": "GetGroupIndexForEntryPoint"
+  },
+  {
+   "pc": 1551,
+   "index": 529,
+   "name_candidate": "groupVisibleBottomAdjustment"
+  },
+  {
+   "pc": 1569,
+   "index": 530,
+   "name_candidate": "small"
+  },
+  {
+   "pc": 1675,
+   "index": 528,
+   "name_candidate": "groupVisibleTopAdjustment"
+  },
+  {
+   "pc": 1691,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 1712,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 1728,
+   "index": 531,
+   "name_candidate": "medium"
+  },
+  {
+   "pc": 1746,
+   "index": 532,
+   "name_candidate": "large"
+  },
+  {
+   "pc": 1797,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 1870,
+   "index": 191,
+   "name_candidate": "AutomationId"
+  },
+  {
+   "pc": 1885,
+   "index": 533,
+   "name_candidate": "tall150x310"
+  },
+  {
+   "pc": 1894,
+   "index": 534,
+   "name_candidate": "square310x310"
+  },
+  {
+   "pc": 1903,
+   "index": 535,
+   "name_candidate": "fromSourceChange"
+  },
+  {
+   "pc": 1917,
+   "index": 536,
+   "name_candidate": "ExpandedCellAdjustedOffset"
+  },
+  {
+   "pc": 1926,
+   "index": 537,
+   "name_candidate": "SourceChangedDueToNewTilePinned"
+  },
+  {
+   "pc": 1935,
+   "index": 538,
+   "name_candidate": "private_ProcessFolderState"
+  },
+  {
+   "pc": 1960,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 1968,
+   "index": 162,
+   "name_candidate": "isHighContrast"
+  },
+  {
+   "pc": 1996,
+   "index": 539,
+   "name_candidate": "OnSourceChanged"
+  },
+  {
+   "pc": 2517,
+   "index": 540,
+   "name_candidate": "Displace"
+  },
+  {
+   "pc": 2569,
+   "index": 528,
+   "name_candidate": "groupVisibleTopAdjustment"
+  },
+  {
+   "pc": 2625,
+   "index": 438,
+   "name_candidate": "EmphasizedTitleStyle"
+  },
+  {
+   "pc": 2639,
+   "index": 541,
+   "name_candidate": "Move"
+  },
+  {
+   "pc": 2656,
+   "index": 542,
+   "name_candidate": "ChangeSize"
+  },
+  {
+   "pc": 2670,
+   "index": 543,
+   "name_candidate": "Remove"
+  },
+  {
+   "pc": 2688,
+   "index": 544,
+   "name_candidate": "RepairLayout"
+  },
+  {
+   "pc": 2705,
+   "index": 545,
+   "name_candidate": "GetFirstCell"
+  },
+  {
+   "pc": 2708,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 2778,
+   "index": 191,
+   "name_candidate": "AutomationId"
+  },
+  {
+   "pc": 2843,
+   "index": 398,
+   "name_candidate": "ClearAsyncImages"
+  },
+  {
+   "pc": 2856,
+   "index": 398,
+   "name_candidate": "ClearAsyncImages"
+  },
+  {
+   "pc": 2901,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 2970,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 2984,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 3074,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 3111,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 3185,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 3188,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 3281,
+   "index": 191,
+   "name_candidate": "AutomationId"
+  },
+  {
+   "pc": 3297,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 3303,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 3361,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 3443,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 3473,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 3476,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 3520,
+   "index": 546,
+   "name_candidate": "CommitPendingPositions"
+  },
+  {
+   "pc": 3592,
+   "index": 187,
+   "name_candidate": "UpdateContextMenu"
+  },
+  {
+   "pc": 3660,
+   "index": 60,
+   "name_candidate": "GetGroupIndexForEntryPoint"
+  },
+  {
+   "pc": 3675,
+   "index": 528,
+   "name_candidate": "groupVisibleTopAdjustment"
+  },
+  {
+   "pc": 3731,
+   "index": 193,
+   "name_candidate": "Visible"
+  },
+  {
+   "pc": 3749,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 3765,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 3798,
+   "index": 195,
+   "name_candidate": "Status"
+  },
+  {
+   "pc": 3816,
+   "index": 1,
+   "name_candidate": "ApplicationsListHelper_ByInstance"
+  },
+  {
+   "pc": 3832,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 3944,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 4033,
+   "index": 212,
+   "name_candidate": "Invoke_Invoke"
+  },
+  {
+   "pc": 4042,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 4051,
+   "index": 428,
+   "name_candidate": "highContrast"
+  },
+  {
+   "pc": 4063,
+   "index": 547,
+   "name_candidate": "AbandonPendingPositions"
+  },
+  {
+   "pc": 4072,
+   "index": 300,
+   "name_candidate": "IsTileManipulationEnabled"
+  },
+  {
+   "pc": 4081,
+   "index": 548,
+   "name_candidate": "GetCell"
+  },
+  {
+   "pc": 4090,
+   "index": 352,
+   "name_candidate": "FlipToFrontCommand"
+  },
+  {
+   "pc": 4099,
+   "index": 302,
+   "name_candidate": "InAppCorner"
+  },
+  {
+   "pc": 4111,
+   "index": 549,
+   "name_candidate": "GetClosestCell"
+  },
+  {
+   "pc": 4132,
+   "index": 296,
+   "name_candidate": "NavigateInvokedFromOutsideExpandedFolder"
+  },
+  {
+   "pc": 4150,
+   "index": 550,
+   "name_candidate": "GetExpandedGroupVisibleRectangle"
+  },
+  {
+   "pc": 4168,
+   "index": 296,
+   "name_candidate": "NavigateInvokedFromOutsideExpandedFolder"
+  },
+  {
+   "pc": 4183,
+   "index": 551,
+   "name_candidate": "protected_IsValidGridSize"
+  },
+  {
+   "pc": 4192,
+   "index": 296,
+   "name_candidate": "NavigateInvokedFromOutsideExpandedFolder"
+  },
+  {
+   "pc": 4207,
+   "index": 552,
+   "name_candidate": "ErrorImage"
+  },
+  {
+   "pc": 4228,
+   "index": 553,
+   "name_candidate": "Shell"
+  },
+  {
+   "pc": 4237,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 4249,
+   "index": 554,
+   "name_candidate": "DeferLoadContentTimer"
+  },
+  {
+   "pc": 4270,
+   "index": 445,
+   "name_candidate": "Font"
+  },
+  {
+   "pc": 4279,
+   "index": 445,
+   "name_candidate": "Font"
+  },
+  {
+   "pc": 4300,
+   "index": 555,
+   "name_candidate": "DeferredNotification"
+  },
+  {
+   "pc": 4444,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 4450,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 4459,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 4465,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 4471,
+   "index": 556,
+   "name_candidate": "AttachedCycleAnimation"
+  },
+  {
+   "pc": 4515,
+   "index": 557,
+   "name_candidate": "PreviousTemplate"
+  },
+  {
+   "pc": 4530,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 4536,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 4542,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 4554,
+   "index": 558,
+   "name_candidate": "CrossfadeCycle"
+  },
+  {
+   "pc": 4569,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 4575,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 4581,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 4652,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 4703,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 4765,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 4771,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 4780,
+   "index": 563,
+   "name_candidate": "GlideClipReset"
+  },
+  {
+   "pc": 4786,
+   "index": 564,
+   "name_candidate": "NoisyContentShow"
+  },
+  {
+   "pc": 4792,
+   "index": 565,
+   "name_candidate": "NonRearrangeContentShow"
+  },
+  {
+   "pc": 4798,
+   "index": 566,
+   "name_candidate": "ContentShow"
+  },
+  {
+   "pc": 4820,
+   "index": 567,
+   "name_candidate": "NoisyContentHide"
+  },
+  {
+   "pc": 4829,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 4835,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 4841,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 4853,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 4859,
+   "index": 76,
+   "name_candidate": "RecentlyInstalledAppsList"
+  },
+  {
+   "pc": 4881,
+   "index": 568,
+   "name_candidate": "NonRearrangeContentHide"
+  },
+  {
+   "pc": 4890,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 4896,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 4902,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 4914,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 4920,
+   "index": 76,
+   "name_candidate": "RecentlyInstalledAppsList"
+  },
+  {
+   "pc": 4942,
+   "index": 569,
+   "name_candidate": "ContentHide"
+  },
+  {
+   "pc": 4954,
+   "index": 72,
+   "name_candidate": "IsRecentlyAddedListExpanded"
+  },
+  {
+   "pc": 4963,
+   "index": 381,
+   "name_candidate": "HasFrontPanel"
+  },
+  {
+   "pc": 5025,
+   "index": 570,
+   "name_candidate": "ContentClipHideNotCrossfading"
+  },
+  {
+   "pc": 5037,
+   "index": 78,
+   "name_candidate": "Border"
+  },
+  {
+   "pc": 5046,
+   "index": 381,
+   "name_candidate": "HasFrontPanel"
+  },
+  {
+   "pc": 5061,
+   "index": 563,
+   "name_candidate": "GlideClipReset"
+  },
+  {
+   "pc": 5070,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 5076,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5088,
+   "index": 8,
+   "name_candidate": "ApplicationsListGroupHeader"
+  },
+  {
+   "pc": 5098,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 5110,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 5116,
+   "index": 76,
+   "name_candidate": "RecentlyInstalledAppsList"
+  },
+  {
+   "pc": 5133,
+   "index": 564,
+   "name_candidate": "NoisyContentShow"
+  },
+  {
+   "pc": 5142,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 5148,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5160,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 5170,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 5182,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 5188,
+   "index": 76,
+   "name_candidate": "RecentlyInstalledAppsList"
+  },
+  {
+   "pc": 5205,
+   "index": 565,
+   "name_candidate": "NonRearrangeContentShow"
+  },
+  {
+   "pc": 5214,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 5220,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5232,
+   "index": 8,
+   "name_candidate": "ApplicationsListGroupHeader"
+  },
+  {
+   "pc": 5242,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 5254,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 5260,
+   "index": 76,
+   "name_candidate": "RecentlyInstalledAppsList"
+  },
+  {
+   "pc": 5277,
+   "index": 566,
+   "name_candidate": "ContentShow"
+  },
+  {
+   "pc": 5286,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 5292,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5304,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 5314,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 5326,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 5332,
+   "index": 76,
+   "name_candidate": "RecentlyInstalledAppsList"
+  },
+  {
+   "pc": 5364,
+   "index": 571,
+   "name_candidate": "ContentClipHide"
+  },
+  {
+   "pc": 5376,
+   "index": 109,
+   "name_candidate": "GroupHeaderContent"
+  },
+  {
+   "pc": 5385,
+   "index": 381,
+   "name_candidate": "HasFrontPanel"
+  },
+  {
+   "pc": 5400,
+   "index": 563,
+   "name_candidate": "GlideClipReset"
+  },
+  {
+   "pc": 5409,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 5415,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5421,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 5433,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 5439,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5451,
+   "index": 8,
+   "name_candidate": "ApplicationsListGroupHeader"
+  },
+  {
+   "pc": 5472,
+   "index": 564,
+   "name_candidate": "NoisyContentShow"
+  },
+  {
+   "pc": 5481,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 5487,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5493,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 5505,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 5511,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5523,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 5544,
+   "index": 565,
+   "name_candidate": "NonRearrangeContentShow"
+  },
+  {
+   "pc": 5553,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 5559,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5565,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 5577,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 5583,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5595,
+   "index": 8,
+   "name_candidate": "ApplicationsListGroupHeader"
+  },
+  {
+   "pc": 5616,
+   "index": 566,
+   "name_candidate": "ContentShow"
+  },
+  {
+   "pc": 5625,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 5631,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5637,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 5649,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 5655,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5667,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 5703,
+   "index": 572,
+   "name_candidate": "EvaluateIsTileRealized"
+  },
+  {
+   "pc": 5715,
+   "index": 78,
+   "name_candidate": "Border"
+  },
+  {
+   "pc": 5724,
+   "index": 381,
+   "name_candidate": "HasFrontPanel"
+  },
+  {
+   "pc": 5739,
+   "index": 563,
+   "name_candidate": "GlideClipReset"
+  },
+  {
+   "pc": 5748,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 5754,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5769,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 5781,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 5787,
+   "index": 76,
+   "name_candidate": "RecentlyInstalledAppsList"
+  },
+  {
+   "pc": 5804,
+   "index": 564,
+   "name_candidate": "NoisyContentShow"
+  },
+  {
+   "pc": 5813,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 5819,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5831,
+   "index": 136,
+   "name_candidate": "Title"
+  },
+  {
+   "pc": 5841,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 5853,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 5859,
+   "index": 76,
+   "name_candidate": "RecentlyInstalledAppsList"
+  },
+  {
+   "pc": 5876,
+   "index": 565,
+   "name_candidate": "NonRearrangeContentShow"
+  },
+  {
+   "pc": 5885,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 5891,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5906,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 5918,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 5924,
+   "index": 76,
+   "name_candidate": "RecentlyInstalledAppsList"
+  },
+  {
+   "pc": 5941,
+   "index": 566,
+   "name_candidate": "ContentShow"
+  },
+  {
+   "pc": 5950,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 5956,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 5968,
+   "index": 136,
+   "name_candidate": "Title"
+  },
+  {
+   "pc": 5978,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 5990,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 5996,
+   "index": 76,
+   "name_candidate": "RecentlyInstalledAppsList"
+  },
+  {
+   "pc": 6028,
+   "index": 573,
+   "name_candidate": "HasMouseFocus"
+  },
+  {
+   "pc": 6040,
+   "index": 109,
+   "name_candidate": "GroupHeaderContent"
+  },
+  {
+   "pc": 6049,
+   "index": 381,
+   "name_candidate": "HasFrontPanel"
+  },
+  {
+   "pc": 6064,
+   "index": 563,
+   "name_candidate": "GlideClipReset"
+  },
+  {
+   "pc": 6073,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 6079,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 6085,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 6097,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 6103,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 6129,
+   "index": 564,
+   "name_candidate": "NoisyContentShow"
+  },
+  {
+   "pc": 6138,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 6144,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 6150,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 6162,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 6168,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 6180,
+   "index": 136,
+   "name_candidate": "Title"
+  },
+  {
+   "pc": 6201,
+   "index": 565,
+   "name_candidate": "NonRearrangeContentShow"
+  },
+  {
+   "pc": 6210,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 6216,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 6222,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 6234,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 6240,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 6266,
+   "index": 566,
+   "name_candidate": "ContentShow"
+  },
+  {
+   "pc": 6275,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 6281,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 6287,
+   "index": 172,
+   "name_candidate": "private_UpdateAccessibleName"
+  },
+  {
+   "pc": 6299,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 6305,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 6317,
+   "index": 136,
+   "name_candidate": "Title"
+  },
+  {
+   "pc": 6353,
+   "index": 574,
+   "name_candidate": "DisabledOverlay"
+  },
+  {
+   "pc": 6365,
+   "index": 109,
+   "name_candidate": "GroupHeaderContent"
+  },
+  {
+   "pc": 6374,
+   "index": 381,
+   "name_candidate": "HasFrontPanel"
+  },
+  {
+   "pc": 6392,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 6398,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 6404,
+   "index": 575,
+   "name_candidate": "ErrorIcon"
+  },
+  {
+   "pc": 6416,
+   "index": 489,
+   "name_candidate": "AbandonPending"
+  },
+  {
+   "pc": 6422,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 6458,
+   "index": 576,
+   "name_candidate": "EnterpriseManagedGlyph"
+  },
+  {
+   "pc": 6470,
+   "index": 78,
+   "name_candidate": "Border"
+  },
+  {
+   "pc": 6479,
+   "index": 381,
+   "name_candidate": "HasFrontPanel"
+  },
+  {
+   "pc": 6497,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 6512,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 6524,
+   "index": 489,
+   "name_candidate": "AbandonPending"
+  },
+  {
+   "pc": 6539,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 6545,
+   "index": 81,
+   "name_candidate": "ExpandTextAndChevron"
+  },
+  {
+   "pc": 6557,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 6563,
+   "index": 76,
+   "name_candidate": "RecentlyInstalledAppsList"
+  }
+ ],
+ "counts": {
+  "constructs": 105,
+  "props": 356,
+  "methods": 47,
+  "consts": 289,
+  "listens": 27,
+  "writes": 59,
+  "ops": 112,
+  "forks": 16
+ },
+ "note": "uix_vm.py trace; facts: constructed=105 props=356 calls=47 listens=27 writes=59 ops=112; warnings=124 :: pc=4036: prop#96(Name) owner type=48 'StateNames' != object type=189 'downloadState' | pc=4045: prop#133(Visible) owner type=48 'StateNames' != object type=189 'downloadState' | pc=4054: prop#96(Name) owner type=48 'StateNames' != object type=51 'GroupHeader' | pc=4066: prop#96(Name) owner type=48 'StateNames' != object type=225 'ApplicationOrderRefreshPending' | pc=4084: prop#96(Name) owner type=48 'StateNames' != object type=225 'ApplicationOrderRefreshPending'"
+}

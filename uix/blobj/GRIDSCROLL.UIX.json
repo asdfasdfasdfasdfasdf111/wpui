@@ -1,0 +1,534 @@
+{
+ "name": "GRIDSCROLL.UIX",
+ "dll": "startmenu.dll",
+ "index": 43,
+ "relpath": "startmenu/uib_43.bin",
+ "objectStart": 962,
+ "objectEnd": 1699,
+ "insns": 220,
+ "steps": 195,
+ "constructs": [
+  {
+   "pc": 499,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 506,
+   "type": 400,
+   "name": "Scroller",
+   "dep": "Scroller"
+  },
+  {
+   "pc": 531,
+   "type": 172,
+   "name": "CellRectangle",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 549,
+   "type": 398,
+   "name": "ChevronClicked",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 590,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 605,
+   "type": 35,
+   "name": "Enabled",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 629,
+   "type": 35,
+   "name": "Enabled",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 657,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 672,
+   "type": 35,
+   "name": "Enabled",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 690,
+   "type": 35,
+   "name": "Enabled",
+   "dep": "UIXGlobal"
+  }
+ ],
+ "props": [
+  {
+   "pc": 59,
+   "prop": 61,
+   "name": "Interval",
+   "how": "set",
+   "value": "unk:staticprop#950"
+  },
+  {
+   "pc": 116,
+   "prop": 61,
+   "name": "Interval",
+   "how": "set",
+   "value": "unk:staticprop#951"
+  },
+  {
+   "pc": 162,
+   "prop": 952,
+   "name": "ScrollStep",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:call#75)"
+  },
+  {
+   "pc": 262,
+   "prop": 955,
+   "name": "MoveAnimation",
+   "how": "set",
+   "value": "unk:staticprop#956"
+  },
+  {
+   "pc": 512,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1181"
+  },
+  {
+   "pc": 521,
+   "prop": 948,
+   "name": "ScrollModel",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 527,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@2:type#400[sym#4]"
+  },
+  {
+   "pc": 537,
+   "prop": 62,
+   "name": "AutoRepeat",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 543,
+   "prop": 153,
+   "name": "Enabled",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 555,
+   "prop": 305,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1179"
+  },
+  {
+   "pc": 561,
+   "prop": 937,
+   "name": "AllowedDropActions",
+   "how": "set",
+   "value": "const#483"
+  },
+  {
+   "pc": 567,
+   "prop": 306,
+   "name": "HandlerStage",
+   "how": "set",
+   "value": "const#418"
+  },
+  {
+   "pc": 573,
+   "prop": 947,
+   "name": "Handle",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 576,
+   "prop": 304,
+   "name": "Input",
+   "how": "add",
+   "value": "obj@4:type#398"
+  },
+  {
+   "pc": 596,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1184"
+  },
+  {
+   "pc": 602,
+   "prop": 29,
+   "name": "Type",
+   "how": "set",
+   "value": "const#72"
+  },
+  {
+   "pc": 611,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 617,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 623,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#74"
+  },
+  {
+   "pc": 626,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@6:type#35"
+  },
+  {
+   "pc": 635,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#128"
+  },
+  {
+   "pc": 641,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 644,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@7:type#35"
+  },
+  {
+   "pc": 663,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1185"
+  },
+  {
+   "pc": 669,
+   "prop": 29,
+   "name": "Type",
+   "how": "set",
+   "value": "const#72"
+  },
+  {
+   "pc": 678,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 684,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 687,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@9:type#35"
+  },
+  {
+   "pc": 708,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "unk:MathDivide(unk:cast#16)"
+  },
+  {
+   "pc": 714,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 717,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@10:type#35"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 18,
+   "op": 24,
+   "method": 354,
+   "name": "FlowDirection",
+   "argc": 1
+  },
+  {
+   "pc": 65,
+   "op": 24,
+   "method": 5,
+   "name": "XboxColor",
+   "argc": 0
+  },
+  {
+   "pc": 88,
+   "op": 24,
+   "method": 354,
+   "name": "FlowDirection",
+   "argc": 1
+  },
+  {
+   "pc": 122,
+   "op": 24,
+   "method": 5,
+   "name": "XboxColor",
+   "argc": 0
+  },
+  {
+   "pc": 142,
+   "op": 26,
+   "method": 75,
+   "name": "Bottom",
+   "argc": 1
+  },
+  {
+   "pc": 192,
+   "op": 24,
+   "method": 355,
+   "name": "Placement",
+   "argc": 0
+  },
+  {
+   "pc": 345,
+   "op": 24,
+   "method": 304,
+   "name": "Input",
+   "argc": 0
+  },
+  {
+   "pc": 353,
+   "op": 24,
+   "method": 352,
+   "name": "ControlType",
+   "argc": 0
+  },
+  {
+   "pc": 405,
+   "op": 26,
+   "method": 353,
+   "name": "LocalizedControlType",
+   "argc": 3
+  }
+ ],
+ "consts": [
+  {
+   "pc": 22,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 98,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 146,
+   "index": 1180,
+   "name_candidate": "private_NavigateToBackTile"
+  },
+  {
+   "pc": 168,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 233,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 377,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 399,
+   "index": 136,
+   "name_candidate": "Title"
+  },
+  {
+   "pc": 402,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 420,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 440,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 462,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 465,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 477,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 509,
+   "index": 1181,
+   "name_candidate": "private_NavigateToBackwardAppsListCompZ"
+  },
+  {
+   "pc": 534,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 540,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 552,
+   "index": 1179,
+   "name_candidate": "private_NavigateToBackwardPositionKeyframe"
+  },
+  {
+   "pc": 558,
+   "index": 483,
+   "name_candidate": "SetPendingPosition"
+  },
+  {
+   "pc": 564,
+   "index": 418,
+   "name_candidate": "GetSubText"
+  },
+  {
+   "pc": 570,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 593,
+   "index": 1184,
+   "name_candidate": "ApplicationNavigateTo"
+  },
+  {
+   "pc": 599,
+   "index": 72,
+   "name_candidate": "IsRecentlyAddedListExpanded"
+  },
+  {
+   "pc": 608,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 614,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 620,
+   "index": 74,
+   "name_candidate": "ClearAllButton"
+  },
+  {
+   "pc": 632,
+   "index": 128,
+   "name_candidate": "IconImage"
+  },
+  {
+   "pc": 638,
+   "index": 76,
+   "name_candidate": "RecentlyInstalledAppsList"
+  },
+  {
+   "pc": 660,
+   "index": 1185,
+   "name_candidate": "ApplicationHeaderNavigateTo"
+  },
+  {
+   "pc": 666,
+   "index": 72,
+   "name_candidate": "IsRecentlyAddedListExpanded"
+  },
+  {
+   "pc": 675,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 681,
+   "index": 73,
+   "name_candidate": "RecentlyInstalledLabel"
+  },
+  {
+   "pc": 701,
+   "index": 1186,
+   "name_candidate": "TileNavigateTo"
+  },
+  {
+   "pc": 711,
+   "index": 76,
+   "name_candidate": "RecentlyInstalledAppsList"
+  }
+ ],
+ "counts": {
+  "constructs": 10,
+  "props": 31,
+  "methods": 9,
+  "consts": 33,
+  "listens": 5,
+  "writes": 11,
+  "ops": 12,
+  "forks": 5
+ },
+ "note": "uix_vm.py trace; facts: constructed=10 props=31 calls=9 listens=5 writes=11 ops=12; warnings=13 :: pc=512: prop#96(Name) owner type=48 'StateNames' != object type=400 'Scroller' | pc=521: prop#948(ScrollModel) owner type=401 'ScrollerBase' != object type=400 'Scroller' | pc=555: prop#305(Name) owner type=240 'Source' != object type=398 'ChevronClicked' | pc=567: prop#306(HandlerStage) owner type=240 'Source' != object type=398 'ChevronClicked' | pc=611: prop#31(Time) owner type=160 'Shade' != object type=35 'Enabled'"
+}

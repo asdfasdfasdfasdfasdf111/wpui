@@ -1,0 +1,589 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 30,
+ "name": "METROICONCOUNTINDICATOR.UIX",
+ "dll": "startmenu.dll",
+ "index": 8,
+ "relpath": "startmenu/uib_08.bin",
+ "objectStart": 1314,
+ "objectEnd": 2740,
+ "insns": 413,
+ "steps": 333,
+ "constructs": [
+  {
+   "pc": 1096,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1109,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1122,
+   "type": 21,
+   "name": "GetBackgroundColor",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1135,
+   "type": 21,
+   "name": "GetBackgroundColor",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1148,
+   "type": 21,
+   "name": "GetBackgroundColor",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1161,
+   "type": 45,
+   "name": "private_Click",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1174,
+   "type": 45,
+   "name": "private_Click",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1187,
+   "type": 45,
+   "name": "private_Click",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1200,
+   "type": 45,
+   "name": "private_Click",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1213,
+   "type": 45,
+   "name": "private_Click",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1220,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1232,
+   "type": 51,
+   "name": "GroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1265,
+   "type": 225,
+   "name": "ApplicationOrderRefreshPending",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1274,
+   "type": 202,
+   "name": "BadgeCountOrGlyph",
+   "dep": "res://ShellControls!Badge.uix"
+  },
+  {
+   "pc": 1323,
+   "type": 97,
+   "name": "AsyncHelper",
+   "dep": "res://ShellControls!AsyncHelper.uix"
+  },
+  {
+   "pc": 1332,
+   "type": 223,
+   "name": "Animations",
+   "dep": "res://StartMenu!Styles.uix"
+  },
+  {
+   "pc": 1338,
+   "type": 216,
+   "name": "ListHelper",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1362,
+   "type": 216,
+   "name": "ListHelper",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1386,
+   "type": 30,
+   "name": "AccessibleClearButton",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1392,
+   "type": 172,
+   "name": "CellRectangle",
+   "dep": "UIXGlobal"
+  }
+ ],
+ "props": [
+  {
+   "pc": 6,
+   "prop": 160,
+   "name": "BadgeType",
+   "how": "set",
+   "value": "unk:sym#8"
+  },
+  {
+   "pc": 16,
+   "prop": 173,
+   "name": "BadgeValue",
+   "how": "set",
+   "value": "unk:sym#9"
+  },
+  {
+   "pc": 64,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:prop#226(<-unk:sym#21)"
+  },
+  {
+   "pc": 133,
+   "prop": 157,
+   "name": "Layout",
+   "how": "set",
+   "value": "unk:sym#15"
+  },
+  {
+   "pc": 187,
+   "prop": 227,
+   "name": "MaximumSize",
+   "how": "set",
+   "value": "const#336"
+  },
+  {
+   "pc": 356,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "const#175"
+  },
+  {
+   "pc": 381,
+   "prop": 227,
+   "name": "MaximumSize",
+   "how": "set",
+   "value": "obj@57:type#15"
+  },
+  {
+   "pc": 390,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "const#175"
+  },
+  {
+   "pc": 481,
+   "prop": 228,
+   "name": "Style",
+   "how": "set",
+   "value": "unk:staticprop#229"
+  },
+  {
+   "pc": 503,
+   "prop": 131,
+   "name": "FontSize",
+   "how": "set",
+   "value": "unk:MathMultiply(const#347)"
+  },
+  {
+   "pc": 570,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "const#335"
+  },
+  {
+   "pc": 601,
+   "prop": 170,
+   "name": "Content",
+   "how": "set",
+   "value": "unk:prop#177(<-unk:sym#13)"
+  },
+  {
+   "pc": 610,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "const#57"
+  },
+  {
+   "pc": 719,
+   "prop": 63,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:LogicalAnd(unk:prop#234(<-unk:sym#2))"
+  },
+  {
+   "pc": 1226,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#349"
+  },
+  {
+   "pc": 1238,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#304"
+  },
+  {
+   "pc": 1247,
+   "prop": 166,
+   "name": "StretchingPolicy",
+   "how": "set",
+   "value": "const#350"
+  },
+  {
+   "pc": 1253,
+   "prop": 218,
+   "name": "HorizontalAlignment",
+   "how": "set",
+   "value": "const#351"
+  },
+  {
+   "pc": 1259,
+   "prop": 219,
+   "name": "VerticalAlignment",
+   "how": "set",
+   "value": "const#351"
+  },
+  {
+   "pc": 1262,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@70:type#51[sym#20]"
+  },
+  {
+   "pc": 1271,
+   "prop": 220,
+   "name": "Orientation",
+   "how": "set",
+   "value": "const#352"
+  },
+  {
+   "pc": 1280,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#353"
+  },
+  {
+   "pc": 1289,
+   "prop": 222,
+   "name": "IsMetroCount",
+   "how": "set",
+   "value": "const#57"
+  },
+  {
+   "pc": 1295,
+   "prop": 223,
+   "name": "LineAlignment",
+   "how": "set",
+   "value": "const#354"
+  },
+  {
+   "pc": 1301,
+   "prop": 224,
+   "name": "OkToAnimate",
+   "how": "set",
+   "value": "unk:sym#17"
+  },
+  {
+   "pc": 1307,
+   "prop": 163,
+   "name": "AutomationId",
+   "how": "set",
+   "value": "const#353"
+  },
+  {
+   "pc": 1313,
+   "prop": 221,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@72:type#202[sym#21]"
+  },
+  {
+   "pc": 1316,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@71:type#225"
+  },
+  {
+   "pc": 1319,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@69:type#189[sym#22]"
+  },
+  {
+   "pc": 1344,
+   "prop": 201,
+   "name": "Orientation",
+   "how": "set",
+   "value": "const#352"
+  },
+  {
+   "pc": 1350,
+   "prop": 216,
+   "name": "DefaultChildAlignment",
+   "how": "set",
+   "value": "const#294"
+  },
+  {
+   "pc": 1356,
+   "prop": 217,
+   "name": "StripAlignment",
+   "how": "set",
+   "value": "const#351"
+  },
+  {
+   "pc": 1368,
+   "prop": 201,
+   "name": "Orientation",
+   "how": "set",
+   "value": "const#352"
+  },
+  {
+   "pc": 1374,
+   "prop": 216,
+   "name": "DefaultChildAlignment",
+   "how": "set",
+   "value": "const#294"
+  },
+  {
+   "pc": 1380,
+   "prop": 217,
+   "name": "StripAlignment",
+   "how": "set",
+   "value": "const#351"
+  },
+  {
+   "pc": 1398,
+   "prop": 62,
+   "name": "AutoRepeat",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 1404,
+   "prop": 153,
+   "name": "Enabled",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 1410,
+   "prop": 61,
+   "name": "Interval",
+   "how": "set",
+   "value": "const#355"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 456,
+   "op": 24,
+   "method": 34,
+   "name": "CenterPointPercent",
+   "argc": 5
+  },
+  {
+   "pc": 1036,
+   "op": 24,
+   "method": 52,
+   "name": "Delay",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 78,
+   "index": 334
+  },
+  {
+   "pc": 88,
+   "index": 175
+  },
+  {
+   "pc": 94,
+   "index": 175
+  },
+  {
+   "pc": 100,
+   "index": 175
+  },
+  {
+   "pc": 106,
+   "index": 190
+  },
+  {
+   "pc": 142,
+   "index": 2
+  },
+  {
+   "pc": 152,
+   "index": 335
+  },
+  {
+   "pc": 161,
+   "index": 10
+  },
+  {
+   "pc": 173,
+   "index": 336
+  },
+  {
+   "pc": 365,
+   "index": 346
+  },
+  {
+   "pc": 418,
+   "index": 346
+  },
+  {
+   "pc": 447,
+   "index": 60
+  },
+  {
+   "pc": 460,
+   "index": 190
+  },
+  {
+   "pc": 484,
+   "index": 347
+  },
+  {
+   "pc": 580,
+   "index": 278
+  },
+  {
+   "pc": 604,
+   "index": 57
+  },
+  {
+   "pc": 619,
+   "index": 348
+  },
+  {
+   "pc": 631,
+   "index": 333
+  },
+  {
+   "pc": 1223,
+   "index": 349
+  },
+  {
+   "pc": 1235,
+   "index": 304
+  },
+  {
+   "pc": 1244,
+   "index": 350
+  },
+  {
+   "pc": 1250,
+   "index": 351
+  },
+  {
+   "pc": 1256,
+   "index": 351
+  },
+  {
+   "pc": 1268,
+   "index": 352
+  },
+  {
+   "pc": 1277,
+   "index": 353
+  },
+  {
+   "pc": 1286,
+   "index": 57
+  },
+  {
+   "pc": 1292,
+   "index": 354
+  },
+  {
+   "pc": 1304,
+   "index": 353
+  },
+  {
+   "pc": 1341,
+   "index": 352
+  },
+  {
+   "pc": 1347,
+   "index": 294
+  },
+  {
+   "pc": 1353,
+   "index": 351
+  },
+  {
+   "pc": 1365,
+   "index": 352
+  },
+  {
+   "pc": 1371,
+   "index": 294
+  },
+  {
+   "pc": 1377,
+   "index": 351
+  },
+  {
+   "pc": 1395,
+   "index": 62
+  },
+  {
+   "pc": 1401,
+   "index": 62
+  },
+  {
+   "pc": 1407,
+   "index": 355
+  },
+  {
+   "pc": 1416,
+   "index": 333
+  }
+ ],
+ "counts": {
+  "constructs": 20,
+  "props": 38,
+  "methods": 2,
+  "consts": 38,
+  "listens": 16,
+  "writes": 30,
+  "ops": 14
+ },
+ "note": "uix_vm.py trace; facts: constructed=20 props=38 calls=2 listens=16 writes=30 ops=14",
+ "warnings": [
+  "pc=1226: prop#96(Name) owner type=48 'StateNames' != object type=189 'downloadState'",
+  "pc=1238: prop#96(Name) owner type=48 'StateNames' != object type=51 'GroupHeader'",
+  "pc=1280: prop#96(Name) owner type=48 'StateNames' != object type=202 'BadgeCountOrGlyph'",
+  "pc=1307: prop#163(AutomationId) owner type=205 'GroupHeaderDivider' != object type=202 'BadgeCountOrGlyph'"
+ ],
+ "warnCount": 4
+}

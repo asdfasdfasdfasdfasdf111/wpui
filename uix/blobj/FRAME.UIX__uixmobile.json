@@ -1,0 +1,737 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 39,
+ "name": "FRAME.UIX",
+ "dll": "uixmobile.dll",
+ "index": 13,
+ "relpath": "sysui/blobs/uixmobile/uib_13.bin",
+ "objectStart": 2026,
+ "objectEnd": 3649,
+ "insns": 472,
+ "steps": 460,
+ "constructs": [
+  {
+   "pc": 544,
+   "type": 163,
+   "name": "GetTitle",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 554,
+   "type": 644,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 677,
+   "type": 547,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 680,
+   "type": 242,
+   "name": "StyledImageButton",
+   "dep": "res://StartMenu!GridDrag.uix"
+  },
+  {
+   "pc": 1292,
+   "type": 52,
+   "name": "TileSize",
+   "dep": "dll://StartMenu"
+  },
+  {
+   "pc": 1302,
+   "type": 547,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 1305,
+   "type": 293,
+   "name": "LocalizedResources",
+   "dep": "res://UIXMobile!Styles.uix"
+  },
+  {
+   "pc": 1323,
+   "type": 547,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 1335,
+   "type": 555,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 1377,
+   "type": 547,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 1399,
+   "type": 641,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 1405,
+   "type": 626,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 1417,
+   "type": 42,
+   "name": "PaddedScrollerStyle",
+   "dep": "res://StartMenu!Styles.uix"
+  },
+  {
+   "pc": 1439,
+   "type": 648,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 1573,
+   "type": 9,
+   "name": "NormalTitleStyle",
+   "dep": "res://StartMenu!Styles.uix"
+  }
+ ],
+ "props": [
+  {
+   "pc": 6,
+   "prop": 932,
+   "name": "AccessibleName",
+   "how": "set",
+   "value": "unk:sym#0"
+  },
+  {
+   "pc": 15,
+   "prop": 933,
+   "name": "Enabled",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 23,
+   "prop": 932,
+   "name": "AccessibleName",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 32,
+   "prop": 933,
+   "name": "Enabled",
+   "how": "set",
+   "value": "const#13"
+  },
+  {
+   "pc": 560,
+   "prop": 930,
+   "name": "AccentColor",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 566,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "obj@208:type#644"
+  },
+  {
+   "pc": 642,
+   "prop": 204,
+   "name": "FontFaceSemiLight",
+   "how": "set",
+   "value": "unk:cast#15"
+  },
+  {
+   "pc": 654,
+   "prop": 939,
+   "name": "CellPixelSize",
+   "how": "set",
+   "value": "unk:prop#938(<-obj@207:type#163)"
+  },
+  {
+   "pc": 686,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#317"
+  },
+  {
+   "pc": 695,
+   "prop": 171,
+   "name": "CountTextContent",
+   "how": "set",
+   "value": "const#61"
+  },
+  {
+   "pc": 698,
+   "prop": 92,
+   "name": "SolidForegroundAccent",
+   "how": "add",
+   "value": "obj@210:type#242[sym#2]"
+  },
+  {
+   "pc": 701,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "obj@209:type#547"
+  },
+  {
+   "pc": 715,
+   "prop": 942,
+   "name": "Bottom",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 734,
+   "prop": 944,
+   "name": "Dragging",
+   "how": "set",
+   "value": "unk:RelationalEquals(unk:prop#945(<-unk:call#316))"
+  },
+  {
+   "pc": 753,
+   "prop": 946,
+   "name": "Items",
+   "how": "set",
+   "value": "unk:RelationalEquals(unk:prop#867(<-unk:call#316))"
+  },
+  {
+   "pc": 765,
+   "prop": 947,
+   "name": "Handle",
+   "how": "set",
+   "value": "const#13"
+  },
+  {
+   "pc": 775,
+   "prop": 948,
+   "name": "ScrollModel",
+   "how": "set",
+   "value": "unk:sym#7"
+  },
+  {
+   "pc": 784,
+   "prop": 949,
+   "name": "FloatScrollAreaPercentage",
+   "how": "set",
+   "value": "unk:sym#10"
+  },
+  {
+   "pc": 792,
+   "prop": 948,
+   "name": "ScrollModel",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 799,
+   "prop": 949,
+   "name": "FloatScrollAreaPercentage",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 841,
+   "prop": 952,
+   "name": "ScrollStep",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:call#86)"
+  },
+  {
+   "pc": 1015,
+   "prop": 954,
+   "name": "CanScrollDown",
+   "how": "set",
+   "value": "unk:prop#191(<-unk:prop#922(<-unk:prop#953(<-obj@207:type#163)))"
+  },
+  {
+   "pc": 1044,
+   "prop": 73,
+   "name": "Top",
+   "how": "set",
+   "value": "const#2"
+  },
+  {
+   "pc": 1311,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#323"
+  },
+  {
+   "pc": 1320,
+   "prop": 92,
+   "name": "SolidForegroundAccent",
+   "how": "add",
+   "value": "obj@213:type#293[sym#7]"
+  },
+  {
+   "pc": 1329,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#324"
+  },
+  {
+   "pc": 1341,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#53"
+  },
+  {
+   "pc": 1350,
+   "prop": 163,
+   "name": "AutomationId",
+   "how": "set",
+   "value": "const#325"
+  },
+  {
+   "pc": 1359,
+   "prop": 164,
+   "name": "Style",
+   "how": "set",
+   "value": "unk:prop#941(<-unk:staticprop#940)"
+  },
+  {
+   "pc": 1365,
+   "prop": 95,
+   "name": "BaseWhiteColor",
+   "how": "set",
+   "value": "const#11"
+  },
+  {
+   "pc": 1371,
+   "prop": 166,
+   "name": "StretchingPolicy",
+   "how": "set",
+   "value": "const#55"
+  },
+  {
+   "pc": 1374,
+   "prop": 92,
+   "name": "SolidForegroundAccent",
+   "how": "add",
+   "value": "obj@215:type#555[sym#8]"
+  },
+  {
+   "pc": 1383,
+   "prop": 13,
+   "name": "ClientSize",
+   "how": "set",
+   "value": "const#19"
+  },
+  {
+   "pc": 1389,
+   "prop": 92,
+   "name": "SolidForegroundAccent",
+   "how": "add",
+   "value": "obj@216:type#547[sym#9]"
+  },
+  {
+   "pc": 1392,
+   "prop": 92,
+   "name": "SolidForegroundAccent",
+   "how": "add",
+   "value": "obj@214:type#547[sym#10]"
+  },
+  {
+   "pc": 1395,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "obj@212:type#547"
+  },
+  {
+   "pc": 1423,
+   "prop": 149,
+   "name": "LineNumber",
+   "how": "set",
+   "value": "const#326"
+  },
+  {
+   "pc": 1432,
+   "prop": 587,
+   "name": "NotPlayingIconIdle",
+   "how": "set",
+   "value": "const#252"
+  },
+  {
+   "pc": 1445,
+   "prop": 957,
+   "name": "ScrollToEndAnimation",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 1454,
+   "prop": 958,
+   "name": "IDS_ACCESSIBLE_NAME_LIST",
+   "how": "set",
+   "value": "unk:sym#12"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 39,
+   "op": 24,
+   "method": 319,
+   "name": "Height",
+   "argc": 0
+  },
+  {
+   "pc": 59,
+   "op": 26,
+   "method": 320,
+   "name": "HasLarge",
+   "argc": 1
+  },
+  {
+   "pc": 67,
+   "op": 24,
+   "method": 321,
+   "name": "SmallSize",
+   "argc": 1
+  },
+  {
+   "pc": 78,
+   "op": 26,
+   "method": 322,
+   "name": "MediumSize",
+   "argc": 1
+  },
+  {
+   "pc": 89,
+   "op": 24,
+   "method": 323,
+   "name": "LargeSize",
+   "argc": 1
+  },
+  {
+   "pc": 100,
+   "op": 26,
+   "method": 324,
+   "name": "NextSize",
+   "argc": 1
+  },
+  {
+   "pc": 105,
+   "op": 24,
+   "method": 325,
+   "name": "Right",
+   "argc": 0
+  },
+  {
+   "pc": 116,
+   "op": 26,
+   "method": 326,
+   "name": "Size",
+   "argc": 1
+  },
+  {
+   "pc": 121,
+   "op": 24,
+   "method": 327,
+   "name": "Available",
+   "argc": 0
+  },
+  {
+   "pc": 132,
+   "op": 26,
+   "method": 328,
+   "name": "FocusLocked",
+   "argc": 1
+  },
+  {
+   "pc": 137,
+   "op": 24,
+   "method": 329,
+   "name": "CanRemove",
+   "argc": 0
+  },
+  {
+   "pc": 148,
+   "op": 26,
+   "method": 330,
+   "name": "Focus",
+   "argc": 1
+  },
+  {
+   "pc": 153,
+   "op": 24,
+   "method": 331,
+   "name": "IsResizable",
+   "argc": 0
+  },
+  {
+   "pc": 159,
+   "op": 24,
+   "method": 309,
+   "name": "Style",
+   "argc": 0
+  },
+  {
+   "pc": 180,
+   "op": 26,
+   "method": 332,
+   "name": "Dragging",
+   "argc": 2
+  },
+  {
+   "pc": 191,
+   "op": 24,
+   "method": 333,
+   "name": "Enabled",
+   "argc": 1
+  },
+  {
+   "pc": 395,
+   "op": 24,
+   "method": 122,
+   "name": "Children",
+   "argc": 1
+  },
+  {
+   "pc": 432,
+   "op": 24,
+   "method": 309,
+   "name": "Style",
+   "argc": 0
+  },
+  {
+   "pc": 439,
+   "op": 24,
+   "method": 310,
+   "name": "BorderlessButtonStyle",
+   "argc": 0
+  },
+  {
+   "pc": 447,
+   "op": 24,
+   "method": 311,
+   "name": "ImageStyle",
+   "argc": 0
+  },
+  {
+   "pc": 455,
+   "op": 24,
+   "method": 312,
+   "name": "Unpin",
+   "argc": 0
+  },
+  {
+   "pc": 463,
+   "op": 24,
+   "method": 313,
+   "name": "AccessibleVisibility",
+   "argc": 0
+  },
+  {
+   "pc": 471,
+   "op": 24,
+   "method": 314,
+   "name": "Top",
+   "argc": 0
+  },
+  {
+   "pc": 479,
+   "op": 24,
+   "method": 315,
+   "name": "Right",
+   "argc": 0
+  },
+  {
+   "pc": 487,
+   "op": 24,
+   "method": 316,
+   "name": "Bottom",
+   "argc": 0
+  },
+  {
+   "pc": 513,
+   "op": 24,
+   "method": 317,
+   "name": "ChangeSizeArrowRotate",
+   "argc": 1
+  },
+  {
+   "pc": 521,
+   "op": 24,
+   "method": 318,
+   "name": "Width",
+   "argc": 0
+  },
+  {
+   "pc": 577,
+   "op": 26,
+   "method": 334,
+   "name": "IsFocusAGroup",
+   "argc": 1
+  },
+  {
+   "pc": 590,
+   "op": 24,
+   "method": 335,
+   "name": "Left",
+   "argc": 1
+  },
+  {
+   "pc": 611,
+   "op": 24,
+   "method": 213,
+   "name": "IsCustomTemplate",
+   "argc": 3
+  },
+  {
+   "pc": 817,
+   "op": 26,
+   "method": 336,
+   "name": "Clicking",
+   "argc": 2
+  },
+  {
+   "pc": 830,
+   "op": 26,
+   "method": 86,
+   "name": "TextHighColor",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 9,
+   "index": 11
+  },
+  {
+   "pc": 26,
+   "index": 13
+  },
+  {
+   "pc": 605,
+   "index": 291
+  },
+  {
+   "pc": 683,
+   "index": 317
+  },
+  {
+   "pc": 692,
+   "index": 61
+  },
+  {
+   "pc": 709,
+   "index": 11
+  },
+  {
+   "pc": 724,
+   "index": 318
+  },
+  {
+   "pc": 743,
+   "index": 319
+  },
+  {
+   "pc": 756,
+   "index": 13
+  },
+  {
+   "pc": 803,
+   "index": 320
+  },
+  {
+   "pc": 1030,
+   "index": 2
+  },
+  {
+   "pc": 1308,
+   "index": 323
+  },
+  {
+   "pc": 1326,
+   "index": 324
+  },
+  {
+   "pc": 1338,
+   "index": 53
+  },
+  {
+   "pc": 1347,
+   "index": 325
+  },
+  {
+   "pc": 1362,
+   "index": 11
+  },
+  {
+   "pc": 1368,
+   "index": 55
+  },
+  {
+   "pc": 1380,
+   "index": 19
+  },
+  {
+   "pc": 1411,
+   "index": 2
+  },
+  {
+   "pc": 1420,
+   "index": 326
+  },
+  {
+   "pc": 1429,
+   "index": 252
+  },
+  {
+   "pc": 1586,
+   "index": 11
+  },
+  {
+   "pc": 1599,
+   "index": 327
+  },
+  {
+   "pc": 1612,
+   "index": 328
+  }
+ ],
+ "counts": {
+  "constructs": 15,
+  "props": 40,
+  "methods": 32,
+  "consts": 24,
+  "listens": 30,
+  "writes": 19,
+  "ops": 13
+ },
+ "note": "uix_vm.py trace; facts: constructed=15 props=40 calls=32 listens=30 writes=19 ops=13",
+ "warnings": [
+  "pc=560: prop#930(AccentColor) owner type=154 'SystemColorsCM' != object type=644 '?'",
+  "pc=686: prop#13(ClientSize) owner type=156 'PanoramaScrollPosition' != object type=242 'StyledImageButton'",
+  "pc=695: prop#171(CountTextContent) owner type=202 'BadgeCountOrGlyph' != object type=242 'StyledImageButton'",
+  "pc=1311: prop#13(ClientSize) owner type=156 'PanoramaScrollPosition' != object type=293 'LocalizedResources'",
+  "pc=1329: prop#13(ClientSize) owner type=156 'PanoramaScrollPosition' != object type=547 '?'",
+  "pc=1341: prop#13(ClientSize) owner type=156 'PanoramaScrollPosition' != object type=555 '?'",
+  "pc=1350: prop#163(AutomationId) owner type=205 'GroupHeaderDivider' != object type=555 '?'",
+  "pc=1359: prop#164(Style) owner type=191 'Invoke_Invoke' != object type=555 '?'",
+  "pc=1365: prop#95(BaseWhiteColor) owner type=154 'SystemColorsCM' != object type=555 '?'",
+  "pc=1371: prop#166(StretchingPolicy) owner type=51 'GroupHeader' != object type=555 '?'",
+  "pc=1383: prop#13(ClientSize) owner type=156 'PanoramaScrollPosition' != object type=547 '?'",
+  "pc=1423: prop#149(LineNumber) owner type=196 'RecentlyAddedSizeHandle' != object type=42 'PaddedScrollerStyle'",
+  "pc=1445: prop#957(ScrollToEndAnimation) owner type=403 'Animations' != object type=648 '?'",
+  "pc=1454: prop#958(IDS_ACCESSIBLE_NAME_LIST) owner type=252 'StringId' != object type=648 '?'"
+ ],
+ "warnCount": 14
+}

@@ -1,0 +1,971 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 35,
+ "name": "TILETEMPLATESEARCH.UIX",
+ "dll": "startmenu.dll",
+ "index": 33,
+ "relpath": "startmenu/uib_33.bin",
+ "objectStart": 1342,
+ "objectEnd": 3180,
+ "insns": 521,
+ "steps": 502,
+ "constructs": [
+  {
+   "pc": 791,
+   "type": 108,
+   "name": "PersonaHostModel",
+   "dep": "res://StartMenu!PersonaHost.uix"
+  },
+  {
+   "pc": 1379,
+   "type": 54,
+   "name": "moving",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1672,
+   "type": 46,
+   "name": "GetIndexForEntryPoint",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1803,
+   "type": 45,
+   "name": "private_Click",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1809,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1815,
+   "type": 129,
+   "name": "StartPageModel",
+   "dep": "res://StartMenu!Data.uix"
+  },
+  {
+   "pc": 1821,
+   "type": 64,
+   "name": "List",
+   "dep": "UIXGlobal"
+  }
+ ],
+ "props": [
+  {
+   "pc": 6,
+   "prop": 63,
+   "name": "Value",
+   "how": "set",
+   "value": "const#57"
+  },
+  {
+   "pc": 94,
+   "prop": 690,
+   "name": "BlockNotificationCycling",
+   "how": "set",
+   "value": "unk:LogicalAnd(unk:sym#30)"
+  },
+  {
+   "pc": 623,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:LogicalAnd(unk:LogicalNot(unk:RelationalEquals(const#190)))"
+  },
+  {
+   "pc": 636,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:RelationalEquals(const#190))"
+  },
+  {
+   "pc": 699,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:LogicalOr(unk:LogicalOr(unk:LogicalNot(unk:call#14)))"
+  },
+  {
+   "pc": 715,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:prop#133(<-unk:sym#8))"
+  },
+  {
+   "pc": 797,
+   "prop": 687,
+   "name": "TileFlipKeyframeCommand",
+   "how": "set",
+   "value": "unk:sym#21"
+  },
+  {
+   "pc": 803,
+   "prop": 688,
+   "name": "AnimationQueueEmptyCommand",
+   "how": "set",
+   "value": "unk:sym#21"
+  },
+  {
+   "pc": 1572,
+   "prop": 690,
+   "name": "BlockNotificationCycling",
+   "how": "set",
+   "value": "unk:sym#30"
+  },
+  {
+   "pc": 1582,
+   "prop": 690,
+   "name": "BlockNotificationCycling",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 1678,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#986"
+  },
+  {
+   "pc": 1686,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#987"
+  },
+  {
+   "pc": 1694,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#989"
+  },
+  {
+   "pc": 1702,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#990"
+  },
+  {
+   "pc": 1710,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#991"
+  },
+  {
+   "pc": 1718,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#1002"
+  },
+  {
+   "pc": 1726,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#992"
+  },
+  {
+   "pc": 1734,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#993"
+  },
+  {
+   "pc": 1742,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#994"
+  },
+  {
+   "pc": 1750,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#995"
+  },
+  {
+   "pc": 1758,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#996"
+  },
+  {
+   "pc": 1766,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#997"
+  },
+  {
+   "pc": 1774,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#998"
+  },
+  {
+   "pc": 1782,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#999"
+  },
+  {
+   "pc": 1790,
+   "prop": 684,
+   "name": "Source",
+   "how": "dictadd",
+   "value": "const#1000"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 56,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 72,
+   "op": 24,
+   "method": 223,
+   "name": "LineAlignment",
+   "argc": 0
+  },
+  {
+   "pc": 102,
+   "op": 24,
+   "method": 247,
+   "name": "TokenContext",
+   "argc": 1
+  },
+  {
+   "pc": 161,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 235,
+   "op": 24,
+   "method": 245,
+   "name": "TileSize",
+   "argc": 0
+  },
+  {
+   "pc": 244,
+   "op": 24,
+   "method": 247,
+   "name": "TokenContext",
+   "argc": 1
+  },
+  {
+   "pc": 415,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 493,
+   "op": 24,
+   "method": 242,
+   "name": "ThresholdBody",
+   "argc": 0
+  },
+  {
+   "pc": 562,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 771,
+   "op": 24,
+   "method": 246,
+   "name": "Size",
+   "argc": 0
+  },
+  {
+   "pc": 830,
+   "op": 24,
+   "method": 217,
+   "name": "StripAlignment",
+   "argc": 3
+  },
+  {
+   "pc": 848,
+   "op": 24,
+   "method": 237,
+   "name": "LargeContentTextShow",
+   "argc": 0
+  },
+  {
+   "pc": 886,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 899,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 918,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 944,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 978,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 982,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1001,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1005,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1047,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1051,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1108,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1112,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1131,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1135,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1158,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1162,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1185,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1189,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1212,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1216,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1239,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1243,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1266,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1270,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1293,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1297,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1339,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1343,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1394,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1398,
+   "op": 24,
+   "method": 27,
+   "name": "TileTemplateLargeLineSpacing",
+   "argc": 1
+  },
+  {
+   "pc": 1411,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1415,
+   "op": 24,
+   "method": 27,
+   "name": "TileTemplateLargeLineSpacing",
+   "argc": 1
+  },
+  {
+   "pc": 1428,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1432,
+   "op": 24,
+   "method": 27,
+   "name": "TileTemplateLargeLineSpacing",
+   "argc": 1
+  },
+  {
+   "pc": 1445,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1449,
+   "op": 24,
+   "method": 27,
+   "name": "TileTemplateLargeLineSpacing",
+   "argc": 1
+  },
+  {
+   "pc": 1462,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1466,
+   "op": 24,
+   "method": 27,
+   "name": "TileTemplateLargeLineSpacing",
+   "argc": 1
+  },
+  {
+   "pc": 1479,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1483,
+   "op": 24,
+   "method": 27,
+   "name": "TileTemplateLargeLineSpacing",
+   "argc": 1
+  },
+  {
+   "pc": 1496,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1500,
+   "op": 24,
+   "method": 27,
+   "name": "TileTemplateLargeLineSpacing",
+   "argc": 1
+  },
+  {
+   "pc": 1513,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1517,
+   "op": 24,
+   "method": 27,
+   "name": "TileTemplateLargeLineSpacing",
+   "argc": 1
+  },
+  {
+   "pc": 1533,
+   "op": 26,
+   "method": 16,
+   "name": "TilesPerRow",
+   "argc": 3
+  },
+  {
+   "pc": 1541,
+   "op": 24,
+   "method": 25,
+   "name": "TileTemplateNormalLineSpacing",
+   "argc": 0
+  },
+  {
+   "pc": 1561,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 1592,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1603,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1614,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1625,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1636,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1647,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 1827,
+   "op": 26,
+   "method": 1,
+   "name": "Disposable",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 0,
+   "index": 57
+  },
+  {
+   "pc": 37,
+   "index": 190
+  },
+  {
+   "pc": 65,
+   "index": 982
+  },
+  {
+   "pc": 99,
+   "index": 62
+  },
+  {
+   "pc": 546,
+   "index": 190
+  },
+  {
+   "pc": 650,
+   "index": 6
+  },
+  {
+   "pc": 653,
+   "index": 983
+  },
+  {
+   "pc": 667,
+   "index": 517
+  },
+  {
+   "pc": 678,
+   "index": 6
+  },
+  {
+   "pc": 681,
+   "index": 35
+  },
+  {
+   "pc": 746,
+   "index": 190
+  },
+  {
+   "pc": 775,
+   "index": 984
+  },
+  {
+   "pc": 824,
+   "index": 985
+  },
+  {
+   "pc": 883,
+   "index": 986
+  },
+  {
+   "pc": 896,
+   "index": 987
+  },
+  {
+   "pc": 915,
+   "index": 988
+  },
+  {
+   "pc": 926,
+   "index": 190
+  },
+  {
+   "pc": 957,
+   "index": 190
+  },
+  {
+   "pc": 975,
+   "index": 989
+  },
+  {
+   "pc": 998,
+   "index": 990
+  },
+  {
+   "pc": 1018,
+   "index": 192
+  },
+  {
+   "pc": 1044,
+   "index": 991
+  },
+  {
+   "pc": 1064,
+   "index": 194
+  },
+  {
+   "pc": 1087,
+   "index": 190
+  },
+  {
+   "pc": 1105,
+   "index": 992
+  },
+  {
+   "pc": 1128,
+   "index": 993
+  },
+  {
+   "pc": 1155,
+   "index": 994
+  },
+  {
+   "pc": 1182,
+   "index": 995
+  },
+  {
+   "pc": 1209,
+   "index": 996
+  },
+  {
+   "pc": 1236,
+   "index": 997
+  },
+  {
+   "pc": 1263,
+   "index": 998
+  },
+  {
+   "pc": 1290,
+   "index": 999
+  },
+  {
+   "pc": 1310,
+   "index": 192
+  },
+  {
+   "pc": 1336,
+   "index": 1000
+  },
+  {
+   "pc": 1356,
+   "index": 194
+  },
+  {
+   "pc": 1391,
+   "index": 989
+  },
+  {
+   "pc": 1408,
+   "index": 992
+  },
+  {
+   "pc": 1425,
+   "index": 993
+  },
+  {
+   "pc": 1442,
+   "index": 994
+  },
+  {
+   "pc": 1459,
+   "index": 995
+  },
+  {
+   "pc": 1476,
+   "index": 996
+  },
+  {
+   "pc": 1493,
+   "index": 997
+  },
+  {
+   "pc": 1510,
+   "index": 998
+  },
+  {
+   "pc": 1576,
+   "index": 62
+  },
+  {
+   "pc": 1589,
+   "index": 987
+  },
+  {
+   "pc": 1600,
+   "index": 988
+  },
+  {
+   "pc": 1611,
+   "index": 990
+  },
+  {
+   "pc": 1622,
+   "index": 999
+  },
+  {
+   "pc": 1633,
+   "index": 991
+  },
+  {
+   "pc": 1644,
+   "index": 1000
+  },
+  {
+   "pc": 1675,
+   "index": 986
+  },
+  {
+   "pc": 1683,
+   "index": 987
+  },
+  {
+   "pc": 1691,
+   "index": 989
+  },
+  {
+   "pc": 1699,
+   "index": 990
+  },
+  {
+   "pc": 1707,
+   "index": 991
+  },
+  {
+   "pc": 1715,
+   "index": 1002
+  },
+  {
+   "pc": 1723,
+   "index": 992
+  },
+  {
+   "pc": 1731,
+   "index": 993
+  },
+  {
+   "pc": 1739,
+   "index": 994
+  },
+  {
+   "pc": 1747,
+   "index": 995
+  },
+  {
+   "pc": 1755,
+   "index": 996
+  },
+  {
+   "pc": 1763,
+   "index": 997
+  },
+  {
+   "pc": 1771,
+   "index": 998
+  },
+  {
+   "pc": 1779,
+   "index": 999
+  },
+  {
+   "pc": 1787,
+   "index": 1000
+  }
+ ],
+ "counts": {
+  "constructs": 7,
+  "props": 25,
+  "methods": 66,
+  "consts": 65,
+  "listens": 7,
+  "writes": 19,
+  "ops": 79
+ },
+ "note": "uix_vm.py trace; facts: constructed=7 props=25 calls=66 listens=7 writes=19 ops=79",
+ "warnings": [],
+ "warnCount": 0
+}

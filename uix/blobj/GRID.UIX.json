@@ -1,0 +1,3695 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 35,
+ "name": "GRID.UIX",
+ "dll": "startmenu.dll",
+ "index": 37,
+ "relpath": "startmenu/uib_37.bin",
+ "objectStart": 5434,
+ "objectEnd": 12948,
+ "insns": 2221,
+ "steps": 1962,
+ "constructs": [
+  {
+   "pc": 173,
+   "type": 21,
+   "name": "GetBackgroundColor",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 186,
+   "type": 21,
+   "name": "GetBackgroundColor",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1538,
+   "type": 65,
+   "name": "CellRectangle",
+   "dep": "res://StartMenu!CellTypes.uix"
+  },
+  {
+   "pc": 1901,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1914,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1927,
+   "type": 22,
+   "name": "private_ListProperties",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1940,
+   "type": 16,
+   "name": "EnterpriseManaged",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1953,
+   "type": 40,
+   "name": "ScrollerStyle",
+   "dep": "res://UIXMobile!Styles.uix"
+  },
+  {
+   "pc": 1969,
+   "type": 45,
+   "name": "private_Click",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1987,
+   "type": 400,
+   "name": "Scroller",
+   "dep": "res://UIXMobile!Scroller.uix"
+  },
+  {
+   "pc": 2042,
+   "type": 86,
+   "name": "CellDelegates",
+   "dep": "res://StartMenu!GridCell.uix"
+  },
+  {
+   "pc": 2069,
+   "type": 388,
+   "name": "GridScrollerContentModel",
+   "dep": "res://StartMenu!Grid.uix"
+  },
+  {
+   "pc": 2126,
+   "type": 88,
+   "name": "GridInteractivityHelper",
+   "dep": "res://StartMenu!GridDragModel.uix"
+  },
+  {
+   "pc": 2155,
+   "type": 404,
+   "name": "ParallaxScrollInfo",
+   "dep": "res://StartMenu!Data.uix"
+  },
+  {
+   "pc": 2196,
+   "type": 64,
+   "name": "List",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 2208,
+   "type": 172,
+   "name": "CellRectangle",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 2232,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 2238,
+   "type": 267,
+   "name": "HighContrastBorder",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 2280,
+   "type": 239,
+   "name": "PopupManager",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 2304,
+   "type": 239,
+   "name": "PopupManager",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 2410,
+   "type": 22,
+   "name": "private_ListProperties",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 2423,
+   "type": 16,
+   "name": "EnterpriseManaged",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 2436,
+   "type": 15,
+   "name": "AppListIconShadeOpacity",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 2609,
+   "type": 65,
+   "name": "CellRectangle",
+   "dep": "res://StartMenu!CellTypes.uix"
+  },
+  {
+   "pc": 6089,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6101,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6113,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6137,
+   "type": 225,
+   "name": "ApplicationOrderRefreshPending",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6155,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6173,
+   "type": 205,
+   "name": "GroupHeaderDivider",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6191,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6209,
+   "type": 205,
+   "name": "GroupHeaderDivider",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6233,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6257,
+   "type": 225,
+   "name": "ApplicationOrderRefreshPending",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6275,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6293,
+   "type": 205,
+   "name": "GroupHeaderDivider",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6311,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6329,
+   "type": 205,
+   "name": "GroupHeaderDivider",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6353,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6368,
+   "type": 190,
+   "name": "ContainerHasKeyFocus",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6437,
+   "type": 140,
+   "name": "AppListModel",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6483,
+   "type": 399,
+   "name": "DropTarget",
+   "dep": "res://StartMenu!GridDrop.uix"
+  },
+  {
+   "pc": 6510,
+   "type": 140,
+   "name": "AppListModel",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6570,
+   "type": 404,
+   "name": "ParallaxScrollInfo",
+   "dep": "res://StartMenu!Data.uix"
+  },
+  {
+   "pc": 6593,
+   "type": 88,
+   "name": "GridInteractivityHelper",
+   "dep": "res://StartMenu!GridDragModel.uix"
+  },
+  {
+   "pc": 6602,
+   "type": 16,
+   "name": "EnterpriseManaged",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6608,
+   "type": 16,
+   "name": "EnterpriseManaged",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6638,
+   "type": 130,
+   "name": "PageState",
+   "dep": "dll://UIXMobile"
+  },
+  {
+   "pc": 6650,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6665,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6695,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6722,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6737,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6767,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6794,
+   "type": 37,
+   "name": "Width",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6830,
+   "type": 37,
+   "name": "Width",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6866,
+   "type": 37,
+   "name": "Width",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6902,
+   "type": 37,
+   "name": "Width",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 6938,
+   "type": 64,
+   "name": "List",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7099,
+   "type": 88,
+   "name": "GridInteractivityHelper",
+   "dep": "res://StartMenu!GridDragModel.uix"
+  },
+  {
+   "pc": 7129,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7144,
+   "type": 163,
+   "name": "GetTitle",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7168,
+   "type": 163,
+   "name": "GetTitle",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7196,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7211,
+   "type": 163,
+   "name": "GetTitle",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7235,
+   "type": 163,
+   "name": "GetTitle",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7263,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7278,
+   "type": 35,
+   "name": "Enabled",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7302,
+   "type": 35,
+   "name": "Enabled",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7330,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7345,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7375,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7403,
+   "type": 37,
+   "name": "Width",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7428,
+   "type": 37,
+   "name": "Width",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7453,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7468,
+   "type": 35,
+   "name": "Enabled",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 7492,
+   "type": 35,
+   "name": "Enabled",
+   "dep": "UIXGlobal"
+  }
+ ],
+ "props": [
+  {
+   "pc": 282,
+   "prop": 977,
+   "name": "RepeaterMargins",
+   "how": "set",
+   "value": "unk:sym#13"
+  },
+  {
+   "pc": 292,
+   "prop": 978,
+   "name": "ScrollerMinimumWidth",
+   "how": "set",
+   "value": "unk:sym#14"
+  },
+  {
+   "pc": 308,
+   "prop": 979,
+   "name": "ViewportSize",
+   "how": "set",
+   "value": "unk:prop#254(<-unk:prop#253(<-unk:sym#30))"
+  },
+  {
+   "pc": 321,
+   "prop": 980,
+   "name": "Interactive",
+   "how": "set",
+   "value": "unk:prop#981(<-unk:sym#20)"
+  },
+  {
+   "pc": 331,
+   "prop": 383,
+   "name": "FloatScrolling",
+   "how": "set",
+   "value": "unk:sym#35"
+  },
+  {
+   "pc": 676,
+   "prop": 987,
+   "name": "ScrollBarEnabled",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:prop#406(<-unk:sym#20))"
+  },
+  {
+   "pc": 685,
+   "prop": 418,
+   "name": "Scale",
+   "how": "set",
+   "value": "unk:staticprop#983"
+  },
+  {
+   "pc": 694,
+   "prop": 143,
+   "name": "CenterPointPercent",
+   "how": "set",
+   "value": "const#115"
+  },
+  {
+   "pc": 726,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "obj@45:type#22"
+  },
+  {
+   "pc": 750,
+   "prop": 181,
+   "name": "Padding",
+   "how": "set",
+   "value": "obj@46:type#22"
+  },
+  {
+   "pc": 767,
+   "prop": 405,
+   "name": "Enabled",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:prop#406(<-unk:sym#20))"
+  },
+  {
+   "pc": 794,
+   "prop": 405,
+   "name": "Enabled",
+   "how": "set",
+   "value": "unk:LogicalOr(unk:prop#406(<-unk:sym#20))"
+  },
+  {
+   "pc": 1090,
+   "prop": 990,
+   "name": "ScrollRootRelativeTo",
+   "how": "set",
+   "value": "unk:prop#992(<-unk:prop#991(<-unk:sym#30))"
+  },
+  {
+   "pc": 1110,
+   "prop": 993,
+   "name": "ScrollerDragging",
+   "how": "set",
+   "value": "unk:RelationalNotEquals(unk:prop#988(<-unk:sym#30))"
+  },
+  {
+   "pc": 1769,
+   "prop": 976,
+   "name": "DefaultFocusCellIndex",
+   "how": "set",
+   "value": "unk:call#360"
+  },
+  {
+   "pc": 1993,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1181"
+  },
+  {
+   "pc": 2002,
+   "prop": 163,
+   "name": "AutomationId",
+   "how": "set",
+   "value": "const#1181"
+  },
+  {
+   "pc": 2008,
+   "prop": 948,
+   "name": "ScrollModel",
+   "how": "set",
+   "value": "const#57"
+  },
+  {
+   "pc": 2014,
+   "prop": 971,
+   "name": "ContentModel",
+   "how": "set",
+   "value": "unk:sym#19"
+  },
+  {
+   "pc": 2020,
+   "prop": 972,
+   "name": "ContentType",
+   "how": "set",
+   "value": "type#406"
+  },
+  {
+   "pc": 2026,
+   "prop": 973,
+   "name": "Style",
+   "how": "set",
+   "value": "obj@52:type#40"
+  },
+  {
+   "pc": 2032,
+   "prop": 974,
+   "name": "PageStateKey",
+   "how": "set",
+   "value": "obj@53:type#45"
+  },
+  {
+   "pc": 2038,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@54:type#400[sym#30]"
+  },
+  {
+   "pc": 2048,
+   "prop": 400,
+   "name": "ContentType",
+   "how": "set",
+   "value": "method#357"
+  },
+  {
+   "pc": 2054,
+   "prop": 399,
+   "name": "ContentParameters",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 2060,
+   "prop": 424,
+   "name": "CellClickHandler",
+   "how": "set",
+   "value": "method#358"
+  },
+  {
+   "pc": 2075,
+   "prop": 959,
+   "name": "GridModel",
+   "how": "set",
+   "value": "const#1187"
+  },
+  {
+   "pc": 2081,
+   "prop": 960,
+   "name": "ScrollModel",
+   "how": "set",
+   "value": "const#57"
+  },
+  {
+   "pc": 2087,
+   "prop": 961,
+   "name": "CellHostType",
+   "how": "set",
+   "value": "type#255"
+  },
+  {
+   "pc": 2093,
+   "prop": 962,
+   "name": "CellPositionerType",
+   "how": "set",
+   "value": "type#262"
+  },
+  {
+   "pc": 2099,
+   "prop": 963,
+   "name": "FooterType",
+   "how": "set",
+   "value": "type#125"
+  },
+  {
+   "pc": 2105,
+   "prop": 964,
+   "name": "ExpandedGroupHeaderType",
+   "how": "set",
+   "value": "type#394"
+  },
+  {
+   "pc": 2111,
+   "prop": 965,
+   "name": "ExpandedGroupFooterType",
+   "how": "set",
+   "value": "type#397"
+  },
+  {
+   "pc": 2117,
+   "prop": 966,
+   "name": "CellDelegates",
+   "how": "set",
+   "value": "obj@55:type#86"
+  },
+  {
+   "pc": 2132,
+   "prop": 967,
+   "name": "Model",
+   "how": "set",
+   "value": "const#1187"
+  },
+  {
+   "pc": 2214,
+   "prop": 62,
+   "name": "AutoRepeat",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 2220,
+   "prop": 153,
+   "name": "Enabled",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 2226,
+   "prop": 61,
+   "name": "Interval",
+   "how": "set",
+   "value": "const#1193"
+  },
+  {
+   "pc": 2244,
+   "prop": 305,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1194"
+  },
+  {
+   "pc": 2250,
+   "prop": 306,
+   "name": "HandlerStage",
+   "how": "set",
+   "value": "const#1195"
+  },
+  {
+   "pc": 2256,
+   "prop": 395,
+   "name": "Key",
+   "how": "set",
+   "value": "const#1196"
+  },
+  {
+   "pc": 2262,
+   "prop": 396,
+   "name": "RequiredModifiers",
+   "how": "set",
+   "value": "const#478"
+  },
+  {
+   "pc": 2268,
+   "prop": 397,
+   "name": "DisallowedModifiers",
+   "how": "set",
+   "value": "const#469"
+  },
+  {
+   "pc": 2274,
+   "prop": 970,
+   "name": "InvokeOn",
+   "how": "set",
+   "value": "const#1197"
+  },
+  {
+   "pc": 2277,
+   "prop": 304,
+   "name": "Input",
+   "how": "add",
+   "value": "obj@62:type#267"
+  },
+  {
+   "pc": 2286,
+   "prop": 305,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1198"
+  },
+  {
+   "pc": 2292,
+   "prop": 306,
+   "name": "HandlerStage",
+   "how": "set",
+   "value": "const#415"
+  },
+  {
+   "pc": 2298,
+   "prop": 969,
+   "name": "InvokeOn",
+   "how": "set",
+   "value": "const#1197"
+  },
+  {
+   "pc": 2301,
+   "prop": 304,
+   "name": "Input",
+   "how": "add",
+   "value": "obj@63:type#239"
+  },
+  {
+   "pc": 2310,
+   "prop": 305,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1199"
+  },
+  {
+   "pc": 2316,
+   "prop": 306,
+   "name": "HandlerStage",
+   "how": "set",
+   "value": "const#1090"
+  },
+  {
+   "pc": 2322,
+   "prop": 344,
+   "name": "ClickType",
+   "how": "set",
+   "value": "const#1200"
+  },
+  {
+   "pc": 2328,
+   "prop": 968,
+   "name": "Handle",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 2331,
+   "prop": 304,
+   "name": "Input",
+   "how": "add",
+   "value": "obj@64:type#239"
+  },
+  {
+   "pc": 2455,
+   "prop": 135,
+   "name": "Source",
+   "how": "set",
+   "value": "unk:prop#946(<-unk:prop#959(<-const#1187))"
+  },
+  {
+   "pc": 2468,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "unk:prop#977(<-const#1187)"
+  },
+  {
+   "pc": 2599,
+   "prop": 1010,
+   "name": "SourceChangedDueToNewTilePinned",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 2615,
+   "prop": 282,
+   "name": "Left",
+   "how": "set",
+   "value": "const#333"
+  },
+  {
+   "pc": 2621,
+   "prop": 283,
+   "name": "Top",
+   "how": "set",
+   "value": "const#333"
+  },
+  {
+   "pc": 2633,
+   "prop": 284,
+   "name": "Right",
+   "how": "set",
+   "value": "unk:prop#380(<-unk:prop#959(<-const#1187))"
+  },
+  {
+   "pc": 2639,
+   "prop": 285,
+   "name": "Bottom",
+   "how": "set",
+   "value": "const#398"
+  },
+  {
+   "pc": 2682,
+   "prop": 362,
+   "name": "MinimumSize",
+   "how": "set",
+   "value": "obj@69:type#15"
+  },
+  {
+   "pc": 2694,
+   "prop": 227,
+   "name": "MaximumSize",
+   "how": "set",
+   "value": "unk:prop#362(<-unk:sym#27)"
+  },
+  {
+   "pc": 2720,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "obj@70:type#22"
+  },
+  {
+   "pc": 2745,
+   "prop": 1014,
+   "name": "ListPadding",
+   "how": "set",
+   "value": "unk:MathAdd(obj@71:type#22)"
+  },
+  {
+   "pc": 2767,
+   "prop": 362,
+   "name": "MinimumSize",
+   "how": "set",
+   "value": "obj@72:type#15"
+  },
+  {
+   "pc": 2831,
+   "prop": 1016,
+   "name": "ScrollerMaxScrollPosition",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:MathSubtract(const#0))"
+  },
+  {
+   "pc": 2853,
+   "prop": 1017,
+   "name": "ScrollerCurrentScrollPosition",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:prop#1015(<-unk:prop#960(<-const#1187)))"
+  },
+  {
+   "pc": 2874,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:RelationalNotEquals(unk:prop#297(<-unk:prop#959(<-const#1187)))"
+  },
+  {
+   "pc": 2907,
+   "prop": 144,
+   "name": "Margins",
+   "how": "static-assign",
+   "value": "obj@60:type#172"
+  },
+  {
+   "pc": 2913,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "obj@60:type#172"
+  },
+  {
+   "pc": 2990,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "type#262"
+  },
+  {
+   "pc": 3027,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "unk:MathAdd(type#125)"
+  },
+  {
+   "pc": 3156,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:prop#133(<-obj@57:type#88))"
+  },
+  {
+   "pc": 3172,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:prop#133(<-obj@61:type#4))"
+  },
+  {
+   "pc": 3486,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "unk:prop#144(<-obj@61:type#4)"
+  },
+  {
+   "pc": 3498,
+   "prop": 362,
+   "name": "MinimumSize",
+   "how": "set",
+   "value": "unk:prop#362(<-obj@61:type#4)"
+  },
+  {
+   "pc": 3510,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "unk:prop#144(<-null)"
+  },
+  {
+   "pc": 3522,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "unk:prop#144(<-const#6)"
+  },
+  {
+   "pc": 3534,
+   "prop": 227,
+   "name": "MaximumSize",
+   "how": "static-assign",
+   "value": "obj@53:type#45"
+  },
+  {
+   "pc": 3540,
+   "prop": 362,
+   "name": "MinimumSize",
+   "how": "set",
+   "value": "obj@53:type#45"
+  },
+  {
+   "pc": 3552,
+   "prop": 227,
+   "name": "MaximumSize",
+   "how": "static-assign",
+   "value": "obj@55:type#86"
+  },
+  {
+   "pc": 3558,
+   "prop": 362,
+   "name": "MinimumSize",
+   "how": "set",
+   "value": "obj@55:type#86"
+  },
+  {
+   "pc": 3567,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "const#57"
+  },
+  {
+   "pc": 3576,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 4954,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "obj@76:type#22"
+  },
+  {
+   "pc": 4978,
+   "prop": 362,
+   "name": "MinimumSize",
+   "how": "set",
+   "value": "obj@77:type#15"
+  },
+  {
+   "pc": 4999,
+   "prop": 227,
+   "name": "MaximumSize",
+   "how": "static-assign",
+   "value": "unk:sym#53"
+  },
+  {
+   "pc": 5005,
+   "prop": 362,
+   "name": "MinimumSize",
+   "how": "set",
+   "value": "unk:sym#53"
+  },
+  {
+   "pc": 5032,
+   "prop": 227,
+   "name": "MaximumSize",
+   "how": "static-assign",
+   "value": "unk:sym#54"
+  },
+  {
+   "pc": 5038,
+   "prop": 362,
+   "name": "MinimumSize",
+   "how": "set",
+   "value": "unk:sym#54"
+  },
+  {
+   "pc": 5066,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "obj@80:type#22"
+  },
+  {
+   "pc": 5107,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "obj@81:type#22"
+  },
+  {
+   "pc": 5196,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathNegate(unk:MathAdd(unk:prop#371(<-unk:call#74)))"
+  },
+  {
+   "pc": 5222,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:MathNegate(unk:MathAdd(unk:MathAdd(unk:prop#371(<-unk:call#74))))"
+  },
+  {
+   "pc": 5267,
+   "prop": 52,
+   "name": "Delay",
+   "how": "set",
+   "value": "unk:MathAdd(unk:staticprop#374)"
+  },
+  {
+   "pc": 5574,
+   "prop": 1010,
+   "name": "SourceChangedDueToNewTilePinned",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 6095,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#212"
+  },
+  {
+   "pc": 6107,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1201"
+  },
+  {
+   "pc": 6119,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#442"
+  },
+  {
+   "pc": 6128,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#789"
+  },
+  {
+   "pc": 6134,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 6143,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1202"
+  },
+  {
+   "pc": 6152,
+   "prop": 220,
+   "name": "Orientation",
+   "how": "set",
+   "value": "const#300"
+  },
+  {
+   "pc": 6161,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1203"
+  },
+  {
+   "pc": 6170,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#789"
+  },
+  {
+   "pc": 6179,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1204"
+  },
+  {
+   "pc": 6185,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@87:type#205[sym#15]"
+  },
+  {
+   "pc": 6188,
+   "prop": 221,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@86:type#189[sym#16]"
+  },
+  {
+   "pc": 6197,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1205"
+  },
+  {
+   "pc": 6206,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#789"
+  },
+  {
+   "pc": 6215,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1206"
+  },
+  {
+   "pc": 6221,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@89:type#205[sym#17]"
+  },
+  {
+   "pc": 6224,
+   "prop": 221,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@88:type#189[sym#18]"
+  },
+  {
+   "pc": 6227,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@85:type#225[sym#19]"
+  },
+  {
+   "pc": 6230,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@84:type#189[sym#20]"
+  },
+  {
+   "pc": 6239,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1207"
+  },
+  {
+   "pc": 6248,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#789"
+  },
+  {
+   "pc": 6254,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 6263,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1208"
+  },
+  {
+   "pc": 6272,
+   "prop": 220,
+   "name": "Orientation",
+   "how": "set",
+   "value": "const#300"
+  },
+  {
+   "pc": 6281,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1209"
+  },
+  {
+   "pc": 6290,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#789"
+  },
+  {
+   "pc": 6299,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1210"
+  },
+  {
+   "pc": 6305,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@93:type#205[sym#21]"
+  },
+  {
+   "pc": 6308,
+   "prop": 221,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@92:type#189[sym#22]"
+  },
+  {
+   "pc": 6317,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1211"
+  },
+  {
+   "pc": 6326,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#789"
+  },
+  {
+   "pc": 6335,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1212"
+  },
+  {
+   "pc": 6341,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@95:type#205[sym#23]"
+  },
+  {
+   "pc": 6344,
+   "prop": 221,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@94:type#189[sym#24]"
+  },
+  {
+   "pc": 6347,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@91:type#225[sym#25]"
+  },
+  {
+   "pc": 6350,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@90:type#189[sym#26]"
+  },
+  {
+   "pc": 6359,
+   "prop": 157,
+   "name": "Layout",
+   "how": "set",
+   "value": "const#460"
+  },
+  {
+   "pc": 6365,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#789"
+  },
+  {
+   "pc": 6374,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1085"
+  },
+  {
+   "pc": 6383,
+   "prop": 1002,
+   "name": "Navigation",
+   "how": "set",
+   "value": "const#1213"
+  },
+  {
+   "pc": 6389,
+   "prop": 491,
+   "name": "AutomationId",
+   "how": "set",
+   "value": "const#1214"
+  },
+  {
+   "pc": 6395,
+   "prop": 123,
+   "name": "ContentName",
+   "how": "set",
+   "value": "const#1215"
+  },
+  {
+   "pc": 6398,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@97:type#190[sym#27]"
+  },
+  {
+   "pc": 6419,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1216"
+  },
+  {
+   "pc": 6434,
+   "prop": 1003,
+   "name": "ListModel",
+   "how": "set",
+   "value": "const#1187"
+  },
+  {
+   "pc": 6443,
+   "prop": 335,
+   "name": "Left",
+   "how": "set",
+   "value": "const#1217"
+  },
+  {
+   "pc": 6449,
+   "prop": 315,
+   "name": "Right",
+   "how": "set",
+   "value": "const#1218"
+  },
+  {
+   "pc": 6455,
+   "prop": 314,
+   "name": "Top",
+   "how": "set",
+   "value": "const#1218"
+  },
+  {
+   "pc": 6464,
+   "prop": 159,
+   "name": "LayoutInput",
+   "how": "set",
+   "value": "obj@99:type#140"
+  },
+  {
+   "pc": 6470,
+   "prop": 148,
+   "name": "Animations",
+   "how": "add",
+   "value": "unk:staticprop#1004"
+  },
+  {
+   "pc": 6480,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@98:type#125[sym#28]"
+  },
+  {
+   "pc": 6489,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1179"
+  },
+  {
+   "pc": 6498,
+   "prop": 163,
+   "name": "AutomationId",
+   "how": "set",
+   "value": "const#1179"
+  },
+  {
+   "pc": 6507,
+   "prop": 1005,
+   "name": "GridModel",
+   "how": "set",
+   "value": "unk:prop#959(<-const#1187)"
+  },
+  {
+   "pc": 6516,
+   "prop": 335,
+   "name": "Left",
+   "how": "set",
+   "value": "const#1217"
+  },
+  {
+   "pc": 6522,
+   "prop": 315,
+   "name": "Right",
+   "how": "set",
+   "value": "const#1218"
+  },
+  {
+   "pc": 6528,
+   "prop": 314,
+   "name": "Top",
+   "how": "set",
+   "value": "const#1217"
+  },
+  {
+   "pc": 6534,
+   "prop": 316,
+   "name": "Bottom",
+   "how": "set",
+   "value": "const#1219"
+  },
+  {
+   "pc": 6537,
+   "prop": 159,
+   "name": "LayoutInput",
+   "how": "set",
+   "value": "obj@101:type#140"
+  },
+  {
+   "pc": 6543,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@100:type#399[sym#29]"
+  },
+  {
+   "pc": 6546,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@96:type#189"
+  },
+  {
+   "pc": 6549,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@83:type#189[sym#30]"
+  },
+  {
+   "pc": 6552,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@82:type#189[sym#31]"
+  },
+  {
+   "pc": 6644,
+   "prop": 723,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1087"
+  },
+  {
+   "pc": 6656,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1220"
+  },
+  {
+   "pc": 6662,
+   "prop": 29,
+   "name": "Type",
+   "how": "set",
+   "value": "const#78"
+  },
+  {
+   "pc": 6671,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 6677,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6683,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "const#136"
+  },
+  {
+   "pc": 6689,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#81"
+  },
+  {
+   "pc": 6692,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@108:type#170"
+  },
+  {
+   "pc": 6701,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#449"
+  },
+  {
+   "pc": 6707,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 6713,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 6716,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@109:type#170"
+  },
+  {
+   "pc": 6728,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1221"
+  },
+  {
+   "pc": 6734,
+   "prop": 29,
+   "name": "Type",
+   "how": "set",
+   "value": "const#78"
+  },
+  {
+   "pc": 6743,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 6749,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 6755,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "const#136"
+  },
+  {
+   "pc": 6761,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#81"
+  },
+  {
+   "pc": 6764,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@111:type#170"
+  },
+  {
+   "pc": 6773,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#449"
+  },
+  {
+   "pc": 6779,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 6785,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 6788,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@112:type#170"
+  },
+  {
+   "pc": 6800,
+   "prop": 48,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1222"
+  },
+  {
+   "pc": 6806,
+   "prop": 53,
+   "name": "Source",
+   "how": "set",
+   "value": "obj@107:type#31"
+  },
+  {
+   "pc": 6812,
+   "prop": 52,
+   "name": "Delay",
+   "how": "set",
+   "value": "const#1223"
+  },
+  {
+   "pc": 6818,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 6824,
+   "prop": 359,
+   "name": "TimeScale",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 6836,
+   "prop": 48,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1224"
+  },
+  {
+   "pc": 6842,
+   "prop": 53,
+   "name": "Source",
+   "how": "set",
+   "value": "obj@110:type#31"
+  },
+  {
+   "pc": 6848,
+   "prop": 52,
+   "name": "Delay",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 6854,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 6860,
+   "prop": 359,
+   "name": "TimeScale",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 6872,
+   "prop": 48,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1225"
+  },
+  {
+   "pc": 6878,
+   "prop": 53,
+   "name": "Source",
+   "how": "set",
+   "value": "unk:staticprop#1001"
+  },
+  {
+   "pc": 6884,
+   "prop": 52,
+   "name": "Delay",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 6890,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 6896,
+   "prop": 359,
+   "name": "TimeScale",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 6908,
+   "prop": 48,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1226"
+  },
+  {
+   "pc": 6914,
+   "prop": 53,
+   "name": "Source",
+   "how": "set",
+   "value": "unk:staticprop#1001"
+  },
+  {
+   "pc": 6920,
+   "prop": 52,
+   "name": "Delay",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 6926,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 6932,
+   "prop": 359,
+   "name": "TimeScale",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 6944,
+   "prop": 11,
+   "name": "Priority",
+   "how": "set",
+   "value": "const#56"
+  },
+  {
+   "pc": 6975,
+   "prop": 1021,
+   "name": "HostType",
+   "how": "set",
+   "value": "unk:prop#961(<-const#1187)"
+  },
+  {
+   "pc": 7000,
+   "prop": 1022,
+   "name": "HostAutomationId",
+   "how": "set",
+   "value": "unk:call#379"
+  },
+  {
+   "pc": 7032,
+   "prop": 163,
+   "name": "AutomationId",
+   "how": "set",
+   "value": "unk:call#199"
+  },
+  {
+   "pc": 7044,
+   "prop": 1023,
+   "name": "Model",
+   "how": "set",
+   "value": "unk:sym#83"
+  },
+  {
+   "pc": 7059,
+   "prop": 1024,
+   "name": "GridModel",
+   "how": "set",
+   "value": "unk:prop#959(<-const#1187)"
+  },
+  {
+   "pc": 7074,
+   "prop": 1025,
+   "name": "CellDelegates",
+   "how": "set",
+   "value": "unk:prop#966(<-const#1187)"
+  },
+  {
+   "pc": 7135,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1228"
+  },
+  {
+   "pc": 7141,
+   "prop": 29,
+   "name": "Type",
+   "how": "set",
+   "value": "const#499"
+  },
+  {
+   "pc": 7150,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 7156,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 7162,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#147"
+  },
+  {
+   "pc": 7165,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@121:type#163"
+  },
+  {
+   "pc": 7174,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#162"
+  },
+  {
+   "pc": 7180,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 7183,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@122:type#163"
+  },
+  {
+   "pc": 7202,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1229"
+  },
+  {
+   "pc": 7208,
+   "prop": 29,
+   "name": "Type",
+   "how": "set",
+   "value": "const#499"
+  },
+  {
+   "pc": 7217,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 7223,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 7229,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#147"
+  },
+  {
+   "pc": 7232,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@124:type#163"
+  },
+  {
+   "pc": 7241,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#75"
+  },
+  {
+   "pc": 7247,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 7250,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@125:type#163"
+  },
+  {
+   "pc": 7269,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1230"
+  },
+  {
+   "pc": 7275,
+   "prop": 29,
+   "name": "Type",
+   "how": "set",
+   "value": "const#72"
+  },
+  {
+   "pc": 7284,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 7290,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 7296,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#172"
+  },
+  {
+   "pc": 7299,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@127:type#35"
+  },
+  {
+   "pc": 7308,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#93"
+  },
+  {
+   "pc": 7314,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 7317,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@128:type#35"
+  },
+  {
+   "pc": 7336,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1231"
+  },
+  {
+   "pc": 7342,
+   "prop": 29,
+   "name": "Type",
+   "how": "set",
+   "value": "const#109"
+  },
+  {
+   "pc": 7351,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 7357,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 7363,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 7369,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#81"
+  },
+  {
+   "pc": 7372,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@130:type#170"
+  },
+  {
+   "pc": 7381,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#1232"
+  },
+  {
+   "pc": 7387,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "const#136"
+  },
+  {
+   "pc": 7390,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@131:type#170"
+  },
+  {
+   "pc": 7409,
+   "prop": 48,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1233"
+  },
+  {
+   "pc": 7415,
+   "prop": 53,
+   "name": "Source",
+   "how": "set",
+   "value": "unk:staticprop#1026"
+  },
+  {
+   "pc": 7434,
+   "prop": 48,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1234"
+  },
+  {
+   "pc": 7440,
+   "prop": 53,
+   "name": "Source",
+   "how": "set",
+   "value": "unk:staticprop#1027"
+  },
+  {
+   "pc": 7459,
+   "prop": 28,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1235"
+  },
+  {
+   "pc": 7465,
+   "prop": 29,
+   "name": "Type",
+   "how": "set",
+   "value": "const#72"
+  },
+  {
+   "pc": 7474,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 7480,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#73"
+  },
+  {
+   "pc": 7486,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#81"
+  },
+  {
+   "pc": 7489,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@135:type#35"
+  },
+  {
+   "pc": 7498,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#1232"
+  },
+  {
+   "pc": 7504,
+   "prop": 32,
+   "name": "RelativeTo",
+   "how": "set",
+   "value": "const#76"
+  },
+  {
+   "pc": 7507,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@136:type#35"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 159,
+   "op": 26,
+   "method": 97,
+   "name": "Techniques",
+   "argc": 1
+  },
+  {
+   "pc": 234,
+   "op": 24,
+   "method": 304,
+   "name": "Input",
+   "argc": 0
+  },
+  {
+   "pc": 240,
+   "op": 24,
+   "method": 361,
+   "name": "ShowFar",
+   "argc": 0
+  },
+  {
+   "pc": 246,
+   "op": 24,
+   "method": 362,
+   "name": "MinimumSize",
+   "argc": 0
+  },
+  {
+   "pc": 361,
+   "op": 24,
+   "method": 79,
+   "name": "ChromaReplacement",
+   "argc": 1
+  },
+  {
+   "pc": 368,
+   "op": 24,
+   "method": 91,
+   "name": "MediumBorderMargins",
+   "argc": 0
+  },
+  {
+   "pc": 397,
+   "op": 24,
+   "method": 74,
+   "name": "Right",
+   "argc": 1
+  },
+  {
+   "pc": 493,
+   "op": 26,
+   "method": 76,
+   "name": "AppIconSize",
+   "argc": 1
+  },
+  {
+   "pc": 557,
+   "op": 24,
+   "method": 80,
+   "name": "PageBackgroundColor",
+   "argc": 0
+  },
+  {
+   "pc": 598,
+   "op": 24,
+   "method": 115,
+   "name": "START_PAGE_ENTERPRISE_MANAGED_ACCESSIBLE_NAME",
+   "argc": 1
+  },
+  {
+   "pc": 644,
+   "op": 24,
+   "method": 59,
+   "name": "Value",
+   "argc": 1
+  },
+  {
+   "pc": 811,
+   "op": 24,
+   "method": 363,
+   "name": "MouseInteractive",
+   "argc": 0
+  },
+  {
+   "pc": 879,
+   "op": 24,
+   "method": 68,
+   "name": "BottomPadding",
+   "argc": 1
+  },
+  {
+   "pc": 892,
+   "op": 24,
+   "method": 79,
+   "name": "ChromaReplacement",
+   "argc": 1
+  },
+  {
+   "pc": 929,
+   "op": 24,
+   "method": 79,
+   "name": "ChromaReplacement",
+   "argc": 1
+  },
+  {
+   "pc": 1013,
+   "op": 24,
+   "method": 5,
+   "name": "XboxColor",
+   "argc": 0
+  },
+  {
+   "pc": 1060,
+   "op": 26,
+   "method": 263,
+   "name": "LargeContentTextContentChangeHide",
+   "argc": 0
+  },
+  {
+   "pc": 1064,
+   "op": 24,
+   "method": 365,
+   "name": "FloatingPosition",
+   "argc": 0
+  },
+  {
+   "pc": 1499,
+   "op": 24,
+   "method": 115,
+   "name": "START_PAGE_ENTERPRISE_MANAGED_ACCESSIBLE_NAME",
+   "argc": 1
+  },
+  {
+   "pc": 1518,
+   "op": 24,
+   "method": 92,
+   "name": "SolidForegroundAccent",
+   "argc": 0
+  },
+  {
+   "pc": 1544,
+   "op": 24,
+   "method": 109,
+   "name": "AccentHighContrastWithinFolderBlack",
+   "argc": 2
+  },
+  {
+   "pc": 1551,
+   "op": 24,
+   "method": 91,
+   "name": "MediumBorderMargins",
+   "argc": 0
+  },
+  {
+   "pc": 1605,
+   "op": 24,
+   "method": 90,
+   "name": "MediumBorder",
+   "argc": 1
+  },
+  {
+   "pc": 1634,
+   "op": 24,
+   "method": 80,
+   "name": "PageBackgroundColor",
+   "argc": 0
+  },
+  {
+   "pc": 1645,
+   "op": 24,
+   "method": 78,
+   "name": "ThresholdBorderAccentUri",
+   "argc": 1
+  },
+  {
+   "pc": 1666,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1695,
+   "op": 27,
+   "method": 359,
+   "name": "TimeScale",
+   "argc": 2
+  },
+  {
+   "pc": 1717,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 1740,
+   "op": 24,
+   "method": 360,
+   "name": "ShowNear",
+   "argc": 1
+  },
+  {
+   "pc": 2518,
+   "op": 24,
+   "method": 373,
+   "name": "InKidZone",
+   "argc": 0
+  },
+  {
+   "pc": 2539,
+   "op": 24,
+   "method": 373,
+   "name": "InKidZone",
+   "argc": 0
+  },
+  {
+   "pc": 2586,
+   "op": 24,
+   "method": 369,
+   "name": "RearrangeListScale",
+   "argc": 0
+  },
+  {
+   "pc": 2604,
+   "op": 24,
+   "method": 370,
+   "name": "Y",
+   "argc": 0
+  },
+  {
+   "pc": 2657,
+   "op": 24,
+   "method": 74,
+   "name": "Right",
+   "argc": 1
+  },
+  {
+   "pc": 2922,
+   "op": 24,
+   "method": 59,
+   "name": "Value",
+   "argc": 1
+  },
+  {
+   "pc": 3059,
+   "op": 24,
+   "method": 217,
+   "name": "StripAlignment",
+   "argc": 3
+  },
+  {
+   "pc": 3072,
+   "op": 24,
+   "method": 374,
+   "name": "MinimumExpandDelay",
+   "argc": 1
+  },
+  {
+   "pc": 3086,
+   "op": 24,
+   "method": 375,
+   "name": "PositionXExpandDelayMultipier",
+   "argc": 3
+  },
+  {
+   "pc": 3103,
+   "op": 24,
+   "method": 376,
+   "name": "PositionYExpandDelayMultipier",
+   "argc": 4
+  },
+  {
+   "pc": 3374,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 3399,
+   "op": 24,
+   "method": 377,
+   "name": "QuickLaunchPhysicallyVisible",
+   "argc": 0
+  },
+  {
+   "pc": 3434,
+   "op": 24,
+   "method": 107,
+   "name": "Size",
+   "argc": 1
+  },
+  {
+   "pc": 3447,
+   "op": 24,
+   "method": 107,
+   "name": "Size",
+   "argc": 1
+  },
+  {
+   "pc": 3460,
+   "op": 24,
+   "method": 107,
+   "name": "Size",
+   "argc": 1
+  },
+  {
+   "pc": 3473,
+   "op": 24,
+   "method": 107,
+   "name": "Size",
+   "argc": 1
+  },
+  {
+   "pc": 3583,
+   "op": 24,
+   "method": 103,
+   "name": "StartBackgroundMode",
+   "argc": 1
+  },
+  {
+   "pc": 3591,
+   "op": 24,
+   "method": 103,
+   "name": "StartBackgroundMode",
+   "argc": 1
+  },
+  {
+   "pc": 3615,
+   "op": 24,
+   "method": 58,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 3628,
+   "op": 24,
+   "method": 58,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 3641,
+   "op": 24,
+   "method": 58,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 3654,
+   "op": 24,
+   "method": 58,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 3677,
+   "op": 24,
+   "method": 217,
+   "name": "StripAlignment",
+   "argc": 3
+  },
+  {
+   "pc": 3690,
+   "op": 24,
+   "method": 374,
+   "name": "MinimumExpandDelay",
+   "argc": 1
+  },
+  {
+   "pc": 4241,
+   "op": 24,
+   "method": 73,
+   "name": "Top",
+   "argc": 1
+  },
+  {
+   "pc": 4257,
+   "op": 24,
+   "method": 74,
+   "name": "Right",
+   "argc": 1
+  },
+  {
+   "pc": 4310,
+   "op": 24,
+   "method": 366,
+   "name": "TargetForFolderCreation",
+   "argc": 1
+  },
+  {
+   "pc": 4317,
+   "op": 24,
+   "method": 367,
+   "name": "X",
+   "argc": 0
+  },
+  {
+   "pc": 4334,
+   "op": 24,
+   "method": 85,
+   "name": "RunBackground",
+   "argc": 0
+  },
+  {
+   "pc": 4409,
+   "op": 24,
+   "method": 74,
+   "name": "Right",
+   "argc": 1
+  },
+  {
+   "pc": 4440,
+   "op": 24,
+   "method": 73,
+   "name": "Top",
+   "argc": 1
+  },
+  {
+   "pc": 4444,
+   "op": 24,
+   "method": 74,
+   "name": "Right",
+   "argc": 1
+  },
+  {
+   "pc": 4561,
+   "op": 24,
+   "method": 367,
+   "name": "X",
+   "argc": 0
+  },
+  {
+   "pc": 4660,
+   "op": 26,
+   "method": 104,
+   "name": "ThemeStyles",
+   "argc": 2
+  },
+  {
+   "pc": 4809,
+   "op": 26,
+   "method": 123,
+   "name": "ContentName",
+   "argc": 2
+  },
+  {
+   "pc": 4847,
+   "op": 24,
+   "method": 366,
+   "name": "TargetForFolderCreation",
+   "argc": 1
+  },
+  {
+   "pc": 4867,
+   "op": 24,
+   "method": 74,
+   "name": "Right",
+   "argc": 1
+  },
+  {
+   "pc": 5189,
+   "op": 24,
+   "method": 68,
+   "name": "BottomPadding",
+   "argc": 1
+  },
+  {
+   "pc": 5215,
+   "op": 24,
+   "method": 68,
+   "name": "BottomPadding",
+   "argc": 1
+  },
+  {
+   "pc": 5240,
+   "op": 24,
+   "method": 70,
+   "name": "ScrollerNormalStyle",
+   "argc": 0
+  },
+  {
+   "pc": 5286,
+   "op": 24,
+   "method": 74,
+   "name": "Right",
+   "argc": 1
+  },
+  {
+   "pc": 5305,
+   "op": 24,
+   "method": 73,
+   "name": "Top",
+   "argc": 1
+  },
+  {
+   "pc": 5321,
+   "op": 24,
+   "method": 74,
+   "name": "Right",
+   "argc": 1
+  },
+  {
+   "pc": 5347,
+   "op": 26,
+   "method": 104,
+   "name": "ThemeStyles",
+   "argc": 2
+  },
+  {
+   "pc": 5378,
+   "op": 24,
+   "method": 58,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 5391,
+   "op": 24,
+   "method": 58,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 5435,
+   "op": 24,
+   "method": 58,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 5448,
+   "op": 24,
+   "method": 58,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 5462,
+   "op": 26,
+   "method": 66,
+   "name": "ScreenMargin",
+   "argc": 1
+  },
+  {
+   "pc": 5561,
+   "op": 24,
+   "method": 369,
+   "name": "RearrangeListScale",
+   "argc": 0
+  },
+  {
+   "pc": 5597,
+   "op": 26,
+   "method": 66,
+   "name": "ScreenMargin",
+   "argc": 1
+  },
+  {
+   "pc": 5740,
+   "op": 26,
+   "method": 66,
+   "name": "ScreenMargin",
+   "argc": 1
+  },
+  {
+   "pc": 6990,
+   "op": 24,
+   "method": 379,
+   "name": "PaintOrder",
+   "argc": 1
+  },
+  {
+   "pc": 7018,
+   "op": 24,
+   "method": 379,
+   "name": "PaintOrder",
+   "argc": 1
+  },
+  {
+   "pc": 7022,
+   "op": 24,
+   "method": 199,
+   "name": "NonWrappedContent5",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 117,
+   "index": 1187
+  },
+  {
+   "pc": 130,
+   "index": 57
+  },
+  {
+   "pc": 143,
+   "index": 1188
+  },
+  {
+   "pc": 603,
+   "index": 6
+  },
+  {
+   "pc": 609,
+   "index": 116
+  },
+  {
+   "pc": 688,
+   "index": 115
+  },
+  {
+   "pc": 704,
+   "index": 6
+  },
+  {
+   "pc": 714,
+   "index": 6
+  },
+  {
+   "pc": 732,
+   "index": 6
+  },
+  {
+   "pc": 738,
+   "index": 6
+  },
+  {
+   "pc": 848,
+   "index": 333
+  },
+  {
+   "pc": 864,
+   "index": 333
+  },
+  {
+   "pc": 913,
+   "index": 1189
+  },
+  {
+   "pc": 940,
+   "index": 1190
+  },
+  {
+   "pc": 952,
+   "index": 57
+  },
+  {
+   "pc": 1048,
+   "index": 0
+  },
+  {
+   "pc": 1100,
+   "index": 1189
+  },
+  {
+   "pc": 1556,
+   "index": 62
+  },
+  {
+   "pc": 1609,
+   "index": 57
+  },
+  {
+   "pc": 1990,
+   "index": 1181
+  },
+  {
+   "pc": 1999,
+   "index": 1181
+  },
+  {
+   "pc": 2202,
+   "index": 6
+  },
+  {
+   "pc": 2211,
+   "index": 62
+  },
+  {
+   "pc": 2217,
+   "index": 62
+  },
+  {
+   "pc": 2223,
+   "index": 1193
+  },
+  {
+   "pc": 2241,
+   "index": 1194
+  },
+  {
+   "pc": 2247,
+   "index": 1195
+  },
+  {
+   "pc": 2253,
+   "index": 1196
+  },
+  {
+   "pc": 2259,
+   "index": 478
+  },
+  {
+   "pc": 2265,
+   "index": 469
+  },
+  {
+   "pc": 2271,
+   "index": 1197
+  },
+  {
+   "pc": 2283,
+   "index": 1198
+  },
+  {
+   "pc": 2289,
+   "index": 415
+  },
+  {
+   "pc": 2295,
+   "index": 1197
+  },
+  {
+   "pc": 2307,
+   "index": 1199
+  },
+  {
+   "pc": 2313,
+   "index": 1090
+  },
+  {
+   "pc": 2319,
+   "index": 1200
+  },
+  {
+   "pc": 2325,
+   "index": 62
+  },
+  {
+   "pc": 2553,
+   "index": 0
+  },
+  {
+   "pc": 2590,
+   "index": 62
+  },
+  {
+   "pc": 2612,
+   "index": 333
+  },
+  {
+   "pc": 2618,
+   "index": 333
+  },
+  {
+   "pc": 2636,
+   "index": 398
+  },
+  {
+   "pc": 2670,
+   "index": 6
+  },
+  {
+   "pc": 2755,
+   "index": 6
+  },
+  {
+   "pc": 2786,
+   "index": 0
+  },
+  {
+   "pc": 2877,
+   "index": 6
+  },
+  {
+   "pc": 2892,
+   "index": 6
+  },
+  {
+   "pc": 2895,
+   "index": 6
+  },
+  {
+   "pc": 3050,
+   "index": 438
+  },
+  {
+   "pc": 3561,
+   "index": 57
+  },
+  {
+   "pc": 3570,
+   "index": 62
+  },
+  {
+   "pc": 3668,
+   "index": 438
+  },
+  {
+   "pc": 4289,
+   "index": 6
+  },
+  {
+   "pc": 4322,
+   "index": 6
+  },
+  {
+   "pc": 4341,
+   "index": 6
+  },
+  {
+   "pc": 4344,
+   "index": 6
+  },
+  {
+   "pc": 4451,
+   "index": 6
+  },
+  {
+   "pc": 4657,
+   "index": 6
+  },
+  {
+   "pc": 4670,
+   "index": 6
+  },
+  {
+   "pc": 4826,
+   "index": 6
+  },
+  {
+   "pc": 4939,
+   "index": 6
+  },
+  {
+   "pc": 4942,
+   "index": 6
+  },
+  {
+   "pc": 5041,
+   "index": 6
+  },
+  {
+   "pc": 5051,
+   "index": 6
+  },
+  {
+   "pc": 5054,
+   "index": 6
+  },
+  {
+   "pc": 5069,
+   "index": 6
+  },
+  {
+   "pc": 5092,
+   "index": 6
+  },
+  {
+   "pc": 5095,
+   "index": 6
+  },
+  {
+   "pc": 5186,
+   "index": 333
+  },
+  {
+   "pc": 5212,
+   "index": 333
+  },
+  {
+   "pc": 5228,
+   "index": 0
+  },
+  {
+   "pc": 5328,
+   "index": 6
+  },
+  {
+   "pc": 5357,
+   "index": 6
+  },
+  {
+   "pc": 5524,
+   "index": 0
+  },
+  {
+   "pc": 5565,
+   "index": 62
+  },
+  {
+   "pc": 5924,
+   "index": 62
+  },
+  {
+   "pc": 6092,
+   "index": 212
+  },
+  {
+   "pc": 6104,
+   "index": 1201
+  },
+  {
+   "pc": 6116,
+   "index": 442
+  },
+  {
+   "pc": 6125,
+   "index": 789
+  },
+  {
+   "pc": 6131,
+   "index": 62
+  },
+  {
+   "pc": 6140,
+   "index": 1202
+  },
+  {
+   "pc": 6149,
+   "index": 300
+  },
+  {
+   "pc": 6158,
+   "index": 1203
+  },
+  {
+   "pc": 6167,
+   "index": 789
+  },
+  {
+   "pc": 6176,
+   "index": 1204
+  },
+  {
+   "pc": 6194,
+   "index": 1205
+  },
+  {
+   "pc": 6203,
+   "index": 789
+  },
+  {
+   "pc": 6212,
+   "index": 1206
+  },
+  {
+   "pc": 6236,
+   "index": 1207
+  },
+  {
+   "pc": 6245,
+   "index": 789
+  },
+  {
+   "pc": 6251,
+   "index": 62
+  },
+  {
+   "pc": 6260,
+   "index": 1208
+  },
+  {
+   "pc": 6269,
+   "index": 300
+  },
+  {
+   "pc": 6278,
+   "index": 1209
+  },
+  {
+   "pc": 6287,
+   "index": 789
+  },
+  {
+   "pc": 6296,
+   "index": 1210
+  },
+  {
+   "pc": 6314,
+   "index": 1211
+  },
+  {
+   "pc": 6323,
+   "index": 789
+  },
+  {
+   "pc": 6332,
+   "index": 1212
+  },
+  {
+   "pc": 6356,
+   "index": 460
+  },
+  {
+   "pc": 6362,
+   "index": 789
+  },
+  {
+   "pc": 6371,
+   "index": 1085
+  },
+  {
+   "pc": 6380,
+   "index": 1213
+  },
+  {
+   "pc": 6386,
+   "index": 1214
+  },
+  {
+   "pc": 6392,
+   "index": 1215
+  },
+  {
+   "pc": 6410,
+   "index": 1216
+  },
+  {
+   "pc": 6440,
+   "index": 1217
+  },
+  {
+   "pc": 6446,
+   "index": 1218
+  },
+  {
+   "pc": 6452,
+   "index": 1218
+  },
+  {
+   "pc": 6486,
+   "index": 1179
+  },
+  {
+   "pc": 6495,
+   "index": 1179
+  },
+  {
+   "pc": 6513,
+   "index": 1217
+  },
+  {
+   "pc": 6519,
+   "index": 1218
+  },
+  {
+   "pc": 6525,
+   "index": 1217
+  },
+  {
+   "pc": 6531,
+   "index": 1219
+  },
+  {
+   "pc": 6618,
+   "index": 333
+  },
+  {
+   "pc": 6641,
+   "index": 1087
+  },
+  {
+   "pc": 6653,
+   "index": 1220
+  },
+  {
+   "pc": 6659,
+   "index": 78
+  },
+  {
+   "pc": 6668,
+   "index": 6
+  },
+  {
+   "pc": 6674,
+   "index": 73
+  },
+  {
+   "pc": 6680,
+   "index": 136
+  },
+  {
+   "pc": 6686,
+   "index": 81
+  },
+  {
+   "pc": 6698,
+   "index": 449
+  },
+  {
+   "pc": 6704,
+   "index": 76
+  },
+  {
+   "pc": 6710,
+   "index": 6
+  },
+  {
+   "pc": 6725,
+   "index": 1221
+  },
+  {
+   "pc": 6731,
+   "index": 78
+  },
+  {
+   "pc": 6740,
+   "index": 6
+  },
+  {
+   "pc": 6746,
+   "index": 73
+  },
+  {
+   "pc": 6752,
+   "index": 136
+  },
+  {
+   "pc": 6758,
+   "index": 81
+  },
+  {
+   "pc": 6770,
+   "index": 449
+  },
+  {
+   "pc": 6776,
+   "index": 76
+  },
+  {
+   "pc": 6782,
+   "index": 6
+  },
+  {
+   "pc": 6797,
+   "index": 1222
+  },
+  {
+   "pc": 6809,
+   "index": 1223
+  },
+  {
+   "pc": 6815,
+   "index": 0
+  },
+  {
+   "pc": 6821,
+   "index": 0
+  },
+  {
+   "pc": 6833,
+   "index": 1224
+  },
+  {
+   "pc": 6845,
+   "index": 6
+  },
+  {
+   "pc": 6851,
+   "index": 0
+  },
+  {
+   "pc": 6857,
+   "index": 0
+  },
+  {
+   "pc": 6869,
+   "index": 1225
+  },
+  {
+   "pc": 6881,
+   "index": 6
+  },
+  {
+   "pc": 6887,
+   "index": 0
+  },
+  {
+   "pc": 6893,
+   "index": 0
+  },
+  {
+   "pc": 6905,
+   "index": 1226
+  },
+  {
+   "pc": 6917,
+   "index": 6
+  },
+  {
+   "pc": 6923,
+   "index": 0
+  },
+  {
+   "pc": 6929,
+   "index": 0
+  },
+  {
+   "pc": 6941,
+   "index": 56
+  },
+  {
+   "pc": 7003,
+   "index": 1227
+  },
+  {
+   "pc": 7132,
+   "index": 1228
+  },
+  {
+   "pc": 7138,
+   "index": 499
+  },
+  {
+   "pc": 7147,
+   "index": 6
+  },
+  {
+   "pc": 7153,
+   "index": 73
+  },
+  {
+   "pc": 7159,
+   "index": 147
+  },
+  {
+   "pc": 7171,
+   "index": 162
+  },
+  {
+   "pc": 7177,
+   "index": 76
+  },
+  {
+   "pc": 7199,
+   "index": 1229
+  },
+  {
+   "pc": 7205,
+   "index": 499
+  },
+  {
+   "pc": 7214,
+   "index": 6
+  },
+  {
+   "pc": 7220,
+   "index": 73
+  },
+  {
+   "pc": 7226,
+   "index": 147
+  },
+  {
+   "pc": 7238,
+   "index": 75
+  },
+  {
+   "pc": 7244,
+   "index": 76
+  },
+  {
+   "pc": 7266,
+   "index": 1230
+  },
+  {
+   "pc": 7272,
+   "index": 72
+  },
+  {
+   "pc": 7281,
+   "index": 6
+  },
+  {
+   "pc": 7287,
+   "index": 73
+  },
+  {
+   "pc": 7293,
+   "index": 172
+  },
+  {
+   "pc": 7305,
+   "index": 93
+  },
+  {
+   "pc": 7311,
+   "index": 76
+  },
+  {
+   "pc": 7333,
+   "index": 1231
+  },
+  {
+   "pc": 7339,
+   "index": 109
+  },
+  {
+   "pc": 7348,
+   "index": 6
+  },
+  {
+   "pc": 7354,
+   "index": 6
+  },
+  {
+   "pc": 7360,
+   "index": 73
+  },
+  {
+   "pc": 7366,
+   "index": 81
+  },
+  {
+   "pc": 7378,
+   "index": 1232
+  },
+  {
+   "pc": 7384,
+   "index": 136
+  },
+  {
+   "pc": 7406,
+   "index": 1233
+  },
+  {
+   "pc": 7431,
+   "index": 1234
+  },
+  {
+   "pc": 7456,
+   "index": 1235
+  },
+  {
+   "pc": 7462,
+   "index": 72
+  },
+  {
+   "pc": 7471,
+   "index": 6
+  },
+  {
+   "pc": 7477,
+   "index": 73
+  },
+  {
+   "pc": 7483,
+   "index": 81
+  },
+  {
+   "pc": 7495,
+   "index": 1232
+  },
+  {
+   "pc": 7501,
+   "index": 76
+  }
+ ],
+ "counts": {
+  "constructs": 77,
+  "props": 260,
+  "methods": 84,
+  "consts": 193,
+  "listens": 55,
+  "writes": 123,
+  "ops": 101
+ },
+ "note": "uix_vm.py trace; facts: constructed=77 props=260 calls=84 listens=55 writes=123 ops=101",
+ "warnings": [
+  "pc=1993: prop#96(Name) owner type=48 'StateNames' != object type=400 'Scroller'",
+  "pc=2002: prop#163(AutomationId) owner type=205 'GroupHeaderDivider' != object type=400 'Scroller'",
+  "pc=2008: prop#948(ScrollModel) owner type=401 'ScrollerBase' != object type=400 'Scroller'",
+  "pc=2014: prop#971(ContentModel) owner type=401 'ScrollerBase' != object type=400 'Scroller'",
+  "pc=2020: prop#972(ContentType) owner type=401 'ScrollerBase' != object type=400 'Scroller'",
+  "pc=2026: prop#973(Style) owner type=401 'ScrollerBase' != object type=400 'Scroller'",
+  "pc=2032: prop#974(PageStateKey) owner type=401 'ScrollerBase' != object type=400 'Scroller'",
+  "pc=2244: prop#305(Name) owner type=240 'Source' != object type=267 'HighContrastBorder'",
+  "pc=2250: prop#306(HandlerStage) owner type=240 'Source' != object type=267 'HighContrastBorder'",
+  "pc=2286: prop#305(Name) owner type=240 'Source' != object type=239 'PopupManager'",
+  "pc=2292: prop#306(HandlerStage) owner type=240 'Source' != object type=239 'PopupManager'",
+  "pc=2310: prop#305(Name) owner type=240 'Source' != object type=239 'PopupManager'",
+  "pc=2316: prop#306(HandlerStage) owner type=240 'Source' != object type=239 'PopupManager'",
+  "pc=2874: prop#133(Visible) owner type=48 'StateNames' != object type=88 'GridInteractivityHelper'",
+  "pc=2913: prop#144(Margins) owner type=48 'StateNames' != object type=388 'GridScrollerContentModel'",
+  "pc=2990: prop#358(Magnitude) owner type=37 'Width' != object type=4 'ClearButton'",
+  "pc=3027: prop#358(Magnitude) owner type=37 'Width' != object type=22 'private_ListProperties'",
+  "pc=3156: prop#133(Visible) owner type=48 'StateNames' != object type=88 'GridInteractivityHelper'",
+  "pc=3172: prop#133(Visible) owner type=48 'StateNames' != object type=4 'ClearButton'",
+  "pc=3486: prop#144(Margins) owner type=48 'StateNames' != object type=88 'GridInteractivityHelper'"
+ ],
+ "warnCount": 94
+}

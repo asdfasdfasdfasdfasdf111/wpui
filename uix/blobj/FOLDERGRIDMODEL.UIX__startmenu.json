@@ -1,0 +1,602 @@
+{
+ "name": "FOLDERGRIDMODEL.UIX",
+ "dll": "startmenu.dll",
+ "index": 44,
+ "relpath": "startmenu/uib_44.bin",
+ "objectStart": 2194,
+ "objectEnd": 4505,
+ "insns": 685,
+ "steps": 480,
+ "constructs": [
+  {
+   "pc": 150,
+   "type": 65,
+   "name": "CellRectangle",
+   "dep": "CellTypes"
+  },
+  {
+   "pc": 166,
+   "type": 89,
+   "name": "DisplaceDirection",
+   "dep": "FolderGridModel"
+  },
+  {
+   "pc": 693,
+   "type": 45,
+   "name": "private_Click",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 706,
+   "type": 54,
+   "name": "moving",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 719,
+   "type": 46,
+   "name": "GetIndexForEntryPoint",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 732,
+   "type": 50,
+   "name": "Token",
+   "dep": "dll://StartMenu"
+  },
+  {
+   "pc": 769,
+   "type": 60,
+   "name": "TokenContext",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 785,
+   "type": 50,
+   "name": "Token",
+   "dep": "dll://StartMenu"
+  },
+  {
+   "pc": 798,
+   "type": 64,
+   "name": "List",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 811,
+   "type": 64,
+   "name": "List",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 824,
+   "type": 91,
+   "name": "AccessibleApplicationItem",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 837,
+   "type": 92,
+   "name": "ApplicationItem",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 863,
+   "type": 21,
+   "name": "GetBackgroundColor",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 883,
+   "type": 54,
+   "name": "moving",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 895,
+   "type": 29,
+   "name": "private_Clicking",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1045,
+   "type": 16,
+   "name": "EnterpriseManaged",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1051,
+   "type": 16,
+   "name": "EnterpriseManaged",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1057,
+   "type": 15,
+   "name": "AppListIconShadeOpacity",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1200,
+   "type": 15,
+   "name": "AppListIconShadeOpacity",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1310,
+   "type": 16,
+   "name": "EnterpriseManaged",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1316,
+   "type": 16,
+   "name": "EnterpriseManaged",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1672,
+   "type": 65,
+   "name": "CellRectangle",
+   "dep": "CellTypes"
+  }
+ ],
+ "props": [
+  {
+   "pc": 1695,
+   "prop": 282,
+   "name": "Left",
+   "how": "set",
+   "value": "unk:MathAdd(unk:prop#282(<-const#333))"
+  },
+  {
+   "pc": 1704,
+   "prop": 283,
+   "name": "Top",
+   "how": "set",
+   "value": "unk:prop#283(<-const#333)"
+  },
+  {
+   "pc": 1727,
+   "prop": 284,
+   "name": "Right",
+   "how": "set",
+   "value": "unk:MathAdd(unk:prop#284(<-const#333))"
+  },
+  {
+   "pc": 1736,
+   "prop": 285,
+   "name": "Bottom",
+   "how": "set",
+   "value": "unk:prop#285(<-const#333)"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 176,
+   "op": 24,
+   "method": 150,
+   "name": "ReaderboardPace",
+   "argc": 0
+  },
+  {
+   "pc": 216,
+   "op": 24,
+   "method": 151,
+   "name": "ReaderboardInitialDelay",
+   "argc": 0
+  },
+  {
+   "pc": 220,
+   "op": 25,
+   "method": 19,
+   "name": "ThresholdBaseMidLowColor",
+   "argc": 0
+  },
+  {
+   "pc": 244,
+   "op": 24,
+   "method": 27,
+   "name": "TileTemplateLargeLineSpacing",
+   "argc": 1
+  },
+  {
+   "pc": 287,
+   "op": 24,
+   "method": 152,
+   "name": "ReaderboardTransitionIn",
+   "argc": 1
+  },
+  {
+   "pc": 303,
+   "op": 24,
+   "method": 147,
+   "name": "Y",
+   "argc": 2
+  },
+  {
+   "pc": 342,
+   "op": 26,
+   "method": 153,
+   "name": "Enabled",
+   "argc": 2
+  },
+  {
+   "pc": 380,
+   "op": 24,
+   "method": 68,
+   "name": "BottomPadding",
+   "argc": 1
+  },
+  {
+   "pc": 460,
+   "op": 24,
+   "method": 67,
+   "name": "TopPadding",
+   "argc": 1
+  },
+  {
+   "pc": 488,
+   "op": 24,
+   "method": 67,
+   "name": "TopPadding",
+   "argc": 1
+  },
+  {
+   "pc": 514,
+   "op": 24,
+   "method": 146,
+   "name": "X",
+   "argc": 1
+  },
+  {
+   "pc": 564,
+   "op": 24,
+   "method": 147,
+   "name": "Y",
+   "argc": 2
+  },
+  {
+   "pc": 572,
+   "op": 24,
+   "method": 148,
+   "name": "Animations",
+   "argc": 2
+  },
+  {
+   "pc": 587,
+   "op": 24,
+   "method": 148,
+   "name": "Animations",
+   "argc": 2
+  },
+  {
+   "pc": 927,
+   "op": 24,
+   "method": 154,
+   "name": "ReadyToCycleState",
+   "argc": 2
+  },
+  {
+   "pc": 1149,
+   "op": 26,
+   "method": 76,
+   "name": "AppIconSize",
+   "argc": 1
+  },
+  {
+   "pc": 1173,
+   "op": 26,
+   "method": 76,
+   "name": "AppIconSize",
+   "argc": 1
+  },
+  {
+   "pc": 1451,
+   "op": 26,
+   "method": 76,
+   "name": "AppIconSize",
+   "argc": 1
+  },
+  {
+   "pc": 1475,
+   "op": 26,
+   "method": 76,
+   "name": "AppIconSize",
+   "argc": 1
+  },
+  {
+   "pc": 1509,
+   "op": 24,
+   "method": 154,
+   "name": "ReadyToCycleState",
+   "argc": 2
+  },
+  {
+   "pc": 1547,
+   "op": 24,
+   "method": 154,
+   "name": "ReadyToCycleState",
+   "argc": 2
+  },
+  {
+   "pc": 1687,
+   "op": 24,
+   "method": 69,
+   "name": "LeftPadding",
+   "argc": 0
+  },
+  {
+   "pc": 1719,
+   "op": 24,
+   "method": 69,
+   "name": "LeftPadding",
+   "argc": 0
+  },
+  {
+   "pc": 2253,
+   "op": 26,
+   "method": 1,
+   "name": "Disposable",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 180,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 186,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 198,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 254,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 310,
+   "index": 398,
+   "name_candidate": "ClearAsyncImages"
+  },
+  {
+   "pc": 335,
+   "index": 398,
+   "name_candidate": "ClearAsyncImages"
+  },
+  {
+   "pc": 350,
+   "index": 454,
+   "name_candidate": "AccessibleAllAppButton"
+  },
+  {
+   "pc": 362,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 393,
+   "index": 398,
+   "name_candidate": "ClearAsyncImages"
+  },
+  {
+   "pc": 428,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 444,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 470,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 498,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 524,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 635,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 756,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 850,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 876,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 889,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 901,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 907,
+   "index": 333,
+   "name_candidate": "ScrollerCurrentScrollPosition"
+  },
+  {
+   "pc": 913,
+   "index": 295,
+   "name_candidate": "GridRearrangeActive"
+  },
+  {
+   "pc": 924,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 939,
+   "index": 190,
+   "name_candidate": "UIPeer"
+  },
+  {
+   "pc": 965,
+   "index": 192,
+   "name_candidate": "AccessiblePeer"
+  },
+  {
+   "pc": 1007,
+   "index": 194,
+   "name_candidate": "NeedsMask"
+  },
+  {
+   "pc": 1066,
+   "index": 190,
+   "name_candidate": "UIPeer"
+  },
+  {
+   "pc": 1098,
+   "index": 192,
+   "name_candidate": "AccessiblePeer"
+  },
+  {
+   "pc": 1209,
+   "index": 191,
+   "name_candidate": "AutomationId"
+  },
+  {
+   "pc": 1244,
+   "index": 193,
+   "name_candidate": "Visible"
+  },
+  {
+   "pc": 1279,
+   "index": 195,
+   "name_candidate": "Status"
+  },
+  {
+   "pc": 1325,
+   "index": 190,
+   "name_candidate": "UIPeer"
+  },
+  {
+   "pc": 1340,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 1364,
+   "index": 192,
+   "name_candidate": "AccessiblePeer"
+  },
+  {
+   "pc": 1379,
+   "index": 334,
+   "name_candidate": "FlipAndPanBase"
+  },
+  {
+   "pc": 1403,
+   "index": 194,
+   "name_candidate": "NeedsMask"
+  },
+  {
+   "pc": 1418,
+   "index": 523,
+   "name_candidate": "searchDirection"
+  },
+  {
+   "pc": 1431,
+   "index": 334,
+   "name_candidate": "FlipAndPanBase"
+  },
+  {
+   "pc": 1608,
+   "index": 524,
+   "name_candidate": "navigationDirection"
+  },
+  {
+   "pc": 1756,
+   "index": 525,
+   "name_candidate": "cellToStartSearch"
+  },
+  {
+   "pc": 1904,
+   "index": 526,
+   "name_candidate": "GroupPosition"
+  },
+  {
+   "pc": 2052,
+   "index": 527,
+   "name_candidate": "groupDisplayRectangle"
+  },
+  {
+   "pc": 2196,
+   "index": 192,
+   "name_candidate": "AccessiblePeer"
+  },
+  {
+   "pc": 2211,
+   "index": 194,
+   "name_candidate": "NeedsMask"
+  },
+  {
+   "pc": 2226,
+   "index": 192,
+   "name_candidate": "AccessiblePeer"
+  },
+  {
+   "pc": 2241,
+   "index": 194,
+   "name_candidate": "NeedsMask"
+  },
+  {
+   "pc": 2266,
+   "index": 2,
+   "name_candidate": "ApplicationsPage"
+  },
+  {
+   "pc": 2286,
+   "index": 1,
+   "name_candidate": "ApplicationsListHelper_ByInstance"
+  },
+  {
+   "pc": 2296,
+   "index": 334,
+   "name_candidate": "FlipAndPanBase"
+  }
+ ],
+ "counts": {
+  "constructs": 22,
+  "props": 4,
+  "methods": 24,
+  "consts": 49,
+  "listens": 0,
+  "writes": 65,
+  "ops": 67,
+  "forks": 17
+ },
+ "note": "uix_vm.py trace; facts: constructed=22 props=4 calls=24 listens=0 writes=65 ops=67; warnings=0 :: "
+}

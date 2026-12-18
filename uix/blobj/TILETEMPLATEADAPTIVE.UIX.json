@@ -1,0 +1,997 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 35,
+ "name": "TILETEMPLATEADAPTIVE.UIX",
+ "dll": "startmenu.dll",
+ "index": 35,
+ "relpath": "startmenu/uib_35.bin",
+ "objectStart": 1178,
+ "objectEnd": 2523,
+ "insns": 405,
+ "steps": 399,
+ "constructs": [
+  {
+   "pc": 371,
+   "type": 54,
+   "name": "moving",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 434,
+   "type": 326,
+   "name": "AsyncImage",
+   "dep": "dll://UIXMobile"
+  },
+  {
+   "pc": 541,
+   "type": 92,
+   "name": "ApplicationItem",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 948,
+   "type": 51,
+   "name": "GroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 960,
+   "type": 51,
+   "name": "GroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 981,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 990,
+   "type": 202,
+   "name": "BadgeCountOrGlyph",
+   "dep": "res://ShellControls!Badge.uix"
+  },
+  {
+   "pc": 1038,
+   "type": 189,
+   "name": "downloadState",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1062,
+   "type": 191,
+   "name": "Invoke_Invoke",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1080,
+   "type": 63,
+   "name": "RecentlyAlpha",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1107,
+   "type": 304,
+   "name": "UpdateContextMenu",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1122,
+   "type": 51,
+   "name": "GroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1156,
+   "type": 51,
+   "name": "GroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1191,
+   "type": 326,
+   "name": "AsyncImage",
+   "dep": "dll://UIXMobile"
+  },
+  {
+   "pc": 1212,
+   "type": 36,
+   "name": "Height",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1233,
+   "type": 31,
+   "name": "ApplicationsListGroupHeader",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1236,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1260,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1278,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1302,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1320,
+   "type": 170,
+   "name": "private_GroupValues",
+   "dep": "UIXGlobal"
+  }
+ ],
+ "props": [
+  {
+   "pc": 10,
+   "prop": 134,
+   "name": "Content",
+   "how": "set",
+   "value": "unk:call#39"
+  },
+  {
+   "pc": 46,
+   "prop": 63,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:call#41"
+  },
+  {
+   "pc": 58,
+   "prop": 174,
+   "name": "HasLarge",
+   "how": "set",
+   "value": "unk:prop#63(<-unk:sym#16)"
+  },
+  {
+   "pc": 86,
+   "prop": 160,
+   "name": "BadgeType",
+   "how": "set",
+   "value": "unk:call#20"
+  },
+  {
+   "pc": 113,
+   "prop": 173,
+   "name": "BadgeValue",
+   "how": "set",
+   "value": "unk:call#31"
+  },
+  {
+   "pc": 164,
+   "prop": 133,
+   "name": "Visible",
+   "how": "set",
+   "value": "unk:LogicalAnd(unk:LogicalAnd(unk:RelationalNotEquals(const#190)))"
+  },
+  {
+   "pc": 198,
+   "prop": 137,
+   "name": "Color",
+   "how": "set",
+   "value": "unk:prop#94(<-unk:staticprop#4)"
+  },
+  {
+   "pc": 260,
+   "prop": 106,
+   "name": "Background",
+   "how": "set",
+   "value": "unk:prop#94(<-unk:staticprop#4)"
+  },
+  {
+   "pc": 285,
+   "prop": 181,
+   "name": "Padding",
+   "how": "set",
+   "value": "unk:staticprop#182"
+  },
+  {
+   "pc": 310,
+   "prop": 144,
+   "name": "Margins",
+   "how": "set",
+   "value": "unk:staticprop#183"
+  },
+  {
+   "pc": 430,
+   "prop": 170,
+   "name": "Content",
+   "how": "set",
+   "value": "unk:sym#19"
+  },
+  {
+   "pc": 446,
+   "prop": 699,
+   "name": "ForceFrameworkDecode",
+   "how": "set",
+   "value": "const#57"
+  },
+  {
+   "pc": 455,
+   "prop": 700,
+   "name": "BackgroundColor",
+   "how": "set",
+   "value": "const#60"
+  },
+  {
+   "pc": 467,
+   "prop": 701,
+   "name": "Source",
+   "how": "set",
+   "value": "unk:prop#702(<-unk:sym#14)"
+  },
+  {
+   "pc": 480,
+   "prop": 170,
+   "name": "Content",
+   "how": "set",
+   "value": "unk:prop#703(<-obj@20:type#326)"
+  },
+  {
+   "pc": 537,
+   "prop": 227,
+   "name": "MaximumSize",
+   "how": "set",
+   "value": "obj@21:type#15"
+  },
+  {
+   "pc": 567,
+   "prop": 690,
+   "name": "BlockNotificationCycling",
+   "how": "set",
+   "value": "const#62"
+  },
+  {
+   "pc": 954,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#212"
+  },
+  {
+   "pc": 966,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#233"
+  },
+  {
+   "pc": 975,
+   "prop": 166,
+   "name": "StretchingPolicy",
+   "how": "set",
+   "value": "const#297"
+  },
+  {
+   "pc": 978,
+   "prop": 156,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@24:type#51[sym#5]"
+  },
+  {
+   "pc": 987,
+   "prop": 157,
+   "name": "Layout",
+   "how": "set",
+   "value": "const#234"
+  },
+  {
+   "pc": 996,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#279"
+  },
+  {
+   "pc": 1005,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#236"
+  },
+  {
+   "pc": 1011,
+   "prop": 159,
+   "name": "LayoutInput",
+   "how": "set",
+   "value": "const#237"
+  },
+  {
+   "pc": 1017,
+   "prop": 161,
+   "name": "TileSize",
+   "how": "set",
+   "value": "unk:sym#6"
+  },
+  {
+   "pc": 1023,
+   "prop": 162,
+   "name": "IsWithinFolder",
+   "how": "set",
+   "value": "unk:sym#7"
+  },
+  {
+   "pc": 1029,
+   "prop": 163,
+   "name": "AutomationId",
+   "how": "set",
+   "value": "const#235"
+  },
+  {
+   "pc": 1035,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@26:type#202[sym#8]"
+  },
+  {
+   "pc": 1044,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#280"
+  },
+  {
+   "pc": 1053,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#240"
+  },
+  {
+   "pc": 1059,
+   "prop": 159,
+   "name": "LayoutInput",
+   "how": "set",
+   "value": "const#241"
+  },
+  {
+   "pc": 1068,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#281"
+  },
+  {
+   "pc": 1077,
+   "prop": 124,
+   "name": "BoundsType",
+   "how": "set",
+   "value": "const#216"
+  },
+  {
+   "pc": 1086,
+   "prop": 130,
+   "name": "FontFace",
+   "how": "set",
+   "value": "unk:staticprop#21"
+  },
+  {
+   "pc": 1092,
+   "prop": 131,
+   "name": "FontSize",
+   "how": "set",
+   "value": "unk:staticprop#23"
+  },
+  {
+   "pc": 1095,
+   "prop": 164,
+   "name": "Style",
+   "how": "set",
+   "value": "obj@29:type#63"
+  },
+  {
+   "pc": 1098,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@28:type#191[sym#9]"
+  },
+  {
+   "pc": 1101,
+   "prop": 122,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@27:type#189[sym#10]"
+  },
+  {
+   "pc": 1104,
+   "prop": 156,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@25:type#189"
+  },
+  {
+   "pc": 1113,
+   "prop": 220,
+   "name": "Orientation",
+   "how": "set",
+   "value": "const#300"
+  },
+  {
+   "pc": 1119,
+   "prop": 238,
+   "name": "FadeSize",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 1128,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1044"
+  },
+  {
+   "pc": 1135,
+   "prop": 170,
+   "name": "Content",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 1141,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "set",
+   "value": "const#244"
+  },
+  {
+   "pc": 1147,
+   "prop": 166,
+   "name": "StretchingPolicy",
+   "how": "set",
+   "value": "const#245"
+  },
+  {
+   "pc": 1150,
+   "prop": 221,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@31:type#51[sym#11]"
+  },
+  {
+   "pc": 1153,
+   "prop": 156,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@30:type#304"
+  },
+  {
+   "pc": 1162,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#298"
+  },
+  {
+   "pc": 1168,
+   "prop": 156,
+   "name": "Children",
+   "how": "add",
+   "value": "obj@32:type#51[sym#12]"
+  },
+  {
+   "pc": 1171,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@23:type#51[sym#13]"
+  },
+  {
+   "pc": 1218,
+   "prop": 48,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1045"
+  },
+  {
+   "pc": 1224,
+   "prop": 51,
+   "name": "Attribute",
+   "how": "set",
+   "value": "const#811"
+  },
+  {
+   "pc": 1230,
+   "prop": 358,
+   "name": "Magnitude",
+   "how": "set",
+   "value": "const#0"
+  },
+  {
+   "pc": 1242,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 1248,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 1254,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#1046"
+  },
+  {
+   "pc": 1257,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@36:type#170"
+  },
+  {
+   "pc": 1266,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#1047"
+  },
+  {
+   "pc": 1272,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "const#491"
+  },
+  {
+   "pc": 1275,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@37:type#170"
+  },
+  {
+   "pc": 1284,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#722"
+  },
+  {
+   "pc": 1290,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "const#491"
+  },
+  {
+   "pc": 1296,
+   "prop": 33,
+   "name": "Interpolation",
+   "how": "set",
+   "value": "const#1046"
+  },
+  {
+   "pc": 1299,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@38:type#170"
+  },
+  {
+   "pc": 1308,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#1048"
+  },
+  {
+   "pc": 1314,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 1317,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@39:type#170"
+  },
+  {
+   "pc": 1326,
+   "prop": 31,
+   "name": "Time",
+   "how": "set",
+   "value": "const#1049"
+  },
+  {
+   "pc": 1332,
+   "prop": 59,
+   "name": "Value",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 1335,
+   "prop": 30,
+   "name": "Keyframes",
+   "how": "add",
+   "value": "obj@40:type#170"
+  },
+  {
+   "pc": 1338,
+   "prop": 53,
+   "name": "Source",
+   "how": "set",
+   "value": "obj@35:type#31"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 3,
+   "op": 26,
+   "method": 39,
+   "name": "Options",
+   "argc": 1
+  },
+  {
+   "pc": 19,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 29,
+   "op": 26,
+   "method": 40,
+   "name": "Eye",
+   "argc": 1
+  },
+  {
+   "pc": 39,
+   "op": 26,
+   "method": 41,
+   "name": "At",
+   "argc": 1
+  },
+  {
+   "pc": 65,
+   "op": 26,
+   "method": 44,
+   "name": "Perspective",
+   "argc": 1
+  },
+  {
+   "pc": 69,
+   "op": 24,
+   "method": 45,
+   "name": "Value",
+   "argc": 1
+  },
+  {
+   "pc": 79,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 102,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 106,
+   "op": 24,
+   "method": 31,
+   "name": "Time",
+   "argc": 2
+  },
+  {
+   "pc": 149,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 1
+  },
+  {
+   "pc": 205,
+   "op": 24,
+   "method": 250,
+   "name": "BadgeValue",
+   "argc": 0
+  },
+  {
+   "pc": 224,
+   "op": 24,
+   "method": 3,
+   "name": "Properties",
+   "argc": 0
+  },
+  {
+   "pc": 360,
+   "op": 24,
+   "method": 38,
+   "name": "Type",
+   "argc": 0
+  },
+  {
+   "pc": 386,
+   "op": 24,
+   "method": 27,
+   "name": "TileTemplateLargeLineSpacing",
+   "argc": 1
+  },
+  {
+   "pc": 399,
+   "op": 24,
+   "method": 20,
+   "name": "FontName",
+   "argc": 1
+  },
+  {
+   "pc": 403,
+   "op": 24,
+   "method": 27,
+   "name": "TileTemplateLargeLineSpacing",
+   "argc": 1
+  },
+  {
+   "pc": 419,
+   "op": 26,
+   "method": 16,
+   "name": "TilesPerRow",
+   "argc": 3
+  },
+  {
+   "pc": 556,
+   "op": 24,
+   "method": 141,
+   "name": "Runs",
+   "argc": 2
+  }
+ ],
+ "consts": [
+  {
+   "pc": 16,
+   "index": 1042
+  },
+  {
+   "pc": 76,
+   "index": 261
+  },
+  {
+   "pc": 99,
+   "index": 262
+  },
+  {
+   "pc": 116,
+   "index": 190
+  },
+  {
+   "pc": 314,
+   "index": 57
+  },
+  {
+   "pc": 364,
+   "index": 62
+  },
+  {
+   "pc": 396,
+   "index": 1043
+  },
+  {
+   "pc": 440,
+   "index": 57
+  },
+  {
+   "pc": 449,
+   "index": 60
+  },
+  {
+   "pc": 495,
+   "index": 2
+  },
+  {
+   "pc": 561,
+   "index": 62
+  },
+  {
+   "pc": 951,
+   "index": 212
+  },
+  {
+   "pc": 963,
+   "index": 233
+  },
+  {
+   "pc": 972,
+   "index": 297
+  },
+  {
+   "pc": 984,
+   "index": 234
+  },
+  {
+   "pc": 993,
+   "index": 279
+  },
+  {
+   "pc": 1002,
+   "index": 236
+  },
+  {
+   "pc": 1008,
+   "index": 237
+  },
+  {
+   "pc": 1026,
+   "index": 235
+  },
+  {
+   "pc": 1041,
+   "index": 280
+  },
+  {
+   "pc": 1050,
+   "index": 240
+  },
+  {
+   "pc": 1056,
+   "index": 241
+  },
+  {
+   "pc": 1065,
+   "index": 281
+  },
+  {
+   "pc": 1074,
+   "index": 216
+  },
+  {
+   "pc": 1110,
+   "index": 300
+  },
+  {
+   "pc": 1116,
+   "index": 6
+  },
+  {
+   "pc": 1125,
+   "index": 1044
+  },
+  {
+   "pc": 1138,
+   "index": 244
+  },
+  {
+   "pc": 1144,
+   "index": 245
+  },
+  {
+   "pc": 1159,
+   "index": 298
+  },
+  {
+   "pc": 1179,
+   "index": 57
+  },
+  {
+   "pc": 1185,
+   "index": 62
+  },
+  {
+   "pc": 1215,
+   "index": 1045
+  },
+  {
+   "pc": 1221,
+   "index": 811
+  },
+  {
+   "pc": 1227,
+   "index": 0
+  },
+  {
+   "pc": 1239,
+   "index": 6
+  },
+  {
+   "pc": 1245,
+   "index": 6
+  },
+  {
+   "pc": 1251,
+   "index": 1046
+  },
+  {
+   "pc": 1263,
+   "index": 1047
+  },
+  {
+   "pc": 1269,
+   "index": 491
+  },
+  {
+   "pc": 1281,
+   "index": 722
+  },
+  {
+   "pc": 1287,
+   "index": 491
+  },
+  {
+   "pc": 1293,
+   "index": 1046
+  },
+  {
+   "pc": 1305,
+   "index": 1048
+  },
+  {
+   "pc": 1311,
+   "index": 6
+  },
+  {
+   "pc": 1323,
+   "index": 1049
+  },
+  {
+   "pc": 1329,
+   "index": 6
+  }
+ ],
+ "counts": {
+  "constructs": 21,
+  "props": 72,
+  "methods": 18,
+  "consts": 47,
+  "listens": 18,
+  "writes": 15,
+  "ops": 8
+ },
+ "note": "uix_vm.py trace; facts: constructed=21 props=72 calls=18 listens=18 writes=15 ops=8",
+ "warnings": [
+  "pc=954: prop#96(Name) owner type=48 'StateNames' != object type=51 'GroupHeader'",
+  "pc=966: prop#96(Name) owner type=48 'StateNames' != object type=51 'GroupHeader'",
+  "pc=987: prop#157(Layout) owner type=48 'StateNames' != object type=189 'downloadState'",
+  "pc=996: prop#96(Name) owner type=48 'StateNames' != object type=202 'BadgeCountOrGlyph'",
+  "pc=1005: prop#158(Alignment) owner type=48 'StateNames' != object type=202 'BadgeCountOrGlyph'",
+  "pc=1011: prop#159(LayoutInput) owner type=48 'StateNames' != object type=202 'BadgeCountOrGlyph'",
+  "pc=1029: prop#163(AutomationId) owner type=205 'GroupHeaderDivider' != object type=202 'BadgeCountOrGlyph'",
+  "pc=1044: prop#96(Name) owner type=48 'StateNames' != object type=189 'downloadState'",
+  "pc=1053: prop#158(Alignment) owner type=48 'StateNames' != object type=189 'downloadState'",
+  "pc=1059: prop#159(LayoutInput) owner type=48 'StateNames' != object type=189 'downloadState'",
+  "pc=1068: prop#96(Name) owner type=48 'StateNames' != object type=191 'Invoke_Invoke'",
+  "pc=1113: prop#220(Orientation) owner type=225 'ApplicationOrderRefreshPending' != object type=304 'UpdateContextMenu'",
+  "pc=1119: prop#238(FadeSize) owner type=225 'ApplicationOrderRefreshPending' != object type=304 'UpdateContextMenu'",
+  "pc=1128: prop#96(Name) owner type=48 'StateNames' != object type=51 'GroupHeader'",
+  "pc=1162: prop#96(Name) owner type=48 'StateNames' != object type=51 'GroupHeader'",
+  "pc=1218: prop#48(Name) owner type=37 'Width' != object type=36 'Height'",
+  "pc=1230: prop#358(Magnitude) owner type=37 'Width' != object type=36 'Height'",
+  "pc=1242: prop#31(Time) owner type=160 'Shade' != object type=170 'private_GroupValues'",
+  "pc=1254: prop#33(Interpolation) owner type=160 'Shade' != object type=170 'private_GroupValues'",
+  "pc=1266: prop#31(Time) owner type=160 'Shade' != object type=170 'private_GroupValues'"
+ ],
+ "warnCount": 25
+}

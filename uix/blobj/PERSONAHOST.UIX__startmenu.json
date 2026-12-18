@@ -1,0 +1,225 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 30,
+ "name": "PERSONAHOST.UIX",
+ "dll": "startmenu.dll",
+ "index": 11,
+ "relpath": "startmenu/uib_11.bin",
+ "objectStart": 738,
+ "objectEnd": 1212,
+ "insns": 149,
+ "steps": 145,
+ "constructs": [
+  {
+   "pc": 121,
+   "type": 107,
+   "name": "PersonaModel",
+   "dep": "res://Persona!Persona.uix"
+  },
+  {
+   "pc": 234,
+   "type": 64,
+   "name": "List",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 247,
+   "type": 64,
+   "name": "List",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 448,
+   "type": 205,
+   "name": "GroupHeaderDivider",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 464,
+   "type": 129,
+   "name": "StartPageModel",
+   "dep": "res://StartMenu!Data.uix"
+  }
+ ],
+ "props": [
+  {
+   "pc": 22,
+   "prop": 679,
+   "name": "Color",
+   "how": "set",
+   "value": "unk:prop#138(<-unk:staticprop#104)"
+  },
+  {
+   "pc": 130,
+   "prop": 679,
+   "name": "Color",
+   "how": "set",
+   "value": "unk:prop#138(<-unk:staticprop#104)"
+  },
+  {
+   "pc": 152,
+   "prop": 680,
+   "name": "Size",
+   "how": "set",
+   "value": "obj@183:type#15"
+  },
+  {
+   "pc": 158,
+   "prop": 681,
+   "name": "TileFlipKeyframeCommand",
+   "how": "set",
+   "value": "unk:sym#1"
+  },
+  {
+   "pc": 164,
+   "prop": 682,
+   "name": "AnimationQueueEmptyCommand",
+   "how": "set",
+   "value": "unk:sym#2"
+  },
+  {
+   "pc": 454,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#981"
+  },
+  {
+   "pc": 460,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@186:type#205[sym#2]"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 61,
+   "op": 24,
+   "method": 231,
+   "name": "MetroBadgeLargeWithContentStyle",
+   "argc": 0
+  },
+  {
+   "pc": 83,
+   "op": 26,
+   "method": 1,
+   "name": "Disposable",
+   "argc": 0
+  },
+  {
+   "pc": 176,
+   "op": 24,
+   "method": 232,
+   "name": "MetroBadgeStyle",
+   "argc": 0
+  },
+  {
+   "pc": 187,
+   "op": 24,
+   "method": 233,
+   "name": "CountTextStyle",
+   "argc": 1
+  },
+  {
+   "pc": 195,
+   "op": 24,
+   "method": 234,
+   "name": "VisibleAndAtRest",
+   "argc": 0
+  },
+  {
+   "pc": 203,
+   "op": 24,
+   "method": 235,
+   "name": "InTransition",
+   "argc": 0
+  },
+  {
+   "pc": 211,
+   "op": 24,
+   "method": 236,
+   "name": "ExpressionDelegate",
+   "argc": 0
+  },
+  {
+   "pc": 306,
+   "op": 24,
+   "method": 217,
+   "name": "StripAlignment",
+   "argc": 3
+  },
+  {
+   "pc": 324,
+   "op": 24,
+   "method": 240,
+   "name": "TileTemplateMetroCountLargeContentSpacing",
+   "argc": 0
+  },
+  {
+   "pc": 341,
+   "op": 24,
+   "method": 241,
+   "name": "Style",
+   "argc": 0
+  },
+  {
+   "pc": 410,
+   "op": 24,
+   "method": 237,
+   "name": "LargeContentTextShow",
+   "argc": 0
+  },
+  {
+   "pc": 431,
+   "op": 24,
+   "method": 238,
+   "name": "FadeSize",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 90,
+   "index": 2
+  },
+  {
+   "pc": 97,
+   "index": 1
+  },
+  {
+   "pc": 104,
+   "index": 979
+  },
+  {
+   "pc": 111,
+   "index": 65
+  },
+  {
+   "pc": 139,
+   "index": 980
+  },
+  {
+   "pc": 297,
+   "index": 438
+  },
+  {
+   "pc": 451,
+   "index": 981
+  }
+ ],
+ "counts": {
+  "constructs": 5,
+  "props": 7,
+  "methods": 12,
+  "consts": 7,
+  "listens": 5,
+  "writes": 8,
+  "ops": 13
+ },
+ "note": "uix_vm.py trace; facts: constructed=5 props=7 calls=12 listens=5 writes=8 ops=13",
+ "warnings": [
+  "pc=454: prop#96(Name) owner type=48 'StateNames' != object type=205 'GroupHeaderDivider'"
+ ],
+ "warnCount": 1
+}
