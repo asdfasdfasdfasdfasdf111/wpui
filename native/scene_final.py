@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Final start scene: real tile positions (LayoutModification.xml) + GUID->package mapping
+(from Provisioning provxml) + real tile art (appx manifest Square150x150Logo -> tiles/*.png)."""
+import json, os, re, sys, zipfile, io
+import xml.etree.ElementTree as ET
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, 'uix'))
+import uix_layout as L
+
+SX = 1080 / 480.0
+CELL = L.CELL * SX; GAP = L.GAP * SX; MARGIN = L.MARGIN * SX; TOP = L.GRID_TOP * SX
+TPL = {(1, 1): 'TILETEMPLATEDEFAULT', (2, 2): 'TILETEMPLATEDEFAULT',
+       (4, 2): 'TILETEMPLATEMUSICVIDEO', (6, 2): 'TILETEMPLATELARGE'}
+
+PROV_ROOTS = ['/Volumes/MainOS/Windows/System32/Provisioning',
+              '/Volumes/MainOS/PROGRAMS/CommonFiles/Provisioning',
+              '/Volumes/MainOS/Windows/System32/Migrators']
+XAPS = '/Volumes/MainOS/PROGRAMS/CommonFiles/xaps/'
+
+
+def prov_files():
+    out = []
+    for r in PROV_ROOTS:
+        for dp, dn, fn in os.walk(r):
+            for f in fn:
+                out.append(os.path.join(dp, f))
+    return out
+
+
+def guid_to_pkg(guids):
+    files = prov_files()
+    out = {}
+    for g in guids:
+        for p in files:
+            try:
+                if g.lower().encode() in open(p, 'rb').read():
+                    out[g.lower()] = os.path.basename(p)
+                    break
+            except Exception:
+                pass
+    return out
+
+
+def manifest_meta():
+    """package name -> (displayName, square150 basename)"""
+    meta = {}
+    for f in os.listdir(XAPS):
+        if not (f.endswith('.appx') or f.endswith('.appxbundle')):
+            continue
+        try:
+            z = zipfile.ZipFile(XAPS + f)
+            inner = [n for n in z.namelist() if n.endswith('.appx') and 'language' not in n and 'scale' not in n]
+            zz = zipfile.ZipFile(io.BytesIO(z.read(inner[0]))) if inner else z
+            m = zz.read('AppxManifest.xml').decode('utf-8', 'ignore')
+        except Exception:
+            continue
+        pkg = f.split('.appx')[0]
+        dn = re.search(r'DisplayName="([^"]+)"', m)
+        sq = re.search(r'Square150x150Logo="([^"]+)"', m)
+        meta[pkg] = (dn.group(1) if dn else '', sq.group(1).replace('\\', '/').split('/')[-1] if sq else '')
+    return meta
+
+
+def find_tile_png(basename):
+    if not basename:
+        return ''
+    stem = basename.rsplit('.', 1)[0].lower()
+    for f in os.listdir(os.path.join(ROOT, 'tiles')):
+        if f.lower().split('.scale')[0].endswith('__' + stem) or ('__' + stem) in f.lower():
+            return 'tiles/' + f
+    return ''
+
+
+def main():
+    x = open(os.path.join(ROOT, 'shell', 'LayoutModification.xml'), encoding='utf-8-sig').read()
+    x = x[x.index('<LayoutModificationTemplate'):]
+    root = ET.fromstring(x)
+    rows = []
+    for g in root.iter():
+        if g.tag.endswith('Group'):
+            for t in g:
+                rows.append(dict(col=int(t.attrib.get('Column', 0)), row=int(t.attrib.get('Row', 0)),
+                                 size=t.attrib.get('Size', '1x1'),
+                                 aumid=t.attrib.get('AppUserModelID', ''),
+                                 guid=(t.attrib.get('ProductID', '') or '').strip('{}').lower()))
+    gmap = guid_to_pkg([r['guid'] for r in rows if r['guid']])
+    meta = manifest_meta()
+    items = []
+    for r in rows:
+        w, h = (int(v) for v in r['size'].split('x'))
+        pkg = ''
+        if r['guid']:
+            fn = gmap.get(r['guid'], '')
+            pkg = fn.replace('mpap_', '').replace('MPAP_', '').replace('_001.provxml', '').replace('_003.provxml', '').replace('_041.provxml', '').replace('_006.provxml', '')
+        elif r['aumid']:
+            pkg = r['aumid'].split('_')[0]
+        dn, sq = meta.get(pkg, ('', ''))
+        items.append(dict(
+            x=int(MARGIN + r['col'] * (CELL + GAP)), y=int(TOP + r['row'] * (CELL + GAP)),
+            w=int(w * CELL + (w - 1) * GAP), h=int(h * CELL + (h - 1) * GAP),
+            color='#0078D4', label=(pkg or r['size'])[:60], glyph='',
+            img=find_tile_png(sq)))
+    json.dump(dict(w=1080, h=1920, bg='#000000', items=items,
+                   source='LayoutModification.xml + Provisioning provxml GUID map + appx manifest tile art'),
+              open(os.path.join(HERE, 'scene_final.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    n_img = sum(1 for i in items if i['img'])
+    print('scene_final.json', len(items), 'tiles; with image:', n_img)
+    for i in items[:8]:
+        print('  ', i['label'], i['img'])
+
+
+if __name__ == '__main__':
+    main()

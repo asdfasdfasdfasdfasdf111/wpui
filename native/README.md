@@ -76,3 +76,21 @@ SDL_VIDEODRIVER=dummy ./wpui scene.json shot.bmp
     其余 15 个是 **PhoneLegacyTile ProductID (GUID)** → 没找到 GUID→包的映射表
   - appx manifest 里 DisplayName 都是 `ms-resource:…`（要 resources.pri 才能解析），tile 图路径有（Square150x150Logo）
   - 强调色 PhoneAccentColor 不在 29 个 Phone*Color 里
+
+## ★ 磁贴 → app 的映射解出来了（scene_final.py）
+之前 `LayoutModification.xml` 里 15 个 `PhoneLegacyTile ProductID` 是 GUID，不知道是什么 app。**在 Provisioning 的 provxml 里找到了**：
+按 GUID 搜 `/Volumes/MainOS/Windows/System32/Provisioning`（+ CommonFiles/Provisioning、Migrators）的 provxml 文件，
+文件名里就带包名 → 15 个里 **14 个解出**：
+```
+f375ef12… → Comms.Apps.YellowPage      fd68dcf4… → CortanaMobileApp
+60be1fb8… → Comms.Apps.People          395589fb… → MicrosoftEdge
+b45f0a5f… → 889eb42f…(xap)             7d47d89a… → Microsoft.WindowsStore
+d2b6a184… → Microsoft.Music            6affe59e… → Microsoft.Video
+ed27a07e… → Microsoft.WindowsMaps      ad543082… → OneDriveWPB
+f0d8fefd… → Microsoft.WindowsCamera    44f7d2b4… → Microsoft.WindowsAlarms
+b58171c6… → Microsoft.WindowsCalculator 2a4e62d8… → systemsettings
+fca55e1b… → （未找到）
+```
+- 再从 appx 的 AppxManifest.xml 取 `Square150x150Logo` → 在 `tiles/` 里按 basename 匹配 → **20 块里 10 块拿到了真磁贴图**
+- 截图 `wpui_shot_final.png`：20 块真位置 + 真图 + 包名标签
+- 还缺：本地化 app 名（manifest 里是 `ms-resource:`，要 resources.pri）、强调色、剩余 10 块的图（有的包没 manifest / 图名对不上）
