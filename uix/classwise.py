@@ -128,7 +128,7 @@ def parse_export_records(f, ti, tr, starts):
                 if x != 0xFFFFFFFF]
         if (a1, a2, a3) == (0, 0, 0):
             continue
-        if not offs or not any(offs):
+        if not offs:
             continue
         if not all(x in starts for x in offs):
             continue

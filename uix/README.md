@@ -1704,3 +1704,20 @@ Zune 4.8 `Microsoft.Iris.Animations.Interpolation` 的字段恰好对上（`Inte
 - UI 类型里 `kind=None` 的 host（Object/List/LabelStyle/…）只能确认「只做 ==/!=」；它们的 `.kind` 要从别的用例补。
 - op35 为什么完全不用 0xFFFE 项、op1 却用（Boolean/Int32/Panel…），没解释。
 - 变长 code 的 `kind 4/5/6`（Sine/Cosine/Bezier?）在本 5 模块的常量里没出现、没验。
+
+## ★ export 记录的 offset 是相对 objectStart（2026-12-18 晚 6，lead 直接查证）
+
+之前几轮一直拿**绝对文件偏移**去比对，所以「段首偏移序列 0 命中」。实际是**相对 objectStart**（和跳转 target 一样）：
+
+- uib_31: 记录里 A=1032、B=854（绝对文件偏移），加 objectStart=906 → 1760 / 1938 —— **都是指令边界**；
+  同记录后面的 7 个值 262,268,278,311,346,450,474 加 906 → 1168,1174,1184,1217,1252,1356,1380，**7/7 全是指令边界**。
+- 用「B ∈ 指令边界(相对)」这个判据重扫：
+  - uib_31: 1 条（唯一 class，✓）
+  - uib_10: 5 条（1613/1985/5360/13241/14111，class 数 12 → 还缺 7）
+  - uib_00: 10 条（968/2228/3145/3240/4509/5380/9003/9240/9620/10136，class 数 22 → 还缺 12）
+  - uib_36 / uib_01: 0 条（需放宽）
+- 记录形态（uib_31 @88）：
+  `ff ff ff ff | A=1032 | B=854 | 0 | 7 | 7×u32(相对偏移)`；uib_10 @1613 在 B 之后有 `4a 4a 4a` 填充再 `0 | 8 | 8×u32`。
+- **A 也落在指令边界**（uib_31 的 1032 ✓）→ A/B 就是两个 init 段（initializeLocalsInput / initializeContent）。
+- 下一步：把「记录头」补齐（A/B 之前那几字节，可能 u16 typeDepth + u16 baseTypeIndex），
+  以及把 B 后面那个 `u32 0` 与 `u32 n` 当作两个 array 的 count 继续往下解（uib_31 的后续字段还未知）。

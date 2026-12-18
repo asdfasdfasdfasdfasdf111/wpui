@@ -13,11 +13,11 @@
   "seg_assigned": 2150,
   "seg_unassigned": 8909,
   "seg_nosym": 1406,
-  "blobs_with_record": 193,
-  "records": 1143,
-  "blobs_record_full": 71,
-  "cross_total": 691,
-  "cross_hit": 32,
+  "blobs_with_record": 199,
+  "records": 1183,
+  "blobs_record_full": 85,
+  "cross_total": 1052,
+  "cross_hit": 39,
   "vote_none": 77
  },
  "blobs": {
@@ -5661,6 +5661,22 @@
    },
    "export_records": [
     {
+     "p": 92,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "CellSize"
+    },
+    {
      "p": 261,
      "depth": 1,
      "base": null,
@@ -5674,7 +5690,7 @@
      "offs": [
       27
      ],
-     "class": null
+     "class": "CellLocation"
     },
     {
      "p": 429,
@@ -5690,10 +5706,24 @@
      "offs": [
       76
      ],
-     "class": null
+     "class": "CellRectangle"
     }
    ],
-   "class_segments_record": {}
+   "class_segments_record": {
+    "CellSize": [
+     0
+    ],
+    "CellLocation": [
+     1
+    ],
+    "CellRectangle": [
+     4
+    ]
+   },
+   "cross_check": {
+    "record_segments": 3,
+    "also_in_slot": 1
+   }
   },
   "startmenu/uib_02.bin": {
    "classes": [
@@ -21014,6 +21044,22 @@
    },
    "export_records": [
     {
+     "p": 194,
+     "depth": 3,
+     "base": 427,
+     "extra": 820965015,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "StartPagePanoramaStyle"
+    },
+    {
      "p": 585,
      "depth": 1,
      "base": null,
@@ -21027,7 +21073,7 @@
      "offs": [
       105
      ],
-     "class": null
+     "class": "PanoramaBackgroundModel"
     },
     {
      "p": 933,
@@ -21052,7 +21098,7 @@
       217,
       243
      ],
-     "class": null
+     "class": "HidingPanoramaPane"
     },
     {
      "p": 1265,
@@ -21068,7 +21114,7 @@
      "offs": [
       381
      ],
-     "class": null
+     "class": "GridHelper"
     },
     {
      "p": 1605,
@@ -21102,7 +21148,7 @@
       558,
       602
      ],
-     "class": null
+     "class": "QuickLaunchPane"
     },
     {
      "p": 1977,
@@ -21138,7 +21184,7 @@
       1069,
       1102
      ],
-     "class": null
+     "class": "ApplicationListPane"
     },
     {
      "p": 2301,
@@ -21207,7 +21253,7 @@
       2544,
       2683
      ],
-     "class": null
+     "class": "StartPage"
     },
     {
      "p": 5277,
@@ -21231,7 +21277,7 @@
       6945,
       6957
      ],
-     "class": null
+     "class": "DarkenEffect"
     },
     {
      "p": 13233,
@@ -21269,7 +21315,7 @@
       7992,
       8232
      ],
-     "class": null
+     "class": "StartPanoBackgroundPane"
     },
     {
      "p": 14109,
@@ -21286,7 +21332,7 @@
       9083,
       9067
      ],
-     "class": null
+     "class": "BackgroundParallaxWrapper"
     },
     {
      "p": 14253,
@@ -21305,7 +21351,7 @@
       9123,
       9090
      ],
-     "class": null
+     "class": "AccessiblePanoramaNavigation"
     },
     {
      "p": 14405,
@@ -21332,10 +21378,125 @@
       9167,
       9233
      ],
-     "class": null
+     "class": "PanoramaNavigation"
     }
    ],
-   "class_segments_record": {}
+   "class_segments_record": {
+    "StartPagePanoramaStyle": [
+     0
+    ],
+    "PanoramaBackgroundModel": [
+     1
+    ],
+    "HidingPanoramaPane": [
+     2,
+     3,
+     4,
+     6,
+     7,
+     8
+    ],
+    "GridHelper": [
+     12
+    ],
+    "QuickLaunchPane": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     20,
+     21,
+     25,
+     35,
+     36
+    ],
+    "ApplicationListPane": [
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     50,
+     51
+    ],
+    "StartPage": [
+     52,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     76,
+     77,
+     78,
+     79,
+     80,
+     159,
+     160,
+     161
+    ],
+    "DarkenEffect": [
+     162,
+     163,
+     164,
+     166,
+     168
+    ],
+    "StartPanoBackgroundPane": [
+     169,
+     170,
+     171,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     197,
+     198
+    ],
+    "BackgroundParallaxWrapper": [
+     200,
+     201
+    ],
+    "AccessiblePanoramaNavigation": [
+     202,
+     204
+    ],
+    "PanoramaNavigation": [
+     205,
+     206,
+     207,
+     208,
+     215,
+     216,
+     217
+    ]
+   },
+   "cross_check": {
+    "record_segments": 86,
+    "also_in_slot": 1
+   }
   },
   "startmenu/uib_11.bin": {
    "classes": [
@@ -27971,6 +28132,22 @@
     ]
    },
    "export_records": [
+    {
+     "p": 124,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
     {
      "p": 473,
      "depth": 3,
@@ -48176,6 +48353,22 @@
    "class_segments": {},
    "export_records": [
     {
+     "p": 109,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
+    {
      "p": 6617,
      "depth": 1,
      "base": null,
@@ -55550,7 +55743,26 @@
      "class_name": null
     }
    ],
-   "class_segments": {}
+   "class_segments": {},
+   "export_records": [
+    {
+     "p": 103,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    }
+   ],
+   "class_segments_record": {}
   },
   "sysui/blobs/PhoneShellUI/uib_06.bin": {
    "classes": [
@@ -56404,6 +56616,22 @@
    "class_segments": {},
    "export_records": [
     {
+     "p": 93,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "AccessibleExpanded"
+    },
+    {
      "p": 429,
      "depth": 1,
      "base": null,
@@ -56431,10 +56659,24 @@
       529,
       655
      ],
-     "class": null
+     "class": "Expanded"
     }
    ],
-   "class_segments_record": {}
+   "class_segments_record": {
+    "AccessibleExpanded": [
+     0
+    ],
+    "Expanded": [
+     1,
+     2,
+     3,
+     5,
+     7,
+     12,
+     34,
+     35
+    ]
+   }
   },
   "sysui/blobs/PhoneShellUI/uib_09.bin": {
    "classes": [
@@ -56459,7 +56701,30 @@
      "class_name": null
     }
    ],
-   "class_segments": {}
+   "class_segments": {},
+   "export_records": [
+    {
+     "p": 83,
+     "depth": 2,
+     "base": 274,
+     "extra": 2804376676,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "Default"
+    }
+   ],
+   "class_segments_record": {
+    "Default": [
+     0
+    ]
+   }
   },
   "sysui/blobs/PhoneShellUI/uib_10.bin": {
    "classes": [
@@ -74469,6 +74734,22 @@
    },
    "export_records": [
     {
+     "p": 162,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
+    {
      "p": 329,
      "depth": 2,
      "base": 110,
@@ -75506,6 +75787,22 @@
     ]
    },
    "export_records": [
+    {
+     "p": 122,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
     {
      "p": 481,
      "depth": 2,
@@ -77629,6 +77926,22 @@
    "class_segments": {},
    "export_records": [
     {
+     "p": 106,
+     "depth": 3,
+     "base": 79,
+     "extra": 346737239,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "GlyphStyle"
+    },
+    {
      "p": 245,
      "depth": 1,
      "base": null,
@@ -77648,7 +77961,7 @@
       26,
       36
      ],
-     "class": null
+     "class": "BioUnlockFeedback"
     },
     {
      "p": 521,
@@ -77679,10 +77992,31 @@
       310,
       344
      ],
-     "class": null
+     "class": "BioFeedback"
     }
    ],
-   "class_segments_record": {}
+   "class_segments_record": {
+    "GlyphStyle": [
+     0
+    ],
+    "BioUnlockFeedback": [
+     1,
+     2,
+     5,
+     6
+    ],
+    "BioFeedback": [
+     7,
+     8,
+     9,
+     10,
+     13,
+     14,
+     25,
+     26,
+     27
+    ]
+   }
   },
   "sysui/blobs/ShellChrome/uib_100.bin": {
    "classes": [
@@ -83810,6 +84144,22 @@
    },
    "export_records": [
     {
+     "p": 116,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
+    {
      "p": 357,
      "depth": 1,
      "base": null,
@@ -85363,6 +85713,22 @@
     ]
    },
    "export_records": [
+    {
+     "p": 186,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
     {
      "p": 629,
      "depth": 1,
@@ -89569,6 +89935,22 @@
     ]
    },
    "export_records": [
+    {
+     "p": 166,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
     {
      "p": 657,
      "depth": 1,
@@ -101023,6 +101405,22 @@
    },
    "export_records": [
     {
+     "p": 206,
+     "depth": 3,
+     "base": 80,
+     "extra": 749984529,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
+    {
      "p": 525,
      "depth": 1,
      "base": null,
@@ -104864,6 +105262,22 @@
    },
    "export_records": [
     {
+     "p": 276,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
+    {
      "p": 409,
      "depth": 3,
      "base": 121,
@@ -105350,6 +105764,22 @@
    "class_segments": {},
    "export_records": [
     {
+     "p": 106,
+     "depth": 2,
+     "base": 98,
+     "extra": 1587156285,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "DisplayDimmerAdapter"
+    },
+    {
      "p": 285,
      "depth": 1,
      "base": null,
@@ -105367,7 +105797,7 @@
       182,
       17
      ],
-     "class": null
+     "class": "DisplayDimmerHost"
     },
     {
      "p": 529,
@@ -105387,10 +105817,24 @@
       281,
       227
      ],
-     "class": null
+     "class": "DisplayDimmerUI"
     }
    ],
-   "class_segments_record": {}
+   "class_segments_record": {
+    "DisplayDimmerAdapter": [
+     0
+    ],
+    "DisplayDimmerHost": [
+     1,
+     3,
+     4
+    ],
+    "DisplayDimmerUI": [
+     5,
+     7,
+     8
+    ]
+   }
   },
   "sysui/blobs/ShellChrome/uib_27.bin": {
    "classes": [
@@ -106013,6 +106457,22 @@
    },
    "export_records": [
     {
+     "p": 118,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "StaticResources"
+    },
+    {
      "p": 285,
      "depth": 2,
      "base": 98,
@@ -106038,7 +106498,7 @@
       306,
       406
      ],
-     "class": null
+     "class": "MinimizedDockingControllerAdapter"
     },
     {
      "p": 833,
@@ -106060,7 +106520,7 @@
       678,
       694
      ],
-     "class": null
+     "class": "DockingControllerMinimizedHost"
     },
     {
      "p": 1073,
@@ -106088,7 +106548,7 @@
       949,
       998
      ],
-     "class": null
+     "class": "MinimizedUI"
     },
     {
      "p": 1529,
@@ -106107,10 +106567,46 @@
       1382,
       1364
      ],
-     "class": null
+     "class": "AccessibleMinimizedUI"
     }
    ],
-   "class_segments_record": {}
+   "class_segments_record": {
+    "StaticResources": [
+     0
+    ],
+    "MinimizedDockingControllerAdapter": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     13,
+     14
+    ],
+    "DockingControllerMinimizedHost": [
+     15,
+     16,
+     21,
+     22
+    ],
+    "MinimizedUI": [
+     23,
+     25,
+     26,
+     27,
+     28,
+     37,
+     38
+    ],
+    "AccessibleMinimizedUI": [
+     39,
+     41
+    ]
+   },
+   "cross_check": {
+    "record_segments": 21,
+    "also_in_slot": 1
+   }
   },
   "sysui/blobs/ShellChrome/uib_28.bin": {
    "classes": [
@@ -120203,6 +120699,22 @@
    "class_segments": {},
    "export_records": [
     {
+     "p": 104,
+     "depth": 2,
+     "base": 20,
+     "extra": 2758601467,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "Styles"
+    },
+    {
      "p": 241,
      "depth": 1,
      "base": null,
@@ -120229,10 +120741,24 @@
       282,
       329
      ],
-     "class": null
+     "class": "MouseCursor"
     }
    ],
-   "class_segments_record": {}
+   "class_segments_record": {
+    "Styles": [
+     0
+    ],
+    "MouseCursor": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     13,
+     14,
+     15
+    ]
+   }
   },
   "sysui/blobs/ShellChrome/uib_43.bin": {
    "classes": [
@@ -123561,6 +124087,22 @@
     ]
    },
    "export_records": [
+    {
+     "p": 126,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
     {
      "p": 257,
      "depth": 2,
@@ -132472,6 +133014,22 @@
    },
    "export_records": [
     {
+     "p": 120,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "SharingProgressMonitor"
+    },
+    {
      "p": 253,
      "depth": 2,
      "base": 98,
@@ -132499,7 +133057,7 @@
       117,
       127
      ],
-     "class": null
+     "class": "SharingProgressAdapter"
     },
     {
      "p": 841,
@@ -132515,7 +133073,7 @@
      "offs": [
       440
      ],
-     "class": null
+     "class": "SharingProgressStyles"
     },
     {
      "p": 1009,
@@ -132537,10 +133095,37 @@
       454,
       503
      ],
-     "class": null
+     "class": "ContentSharingBackgroundProgressHost"
     }
    ],
-   "class_segments_record": {}
+   "class_segments_record": {
+    "SharingProgressMonitor": [
+     0
+    ],
+    "SharingProgressAdapter": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     15,
+     16
+    ],
+    "SharingProgressStyles": [
+     18
+    ],
+    "ContentSharingBackgroundProgressHost": [
+     19,
+     20,
+     23,
+     24
+    ]
+   },
+   "cross_check": {
+    "record_segments": 14,
+    "also_in_slot": 1
+   }
   },
   "sysui/blobs/ShellChrome/uib_62.bin": {
    "classes": [
@@ -140350,6 +140935,22 @@
    },
    "export_records": [
     {
+     "p": 172,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
+    {
      "p": 305,
      "depth": 1,
      "base": null,
@@ -140444,6 +141045,22 @@
       6945,
       6929,
       6777
+     ],
+     "class": null
+    },
+    {
+     "p": 7148,
+     "depth": 3,
+     "base": 0,
+     "extra": 714,
+     "initProps": 4294967295,
+     "initLocals": 4294967295,
+     "initContent": 0,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
      ],
      "class": null
     }
@@ -143210,7 +143827,30 @@
      "class_name": null
     }
    ],
-   "class_segments": {}
+   "class_segments": {},
+   "export_records": [
+    {
+     "p": 78,
+     "depth": 2,
+     "base": 358,
+     "extra": 3192218126,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "SystemTrayComponent"
+    }
+   ],
+   "class_segments_record": {
+    "SystemTrayComponent": [
+     0
+    ]
+   }
   },
   "sysui/blobs/ShellChrome/uib_71.bin": {
    "classes": [
@@ -152786,6 +153426,22 @@
    },
    "export_records": [
     {
+     "p": 200,
+     "depth": 3,
+     "base": 80,
+     "extra": 749984529,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
+    {
      "p": 445,
      "depth": 3,
      "base": 84,
@@ -155829,6 +156485,22 @@
     ]
    },
    "export_records": [
+    {
+     "p": 114,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
     {
      "p": 569,
      "depth": 1,
@@ -165543,6 +166215,22 @@
    "class_segments": {},
    "export_records": [
     {
+     "p": 190,
+     "depth": 2,
+     "base": 31,
+     "extra": 2586748155,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
+    {
      "p": 517,
      "depth": 4,
      "base": 33,
@@ -171853,6 +172541,22 @@
    "class_segments": {},
    "export_records": [
     {
+     "p": 120,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
+    {
      "p": 993,
      "depth": 1,
      "base": null,
@@ -174714,6 +175418,22 @@
    ],
    "class_segments": {},
    "export_records": [
+    {
+     "p": 140,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
     {
      "p": 489,
      "depth": 1,
@@ -179590,7 +180310,30 @@
      "class_name": null
     }
    ],
-   "class_segments": {}
+   "class_segments": {},
+   "export_records": [
+    {
+     "p": 72,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "ApplicationBarCustomContent"
+    }
+   ],
+   "class_segments_record": {
+    "ApplicationBarCustomContent": [
+     0
+    ]
+   }
   },
   "sysui/blobs/uixmobile/uib_03.bin": {
    "classes": [
@@ -186023,6 +186766,22 @@
    },
    "export_records": [
     {
+     "p": 270,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
+    {
      "p": 509,
      "depth": 1,
      "base": null,
@@ -190272,7 +191031,26 @@
      0,
      277
     ]
-   }
+   },
+   "export_records": [
+    {
+     "p": 150,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    }
+   ],
+   "class_segments_record": {}
   },
   "sysui/blobs/uixmobile/uib_13.bin": {
    "classes": [
@@ -193794,6 +194572,22 @@
    "class_segments": {},
    "export_records": [
     {
+     "p": 140,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "LinkCommand"
+    },
+    {
      "p": 309,
      "depth": 2,
      "base": 169,
@@ -193822,7 +194616,7 @@
       68,
       74
      ],
-     "class": null
+     "class": "LinkedText"
     },
     {
      "p": 1073,
@@ -193838,7 +194632,7 @@
      "offs": [
       647
      ],
-     "class": null
+     "class": "FragmentStyle"
     },
     {
      "p": 1241,
@@ -193854,7 +194648,7 @@
      "offs": [
       677
      ],
-     "class": null
+     "class": "FragmentColor"
     },
     {
      "p": 1373,
@@ -193879,7 +194673,7 @@
       775,
       788
      ],
-     "class": null
+     "class": "LinkFragment"
     },
     {
      "p": 2129,
@@ -193901,7 +194695,7 @@
       1630,
       1645
      ],
-     "class": null
+     "class": "AccessibleLinkFragment"
     },
     {
      "p": 2489,
@@ -193921,10 +194715,50 @@
       1890,
       1858
      ],
-     "class": null
+     "class": "TextRun"
     }
    ],
-   "class_segments_record": {}
+   "class_segments_record": {
+    "LinkCommand": [
+     0
+    ],
+    "LinkedText": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     16,
+     17,
+     18
+    ],
+    "FragmentStyle": [
+     20
+    ],
+    "FragmentColor": [
+     21
+    ],
+    "LinkFragment": [
+     22,
+     24,
+     25,
+     39,
+     40,
+     41
+    ],
+    "AccessibleLinkFragment": [
+     43,
+     44,
+     50,
+     51
+    ],
+    "TextRun": [
+     52,
+     54,
+     55
+    ]
+   }
   },
   "sysui/blobs/uixmobile/uib_17.bin": {
    "classes": [
@@ -211219,6 +212053,22 @@
    },
    "export_records": [
     {
+     "p": 160,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "StaticResources"
+    },
+    {
      "p": 365,
      "depth": 3,
      "base": 96,
@@ -211232,7 +212082,7 @@
      "offs": [
       94
      ],
-     "class": null
+     "class": "CustomScrollerStyle"
     },
     {
      "p": 541,
@@ -211248,7 +212098,7 @@
      "offs": [
       121
      ],
-     "class": null
+     "class": "ListNoIndicatorStyle"
     },
     {
      "p": 681,
@@ -211305,7 +212155,7 @@
       723,
       733
      ],
-     "class": null
+     "class": "ListPickerBase"
     },
     {
      "p": 2645,
@@ -211324,7 +212174,7 @@
       2358,
       2293
      ],
-     "class": null
+     "class": "ListPicker"
     },
     {
      "p": 3037,
@@ -211352,7 +212202,7 @@
       2431,
       2479
      ],
-     "class": null
+     "class": "AccessibleListPicker"
     },
     {
      "p": 3649,
@@ -211368,7 +212218,7 @@
      "offs": [
       3112
      ],
-     "class": null
+     "class": "ListPickerModel"
     },
     {
      "p": 4069,
@@ -211397,7 +212247,7 @@
       3308,
       3314
      ],
-     "class": null
+     "class": "ListPickerItem"
     },
     {
      "p": 4957,
@@ -211418,10 +212268,79 @@
       4218,
       4269
      ],
-     "class": null
+     "class": "AccessibleListPickerItem"
     }
    ],
-   "class_segments_record": {}
+   "class_segments_record": {
+    "StaticResources": [
+     0
+    ],
+    "CustomScrollerStyle": [
+     1
+    ],
+    "ListNoIndicatorStyle": [
+     2
+    ],
+    "ListPickerBase": [
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     15,
+     16,
+     17,
+     18,
+     21,
+     23,
+     24,
+     25,
+     26,
+     27,
+     61,
+     62,
+     63
+    ],
+    "ListPicker": [
+     64,
+     70
+    ],
+    "AccessibleListPicker": [
+     71,
+     72,
+     73,
+     74,
+     75,
+     92,
+     93
+    ],
+    "ListPickerModel": [
+     94
+    ],
+    "ListPickerItem": [
+     95,
+     96,
+     98,
+     99,
+     100,
+     114,
+     115,
+     116
+    ],
+    "AccessibleListPickerItem": [
+     117,
+     118,
+     123
+    ]
+   },
+   "cross_check": {
+    "record_segments": 46,
+    "also_in_slot": 1
+   }
   },
   "sysui/blobs/uixmobile/uib_19.bin": {
    "classes": [
@@ -213474,6 +214393,22 @@
     ]
    },
    "export_records": [
+    {
+     "p": 190,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
     {
      "p": 357,
      "depth": 1,
@@ -227873,6 +228808,22 @@
    },
    "export_records": [
     {
+     "p": 530,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "EscalatorMode"
+    },
+    {
      "p": 697,
      "depth": 1,
      "base": null,
@@ -227890,7 +228841,7 @@
       150,
       27
      ],
-     "class": null
+     "class": "HideAnimationListener"
     },
     {
      "p": 949,
@@ -227916,7 +228867,7 @@
       328,
       341
      ],
-     "class": null
+     "class": "PageRotator"
     },
     {
      "p": 1365,
@@ -227981,7 +228932,7 @@
       2839,
       2846
      ],
-     "class": null
+     "class": "PageHost"
     },
     {
      "p": 3313,
@@ -228016,7 +228967,7 @@
       5204,
       5236
      ],
-     "class": null
+     "class": "PageHeader"
     },
     {
      "p": 3841,
@@ -228032,7 +228983,7 @@
      "offs": [
       5832
      ],
-     "class": null
+     "class": "PageUIState"
     },
     {
      "p": 4697,
@@ -228048,7 +228999,7 @@
      "offs": [
       6077
      ],
-     "class": null
+     "class": "PageBackground"
     },
     {
      "p": 4833,
@@ -228070,7 +229021,7 @@
       6089,
       6111
      ],
-     "class": null
+     "class": "HubBackgroundHelper"
     },
     {
      "p": 5205,
@@ -228090,7 +229041,7 @@
       6494,
       6425
      ],
-     "class": null
+     "class": "HubPageStyle"
     },
     {
      "p": 5561,
@@ -228110,7 +229061,7 @@
       6576,
       6514
      ],
-     "class": null
+     "class": "PageTitleContent"
     },
     {
      "p": 5833,
@@ -228144,7 +229095,7 @@
       6775,
       6788
      ],
-     "class": null
+     "class": "DefaultPageTitleContent"
     },
     {
      "p": 6301,
@@ -228167,7 +229118,7 @@
       7281,
       7291
      ],
-     "class": null
+     "class": "SettingsPageTitleContent"
     },
     {
      "p": 6585,
@@ -228190,7 +229141,7 @@
       7582,
       7730
      ],
-     "class": null
+     "class": "SettingsGraphic"
     },
     {
      "p": 6909,
@@ -228262,7 +229213,7 @@
       8909,
       8915
      ],
-     "class": null
+     "class": "Page"
     },
     {
      "p": 10709,
@@ -228284,7 +229235,7 @@
       11628,
       11634
      ],
-     "class": null
+     "class": "AccessiblePage"
     },
     {
      "p": 11135,
@@ -228300,7 +229251,7 @@
      "offs": [
       11942
      ],
-     "class": null
+     "class": "ListPickerPageInfo"
     },
     {
      "p": 11141,
@@ -228316,7 +229267,7 @@
      "offs": [
       11942
      ],
-     "class": null
+     "class": "ListMultiSelectUIInfo"
     },
     {
      "p": 11309,
@@ -228332,7 +229283,7 @@
      "offs": [
       11969
      ],
-     "class": null
+     "class": "ListGroupSelectorInfo"
     },
     {
      "p": 11585,
@@ -228348,7 +229299,7 @@
      "offs": [
       12035
      ],
-     "class": null
+     "class": "SearchHelper"
     },
     {
      "p": 11929,
@@ -228367,7 +229318,7 @@
       12248,
       12073
      ],
-     "class": null
+     "class": "ScrollablePageStyle"
     },
     {
      "p": 12205,
@@ -228391,7 +229342,7 @@
       12284,
       12307
      ],
-     "class": null
+     "class": "ScrollablePageHost"
     },
     {
      "p": 12457,
@@ -228435,7 +229386,7 @@
       12601,
       12611
      ],
-     "class": null
+     "class": "ScrollablePage"
     },
     {
      "p": 13545,
@@ -228451,7 +229402,7 @@
      "offs": [
       12900
      ],
-     "class": null
+     "class": "BasePage"
     },
     {
      "p": 13697,
@@ -228467,7 +229418,7 @@
      "offs": [
       12914
      ],
-     "class": null
+     "class": "FixedBasePage"
     },
     {
      "p": 13845,
@@ -228483,7 +229434,7 @@
      "offs": [
       12928
      ],
-     "class": null
+     "class": "TitledPage"
     },
     {
      "p": 14033,
@@ -228499,7 +229450,7 @@
      "offs": [
       12955
      ],
-     "class": null
+     "class": "SubtitledPage"
     },
     {
      "p": 14185,
@@ -228515,7 +229466,7 @@
      "offs": [
       12969
      ],
-     "class": null
+     "class": "FixedTitledPage"
     },
     {
      "p": 14333,
@@ -228531,7 +229482,7 @@
      "offs": [
       12983
      ],
-     "class": null
+     "class": "FixedSubtitledPage"
     },
     {
      "p": 14481,
@@ -228574,7 +229525,7 @@
       13097,
       13107
      ],
-     "class": null
+     "class": "PivotPage"
     },
     {
      "p": 15141,
@@ -228595,7 +229546,7 @@
       13403,
       13420
      ],
-     "class": null
+     "class": "SinglePivotPage"
     },
     {
      "p": 15617,
@@ -228614,7 +229565,7 @@
       13506,
       13496
      ],
-     "class": null
+     "class": "SinglePivotPageWithList"
     },
     {
      "p": 15785,
@@ -228630,7 +229581,7 @@
      "offs": [
       13520
      ],
-     "class": null
+     "class": "SubtitledPivotPage"
     },
     {
      "p": 16441,
@@ -228646,7 +229597,7 @@
      "offs": [
       13592
      ],
-     "class": null
+     "class": "AccessibleSubtitledPivotPage"
     },
     {
      "p": 16613,
@@ -228662,7 +229613,7 @@
      "offs": [
       13596
      ],
-     "class": null
+     "class": "SubtitledSinglePivotPage"
     },
     {
      "p": 16765,
@@ -228681,7 +229632,7 @@
       13620,
       13610
      ],
-     "class": null
+     "class": "SubtitledSinglePivotPageWithList"
     },
     {
      "p": 16933,
@@ -228697,7 +229648,7 @@
      "offs": [
       13634
      ],
-     "class": null
+     "class": "FullPage"
     },
     {
      "p": 17081,
@@ -228716,7 +229667,7 @@
       13658,
       13648
      ],
-     "class": null
+     "class": "ThresholdTitledPage"
     },
     {
      "p": 17421,
@@ -228735,7 +229686,7 @@
       13695,
       13685
      ],
-     "class": null
+     "class": "ThresholdFixedTitledPage"
     },
     {
      "p": 17721,
@@ -228759,7 +229710,7 @@
       13732,
       13771
      ],
-     "class": null
+     "class": "ThresholdSettingsTitledPage"
     },
     {
      "p": 18109,
@@ -228775,7 +229726,7 @@
      "offs": [
       14116
      ],
-     "class": null
+     "class": "RotateLayouts"
     },
     {
      "p": 18465,
@@ -228792,7 +229743,7 @@
       14358,
       14605
      ],
-     "class": null
+     "class": "PageAnimationContext"
     },
     {
      "p": 19321,
@@ -228808,7 +229759,7 @@
      "offs": [
       14633
      ],
-     "class": null
+     "class": "PageAnimationSet"
     },
     {
      "p": 19561,
@@ -228824,7 +229775,7 @@
      "offs": [
       14678
      ],
-     "class": null
+     "class": "CustomPageAnimations"
     },
     {
      "p": 19765,
@@ -228840,7 +229791,7 @@
      "offs": [
       14712
      ],
-     "class": null
+     "class": "SearchBarContext"
     },
     {
      "p": 19897,
@@ -228856,7 +229807,7 @@
      "offs": [
       14724
      ],
-     "class": null
+     "class": "StaticResources"
     },
     {
      "p": 20245,
@@ -228872,10 +229823,294 @@
      "offs": [
       15015
      ],
-     "class": null
+     "class": "AnimatesWithSipState"
     }
    ],
-   "class_segments_record": {}
+   "class_segments_record": {
+    "EscalatorMode": [
+     0
+    ],
+    "HideAnimationListener": [
+     1,
+     7,
+     8
+    ],
+    "PageRotator": [
+     9,
+     10,
+     11,
+     12,
+     17,
+     18
+    ],
+    "PageHost": [
+     19,
+     23,
+     26,
+     27,
+     30,
+     31,
+     32,
+     33,
+     34,
+     37,
+     38,
+     42,
+     43,
+     44,
+     45,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     101,
+     102,
+     103
+    ],
+    "PageHeader": [
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     125,
+     126,
+     127
+    ],
+    "PageUIState": [
+     128
+    ],
+    "PageBackground": [
+     129
+    ],
+    "HubBackgroundHelper": [
+     130,
+     131,
+     139,
+     140
+    ],
+    "HubPageStyle": [
+     141,
+     143,
+     144
+    ],
+    "PageTitleContent": [
+     145,
+     147,
+     148
+    ],
+    "DefaultPageTitleContent": [
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     173,
+     174
+    ],
+    "SettingsPageTitleContent": [
+     175,
+     176,
+     178,
+     179,
+     180
+    ],
+    "SettingsGraphic": [
+     182,
+     183,
+     187,
+     188,
+     189
+    ],
+    "Page": [
+     190,
+     191,
+     192,
+     193,
+     194,
+     195,
+     196,
+     197,
+     198,
+     199,
+     200,
+     201,
+     202,
+     203,
+     204,
+     205,
+     206,
+     207,
+     208,
+     210,
+     211,
+     212,
+     213,
+     214,
+     225,
+     227,
+     228,
+     304,
+     305
+    ],
+    "AccessiblePage": [
+     306,
+     307,
+     315,
+     316
+    ],
+    "ListPickerPageInfo": [
+     317
+    ],
+    "ListMultiSelectUIInfo": [
+     317
+    ],
+    "ListGroupSelectorInfo": [
+     318
+    ],
+    "SearchHelper": [
+     319
+    ],
+    "ScrollablePageStyle": [
+     321,
+     325
+    ],
+    "ScrollablePageHost": [
+     326,
+     327,
+     328,
+     331,
+     332
+    ],
+    "ScrollablePage": [
+     333,
+     334,
+     335,
+     336,
+     337,
+     338,
+     339,
+     340,
+     341,
+     342,
+     343,
+     344,
+     345,
+     347,
+     348
+    ],
+    "BasePage": [
+     349
+    ],
+    "FixedBasePage": [
+     350
+    ],
+    "TitledPage": [
+     351
+    ],
+    "SubtitledPage": [
+     352
+    ],
+    "FixedTitledPage": [
+     353
+    ],
+    "FixedSubtitledPage": [
+     354
+    ],
+    "PivotPage": [
+     355,
+     356,
+     357,
+     358,
+     359,
+     360,
+     361,
+     362,
+     363,
+     364,
+     365,
+     366,
+     373,
+     374,
+     375
+    ],
+    "SinglePivotPage": [
+     376,
+     377,
+     378
+    ],
+    "SinglePivotPageWithList": [
+     379,
+     380
+    ],
+    "SubtitledPivotPage": [
+     381
+    ],
+    "AccessibleSubtitledPivotPage": [
+     385
+    ],
+    "SubtitledSinglePivotPage": [
+     386
+    ],
+    "SubtitledSinglePivotPageWithList": [
+     387,
+     388
+    ],
+    "FullPage": [
+     389
+    ],
+    "ThresholdTitledPage": [
+     390,
+     391
+    ],
+    "ThresholdFixedTitledPage": [
+     392,
+     393
+    ],
+    "ThresholdSettingsTitledPage": [
+     394,
+     395,
+     396,
+     398,
+     399
+    ],
+    "RotateLayouts": [
+     403
+    ],
+    "PageAnimationContext": [
+     413,
+     414
+    ],
+    "PageAnimationSet": [
+     415
+    ],
+    "CustomPageAnimations": [
+     416
+    ],
+    "SearchBarContext": [
+     417
+    ],
+    "StaticResources": [
+     418
+    ],
+    "AnimatesWithSipState": [
+     420
+    ]
+   },
+   "cross_check": {
+    "record_segments": 187,
+    "also_in_slot": 1
+   }
   },
   "sysui/blobs/uixmobile/uib_23.bin": {
    "classes": [
@@ -230089,6 +231324,22 @@
    },
    "export_records": [
     {
+     "p": 120,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": "StaticResources"
+    },
+    {
      "p": 289,
      "depth": 1,
      "base": null,
@@ -230124,7 +231375,7 @@
       199,
       209
      ],
-     "class": null
+     "class": "PickerBox"
     },
     {
      "p": 1269,
@@ -230140,7 +231391,7 @@
      "offs": [
       796
      ],
-     "class": null
+     "class": "PickerBoxPrivate"
     },
     {
      "p": 1857,
@@ -230160,7 +231411,7 @@
       1257,
       838
      ],
-     "class": null
+     "class": "PickerBoxContent"
     },
     {
      "p": 2181,
@@ -230193,10 +231444,52 @@
       1553,
       1690
      ],
-     "class": null
+     "class": "PickerBoxItem"
     }
    ],
-   "class_segments_record": {}
+   "class_segments_record": {
+    "StaticResources": [
+     0
+    ],
+    "PickerBox": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     17,
+     18
+    ],
+    "PickerBoxPrivate": [
+     19
+    ],
+    "PickerBoxContent": [
+     22,
+     29,
+     30
+    ],
+    "PickerBoxItem": [
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     44,
+     45,
+     46
+    ]
+   },
+   "cross_check": {
+    "record_segments": 27,
+    "also_in_slot": 1
+   }
   },
   "sysui/blobs/uixmobile/uib_25.bin": {
    "classes": [
@@ -237817,6 +239110,22 @@
    },
    "export_records": [
     {
+     "p": 130,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
+    {
      "p": 297,
      "depth": 2,
      "base": 22,
@@ -237839,7 +239148,7 @@
       40,
       66
      ],
-     "class": "RadioButtonModel"
+     "class": null
     },
     {
      "p": 889,
@@ -237863,7 +239172,7 @@
       724,
       739
      ],
-     "class": "RadioButton"
+     "class": null
     },
     {
      "p": 1309,
@@ -237886,7 +239195,7 @@
       1142,
       1165
      ],
-     "class": "AccessibleRadioButton"
+     "class": null
     },
     {
      "p": 1783,
@@ -237906,7 +239215,7 @@
       1630,
       1453
      ],
-     "class": "RadioButtonGroup"
+     "class": null
     },
     {
      "p": 1789,
@@ -237926,7 +239235,7 @@
       1630,
       1453
      ],
-     "class": "AccessibleRadioButtonGroup"
+     "class": null
     },
     {
      "p": 2241,
@@ -237942,50 +239251,10 @@
      "offs": [
       1634
      ],
-     "class": "RadioButtonItemStyle"
+     "class": null
     }
    ],
-   "class_segments_record": {
-    "RadioButtonModel": [
-     1,
-     2,
-     4,
-     19,
-     20,
-     21
-    ],
-    "RadioButton": [
-     22,
-     23,
-     24,
-     33,
-     34
-    ],
-    "AccessibleRadioButton": [
-     35,
-     37,
-     43,
-     44,
-     45
-    ],
-    "RadioButtonGroup": [
-     47,
-     52,
-     53
-    ],
-    "AccessibleRadioButtonGroup": [
-     47,
-     52,
-     53
-    ],
-    "RadioButtonItemStyle": [
-     54
-    ]
-   },
-   "cross_check": {
-    "record_segments": 23,
-    "also_in_slot": 0
-   }
+   "class_segments_record": {}
   },
   "sysui/blobs/uixmobile/uib_30.bin": {
    "classes": [
@@ -239424,6 +240693,22 @@
    },
    "export_records": [
     {
+     "p": 130,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
+    {
      "p": 801,
      "depth": 1,
      "base": null,
@@ -240453,6 +241738,22 @@
     ]
    },
    "export_records": [
+    {
+     "p": 130,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    },
     {
      "p": 417,
      "depth": 2,
@@ -246499,7 +247800,26 @@
      3,
      4
     ]
-   }
+   },
+   "export_records": [
+    {
+     "p": 110,
+     "depth": 1,
+     "base": null,
+     "extra": null,
+     "initProps": 0,
+     "initLocals": 4294967295,
+     "initContent": 4294967295,
+     "initialEval": [],
+     "finalEval": [],
+     "refresh": [],
+     "offs": [
+      0
+     ],
+     "class": null
+    }
+   ],
+   "class_segments_record": {}
   },
   "sysui/blobs/uixmobile/uib_38.bin": {
    "classes": [
