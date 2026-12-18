@@ -24,8 +24,8 @@ def operand_len(op, data, i):
         sel = data[i+2]
         return (11 if sel == 3 else 9), f'sel={sel}'
     if op == 52:
-        sel = data[i+2]
-        return (13 if sel == 3 else 11), f'sel={sel}'
+        sel = data[i+2+0+0+0] if False else data[i+2]
+        return (15 if sel == 3 else 13), f'sel={sel}'
     if op == 5:
         return None, 'variable (typeSchema blob)'
     return None, s

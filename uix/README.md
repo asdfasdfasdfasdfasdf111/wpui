@@ -560,3 +560,87 @@ op  bytes  fields
   12..22 是 11 个 property 族（Zune 只有 9 个）、42..48/56 是 8 个跳转族。
 - op 50/52 的 selector 语义（switch 的 case 0..3 分别取 local_4dc+0x1c / +0x20 / local_4c0 / TypeImports 的表）
   还需要对照 Zune 的 JumpIfDictionaryContains / Operation 等确认。
+
+---
+
+## 对象区以外的表：WP10 布局（`uix_sections.py`，2026-12 补）
+
+新文件 `/Users/apple/Downloads/Mi4-W10M-10586/WPUI/uix/uix_sections.py`：
+`python3 uix_sections.py` 走完 `startmenu/uib_00..47.bin`；
+`parse_uib(path)` → dict：`header / uri / sections{idTable,typeRefs[,templateTable]} / unknown[]`
+（uib_47 另外有 `dataTable / dependencies / memberImports / trailerOffsetTable`）。
+**对象区（objectStart..objectEnd）一行没碰。**
+
+### 1. 头：0x08 是 u8 flags，不是错位（修正上一轮）
+```
+uib_01 0x00: 55 49 42 1a | 09 05 00 00 | 00 | d2 02 00 00 | 53 03 00 00 | 01 00 00 80 | 1e 80 72 65 73 …
+                                           ^8   ^9 objectStart  ^d objectEnd   ^11 id      ^15 ReadString
+```
+- `0x08` = u8 flags：**除 uib_47 全 0**；uib_47 = `01`（DataTable 文件）。
+- `0x09` objectStart、`0x0d` objectEnd（与之前一致）：uib_01 722 / 851；uib_00 `c2 2b 00 00`=11202 /
+  `78 60 00 00`=24696(=文件长, 对象跑到 EOF)；uib_32 `34 01 00 00` 两次 = 308。
+- `0x11` id：uib_01 `01 00 00 80`=0x80000001, uib_00 0x80000000, uib_02 0x80000002 …（0x80000000|序号）；
+  uib_32 = 0；**uib_47 = 0x1f945 = 129349**。uib_47 里 a=b=c=129349 = 字符串区结束（见 §2），
+  所以 flags=1 的这一变体里这三个 u32 不代表对象起止（uib_47 的“对象区”是否另有所指未定）。
+- `0x15` 起就是原来的 ReadString（`1e 80` → ASCII 30 "res://StartMenu!_DataTable.uib"），之后到 0x35 结束。
+- Zune 头是 4 个 u32（objectStart/End + lineNoTableStart/End）；WP10 只剩 3 个 u32 + 1 个字节，
+  **没有 lineNumberTable 的 offset 字段**了（行号在对象区的记录里内联，上一轮已见 `2e idx line`）。
+
+### 2. uib_47 共享字符串表：上一版的 `count=75843` 其实是字节数，真 count=3173
+`uib_47 0x17: fa d0 00 00` → binaryDataTableOffset = 53498。那里不是 “int32 count + 数组”：
+```
+53498: 43 28 01 00 | 65 0c 00 00 | 98 31 00 00 | b0 31 00 00 | d3 31 00 00 …
+        75843        3173          12696         12720        12735
+```
+- `off+0` u32 = **stringBlobSize=75843**（字符串区总字节）；`off+4` u32 = **stringCount=3173**；
+- `off+8` 起 `count+1` 个 u32 相对偏移（**相对 off+8**）；`offsets[3173] = 75843 == blobSize`（校验通过）。
+- 字符串 0 在 `53506+12696=66202`：`16 80 41 70 70 6c …` → 0x8016=22 ASCII `"ApplicationsListHelper"`；
+  字符串 1 在 66226 (`21 80 …`) = `"ApplicationsListHelper_ByInstance"`；末条 offset 75810。
+- 所以 `uix_parse.py` 的 `DataTable`：`count` 读错了（75843→应是 3173）、`base` 应是 `off+8`（现在是 off+4），
+  `get(i)` 要靠 `p+4` 的模糊 delta 才蒙对。**§2 的读法是对的**（3173 条，可以全量解）。
+- 表尾 129349 之后（`trailerOffsetTable`）：`2e 00 00 00`=46，随后 46 个绝对偏移
+  （129537, 134005, 134021, … 181036），第 1 个偏移正好 = 129349+4+46*4=129537。未解更深。
+
+### 3. uib_47：依赖表（83 条）+ member import 表（478 条）
+`0x1b: 53 00` → u16 **83**，之后 83×u32 字符串下标（无 bool，Zune 是 bool+int32）：
+`0x1d: c0 08 00 00`=2240 → `res://ShellControls!Controls.uix`；2241 `TileTemplateFlip.uix`；…
+（列表里 26=`dll://StartMenu`、46=`dll://UIXMobile`；最后 82=`res://StartMenu!Main.uix`）。结束 `0x169`。
+`0x169`: `00 00 00 00 00 00`（3 个 u16=0，暂记未知）→ `0x16f: de 01`=478 条记录：
+- 记录变长：`u16 typeIdx`；**typeIdx==0xfffe** → 后面是 `u16 nameIdx`，否则 `u32 nameIdx`：
+  - `0x171: fe ff 20 00` → (65534,'SearchBar')；`0x175: fe ff 4f 00` → (65534,'expand')；
+    `0x17d: 16 00 43 04 00 00` → (22,'QuickLaunchScrollerStyle') …
+  - 478 条正好走到 `0xb79`，后随 `4a 4a 4a` 补齐到 `0xb7c`。
+  - 65534 与 Zune `MapIndexToDependent` 的 `UIXGlobal=65534` 同值，但这里位置是“类型下标”，语义未定；
+    typeIdx 实际取值像是 import 表下标（0..477），可 478 条数据里并没有 import 表 —— 未解。
+- 对照 Zune `DepersistMemberImportTables`（ctor/prop/method/event 四张表各自 count+定长记录）→ WP10 合成
+  一张变长记录表；Zune 的 `ReadDataTableString()`(int32) 在这里改成了 u16/u32 两种宽度。
+
+### 4. 普通 uib 文件：头后固定先跟两张表（47/47 全部能走通）
+```
+u16 n1 | n1 × u32                         ← 未解（值像 32-bit 散列/id）
+u16 n2 | n2 × (u32 strIdx, u16 tag, u32 val)
+```
+- 例 uib_01（0x35 起）：`00 00` n1=0；`03 00` n2=3；`0x39: da 00 00 00 | 02 01 | b0 11 8f 93`
+  → strIdx 218**（注意 DataTable 用 §2 的 3173 表，不要用旧 uix_parse 的偏移）** = `CellSize`, tag 0x0102,
+  val 0x938f11b0；下两条 219 `CellLocation`、220 `CellRectangle`。**能翻出合法名字，含字符串表校验。**
+- uib_00：n1=3 `00 00 c0 07 | 84 e0 8f 31 | 79 00 00 00`；n2=22 → `0x45: 00 00 00 00 02 01 a4 e2 24 a6`
+  = 0 `ApplicationsListHelper`，之后 `ApplicationsListHelper_ByInstance / ApplicationsPage / …`
+  （22 个类名/模板名）。tag 见过 0x0101 / 0x0102 / 0x0107（猜测是 flag 位组合，未定）。
+- 全部 47 个文件 n1/n2 均无越界、strIdx<3173，可完整走完（见脚本的 sweep）。
+- 之后到 objectStart 之间**仍未解**（结构零碎：大量 `ff…` (-1) 哨兵、`4a 4a` 补齐、u32/u16 混排）。
+  例 uib_01 `0x57` 起 635B，头 32B：`0000000000010000000000ffffffffffffffff4a4a0000…`；
+  uib_00 `0x121` 起 10913B。
+
+### 5. uib_32：21 个模板名（= uib_47 依赖 1..21 恰好对应）
+uib_32（纯类型表，objectStart=objectEnd=308）：`0x35` n1=1 → `0x37: fe ff 3f 00`(0x3ffffe)；`0x3b` n2=0；
+`0x3d: e9 00 00 00`=233（`S[233]='LabelContent'`，未知含义）；`0x41: 15 00`=21 → `0x43` 起 **21 × 11 字节**：
+`15 05 00 00 | 01 00 | 15 05 00 00 | 01` = (strIdx 1301, index 1, strIdx 1301, flag 1)
+→ `TemplateFlip, TemplateFlipModern, … TemplateSearch, TemplateAgileStore, TemplateAdaptive, TemplateDefault`
+（index 1..21 == uib_47 dependencies[1..21] 的 TileTemplate* 顺序，已逐一核对）。结束 `0x12a`，后面 10B 全 0。
+（=`templateTable`；上一轮猜的 “u16 count=21 在 uri 之后” 实际是在 0x41，前面还有 n1/n2。）
+
+### 6. 还没解 / 已解清单
+- ✅ header（flags/objectStart/objectEnd/id/uri/offset）、uib_47 字符串表(3173)、依赖(83 URIs)、member imports(478)、
+  普通文件 idTable(u32×n1) + typeRefs(n2 × 10B)、uib_32 模板表(21)、uib_47 尾部 46 偏移表
+- ❓ idTable 的 u32 含义（像 hash，试过 crc32/fnv/djb2/murmur 对名字不对）、typeRefs 的 tag/val 含义、
+  n1/n2 之后到 objectStart 之间的剩余字节、uib_47 的 478 条 typeIdx 指向谁、uib_47 129349 之后 89KB。
