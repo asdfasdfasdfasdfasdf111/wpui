@@ -35,3 +35,10 @@ SDL_VIDEODRIVER=dummy ./wpui scene.json shot.bmp
 - 现在画：磁贴左下角标签 + 顶部时钟（14:26）
 - 编译：`cc -O2 main.c -o wpui -I/opt/homebrew/include -I/opt/homebrew/include/freetype2 -L/opt/homebrew/lib -lSDL2 -lpng -lz -lfreetype`
 - 运行：`SDL_VIDEODRIVER=dummy ./wpui scene.json shot.bmp ../fonts/msyh.ttc ../fonts/segmdl2.ttf`
+
+## 交互（点击磁贴 → app 页）
+- `main.c` 加状态 `app_open`：`click_at(x,y)` 做磁贴命中测试 → 进 app 页；app 页点顶部 (<160px) 返回
+- 事件：`SDL_MOUSEBUTTONDOWN` / `SDL_FINGERDOWN`（触摸）
+- headless 也能模拟点：`./wpui scene.json out.bmp fonts/msyh.ttc fonts/segmdl2.ttf 340,200`（第 5 个参数 = 模拟点击坐标）
+- 截图：`wpui_shot.png`（开始屏）、`wpui_shot_app.png`（点了"入门"磁贴后的 app 页：< 返回 + app 名 + 图标）
+- app 页目前是占位（"app page (UIX tree)"）——真内容下一步接 `../uix/trees/` 里的树

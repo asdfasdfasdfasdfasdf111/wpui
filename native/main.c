@@ -156,17 +156,9 @@ static SDL_Surface *load_png(const char *path) {
     return s;
 }
 
-int main(int argc, char **argv) {
-    const char *scene = argc > 1 ? argv[1] : "scene.json";
-    const char *shot  = argc > 2 ? argv[2] : NULL;
-    load_scene(scene);
-    ft_init(argc > 3 ? argv[3] : "../fonts/segoeui.ttf",
-            argc > 4 ? argv[4] : "../fonts/segmdl2.ttf");
-    if (SDL_Init(SDL_INIT_VIDEO) != 0) { fprintf(stderr, "SDL: %s\n", SDL_GetError()); return 1; }
-    SDL_Window *win = SDL_CreateWindow("WPUI", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
-                                       W, H, SDL_WINDOW_HIDDEN);
-    SDL_Renderer *ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_SOFTWARE);
-    SDL_RenderSetLogicalSize(ren, W, H);
+static int app_open = -1;
+
+static void draw_start(SDL_Renderer *ren) {
     Uint8 br, bg_, bb; hexcolor(BG, &br, &bg_, &bb);
     SDL_SetRenderDrawColor(ren, br, bg_, bb, 255); SDL_RenderClear(ren);
     for (int i = 0; i < nitems; i++) {
@@ -175,8 +167,7 @@ int main(int argc, char **argv) {
         SDL_Rect rc = { it->x, it->y, it->w, it->h };
         SDL_SetRenderDrawColor(ren, r, g, b, 255); SDL_RenderFillRect(ren, &rc);
         if (it->img[0]) {
-            char path[512]; snprintf(path, sizeof path, "%s", it->img);
-            SDL_Surface *s = load_png(path);
+            SDL_Surface *s = load_png(it->img);
             if (s) {
                 SDL_Texture *t = SDL_CreateTextureFromSurface(ren, s);
                 int tw, th; SDL_QueryTexture(t, 0, 0, &tw, &th);
@@ -189,22 +180,79 @@ int main(int argc, char **argv) {
             }
         }
     }
-    /* tile labels (bottom-left, white) + status bar clock */
     for (int i = 0; i < nitems; i++) {
         Item *it = &items[i];
         if (it->label[0]) draw_text(ren, g_face, it->label, it->x + 10, it->y + it->h - 34, 26, 255, 255, 255);
     }
     draw_text(ren, g_face, "14:26", 24, 58, 28, 255, 255, 255);
+}
+
+static void draw_app(SDL_Renderer *ren) {
+    SDL_SetRenderDrawColor(ren, 0, 0, 0, 255); SDL_RenderClear(ren);
+    Item *it = &items[app_open];
+    draw_text(ren, g_face, "<", 24, 84, 44, 255, 255, 255);
+    draw_text(ren, g_face, it->label, 110, 84, 44, 255, 255, 255);
+    if (it->img[0]) {
+        SDL_Surface *s = load_png(it->img);
+        if (s) {
+            SDL_Texture *t = SDL_CreateTextureFromSurface(ren, s);
+            int tw, th; SDL_QueryTexture(t, 0, 0, &tw, &th);
+            int dw = 320, dh = th * 320 / tw;
+            SDL_Rect dst = { (W - dw) / 2, 420, dw, dh };
+            SDL_RenderCopy(ren, t, NULL, &dst);
+            SDL_DestroyTexture(t); SDL_FreeSurface(s);
+        }
+    }
+    draw_text(ren, g_face, "app page (UIX tree)", 60, 860, 30, 160, 160, 160);
+    draw_text(ren, g_face, "tap < to go back", 60, 910, 26, 120, 120, 120);
+}
+
+static void redraw(SDL_Renderer *ren) {
+    if (app_open < 0) draw_start(ren); else draw_app(ren);
     SDL_RenderPresent(ren);
+}
+
+static void click_at(int x, int y) {
+    if (app_open < 0) {
+        for (int i = 0; i < nitems; i++)
+            if (x >= items[i].x && x < items[i].x + items[i].w && y >= items[i].y && y < items[i].y + items[i].h) {
+                app_open = i; return;
+            }
+    } else if (y < 160) {
+        app_open = -1;
+    }
+}
+
+int main(int argc, char **argv) {
+    const char *scene = argc > 1 ? argv[1] : "scene.json";
+    const char *shot  = argc > 2 ? argv[2] : NULL;
+    load_scene(scene);
+    ft_init(argc > 3 ? argv[3] : "../fonts/msyh.ttc",
+            argc > 4 ? argv[4] : "../fonts/segmdl2.ttf");
+    if (SDL_Init(SDL_INIT_VIDEO) != 0) { fprintf(stderr, "SDL: %s\n", SDL_GetError()); return 1; }
+    SDL_Window *win = SDL_CreateWindow("WPUI", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
+                                       W, H, SDL_WINDOW_HIDDEN);
+    SDL_Renderer *ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_SOFTWARE);
+    SDL_RenderSetLogicalSize(ren, W, H);
+    /* optional simulated tap for headless shots:  wpui scene.json out.bmp font icon 340,200 */
+    if (argc > 5) { int cx = 0, cy = 0; if (sscanf(argv[5], "%d,%d", &cx, &cy) == 2) click_at(cx, cy); }
+    redraw(ren);
     if (shot) {
         SDL_Surface *out = SDL_CreateRGBSurfaceWithFormat(0, W, H, 32, SDL_PIXELFORMAT_ARGB8888);
         SDL_RenderReadPixels(ren, NULL, SDL_PIXELFORMAT_ARGB8888, out->pixels, out->pitch);
         SDL_SaveBMP(out, shot);
         SDL_FreeSurface(out);
-        printf("saved %s (%dx%d, %d tiles)\n", shot, W, H, nitems);
+        printf("saved %s (%dx%d, %d tiles, app=%d)\n", shot, W, H, nitems, app_open);
     } else {
         SDL_Event e; int run = 1;
-        while (run) { while (SDL_PollEvent(&e)) if (e.type == SDL_QUIT) run = 0; SDL_Delay(16); }
+        while (run) {
+            while (SDL_PollEvent(&e)) {
+                if (e.type == SDL_QUIT) run = 0;
+                else if (e.type == SDL_MOUSEBUTTONDOWN) { click_at(e.button.x, e.button.y); redraw(ren); }
+                else if (e.type == SDL_FINGERDOWN) { click_at(e.tfinger.x * W, e.tfinger.y * H); redraw(ren); }
+            }
+            SDL_Delay(16);
+        }
     }
     return 0;
 }
