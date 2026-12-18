@@ -1177,3 +1177,66 @@ python3 uix_consts.py --selftest                        # 15/15
 - uixn 字符串里有 `ConstantsFlavor` / `ConstantsValueSet` / `ValidateConstantsTable_FlavoredValue`，
   WP 编译器侧还有「flavor / 值集」概念；这 8 张表里**没看到** flavor 字段（表内无）。
 - 非 startmenu 模块没逐条 trace（只做了 count vs max op37、kind 分布、op32 host 对账）。
+
+---
+
+## 对象图（控件树）：`uix_tree.py` → `trees/<name>.json`（2026-12-18 晚）
+
+新增 `uix_tree.py`（+ 4 个输出 `trees/STARTPAGE.json` / `APPLICATIONSPAGE.json` /
+`GRIDCELL.json` / `TILETEMPLATEDEFAULT.json`）。它在 `uix_vm.py` 的 tracer 上换了值模型，
+把对象区**真跑**一遍并导出对象图：
+
+```
+python3 uix_tree.py --core          # 4 个核心 blob
+python3 uix_tree.py startmenu/uib_31.bin
+```
+
+输出：`{"schema":"uix-tree/1","name":..,"roots":[..],"classes":[...],"nodes":{...},"meta":{...}}`，
+每个 node = `{"type": "<TypeImports 名>", "typeIndex": N, "props": {属性名: 值|"n3"|[...]}}`。
+
+### 这次换掉/新增的语义（相对 uix_vm 的 tracer）
+- `PushConstant` → `uix_consts` 的**真值**（i32/f32/bool/str/Color…）。
+- `PropertyGet` / `PropertyGetPeek` → 从对象身上**真取**已存属性（以前只给 `unk`）。
+- `Operation` → 数值/布尔**真算**（`Right−Left`、`Bottom−Top`、`a<b` 等，未知操作数才降级 `?`）。
+- `PropertyListAdd` / `PropertyDictionaryAdd` → 真的 append/塞字典（Children/Animations/…）。
+- `PropertyInitialize`/`PropertyAssign` → 按 case 0x0c / 0x10 的 pop 次数（**16 弹 2 个**）落属性。
+- `PushThis` → `this` 节点（= 该 blob 的 class 实例）。
+- **每个「脚本段」的栈底 = this**（Zune `Interpreter.Run` 一进来就 `stack.Push(instance)`）——
+  这条没写就要错过 `PropertyInitialize(Content)` 的 parent（当时栈上只有 value）。
+- 执行顺序：把对象区按 **ReturnValue/ReturnVoid 切段**、以「段首」为种子做块级 DFS
+  （条件未知的分支两边都排），比原来「按 pc 扫」更贴控制流且不会从半截指令起跑。
+
+### 结果（4 个核心 blob）
+| blob | insns | nodes | roots | this.Content 个数 | 最大的子树 |
+|---|---|---|---|---|---|
+| STARTPAGE | 2779 | 93 | 58 | 7 | 7 |
+| APPLICATIONSPAGE | 3777 | 145 | 61 | 8 | 55 |
+| GRIDCELL | 2835 | 128 | 76 | 2 | 13 |
+| TILETEMPLATEDEFAULT | 311 | 9 | 2 | 1 | 7 |
+- TILETEMPLATEDEFAULT 最干净（一个 class）：
+  `this → [Content] → GroupHeader("Root") → {HighContrastBorder, BackgroundGraphic → {Badge(BadgeCountOrGlyph), …}}`，
+  还能看到 `Name=`、`Layout="Dock"`、`Alignment=[3,3]`、`Style→RecentlyAlpha` 这种真属性值。
+- APPLICATIONSPAGE 的主子树 55 个节点：
+  `this.Content → downloadState("RecentlyInstalledListHelper") → {SearchBarUI("ListHelperAdapter"), List("ListHelper"), …}`，
+  下面还有 `List("UninstallMessageBox") / ChevronButton("JumpListHelper") / GroupHeader("FilterListHelper")` 等。
+  → **能看出控件树**（容器 / Children / Name / Style / 模型对象 / Animation keyframe 都在）。
+- 一个 blob 通常有多个 class（`classes` 字段 = `uix_sections` 的 typeRefs）：
+  STARTPAGE 12 个、APPLICATIONSPAGE 22 个、GRIDCELL 6 个、TILETEMPLATEDEFAULT 1 个。
+  所以 `this.Content` 是 **list**（每个 class 的 initializeContent 各写一次）——
+  现在的 `this` 是**所有 class 共用的**（没有 class 边界表）。
+
+### 仍然缺的（所以叫「近似树」）
+1. **class 边界 / export 入口偏移表**没解：一个 blob 里 N 个 class 的代码是首尾相接的，
+   现在所有段共用同一个 `this`（`this.Content` 攒成 list）。所以**多个 class 的内容会混**，
+   没法说「这块是 StartPage 的、那块是 GridCell 的」。
+2. **symbol（class 级局部变量）没有挂回 class**：很多对象是通过 `WriteSymbol` 存在符号表里的
+   （`PageState`、`GridHelper`、`UIPeer`…），只被别的对象引用/被其它段引用 → 它们成了 roots
+   （STARTPAGE 58 / APPLICATIONSPAGE 61 个 root 里大部分是这种「locals」）。
+3. **静态属性 / 方法返回值 / IsCheck / As 仍是 `?`**（没类型系统）；所以 `Style=?static.ThresholdBody`、
+   `Content=?call.Width` 这种只能留 `?`。
+4. **TypeImports 的 UIXGlobal 行名字可疑**：`downloadState` / `moving` / `GetTitle` / `Enabled` /
+   `GetBackgroundColor` / `Invoke_Invoke` / `RecentlyAlpha`… 看着像**成员名**而不是 type 名
+   （res:// 来源的 `Label`/`ClearButton`/`List`/`Grid` 都对）。-> type 名一半可信，
+   形状/属性/Children 是对的。
+5. 分支条件多为 `?`（常量算得出的才有值），所以「哪些分支会真跑」还是**近似**；
+   目前唯一确定的策略：`JumpIfFalse` 等取 fall-through，未知分支两边都排进 DFS。
