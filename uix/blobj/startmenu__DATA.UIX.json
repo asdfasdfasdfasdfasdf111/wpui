@@ -1,0 +1,938 @@
+{
+ "name": "DATA.UIX",
+ "dll": "startmenu.dll",
+ "index": 3,
+ "relpath": "startmenu/uib_03.bin",
+ "objectStart": 4206,
+ "objectEnd": 6121,
+ "insns": 573,
+ "steps": 562,
+ "constructs": [
+  {
+   "pc": 904,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": ""
+  },
+  {
+   "pc": 917,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": ""
+  },
+  {
+   "pc": 930,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": ""
+  },
+  {
+   "pc": 943,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": ""
+  },
+  {
+   "pc": 956,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": ""
+  },
+  {
+   "pc": 969,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": ""
+  },
+  {
+   "pc": 982,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": ""
+  },
+  {
+   "pc": 995,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": ""
+  },
+  {
+   "pc": 1019,
+   "type": 92,
+   "name": "ApplicationItem",
+   "dep": ""
+  },
+  {
+   "pc": 1032,
+   "type": 92,
+   "name": "ApplicationItem",
+   "dep": ""
+  },
+  {
+   "pc": 1045,
+   "type": 92,
+   "name": "ApplicationItem",
+   "dep": ""
+  },
+  {
+   "pc": 1091,
+   "type": 60,
+   "name": "TokenContext",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 1107,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": ""
+  },
+  {
+   "pc": 1120,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1133,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1146,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1159,
+   "type": 111,
+   "name": "GetTaskId",
+   "dep": ""
+  },
+  {
+   "pc": 1172,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1185,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1198,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1211,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1224,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1237,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1250,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1263,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": ""
+  },
+  {
+   "pc": 1314,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1326,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1338,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1350,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 1741,
+   "type": 115,
+   "name": "TileTemplate",
+   "dep": "dll://StartMenu"
+  },
+  {
+   "pc": 1851,
+   "type": 46,
+   "name": "GetIndexForEntryPoint",
+   "dep": ""
+  },
+  {
+   "pc": 1857,
+   "type": 46,
+   "name": "GetIndexForEntryPoint",
+   "dep": ""
+  },
+  {
+   "pc": 1882,
+   "type": 4,
+   "name": "ClearButton",
+   "dep": ""
+  },
+  {
+   "pc": 1895,
+   "type": 16,
+   "name": "EnterpriseManaged",
+   "dep": ""
+  },
+  {
+   "pc": 1908,
+   "type": 16,
+   "name": "EnterpriseManaged",
+   "dep": ""
+  }
+ ],
+ "props": [
+  {
+   "pc": 6,
+   "prop": 489,
+   "name": "PhysicallyVisible",
+   "how": "set",
+   "value": "unk:sym#14"
+  },
+  {
+   "pc": 16,
+   "prop": 234,
+   "name": "VisibleAndAtRest",
+   "how": "set",
+   "value": "unk:sym#15"
+  },
+  {
+   "pc": 26,
+   "prop": 552,
+   "name": "Obscured",
+   "how": "set",
+   "value": "unk:sym#1"
+  },
+  {
+   "pc": 36,
+   "prop": 707,
+   "name": "LongIdle",
+   "how": "set",
+   "value": "unk:sym#6"
+  },
+  {
+   "pc": 46,
+   "prop": 209,
+   "name": "PageLogicallyVisible",
+   "how": "set",
+   "value": "unk:sym#0"
+  },
+  {
+   "pc": 72,
+   "prop": 500,
+   "name": "AllowIdleAnimations",
+   "how": "set",
+   "value": "unk:LogicalAnd(unk:sym#14)"
+  },
+  {
+   "pc": 82,
+   "prop": 103,
+   "name": "StartBackgroundMode",
+   "how": "set",
+   "value": "unk:sym#58"
+  },
+  {
+   "pc": 1320,
+   "prop": 11,
+   "name": "Priority",
+   "how": "set",
+   "value": "const#56"
+  },
+  {
+   "pc": 1332,
+   "prop": 11,
+   "name": "Priority",
+   "how": "set",
+   "value": "const#56"
+  },
+  {
+   "pc": 1344,
+   "prop": 11,
+   "name": "Priority",
+   "how": "set",
+   "value": "const#56"
+  },
+  {
+   "pc": 1356,
+   "prop": 11,
+   "name": "Priority",
+   "how": "set",
+   "value": "const#56"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 86,
+   "op": 26,
+   "method": 257,
+   "name": "MaximumLines",
+   "argc": 0
+  },
+  {
+   "pc": 94,
+   "op": 26,
+   "method": 258,
+   "name": "IsLargeWithContent",
+   "argc": 0
+  },
+  {
+   "pc": 102,
+   "op": 26,
+   "method": 259,
+   "name": "IconGraphicUri",
+   "argc": 0
+  },
+  {
+   "pc": 113,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 311,
+   "op": 24,
+   "method": 260,
+   "name": "SmallTitleStyle",
+   "argc": 0
+  },
+  {
+   "pc": 380,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 399,
+   "op": 24,
+   "method": 260,
+   "name": "SmallTitleStyle",
+   "argc": 0
+  },
+  {
+   "pc": 482,
+   "op": 24,
+   "method": 261,
+   "name": "NormalTitleStyle",
+   "argc": 0
+  },
+  {
+   "pc": 503,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 683,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 691,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 699,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 707,
+   "op": 26,
+   "method": 253,
+   "name": "LayoutOutput",
+   "argc": 1
+  },
+  {
+   "pc": 711,
+   "op": 26,
+   "method": 1,
+   "name": "Disposable",
+   "argc": 0
+  },
+  {
+   "pc": 715,
+   "op": 24,
+   "method": 254,
+   "name": "Size",
+   "argc": 0
+  },
+  {
+   "pc": 728,
+   "op": 24,
+   "method": 255,
+   "name": "SmallIconGraphicUri",
+   "argc": 2
+  },
+  {
+   "pc": 753,
+   "op": 26,
+   "method": 253,
+   "name": "LayoutOutput",
+   "argc": 1
+  },
+  {
+   "pc": 803,
+   "op": 24,
+   "method": 111,
+   "name": "BorderBlackFilledWithinFolderIfHighContrast",
+   "argc": 1
+  },
+  {
+   "pc": 846,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 871,
+   "op": 24,
+   "method": 256,
+   "name": "WordWrap",
+   "argc": 0
+  },
+  {
+   "pc": 884,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 889,
+   "op": 26,
+   "method": 1,
+   "name": "Disposable",
+   "argc": 0
+  },
+  {
+   "pc": 1375,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1389,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1403,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1417,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1431,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1445,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1459,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1473,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1487,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1501,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1515,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1529,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1543,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1557,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1571,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1585,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1599,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1613,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1627,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1641,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1655,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1669,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1683,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1697,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1711,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1725,
+   "op": 27,
+   "method": 9,
+   "name": "BackgroundImage",
+   "argc": 2
+  },
+  {
+   "pc": 1747,
+   "op": 26,
+   "method": 1,
+   "name": "Disposable",
+   "argc": 0
+  },
+  {
+   "pc": 1759,
+   "op": 24,
+   "method": 262,
+   "name": "LargeContentTextContentChangeShow",
+   "argc": 1
+  },
+  {
+   "pc": 1843,
+   "op": 24,
+   "method": 182,
+   "name": "TileTemplateHighContrastTextPadding",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 304,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 371,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 392,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 412,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 431,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 445,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 451,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 469,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 475,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 486,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 528,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 704,
+   "index": 1056,
+   "name_candidate": "BackgroundImageScaleRatio"
+  },
+  {
+   "pc": 738,
+   "index": 1057,
+   "name_candidate": "BackgroundMinimumParallaxConstant"
+  },
+  {
+   "pc": 750,
+   "index": 1058,
+   "name_candidate": "BackgroundMinimumScrollPositionConstant"
+  },
+  {
+   "pc": 765,
+   "index": 1059,
+   "name_candidate": "AlphaThreshold"
+  },
+  {
+   "pc": 777,
+   "index": 1060,
+   "name_candidate": "BackgroundAlpha"
+  },
+  {
+   "pc": 811,
+   "index": 1061,
+   "name_candidate": "BackgroundMaximumAlpha"
+  },
+  {
+   "pc": 837,
+   "index": 454,
+   "name_candidate": "AccessibleAllAppButton"
+  },
+  {
+   "pc": 851,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 857,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 864,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 1317,
+   "index": 56,
+   "name_candidate": "GetSortGroupCount"
+  },
+  {
+   "pc": 1329,
+   "index": 56,
+   "name_candidate": "GetSortGroupCount"
+  },
+  {
+   "pc": 1341,
+   "index": 56,
+   "name_candidate": "GetSortGroupCount"
+  },
+  {
+   "pc": 1353,
+   "index": 56,
+   "name_candidate": "GetSortGroupCount"
+  },
+  {
+   "pc": 1369,
+   "index": 1062,
+   "name_candidate": "BackgroundMinimumAlpha"
+  },
+  {
+   "pc": 1383,
+   "index": 1063,
+   "name_candidate": "BackgroundRearrangeAlpha"
+  },
+  {
+   "pc": 1397,
+   "index": 1064,
+   "name_candidate": "PositionToAlpha"
+  },
+  {
+   "pc": 1411,
+   "index": 1065,
+   "name_candidate": "CustomNavigationAnimationHandle"
+  },
+  {
+   "pc": 1425,
+   "index": 1066,
+   "name_candidate": "StaticBackgroundGraphic"
+  },
+  {
+   "pc": 1439,
+   "index": 1067,
+   "name_candidate": "thresholdPosition"
+  },
+  {
+   "pc": 1453,
+   "index": 1068,
+   "name_candidate": "GetRoot"
+  },
+  {
+   "pc": 1467,
+   "index": 1069,
+   "name_candidate": "inQuickLaunch"
+  },
+  {
+   "pc": 1481,
+   "index": 1070,
+   "name_candidate": "UpdateNavigationState"
+  },
+  {
+   "pc": 1495,
+   "index": 1071,
+   "name_candidate": "PersonaHostModel"
+  },
+  {
+   "pc": 1509,
+   "index": 1072,
+   "name_candidate": "PersonaHost"
+  },
+  {
+   "pc": 1523,
+   "index": 1073,
+   "name_candidate": "PersonaModel"
+  },
+  {
+   "pc": 1537,
+   "index": 1074,
+   "name_candidate": "TileFlipKeyframeCommand"
+  },
+  {
+   "pc": 1551,
+   "index": 1062,
+   "name_candidate": "BackgroundMinimumAlpha"
+  },
+  {
+   "pc": 1565,
+   "index": 1063,
+   "name_candidate": "BackgroundRearrangeAlpha"
+  },
+  {
+   "pc": 1579,
+   "index": 1064,
+   "name_candidate": "PositionToAlpha"
+  },
+  {
+   "pc": 1593,
+   "index": 1065,
+   "name_candidate": "CustomNavigationAnimationHandle"
+  },
+  {
+   "pc": 1607,
+   "index": 1066,
+   "name_candidate": "StaticBackgroundGraphic"
+  },
+  {
+   "pc": 1621,
+   "index": 1067,
+   "name_candidate": "thresholdPosition"
+  },
+  {
+   "pc": 1635,
+   "index": 1068,
+   "name_candidate": "GetRoot"
+  },
+  {
+   "pc": 1649,
+   "index": 1069,
+   "name_candidate": "inQuickLaunch"
+  },
+  {
+   "pc": 1663,
+   "index": 1070,
+   "name_candidate": "UpdateNavigationState"
+  },
+  {
+   "pc": 1677,
+   "index": 1071,
+   "name_candidate": "PersonaHostModel"
+  },
+  {
+   "pc": 1691,
+   "index": 1072,
+   "name_candidate": "PersonaHost"
+  },
+  {
+   "pc": 1705,
+   "index": 540,
+   "name_candidate": "Displace"
+  },
+  {
+   "pc": 1719,
+   "index": 1075,
+   "name_candidate": "AnimationQueueEmptyCommand"
+  },
+  {
+   "pc": 1731,
+   "index": 62,
+   "name_candidate": "GetAppIconUniqueId"
+  },
+  {
+   "pc": 1789,
+   "index": 540,
+   "name_candidate": "Displace"
+  }
+ ],
+ "counts": {
+  "constructs": 35,
+  "props": 11,
+  "methods": 51,
+  "consts": 53,
+  "listens": 7,
+  "writes": 77,
+  "ops": 31,
+  "forks": 37
+ },
+ "note": "uix_vm.py trace; facts: constructed=35 props=11 calls=51 listens=7 writes=77 ops=31; warnings=0"
+}

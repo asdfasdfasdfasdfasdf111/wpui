@@ -1,0 +1,152 @@
+{
+ "name": "CONTROLS.UIX",
+ "dll": "startmenu.dll",
+ "index": 2,
+ "relpath": "startmenu/uib_02.bin",
+ "objectStart": 894,
+ "objectEnd": 1083,
+ "insns": 59,
+ "steps": 59,
+ "constructs": [
+  {
+   "pc": 44,
+   "type": 64,
+   "name": "List",
+   "dep": ""
+  },
+  {
+   "pc": 57,
+   "type": 45,
+   "name": "private_Click",
+   "dep": ""
+  },
+  {
+   "pc": 64,
+   "type": 232,
+   "name": "Label",
+   "dep": "Label"
+  },
+  {
+   "pc": 89,
+   "type": 239,
+   "name": "PopupManager",
+   "dep": ""
+  },
+  {
+   "pc": 128,
+   "type": 383,
+   "name": "BorderlessButtonStyle",
+   "dep": "Controls"
+  }
+ ],
+ "props": [
+  {
+   "pc": 6,
+   "prop": 252,
+   "name": "Content",
+   "how": "set",
+   "value": "unk:sym#1"
+  },
+  {
+   "pc": 70,
+   "prop": 96,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1171"
+  },
+  {
+   "pc": 79,
+   "prop": 241,
+   "name": "Style",
+   "how": "set",
+   "value": "unk:staticprop#936"
+  },
+  {
+   "pc": 85,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@3:type#232[sym#3]"
+  },
+  {
+   "pc": 95,
+   "prop": 305,
+   "name": "Name",
+   "how": "set",
+   "value": "const#1172"
+  },
+  {
+   "pc": 101,
+   "prop": 344,
+   "name": "ClickType",
+   "how": "set",
+   "value": "const#1173"
+  },
+  {
+   "pc": 104,
+   "prop": 304,
+   "name": "Input",
+   "how": "add",
+   "value": "obj@4:type#239"
+  },
+  {
+   "pc": 117,
+   "prop": 227,
+   "name": "MaximumSize",
+   "how": "set",
+   "value": "const#1174"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 13,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 67,
+   "index": 1171,
+   "name_candidate": "private_PageNavigateToForward"
+  },
+  {
+   "pc": 92,
+   "index": 1172,
+   "name_candidate": "PageNavigateTo"
+  },
+  {
+   "pc": 98,
+   "index": 1173,
+   "name_candidate": "AppListHintNavigateTo"
+  },
+  {
+   "pc": 111,
+   "index": 1174,
+   "name_candidate": "PageNavigateToCamera"
+  },
+  {
+   "pc": 138,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 182,
+   "index": 1175,
+   "name_candidate": "private_NavigateToForwardCompZ"
+  }
+ ],
+ "counts": {
+  "constructs": 5,
+  "props": 8,
+  "methods": 1,
+  "consts": 6,
+  "listens": 2,
+  "writes": 7,
+  "ops": 0,
+  "forks": 7
+ },
+ "note": "uix_vm.py trace; facts: constructed=5 props=8 calls=1 listens=2 writes=7 ops=0; warnings=4 :: pc=70: prop#96(Name) owner type=48 'StateNames' != object type=232 'Label' | pc=79: prop#241(Style) owner type=233 'LabelBase' != object type=232 'Label' | pc=95: prop#305(Name) owner type=240 'Source' != object type=239 'PopupManager' | pc=117: prop#227(MaximumSize) owner type=48 'StateNames' != object type=64 'List'"
+}
