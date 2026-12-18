@@ -1,0 +1,103 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 7,
+ "name": "CLOCK.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 14,
+ "relpath": "sysui/blobs/ShellChrome/uib_14.bin",
+ "objectStart": 386,
+ "objectEnd": 583,
+ "insns": 55,
+ "steps": 53,
+ "constructs": [
+  {
+   "pc": 175,
+   "type": 233,
+   "name": "LabelBase",
+   "dep": "res://UIXMobile!Label.uix"
+  }
+ ],
+ "props": [
+  {
+   "pc": 118,
+   "prop": 276,
+   "name": "SmallTitleStyle",
+   "how": "set",
+   "value": "unk:MathMultiply(unk:MathSubtract(const#932))"
+  },
+  {
+   "pc": 181,
+   "prop": 278,
+   "name": "LargeContentTextContentChangeShow",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 187,
+   "prop": 277,
+   "name": "NormalTitleStyle",
+   "how": "set",
+   "value": "const#105"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 1,
+   "op": 24,
+   "method": 400,
+   "name": "ContentType",
+   "argc": 0
+  },
+  {
+   "pc": 124,
+   "op": 24,
+   "method": 84,
+   "name": "Color",
+   "argc": 0
+  },
+  {
+   "pc": 168,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 95,
+   "index": 932
+  },
+  {
+   "pc": 108,
+   "index": 492
+  },
+  {
+   "pc": 161,
+   "index": 103
+  },
+  {
+   "pc": 178,
+   "index": 105
+  },
+  {
+   "pc": 184,
+   "index": 105
+  }
+ ],
+ "counts": {
+  "constructs": 1,
+  "props": 3,
+  "methods": 3,
+  "consts": 5,
+  "listens": 4,
+  "writes": 5,
+  "ops": 3
+ },
+ "note": "uix_vm.py trace; facts: constructed=1 props=3 calls=3 listens=4 writes=5 ops=3",
+ "warnings": [
+  "pc=181: prop#278(LargeContentTextContentChangeShow) owner type=237 'StaticResources' != object type=233 'LabelBase'",
+  "pc=187: prop#277(NormalTitleStyle) owner type=237 'StaticResources' != object type=233 'LabelBase'"
+ ],
+ "warnCount": 2
+}

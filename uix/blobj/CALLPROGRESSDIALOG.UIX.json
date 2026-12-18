@@ -1,0 +1,755 @@
+{
+ "name": "CALLPROGRESSDIALOG.UIX",
+ "dll": "PhoneShellUI.dll",
+ "index": 3,
+ "relpath": "sysui/blobs/PhoneShellUI/uib_03.bin",
+ "objectStart": 1198,
+ "objectEnd": 2582,
+ "insns": 410,
+ "steps": 337,
+ "constructs": [
+  {
+   "pc": 167,
+   "type": 178,
+   "name": "Theme",
+   "dep": "dll://UIXMobile"
+  },
+  {
+   "pc": 868,
+   "type": 69,
+   "name": "GridModelBase",
+   "dep": "GridModel"
+  },
+  {
+   "pc": 881,
+   "type": 124,
+   "name": "ApplicationsListHelper",
+   "dep": "ApplicationsPage"
+  },
+  {
+   "pc": 911,
+   "type": 124,
+   "name": "ApplicationsListHelper",
+   "dep": "ApplicationsPage"
+  },
+  {
+   "pc": 914,
+   "type": 150,
+   "name": "ClearButton",
+   "dep": "ApplicationsPage"
+  },
+  {
+   "pc": 932,
+   "type": 176,
+   "name": "ThemeColor",
+   "dep": "dll://UIXMobile"
+  },
+  {
+   "pc": 989,
+   "type": 176,
+   "name": "ThemeColor",
+   "dep": "dll://UIXMobile"
+  },
+  {
+   "pc": 1220,
+   "type": 69,
+   "name": "GridModelBase",
+   "dep": "GridModel"
+  },
+  {
+   "pc": 1227,
+   "type": 124,
+   "name": "ApplicationsListHelper",
+   "dep": "ApplicationsPage"
+  },
+  {
+   "pc": 1245,
+   "type": 140,
+   "name": "AppListModel",
+   "dep": ""
+  },
+  {
+   "pc": 1297,
+   "type": 184,
+   "name": "TileContentUtils",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 1324,
+   "type": 140,
+   "name": "AppListModel",
+   "dep": ""
+  }
+ ],
+ "props": [
+  {
+   "pc": 69,
+   "prop": 137,
+   "name": "Color",
+   "how": "set",
+   "value": "unk:prop#300(<-unk:sym#0)"
+  },
+  {
+   "pc": 173,
+   "prop": 307,
+   "name": "Clicked",
+   "how": "set",
+   "value": "unk:MathAdd(unk:prop#32(<-unk:staticprop#302))"
+  },
+  {
+   "pc": 182,
+   "prop": 308,
+   "name": "Unpin",
+   "how": "set",
+   "value": "unk:prop#250(<-unk:staticprop#44)"
+  },
+  {
+   "pc": 188,
+   "prop": 309,
+   "name": "Style",
+   "how": "set",
+   "value": "unk:MathSubtract(unk:MathSubtract(unk:cast#29))"
+  },
+  {
+   "pc": 192,
+   "prop": 310,
+   "name": "BorderlessButtonStyle",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 211,
+   "prop": 311,
+   "name": "ImageStyle",
+   "how": "set",
+   "value": "unk:MathAdd(unk:prop#32(<-unk:staticprop#312))"
+  },
+  {
+   "pc": 217,
+   "prop": 314,
+   "name": "Top",
+   "how": "set",
+   "value": "const#156"
+  },
+  {
+   "pc": 223,
+   "prop": 315,
+   "name": "Right",
+   "how": "set",
+   "value": "const#51"
+  },
+  {
+   "pc": 431,
+   "prop": 137,
+   "name": "Color",
+   "how": "set",
+   "value": "unk:prop#316(<-unk:sym#0)"
+  },
+  {
+   "pc": 444,
+   "prop": 292,
+   "name": "ExpandedGroupHeaderHeight",
+   "how": "set",
+   "value": "unk:prop#293(<-unk:sym#0)"
+  },
+  {
+   "pc": 457,
+   "prop": 292,
+   "name": "ExpandedGroupHeaderHeight",
+   "how": "set",
+   "value": "unk:prop#298(<-unk:sym#0)"
+  },
+  {
+   "pc": 506,
+   "prop": 142,
+   "name": "Data",
+   "how": "set",
+   "value": "unk:prop#62(<-unk:staticprop#44)"
+  },
+  {
+   "pc": 534,
+   "prop": 166,
+   "name": "StretchingPolicy",
+   "how": "set",
+   "value": "unk:staticprop#295"
+  },
+  {
+   "pc": 543,
+   "prop": 263,
+   "name": "LargeContentTextContentChangeHide",
+   "how": "set",
+   "value": "unk:staticprop#295"
+  },
+  {
+   "pc": 587,
+   "prop": 166,
+   "name": "StretchingPolicy",
+   "how": "set",
+   "value": "unk:staticprop#289"
+  },
+  {
+   "pc": 596,
+   "prop": 263,
+   "name": "LargeContentTextContentChangeHide",
+   "how": "set",
+   "value": "unk:staticprop#289"
+  },
+  {
+   "pc": 874,
+   "prop": 178,
+   "name": "BackgroundSecondaryAccentColorBlackIfHighContrast",
+   "how": "set",
+   "value": "const#185"
+  },
+  {
+   "pc": 887,
+   "prop": 122,
+   "name": "Children",
+   "how": "set",
+   "value": "const#186"
+  },
+  {
+   "pc": 896,
+   "prop": 213,
+   "name": "IsCustomTemplate",
+   "how": "set",
+   "value": "unk:staticprop#288"
+  },
+  {
+   "pc": 902,
+   "prop": 166,
+   "name": "StretchingPolicy",
+   "how": "set",
+   "value": "unk:staticprop#289"
+  },
+  {
+   "pc": 908,
+   "prop": 263,
+   "name": "LargeContentTextContentChangeHide",
+   "how": "set",
+   "value": "unk:staticprop#289"
+  },
+  {
+   "pc": 920,
+   "prop": 191,
+   "name": "Header",
+   "how": "set",
+   "value": "const#225"
+  },
+  {
+   "pc": 926,
+   "prop": 290,
+   "name": "Y",
+   "how": "set",
+   "value": "unk:staticprop#291"
+  },
+  {
+   "pc": 929,
+   "prop": 125,
+   "name": "LineSpacing",
+   "how": "set",
+   "value": "obj@109:type#150"
+  },
+  {
+   "pc": 938,
+   "prop": 122,
+   "name": "Children",
+   "how": "set",
+   "value": "const#233"
+  },
+  {
+   "pc": 950,
+   "prop": 292,
+   "name": "ExpandedGroupHeaderHeight",
+   "how": "set",
+   "value": "unk:prop#293(<-unk:sym#0)"
+  },
+  {
+   "pc": 956,
+   "prop": 169,
+   "name": "AccessibleText",
+   "how": "set",
+   "value": "const#234"
+  },
+  {
+   "pc": 962,
+   "prop": 294,
+   "name": "ExpandedGroupFooterHeight",
+   "how": "set",
+   "value": "const#51"
+  },
+  {
+   "pc": 968,
+   "prop": 166,
+   "name": "StretchingPolicy",
+   "how": "set",
+   "value": "unk:staticprop#295"
+  },
+  {
+   "pc": 974,
+   "prop": 263,
+   "name": "LargeContentTextContentChangeHide",
+   "how": "set",
+   "value": "unk:staticprop#295"
+  },
+  {
+   "pc": 980,
+   "prop": 296,
+   "name": "GridGroupFooterHeight",
+   "how": "set",
+   "value": "unk:staticprop#297"
+  },
+  {
+   "pc": 986,
+   "prop": 124,
+   "name": "BoundsType",
+   "how": "add",
+   "value": "obj@110:type#176[sym#8]"
+  },
+  {
+   "pc": 995,
+   "prop": 122,
+   "name": "Children",
+   "how": "set",
+   "value": "const#235"
+  },
+  {
+   "pc": 1007,
+   "prop": 292,
+   "name": "ExpandedGroupHeaderHeight",
+   "how": "set",
+   "value": "unk:prop#298(<-unk:sym#0)"
+  },
+  {
+   "pc": 1013,
+   "prop": 169,
+   "name": "AccessibleText",
+   "how": "set",
+   "value": "const#236"
+  },
+  {
+   "pc": 1019,
+   "prop": 294,
+   "name": "ExpandedGroupFooterHeight",
+   "how": "set",
+   "value": "const#51"
+  },
+  {
+   "pc": 1025,
+   "prop": 296,
+   "name": "GridGroupFooterHeight",
+   "how": "set",
+   "value": "unk:staticprop#299"
+  },
+  {
+   "pc": 1031,
+   "prop": 124,
+   "name": "BoundsType",
+   "how": "add",
+   "value": "obj@111:type#176[sym#9]"
+  },
+  {
+   "pc": 1034,
+   "prop": 124,
+   "name": "BoundsType",
+   "how": "add",
+   "value": "obj@108:type#124"
+  },
+  {
+   "pc": 1037,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@107:type#124[sym#10]"
+  },
+  {
+   "pc": 1123,
+   "prop": 175,
+   "name": "Window",
+   "how": "set",
+   "value": "unk:prop#46(<-unk:staticprop#44)"
+  },
+  {
+   "pc": 1135,
+   "prop": 175,
+   "name": "Window",
+   "how": "set",
+   "value": "unk:prop#46(<-unk:staticprop#44)"
+  },
+  {
+   "pc": 1233,
+   "prop": 122,
+   "name": "Children",
+   "how": "set",
+   "value": "const#186"
+  },
+  {
+   "pc": 1242,
+   "prop": 125,
+   "name": "LineSpacing",
+   "how": "set",
+   "value": "const#162"
+  },
+  {
+   "pc": 1251,
+   "prop": 122,
+   "name": "Children",
+   "how": "set",
+   "value": "const#239"
+  },
+  {
+   "pc": 1260,
+   "prop": 169,
+   "name": "AccessibleText",
+   "how": "set",
+   "value": "const#240"
+  },
+  {
+   "pc": 1266,
+   "prop": 205,
+   "name": "LineSpacing",
+   "how": "set",
+   "value": "const#51"
+  },
+  {
+   "pc": 1276,
+   "prop": 171,
+   "name": "CountTextContent",
+   "how": "set",
+   "value": "unk:call#44"
+  },
+  {
+   "pc": 1282,
+   "prop": 128,
+   "name": "FadeSize",
+   "how": "set",
+   "value": "unk:staticprop#322"
+  },
+  {
+   "pc": 1288,
+   "prop": 173,
+   "name": "BadgeValue",
+   "how": "set",
+   "value": "unk:staticprop#323"
+  },
+  {
+   "pc": 1294,
+   "prop": 124,
+   "name": "BoundsType",
+   "how": "add",
+   "value": "obj@114:type#140[sym#3]"
+  },
+  {
+   "pc": 1303,
+   "prop": 324,
+   "name": "NextSize",
+   "how": "set",
+   "value": "const#241"
+  },
+  {
+   "pc": 1309,
+   "prop": 325,
+   "name": "Right",
+   "how": "set",
+   "value": "const#242"
+  },
+  {
+   "pc": 1315,
+   "prop": 326,
+   "name": "Size",
+   "how": "set",
+   "value": "const#242"
+  },
+  {
+   "pc": 1321,
+   "prop": 124,
+   "name": "BoundsType",
+   "how": "add",
+   "value": "obj@115:type#184"
+  },
+  {
+   "pc": 1330,
+   "prop": 122,
+   "name": "Children",
+   "how": "set",
+   "value": "const#243"
+  },
+  {
+   "pc": 1339,
+   "prop": 169,
+   "name": "AccessibleText",
+   "how": "set",
+   "value": "const#244"
+  },
+  {
+   "pc": 1345,
+   "prop": 205,
+   "name": "LineSpacing",
+   "how": "set",
+   "value": "const#51"
+  },
+  {
+   "pc": 1355,
+   "prop": 171,
+   "name": "CountTextContent",
+   "how": "set",
+   "value": "unk:call#44"
+  },
+  {
+   "pc": 1361,
+   "prop": 128,
+   "name": "FadeSize",
+   "how": "set",
+   "value": "unk:staticprop#328"
+  },
+  {
+   "pc": 1367,
+   "prop": 173,
+   "name": "BadgeValue",
+   "how": "set",
+   "value": "unk:staticprop#329"
+  },
+  {
+   "pc": 1373,
+   "prop": 124,
+   "name": "BoundsType",
+   "how": "add",
+   "value": "obj@116:type#140[sym#4]"
+  },
+  {
+   "pc": 1376,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@113:type#124[sym#5]"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 3,
+   "op": 24,
+   "method": 26,
+   "name": "TileTemplateLargeFontSize",
+   "argc": 0
+  },
+  {
+   "pc": 55,
+   "op": 24,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 0
+  },
+  {
+   "pc": 241,
+   "op": 24,
+   "method": 41,
+   "name": "At",
+   "argc": 2
+  },
+  {
+   "pc": 464,
+   "op": 24,
+   "method": 42,
+   "name": "Up",
+   "argc": 0
+  },
+  {
+   "pc": 472,
+   "op": 24,
+   "method": 43,
+   "name": "Zn",
+   "argc": 0
+  },
+  {
+   "pc": 477,
+   "op": 26,
+   "method": 19,
+   "name": "ThresholdBaseMidLowColor",
+   "argc": 0
+  },
+  {
+   "pc": 1065,
+   "op": 26,
+   "method": 40,
+   "name": "Eye",
+   "argc": 0
+  },
+  {
+   "pc": 1272,
+   "op": 26,
+   "method": 44,
+   "name": "Perspective",
+   "argc": 1
+  },
+  {
+   "pc": 1351,
+   "op": 26,
+   "method": 44,
+   "name": "Perspective",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 214,
+   "index": 156,
+   "name_candidate": "enterpriseManaged"
+  },
+  {
+   "pc": 220,
+   "index": 51,
+   "name_candidate": "entryPoint"
+  },
+  {
+   "pc": 235,
+   "index": 231,
+   "name_candidate": "BorderlessButtonStyle"
+  },
+  {
+   "pc": 246,
+   "index": 51,
+   "name_candidate": "entryPoint"
+  },
+  {
+   "pc": 383,
+   "index": 156,
+   "name_candidate": "enterpriseManaged"
+  },
+  {
+   "pc": 389,
+   "index": 51,
+   "name_candidate": "entryPoint"
+  },
+  {
+   "pc": 404,
+   "index": 231,
+   "name_candidate": "BorderlessButtonStyle"
+  },
+  {
+   "pc": 415,
+   "index": 156,
+   "name_candidate": "enterpriseManaged"
+  },
+  {
+   "pc": 516,
+   "index": 232,
+   "name_candidate": "SingleClicker"
+  },
+  {
+   "pc": 871,
+   "index": 185,
+   "name_candidate": "GetTaskParameters"
+  },
+  {
+   "pc": 884,
+   "index": 186,
+   "name_candidate": "GetDownloadState"
+  },
+  {
+   "pc": 917,
+   "index": 225,
+   "name_candidate": "Left"
+  },
+  {
+   "pc": 935,
+   "index": 233,
+   "name_candidate": "LabelContent"
+  },
+  {
+   "pc": 953,
+   "index": 234,
+   "name_candidate": "BackgroundImage"
+  },
+  {
+   "pc": 959,
+   "index": 51,
+   "name_candidate": "entryPoint"
+  },
+  {
+   "pc": 992,
+   "index": 235,
+   "name_candidate": "PressedBackgroundImage"
+  },
+  {
+   "pc": 1010,
+   "index": 236,
+   "name_candidate": "DisabledBackgroundImage"
+  },
+  {
+   "pc": 1016,
+   "index": 51,
+   "name_candidate": "entryPoint"
+  },
+  {
+   "pc": 1041,
+   "index": 156,
+   "name_candidate": "enterpriseManaged"
+  },
+  {
+   "pc": 1230,
+   "index": 186,
+   "name_candidate": "GetDownloadState"
+  },
+  {
+   "pc": 1239,
+   "index": 162,
+   "name_candidate": "isHighContrast"
+  },
+  {
+   "pc": 1248,
+   "index": 239,
+   "name_candidate": "StateNames"
+  },
+  {
+   "pc": 1257,
+   "index": 240,
+   "name_candidate": "StartPageModel"
+  },
+  {
+   "pc": 1263,
+   "index": 51,
+   "name_candidate": "entryPoint"
+  },
+  {
+   "pc": 1300,
+   "index": 241,
+   "name_candidate": "Templates"
+  },
+  {
+   "pc": 1306,
+   "index": 242,
+   "name_candidate": "ParallaxScrollInfo"
+  },
+  {
+   "pc": 1312,
+   "index": 242,
+   "name_candidate": "ParallaxScrollInfo"
+  },
+  {
+   "pc": 1327,
+   "index": 243,
+   "name_candidate": "PanoramaScrollPosition"
+  },
+  {
+   "pc": 1336,
+   "index": 244,
+   "name_candidate": "AppListScrollPosition"
+  },
+  {
+   "pc": 1342,
+   "index": 51,
+   "name_candidate": "entryPoint"
+  }
+ ],
+ "counts": {
+  "constructs": 12,
+  "props": 63,
+  "methods": 9,
+  "consts": 30,
+  "listens": 19,
+  "writes": 11,
+  "ops": 8,
+  "forks": 4
+ },
+ "note": "uix_vm.py trace; facts: constructed=12 props=63 calls=9 listens=19 writes=11 ops=8; warnings=44 :: pc=173: prop#307(Clicked) owner type=147 'TiltBase' != object type=178 'Theme' | pc=182: prop#308(Unpin) owner type=74 'RearrangeTargetAdornerstate' != object type=178 'Theme' | pc=188: prop#309(Style) owner type=79 'ImageButton' != object type=178 'Theme' | pc=192: prop#310(BorderlessButtonStyle) owner type=243 'Styles' != object type=178 'Theme' | pc=211: prop#311(ImageStyle) owner type=242 'StyledImageButton' != object type=178 'Theme'"
+}

@@ -1,0 +1,177 @@
+{
+ "name": "OVERLAYS.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 50,
+ "relpath": "sysui/blobs/ShellChrome/uib_50.bin",
+ "objectStart": 530,
+ "objectEnd": 716,
+ "insns": 61,
+ "steps": 58,
+ "constructs": [
+  {
+   "pc": 96,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": ""
+  },
+  {
+   "pc": 99,
+   "type": 212,
+   "name": "StaticResources",
+   "dep": "TileTemplateFlipModern"
+  },
+  {
+   "pc": 114,
+   "type": 258,
+   "name": "BorderlessButtonStyle",
+   "dep": ""
+  },
+  {
+   "pc": 143,
+   "type": 932,
+   "name": "type#932",
+   "dep": ""
+  },
+  {
+   "pc": 170,
+   "type": 212,
+   "name": "StaticResources",
+   "dep": "TileTemplateFlipModern"
+  }
+ ],
+ "props": [
+  {
+   "pc": 58,
+   "prop": 400,
+   "name": "ContentType",
+   "how": "set",
+   "value": "unk:prop#2913(<-unk:sym#0)"
+  },
+  {
+   "pc": 105,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1740"
+  },
+  {
+   "pc": 111,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@14:type#212[sym#1]"
+  },
+  {
+   "pc": 120,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#951"
+  },
+  {
+   "pc": 129,
+   "prop": 396,
+   "name": "RequiredModifiers",
+   "how": "set",
+   "value": "const#386"
+  },
+  {
+   "pc": 132,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@15:type#258[sym#2]"
+  },
+  {
+   "pc": 135,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@13:type#167"
+  },
+  {
+   "pc": 152,
+   "prop": 2914,
+   "name": "prop#2914",
+   "how": "set",
+   "value": "unk:sym#4"
+  },
+  {
+   "pc": 176,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#534"
+  },
+  {
+   "pc": 182,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@17:type#212[sym#1]"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 12,
+   "op": 26,
+   "method": 49,
+   "name": "RelativeTo",
+   "argc": 1
+  },
+  {
+   "pc": 31,
+   "op": 24,
+   "method": 46,
+   "name": "Height",
+   "argc": 1
+  },
+  {
+   "pc": 88,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  },
+  {
+   "pc": 165,
+   "op": 24,
+   "method": 46,
+   "name": "Height",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 102,
+   "index": 1740,
+   "name_candidate": "ScrollModel"
+  },
+  {
+   "pc": 117,
+   "index": 951,
+   "name_candidate": "PanoramaNavigation"
+  },
+  {
+   "pc": 126,
+   "index": 386,
+   "name_candidate": "OnFlipToFront"
+  },
+  {
+   "pc": 173,
+   "index": 534,
+   "name_candidate": "square310x310"
+  }
+ ],
+ "counts": {
+  "constructs": 5,
+  "props": 10,
+  "methods": 4,
+  "consts": 4,
+  "listens": 2,
+  "writes": 2,
+  "ops": 1,
+  "forks": 1
+ },
+ "note": "uix_vm.py trace; facts: constructed=5 props=10 calls=4 listens=2 writes=2 ops=1; warnings=4 :: pc=105: prop#158(Alignment) owner type=48 'StateNames' != object type=212 'StaticResources' | pc=120: prop#158(Alignment) owner type=48 'StateNames' != object type=258 'BorderlessButtonStyle' | pc=129: prop#396(RequiredModifiers) owner type=267 'HighContrastBorder' != object type=258 'BorderlessButtonStyle' | pc=176: prop#158(Alignment) owner type=48 'StateNames' != object type=212 'StaticResources'"
+}

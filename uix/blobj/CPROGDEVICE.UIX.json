@@ -1,0 +1,167 @@
+{
+ "name": "CPROGDEVICE.UIX",
+ "dll": "PhoneShellUI.dll",
+ "index": 6,
+ "relpath": "sysui/blobs/PhoneShellUI/uib_06.bin",
+ "objectStart": 702,
+ "objectEnd": 949,
+ "insns": 75,
+ "steps": 75,
+ "constructs": [
+  {
+   "pc": 93,
+   "type": 141,
+   "name": "AccessibleApplicationItem",
+   "dep": "ApplicationsPage"
+  },
+  {
+   "pc": 208,
+   "type": 270,
+   "name": "GridCell",
+   "dep": "GridCell"
+  },
+  {
+   "pc": 221,
+   "type": 141,
+   "name": "AccessibleApplicationItem",
+   "dep": "ApplicationsPage"
+  },
+  {
+   "pc": 237,
+   "type": 235,
+   "name": "UnhandledBackPosted",
+   "dep": ""
+  }
+ ],
+ "props": [
+  {
+   "pc": 51,
+   "prop": 137,
+   "name": "Color",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:prop#817(<-unk:sym#2))"
+  },
+  {
+   "pc": 99,
+   "prop": 122,
+   "name": "Children",
+   "how": "set",
+   "value": "const#250"
+  },
+  {
+   "pc": 105,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@30:type#141[sym#3]"
+  },
+  {
+   "pc": 214,
+   "prop": 819,
+   "name": "FeatheredApplicationHeaderNavigateAway",
+   "how": "set",
+   "value": "const#156"
+  },
+  {
+   "pc": 227,
+   "prop": 122,
+   "name": "Children",
+   "how": "set",
+   "value": "const#250"
+  },
+  {
+   "pc": 233,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@32:type#141[sym#3]"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 11,
+   "op": 26,
+   "method": 128,
+   "name": "FadeSize",
+   "argc": 0
+  },
+  {
+   "pc": 33,
+   "op": 24,
+   "method": 45,
+   "name": "Value",
+   "argc": 5
+  },
+  {
+   "pc": 118,
+   "op": 26,
+   "method": 40,
+   "name": "Eye",
+   "argc": 0
+  },
+  {
+   "pc": 140,
+   "op": 26,
+   "method": 128,
+   "name": "FadeSize",
+   "argc": 0
+  },
+  {
+   "pc": 156,
+   "op": 24,
+   "method": 103,
+   "name": "StartBackgroundMode",
+   "argc": 3
+  },
+  {
+   "pc": 164,
+   "op": 24,
+   "method": 129,
+   "name": "NamedStyles",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 21,
+   "index": 523,
+   "name_candidate": "searchDirection"
+  },
+  {
+   "pc": 27,
+   "index": 524,
+   "name_candidate": "navigationDirection"
+  },
+  {
+   "pc": 96,
+   "index": 250,
+   "name_candidate": "ShowingQuickLaunch"
+  },
+  {
+   "pc": 150,
+   "index": 523,
+   "name_candidate": "searchDirection"
+  },
+  {
+   "pc": 211,
+   "index": 156,
+   "name_candidate": "enterpriseManaged"
+  },
+  {
+   "pc": 224,
+   "index": 250,
+   "name_candidate": "ShowingQuickLaunch"
+  }
+ ],
+ "counts": {
+  "constructs": 4,
+  "props": 6,
+  "methods": 6,
+  "consts": 6,
+  "listens": 5,
+  "writes": 5,
+  "ops": 1,
+  "forks": 2
+ },
+ "note": "uix_vm.py trace; facts: constructed=4 props=6 calls=6 listens=5 writes=5 ops=1; warnings=3 :: pc=99: prop#122(Children) owner type=189 'downloadState' != object type=141 'AccessibleApplicationItem' | pc=214: prop#819(FeatheredApplicationHeaderNavigateAway) owner type=223 'Animations' != object type=270 'GridCell' | pc=227: prop#122(Children) owner type=189 'downloadState' != object type=141 'AccessibleApplicationItem'"
+}

@@ -1,0 +1,728 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 23,
+ "name": "QUICKACTIONCENTERVIEW.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 97,
+ "relpath": "sysui/blobs/ShellChrome/uib_97.bin",
+ "objectStart": 1214,
+ "objectEnd": 2595,
+ "insns": 385,
+ "steps": 353,
+ "constructs": [
+  {
+   "pc": 771,
+   "type": 103,
+   "name": "StartBackgroundMode",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 804,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 824,
+   "type": 256,
+   "name": "Selected",
+   "dep": ""
+  },
+  {
+   "pc": 854,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": ""
+  },
+  {
+   "pc": 872,
+   "type": 258,
+   "name": "BorderlessButtonStyle",
+   "dep": ""
+  },
+  {
+   "pc": 905,
+   "type": 258,
+   "name": "BorderlessButtonStyle",
+   "dep": ""
+  },
+  {
+   "pc": 938,
+   "type": 258,
+   "name": "BorderlessButtonStyle",
+   "dep": ""
+  },
+  {
+   "pc": 956,
+   "type": 254,
+   "name": "IsPanoramaAnimating",
+   "dep": ""
+  },
+  {
+   "pc": 1044,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 1069,
+   "type": 14,
+   "name": "ChevronButtonStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 1075,
+   "type": 12,
+   "name": "AllAppsTitleStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 1081,
+   "type": 254,
+   "name": "IsPanoramaAnimating",
+   "dep": ""
+  },
+  {
+   "pc": 1129,
+   "type": 103,
+   "name": "StartBackgroundMode",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 1135,
+   "type": 103,
+   "name": "StartBackgroundMode",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 1145,
+   "type": 137,
+   "name": "ListGroupHeader",
+   "dep": "List"
+  },
+  {
+   "pc": 1173,
+   "type": 137,
+   "name": "ListGroupHeader",
+   "dep": "List"
+  },
+  {
+   "pc": 1201,
+   "type": 137,
+   "name": "ListGroupHeader",
+   "dep": "List"
+  }
+ ],
+ "props": [
+  {
+   "pc": 63,
+   "prop": 173,
+   "name": "BadgeValue",
+   "how": "set",
+   "value": "obj@29:type#11"
+  },
+  {
+   "pc": 186,
+   "prop": 400,
+   "name": "ContentType",
+   "how": "set",
+   "value": "unk:prop#401(<-unk:sym#6)"
+  },
+  {
+   "pc": 195,
+   "prop": 400,
+   "name": "ContentType",
+   "how": "set",
+   "value": "unk:sym#14"
+  },
+  {
+   "pc": 204,
+   "prop": 400,
+   "name": "ContentType",
+   "how": "set",
+   "value": "unk:sym#15"
+  },
+  {
+   "pc": 446,
+   "prop": 173,
+   "name": "BadgeValue",
+   "how": "set",
+   "value": "obj@30:type#11"
+  },
+  {
+   "pc": 455,
+   "prop": 294,
+   "name": "ExpandedGroupFooterHeight",
+   "how": "set",
+   "value": "unk:MathAdd(unk:MathAdd(unk:prop#398(<-unk:staticprop#397)))"
+  },
+  {
+   "pc": 471,
+   "prop": 291,
+   "name": "CellAdapter",
+   "how": "set",
+   "value": "unk:sym#2"
+  },
+  {
+   "pc": 830,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#381"
+  },
+  {
+   "pc": 839,
+   "prop": 392,
+   "name": "AllowedDropActions",
+   "how": "set",
+   "value": "const#382"
+  },
+  {
+   "pc": 845,
+   "prop": 171,
+   "name": "CountTextContent",
+   "how": "set",
+   "value": "const#284"
+  },
+  {
+   "pc": 851,
+   "prop": 393,
+   "name": "Value",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 860,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#383"
+  },
+  {
+   "pc": 869,
+   "prop": 172,
+   "name": "Content",
+   "how": "set",
+   "value": "const#384"
+  },
+  {
+   "pc": 878,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#385"
+  },
+  {
+   "pc": 887,
+   "prop": 395,
+   "name": "Key",
+   "how": "set",
+   "value": "const#385"
+  },
+  {
+   "pc": 893,
+   "prop": 172,
+   "name": "Content",
+   "how": "set",
+   "value": "unk:sym#12"
+  },
+  {
+   "pc": 899,
+   "prop": 396,
+   "name": "RequiredModifiers",
+   "how": "set",
+   "value": "const#386"
+  },
+  {
+   "pc": 902,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@35:type#258[sym#16]"
+  },
+  {
+   "pc": 911,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#387"
+  },
+  {
+   "pc": 920,
+   "prop": 395,
+   "name": "Key",
+   "how": "set",
+   "value": "const#387"
+  },
+  {
+   "pc": 926,
+   "prop": 172,
+   "name": "Content",
+   "how": "set",
+   "value": "unk:sym#12"
+  },
+  {
+   "pc": 932,
+   "prop": 396,
+   "name": "RequiredModifiers",
+   "how": "set",
+   "value": "const#388"
+  },
+  {
+   "pc": 935,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@36:type#258[sym#17]"
+  },
+  {
+   "pc": 944,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#389"
+  },
+  {
+   "pc": 953,
+   "prop": 395,
+   "name": "Key",
+   "how": "set",
+   "value": "const#389"
+  },
+  {
+   "pc": 962,
+   "prop": 388,
+   "name": "IsWithinView",
+   "how": "set",
+   "value": "const#390"
+  },
+  {
+   "pc": 968,
+   "prop": 389,
+   "name": "ExpandCollapseHandle",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 974,
+   "prop": 390,
+   "name": "Type",
+   "how": "set",
+   "value": "unk:staticprop#355"
+  },
+  {
+   "pc": 980,
+   "prop": 391,
+   "name": "DragHoldDelay",
+   "how": "set",
+   "value": "unk:sym#9"
+  },
+  {
+   "pc": 983,
+   "prop": 172,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@38:type#254"
+  },
+  {
+   "pc": 989,
+   "prop": 396,
+   "name": "RequiredModifiers",
+   "how": "set",
+   "value": "const#391"
+  },
+  {
+   "pc": 992,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@37:type#258[sym#18]"
+  },
+  {
+   "pc": 995,
+   "prop": 394,
+   "name": "Value",
+   "how": "add",
+   "value": "obj@34:type#167[sym#19]"
+  },
+  {
+   "pc": 998,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@33:type#256[sym#20]"
+  },
+  {
+   "pc": 1087,
+   "prop": 388,
+   "name": "IsWithinView",
+   "how": "set",
+   "value": "const#390"
+  },
+  {
+   "pc": 1093,
+   "prop": 389,
+   "name": "ExpandCollapseHandle",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 1099,
+   "prop": 390,
+   "name": "Type",
+   "how": "set",
+   "value": "unk:staticprop#355"
+  },
+  {
+   "pc": 1105,
+   "prop": 391,
+   "name": "DragHoldDelay",
+   "how": "set",
+   "value": "unk:call#102"
+  },
+  {
+   "pc": 1151,
+   "prop": 403,
+   "name": "MouseFocus",
+   "how": "set",
+   "value": "unk:prop#290(<-unk:call#35)"
+  },
+  {
+   "pc": 1160,
+   "prop": 404,
+   "name": "KeyFocus",
+   "how": "set",
+   "value": "unk:sym#28"
+  },
+  {
+   "pc": 1166,
+   "prop": 405,
+   "name": "Enabled",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 1179,
+   "prop": 403,
+   "name": "MouseFocus",
+   "how": "set",
+   "value": "unk:prop#290(<-unk:call#35)"
+  },
+  {
+   "pc": 1188,
+   "prop": 404,
+   "name": "KeyFocus",
+   "how": "set",
+   "value": "unk:sym#28"
+  },
+  {
+   "pc": 1194,
+   "prop": 405,
+   "name": "Enabled",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 1207,
+   "prop": 403,
+   "name": "MouseFocus",
+   "how": "set",
+   "value": "unk:prop#290(<-unk:call#35)"
+  },
+  {
+   "pc": 1216,
+   "prop": 404,
+   "name": "KeyFocus",
+   "how": "set",
+   "value": "unk:sym#28"
+  },
+  {
+   "pc": 1279,
+   "prop": 198,
+   "name": "NonWrappedContent4",
+   "how": "set",
+   "value": "const#356"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 6,
+   "op": 24,
+   "method": 103,
+   "name": "StartBackgroundMode",
+   "argc": 1
+  },
+  {
+   "pc": 16,
+   "op": 24,
+   "method": 104,
+   "name": "ThemeStyles",
+   "argc": 1
+  },
+  {
+   "pc": 70,
+   "op": 24,
+   "method": 105,
+   "name": "HighContrast",
+   "argc": 0
+  },
+  {
+   "pc": 77,
+   "op": 24,
+   "method": 105,
+   "name": "HighContrast",
+   "argc": 0
+  },
+  {
+   "pc": 106,
+   "op": 24,
+   "method": 7,
+   "name": "TintColor",
+   "argc": 0
+  },
+  {
+   "pc": 110,
+   "op": 25,
+   "method": 8,
+   "name": "BaseHighColor",
+   "argc": 0
+  },
+  {
+   "pc": 152,
+   "op": 24,
+   "method": 10,
+   "name": "Locals",
+   "argc": 1
+  },
+  {
+   "pc": 167,
+   "op": 24,
+   "method": 10,
+   "name": "Locals",
+   "argc": 1
+  },
+  {
+   "pc": 407,
+   "op": 24,
+   "method": 104,
+   "name": "ThemeStyles",
+   "argc": 1
+  },
+  {
+   "pc": 522,
+   "op": 24,
+   "method": 106,
+   "name": "Background",
+   "argc": 1
+  },
+  {
+   "pc": 784,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  },
+  {
+   "pc": 1002,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  },
+  {
+   "pc": 1062,
+   "op": 24,
+   "method": 102,
+   "name": "Effect",
+   "argc": 2
+  }
+ ],
+ "consts": [
+  {
+   "pc": 13,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 208,
+   "index": 1,
+   "name_candidate": "ApplicationsListHelper_ByInstance"
+  },
+  {
+   "pc": 223,
+   "index": 1,
+   "name_candidate": "ApplicationsListHelper_ByInstance"
+  },
+  {
+   "pc": 404,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 414,
+   "index": 34,
+   "name_candidate": "PopupManager"
+  },
+  {
+   "pc": 420,
+   "index": 89,
+   "name_candidate": "formattedSearchTerm"
+  },
+  {
+   "pc": 431,
+   "index": 34,
+   "name_candidate": "PopupManager"
+  },
+  {
+   "pc": 485,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 534,
+   "index": 50,
+   "name_candidate": "delimiter"
+  },
+  {
+   "pc": 817,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 827,
+   "index": 381,
+   "name_candidate": "HasFrontPanel"
+  },
+  {
+   "pc": 836,
+   "index": 382,
+   "name_candidate": "tilesize"
+  },
+  {
+   "pc": 842,
+   "index": 284,
+   "name_candidate": "ScrollApplicationsList"
+  },
+  {
+   "pc": 848,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 857,
+   "index": 383,
+   "name_candidate": "HasTopBackPanel"
+  },
+  {
+   "pc": 866,
+   "index": 384,
+   "name_candidate": "HasBottomBackPanel"
+  },
+  {
+   "pc": 875,
+   "index": 385,
+   "name_candidate": "SetupAccessibilityText"
+  },
+  {
+   "pc": 884,
+   "index": 385,
+   "name_candidate": "SetupAccessibilityText"
+  },
+  {
+   "pc": 896,
+   "index": 386,
+   "name_candidate": "OnFlipToFront"
+  },
+  {
+   "pc": 908,
+   "index": 387,
+   "name_candidate": "OnFlipToBack"
+  },
+  {
+   "pc": 917,
+   "index": 387,
+   "name_candidate": "OnFlipToBack"
+  },
+  {
+   "pc": 929,
+   "index": 388,
+   "name_candidate": "GetTitleText"
+  },
+  {
+   "pc": 941,
+   "index": 389,
+   "name_candidate": "OnClearAsyncImages"
+  },
+  {
+   "pc": 950,
+   "index": 389,
+   "name_candidate": "OnClearAsyncImages"
+  },
+  {
+   "pc": 959,
+   "index": 390,
+   "name_candidate": "OnRestoreAsyncImages"
+  },
+  {
+   "pc": 965,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 986,
+   "index": 391,
+   "name_candidate": "Flip"
+  },
+  {
+   "pc": 1084,
+   "index": 390,
+   "name_candidate": "OnRestoreAsyncImages"
+  },
+  {
+   "pc": 1090,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 1163,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 1191,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 1234,
+   "index": 308,
+   "name_candidate": "ViewLastTokenAfterEscalatorCompletes"
+  },
+  {
+   "pc": 1257,
+   "index": 355,
+   "name_candidate": "Context"
+  },
+  {
+   "pc": 1273,
+   "index": 356,
+   "name_candidate": "SmallImageUri"
+  },
+  {
+   "pc": 1287,
+   "index": 357,
+   "name_candidate": "FolderImageUri"
+  }
+ ],
+ "counts": {
+  "constructs": 17,
+  "props": 47,
+  "methods": 13,
+  "consts": 35,
+  "listens": 18,
+  "writes": 25,
+  "ops": 16,
+  "forks": 7
+ },
+ "note": "uix_vm.py trace; facts: constructed=17 props=47 calls=13 listens=18 writes=25 ops=16; warnings=35 :: pc=830: prop#158(Alignment) owner type=48 'StateNames' != object type=256 'Selected' | pc=839: prop#392(AllowedDropActions) owner type=264 'ClearAllButtonHandler' != object type=256 'Selected' | pc=845: prop#171(CountTextContent) owner type=202 'BadgeCountOrGlyph' != object type=256 'Selected' | pc=851: prop#393(Value) owner type=264 'ClearAllButtonHandler' != object type=256 'Selected' | pc=860: prop#158(Alignment) owner type=48 'StateNames' != object type=167 'SingleClicker'"
+}

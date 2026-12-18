@@ -1,0 +1,937 @@
+{
+ "name": "WINDOWSHADOWS.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 86,
+ "relpath": "sysui/blobs/ShellChrome/uib_86.bin",
+ "objectStart": 2621,
+ "objectEnd": 3954,
+ "insns": 409,
+ "steps": 278,
+ "constructs": [
+  {
+   "pc": 231,
+   "type": 9,
+   "name": "NormalTitleStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 244,
+   "type": 9,
+   "name": "NormalTitleStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 257,
+   "type": 9,
+   "name": "NormalTitleStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 270,
+   "type": 9,
+   "name": "NormalTitleStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 283,
+   "type": 9,
+   "name": "NormalTitleStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 296,
+   "type": 9,
+   "name": "NormalTitleStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 309,
+   "type": 55,
+   "name": "TileSize",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 334,
+   "type": 55,
+   "name": "TileSize",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 359,
+   "type": 55,
+   "name": "TileSize",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 384,
+   "type": 55,
+   "name": "TileSize",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 409,
+   "type": 21,
+   "name": "GetBackgroundColor",
+   "dep": ""
+  },
+  {
+   "pc": 422,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 429,
+   "type": 12,
+   "name": "AllAppsTitleStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 936,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": ""
+  },
+  {
+   "pc": 939,
+   "type": 215,
+   "name": "ScrollQuickLaunchToTop",
+   "dep": ""
+  },
+  {
+   "pc": 960,
+   "type": 215,
+   "name": "ScrollQuickLaunchToTop",
+   "dep": ""
+  },
+  {
+   "pc": 989,
+   "type": 277,
+   "name": "Animations",
+   "dep": "FolderGridCell"
+  },
+  {
+   "pc": 1032,
+   "type": 277,
+   "name": "Animations",
+   "dep": "FolderGridCell"
+  },
+  {
+   "pc": 1075,
+   "type": 277,
+   "name": "Animations",
+   "dep": "FolderGridCell"
+  },
+  {
+   "pc": 1118,
+   "type": 277,
+   "name": "Animations",
+   "dep": "FolderGridCell"
+  },
+  {
+   "pc": 1161,
+   "type": 277,
+   "name": "Animations",
+   "dep": "FolderGridCell"
+  },
+  {
+   "pc": 1204,
+   "type": 277,
+   "name": "Animations",
+   "dep": "FolderGridCell"
+  },
+  {
+   "pc": 1247,
+   "type": 277,
+   "name": "Animations",
+   "dep": "FolderGridCell"
+  },
+  {
+   "pc": 1290,
+   "type": 277,
+   "name": "Animations",
+   "dep": "FolderGridCell"
+  }
+ ],
+ "props": [
+  {
+   "pc": 315,
+   "prop": 85,
+   "name": "RunBackground",
+   "how": "set",
+   "value": "const#467"
+  },
+  {
+   "pc": 321,
+   "prop": 498,
+   "name": "RawPixelsPerViewPixel",
+   "how": "set",
+   "value": "const#468"
+  },
+  {
+   "pc": 340,
+   "prop": 85,
+   "name": "RunBackground",
+   "how": "set",
+   "value": "const#469"
+  },
+  {
+   "pc": 346,
+   "prop": 498,
+   "name": "RawPixelsPerViewPixel",
+   "how": "set",
+   "value": "const#468"
+  },
+  {
+   "pc": 365,
+   "prop": 85,
+   "name": "RunBackground",
+   "how": "set",
+   "value": "const#470"
+  },
+  {
+   "pc": 371,
+   "prop": 498,
+   "name": "RawPixelsPerViewPixel",
+   "how": "set",
+   "value": "const#468"
+  },
+  {
+   "pc": 390,
+   "prop": 85,
+   "name": "RunBackground",
+   "how": "set",
+   "value": "const#471"
+  },
+  {
+   "pc": 396,
+   "prop": 498,
+   "name": "RawPixelsPerViewPixel",
+   "how": "set",
+   "value": "const#468"
+  },
+  {
+   "pc": 473,
+   "prop": 168,
+   "name": "ErrorImage",
+   "how": "static-assign",
+   "value": "obj@215:type#9"
+  },
+  {
+   "pc": 479,
+   "prop": 170,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@215:type#9"
+  },
+  {
+   "pc": 488,
+   "prop": 168,
+   "name": "ErrorImage",
+   "how": "static-assign",
+   "value": "obj@216:type#9"
+  },
+  {
+   "pc": 494,
+   "prop": 170,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@216:type#9"
+  },
+  {
+   "pc": 853,
+   "prop": 188,
+   "name": "NotificationCountIndicatorValue",
+   "how": "set",
+   "value": "unk:staticprop#508"
+  },
+  {
+   "pc": 904,
+   "prop": 194,
+   "name": "WrappedContent",
+   "how": "set",
+   "value": "unk:LogicalOr(unk:RelationalGreaterThan(unk:prop#27(<-unk:staticprop#507)))"
+  },
+  {
+   "pc": 913,
+   "prop": 509,
+   "name": "BorderImageIfHighContrast",
+   "how": "set",
+   "value": "obj@213:type#9"
+  },
+  {
+   "pc": 945,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#371"
+  },
+  {
+   "pc": 954,
+   "prop": 164,
+   "name": "Style",
+   "how": "set",
+   "value": "obj@214:type#9"
+  },
+  {
+   "pc": 957,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@225:type#215[sym#4]"
+  },
+  {
+   "pc": 966,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#480"
+  },
+  {
+   "pc": 975,
+   "prop": 190,
+   "name": "Template_Flip_FlipDuration",
+   "how": "set",
+   "value": "obj@212:type#9"
+  },
+  {
+   "pc": 978,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@226:type#215[sym#5]"
+  },
+  {
+   "pc": 981,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@224:type#167"
+  },
+  {
+   "pc": 995,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#481"
+  },
+  {
+   "pc": 1004,
+   "prop": 510,
+   "name": "START_PAGE_ACCESSIBLE_FOLDER_TITLE",
+   "how": "set",
+   "value": "unk:staticprop#511"
+  },
+  {
+   "pc": 1010,
+   "prop": 512,
+   "name": "XboxLive",
+   "how": "set",
+   "value": "const#472"
+  },
+  {
+   "pc": 1016,
+   "prop": 513,
+   "name": "XboxLiveThemeColor",
+   "how": "set",
+   "value": "unk:staticprop#514"
+  },
+  {
+   "pc": 1022,
+   "prop": 515,
+   "name": "AllowIdleAnimations",
+   "how": "set",
+   "value": "const#482"
+  },
+  {
+   "pc": 1028,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@227:type#277[sym#0]"
+  },
+  {
+   "pc": 1038,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#483"
+  },
+  {
+   "pc": 1047,
+   "prop": 512,
+   "name": "XboxLive",
+   "how": "set",
+   "value": "const#473"
+  },
+  {
+   "pc": 1053,
+   "prop": 510,
+   "name": "START_PAGE_ACCESSIBLE_FOLDER_TITLE",
+   "how": "set",
+   "value": "unk:staticprop#511"
+  },
+  {
+   "pc": 1059,
+   "prop": 513,
+   "name": "XboxLiveThemeColor",
+   "how": "set",
+   "value": "unk:staticprop#516"
+  },
+  {
+   "pc": 1065,
+   "prop": 515,
+   "name": "AllowIdleAnimations",
+   "how": "set",
+   "value": "const#284"
+  },
+  {
+   "pc": 1071,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@228:type#277[sym#0]"
+  },
+  {
+   "pc": 1081,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#483"
+  },
+  {
+   "pc": 1090,
+   "prop": 512,
+   "name": "XboxLive",
+   "how": "set",
+   "value": "const#474"
+  },
+  {
+   "pc": 1096,
+   "prop": 510,
+   "name": "START_PAGE_ACCESSIBLE_FOLDER_TITLE",
+   "how": "set",
+   "value": "unk:staticprop#511"
+  },
+  {
+   "pc": 1102,
+   "prop": 513,
+   "name": "XboxLiveThemeColor",
+   "how": "set",
+   "value": "unk:staticprop#517"
+  },
+  {
+   "pc": 1108,
+   "prop": 515,
+   "name": "AllowIdleAnimations",
+   "how": "set",
+   "value": "const#375"
+  },
+  {
+   "pc": 1114,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@229:type#277[sym#0]"
+  },
+  {
+   "pc": 1124,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#483"
+  },
+  {
+   "pc": 1133,
+   "prop": 512,
+   "name": "XboxLive",
+   "how": "set",
+   "value": "const#477"
+  },
+  {
+   "pc": 1139,
+   "prop": 510,
+   "name": "START_PAGE_ACCESSIBLE_FOLDER_TITLE",
+   "how": "set",
+   "value": "unk:staticprop#518"
+  },
+  {
+   "pc": 1145,
+   "prop": 513,
+   "name": "XboxLiveThemeColor",
+   "how": "set",
+   "value": "unk:staticprop#514"
+  },
+  {
+   "pc": 1151,
+   "prop": 515,
+   "name": "AllowIdleAnimations",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 1157,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@230:type#277[sym#0]"
+  },
+  {
+   "pc": 1167,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#483"
+  },
+  {
+   "pc": 1176,
+   "prop": 512,
+   "name": "XboxLive",
+   "how": "set",
+   "value": "const#478"
+  },
+  {
+   "pc": 1182,
+   "prop": 510,
+   "name": "START_PAGE_ACCESSIBLE_FOLDER_TITLE",
+   "how": "set",
+   "value": "unk:staticprop#518"
+  },
+  {
+   "pc": 1188,
+   "prop": 513,
+   "name": "XboxLiveThemeColor",
+   "how": "set",
+   "value": "unk:staticprop#516"
+  },
+  {
+   "pc": 1194,
+   "prop": 515,
+   "name": "AllowIdleAnimations",
+   "how": "set",
+   "value": "const#398"
+  },
+  {
+   "pc": 1200,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@231:type#277[sym#0]"
+  },
+  {
+   "pc": 1210,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#483"
+  },
+  {
+   "pc": 1219,
+   "prop": 512,
+   "name": "XboxLive",
+   "how": "set",
+   "value": "const#479"
+  },
+  {
+   "pc": 1225,
+   "prop": 510,
+   "name": "START_PAGE_ACCESSIBLE_FOLDER_TITLE",
+   "how": "set",
+   "value": "unk:staticprop#518"
+  },
+  {
+   "pc": 1231,
+   "prop": 513,
+   "name": "XboxLiveThemeColor",
+   "how": "set",
+   "value": "unk:staticprop#517"
+  },
+  {
+   "pc": 1237,
+   "prop": 515,
+   "name": "AllowIdleAnimations",
+   "how": "set",
+   "value": "const#5"
+  },
+  {
+   "pc": 1243,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@232:type#277[sym#0]"
+  },
+  {
+   "pc": 1253,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#483"
+  },
+  {
+   "pc": 1262,
+   "prop": 512,
+   "name": "XboxLive",
+   "how": "set",
+   "value": "const#475"
+  },
+  {
+   "pc": 1268,
+   "prop": 510,
+   "name": "START_PAGE_ACCESSIBLE_FOLDER_TITLE",
+   "how": "set",
+   "value": "unk:staticprop#519"
+  },
+  {
+   "pc": 1274,
+   "prop": 513,
+   "name": "XboxLiveThemeColor",
+   "how": "set",
+   "value": "unk:staticprop#520"
+  },
+  {
+   "pc": 1280,
+   "prop": 515,
+   "name": "AllowIdleAnimations",
+   "how": "set",
+   "value": "const#362"
+  },
+  {
+   "pc": 1286,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@233:type#277[sym#0]"
+  },
+  {
+   "pc": 1296,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#483"
+  },
+  {
+   "pc": 1305,
+   "prop": 512,
+   "name": "XboxLive",
+   "how": "set",
+   "value": "const#476"
+  },
+  {
+   "pc": 1311,
+   "prop": 510,
+   "name": "START_PAGE_ACCESSIBLE_FOLDER_TITLE",
+   "how": "set",
+   "value": "unk:staticprop#521"
+  },
+  {
+   "pc": 1317,
+   "prop": 513,
+   "name": "XboxLiveThemeColor",
+   "how": "set",
+   "value": "unk:staticprop#520"
+  },
+  {
+   "pc": 1323,
+   "prop": 515,
+   "name": "AllowIdleAnimations",
+   "how": "set",
+   "value": "const#359"
+  },
+  {
+   "pc": 1329,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@234:type#277[sym#0]"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 36,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 0
+  },
+  {
+   "pc": 200,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 3,
+   "index": 457,
+   "name_candidate": "TileExpandedGroupHeader"
+  },
+  {
+   "pc": 15,
+   "index": 89,
+   "name_candidate": "formattedSearchTerm"
+  },
+  {
+   "pc": 23,
+   "index": 57,
+   "name_candidate": "GetSortGroupIndex"
+  },
+  {
+   "pc": 84,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 90,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 96,
+   "index": 11,
+   "name_candidate": "RecentlyInstalledListItem"
+  },
+  {
+   "pc": 116,
+   "index": 34,
+   "name_candidate": "PopupManager"
+  },
+  {
+   "pc": 128,
+   "index": 34,
+   "name_candidate": "PopupManager"
+  },
+  {
+   "pc": 312,
+   "index": 467,
+   "name_candidate": "x"
+  },
+  {
+   "pc": 318,
+   "index": 468,
+   "name_candidate": "y"
+  },
+  {
+   "pc": 337,
+   "index": 469,
+   "name_candidate": "verticalOffset"
+  },
+  {
+   "pc": 343,
+   "index": 468,
+   "name_candidate": "y"
+  },
+  {
+   "pc": 362,
+   "index": 470,
+   "name_candidate": "isExpanded"
+  },
+  {
+   "pc": 368,
+   "index": 468,
+   "name_candidate": "y"
+  },
+  {
+   "pc": 387,
+   "index": 471,
+   "name_candidate": "showPendingFolder"
+  },
+  {
+   "pc": 393,
+   "index": 468,
+   "name_candidate": "y"
+  },
+  {
+   "pc": 455,
+   "index": 472,
+   "name_candidate": "isValid"
+  },
+  {
+   "pc": 505,
+   "index": 473,
+   "name_candidate": "sourceCell"
+  },
+  {
+   "pc": 555,
+   "index": 474,
+   "name_candidate": "sourceTile"
+  },
+  {
+   "pc": 605,
+   "index": 475,
+   "name_candidate": "targetCell"
+  },
+  {
+   "pc": 655,
+   "index": 476,
+   "name_candidate": "targetTile"
+  },
+  {
+   "pc": 705,
+   "index": 477,
+   "name_candidate": "expandedGroupCell"
+  },
+  {
+   "pc": 755,
+   "index": 478,
+   "name_candidate": "groupTile"
+  },
+  {
+   "pc": 805,
+   "index": 479,
+   "name_candidate": "c"
+  },
+  {
+   "pc": 862,
+   "index": 1,
+   "name_candidate": "ApplicationsListHelper_ByInstance"
+  },
+  {
+   "pc": 885,
+   "index": 1,
+   "name_candidate": "ApplicationsListHelper_ByInstance"
+  },
+  {
+   "pc": 942,
+   "index": 371,
+   "name_candidate": "LoadImagesSynchronously"
+  },
+  {
+   "pc": 963,
+   "index": 480,
+   "name_candidate": "GetPosition"
+  },
+  {
+   "pc": 992,
+   "index": 481,
+   "name_candidate": "SetCommittedSize"
+  },
+  {
+   "pc": 1007,
+   "index": 472,
+   "name_candidate": "isValid"
+  },
+  {
+   "pc": 1019,
+   "index": 482,
+   "name_candidate": "SetPendingSize"
+  },
+  {
+   "pc": 1035,
+   "index": 483,
+   "name_candidate": "SetPendingPosition"
+  },
+  {
+   "pc": 1044,
+   "index": 473,
+   "name_candidate": "sourceCell"
+  },
+  {
+   "pc": 1062,
+   "index": 284,
+   "name_candidate": "ScrollApplicationsList"
+  },
+  {
+   "pc": 1078,
+   "index": 483,
+   "name_candidate": "SetPendingPosition"
+  },
+  {
+   "pc": 1087,
+   "index": 474,
+   "name_candidate": "sourceTile"
+  },
+  {
+   "pc": 1105,
+   "index": 375,
+   "name_candidate": "hasTopBackPanel"
+  },
+  {
+   "pc": 1121,
+   "index": 483,
+   "name_candidate": "SetPendingPosition"
+  },
+  {
+   "pc": 1130,
+   "index": 477,
+   "name_candidate": "expandedGroupCell"
+  },
+  {
+   "pc": 1148,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 1164,
+   "index": 483,
+   "name_candidate": "SetPendingPosition"
+  },
+  {
+   "pc": 1173,
+   "index": 478,
+   "name_candidate": "groupTile"
+  },
+  {
+   "pc": 1191,
+   "index": 398,
+   "name_candidate": "ClearAsyncImages"
+  },
+  {
+   "pc": 1207,
+   "index": 483,
+   "name_candidate": "SetPendingPosition"
+  },
+  {
+   "pc": 1216,
+   "index": 479,
+   "name_candidate": "c"
+  },
+  {
+   "pc": 1234,
+   "index": 5,
+   "name_candidate": "ListNoIndicatorStyle"
+  },
+  {
+   "pc": 1250,
+   "index": 483,
+   "name_candidate": "SetPendingPosition"
+  },
+  {
+   "pc": 1259,
+   "index": 475,
+   "name_candidate": "targetCell"
+  },
+  {
+   "pc": 1277,
+   "index": 362,
+   "name_candidate": "FrontPanelContent"
+  },
+  {
+   "pc": 1293,
+   "index": 483,
+   "name_candidate": "SetPendingPosition"
+  },
+  {
+   "pc": 1302,
+   "index": 476,
+   "name_candidate": "targetTile"
+  },
+  {
+   "pc": 1320,
+   "index": 359,
+   "name_candidate": "TileHasBackPanel"
+  }
+ ],
+ "counts": {
+  "constructs": 24,
+  "props": 70,
+  "methods": 2,
+  "consts": 52,
+  "listens": 4,
+  "writes": 21,
+  "ops": 6,
+  "forks": 12
+ },
+ "note": "uix_vm.py trace; facts: constructed=24 props=70 calls=2 listens=4 writes=21 ops=6; warnings=57 :: pc=315: prop#85(RunBackground) owner type=63 'RecentlyAlpha' != object type=55 'TileSize' | pc=321: prop#498(RawPixelsPerViewPixel) owner type=274 'FolderGridUtil' != object type=55 'TileSize' | pc=340: prop#85(RunBackground) owner type=63 'RecentlyAlpha' != object type=55 'TileSize' | pc=346: prop#498(RawPixelsPerViewPixel) owner type=274 'FolderGridUtil' != object type=55 'TileSize' | pc=365: prop#85(RunBackground) owner type=63 'RecentlyAlpha' != object type=55 'TileSize'"
+}

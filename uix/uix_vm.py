@@ -170,7 +170,8 @@ NULL = Val("null")
 class VM:
     def __init__(self, data, obj_start, obj_end, dt=None, names=True,
                  max_steps=60000, type_names=None, type_deps=None,
-                 member_names=None, member_owner=None, sym_blocks=None):
+                 member_names=None, member_owner=None, sym_blocks=None,
+                 consts=None):
         self.ins = decode_object_section(data, obj_start, obj_end)
         self.by_pc = {i.pc: i for i in self.ins}
         self.pcs = [i.pc for i in self.ins]
@@ -178,6 +179,7 @@ class VM:
         self.dt = dt
         self.names = names
         self.max_steps = max_steps
+        self.consts = consts    # uix_consts.ConstantsTable | None（op37 常量表）
         self.trace = []
         self.facts = {"construct": [], "prop_set": [], "listen": [], "calls": [],
                       "writes": [], "ops": 0, "forks": 0}
@@ -274,6 +276,15 @@ class VM:
             return ""
         return ' "%s"?' % s
 
+    def cval(self, i):
+        """op37 常量值（uix_consts.ConstantsTable）；没接上就返回 ''。"""
+        if self.consts is None or i is None:
+            return ""
+        try:
+            return " = %r (%s)" % (self.consts.get(i), self.consts.kind(i))
+        except Exception:
+            return ""
+
     def fmt(self, ins):
         op = ins.op
         name = SEM.get(op, ("op%d" % op, "?", ""))[0]
@@ -298,7 +309,7 @@ class VM:
             elif k == "symbol":
                 parts.append("sym=#%d%s" % (v, self.sname(v, ins.pc)))
             elif k == "constant":
-                parts.append("const=#%d" % v)
+                parts.append("const=#%d%s" % (v, self.cval(v)))
             elif k == "key":
                 parts.append("key=#%d%s" % (v, self.nm(v)))
             elif k == "operation":
@@ -597,9 +608,15 @@ def load(path, dt=None, names=True):
         sb = symbol_blocks(path)
     except Exception:
         sb = []
+    consts = None
+    try:                                     # op37 常量表（在共享 DataTable 里）
+        import uix_consts
+        consts = uix_consts.table_for_blob(path)
+    except Exception:
+        consts = None
     vm = VM(data, obj_start, obj_end, dt=dt, names=names,
             type_names=ti, type_deps=td, member_names=mm, member_owner=mo,
-            sym_blocks=sb)
+            sym_blocks=sb, consts=consts)
     return vm
 
 

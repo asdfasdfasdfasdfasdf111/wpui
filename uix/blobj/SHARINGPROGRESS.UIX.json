@@ -1,0 +1,243 @@
+{
+ "name": "SHARINGPROGRESS.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 61,
+ "relpath": "sysui/blobs/ShellChrome/uib_61.bin",
+ "objectStart": 1226,
+ "objectEnd": 1815,
+ "insns": 173,
+ "steps": 165,
+ "constructs": [
+  {
+   "pc": 331,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 357,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 370,
+   "type": 6,
+   "name": "ApplicationsListStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 384,
+   "type": 870,
+   "name": "type#870",
+   "dep": ""
+  },
+  {
+   "pc": 569,
+   "type": 212,
+   "name": "StaticResources",
+   "dep": "TileTemplateFlipModern"
+  }
+ ],
+ "props": [
+  {
+   "pc": 24,
+   "prop": 138,
+   "name": "TileTextColor",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 36,
+   "prop": 139,
+   "name": "MaximumLines",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 48,
+   "prop": 140,
+   "name": "ChildAlignment",
+   "how": "set",
+   "value": "const#34"
+  },
+  {
+   "pc": 60,
+   "prop": 141,
+   "name": "Runs",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 76,
+   "prop": 146,
+   "name": "X",
+   "how": "set",
+   "value": "unk:prop#2529(<-unk:sym#9)"
+  },
+  {
+   "pc": 123,
+   "prop": 153,
+   "name": "Enabled",
+   "how": "set",
+   "value": "unk:sym#1"
+  },
+  {
+   "pc": 161,
+   "prop": 142,
+   "name": "Data",
+   "how": "set",
+   "value": "unk:LogicalAnd(unk:prop#2531(<-unk:staticprop#2530))"
+  },
+  {
+   "pc": 171,
+   "prop": 2531,
+   "name": "prop#2531",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 512,
+   "prop": 194,
+   "name": "WrappedContent",
+   "how": "set",
+   "value": "unk:prop#2533(<-const#163)"
+  },
+  {
+   "pc": 527,
+   "prop": 142,
+   "name": "Data",
+   "how": "set",
+   "value": "unk:prop#194(<-const#105)"
+  },
+  {
+   "pc": 575,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1372"
+  },
+  {
+   "pc": 581,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@161:type#212[sym#1]"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 7,
+   "op": 26,
+   "method": 693,
+   "name": "PropertiesChanged",
+   "argc": 0
+  },
+  {
+   "pc": 181,
+   "op": 24,
+   "method": 694,
+   "name": "Size",
+   "argc": 1
+  },
+  {
+   "pc": 377,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  },
+  {
+   "pc": 397,
+   "op": 26,
+   "method": 235,
+   "name": "InTransition",
+   "argc": 0
+  },
+  {
+   "pc": 485,
+   "op": 24,
+   "method": 43,
+   "name": "Zn",
+   "argc": 3
+  }
+ ],
+ "consts": [
+  {
+   "pc": 15,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 27,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 39,
+   "index": 34,
+   "name_candidate": "PopupManager"
+  },
+  {
+   "pc": 51,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 101,
+   "index": 1370,
+   "name_candidate": "SubtitleText"
+  },
+  {
+   "pc": 165,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 307,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 344,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 401,
+   "index": 583,
+   "name_candidate": "parameters"
+  },
+  {
+   "pc": 436,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 447,
+   "index": 163,
+   "name_candidate": "Tilter"
+  },
+  {
+   "pc": 479,
+   "index": 1371,
+   "name_candidate": "TextPanel"
+  },
+  {
+   "pc": 572,
+   "index": 1372,
+   "name_candidate": "ContentText"
+  }
+ ],
+ "counts": {
+  "constructs": 5,
+  "props": 12,
+  "methods": 5,
+  "consts": 13,
+  "listens": 10,
+  "writes": 14,
+  "ops": 4,
+  "forks": 8
+ },
+ "note": "uix_vm.py trace; facts: constructed=5 props=12 calls=5 listens=10 writes=14 ops=4; warnings=1 :: pc=575: prop#158(Alignment) owner type=48 'StateNames' != object type=212 'StaticResources'"
+}

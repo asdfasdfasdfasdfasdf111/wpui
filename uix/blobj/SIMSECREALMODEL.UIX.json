@@ -1,0 +1,131 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 3,
+ "name": "SIMSECREALMODEL.UIX",
+ "dll": "PhoneShellUI.dll",
+ "index": 19,
+ "relpath": "sysui/blobs/PhoneShellUI/uib_19.bin",
+ "objectStart": 858,
+ "objectEnd": 1355,
+ "insns": 150,
+ "steps": 150,
+ "constructs": [
+  {
+   "pc": 456,
+   "type": 293,
+   "name": "LocalizedResources",
+   "dep": "res://UIXMobile!Styles.uix"
+  },
+  {
+   "pc": 469,
+   "type": 69,
+   "name": "GridModelBase",
+   "dep": "res://StartMenu!GridModel.uix"
+  }
+ ],
+ "props": [
+  {
+   "pc": 475,
+   "prop": 178,
+   "name": "BackgroundSecondaryAccentColorBlackIfHighContrast",
+   "how": "set",
+   "value": "const#185"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 103,
+   "op": 24,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 0
+  },
+  {
+   "pc": 109,
+   "op": 24,
+   "method": 152,
+   "name": "ReaderboardTransitionIn",
+   "argc": 0
+  },
+  {
+   "pc": 335,
+   "op": 24,
+   "method": 146,
+   "name": "X",
+   "argc": 1
+  },
+  {
+   "pc": 348,
+   "op": 24,
+   "method": 147,
+   "name": "Y",
+   "argc": 1
+  },
+  {
+   "pc": 361,
+   "op": 24,
+   "method": 148,
+   "name": "Animations",
+   "argc": 1
+  },
+  {
+   "pc": 379,
+   "op": 26,
+   "method": 149,
+   "name": "LineNumber",
+   "argc": 2
+  },
+  {
+   "pc": 411,
+   "op": 24,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 0
+  },
+  {
+   "pc": 428,
+   "op": 24,
+   "method": 150,
+   "name": "ReaderboardPace",
+   "argc": 3
+  },
+  {
+   "pc": 451,
+   "op": 24,
+   "method": 151,
+   "name": "ReaderboardInitialDelay",
+   "argc": 1
+  },
+  {
+   "pc": 462,
+   "op": 26,
+   "method": 145,
+   "name": "Position",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 384,
+   "index": 537
+  },
+  {
+   "pc": 472,
+   "index": 185
+  }
+ ],
+ "counts": {
+  "constructs": 2,
+  "props": 1,
+  "methods": 10,
+  "consts": 2,
+  "listens": 12,
+  "writes": 26,
+  "ops": 0
+ },
+ "note": "uix_vm.py trace; facts: constructed=2 props=1 calls=10 listens=12 writes=26 ops=0",
+ "warnings": [
+  "pc=475: prop#178(BackgroundSecondaryAccentColorBlackIfHighContrast) owner type=8 'ThemeStyles' != object type=69 'GridModelBase'"
+ ],
+ "warnCount": 1
+}

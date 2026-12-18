@@ -1,0 +1,184 @@
+{
+ "name": "PERSONAHOST.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 101,
+ "relpath": "sysui/blobs/ShellChrome/uib_101.bin",
+ "objectStart": 674,
+ "objectEnd": 1087,
+ "insns": 130,
+ "steps": 130,
+ "constructs": [
+  {
+   "pc": 177,
+   "type": 737,
+   "name": "type#737",
+   "dep": ""
+  },
+  {
+   "pc": 244,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 256,
+   "type": 29,
+   "name": "private_Clicking",
+   "dep": ""
+  },
+  {
+   "pc": 393,
+   "type": 212,
+   "name": "StaticResources",
+   "dep": "TileTemplateFlipModern"
+  }
+ ],
+ "props": [
+  {
+   "pc": 33,
+   "prop": 2123,
+   "name": "prop#2123",
+   "how": "set",
+   "value": "unk:prop#2124(<-unk:sym#4)"
+  },
+  {
+   "pc": 186,
+   "prop": 2123,
+   "name": "prop#2123",
+   "how": "set",
+   "value": "unk:prop#2124(<-unk:sym#4)"
+  },
+  {
+   "pc": 192,
+   "prop": 2125,
+   "name": "prop#2125",
+   "how": "set",
+   "value": "unk:sym#1"
+  },
+  {
+   "pc": 198,
+   "prop": 2126,
+   "name": "prop#2126",
+   "how": "set",
+   "value": "const#1205"
+  },
+  {
+   "pc": 399,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#534"
+  },
+  {
+   "pc": 405,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@81:type#212[sym#1]"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 6,
+   "op": 24,
+   "method": 574,
+   "name": "TextAlpha",
+   "argc": 1
+  },
+  {
+   "pc": 123,
+   "op": 24,
+   "method": 572,
+   "name": "ModeChangeShow",
+   "argc": 0
+  },
+  {
+   "pc": 210,
+   "op": 24,
+   "method": 573,
+   "name": "ModeChangeHide",
+   "argc": 0
+  },
+  {
+   "pc": 227,
+   "op": 24,
+   "method": 574,
+   "name": "TextAlpha",
+   "argc": 1
+  },
+  {
+   "pc": 340,
+   "op": 24,
+   "method": 65,
+   "name": "Expression",
+   "argc": 3
+  },
+  {
+   "pc": 361,
+   "op": 24,
+   "method": 576,
+   "name": "LargeTextMoveLeft",
+   "argc": 0
+  },
+  {
+   "pc": 388,
+   "op": 24,
+   "method": 575,
+   "name": "TileTemplateMusicVideoLine1TextSpacing",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 78,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 104,
+   "index": 1,
+   "name_candidate": "ApplicationsListHelper_ByInstance"
+  },
+  {
+   "pc": 135,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 161,
+   "index": 1,
+   "name_candidate": "ApplicationsListHelper_ByInstance"
+  },
+  {
+   "pc": 195,
+   "index": 1205,
+   "name_candidate": "FeatheredApplicationNavigateTo"
+  },
+  {
+   "pc": 250,
+   "index": 1,
+   "name_candidate": "ApplicationsListHelper_ByInstance"
+  },
+  {
+   "pc": 331,
+   "index": 886,
+   "name_candidate": "resetPositions"
+  },
+  {
+   "pc": 396,
+   "index": 534,
+   "name_candidate": "square310x310"
+  }
+ ],
+ "counts": {
+  "constructs": 4,
+  "props": 6,
+  "methods": 7,
+  "consts": 8,
+  "listens": 5,
+  "writes": 10,
+  "ops": 15,
+  "forks": 1
+ },
+ "note": "uix_vm.py trace; facts: constructed=4 props=6 calls=7 listens=5 writes=10 ops=15; warnings=1 :: pc=399: prop#158(Alignment) owner type=48 'StateNames' != object type=212 'StaticResources'"
+}

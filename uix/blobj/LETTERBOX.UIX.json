@@ -1,0 +1,155 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 11,
+ "name": "LETTERBOX.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 34,
+ "relpath": "sysui/blobs/ShellChrome/uib_34.bin",
+ "objectStart": 330,
+ "objectEnd": 484,
+ "insns": 47,
+ "steps": 47,
+ "constructs": [
+  {
+   "pc": 71,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": ""
+  },
+  {
+   "pc": 92,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": ""
+  }
+ ],
+ "props": [
+  {
+   "pc": 36,
+   "prop": 168,
+   "name": "ErrorImage",
+   "how": "set",
+   "value": "obj@14:type#9"
+  },
+  {
+   "pc": 48,
+   "prop": 170,
+   "name": "Content",
+   "how": "set",
+   "value": "unk:prop#168(<-unk:sym#3)"
+  },
+  {
+   "pc": 77,
+   "prop": 172,
+   "name": "Content",
+   "how": "set",
+   "value": "const#278"
+  },
+  {
+   "pc": 83,
+   "prop": 188,
+   "name": "NotificationCountIndicatorValue",
+   "how": "set",
+   "value": "const#104"
+  },
+  {
+   "pc": 89,
+   "prop": 163,
+   "name": "AutomationId",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 98,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#877"
+  },
+  {
+   "pc": 107,
+   "prop": 175,
+   "name": "Window",
+   "how": "set",
+   "value": "const#434"
+  },
+  {
+   "pc": 113,
+   "prop": 188,
+   "name": "NotificationCountIndicatorValue",
+   "how": "set",
+   "value": "const#161"
+  },
+  {
+   "pc": 116,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@16:type#167[sym#3]"
+  },
+  {
+   "pc": 119,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@15:type#167"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 14,
+   "op": 24,
+   "method": 104,
+   "name": "ThemeStyles",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 21,
+   "index": 34,
+   "name_candidate": "PopupManager"
+  },
+  {
+   "pc": 74,
+   "index": 278,
+   "name_candidate": "IsPanoramaMoving"
+  },
+  {
+   "pc": 80,
+   "index": 104,
+   "name_candidate": "ListHelperAdapter"
+  },
+  {
+   "pc": 86,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 95,
+   "index": 877,
+   "name_candidate": "DeferGetAllPinnedTiles"
+  },
+  {
+   "pc": 104,
+   "index": 434,
+   "name_candidate": "GetNonWrappedSmallContent2Text"
+  },
+  {
+   "pc": 110,
+   "index": 161,
+   "name_candidate": "needsMask"
+  }
+ ],
+ "counts": {
+  "constructs": 2,
+  "props": 10,
+  "methods": 1,
+  "consts": 7,
+  "listens": 2,
+  "writes": 3,
+  "ops": 0,
+  "forks": 1
+ },
+ "note": "uix_vm.py trace; facts: constructed=2 props=10 calls=1 listens=2 writes=3 ops=0; warnings=6 :: pc=77: prop#172(Content) owner type=208 'ReaderboardText' != object type=167 'SingleClicker' | pc=83: prop#188(NotificationCountIndicatorValue) owner type=50 'Token' != object type=167 'SingleClicker' | pc=89: prop#163(AutomationId) owner type=205 'GroupHeaderDivider' != object type=167 'SingleClicker' | pc=98: prop#158(Alignment) owner type=48 'StateNames' != object type=167 'SingleClicker' | pc=107: prop#175(Window) owner type=209 'ClickableLabel' != object type=167 'SingleClicker'"
+}

@@ -1,0 +1,188 @@
+{
+ "name": "SYSTEMTRAYCLOCKTEXT.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 75,
+ "relpath": "sysui/blobs/ShellChrome/uib_75.bin",
+ "objectStart": 866,
+ "objectEnd": 1463,
+ "insns": 153,
+ "steps": 136,
+ "constructs": [
+  {
+   "pc": 307,
+   "type": 6,
+   "name": "ApplicationsListStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 314,
+   "type": 251,
+   "name": "Resources",
+   "dep": "SplashStrings"
+  },
+  {
+   "pc": 348,
+   "type": 519,
+   "name": "type#519",
+   "dep": ""
+  }
+ ],
+ "props": [
+  {
+   "pc": 6,
+   "prop": 1704,
+   "name": "prop#1704",
+   "how": "set",
+   "value": "unk:sym#1"
+  },
+  {
+   "pc": 26,
+   "prop": 366,
+   "name": "TargetForFolderCreation",
+   "how": "set",
+   "value": "unk:call#459"
+  },
+  {
+   "pc": 50,
+   "prop": 384,
+   "name": "LayerScope",
+   "how": "set",
+   "value": "unk:prop#2923(<-unk:sym#0)"
+  },
+  {
+   "pc": 320,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#374"
+  },
+  {
+   "pc": 329,
+   "prop": 807,
+   "name": "RecentlyAddedSize",
+   "how": "set",
+   "value": "unk:staticprop#3056"
+  },
+  {
+   "pc": 335,
+   "prop": 333,
+   "name": "Enabled",
+   "how": "set",
+   "value": "const#110"
+  },
+  {
+   "pc": 341,
+   "prop": 369,
+   "name": "RearrangeListScale",
+   "how": "set",
+   "value": "const#376"
+  },
+  {
+   "pc": 344,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@85:type#251[sym#4]"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 19,
+   "op": 26,
+   "method": 459,
+   "name": "InMotion",
+   "argc": 2
+  },
+  {
+   "pc": 357,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  },
+  {
+   "pc": 386,
+   "op": 26,
+   "method": 887,
+   "name": "IsRecent",
+   "argc": 2
+  },
+  {
+   "pc": 407,
+   "op": 26,
+   "method": 459,
+   "name": "InMotion",
+   "argc": 2
+  },
+  {
+   "pc": 585,
+   "op": 26,
+   "method": 48,
+   "name": "Name",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 16,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 317,
+   "index": 374,
+   "name_candidate": "IsWithinFolder"
+  },
+  {
+   "pc": 332,
+   "index": 110,
+   "name_candidate": "GroupHeader"
+  },
+  {
+   "pc": 338,
+   "index": 376,
+   "name_candidate": "hasBottomBackPanel"
+  },
+  {
+   "pc": 383,
+   "index": 1838,
+   "name_candidate": "private_NavigateIntoGridCell"
+  },
+  {
+   "pc": 404,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 417,
+   "index": 1051,
+   "name_candidate": "ScreenColorElement"
+  },
+  {
+   "pc": 543,
+   "index": 370,
+   "name_candidate": "AllowFlip"
+  },
+  {
+   "pc": 556,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 569,
+   "index": 562,
+   "name_candidate": "GlideClipHide"
+  }
+ ],
+ "counts": {
+  "constructs": 3,
+  "props": 8,
+  "methods": 5,
+  "consts": 10,
+  "listens": 16,
+  "writes": 11,
+  "ops": 2,
+  "forks": 5
+ },
+ "note": "uix_vm.py trace; facts: constructed=3 props=8 calls=5 listens=16 writes=11 ops=2; warnings=4 :: pc=320: prop#158(Alignment) owner type=48 'StateNames' != object type=251 'Resources' | pc=329: prop#807(RecentlyAddedSize) owner type=363 'Animations' != object type=251 'Resources' | pc=335: prop#333(Enabled) owner type=248 'ButtonBase' != object type=251 'Resources' | pc=341: prop#369(RearrangeListScale) owner type=260 'Constants' != object type=251 'Resources'"
+}

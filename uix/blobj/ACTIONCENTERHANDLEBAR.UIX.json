@@ -1,0 +1,223 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 23,
+ "name": "ACTIONCENTERHANDLEBAR.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 95,
+ "relpath": "sysui/blobs/ShellChrome/uib_95.bin",
+ "objectStart": 794,
+ "objectEnd": 1298,
+ "insns": 140,
+ "steps": 138,
+ "constructs": [
+  {
+   "pc": 191,
+   "type": 259,
+   "name": "Animations",
+   "dep": "GridCell"
+  }
+ ],
+ "props": [
+  {
+   "pc": 6,
+   "prop": 420,
+   "name": "RearrangeScalePop",
+   "how": "set",
+   "value": "method#111"
+  },
+  {
+   "pc": 105,
+   "prop": 417,
+   "name": "RearrangeScale",
+   "how": "set",
+   "value": "unk:staticprop#406"
+  },
+  {
+   "pc": 117,
+   "prop": 411,
+   "name": "ChangeSizeSmallToMedium",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 147,
+   "prop": 410,
+   "name": "ChangeSizeSmallToLarge",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 162,
+   "prop": 415,
+   "name": "ExitRearrangeClick",
+   "how": "set",
+   "value": "unk:prop#419(<-unk:sym#5)"
+  },
+  {
+   "pc": 174,
+   "prop": 409,
+   "name": "PreviousSize",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 186,
+   "prop": 416,
+   "name": "DropTarget",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 197,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#416"
+  },
+  {
+   "pc": 206,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@25:type#259[sym#5]"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 13,
+   "op": 24,
+   "method": 109,
+   "name": "AccentHighContrastWithinFolderBlack",
+   "argc": 0
+  },
+  {
+   "pc": 228,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  },
+  {
+   "pc": 438,
+   "op": 24,
+   "method": 71,
+   "name": "ScrollerPadding",
+   "argc": 2
+  },
+  {
+   "pc": 453,
+   "op": 26,
+   "method": 48,
+   "name": "Name",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 62,
+   "index": 305,
+   "name_candidate": "DelayTryViewQuickLaunch"
+  },
+  {
+   "pc": 80,
+   "index": 313,
+   "name_candidate": "doIt"
+  },
+  {
+   "pc": 108,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 126,
+   "index": 291,
+   "name_candidate": "StartButtonPressedOnStart"
+  },
+  {
+   "pc": 138,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 165,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 177,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 194,
+   "index": 416,
+   "name_candidate": "SearchAnnotation"
+  },
+  {
+   "pc": 277,
+   "index": 307,
+   "name_candidate": "ViewQuickLaunchAfterEscalatorCompletes"
+  },
+  {
+   "pc": 300,
+   "index": 309,
+   "name_candidate": "ViewLastTokenAfterQuickLaunchVisible"
+  },
+  {
+   "pc": 316,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 327,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 385,
+   "index": 307,
+   "name_candidate": "ViewQuickLaunchAfterEscalatorCompletes"
+  },
+  {
+   "pc": 408,
+   "index": 309,
+   "name_candidate": "ViewLastTokenAfterQuickLaunchVisible"
+  },
+  {
+   "pc": 432,
+   "index": 291,
+   "name_candidate": "StartButtonPressedOnStart"
+  },
+  {
+   "pc": 435,
+   "index": 320,
+   "name_candidate": "TryViewApplication"
+  },
+  {
+   "pc": 467,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 480,
+   "index": 417,
+   "name_candidate": "GetContentText"
+  },
+  {
+   "pc": 493,
+   "index": 418,
+   "name_candidate": "GetSubText"
+  }
+ ],
+ "counts": {
+  "constructs": 1,
+  "props": 9,
+  "methods": 4,
+  "consts": 19,
+  "listens": 6,
+  "writes": 9,
+  "ops": 10,
+  "forks": 6
+ },
+ "note": "uix_vm.py trace; facts: constructed=1 props=9 calls=4 listens=6 writes=9 ops=10; warnings=1 :: pc=197: prop#158(Alignment) owner type=48 'StateNames' != object type=259 'Animations'"
+}

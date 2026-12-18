@@ -1,0 +1,1196 @@
+{
+ "name": "CHANGEPIN.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 12,
+ "relpath": "sysui/blobs/ShellChrome/uib_12.bin",
+ "objectStart": 3302,
+ "objectEnd": 5634,
+ "insns": 670,
+ "steps": 646,
+ "constructs": [
+  {
+   "pc": 311,
+   "type": 282,
+   "name": "item",
+   "dep": ""
+  },
+  {
+   "pc": 324,
+   "type": 282,
+   "name": "item",
+   "dep": ""
+  },
+  {
+   "pc": 370,
+   "type": 279,
+   "name": "Constants",
+   "dep": "FolderGridCell"
+  },
+  {
+   "pc": 424,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 437,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 450,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 463,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 476,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 489,
+   "type": 283,
+   "name": "AppAvailabilityState",
+   "dep": "dll://StartMenu"
+  },
+  {
+   "pc": 533,
+   "type": 373,
+   "name": "DownloadState",
+   "dep": "dll://StartMenu"
+  },
+  {
+   "pc": 853,
+   "type": 103,
+   "name": "StartBackgroundMode",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 892,
+   "type": 280,
+   "name": "Templates",
+   "dep": "Data"
+  },
+  {
+   "pc": 1570,
+   "type": 377,
+   "name": "ApplicationDownloadStatus",
+   "dep": "ApplicationsPage"
+  },
+  {
+   "pc": 1782,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": ""
+  },
+  {
+   "pc": 1785,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": ""
+  },
+  {
+   "pc": 1800,
+   "type": 218,
+   "name": "InEscalator",
+   "dep": ""
+  },
+  {
+   "pc": 1842,
+   "type": 258,
+   "name": "BorderlessButtonStyle",
+   "dep": ""
+  },
+  {
+   "pc": 1866,
+   "type": 376,
+   "name": "StaticResources",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 1884,
+   "type": 376,
+   "name": "StaticResources",
+   "dep": "TokenTemplate"
+  },
+  {
+   "pc": 1908,
+   "type": 322,
+   "name": "TemplateSearch",
+   "dep": "TileTemplateSearch"
+  },
+  {
+   "pc": 1936,
+   "type": 286,
+   "name": "appIndex",
+   "dep": ""
+  },
+  {
+   "pc": 1979,
+   "type": 379,
+   "name": "ApplicationsListHelper_ByInstance",
+   "dep": ""
+  },
+  {
+   "pc": 2007,
+   "type": 379,
+   "name": "ApplicationsListHelper_ByInstance",
+   "dep": ""
+  },
+  {
+   "pc": 2213,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": ""
+  },
+  {
+   "pc": 2222,
+   "type": 218,
+   "name": "InEscalator",
+   "dep": ""
+  },
+  {
+   "pc": 2252,
+   "type": 380,
+   "name": "ProgressBar",
+   "dep": "ProgressBar"
+  }
+ ],
+ "props": [
+  {
+   "pc": 56,
+   "prop": 568,
+   "name": "NotPlayingIconIdle",
+   "how": "set",
+   "value": "unk:RelationalEquals(unk:sym#2)"
+  },
+  {
+   "pc": 376,
+   "prop": 564,
+   "name": "TileTemplateMusicVideoTextStyleCharacterSpacing",
+   "how": "set",
+   "value": "const#370"
+  },
+  {
+   "pc": 382,
+   "prop": 565,
+   "name": "TileTemplateMusicVideoLargeFontSize",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 493,
+   "prop": 566,
+   "name": "IconIdle",
+   "how": "set",
+   "value": "unk:this"
+  },
+  {
+   "pc": 529,
+   "prop": 570,
+   "name": "LargeNotPlayingIconIdle",
+   "how": "set",
+   "value": "obj@140:type#282"
+  },
+  {
+   "pc": 539,
+   "prop": 179,
+   "name": "MaximumLines",
+   "how": "set",
+   "value": "const#495"
+  },
+  {
+   "pc": 545,
+   "prop": 571,
+   "name": "LargeNotPlayingProviderIconIdle",
+   "how": "set",
+   "value": "type#375"
+  },
+  {
+   "pc": 551,
+   "prop": 572,
+   "name": "ModeChangeShow",
+   "how": "set",
+   "value": "obj@140:type#282"
+  },
+  {
+   "pc": 557,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@149:type#373"
+  },
+  {
+   "pc": 901,
+   "prop": 573,
+   "name": "ModeChangeHide",
+   "how": "set",
+   "value": "unk:prop#574(<-unk:sym#0)"
+  },
+  {
+   "pc": 910,
+   "prop": 575,
+   "name": "TileTemplateMusicVideoLine1TextSpacing",
+   "how": "set",
+   "value": "unk:prop#576(<-unk:sym#0)"
+  },
+  {
+   "pc": 952,
+   "prop": 583,
+   "name": "ResetOnTitleChangeAnimation",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 1094,
+   "prop": 601,
+   "name": "ContentModel",
+   "how": "set",
+   "value": "unk:prop#577(<-unk:call#170)"
+  },
+  {
+   "pc": 1110,
+   "prop": 602,
+   "name": "LoadImagesSynchronously",
+   "how": "set",
+   "value": "unk:prop#577(<-unk:call#170)"
+  },
+  {
+   "pc": 1126,
+   "prop": 603,
+   "name": "ClearAsyncImages",
+   "how": "set",
+   "value": "unk:prop#577(<-unk:call#170)"
+  },
+  {
+   "pc": 1176,
+   "prop": 577,
+   "name": "LargeTextMoveRight",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 1183,
+   "prop": 577,
+   "name": "LargeTextMoveRight",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 1220,
+   "prop": 577,
+   "name": "LargeTextMoveRight",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 1257,
+   "prop": 187,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:prop#570(<-unk:sym#0)"
+  },
+  {
+   "pc": 1576,
+   "prop": 584,
+   "name": "TileTemplateMusicVideoProviderMargins",
+   "how": "set",
+   "value": "unk:sym#0"
+  },
+  {
+   "pc": 1582,
+   "prop": 585,
+   "name": "IconIdle",
+   "how": "set",
+   "value": "obj@143:type#19"
+  },
+  {
+   "pc": 1669,
+   "prop": 583,
+   "name": "ResetOnTitleChangeAnimation",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 1716,
+   "prop": 595,
+   "name": "LargeTextMoveRight",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 1791,
+   "prop": 172,
+   "name": "Content",
+   "how": "set",
+   "value": "const#384"
+  },
+  {
+   "pc": 1797,
+   "prop": 173,
+   "name": "BadgeValue",
+   "how": "set",
+   "value": "unk:staticprop#586"
+  },
+  {
+   "pc": 1806,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#497"
+  },
+  {
+   "pc": 1815,
+   "prop": 179,
+   "name": "MaximumLines",
+   "how": "set",
+   "value": "const#497"
+  },
+  {
+   "pc": 1821,
+   "prop": 587,
+   "name": "NotPlayingIconIdle",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 1827,
+   "prop": 176,
+   "name": "Status",
+   "how": "set",
+   "value": "unk:staticprop#588"
+  },
+  {
+   "pc": 1833,
+   "prop": 173,
+   "name": "BadgeValue",
+   "how": "set",
+   "value": "unk:staticprop#589"
+  },
+  {
+   "pc": 1839,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@155:type#218[sym#5]"
+  },
+  {
+   "pc": 1851,
+   "prop": 400,
+   "name": "ContentType",
+   "how": "set",
+   "value": "unk:prop#590(<-unk:sym#0)"
+  },
+  {
+   "pc": 1857,
+   "prop": 172,
+   "name": "Content",
+   "how": "set",
+   "value": "const#384"
+  },
+  {
+   "pc": 1863,
+   "prop": 395,
+   "name": "Key",
+   "how": "set",
+   "value": "const#498"
+  },
+  {
+   "pc": 1872,
+   "prop": 592,
+   "name": "ModeChangeHide",
+   "how": "set",
+   "value": "type#377"
+  },
+  {
+   "pc": 1878,
+   "prop": 593,
+   "name": "TextAlpha",
+   "how": "set",
+   "value": "const#499"
+  },
+  {
+   "pc": 1881,
+   "prop": 591,
+   "name": "ModeChangeShow",
+   "how": "add",
+   "value": "obj@157:type#376"
+  },
+  {
+   "pc": 1890,
+   "prop": 592,
+   "name": "ModeChangeHide",
+   "how": "set",
+   "value": "type#378"
+  },
+  {
+   "pc": 1896,
+   "prop": 593,
+   "name": "TextAlpha",
+   "how": "set",
+   "value": "const#500"
+  },
+  {
+   "pc": 1899,
+   "prop": 591,
+   "name": "ModeChangeShow",
+   "how": "add",
+   "value": "obj@158:type#376"
+  },
+  {
+   "pc": 1902,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@156:type#258"
+  },
+  {
+   "pc": 1905,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@154:type#167"
+  },
+  {
+   "pc": 1914,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#501"
+  },
+  {
+   "pc": 1923,
+   "prop": 594,
+   "name": "LargeTextMoveLeft",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 1929,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@159:type#322[sym#6]"
+  },
+  {
+   "pc": 1932,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@153:type#167"
+  },
+  {
+   "pc": 1942,
+   "prop": 584,
+   "name": "TileTemplateMusicVideoProviderMargins",
+   "how": "set",
+   "value": "unk:sym#0"
+  },
+  {
+   "pc": 1948,
+   "prop": 585,
+   "name": "IconIdle",
+   "how": "set",
+   "value": "const#370"
+  },
+  {
+   "pc": 1988,
+   "prop": 607,
+   "name": "Image01Uri",
+   "how": "set",
+   "value": "obj@144:type#19"
+  },
+  {
+   "pc": 1994,
+   "prop": 608,
+   "name": "Image02Uri",
+   "how": "set",
+   "value": "const#502"
+  },
+  {
+   "pc": 2000,
+   "prop": 179,
+   "name": "MaximumLines",
+   "how": "set",
+   "value": "const#499"
+  },
+  {
+   "pc": 2016,
+   "prop": 607,
+   "name": "Image01Uri",
+   "how": "set",
+   "value": "obj@144:type#19"
+  },
+  {
+   "pc": 2022,
+   "prop": 608,
+   "name": "Image02Uri",
+   "how": "set",
+   "value": "const#503"
+  },
+  {
+   "pc": 2028,
+   "prop": 179,
+   "name": "MaximumLines",
+   "how": "set",
+   "value": "const#500"
+  },
+  {
+   "pc": 2044,
+   "prop": 618,
+   "name": "Image12Uri",
+   "how": "set",
+   "value": "unk:prop#577(<-unk:sym#0)"
+  },
+  {
+   "pc": 2057,
+   "prop": 577,
+   "name": "LargeTextMoveRight",
+   "how": "set",
+   "value": "unk:prop#618(<-obj@160:type#286)"
+  },
+  {
+   "pc": 2114,
+   "prop": 187,
+   "name": "Value",
+   "how": "set",
+   "value": "unk:prop#585(<-unk:sym#0)"
+  },
+  {
+   "pc": 2219,
+   "prop": 172,
+   "name": "Content",
+   "how": "set",
+   "value": "const#384"
+  },
+  {
+   "pc": 2228,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#350"
+  },
+  {
+   "pc": 2237,
+   "prop": 176,
+   "name": "Status",
+   "how": "set",
+   "value": "unk:staticprop#609"
+  },
+  {
+   "pc": 2243,
+   "prop": 179,
+   "name": "MaximumLines",
+   "how": "set",
+   "value": "const#350"
+  },
+  {
+   "pc": 2249,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@164:type#218[sym#2]"
+  },
+  {
+   "pc": 2258,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#490"
+  },
+  {
+   "pc": 2267,
+   "prop": 179,
+   "name": "MaximumLines",
+   "how": "set",
+   "value": "const#490"
+  },
+  {
+   "pc": 2273,
+   "prop": 610,
+   "name": "Image04Uri",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 2279,
+   "prop": 611,
+   "name": "Image05Uri",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 2285,
+   "prop": 612,
+   "name": "Image06Uri",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 2291,
+   "prop": 613,
+   "name": "Image07Uri",
+   "how": "set",
+   "value": "obj@160:type#286"
+  },
+  {
+   "pc": 2297,
+   "prop": 614,
+   "name": "Image08Uri",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 2303,
+   "prop": 615,
+   "name": "Image09Uri",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 2309,
+   "prop": 616,
+   "name": "Image10Uri",
+   "how": "set",
+   "value": "unk:staticprop#557"
+  },
+  {
+   "pc": 2315,
+   "prop": 173,
+   "name": "BadgeValue",
+   "how": "set",
+   "value": "unk:staticprop#617"
+  },
+  {
+   "pc": 2321,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@165:type#380[sym#3]"
+  },
+  {
+   "pc": 2324,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@163:type#167"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 72,
+   "op": 24,
+   "method": 164,
+   "name": "Style",
+   "argc": 0
+  },
+  {
+   "pc": 103,
+   "op": 24,
+   "method": 163,
+   "name": "AutomationId",
+   "argc": 0
+  },
+  {
+   "pc": 174,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 196,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 204,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 212,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 232,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 252,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 286,
+   "op": 24,
+   "method": 163,
+   "name": "AutomationId",
+   "argc": 0
+  },
+  {
+   "pc": 503,
+   "op": 26,
+   "method": 162,
+   "name": "IsWithinFolder",
+   "argc": 0
+  },
+  {
+   "pc": 573,
+   "op": 24,
+   "method": 166,
+   "name": "StretchingPolicy",
+   "argc": 1
+  },
+  {
+   "pc": 579,
+   "op": 24,
+   "method": 168,
+   "name": "ErrorImage",
+   "argc": 0
+  },
+  {
+   "pc": 603,
+   "op": 24,
+   "method": 169,
+   "name": "AccessibleText",
+   "argc": 0
+  },
+  {
+   "pc": 726,
+   "op": 24,
+   "method": 7,
+   "name": "TintColor",
+   "argc": 0
+  },
+  {
+   "pc": 730,
+   "op": 25,
+   "method": 8,
+   "name": "BaseHighColor",
+   "argc": 0
+  },
+  {
+   "pc": 754,
+   "op": 26,
+   "method": 49,
+   "name": "RelativeTo",
+   "argc": 1
+  },
+  {
+   "pc": 767,
+   "op": 24,
+   "method": 166,
+   "name": "StretchingPolicy",
+   "argc": 1
+  },
+  {
+   "pc": 819,
+   "op": 24,
+   "method": 167,
+   "name": "AcquiringImage",
+   "argc": 0
+  },
+  {
+   "pc": 1017,
+   "op": 26,
+   "method": 48,
+   "name": "Name",
+   "argc": 1
+  },
+  {
+   "pc": 1021,
+   "op": 24,
+   "method": 170,
+   "name": "Content",
+   "argc": 2
+  },
+  {
+   "pc": 1041,
+   "op": 26,
+   "method": 48,
+   "name": "Name",
+   "argc": 1
+  },
+  {
+   "pc": 1045,
+   "op": 24,
+   "method": 170,
+   "name": "Content",
+   "argc": 2
+  },
+  {
+   "pc": 1065,
+   "op": 26,
+   "method": 48,
+   "name": "Name",
+   "argc": 1
+  },
+  {
+   "pc": 1069,
+   "op": 24,
+   "method": 170,
+   "name": "Content",
+   "argc": 2
+  },
+  {
+   "pc": 1077,
+   "op": 24,
+   "method": 171,
+   "name": "CountTextContent",
+   "argc": 0
+  },
+  {
+   "pc": 1136,
+   "op": 26,
+   "method": 49,
+   "name": "RelativeTo",
+   "argc": 1
+  },
+  {
+   "pc": 1155,
+   "op": 26,
+   "method": 49,
+   "name": "RelativeTo",
+   "argc": 1
+  },
+  {
+   "pc": 1192,
+   "op": 24,
+   "method": 166,
+   "name": "StretchingPolicy",
+   "argc": 1
+  },
+  {
+   "pc": 1203,
+   "op": 26,
+   "method": 49,
+   "name": "RelativeTo",
+   "argc": 1
+  },
+  {
+   "pc": 1229,
+   "op": 24,
+   "method": 166,
+   "name": "StretchingPolicy",
+   "argc": 1
+  },
+  {
+   "pc": 1243,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 1659,
+   "op": 24,
+   "method": 166,
+   "name": "StretchingPolicy",
+   "argc": 1
+  },
+  {
+   "pc": 1678,
+   "op": 24,
+   "method": 105,
+   "name": "HighContrast",
+   "argc": 0
+  },
+  {
+   "pc": 1706,
+   "op": 24,
+   "method": 10,
+   "name": "Locals",
+   "argc": 1
+  },
+  {
+   "pc": 1757,
+   "op": 24,
+   "method": 10,
+   "name": "Locals",
+   "argc": 1
+  },
+  {
+   "pc": 1770,
+   "op": 24,
+   "method": 10,
+   "name": "Locals",
+   "argc": 1
+  },
+  {
+   "pc": 1777,
+   "op": 24,
+   "method": 168,
+   "name": "ErrorImage",
+   "argc": 0
+  },
+  {
+   "pc": 2081,
+   "op": 24,
+   "method": 166,
+   "name": "StretchingPolicy",
+   "argc": 1
+  },
+  {
+   "pc": 2100,
+   "op": 24,
+   "method": 138,
+   "name": "TileTextColor",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 14,
+   "index": 493,
+   "name_candidate": "IsVisible"
+  },
+  {
+   "pc": 29,
+   "index": 493,
+   "name_candidate": "IsVisible"
+  },
+  {
+   "pc": 46,
+   "index": 493,
+   "name_candidate": "IsVisible"
+  },
+  {
+   "pc": 107,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 181,
+   "index": 494,
+   "name_candidate": "RemoveCellFromGroup"
+  },
+  {
+   "pc": 260,
+   "index": 493,
+   "name_candidate": "IsVisible"
+  },
+  {
+   "pc": 373,
+   "index": 370,
+   "name_candidate": "AllowFlip"
+  },
+  {
+   "pc": 379,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 510,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 536,
+   "index": 495,
+   "name_candidate": "IsMemberOfGroup"
+  },
+  {
+   "pc": 866,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 879,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 946,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 993,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 1558,
+   "index": 496,
+   "name_candidate": "IsMemberOfAnyGroup"
+  },
+  {
+   "pc": 1599,
+   "index": 493,
+   "name_candidate": "IsVisible"
+  },
+  {
+   "pc": 1663,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 1710,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 1724,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 1788,
+   "index": 384,
+   "name_candidate": "HasBottomBackPanel"
+  },
+  {
+   "pc": 1803,
+   "index": 497,
+   "name_candidate": "IsGroupCell"
+  },
+  {
+   "pc": 1812,
+   "index": 497,
+   "name_candidate": "IsGroupCell"
+  },
+  {
+   "pc": 1818,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 1854,
+   "index": 384,
+   "name_candidate": "HasBottomBackPanel"
+  },
+  {
+   "pc": 1860,
+   "index": 498,
+   "name_candidate": "IsEmptyGroupCell"
+  },
+  {
+   "pc": 1875,
+   "index": 499,
+   "name_candidate": "GetCellsInGroup"
+  },
+  {
+   "pc": 1893,
+   "index": 500,
+   "name_candidate": "CanRemove"
+  },
+  {
+   "pc": 1911,
+   "index": 501,
+   "name_candidate": "NotifyRemoved"
+  },
+  {
+   "pc": 1920,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 1945,
+   "index": 370,
+   "name_candidate": "AllowFlip"
+  },
+  {
+   "pc": 1991,
+   "index": 502,
+   "name_candidate": "ToString"
+  },
+  {
+   "pc": 1997,
+   "index": 499,
+   "name_candidate": "GetCellsInGroup"
+  },
+  {
+   "pc": 2019,
+   "index": 503,
+   "name_candidate": "CellsPerRow"
+  },
+  {
+   "pc": 2025,
+   "index": 500,
+   "name_candidate": "CanRemove"
+  },
+  {
+   "pc": 2216,
+   "index": 384,
+   "name_candidate": "HasBottomBackPanel"
+  },
+  {
+   "pc": 2225,
+   "index": 350,
+   "name_candidate": "SlidingHostPropertiesChanged"
+  },
+  {
+   "pc": 2240,
+   "index": 350,
+   "name_candidate": "SlidingHostPropertiesChanged"
+  },
+  {
+   "pc": 2255,
+   "index": 490,
+   "name_candidate": "IsValidDropSource"
+  },
+  {
+   "pc": 2264,
+   "index": 490,
+   "name_candidate": "IsValidDropSource"
+  },
+  {
+   "pc": 2270,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 2276,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 2282,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 2294,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 2300,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  }
+ ],
+ "counts": {
+  "constructs": 26,
+  "props": 74,
+  "methods": 39,
+  "consts": 44,
+  "listens": 36,
+  "writes": 41,
+  "ops": 19,
+  "forks": 22
+ },
+ "note": "uix_vm.py trace; facts: constructed=26 props=74 calls=39 listens=36 writes=41 ops=19; warnings=51 :: pc=376: prop#564(TileTemplateMusicVideoTextStyleCharacterSpacing) owner type=173 'Styles' != object type=279 'Constants' | pc=382: prop#565(TileTemplateMusicVideoLargeFontSize) owner type=173 'Styles' != object type=279 'Constants' | pc=493: prop#566(IconIdle) owner type=303 'StaticResources' != object type=283 'AppAvailabilityState' | pc=539: prop#179(MaximumLines) owner type=208 'ReaderboardText' != object type=373 'DownloadState' | pc=545: prop#571(LargeNotPlayingProviderIconIdle) owner type=303 'StaticResources' != object type=373 'DownloadState'"
+}

@@ -1,0 +1,211 @@
+{
+ "name": "DIRECTORY.UIX",
+ "dll": "PhoneShellUI.dll",
+ "index": 7,
+ "relpath": "sysui/blobs/PhoneShellUI/uib_07.bin",
+ "objectStart": 314,
+ "objectEnd": 456,
+ "insns": 52,
+ "steps": 52,
+ "constructs": [
+  {
+   "pc": 67,
+   "type": 86,
+   "name": "CellDelegates",
+   "dep": "GridCell"
+  },
+  {
+   "pc": 70,
+   "type": 272,
+   "name": "AccessibleRecentlyInstalledListItem",
+   "dep": ""
+  },
+  {
+   "pc": 87,
+   "type": 272,
+   "name": "AccessibleRecentlyInstalledListItem",
+   "dep": ""
+  },
+  {
+   "pc": 104,
+   "type": 272,
+   "name": "AccessibleRecentlyInstalledListItem",
+   "dep": ""
+  },
+  {
+   "pc": 121,
+   "type": 272,
+   "name": "AccessibleRecentlyInstalledListItem",
+   "dep": ""
+  }
+ ],
+ "props": [
+  {
+   "pc": 76,
+   "prop": 821,
+   "name": "START_PAGE_SEARCH_FOR_MORE",
+   "how": "set",
+   "value": "const#529"
+  },
+  {
+   "pc": 82,
+   "prop": 820,
+   "name": "NavigateAwayHandle",
+   "how": "dictadd",
+   "value": "obj@35:type#272"
+  },
+  {
+   "pc": 93,
+   "prop": 821,
+   "name": "START_PAGE_SEARCH_FOR_MORE",
+   "how": "set",
+   "value": "const#530"
+  },
+  {
+   "pc": 99,
+   "prop": 820,
+   "name": "NavigateAwayHandle",
+   "how": "dictadd",
+   "value": "obj@36:type#272"
+  },
+  {
+   "pc": 110,
+   "prop": 821,
+   "name": "START_PAGE_SEARCH_FOR_MORE",
+   "how": "set",
+   "value": "const#531"
+  },
+  {
+   "pc": 116,
+   "prop": 820,
+   "name": "NavigateAwayHandle",
+   "how": "dictadd",
+   "value": "obj@37:type#272"
+  },
+  {
+   "pc": 127,
+   "prop": 821,
+   "name": "START_PAGE_SEARCH_FOR_MORE",
+   "how": "set",
+   "value": "const#532"
+  },
+  {
+   "pc": 133,
+   "prop": 820,
+   "name": "NavigateAwayHandle",
+   "how": "dictadd",
+   "value": "obj@38:type#272"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 5,
+   "op": 24,
+   "method": 130,
+   "name": "FontFace",
+   "argc": 1
+  },
+  {
+   "pc": 9,
+   "op": 24,
+   "method": 131,
+   "name": "FontSize",
+   "argc": 1
+  },
+  {
+   "pc": 20,
+   "op": 24,
+   "method": 130,
+   "name": "FontFace",
+   "argc": 1
+  },
+  {
+   "pc": 24,
+   "op": 24,
+   "method": 131,
+   "name": "FontSize",
+   "argc": 1
+  },
+  {
+   "pc": 35,
+   "op": 24,
+   "method": 130,
+   "name": "FontFace",
+   "argc": 1
+  },
+  {
+   "pc": 39,
+   "op": 24,
+   "method": 131,
+   "name": "FontSize",
+   "argc": 1
+  },
+  {
+   "pc": 50,
+   "op": 24,
+   "method": 130,
+   "name": "FontFace",
+   "argc": 1
+  },
+  {
+   "pc": 54,
+   "op": 24,
+   "method": 131,
+   "name": "FontSize",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 2,
+   "index": 525,
+   "name_candidate": "cellToStartSearch"
+  },
+  {
+   "pc": 17,
+   "index": 526,
+   "name_candidate": "GroupPosition"
+  },
+  {
+   "pc": 32,
+   "index": 527,
+   "name_candidate": "groupDisplayRectangle"
+  },
+  {
+   "pc": 47,
+   "index": 528,
+   "name_candidate": "groupVisibleTopAdjustment"
+  },
+  {
+   "pc": 73,
+   "index": 529,
+   "name_candidate": "groupVisibleBottomAdjustment"
+  },
+  {
+   "pc": 90,
+   "index": 530,
+   "name_candidate": "small"
+  },
+  {
+   "pc": 107,
+   "index": 531,
+   "name_candidate": "medium"
+  },
+  {
+   "pc": 124,
+   "index": 532,
+   "name_candidate": "large"
+  }
+ ],
+ "counts": {
+  "constructs": 5,
+  "props": 8,
+  "methods": 8,
+  "consts": 8,
+  "listens": 0,
+  "writes": 1,
+  "ops": 0,
+  "forks": 1
+ },
+ "note": "uix_vm.py trace; facts: constructed=5 props=8 calls=8 listens=0 writes=1 ops=0; warnings=4 :: pc=76: prop#821(START_PAGE_SEARCH_FOR_MORE) owner type=186 'StringId' != object type=272 'AccessibleRecentlyInstalledListItem' | pc=93: prop#821(START_PAGE_SEARCH_FOR_MORE) owner type=186 'StringId' != object type=272 'AccessibleRecentlyInstalledListItem' | pc=110: prop#821(START_PAGE_SEARCH_FOR_MORE) owner type=186 'StringId' != object type=272 'AccessibleRecentlyInstalledListItem' | pc=127: prop#821(START_PAGE_SEARCH_FOR_MORE) owner type=186 'StringId' != object type=272 'AccessibleRecentlyInstalledListItem'"
+}

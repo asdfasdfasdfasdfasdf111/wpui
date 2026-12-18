@@ -1,0 +1,190 @@
+{
+ "name": "TILEPINNEDNOTIFICATION.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 84,
+ "relpath": "sysui/blobs/ShellChrome/uib_84.bin",
+ "objectStart": 406,
+ "objectEnd": 650,
+ "insns": 73,
+ "steps": 73,
+ "constructs": [
+  {
+   "pc": 203,
+   "type": 233,
+   "name": "LabelBase",
+   "dep": "Label"
+  }
+ ],
+ "props": [
+  {
+   "pc": 13,
+   "prop": 229,
+   "name": "MetroBadgeSmallStyle",
+   "how": "set",
+   "value": "unk:call#48"
+  },
+  {
+   "pc": 25,
+   "prop": 227,
+   "name": "MaximumSize",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 37,
+   "prop": 226,
+   "name": "HasContent",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 49,
+   "prop": 139,
+   "name": "MaximumLines",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 61,
+   "prop": 140,
+   "name": "ChildAlignment",
+   "how": "set",
+   "value": "const#34"
+  },
+  {
+   "pc": 73,
+   "prop": 141,
+   "name": "Runs",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 92,
+   "prop": 146,
+   "name": "X",
+   "how": "set",
+   "value": "unk:prop#237(<-unk:prop#236(<-unk:sym#4))"
+  },
+  {
+   "pc": 105,
+   "prop": 142,
+   "name": "Data",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 125,
+   "prop": 142,
+   "name": "Data",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 209,
+   "prop": 277,
+   "name": "NormalTitleStyle",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 215,
+   "prop": 276,
+   "name": "SmallTitleStyle",
+   "how": "set",
+   "value": "const#1024"
+  },
+  {
+   "pc": 221,
+   "prop": 278,
+   "name": "LargeContentTextContentChangeShow",
+   "how": "set",
+   "value": "const#105"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 3,
+   "op": 26,
+   "method": 48,
+   "name": "Name",
+   "argc": 1
+  },
+  {
+   "pc": 111,
+   "op": 24,
+   "method": 84,
+   "name": "Color",
+   "argc": 0
+  },
+  {
+   "pc": 233,
+   "op": 26,
+   "method": 172,
+   "name": "Content",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 16,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 28,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 40,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 52,
+   "index": 34,
+   "name_candidate": "PopupManager"
+  },
+  {
+   "pc": 64,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 96,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 116,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 206,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 212,
+   "index": 1024,
+   "name_candidate": "GetParentFolderId"
+  },
+  {
+   "pc": 218,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  }
+ ],
+ "counts": {
+  "constructs": 1,
+  "props": 12,
+  "methods": 3,
+  "consts": 10,
+  "listens": 5,
+  "writes": 2,
+  "ops": 0,
+  "forks": 0
+ },
+ "note": "uix_vm.py trace; facts: constructed=1 props=12 calls=3 listens=5 writes=2 ops=0; warnings=3 :: pc=209: prop#277(NormalTitleStyle) owner type=237 'StaticResources' != object type=233 'LabelBase' | pc=215: prop#276(SmallTitleStyle) owner type=237 'StaticResources' != object type=233 'LabelBase' | pc=221: prop#278(LargeContentTextContentChangeShow) owner type=237 'StaticResources' != object type=233 'LabelBase'"
+}

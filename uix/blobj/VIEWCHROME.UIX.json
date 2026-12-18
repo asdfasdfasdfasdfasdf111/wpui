@@ -1,0 +1,162 @@
+{
+ "name": "VIEWCHROME.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 89,
+ "relpath": "sysui/blobs/ShellChrome/uib_89.bin",
+ "objectStart": 370,
+ "objectEnd": 499,
+ "insns": 42,
+ "steps": 42,
+ "constructs": [
+  {
+   "pc": 74,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": ""
+  },
+  {
+   "pc": 77,
+   "type": 212,
+   "name": "StaticResources",
+   "dep": "TileTemplateFlipModern"
+  },
+  {
+   "pc": 104,
+   "type": 212,
+   "name": "StaticResources",
+   "dep": "TileTemplateFlipModern"
+  }
+ ],
+ "props": [
+  {
+   "pc": 83,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1884"
+  },
+  {
+   "pc": 92,
+   "prop": 179,
+   "name": "MaximumLines",
+   "how": "set",
+   "value": "const#1885"
+  },
+  {
+   "pc": 98,
+   "prop": 164,
+   "name": "Style",
+   "how": "set",
+   "value": "const#6"
+  },
+  {
+   "pc": 101,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@52:type#212[sym#3]"
+  },
+  {
+   "pc": 110,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1886"
+  },
+  {
+   "pc": 119,
+   "prop": 179,
+   "name": "MaximumLines",
+   "how": "set",
+   "value": "const#1887"
+  },
+  {
+   "pc": 122,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@53:type#212[sym#4]"
+  },
+  {
+   "pc": 125,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@51:type#167"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 30,
+   "op": 24,
+   "method": 65,
+   "name": "Expression",
+   "argc": 3
+  },
+  {
+   "pc": 69,
+   "op": 24,
+   "method": 240,
+   "name": "TileTemplateMetroCountLargeContentSpacing",
+   "argc": 7
+  }
+ ],
+ "consts": [
+  {
+   "pc": 21,
+   "index": 886,
+   "name_candidate": "resetPositions"
+  },
+  {
+   "pc": 51,
+   "index": 665,
+   "name_candidate": "GetDropTargetScale"
+  },
+  {
+   "pc": 57,
+   "index": 1883,
+   "name_candidate": "direction"
+  },
+  {
+   "pc": 63,
+   "index": 666,
+   "name_candidate": "GetDropSourceCenterPointPercent"
+  },
+  {
+   "pc": 80,
+   "index": 1884,
+   "name_candidate": "targetPosition"
+  },
+  {
+   "pc": 89,
+   "index": 1885,
+   "name_candidate": "xScale"
+  },
+  {
+   "pc": 95,
+   "index": 6,
+   "name_candidate": "ApplicationsListFooter"
+  },
+  {
+   "pc": 107,
+   "index": 1886,
+   "name_candidate": "yScale"
+  },
+  {
+   "pc": 116,
+   "index": 1887,
+   "name_candidate": "sourceRect"
+  }
+ ],
+ "counts": {
+  "constructs": 3,
+  "props": 8,
+  "methods": 2,
+  "consts": 9,
+  "listens": 0,
+  "writes": 0,
+  "ops": 1,
+  "forks": 0
+ },
+ "note": "uix_vm.py trace; facts: constructed=3 props=8 calls=2 listens=0 writes=0 ops=1; warnings=5 :: pc=83: prop#158(Alignment) owner type=48 'StateNames' != object type=212 'StaticResources' | pc=92: prop#179(MaximumLines) owner type=208 'ReaderboardText' != object type=212 'StaticResources' | pc=98: prop#164(Style) owner type=191 'Invoke_Invoke' != object type=212 'StaticResources' | pc=110: prop#158(Alignment) owner type=48 'StateNames' != object type=212 'StaticResources' | pc=119: prop#179(MaximumLines) owner type=208 'ReaderboardText' != object type=212 'StaticResources'"
+}

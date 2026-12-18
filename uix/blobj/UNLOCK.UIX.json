@@ -1,0 +1,453 @@
+{
+ "name": "UNLOCK.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 87,
+ "relpath": "sysui/blobs/ShellChrome/uib_87.bin",
+ "objectStart": 1202,
+ "objectEnd": 2149,
+ "insns": 275,
+ "steps": 253,
+ "constructs": [
+  {
+   "pc": 704,
+   "type": 6,
+   "name": "ApplicationsListStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 717,
+   "type": 6,
+   "name": "ApplicationsListStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 756,
+   "type": 96,
+   "name": "MetroIconCountIndicator",
+   "dep": "MetroIconCountIndicator"
+  },
+  {
+   "pc": 769,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 821,
+   "type": 6,
+   "name": "ApplicationsListStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 828,
+   "type": 373,
+   "name": "DownloadState",
+   "dep": "dll://StartMenu"
+  },
+  {
+   "pc": 883,
+   "type": 505,
+   "name": "type#505",
+   "dep": ""
+  },
+  {
+   "pc": 895,
+   "type": 6,
+   "name": "ApplicationsListStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 901,
+   "type": 234,
+   "name": "Title",
+   "dep": ""
+  },
+  {
+   "pc": 907,
+   "type": 242,
+   "name": "StyledImageButton",
+   "dep": "GridDrag"
+  },
+  {
+   "pc": 925,
+   "type": 165,
+   "name": "Animations",
+   "dep": "Animations"
+  }
+ ],
+ "props": [
+  {
+   "pc": 6,
+   "prop": 311,
+   "name": "ImageStyle",
+   "how": "set",
+   "value": "unk:sym#16"
+  },
+  {
+   "pc": 167,
+   "prop": 1788,
+   "name": "prop#1788",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 214,
+   "prop": 318,
+   "name": "Width",
+   "how": "set",
+   "value": "unk:LogicalAnd(unk:LogicalNot(unk:sym#4))"
+  },
+  {
+   "pc": 269,
+   "prop": 1802,
+   "name": "prop#1802",
+   "how": "set",
+   "value": "unk:sym#10"
+  },
+  {
+   "pc": 557,
+   "prop": 1788,
+   "name": "prop#1788",
+   "how": "set",
+   "value": "unk:sym#3"
+  },
+  {
+   "pc": 834,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1066"
+  },
+  {
+   "pc": 843,
+   "prop": 1145,
+   "name": "InputSettings",
+   "how": "set",
+   "value": "unk:sym#14"
+  },
+  {
+   "pc": 849,
+   "prop": 1110,
+   "name": "ScrollerPositionKey",
+   "how": "set",
+   "value": "unk:staticprop#1875"
+  },
+  {
+   "pc": 855,
+   "prop": 572,
+   "name": "ModeChangeShow",
+   "how": "set",
+   "value": "null"
+  },
+  {
+   "pc": 861,
+   "prop": 571,
+   "name": "LargeNotPlayingProviderIconIdle",
+   "how": "set",
+   "value": "type#287"
+  },
+  {
+   "pc": 867,
+   "prop": 1792,
+   "name": "prop#1792",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 873,
+   "prop": 1790,
+   "name": "prop#1790",
+   "how": "set",
+   "value": "obj@237:type#96"
+  },
+  {
+   "pc": 879,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@240:type#373[sym#19]"
+  },
+  {
+   "pc": 889,
+   "prop": 2045,
+   "name": "prop#2045",
+   "how": "set",
+   "value": "const#1161"
+  },
+  {
+   "pc": 913,
+   "prop": 39,
+   "name": "Options",
+   "how": "set",
+   "value": "const#329"
+  },
+  {
+   "pc": 919,
+   "prop": 280,
+   "name": "IconChangeShow",
+   "how": "set",
+   "value": "const#330"
+  },
+  {
+   "pc": 922,
+   "prop": 38,
+   "name": "Type",
+   "how": "add",
+   "value": "obj@244:type#242"
+  },
+  {
+   "pc": 931,
+   "prop": 39,
+   "name": "Options",
+   "how": "set",
+   "value": "const#1034"
+  },
+  {
+   "pc": 937,
+   "prop": 280,
+   "name": "IconChangeShow",
+   "how": "set",
+   "value": "const#330"
+  },
+  {
+   "pc": 940,
+   "prop": 38,
+   "name": "Type",
+   "how": "add",
+   "value": "obj@245:type#165"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 51,
+   "op": 24,
+   "method": 897,
+   "name": "START_PAGE_APPLIST_NOT_AVAILABLE",
+   "argc": 2
+  },
+  {
+   "pc": 57,
+   "op": 24,
+   "method": 898,
+   "name": "START_PAGE_APPLIST_BACKING_UP",
+   "argc": 0
+  },
+  {
+   "pc": 128,
+   "op": 24,
+   "method": 897,
+   "name": "START_PAGE_APPLIST_NOT_AVAILABLE",
+   "argc": 2
+  },
+  {
+   "pc": 258,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 287,
+   "op": 24,
+   "method": 897,
+   "name": "START_PAGE_APPLIST_NOT_AVAILABLE",
+   "argc": 2
+  },
+  {
+   "pc": 483,
+   "op": 24,
+   "method": 897,
+   "name": "START_PAGE_APPLIST_NOT_AVAILABLE",
+   "argc": 2
+  },
+  {
+   "pc": 495,
+   "op": 24,
+   "method": 897,
+   "name": "START_PAGE_APPLIST_NOT_AVAILABLE",
+   "argc": 2
+  },
+  {
+   "pc": 503,
+   "op": 24,
+   "method": 468,
+   "name": "MotionHandle",
+   "argc": 0
+  },
+  {
+   "pc": 575,
+   "op": 24,
+   "method": 467,
+   "name": "SmallTileMove",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 28,
+   "index": 0,
+   "name_candidate": "ApplicationsListHelper"
+  },
+  {
+   "pc": 45,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 48,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 68,
+   "index": 34,
+   "name_candidate": "PopupManager"
+  },
+  {
+   "pc": 85,
+   "index": 1090,
+   "name_candidate": "ProgressBarStyle"
+  },
+  {
+   "pc": 122,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 125,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 132,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 138,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 151,
+   "index": 1090,
+   "name_candidate": "ProgressBarStyle"
+  },
+  {
+   "pc": 170,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 176,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 182,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 224,
+   "index": 1090,
+   "name_candidate": "ProgressBarStyle"
+  },
+  {
+   "pc": 281,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 284,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 480,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 492,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 598,
+   "index": 34,
+   "name_candidate": "PopupManager"
+  },
+  {
+   "pc": 730,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 743,
+   "index": 1868,
+   "name_candidate": "biggerHeight"
+  },
+  {
+   "pc": 782,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 795,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 808,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 831,
+   "index": 1066,
+   "name_candidate": "StaticBackgroundGraphic"
+  },
+  {
+   "pc": 864,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 886,
+   "index": 1161,
+   "name_candidate": "GridFolderExpandedGroupEditBoxMargins"
+  },
+  {
+   "pc": 910,
+   "index": 329,
+   "name_candidate": "GetTemplateUIType"
+  },
+  {
+   "pc": 916,
+   "index": 330,
+   "name_candidate": "ScrollRootRelativeTo"
+  },
+  {
+   "pc": 928,
+   "index": 1034,
+   "name_candidate": "GetAllAppItemsData"
+  },
+  {
+   "pc": 934,
+   "index": 330,
+   "name_candidate": "ScrollRootRelativeTo"
+  }
+ ],
+ "counts": {
+  "constructs": 11,
+  "props": 20,
+  "methods": 9,
+  "consts": 31,
+  "listens": 9,
+  "writes": 25,
+  "ops": 16,
+  "forks": 14
+ },
+ "note": "uix_vm.py trace; facts: constructed=11 props=20 calls=9 listens=9 writes=25 ops=16; warnings=9 :: pc=834: prop#158(Alignment) owner type=48 'StateNames' != object type=373 'DownloadState' | pc=843: prop#1145(InputSettings) owner type=425 'EditBox' != object type=373 'DownloadState' | pc=849: prop#1110(ScrollerPositionKey) owner type=384 'Grid' != object type=373 'DownloadState' | pc=855: prop#572(ModeChangeShow) owner type=303 'StaticResources' != object type=373 'DownloadState' | pc=861: prop#571(LargeNotPlayingProviderIconIdle) owner type=303 'StaticResources' != object type=373 'DownloadState'"
+}

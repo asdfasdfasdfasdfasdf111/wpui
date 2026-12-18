@@ -1,0 +1,141 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 11,
+ "name": "MAIN.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 37,
+ "relpath": "sysui/blobs/ShellChrome/uib_37.bin",
+ "objectStart": 434,
+ "objectEnd": 593,
+ "insns": 50,
+ "steps": 50,
+ "constructs": [
+  {
+   "pc": 91,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  },
+  {
+   "pc": 111,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": ""
+  },
+  {
+   "pc": 114,
+   "type": 908,
+   "name": "",
+   "dep": ""
+  }
+ ],
+ "props": [
+  {
+   "pc": 33,
+   "prop": 2871,
+   "name": "",
+   "how": "set",
+   "value": "unk:sym#1"
+  },
+  {
+   "pc": 61,
+   "prop": 2872,
+   "name": "",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 120,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1720"
+  },
+  {
+   "pc": 129,
+   "prop": 2869,
+   "name": "",
+   "how": "set",
+   "value": "unk:sym#2"
+  },
+  {
+   "pc": 135,
+   "prop": 2870,
+   "name": "",
+   "how": "set",
+   "value": "unk:sym#3"
+  },
+  {
+   "pc": 141,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@57:type#908[sym#5]"
+  },
+  {
+   "pc": 144,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@56:type#167"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 3,
+   "op": 24,
+   "method": 858,
+   "name": "ApplicationClickedNavigateAway",
+   "argc": 0
+  },
+  {
+   "pc": 22,
+   "op": 24,
+   "method": 859,
+   "name": "FeatheredApplicationNavigateAway",
+   "argc": 0
+  },
+  {
+   "pc": 51,
+   "op": 24,
+   "method": 860,
+   "name": "AllAppsTitleStyle",
+   "argc": 0
+  },
+  {
+   "pc": 148,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 55,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 104,
+   "index": 1539,
+   "name_candidate": "GetDayName"
+  },
+  {
+   "pc": 117,
+   "index": 1720,
+   "name_candidate": "GetImage08"
+  }
+ ],
+ "counts": {
+  "constructs": 3,
+  "props": 7,
+  "methods": 4,
+  "consts": 3,
+  "listens": 2,
+  "writes": 3,
+  "ops": 0,
+  "forks": 2
+ },
+ "note": "uix_vm.py trace; facts: constructed=3 props=7 calls=4 listens=2 writes=3 ops=0; warnings=1 :: pc=120: prop#158(Alignment) owner type=48 'StateNames' != object type=908 '?'"
+}

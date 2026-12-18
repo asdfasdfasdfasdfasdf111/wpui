@@ -1,0 +1,153 @@
+{
+ "name": "SYSTEMVIEWCHROMEACTIONSOVERLAY.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 91,
+ "relpath": "sysui/blobs/ShellChrome/uib_91.bin",
+ "objectStart": 814,
+ "objectEnd": 1110,
+ "insns": 82,
+ "steps": 82,
+ "constructs": [
+  {
+   "pc": 17,
+   "type": 212,
+   "name": "StaticResources",
+   "dep": "TileTemplateFlipModern"
+  },
+  {
+   "pc": 209,
+   "type": 818,
+   "name": "type#818",
+   "dep": ""
+  },
+  {
+   "pc": 286,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  }
+ ],
+ "props": [
+  {
+   "pc": 23,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1204"
+  },
+  {
+   "pc": 35,
+   "prop": 179,
+   "name": "MaximumLines",
+   "how": "set",
+   "value": "unk:prop#266(<-unk:sym#0)"
+  },
+  {
+   "pc": 38,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@61:type#212[sym#3]"
+  },
+  {
+   "pc": 114,
+   "prop": 194,
+   "name": "WrappedContent",
+   "how": "set",
+   "value": "unk:LogicalAnd(unk:LogicalNot(unk:prop#142(<-unk:prop#2119(<-null))))"
+  },
+  {
+   "pc": 215,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1202"
+  },
+  {
+   "pc": 224,
+   "prop": 2115,
+   "name": "prop#2115",
+   "how": "set",
+   "value": "unk:sym#4"
+  },
+  {
+   "pc": 230,
+   "prop": 2116,
+   "name": "prop#2116",
+   "how": "set",
+   "value": "unk:sym#3"
+  },
+  {
+   "pc": 242,
+   "prop": 2117,
+   "name": "prop#2117",
+   "how": "set",
+   "value": "unk:prop#1022(<-unk:prop#2118(<-unk:sym#0))"
+  },
+  {
+   "pc": 248,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@62:type#818[sym#5]"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 12,
+   "op": 24,
+   "method": 65,
+   "name": "Expression",
+   "argc": 3
+  },
+  {
+   "pc": 42,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  },
+  {
+   "pc": 71,
+   "op": 24,
+   "method": 564,
+   "name": "TileTemplateMusicVideoTextStyleCharacterSpacing",
+   "argc": 0
+  },
+  {
+   "pc": 252,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 6,
+   "index": 449,
+   "name_candidate": "TileGridCellPositioner"
+  },
+  {
+   "pc": 20,
+   "index": 1204,
+   "name_candidate": "FeatherOriginHeight"
+  },
+  {
+   "pc": 212,
+   "index": 1202,
+   "name_candidate": "ApplicationFeatherDelay_Y"
+  }
+ ],
+ "counts": {
+  "constructs": 3,
+  "props": 9,
+  "methods": 4,
+  "consts": 3,
+  "listens": 6,
+  "writes": 6,
+  "ops": 3,
+  "forks": 2
+ },
+ "note": "uix_vm.py trace; facts: constructed=3 props=9 calls=4 listens=6 writes=6 ops=3; warnings=3 :: pc=23: prop#158(Alignment) owner type=48 'StateNames' != object type=212 'StaticResources' | pc=35: prop#179(MaximumLines) owner type=208 'ReaderboardText' != object type=212 'StaticResources' | pc=215: prop#158(Alignment) owner type=48 'StateNames' != object type=818 '?'"
+}

@@ -1,0 +1,166 @@
+{
+ "name": "MASKEDAREA.UIX",
+ "dll": "PhoneShellUI.dll",
+ "index": 12,
+ "relpath": "sysui/blobs/PhoneShellUI/uib_12.bin",
+ "objectStart": 394,
+ "objectEnd": 588,
+ "insns": 59,
+ "steps": 58,
+ "constructs": [
+  {
+   "pc": 102,
+   "type": 69,
+   "name": "GridModelBase",
+   "dep": "GridModel"
+  },
+  {
+   "pc": 135,
+   "type": 124,
+   "name": "ApplicationsListHelper",
+   "dep": "ApplicationsPage"
+  },
+  {
+   "pc": 172,
+   "type": 129,
+   "name": "StartPageModel",
+   "dep": "Data"
+  }
+ ],
+ "props": [
+  {
+   "pc": 6,
+   "prop": 778,
+   "name": "Grouping",
+   "how": "set",
+   "value": "unk:sym#1"
+  },
+  {
+   "pc": 32,
+   "prop": 134,
+   "name": "Content",
+   "how": "set",
+   "value": "const#69"
+  },
+  {
+   "pc": 53,
+   "prop": 142,
+   "name": "Data",
+   "how": "set",
+   "value": "unk:prop#779(<-unk:staticprop#44)"
+  },
+  {
+   "pc": 141,
+   "prop": 122,
+   "name": "Children",
+   "how": "set",
+   "value": "const#186"
+  },
+  {
+   "pc": 153,
+   "prop": 142,
+   "name": "Data",
+   "how": "set",
+   "value": "unk:prop#47(<-unk:staticprop#44)"
+  },
+  {
+   "pc": 159,
+   "prop": 217,
+   "name": "StripAlignment",
+   "how": "add",
+   "value": "unk:staticprop#776"
+  },
+  {
+   "pc": 165,
+   "prop": 217,
+   "name": "StripAlignment",
+   "how": "add",
+   "value": "unk:staticprop#777"
+  },
+  {
+   "pc": 168,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@102:type#124[sym#4]"
+  },
+  {
+   "pc": 178,
+   "prop": 181,
+   "name": "Padding",
+   "how": "set",
+   "value": "const#194"
+  },
+  {
+   "pc": 184,
+   "prop": 182,
+   "name": "TileTemplateHighContrastTextPadding",
+   "how": "set",
+   "value": "const#195"
+  },
+  {
+   "pc": 187,
+   "prop": 180,
+   "name": "StyleChanged",
+   "how": "add",
+   "value": "obj@103:type#129"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 39,
+   "op": 24,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 18,
+   "index": 69,
+   "name_candidate": "ChevronClicked"
+  },
+  {
+   "pc": 26,
+   "index": 66,
+   "name_candidate": "ListModel"
+  },
+  {
+   "pc": 115,
+   "index": 156,
+   "name_candidate": "enterpriseManaged"
+  },
+  {
+   "pc": 128,
+   "index": 51,
+   "name_candidate": "entryPoint"
+  },
+  {
+   "pc": 138,
+   "index": 186,
+   "name_candidate": "GetDownloadState"
+  },
+  {
+   "pc": 175,
+   "index": 194,
+   "name_candidate": "NeedsMask"
+  },
+  {
+   "pc": 181,
+   "index": 195,
+   "name_candidate": "Status"
+  }
+ ],
+ "counts": {
+  "constructs": 3,
+  "props": 11,
+  "methods": 1,
+  "consts": 7,
+  "listens": 3,
+  "writes": 3,
+  "ops": 0,
+  "forks": 3
+ },
+ "note": "uix_vm.py trace; facts: constructed=3 props=11 calls=1 listens=3 writes=3 ops=0; warnings=4 :: pc=141: prop#122(Children) owner type=189 'downloadState' != object type=124 'ApplicationsListHelper' | pc=153: prop#142(Data) owner type=195 'ClearRecentlyAddedListHandle' != object type=124 'ApplicationsListHelper' | pc=178: prop#181(Padding) owner type=48 'StateNames' != object type=129 'StartPageModel' | pc=184: prop#182(TileTemplateHighContrastTextPadding) owner type=158 'Styles' != object type=129 'StartPageModel'"
+}

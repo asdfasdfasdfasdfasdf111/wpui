@@ -1,0 +1,172 @@
+{
+ "name": "SCREENPROXIMITY.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 60,
+ "relpath": "sysui/blobs/ShellChrome/uib_60.bin",
+ "objectStart": 470,
+ "objectEnd": 755,
+ "insns": 92,
+ "steps": 90,
+ "constructs": [
+  {
+   "pc": 253,
+   "type": 820,
+   "name": "type#820",
+   "dep": ""
+  },
+  {
+   "pc": 259,
+   "type": 233,
+   "name": "LabelBase",
+   "dep": "Label"
+  }
+ ],
+ "props": [
+  {
+   "pc": 265,
+   "prop": 276,
+   "name": "SmallTitleStyle",
+   "how": "set",
+   "value": "unk:staticprop#2120"
+  },
+  {
+   "pc": 271,
+   "prop": 277,
+   "name": "NormalTitleStyle",
+   "how": "set",
+   "value": "const#105"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 7,
+   "op": 24,
+   "method": 570,
+   "name": "LargeNotPlayingIconIdle",
+   "argc": 0
+  },
+  {
+   "pc": 24,
+   "op": 24,
+   "method": 567,
+   "name": "ProviderIdle",
+   "argc": 0
+  },
+  {
+   "pc": 45,
+   "op": 24,
+   "method": 569,
+   "name": "NotPlayingProviderIconIdle",
+   "argc": 0
+  },
+  {
+   "pc": 53,
+   "op": 24,
+   "method": 570,
+   "name": "LargeNotPlayingIconIdle",
+   "argc": 0
+  },
+  {
+   "pc": 118,
+   "op": 24,
+   "method": 565,
+   "name": "TileTemplateMusicVideoLargeFontSize",
+   "argc": 0
+  },
+  {
+   "pc": 125,
+   "op": 24,
+   "method": 566,
+   "name": "IconIdle",
+   "argc": 1
+  },
+  {
+   "pc": 131,
+   "op": 24,
+   "method": 567,
+   "name": "ProviderIdle",
+   "argc": 0
+  },
+  {
+   "pc": 159,
+   "op": 24,
+   "method": 565,
+   "name": "TileTemplateMusicVideoLargeFontSize",
+   "argc": 0
+  },
+  {
+   "pc": 171,
+   "op": 24,
+   "method": 84,
+   "name": "Color",
+   "argc": 0
+  },
+  {
+   "pc": 178,
+   "op": 24,
+   "method": 568,
+   "name": "NotPlayingIconIdle",
+   "argc": 0
+  },
+  {
+   "pc": 196,
+   "op": 24,
+   "method": 83,
+   "name": "BackgroundSecondaryAccentColor",
+   "argc": 0
+  },
+  {
+   "pc": 207,
+   "op": 24,
+   "method": 570,
+   "name": "LargeNotPlayingIconIdle",
+   "argc": 0
+  },
+  {
+   "pc": 215,
+   "op": 24,
+   "method": 571,
+   "name": "LargeNotPlayingProviderIconIdle",
+   "argc": 0
+  },
+  {
+   "pc": 235,
+   "op": 24,
+   "method": 96,
+   "name": "Name",
+   "argc": 0
+  },
+  {
+   "pc": 241,
+   "op": 24,
+   "method": 567,
+   "name": "ProviderIdle",
+   "argc": 0
+  },
+  {
+   "pc": 246,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 268,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  }
+ ],
+ "counts": {
+  "constructs": 2,
+  "props": 2,
+  "methods": 16,
+  "consts": 1,
+  "listens": 4,
+  "writes": 7,
+  "ops": 3,
+  "forks": 0
+ },
+ "note": "uix_vm.py trace; facts: constructed=2 props=2 calls=16 listens=4 writes=7 ops=3; warnings=2 :: pc=265: prop#276(SmallTitleStyle) owner type=237 'StaticResources' != object type=233 'LabelBase' | pc=271: prop#277(NormalTitleStyle) owner type=237 'StaticResources' != object type=233 'LabelBase'"
+}

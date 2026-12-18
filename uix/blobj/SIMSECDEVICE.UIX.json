@@ -1,0 +1,104 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 4,
+ "name": "SIMSECDEVICE.UIX",
+ "dll": "PhoneShellUI.dll",
+ "index": 20,
+ "relpath": "sysui/blobs/PhoneShellUI/uib_20.bin",
+ "objectStart": 350,
+ "objectEnd": 467,
+ "insns": 36,
+ "steps": 36,
+ "constructs": [
+  {
+   "pc": 69,
+   "type": 141,
+   "name": "AccessibleApplicationItem",
+   "dep": "ApplicationsPage"
+  },
+  {
+   "pc": 85,
+   "type": 280,
+   "name": "Templates",
+   "dep": "Data"
+  },
+  {
+   "pc": 88,
+   "type": 295,
+   "name": "DateTimeFormat",
+   "dep": "dll://UIXMobile"
+  }
+ ],
+ "props": [
+  {
+   "pc": 75,
+   "prop": 122,
+   "name": "Children",
+   "how": "set",
+   "value": "const#592"
+  },
+  {
+   "pc": 81,
+   "prop": 121,
+   "name": "Content",
+   "how": "set",
+   "value": "obj@1:type#141[sym#4]"
+  },
+  {
+   "pc": 91,
+   "prop": 937,
+   "name": "AllowedDropActions",
+   "how": "set",
+   "value": "obj@3:type#295"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 39,
+   "op": 24,
+   "method": 103,
+   "name": "StartBackgroundMode",
+   "argc": 3
+  },
+  {
+   "pc": 97,
+   "op": 26,
+   "method": 132,
+   "name": "Fragment",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 33,
+   "index": 584,
+   "name_candidate": "hostType"
+  },
+  {
+   "pc": 43,
+   "index": 51,
+   "name_candidate": "entryPoint"
+  },
+  {
+   "pc": 72,
+   "index": 592,
+   "name_candidate": "private_LoadContent"
+  },
+  {
+   "pc": 107,
+   "index": 156,
+   "name_candidate": "enterpriseManaged"
+  }
+ ],
+ "counts": {
+  "constructs": 3,
+  "props": 3,
+  "methods": 2,
+  "consts": 4,
+  "listens": 2,
+  "writes": 4,
+  "ops": 2,
+  "forks": 0
+ },
+ "note": "uix_vm.py trace; facts: constructed=3 props=3 calls=2 listens=2 writes=4 ops=2; warnings=2 :: pc=75: prop#122(Children) owner type=189 'downloadState' != object type=141 'AccessibleApplicationItem' | pc=91: prop#937(AllowedDropActions) owner type=398 'ChevronClicked' != object type=280 'Templates'"
+}

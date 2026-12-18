@@ -1,0 +1,747 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 20,
+ "name": "TASKBAR.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 82,
+ "relpath": "sysui/blobs/ShellChrome/uib_82.bin",
+ "objectStart": 1670,
+ "objectEnd": 3122,
+ "insns": 416,
+ "steps": 367,
+ "constructs": [
+  {
+   "pc": 0,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 12,
+   "type": 258,
+   "name": "BorderlessButtonStyle",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 62,
+   "type": 968,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 210,
+   "type": 55,
+   "name": "TileSize",
+   "dep": "res://ShellControls!TokenTemplate.uix"
+  },
+  {
+   "pc": 1028,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "res://StartMenu!Styles.uix"
+  },
+  {
+   "pc": 1035,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1056,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1068,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1086,
+   "type": 167,
+   "name": "SingleClicker",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1104,
+   "type": 215,
+   "name": "ScrollQuickLaunchToTop",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1125,
+   "type": 215,
+   "name": "ScrollQuickLaunchToTop",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1147,
+   "type": 873,
+   "name": null,
+   "dep": null
+  },
+  {
+   "pc": 1156,
+   "type": 21,
+   "name": "GetBackgroundColor",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1162,
+   "type": 21,
+   "name": "GetBackgroundColor",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1168,
+   "type": 21,
+   "name": "GetBackgroundColor",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1174,
+   "type": 21,
+   "name": "GetBackgroundColor",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1180,
+   "type": 11,
+   "name": "LargeHeaderStyle",
+   "dep": "res://StartMenu!Styles.uix"
+  },
+  {
+   "pc": 1186,
+   "type": 12,
+   "name": "AllAppsTitleStyle",
+   "dep": "res://StartMenu!Styles.uix"
+  },
+  {
+   "pc": 1244,
+   "type": 165,
+   "name": "Animations",
+   "dep": "res://UIXMobile!Animations.uix"
+  },
+  {
+   "pc": 1385,
+   "type": 29,
+   "name": "private_Clicking",
+   "dep": "UIXGlobal"
+  },
+  {
+   "pc": 1398,
+   "type": 29,
+   "name": "private_Clicking",
+   "dep": "UIXGlobal"
+  }
+ ],
+ "props": [
+  {
+   "pc": 6,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1863"
+  },
+  {
+   "pc": 18,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#951"
+  },
+  {
+   "pc": 30,
+   "prop": 400,
+   "name": "ContentType",
+   "how": "set",
+   "value": "unk:prop#3081(<-unk:sym#2)"
+  },
+  {
+   "pc": 36,
+   "prop": 172,
+   "name": "Content",
+   "how": "set",
+   "value": "const#349"
+  },
+  {
+   "pc": 42,
+   "prop": 396,
+   "name": "RequiredModifiers",
+   "how": "set",
+   "value": "const#386"
+  },
+  {
+   "pc": 45,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@141:type#258[sym#3]"
+  },
+  {
+   "pc": 48,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@140:type#167[sym#4]"
+  },
+  {
+   "pc": 71,
+   "prop": 3082,
+   "name": null,
+   "how": "set",
+   "value": "unk:sym#5"
+  },
+  {
+   "pc": 77,
+   "prop": 3083,
+   "name": null,
+   "how": "set",
+   "value": "unk:sym#0"
+  },
+  {
+   "pc": 83,
+   "prop": 3084,
+   "name": null,
+   "how": "set",
+   "value": "unk:sym#1"
+  },
+  {
+   "pc": 96,
+   "prop": 181,
+   "name": "Padding",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 206,
+   "prop": 190,
+   "name": "Template_Flip_FlipDuration",
+   "how": "set",
+   "value": "unk:prop#2573(<-unk:sym#4)"
+  },
+  {
+   "pc": 216,
+   "prop": 85,
+   "name": "RunBackground",
+   "how": "set",
+   "value": "unk:staticprop#88"
+  },
+  {
+   "pc": 225,
+   "prop": 87,
+   "name": "BackgroundStyles",
+   "how": "set",
+   "value": "unk:prop#46(<-unk:staticprop#45)"
+  },
+  {
+   "pc": 231,
+   "prop": 190,
+   "name": "Template_Flip_FlipDuration",
+   "how": "set",
+   "value": "obj@144:type#55"
+  },
+  {
+   "pc": 518,
+   "prop": 194,
+   "name": "WrappedContent",
+   "how": "set",
+   "value": "unk:RelationalEquals(unk:call#36)"
+  },
+  {
+   "pc": 528,
+   "prop": 194,
+   "name": "WrappedContent",
+   "how": "set",
+   "value": "unk:call#14"
+  },
+  {
+   "pc": 830,
+   "prop": 188,
+   "name": "NotificationCountIndicatorValue",
+   "how": "set",
+   "value": "unk:call#13"
+  },
+  {
+   "pc": 842,
+   "prop": 188,
+   "name": "NotificationCountIndicatorValue",
+   "how": "set",
+   "value": "unk:prop#46(<-unk:staticprop#45)"
+  },
+  {
+   "pc": 851,
+   "prop": 188,
+   "name": "NotificationCountIndicatorValue",
+   "how": "set",
+   "value": "unk:call#13"
+  },
+  {
+   "pc": 871,
+   "prop": 188,
+   "name": "NotificationCountIndicatorValue",
+   "how": "set",
+   "value": "unk:prop#3095(<-unk:staticprop#45)"
+  },
+  {
+   "pc": 936,
+   "prop": 168,
+   "name": "ErrorImage",
+   "how": "set",
+   "value": "obj@145:type#9"
+  },
+  {
+   "pc": 1017,
+   "prop": 173,
+   "name": "BadgeValue",
+   "how": "set",
+   "value": "unk:prop#3096(<-unk:staticprop#3085)"
+  },
+  {
+   "pc": 1041,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#274"
+  },
+  {
+   "pc": 1053,
+   "prop": 168,
+   "name": "ErrorImage",
+   "how": "set",
+   "value": "unk:prop#3091(<-unk:staticprop#3085)"
+  },
+  {
+   "pc": 1062,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1864"
+  },
+  {
+   "pc": 1074,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1865"
+  },
+  {
+   "pc": 1083,
+   "prop": 164,
+   "name": "Style",
+   "how": "set",
+   "value": "const#1082"
+  },
+  {
+   "pc": 1092,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1866"
+  },
+  {
+   "pc": 1098,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@150:type#167[sym#18]"
+  },
+  {
+   "pc": 1101,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@149:type#167[sym#19]"
+  },
+  {
+   "pc": 1110,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1867"
+  },
+  {
+   "pc": 1119,
+   "prop": 164,
+   "name": "Style",
+   "how": "set",
+   "value": "const#4"
+  },
+  {
+   "pc": 1122,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@151:type#215[sym#20]"
+  },
+  {
+   "pc": 1131,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#698"
+  },
+  {
+   "pc": 1137,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@152:type#215[sym#21]"
+  },
+  {
+   "pc": 1140,
+   "prop": 165,
+   "name": "SizingPolicy",
+   "how": "add",
+   "value": "obj@148:type#167[sym#22]"
+  },
+  {
+   "pc": 1143,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@147:type#167[sym#23]"
+  },
+  {
+   "pc": 1250,
+   "prop": 39,
+   "name": "Options",
+   "how": "set",
+   "value": "const#1034"
+  },
+  {
+   "pc": 1256,
+   "prop": 280,
+   "name": "IconChangeShow",
+   "how": "set",
+   "value": "const#693"
+  },
+  {
+   "pc": 1262,
+   "prop": 284,
+   "name": "Right",
+   "how": "set",
+   "value": "const#1736"
+  },
+  {
+   "pc": 1268,
+   "prop": 431,
+   "name": "Loop",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 1271,
+   "prop": 38,
+   "name": "Type",
+   "how": "add",
+   "value": "obj@160:type#165"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 174,
+   "op": 24,
+   "method": 710,
+   "name": "Enabled",
+   "argc": 3
+  },
+  {
+   "pc": 235,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 0
+  },
+  {
+   "pc": 253,
+   "op": 26,
+   "method": 13,
+   "name": "ClientSize",
+   "argc": 2
+  },
+  {
+   "pc": 278,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 0
+  },
+  {
+   "pc": 296,
+   "op": 26,
+   "method": 13,
+   "name": "ClientSize",
+   "argc": 2
+  },
+  {
+   "pc": 321,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 0
+  },
+  {
+   "pc": 371,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 0
+  },
+  {
+   "pc": 394,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 0
+  },
+  {
+   "pc": 412,
+   "op": 26,
+   "method": 13,
+   "name": "ClientSize",
+   "argc": 2
+  },
+  {
+   "pc": 430,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 0
+  },
+  {
+   "pc": 457,
+   "op": 24,
+   "method": 894,
+   "name": "START_PAGE_APPLIST_SDCARD_MISSING",
+   "argc": 0
+  },
+  {
+   "pc": 465,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 476,
+   "op": 24,
+   "method": 895,
+   "name": "START_PAGE_APPLIST_DISABLED",
+   "argc": 1
+  },
+  {
+   "pc": 482,
+   "op": 24,
+   "method": 894,
+   "name": "START_PAGE_APPLIST_SDCARD_MISSING",
+   "argc": 0
+  },
+  {
+   "pc": 504,
+   "op": 24,
+   "method": 36,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 521,
+   "op": 26,
+   "method": 14,
+   "name": "RawPixelsPerViewPixel",
+   "argc": 0
+  },
+  {
+   "pc": 794,
+   "op": 24,
+   "method": 36,
+   "name": "Value",
+   "argc": 2
+  },
+  {
+   "pc": 1228,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  },
+  {
+   "pc": 1299,
+   "op": 24,
+   "method": 232,
+   "name": "MetroBadgeStyle",
+   "argc": 1
+  },
+  {
+   "pc": 1373,
+   "op": 24,
+   "method": 0,
+   "name": "Shared",
+   "argc": 0
+  },
+  {
+   "pc": 1440,
+   "op": 26,
+   "method": 51,
+   "name": "Attribute",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 3,
+   "index": 1863
+  },
+  {
+   "pc": 15,
+   "index": 951
+  },
+  {
+   "pc": 33,
+   "index": 349
+  },
+  {
+   "pc": 39,
+   "index": 386
+  },
+  {
+   "pc": 90,
+   "index": 105
+  },
+  {
+   "pc": 171,
+   "index": 105
+  },
+  {
+   "pc": 185,
+   "index": 1025
+  },
+  {
+   "pc": 244,
+   "index": 145
+  },
+  {
+   "pc": 287,
+   "index": 146
+  },
+  {
+   "pc": 380,
+   "index": 1180
+  },
+  {
+   "pc": 403,
+   "index": 145
+  },
+  {
+   "pc": 501,
+   "index": 0
+  },
+  {
+   "pc": 508,
+   "index": 0
+  },
+  {
+   "pc": 791,
+   "index": 157
+  },
+  {
+   "pc": 798,
+   "index": 157
+  },
+  {
+   "pc": 1038,
+   "index": 274
+  },
+  {
+   "pc": 1059,
+   "index": 1864
+  },
+  {
+   "pc": 1071,
+   "index": 1865
+  },
+  {
+   "pc": 1080,
+   "index": 1082
+  },
+  {
+   "pc": 1089,
+   "index": 1866
+  },
+  {
+   "pc": 1107,
+   "index": 1867
+  },
+  {
+   "pc": 1116,
+   "index": 4
+  },
+  {
+   "pc": 1128,
+   "index": 698
+  },
+  {
+   "pc": 1247,
+   "index": 1034
+  },
+  {
+   "pc": 1253,
+   "index": 693
+  },
+  {
+   "pc": 1259,
+   "index": 1736
+  },
+  {
+   "pc": 1265,
+   "index": 105
+  },
+  {
+   "pc": 1296,
+   "index": 706
+  },
+  {
+   "pc": 1411,
+   "index": 103
+  },
+  {
+   "pc": 1424,
+   "index": 286
+  }
+ ],
+ "counts": {
+  "constructs": 21,
+  "props": 43,
+  "methods": 21,
+  "consts": 30,
+  "listens": 18,
+  "writes": 30,
+  "ops": 5
+ },
+ "note": "uix_vm.py trace; facts: constructed=21 props=43 calls=21 listens=18 writes=30 ops=5",
+ "warnings": [
+  "pc=6: prop#158(Alignment) owner type=48 'StateNames' != object type=167 'SingleClicker'",
+  "pc=18: prop#158(Alignment) owner type=48 'StateNames' != object type=258 'BorderlessButtonStyle'",
+  "pc=30: prop#400(ContentType) owner type=86 'CellDelegates' != object type=258 'BorderlessButtonStyle'",
+  "pc=36: prop#172(Content) owner type=208 'ReaderboardText' != object type=258 'BorderlessButtonStyle'",
+  "pc=42: prop#396(RequiredModifiers) owner type=267 'HighContrastBorder' != object type=258 'BorderlessButtonStyle'",
+  "pc=216: prop#85(RunBackground) owner type=63 'RecentlyAlpha' != object type=55 'TileSize'",
+  "pc=225: prop#87(BackgroundStyles) owner type=153 'Styles' != object type=55 'TileSize'",
+  "pc=1041: prop#158(Alignment) owner type=48 'StateNames' != object type=167 'SingleClicker'",
+  "pc=1053: prop#168(ErrorImage) owner type=51 'GroupHeader' != object type=167 'SingleClicker'",
+  "pc=1062: prop#158(Alignment) owner type=48 'StateNames' != object type=167 'SingleClicker'",
+  "pc=1074: prop#158(Alignment) owner type=48 'StateNames' != object type=167 'SingleClicker'",
+  "pc=1083: prop#164(Style) owner type=191 'Invoke_Invoke' != object type=167 'SingleClicker'",
+  "pc=1092: prop#158(Alignment) owner type=48 'StateNames' != object type=167 'SingleClicker'",
+  "pc=1110: prop#158(Alignment) owner type=48 'StateNames' != object type=215 'ScrollQuickLaunchToTop'",
+  "pc=1119: prop#164(Style) owner type=191 'Invoke_Invoke' != object type=215 'ScrollQuickLaunchToTop'",
+  "pc=1131: prop#158(Alignment) owner type=48 'StateNames' != object type=215 'ScrollQuickLaunchToTop'",
+  "pc=1250: prop#39(Options) owner type=33 'LocalizedControlType' != object type=165 'Animations'",
+  "pc=1256: prop#280(IconChangeShow) owner type=237 'StaticResources' != object type=165 'Animations'",
+  "pc=1262: prop#284(Right) owner type=65 'CellRectangle' != object type=165 'Animations'",
+  "pc=1268: prop#431(Loop) owner type=31 'ApplicationsListGroupHeader' != object type=165 'Animations'"
+ ],
+ "warnCount": 20
+}

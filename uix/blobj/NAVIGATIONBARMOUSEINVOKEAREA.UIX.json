@@ -1,0 +1,153 @@
+{
+ "name": "NAVIGATIONBARMOUSEINVOKEAREA.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 45,
+ "relpath": "sysui/blobs/ShellChrome/uib_45.bin",
+ "objectStart": 418,
+ "objectEnd": 735,
+ "insns": 89,
+ "steps": 89,
+ "constructs": [
+  {
+   "pc": 227,
+   "type": 815,
+   "name": "type#815",
+   "dep": ""
+  },
+  {
+   "pc": 307,
+   "type": 19,
+   "name": "SearchBarTransparentStyle",
+   "dep": "Styles"
+  }
+ ],
+ "props": [
+  {
+   "pc": 28,
+   "prop": 194,
+   "name": "WrappedContent",
+   "how": "set",
+   "value": "unk:LogicalAnd(unk:LogicalNot(unk:prop#477(<-unk:sym#2)))"
+  },
+  {
+   "pc": 48,
+   "prop": 2896,
+   "name": "prop#2896",
+   "how": "set",
+   "value": "unk:LogicalNot(unk:prop#438(<-unk:prop#151(<-unk:sym#0)))"
+  },
+  {
+   "pc": 71,
+   "prop": 1024,
+   "name": "GridModel",
+   "how": "set",
+   "value": "const#105"
+  },
+  {
+   "pc": 81,
+   "prop": 1024,
+   "name": "GridModel",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 233,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1202"
+  },
+  {
+   "pc": 242,
+   "prop": 2896,
+   "name": "prop#2896",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 248,
+   "prop": 2104,
+   "name": "prop#2104",
+   "how": "set",
+   "value": "unk:sym#1"
+  },
+  {
+   "pc": 254,
+   "prop": 2897,
+   "name": "prop#2897",
+   "how": "set",
+   "value": "unk:sym#3"
+  },
+  {
+   "pc": 263,
+   "prop": 2107,
+   "name": "prop#2107",
+   "how": "set",
+   "value": "unk:prop#1022(<-unk:sym#1)"
+  },
+  {
+   "pc": 269,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@48:type#815[sym#4]"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 273,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 65,
+   "index": 105,
+   "name_candidate": "ListHelper"
+  },
+  {
+   "pc": 75,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 181,
+   "index": 307,
+   "name_candidate": "ViewQuickLaunchAfterEscalatorCompletes"
+  },
+  {
+   "pc": 196,
+   "index": 308,
+   "name_candidate": "ViewLastTokenAfterEscalatorCompletes"
+  },
+  {
+   "pc": 215,
+   "index": 355,
+   "name_candidate": "Context"
+  },
+  {
+   "pc": 230,
+   "index": 1202,
+   "name_candidate": "ApplicationFeatherDelay_Y"
+  },
+  {
+   "pc": 239,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  }
+ ],
+ "counts": {
+  "constructs": 2,
+  "props": 10,
+  "methods": 1,
+  "consts": 7,
+  "listens": 6,
+  "writes": 4,
+  "ops": 8,
+  "forks": 1
+ },
+ "note": "uix_vm.py trace; facts: constructed=2 props=10 calls=1 listens=6 writes=4 ops=8; warnings=1 :: pc=233: prop#158(Alignment) owner type=48 'StateNames' != object type=815 '?'"
+}

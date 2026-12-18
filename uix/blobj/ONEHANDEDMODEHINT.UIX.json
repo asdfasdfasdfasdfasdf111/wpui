@@ -1,0 +1,162 @@
+{
+ "name": "ONEHANDEDMODEHINT.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 48,
+ "relpath": "sysui/blobs/ShellChrome/uib_48.bin",
+ "objectStart": 238,
+ "objectEnd": 359,
+ "insns": 41,
+ "steps": 41,
+ "constructs": [
+  {
+   "pc": 37,
+   "type": 251,
+   "name": "Resources",
+   "dep": "SplashStrings"
+  },
+  {
+   "pc": 102,
+   "type": 8,
+   "name": "ThemeStyles",
+   "dep": "Styles"
+  }
+ ],
+ "props": [
+  {
+   "pc": 33,
+   "prop": 173,
+   "name": "BadgeValue",
+   "how": "set",
+   "value": "obj@1:type#11"
+  },
+  {
+   "pc": 43,
+   "prop": 158,
+   "name": "Alignment",
+   "how": "set",
+   "value": "const#1739"
+  },
+  {
+   "pc": 56,
+   "prop": 366,
+   "name": "TargetForFolderCreation",
+   "how": "set",
+   "value": "unk:call#48"
+  },
+  {
+   "pc": 65,
+   "prop": 384,
+   "name": "LayerScope",
+   "how": "set",
+   "value": "unk:prop#46(<-unk:staticprop#45)"
+  },
+  {
+   "pc": 71,
+   "prop": 807,
+   "name": "RecentlyAddedSize",
+   "how": "set",
+   "value": "unk:sym#0"
+  },
+  {
+   "pc": 77,
+   "prop": 367,
+   "name": "X",
+   "how": "set",
+   "value": "const#103"
+  },
+  {
+   "pc": 83,
+   "prop": 2911,
+   "name": "prop#2911",
+   "how": "set",
+   "value": "const#576"
+  },
+  {
+   "pc": 89,
+   "prop": 368,
+   "name": "Width",
+   "how": "set",
+   "value": "const#250"
+  },
+  {
+   "pc": 95,
+   "prop": 414,
+   "name": "EnterRearrangeClick",
+   "how": "set",
+   "value": "const#22"
+  },
+  {
+   "pc": 98,
+   "prop": 40,
+   "name": "Eye",
+   "how": "set",
+   "value": "obj@2:type#251[sym#1]"
+  },
+  {
+   "pc": 108,
+   "prop": 4,
+   "name": "SystemColors",
+   "how": "set",
+   "value": "unk:staticprop#5"
+  },
+  {
+   "pc": 114,
+   "prop": 6,
+   "name": "Source",
+   "how": "set",
+   "value": "const#29"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 52,
+   "op": 26,
+   "method": 48,
+   "name": "Name",
+   "argc": 1
+  }
+ ],
+ "consts": [
+  {
+   "pc": 40,
+   "index": 1739,
+   "name_candidate": "Grid_ColumnCount"
+  },
+  {
+   "pc": 74,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  },
+  {
+   "pc": 80,
+   "index": 576,
+   "name_candidate": "EnterpriseManagedGlyph"
+  },
+  {
+   "pc": 86,
+   "index": 250,
+   "name_candidate": "ShowingQuickLaunch"
+  },
+  {
+   "pc": 92,
+   "index": 22,
+   "name_candidate": "item"
+  },
+  {
+   "pc": 111,
+   "index": 29,
+   "name_candidate": "PageState"
+  }
+ ],
+ "counts": {
+  "constructs": 2,
+  "props": 12,
+  "methods": 1,
+  "consts": 6,
+  "listens": 0,
+  "writes": 1,
+  "ops": 0,
+  "forks": 0
+ },
+ "note": "uix_vm.py trace; facts: constructed=2 props=12 calls=1 listens=0 writes=1 ops=0; warnings=9 :: pc=43: prop#158(Alignment) owner type=48 'StateNames' != object type=251 'Resources' | pc=56: prop#366(TargetForFolderCreation) owner type=88 'GridInteractivityHelper' != object type=251 'Resources' | pc=65: prop#384(LayerScope) owner type=48 'StateNames' != object type=251 'Resources' | pc=71: prop#807(RecentlyAddedSize) owner type=363 'Animations' != object type=251 'Resources' | pc=77: prop#367(X) owner type=71 'private_UpdateAccessibleName' != object type=251 'Resources'"
+}

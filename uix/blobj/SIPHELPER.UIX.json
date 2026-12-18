@@ -1,0 +1,169 @@
+{
+ "schema": "uix-blobj/1",
+ "chunk": 17,
+ "name": "SIPHELPER.UIX",
+ "dll": "ShellChrome.dll",
+ "index": 64,
+ "relpath": "sysui/blobs/ShellChrome/uib_64.bin",
+ "objectStart": 626,
+ "objectEnd": 1601,
+ "insns": 263,
+ "steps": 175,
+ "constructs": [
+  {
+   "pc": 950,
+   "type": 466,
+   "name": "DetachExpandCollapseAnimations",
+   "dep": ""
+  }
+ ],
+ "props": [
+  {
+   "pc": 88,
+   "prop": 472,
+   "name": "PremierTileHide",
+   "how": "set",
+   "value": "unk:call#364"
+  },
+  {
+   "pc": 97,
+   "prop": 445,
+   "name": "GridModel",
+   "how": "set",
+   "value": "unk:LogicalAnd(unk:call#202)"
+  },
+  {
+   "pc": 110,
+   "prop": 1312,
+   "name": "PopupManager",
+   "how": "set",
+   "value": "unk:prop#1226(<-unk:sym#2)"
+  }
+ ],
+ "methods": [
+  {
+   "pc": 6,
+   "op": 24,
+   "method": 202,
+   "name": "Spacing",
+   "argc": 1
+  },
+  {
+   "pc": 59,
+   "op": 24,
+   "method": 364,
+   "name": "FloatingCell",
+   "argc": 0
+  },
+  {
+   "pc": 128,
+   "op": 24,
+   "method": 365,
+   "name": "FloatingPosition",
+   "argc": 0
+  },
+  {
+   "pc": 148,
+   "op": 24,
+   "method": 366,
+   "name": "TargetForFolderCreation",
+   "argc": 0
+  },
+  {
+   "pc": 838,
+   "op": 24,
+   "method": 362,
+   "name": "MinimumSize",
+   "argc": 0
+  },
+  {
+   "pc": 854,
+   "op": 26,
+   "method": 49,
+   "name": "RelativeTo",
+   "argc": 1
+  },
+  {
+   "pc": 929,
+   "op": 24,
+   "method": 363,
+   "name": "MouseInteractive",
+   "argc": 0
+  },
+  {
+   "pc": 943,
+   "op": 26,
+   "method": 35,
+   "name": "Value",
+   "argc": 0
+  }
+ ],
+ "consts": [
+  {
+   "pc": 3,
+   "index": 876,
+   "name_candidate": "ResetConfirmationMessageBox"
+  },
+  {
+   "pc": 82,
+   "index": 34,
+   "name_candidate": "PopupManager"
+  },
+  {
+   "pc": 419,
+   "index": 34,
+   "name_candidate": "PopupManager"
+  },
+  {
+   "pc": 493,
+   "index": 1,
+   "name_candidate": "ApplicationsListHelper_ByInstance"
+  },
+  {
+   "pc": 505,
+   "index": 34,
+   "name_candidate": "PopupManager"
+  },
+  {
+   "pc": 577,
+   "index": 1,
+   "name_candidate": "ApplicationsListHelper_ByInstance"
+  },
+  {
+   "pc": 589,
+   "index": 34,
+   "name_candidate": "PopupManager"
+  },
+  {
+   "pc": 606,
+   "index": 269,
+   "name_candidate": "RecentlyInstalledApplications"
+  },
+  {
+   "pc": 624,
+   "index": 270,
+   "name_candidate": "Tiles"
+  },
+  {
+   "pc": 794,
+   "index": 1,
+   "name_candidate": "ApplicationsListHelper_ByInstance"
+  },
+  {
+   "pc": 933,
+   "index": 103,
+   "name_candidate": "FilterListHelper"
+  }
+ ],
+ "counts": {
+  "constructs": 1,
+  "props": 3,
+  "methods": 8,
+  "consts": 11,
+  "listens": 15,
+  "writes": 17,
+  "ops": 10,
+  "forks": 0
+ },
+ "note": "uix_vm.py trace; facts: constructed=1 props=3 calls=8 listens=15 writes=17 ops=10; warnings=0"
+}
