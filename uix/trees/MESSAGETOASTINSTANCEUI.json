@@ -11,7 +11,7 @@
   "n6",
   "n7",
   "n8",
-  "n17",
+  "n9",
   "n18",
   "n19",
   "n20",
@@ -27,23 +27,24 @@
   "n30",
   "n31",
   "n32",
-  "n35",
-  "n38",
+  "n33",
+  "n36",
   "n39",
   "n40",
   "n41",
-  "n42"
+  "n42",
+  "n43"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:MESSAGETOASTINSTANCEUI",
+   "type": "this:MessageToastInstanceUI",
    "name": null,
    "subtree": 9
   },
   {
    "id": "n2",
-   "type": "Handlebar",
+   "type": "this:AccessibleMessageToastInstanceUI",
    "name": null,
    "subtree": 1
   },
@@ -55,7 +56,7 @@
   },
   {
    "id": "n4",
-   "type": "ApplicationBarUIAProxy",
+   "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
@@ -73,31 +74,31 @@
   },
   {
    "id": "n7",
-   "type": "Handlebar",
+   "type": "ApplicationBarUIAProxy",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n8",
+   "type": "Handlebar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
    "type": "ScreenProximity",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n17",
+   "id": "n18",
    "type": "HandlebarNormalLeftEdge",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n18",
-   "type": "SystemTrayDynamic",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n19",
-   "type": "navBarHeight",
+   "type": "SystemTrayDynamic",
    "name": null,
    "subtree": 1
   },
@@ -109,19 +110,19 @@
   },
   {
    "id": "n21",
-   "type": "NocenterPanel",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n22",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n23",
+   "id": "n22",
    "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n23",
+   "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
@@ -133,31 +134,31 @@
   },
   {
    "id": "n25",
-   "type": "MessageToastHandlebarGestureInfo",
+   "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n26",
-   "type": "MultiFingerHandler",
+   "type": "MessageToastHandlebarGestureInfo",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n27",
-   "type": "ApplicationBar",
+   "type": "MultiFingerHandler",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n28",
-   "type": "SizeAnimation",
+   "type": "ApplicationBar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n29",
-   "type": "ApplicationBar",
+   "type": "SizeAnimation",
    "name": null,
    "subtree": 1
   },
@@ -169,48 +170,54 @@
   },
   {
    "id": "n31",
-   "type": "InMiniMode",
+   "type": "ApplicationBar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n32",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n33",
    "type": "AnimDuration",
    "name": "ToastMove",
    "subtree": 3
   },
   {
-   "id": "n35",
+   "id": "n36",
    "type": "AnimDuration",
    "name": "ToastSize",
    "subtree": 3
   },
   {
-   "id": "n38",
+   "id": "n39",
    "type": "OverlayHandler",
    "name": "InputHandler",
    "subtree": 1
   },
   {
-   "id": "n39",
+   "id": "n40",
    "type": "HandlebarFruitBarRightEdge",
    "name": "Flick",
    "subtree": 1
   },
   {
-   "id": "n40",
+   "id": "n41",
    "type": "actionCenterUIType",
    "name": "DragHandler",
    "subtree": 1
   },
   {
-   "id": "n41",
+   "id": "n42",
    "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n42",
+   "id": "n43",
    "type": "SiblingPanel",
    "name": null,
    "subtree": 1
@@ -218,74 +225,80 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:MESSAGETOASTINSTANCEUI",
+   "type": "this:MessageToastInstanceUI",
    "typeIndex": null,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Content": [
-     "n9"
+     "n10"
     ]
    }
   },
   "n2": {
-   "type": "Handlebar",
-   "typeIndex": 11,
-   "class": null,
+   "type": "this:AccessibleMessageToastInstanceUI",
+   "typeIndex": null,
+   "class": "AccessibleMessageToastInstanceUI",
    "props": {}
   },
   "n3": {
    "type": "Handlebar",
    "typeIndex": 11,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
   "n4": {
-   "type": "ApplicationBarUIAProxy",
-   "typeIndex": 9,
-   "class": null,
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
   "n5": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
   "n6": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
   "n7": {
-   "type": "Handlebar",
-   "typeIndex": 11,
-   "class": null,
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
   "n8": {
-   "type": "ScreenProximity",
-   "typeIndex": 772,
-   "class": null,
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
   "n9": {
+   "type": "ScreenProximity",
+   "typeIndex": 772,
+   "class": "MessageToastInstanceUI",
+   "props": {}
+  },
+  "n10": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Name": "MainPanel",
     "Layout": "Dock",
     "Children": [
-     "n10",
-     "n16"
+     "n11",
+     "n17"
     ]
    }
   },
-  "n10": {
+  "n11": {
    "type": "command",
    "typeIndex": 256,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Name": "VerticalClip",
     "Alignment": [
@@ -299,14 +312,14 @@
     "Orientation": 1,
     "ShowNear": false,
     "Children": [
-     "n11"
+     "n12"
     ]
    }
   },
-  "n11": {
+  "n12": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Name": "NonTiltingBackground",
     "Alignment": [
@@ -314,29 +327,29 @@
      4
     ],
     "Children": [
-     "n12"
+     "n13"
     ]
    }
   },
-  "n12": {
+  "n13": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Name": "VerticalInnerPanel",
     "MinimumSize": "?static.MessageToast_ToastMinimumSize",
     "MaximumSize": "?call.DisplayViewModel",
     "Layout": "Dock",
     "Children": [
-     "n13",
-     "n14"
+     "n14",
+     "n15"
     ]
    }
   },
-  "n13": {
+  "n14": {
    "type": "MessageToastContent",
    "typeIndex": 865,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Name": "Content",
     "Padding": "?static.MessageToast_ContentPadding",
@@ -345,10 +358,10 @@
     "LayoutInput": "Top"
    }
   },
-  "n14": {
+  "n15": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Name": "QuactionPanel",
     "Padding": "?static.MessageToast_QuactionPadding",
@@ -359,22 +372,22 @@
     ],
     "LayoutInput": "Client",
     "Children": [
-     "n15"
+     "n16"
     ]
    }
   },
-  "n15": {
+  "n16": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Name": "QuactionHost"
    }
   },
-  "n16": {
+  "n17": {
    "type": "QuactionHandlebar",
    "typeIndex": 864,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Name": "Handlebar",
     "Alignment": [
@@ -385,157 +398,122 @@
     "MinimumSize": "?static.ActionCenter_HandlebarVisualSize"
    }
   },
-  "n17": {
+  "n18": {
    "type": "HandlebarNormalLeftEdge",
    "typeIndex": 226,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
-  "n18": {
+  "n19": {
    "type": "SystemTrayDynamic",
    "typeIndex": 117,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "ViewProperties": "?get"
-   }
-  },
-  "n19": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
-   "class": null,
-   "props": {
-    "Priority": 2
    }
   },
   "n20": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "class": null,
-   "props": {}
-  },
-  "n21": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
-   "class": null,
-   "props": {}
-  },
-  "n22": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Priority": 2
    }
   },
-  "n23": {
+  "n21": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "MessageToastInstanceUI",
+   "props": {}
+  },
+  "n22": {
    "type": "NocenterPanel",
    "typeIndex": 6,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {}
+  },
+  "n23": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "MessageToastInstanceUI",
+   "props": {
+    "Priority": 2
+   }
   },
   "n24": {
    "type": "NocenterPanel",
    "typeIndex": 6,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
   "n25": {
-   "type": "MessageToastHandlebarGestureInfo",
-   "typeIndex": 123,
-   "class": null,
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
   "n26": {
-   "type": "MultiFingerHandler",
-   "typeIndex": 234,
-   "class": null,
+   "type": "MessageToastHandlebarGestureInfo",
+   "typeIndex": 123,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
   "n27": {
-   "type": "ApplicationBar",
-   "typeIndex": 12,
-   "class": null,
+   "type": "MultiFingerHandler",
+   "typeIndex": 234,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
   "n28": {
-   "type": "SizeAnimation",
-   "typeIndex": 96,
-   "class": null,
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
   "n29": {
-   "type": "ApplicationBar",
-   "typeIndex": 12,
-   "class": null,
+   "type": "SizeAnimation",
+   "typeIndex": 96,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
   "n30": {
    "type": "ApplicationBar",
    "typeIndex": 12,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {}
   },
   "n31": {
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "class": "MessageToastInstanceUI",
+   "props": {}
+  },
+  "n32": {
    "type": "InMiniMode",
    "typeIndex": 233,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Enabled": false,
     "AutoRepeat": false
    }
   },
-  "n32": {
+  "n33": {
    "type": "AnimDuration",
    "typeIndex": 15,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Name": "ToastMove",
     "Type": 3,
     "Keyframes": [
-     "n33",
-     "n34"
+     "n34",
+     "n35"
     ]
-   }
-  },
-  "n33": {
-   "type": "SipHost",
-   "typeIndex": 158,
-   "class": null,
-   "props": {
-    "Time": 0.0,
-    "Interpolation": [
-     3,
-     150.0
-    ],
-    "RelativeTo": 1
    }
   },
   "n34": {
    "type": "SipHost",
    "typeIndex": 158,
-   "class": null,
-   "props": {
-    "Time": 0.30000001192092896,
-    "RelativeTo": 3
-   }
-  },
-  "n35": {
-   "type": "AnimDuration",
-   "typeIndex": 15,
-   "class": null,
-   "props": {
-    "Name": "ToastSize",
-    "Type": 4,
-    "Keyframes": [
-     "n36",
-     "n37"
-    ]
-   }
-  },
-  "n36": {
-   "type": "ApplicationBarLabelStyles",
-   "typeIndex": 163,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Time": 0.0,
     "Interpolation": [
@@ -545,54 +523,89 @@
     "RelativeTo": 1
    }
   },
-  "n37": {
-   "type": "ApplicationBarLabelStyles",
-   "typeIndex": 163,
-   "class": null,
+  "n35": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Time": 0.30000001192092896,
     "RelativeTo": 3
    }
   },
+  "n36": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "class": "MessageToastInstanceUI",
+   "props": {
+    "Name": "ToastSize",
+    "Type": 4,
+    "Keyframes": [
+     "n37",
+     "n38"
+    ]
+   }
+  },
+  "n37": {
+   "type": "ApplicationBarLabelStyles",
+   "typeIndex": 163,
+   "class": "MessageToastInstanceUI",
+   "props": {
+    "Time": 0.0,
+    "Interpolation": [
+     3,
+     150.0
+    ],
+    "RelativeTo": 1
+   }
+  },
   "n38": {
+   "type": "ApplicationBarLabelStyles",
+   "typeIndex": 163,
+   "class": "MessageToastInstanceUI",
+   "props": {
+    "Time": 0.30000001192092896,
+    "RelativeTo": 3
+   }
+  },
+  "n39": {
    "type": "OverlayHandler",
    "typeIndex": 242,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Name": "InputHandler",
     "HandlerStage": 6
    }
   },
-  "n39": {
+  "n40": {
    "type": "HandlebarFruitBarRightEdge",
    "typeIndex": 240,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Name": "Flick",
     "HandlerStage": 3,
     "Orientation": 2
    }
   },
-  "n40": {
+  "n41": {
    "type": "actionCenterUIType",
    "typeIndex": 236,
-   "class": null,
+   "class": "MessageToastInstanceUI",
    "props": {
     "Name": "DragHandler",
     "HandlerStage": 1,
     "BeginDragPolicy": 1
    }
   },
-  "n41": {
+  "n42": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
-   "class": null,
+   "class": "AccessibleMessageToastInstanceUI",
    "props": {}
   },
-  "n42": {
+  "n43": {
    "type": "SiblingPanel",
    "typeIndex": 14,
-   "class": null,
+   "class": "AccessibleMessageToastInstanceUI",
    "props": {}
   }
  },
@@ -600,14 +613,108 @@
   "MessageToastInstanceUI",
   "AccessibleMessageToastInstanceUI"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "MessageToastInstanceUI": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41"
+   ],
+   "roots": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n36",
+    "n39",
+    "n40",
+    "n41"
+   ],
+   "this": "n1",
+   "content": [
+    "n10"
+   ]
+  },
+  "AccessibleMessageToastInstanceUI": {
+   "nodes": [
+    "n2",
+    "n42",
+    "n43"
+   ],
+   "roots": [
+    "n2",
+    "n42",
+    "n43"
+   ],
+   "this": "n2",
+   "content": null
+  }
+ },
+ "classwise": true,
+ "classwiseSource": "record.class",
  "meta": {
   "insns": 1606,
   "steps": 1389,
-  "nodes": 42,
-  "roots": 30,
+  "nodes": 43,
+  "roots": 31,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

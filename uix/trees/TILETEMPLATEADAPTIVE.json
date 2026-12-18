@@ -9,8 +9,9 @@
   "n4",
   "n5",
   "n6",
-  "n17",
-  "n18"
+  "n7",
+  "n18",
+  "n19"
  ],
  "rootInfo": [
   {
@@ -27,36 +28,42 @@
   },
   {
    "id": "n3",
-   "type": "moving",
+   "type": "this:StaticResources",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n4",
-   "type": "AsyncImage",
+   "type": "moving",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n5",
-   "type": "AppListIconShadeOpacity",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n6",
-   "type": "ApplicationItem",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n17",
    "type": "AsyncImage",
    "name": null,
    "subtree": 1
   },
   {
+   "id": "n6",
+   "type": "AppListIconShadeOpacity",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "ApplicationItem",
+   "name": null,
+   "subtree": 1
+  },
+  {
    "id": "n18",
+   "type": "AsyncImage",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
    "type": "Height",
    "name": "PeekAnimation",
    "subtree": 7
@@ -75,17 +82,23 @@
    "class": "TemplateAdaptive",
    "props": {
     "Content": [
-     "n7"
+     "n8"
     ]
    }
   },
   "n3": {
+   "type": "this:StaticResources",
+   "typeIndex": null,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n4": {
    "type": "moving",
    "typeIndex": 54,
    "class": "TemplateAdaptive",
    "props": {}
   },
-  "n4": {
+  "n5": {
    "type": "AsyncImage",
    "typeIndex": 326,
    "class": "TemplateAdaptive",
@@ -95,33 +108,33 @@
     "Source": "?get"
    }
   },
-  "n5": {
+  "n6": {
    "type": "AppListIconShadeOpacity",
    "typeIndex": 15,
    "class": "TemplateAdaptive",
    "props": {}
   },
-  "n6": {
+  "n7": {
    "type": "ApplicationItem",
    "typeIndex": 92,
    "class": "TemplateAdaptive",
    "props": {}
   },
-  "n7": {
+  "n8": {
    "type": "GroupHeader",
    "typeIndex": 51,
    "class": "TemplateAdaptive",
    "props": {
     "Name": "Root",
     "Children": [
-     "n8",
      "n9",
-     "n14",
-     "n16"
+     "n10",
+     "n15",
+     "n17"
     ]
    }
   },
-  "n8": {
+  "n9": {
    "type": "GroupHeader",
    "typeIndex": 51,
    "class": "TemplateAdaptive",
@@ -130,19 +143,19 @@
     "StretchingPolicy": 1
    }
   },
-  "n9": {
+  "n10": {
    "type": "downloadState",
    "typeIndex": 189,
    "class": "TemplateAdaptive",
    "props": {
     "Layout": "Dock",
     "Children": [
-     "n10",
-     "n11"
+     "n11",
+     "n12"
     ]
    }
   },
-  "n10": {
+  "n11": {
    "type": "BadgeCountOrGlyph",
    "typeIndex": 202,
    "class": "TemplateAdaptive",
@@ -158,7 +171,7 @@
     "AutomationId": "NotificationIndicator"
    }
   },
-  "n11": {
+  "n12": {
    "type": "downloadState",
    "typeIndex": 189,
    "class": "TemplateAdaptive",
@@ -170,21 +183,21 @@
     ],
     "LayoutInput": "Client",
     "Children": [
-     "n12"
+     "n13"
     ]
    }
   },
-  "n12": {
+  "n13": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
    "class": "TemplateAdaptive",
    "props": {
     "Name": "ShortNameText",
     "BoundsType": 7,
-    "Style": "n13"
+    "Style": "n14"
    }
   },
-  "n13": {
+  "n14": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
    "class": "TemplateAdaptive",
@@ -193,7 +206,7 @@
     "FontSize": "?static.TileTemplateTileTitleFontSize"
    }
   },
-  "n14": {
+  "n15": {
    "type": "UpdateContextMenu",
    "typeIndex": 304,
    "class": "TemplateAdaptive",
@@ -201,11 +214,11 @@
     "Orientation": 1,
     "FadeSize": 0.0,
     "Children": [
-     "n15"
+     "n16"
     ]
    }
   },
-  "n15": {
+  "n16": {
    "type": "GroupHeader",
    "typeIndex": 51,
    "class": "TemplateAdaptive",
@@ -216,7 +229,7 @@
     "StretchingPolicy": 3
    }
   },
-  "n16": {
+  "n17": {
    "type": "GroupHeader",
    "typeIndex": 51,
    "class": "TemplateAdaptive",
@@ -224,41 +237,41 @@
     "Name": "BackgroundGraphic"
    }
   },
-  "n17": {
+  "n18": {
    "type": "AsyncImage",
    "typeIndex": 326,
    "class": "TemplateAdaptive",
    "props": {}
   },
-  "n18": {
+  "n19": {
    "type": "Height",
    "typeIndex": 36,
-   "class": "TemplateAdaptive",
+   "class": "StaticResources",
    "props": {
     "Name": "PeekAnimation",
     "Attribute": 1,
     "Magnitude": 1.0,
-    "Source": "n19"
-   }
-  },
-  "n19": {
-   "type": "ApplicationsListGroupHeader",
-   "typeIndex": 31,
-   "class": "TemplateAdaptive",
-   "props": {
-    "Keyframes": [
-     "n20",
-     "n21",
-     "n22",
-     "n23",
-     "n24"
-    ]
+    "Source": "n20"
    }
   },
   "n20": {
+   "type": "ApplicationsListGroupHeader",
+   "typeIndex": 31,
+   "class": "StaticResources",
+   "props": {
+    "Keyframes": [
+     "n21",
+     "n22",
+     "n23",
+     "n24",
+     "n25"
+    ]
+   }
+  },
+  "n21": {
    "type": "private_GroupValues",
    "typeIndex": 170,
-   "class": "TemplateAdaptive",
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
@@ -271,19 +284,19 @@
     ]
    }
   },
-  "n21": {
+  "n22": {
    "type": "private_GroupValues",
    "typeIndex": 170,
-   "class": "TemplateAdaptive",
+   "class": "StaticResources",
    "props": {
     "Time": 1.3329999446868896,
     "Value": -0.5
    }
   },
-  "n22": {
+  "n23": {
    "type": "private_GroupValues",
    "typeIndex": 170,
-   "class": "TemplateAdaptive",
+   "class": "StaticResources",
    "props": {
     "Time": 4.5,
     "Value": -0.5,
@@ -296,19 +309,19 @@
     ]
    }
   },
-  "n23": {
+  "n24": {
    "type": "private_GroupValues",
    "typeIndex": 170,
-   "class": "TemplateAdaptive",
+   "class": "StaticResources",
    "props": {
     "Time": 5.833000183105469,
     "Value": 0.0
    }
   },
-  "n24": {
+  "n25": {
    "type": "private_GroupValues",
    "typeIndex": 170,
-   "class": "TemplateAdaptive",
+   "class": "StaticResources",
    "props": {
     "Time": 8.833000183105469,
     "Value": 0.0
@@ -333,7 +346,6 @@
   "TemplateAdaptive": {
    "nodes": [
     "n2",
-    "n3",
     "n4",
     "n5",
     "n6",
@@ -348,35 +360,47 @@
     "n15",
     "n16",
     "n17",
-    "n18",
+    "n18"
+   ],
+   "roots": [
+    "n2",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n18"
+   ],
+   "this": "n2",
+   "content": [
+    "n8"
+   ]
+  },
+  "StaticResources": {
+   "nodes": [
+    "n3",
     "n19",
     "n20",
     "n21",
     "n22",
     "n23",
-    "n24"
+    "n24",
+    "n25"
    ],
    "roots": [
-    "n2",
     "n3",
-    "n4",
-    "n5",
-    "n6",
-    "n17",
-    "n18"
+    "n19"
    ],
-   "this": "n2",
-   "content": [
-    "n7"
-   ]
+   "this": "n3",
+   "content": null
   }
  },
  "classwise": true,
+ "classwiseSource": "record.class",
  "meta": {
   "insns": 405,
   "steps": 399,
-  "nodes": 24,
-  "roots": 8,
+  "nodes": 25,
+  "roots": 9,
   "warnCount": 0,
   "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }

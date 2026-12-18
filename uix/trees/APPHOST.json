@@ -9,25 +9,26 @@
   "n4",
   "n5",
   "n6",
-  "n24",
+  "n7",
   "n25",
-  "n28",
+  "n26",
   "n29",
-  "n33",
-  "n36"
+  "n30",
+  "n34",
+  "n37"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:APPHOST",
+   "type": "this:Default",
    "name": null,
-   "subtree": 23
+   "subtree": 19
   },
   {
    "id": "n2",
-   "type": "TwistInTimeSingleSlice",
+   "type": "this:ErrorLayer",
    "name": null,
-   "subtree": 1
+   "subtree": 5
   },
   {
    "id": "n3",
@@ -54,37 +55,43 @@
    "subtree": 1
   },
   {
-   "id": "n24",
-   "type": "GlobalFocusRectState",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n25",
+   "id": "n7",
    "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n28",
-   "type": "PageState",
+   "id": "n25",
+   "type": "GlobalFocusRectState",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n26",
+   "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n29",
+   "type": "PageState",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n30",
    "type": "HeaderShowAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n33",
+   "id": "n34",
    "type": "lastKeyframeTime",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n36",
+   "id": "n37",
    "type": "InsertSlideInAnimationEnabled",
    "name": null,
    "subtree": 6
@@ -92,120 +99,129 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:APPHOST",
+   "type": "this:Default",
    "typeIndex": null,
-   "class": null,
+   "class": "Default",
    "props": {
     "Content": [
-     "n7",
-     "n30"
+     "n8"
     ],
     "Input": [
-     "n26",
-     "n27"
+     "n27",
+     "n28"
     ]
    }
   },
   "n2": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "class": null,
-   "props": {}
+   "type": "this:ErrorLayer",
+   "typeIndex": null,
+   "class": "ErrorLayer",
+   "props": {
+    "Content": [
+     "n31"
+    ]
+   }
   },
   "n3": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
-   "class": null,
+   "class": "Default",
    "props": {}
   },
   "n4": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
-   "class": null,
+   "class": "Default",
    "props": {}
   },
   "n5": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
-   "class": null,
+   "class": "Default",
    "props": {}
   },
   "n6": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
-   "class": null,
+   "class": "Default",
    "props": {}
   },
   "n7": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Default",
+   "props": {}
+  },
+  "n8": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Default",
    "props": {
     "Layout": "Anchor",
     "Children": [
-     "n8",
-     "n10",
-     "n12",
-     "n14",
+     "n9",
+     "n11",
+     "n13",
      "n15",
-     "n17",
-     "n19",
-     "n21"
+     "n16",
+     "n18",
+     "n20",
+     "n22"
     ]
-   }
-  },
-  "n8": {
-   "type": "FocusRect",
-   "typeIndex": 731,
-   "class": null,
-   "props": {
-    "Name": "FocusRect",
-    "Visible": false,
-    "LayoutInput": "n9"
    }
   },
   "n9": {
-   "type": "RotationAnimations",
-   "typeIndex": 569,
-   "class": null,
+   "type": "FocusRect",
+   "typeIndex": 731,
+   "class": "Default",
    "props": {
-    "Left": [
-     5033,
-     0.0,
-     0.0
-    ],
-    "Right": [
-     5033,
-     1.0,
-     0.0
-    ],
-    "Top": [
-     5033,
-     0.0,
-     0.0
-    ],
-    "Bottom": [
-     5033,
-     1.0,
-     0.0
-    ],
-    "ContributesToHeight": false,
-    "ContributesToWidth": false
+    "Name": "FocusRect",
+    "Visible": false,
+    "LayoutInput": "n10"
    }
   },
   "n10": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
-   "class": null,
+   "type": "RotationAnimations",
+   "typeIndex": 569,
+   "class": "Default",
    "props": {
-    "Name": "FailToRIOptInWashOut",
-    "LayoutInput": "n11"
+    "Left": [
+     5033,
+     0.0,
+     0.0
+    ],
+    "Right": [
+     5033,
+     1.0,
+     0.0
+    ],
+    "Top": [
+     5033,
+     0.0,
+     0.0
+    ],
+    "Bottom": [
+     5033,
+     1.0,
+     0.0
+    ],
+    "ContributesToHeight": false,
+    "ContributesToWidth": false
    }
   },
   "n11": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "Default",
+   "props": {
+    "Name": "FailToRIOptInWashOut",
+    "LayoutInput": "n12"
+   }
+  },
+  "n12": {
    "type": "RotationAnimations",
    "typeIndex": 569,
-   "class": null,
+   "class": "Default",
    "props": {
     "Left": [
      4899,
@@ -231,20 +247,20 @@
     "ContributesToWidth": false
    }
   },
-  "n12": {
+  "n13": {
    "type": "ErrorLayer",
    "typeIndex": 833,
-   "class": null,
+   "class": "Default",
    "props": {
     "Name": "ErrorLayer",
     "AutomationId": "ErrorLayer",
-    "LayoutInput": "n13"
+    "LayoutInput": "n14"
    }
   },
-  "n13": {
+  "n14": {
    "type": "RotationAnimations",
    "typeIndex": 569,
-   "class": null,
+   "class": "Default",
    "props": {
     "Top": [
      4899,
@@ -253,28 +269,28 @@
     ]
    }
   },
-  "n14": {
+  "n15": {
    "type": "AppToAppBackwardOut",
    "typeIndex": 242,
-   "class": null,
+   "class": "Default",
    "props": {
     "Name": "DebugOutlines"
    }
   },
-  "n15": {
+  "n16": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Default",
    "props": {
     "Name": "AppHostRestricterTop",
     "Background": "#00000000",
-    "LayoutInput": "n16"
+    "LayoutInput": "n17"
    }
   },
-  "n16": {
+  "n17": {
    "type": "RotationAnimations",
    "typeIndex": 569,
-   "class": null,
+   "class": "Default",
    "props": {
     "Top": [
      4899,
@@ -283,20 +299,20 @@
     ]
    }
   },
-  "n17": {
+  "n18": {
    "type": "AppToAppBackwardOut",
    "typeIndex": 242,
-   "class": null,
+   "class": "Default",
    "props": {
     "Name": "AppHost",
     "Unloadable": true,
-    "LayoutInput": "n18"
+    "LayoutInput": "n19"
    }
   },
-  "n18": {
+  "n19": {
    "type": "RotationAnimations",
    "typeIndex": 569,
-   "class": null,
+   "class": "Default",
    "props": {
     "Top": [
      259,
@@ -310,20 +326,20 @@
     ]
    }
   },
-  "n19": {
+  "n20": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Default",
    "props": {
     "Name": "AppHostRestricterRight",
     "Background": "#00000000",
-    "LayoutInput": "n20"
+    "LayoutInput": "n21"
    }
   },
-  "n20": {
+  "n21": {
    "type": "RotationAnimations",
    "typeIndex": 569,
-   "class": null,
+   "class": "Default",
    "props": {
     "Right": [
      4899,
@@ -332,10 +348,10 @@
     ]
    }
   },
-  "n21": {
+  "n22": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Default",
    "props": {
     "Name": "SteeringWheelFiller",
     "Alignment": [
@@ -343,13 +359,13 @@
      3
     ],
     "Visible": false,
-    "LayoutInput": "n22"
+    "LayoutInput": "n23"
    }
   },
-  "n22": {
+  "n23": {
    "type": "RotationAnimations",
    "typeIndex": 569,
-   "class": null,
+   "class": "Default",
    "props": {
     "Bottom": [
      4899,
@@ -358,28 +374,28 @@
     ]
    }
   },
-  "n23": {
+  "n24": {
    "type": "HeaderShowAnimation",
    "typeIndex": 527,
-   "class": null,
-   "props": {}
-  },
-  "n24": {
-   "type": "GlobalFocusRectState",
-   "typeIndex": 627,
-   "class": null,
+   "class": "Default",
    "props": {}
   },
   "n25": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "class": null,
+   "type": "GlobalFocusRectState",
+   "typeIndex": 627,
+   "class": "Default",
    "props": {}
   },
   "n26": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Default",
+   "props": {}
+  },
+  "n27": {
    "type": "PageAnimationContext",
    "typeIndex": 532,
-   "class": null,
+   "class": "Default",
    "props": {
     "Name": "TouchAndMouseHandler",
     "ClickType": 15,
@@ -388,130 +404,130 @@
     "Handle": false
    }
   },
-  "n27": {
+  "n28": {
    "type": "ThresholdDialogEnter",
    "typeIndex": 629,
-   "class": null,
+   "class": "Default",
    "props": {
     "Name": "FocusChangedUsingKeyboard",
     "Reason": 6,
     "HandlerStage": 6
    }
   },
-  "n28": {
+  "n29": {
    "type": "PageState",
    "typeIndex": 42,
-   "class": null,
-   "props": {}
-  },
-  "n29": {
-   "type": "HeaderShowAnimation",
-   "typeIndex": 527,
-   "class": null,
+   "class": "ErrorLayer",
    "props": {}
   },
   "n30": {
+   "type": "HeaderShowAnimation",
+   "typeIndex": 527,
+   "class": "ErrorLayer",
+   "props": {}
+  },
+  "n31": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "ErrorLayer",
    "props": {
     "Name": "Root",
     "Layout": "VerticalFlow",
     "Background": "#FF000000",
     "MouseInteractive": true,
     "Children": [
-     "n31",
-     "n32"
+     "n32",
+     "n33"
     ]
    }
   },
-  "n31": {
+  "n32": {
    "type": "staggerIndex",
    "typeIndex": 545,
-   "class": null,
+   "class": "ErrorLayer",
    "props": {
     "Content": "Errors:",
     "Color": "#FFFFFFFF",
-    "Style": "n23",
+    "Style": "n24",
     "WordWrap": true
    }
   },
-  "n32": {
+  "n33": {
    "type": "CheckBoxSlideOut",
    "typeIndex": 555,
-   "class": null,
+   "class": "ErrorLayer",
    "props": {
     "Source": "?prop#3176",
     "Layout": "VerticalFlow",
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n33": {
-   "type": "lastKeyframeTime",
-   "typeIndex": 208,
-   "class": null,
-   "props": {
-    "FontSize": "?static.FontExtraLargeSize",
-    "Bold": true
-   }
-  },
   "n34": {
    "type": "lastKeyframeTime",
    "typeIndex": 208,
-   "class": null,
+   "class": "ErrorLayer",
    "props": {
-    "FontSize": "?static.FontLargeScreenMediumSize",
+    "FontSize": "?static.FontExtraLargeSize",
     "Bold": true
    }
   },
   "n35": {
    "type": "lastKeyframeTime",
    "typeIndex": 208,
-   "class": null,
+   "class": "ErrorLayer",
+   "props": {
+    "FontSize": "?static.FontLargeScreenMediumSize",
+    "Bold": true
+   }
+  },
+  "n36": {
+   "type": "lastKeyframeTime",
+   "typeIndex": 208,
+   "class": "ErrorLayer",
    "props": {
     "FontSize": "?static.FontSmallSize"
    }
   },
-  "n36": {
+  "n37": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "ErrorLayer",
    "props": {
     "Layout": "VerticalFlow",
     "Margins": "?static.AppHostVerticalFlowMargins",
     "Children": [
-     "n37",
      "n38",
-     "n39"
+     "n39",
+     "n40"
     ]
-   }
-  },
-  "n37": {
-   "type": "staggerIndex",
-   "typeIndex": 545,
-   "class": null,
-   "props": {
-    "Content": "?get",
-    "Color": "#FFFFFFFF",
-    "Style": "n34",
-    "WordWrap": true
    }
   },
   "n38": {
    "type": "staggerIndex",
    "typeIndex": 545,
-   "class": null,
+   "class": "ErrorLayer",
    "props": {
     "Content": "?get",
-    "Color": "#FFBBBBBB",
+    "Color": "#FFFFFFFF",
     "Style": "n35",
     "WordWrap": true
    }
   },
   "n39": {
+   "type": "staggerIndex",
+   "typeIndex": 545,
+   "class": "ErrorLayer",
+   "props": {
+    "Content": "?get",
+    "Color": "#FFBBBBBB",
+    "Style": "n36",
+    "WordWrap": true
+   }
+  },
+  "n40": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "ErrorLayer",
    "props": {
     "MinimumSize": "?static.AppHostPanelMinSize",
     "Background": "#FFBBBBBB",
@@ -524,14 +540,89 @@
   "ErrorLayer",
   "AccessibleAppHost"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "Default": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28"
+   ],
+   "roots": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n25",
+    "n26"
+   ],
+   "this": "n1",
+   "content": [
+    "n8"
+   ]
+  },
+  "ErrorLayer": {
+   "nodes": [
+    "n2",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40"
+   ],
+   "roots": [
+    "n2",
+    "n29",
+    "n30",
+    "n34",
+    "n37"
+   ],
+   "this": "n2",
+   "content": [
+    "n31"
+   ]
+  }
+ },
+ "classwise": true,
+ "classwiseSource": "record-index(assumed)",
  "meta": {
   "insns": 726,
   "steps": 666,
-  "nodes": 39,
-  "roots": 12,
+  "nodes": 40,
+  "roots": 13,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

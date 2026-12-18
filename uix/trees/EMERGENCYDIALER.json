@@ -5,12 +5,13 @@
  "roots": [
   "n1",
   "n2",
-  "n4",
-  "n8",
+  "n3",
+  "n5",
   "n9",
-  "n12",
+  "n10",
   "n13",
-  "n15"
+  "n14",
+  "n16"
  ],
  "rootInfo": [
   {
@@ -23,40 +24,46 @@
    "id": "n2",
    "type": "this:EmergencyDialerHost",
    "name": null,
-   "subtree": 5
+   "subtree": 2
   },
   {
-   "id": "n4",
+   "id": "n3",
+   "type": "this:EmergencyDialer",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n5",
    "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n8",
+   "id": "n9",
    "type": "Assets",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n9",
+   "id": "n10",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n12",
+   "id": "n13",
    "type": "MessageBoxModel",
    "name": null,
    "subtree": 3
   },
   {
-   "id": "n13",
+   "id": "n14",
    "type": "quickSettingsHeight",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n15",
+   "id": "n16",
    "type": "PopupLayerOverlayInfo",
    "name": null,
    "subtree": 1
@@ -75,12 +82,21 @@
    "class": "EmergencyDialerHost",
    "props": {
     "Content": [
-     "n3",
-     "n5"
+     "n4"
     ]
    }
   },
   "n3": {
+   "type": "this:EmergencyDialer",
+   "typeIndex": null,
+   "class": "EmergencyDialer",
+   "props": {
+    "Content": [
+     "n6"
+    ]
+   }
+  },
+  "n4": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
    "class": "EmergencyDialerHost",
@@ -88,80 +104,80 @@
     "Name": "Host"
    }
   },
-  "n4": {
+  "n5": {
    "type": "Handlebar",
    "typeIndex": 11,
-   "class": "EmergencyDialerHost",
+   "class": "EmergencyDialer",
    "props": {}
   },
-  "n5": {
+  "n6": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": "EmergencyDialerHost",
+   "class": "EmergencyDialer",
    "props": {
     "Name": "Root",
     "Children": [
-     "n6",
-     "n7"
+     "n7",
+     "n8"
     ]
    }
   },
-  "n6": {
+  "n7": {
    "type": "PopupLayer",
    "typeIndex": 558,
-   "class": "EmergencyDialerHost",
+   "class": "EmergencyDialer",
    "props": {
     "OverlayHandler": "?sym#10",
     "AutomationId": "EmergencyDialerPopupLayer"
    }
   },
-  "n7": {
+  "n8": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
-   "class": "EmergencyDialerHost",
+   "class": "EmergencyDialer",
    "props": {
     "Name": "Host"
    }
   },
-  "n8": {
+  "n9": {
    "type": "Assets",
    "typeIndex": 371,
-   "class": "EmergencyDialerHost",
-   "props": {}
-  },
-  "n9": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
-   "class": "EmergencyDialerHost",
+   "class": "EmergencyDialer",
    "props": {}
   },
   "n10": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "EmergencyDialer",
+   "props": {}
+  },
+  "n11": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
-   "class": "EmergencyDialerHost",
+   "class": "EmergencyDialer",
    "props": {
     "Source": [
-     "n11"
+     "n12"
     ]
    }
   },
-  "n11": {
+  "n12": {
    "type": "MessageBoxOption",
    "typeIndex": 318,
-   "class": "EmergencyDialerHost",
+   "class": "EmergencyDialer",
    "props": {
     "Label": "?get",
     "IsCancel": true
    }
   },
-  "n12": {
+  "n13": {
    "type": "MessageBoxModel",
    "typeIndex": 317,
-   "class": "EmergencyDialerHost",
+   "class": "EmergencyDialer",
    "props": {
     "Title": "?call.Assets_DefaultMenuItemStylerPadding",
     "Message": "?call.Assets_DefaultMenuItemStylerPadding",
-    "MessageBoxOptions": "n10",
+    "MessageBoxOptions": "n11",
     "MessageBoxCategory": 1,
     "LayerId": "?get",
     "FrameState": "?get",
@@ -170,29 +186,29 @@
     "ViewProperties": "?get"
    }
   },
-  "n13": {
+  "n14": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
-   "class": "EmergencyDialerHost",
+   "class": "EmergencyDialer",
    "props": {
     "Source": [
-     "n14"
+     "n15"
     ]
    }
   },
-  "n14": {
+  "n15": {
    "type": "MessageBoxOption",
    "typeIndex": 318,
-   "class": "EmergencyDialerHost",
+   "class": "EmergencyDialer",
    "props": {
     "Label": "?get",
     "IsCancel": true
    }
   },
-  "n15": {
+  "n16": {
    "type": "PopupLayerOverlayInfo",
    "typeIndex": 524,
-   "class": "EmergencyDialerHost",
+   "class": "EmergencyDialer",
    "props": {
     "Id": "?get"
    }
@@ -216,8 +232,19 @@
   "EmergencyDialerHost": {
    "nodes": [
     "n2",
+    "n4"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": [
+    "n4"
+   ]
+  },
+  "EmergencyDialer": {
+   "nodes": [
     "n3",
-    "n4",
     "n5",
     "n6",
     "n7",
@@ -228,30 +255,31 @@
     "n12",
     "n13",
     "n14",
-    "n15"
+    "n15",
+    "n16"
    ],
    "roots": [
-    "n2",
-    "n4",
-    "n8",
-    "n9",
-    "n12",
-    "n13",
-    "n15"
-   ],
-   "this": "n2",
-   "content": [
     "n3",
-    "n5"
+    "n5",
+    "n9",
+    "n10",
+    "n13",
+    "n14",
+    "n16"
+   ],
+   "this": "n3",
+   "content": [
+    "n6"
    ]
   }
  },
  "classwise": true,
+ "classwiseSource": "record.class",
  "meta": {
   "insns": 341,
   "steps": 336,
-  "nodes": 15,
-  "roots": 8,
+  "nodes": 16,
+  "roots": 9,
   "warnCount": 0,
   "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }

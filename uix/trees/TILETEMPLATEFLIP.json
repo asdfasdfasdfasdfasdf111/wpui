@@ -7,49 +7,63 @@
   "n2",
   "n3",
   "n4",
-  "n22",
-  "n23",
-  "n25"
+  "n5",
+  "n6",
+  "n24",
+  "n25",
+  "n27"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:TILETEMPLATEFLIP",
    "name": null,
-   "subtree": 19
+   "subtree": 1
   },
   {
    "id": "n2",
+   "type": "this:TemplateFlip",
+   "name": null,
+   "subtree": 18
+  },
+  {
+   "id": "n3",
+   "type": "this:TemplateFlipBase",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n4",
    "type": "AppListIconShadeOpacity",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n3",
+   "id": "n5",
    "type": "moving",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n4",
+   "id": "n6",
    "type": "moving",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n22",
-   "type": "AsyncHelper",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n23",
+   "id": "n24",
    "type": "AsyncHelper",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n25",
+   "type": "AsyncHelper",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n27",
    "type": "CellRectangle",
    "name": null,
    "subtree": 1
@@ -60,79 +74,94 @@
    "type": "this:TILETEMPLATEFLIP",
    "typeIndex": null,
    "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:TemplateFlip",
+   "typeIndex": null,
+   "class": "TemplateFlip",
    "props": {
     "Content": [
-     "n5",
-     "n24"
+     "n7"
     ]
    }
   },
-  "n2": {
+  "n3": {
+   "type": "this:TemplateFlipBase",
+   "typeIndex": null,
+   "class": "TemplateFlipBase",
+   "props": {
+    "Content": [
+     "n26"
+    ]
+   }
+  },
+  "n4": {
    "type": "AppListIconShadeOpacity",
    "typeIndex": 15,
    "class": null,
    "props": {}
   },
-  "n3": {
-   "type": "moving",
-   "typeIndex": 54,
-   "class": null,
-   "props": {}
-  },
-  "n4": {
-   "type": "moving",
-   "typeIndex": 54,
-   "class": null,
-   "props": {}
-  },
   "n5": {
-   "type": "downloadState",
-   "typeIndex": 189,
-   "class": null,
-   "props": {
-    "Children": [
-     "n6",
-     "n14"
-    ]
-   }
+   "type": "moving",
+   "typeIndex": 54,
+   "class": "TemplateFlip",
+   "props": {}
   },
   "n6": {
-   "type": "GroupHeader",
-   "typeIndex": 51,
-   "class": null,
-   "props": {
-    "Name": "FrontPanel",
-    "Children": [
-     "n7",
-     "n8",
-     "n13"
-    ]
-   }
+   "type": "moving",
+   "typeIndex": 54,
+   "class": "TemplateFlip",
+   "props": {}
   },
   "n7": {
-   "type": "GroupHeader",
-   "typeIndex": 51,
-   "class": null,
+   "type": "downloadState",
+   "typeIndex": 189,
+   "class": "TemplateFlip",
    "props": {
-    "Name": "HighContrastBorder"
+    "Children": [
+     "n8",
+     "n16"
+    ]
    }
   },
   "n8": {
-   "type": "downloadState",
-   "typeIndex": 189,
-   "class": null,
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "class": "TemplateFlip",
    "props": {
-    "Layout": "Dock",
+    "Name": "FrontPanel",
     "Children": [
      "n9",
-     "n10"
+     "n10",
+     "n15"
     ]
    }
   },
   "n9": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "class": "TemplateFlip",
+   "props": {
+    "Name": "HighContrastBorder"
+   }
+  },
+  "n10": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "class": "TemplateFlip",
+   "props": {
+    "Layout": "Dock",
+    "Children": [
+     "n11",
+     "n12"
+    ]
+   }
+  },
+  "n11": {
    "type": "BadgeCountOrGlyph",
    "typeIndex": 202,
-   "class": null,
+   "class": "TemplateFlip",
    "props": {
     "Name": "NotificationIndicator",
     "Alignment": [
@@ -146,10 +175,10 @@
     "AutomationId": "NotificationIndicator"
    }
   },
-  "n10": {
+  "n12": {
    "type": "downloadState",
    "typeIndex": 189,
-   "class": null,
+   "class": "TemplateFlip",
    "props": {
     "Name": "TitleTextPanel",
     "Alignment": [
@@ -158,34 +187,34 @@
     ],
     "LayoutInput": "Client",
     "Children": [
-     "n11"
+     "n13"
     ]
    }
   },
-  "n11": {
+  "n13": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
-   "class": null,
+   "class": "TemplateFlip",
    "props": {
     "Name": "TitleText",
     "BoundsType": 7,
     "FadeSize": 0.0,
-    "Style": "n12"
+    "Style": "n14"
    }
   },
-  "n12": {
+  "n14": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
-   "class": null,
+   "class": "TemplateFlip",
    "props": {
     "FontFace": "?static.FontFaceNormal",
     "FontSize": "?static.TileTemplateTileTitleFontSize"
    }
   },
-  "n13": {
+  "n15": {
    "type": "GroupHeader",
    "typeIndex": 51,
-   "class": null,
+   "class": "TemplateFlip",
    "props": {
     "Name": "FrontImage",
     "SizingPolicy": 3,
@@ -194,44 +223,44 @@
     "ErrorImage": null
    }
   },
-  "n14": {
+  "n16": {
    "type": "GroupHeader",
    "typeIndex": 51,
-   "class": null,
+   "class": "TemplateFlip",
    "props": {
     "Name": "BackPanel",
     "Children": [
-     "n15",
-     "n16",
-     "n21"
-    ]
-   }
-  },
-  "n15": {
-   "type": "GroupHeader",
-   "typeIndex": 51,
-   "class": null,
-   "props": {
-    "Name": "BackHighContrastBorder"
-   }
-  },
-  "n16": {
-   "type": "downloadState",
-   "typeIndex": 189,
-   "class": null,
-   "props": {
-    "Name": "BackPanelContent",
-    "Layout": "Dock",
-    "Children": [
      "n17",
-     "n20"
+     "n18",
+     "n23"
     ]
    }
   },
   "n17": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "class": "TemplateFlip",
+   "props": {
+    "Name": "BackHighContrastBorder"
+   }
+  },
+  "n18": {
    "type": "downloadState",
    "typeIndex": 189,
-   "class": null,
+   "class": "TemplateFlip",
+   "props": {
+    "Name": "BackPanelContent",
+    "Layout": "Dock",
+    "Children": [
+     "n19",
+     "n22"
+    ]
+   }
+  },
+  "n19": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "class": "TemplateFlip",
    "props": {
     "Name": "BackTitleTextPanel",
     "Alignment": [
@@ -240,43 +269,43 @@
     ],
     "LayoutInput": "Bottom",
     "Children": [
-     "n18"
+     "n20"
     ]
    }
   },
-  "n18": {
+  "n20": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
-   "class": null,
+   "class": "TemplateFlip",
    "props": {
     "Name": "BackTitleText",
     "BoundsType": 7,
     "FadeSize": 0.0,
-    "Style": "n19"
+    "Style": "n21"
    }
   },
-  "n19": {
+  "n21": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
-   "class": null,
+   "class": "TemplateFlip",
    "props": {
     "FontFace": "?static.FontFaceNormal",
     "FontSize": "?static.TileTemplateTileTitleFontSize"
    }
   },
-  "n20": {
+  "n22": {
    "type": "ReaderboardText",
    "typeIndex": 208,
-   "class": null,
+   "class": "TemplateFlip",
    "props": {
     "Name": "BackContentText",
     "LayoutInput": "Top"
    }
   },
-  "n21": {
+  "n23": {
    "type": "GroupHeader",
    "typeIndex": 51,
-   "class": null,
+   "class": "TemplateFlip",
    "props": {
     "Name": "BackImage",
     "SizingPolicy": 3,
@@ -285,22 +314,22 @@
     "ErrorImage": null
    }
   },
-  "n22": {
-   "type": "AsyncHelper",
-   "typeIndex": 97,
-   "class": null,
-   "props": {}
-  },
-  "n23": {
-   "type": "AsyncHelper",
-   "typeIndex": 97,
-   "class": null,
-   "props": {}
-  },
   "n24": {
+   "type": "AsyncHelper",
+   "typeIndex": 97,
+   "class": "TemplateFlip",
+   "props": {}
+  },
+  "n25": {
+   "type": "AsyncHelper",
+   "typeIndex": 97,
+   "class": "TemplateFlip",
+   "props": {}
+  },
+  "n26": {
    "type": "downloadState",
    "typeIndex": 189,
-   "class": null,
+   "class": "TemplateFlipBase",
    "props": {
     "Children": [
      null,
@@ -310,10 +339,10 @@
     ]
    }
   },
-  "n25": {
+  "n27": {
    "type": "CellRectangle",
    "typeIndex": 172,
-   "class": null,
+   "class": "TemplateFlipBase",
    "props": {
     "Interval": 3000,
     "AutoRepeat": false,
@@ -326,14 +355,80 @@
   "TemplateFlipBase",
   "StaticResources"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1",
+    "n4"
+   ],
+   "roots": [
+    "n1",
+    "n4"
+   ],
+   "this": null,
+   "content": null
+  },
+  "TemplateFlip": {
+   "nodes": [
+    "n2",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25"
+   ],
+   "roots": [
+    "n2",
+    "n5",
+    "n6",
+    "n24",
+    "n25"
+   ],
+   "this": "n2",
+   "content": [
+    "n7"
+   ]
+  },
+  "TemplateFlipBase": {
+   "nodes": [
+    "n3",
+    "n26",
+    "n27"
+   ],
+   "roots": [
+    "n3",
+    "n27"
+   ],
+   "this": "n3",
+   "content": [
+    "n26"
+   ]
+  }
+ },
+ "classwise": true,
+ "classwiseSource": "record-index(assumed)",
  "meta": {
   "insns": 818,
   "steps": 766,
-  "nodes": 25,
-  "roots": 7,
+  "nodes": 27,
+  "roots": 9,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

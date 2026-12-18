@@ -8,21 +8,21 @@
   "n3",
   "n4",
   "n5",
+  "n6",
   "n7",
   "n8",
-  "n14",
-  "n15",
-  "n16",
+  "n10",
+  "n11",
   "n17",
   "n18",
-  "n22",
-  "n23",
-  "n24",
+  "n19",
+  "n20",
+  "n21",
   "n25",
   "n26",
-  "n32",
-  "n33",
-  "n34",
+  "n27",
+  "n28",
+  "n29",
   "n35",
   "n36",
   "n37",
@@ -35,7 +35,10 @@
   "n44",
   "n45",
   "n46",
-  "n48"
+  "n47",
+  "n48",
+  "n49",
+  "n51"
  ],
  "rootInfo": [
   {
@@ -54,79 +57,79 @@
    "id": "n3",
    "type": "this:ScrollBarArea",
    "name": null,
-   "subtree": 12
+   "subtree": 7
   },
   {
    "id": "n4",
-   "type": "RotateShow",
+   "type": "this:ClickArea",
    "name": null,
-   "subtree": 1
+   "subtree": 2
   },
   {
    "id": "n5",
-   "type": "RotateShow",
+   "type": "this:ColorClickArea",
    "name": null,
-   "subtree": 1
+   "subtree": 2
+  },
+  {
+   "id": "n6",
+   "type": "this:GraphicClickArea",
+   "name": null,
+   "subtree": 4
   },
   {
    "id": "n7",
-   "type": "TwistInTimeSingleSlice",
+   "type": "RotateShow",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n8",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
    "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n14",
-   "type": "RotateShow",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n15",
-   "type": "RotateShow",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n16",
-   "type": "DrillBackwardIn",
+   "id": "n11",
+   "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n17",
-   "type": "DrillBackwardIn",
+   "type": "RotateShow",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n18",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "DrillBackwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n20",
+   "type": "DrillBackwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n21",
    "type": "Animations",
    "name": "ComponentShow",
    "subtree": 3
-  },
-  {
-   "id": "n22",
-   "type": "PageAnimations",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n23",
-   "type": "PageAnimations",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n24",
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "name": null,
-   "subtree": 1
   },
   {
    "id": "n25",
@@ -141,20 +144,20 @@
    "subtree": 1
   },
   {
-   "id": "n32",
-   "type": "DrillBackwardIn",
+   "id": "n27",
+   "type": "AppToAppBackwardOutInverseAlpha",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n33",
-   "type": "DrillBackwardIn",
+   "id": "n28",
+   "type": "PageAnimations",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n34",
-   "type": "DrillBackwardIn",
+   "id": "n29",
+   "type": "PageAnimations",
    "name": null,
    "subtree": 1
   },
@@ -202,36 +205,54 @@
   },
   {
    "id": "n42",
-   "type": "RotateShow",
+   "type": "DrillBackwardIn",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n43",
-   "type": "RotateShow",
+   "type": "DrillBackwardIn",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n44",
-   "type": "StaggerDelayTotal",
+   "type": "DrillBackwardIn",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n45",
-   "type": "StaggerDelayTotal",
+   "type": "RotateShow",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n46",
-   "type": "PageAnimationBuilder",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n47",
+   "type": "StaggerDelayTotal",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n48",
+   "type": "StaggerDelayTotal",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n49",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n51",
    "type": "ReaderboardMaximumDelay",
    "name": null,
    "subtree": 1
@@ -250,10 +271,10 @@
    "class": "ScrollBar",
    "props": {
     "Content": [
-     "n9"
+     "n12"
     ],
     "Input": [
-     "n21"
+     "n24"
     ]
    }
   },
@@ -263,47 +284,74 @@
    "class": "ScrollBarArea",
    "props": {
     "Content": [
-     "n27",
-     "n50",
-     "n52"
+     "n30"
     ],
     "Input": [
-     "n47",
-     "n49"
+     "n50"
     ]
    }
   },
   "n4": {
-   "type": "RotateShow",
-   "typeIndex": 5,
-   "class": "ScrollBarBase",
-   "props": {}
+   "type": "this:ClickArea",
+   "typeIndex": null,
+   "class": "ClickArea",
+   "props": {
+    "Input": [
+     "n52"
+    ]
+   }
   },
   "n5": {
+   "type": "this:ColorClickArea",
+   "typeIndex": null,
+   "class": "ColorClickArea",
+   "props": {
+    "Content": [
+     "n53"
+    ]
+   }
+  },
+  "n6": {
+   "type": "this:GraphicClickArea",
+   "typeIndex": null,
+   "class": "GraphicClickArea",
+   "props": {
+    "Content": [
+     "n55"
+    ]
+   }
+  },
+  "n7": {
    "type": "RotateShow",
    "typeIndex": 5,
    "class": "ScrollBarBase",
    "props": {}
   },
-  "n6": {
+  "n8": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "ScrollBarBase",
+   "props": {}
+  },
+  "n9": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
    "class": "ScrollBarBase",
    "props": {}
   },
-  "n7": {
+  "n10": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
    "class": "ScrollBar",
    "props": {}
   },
-  "n8": {
+  "n11": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
    "class": "ScrollBar",
    "props": {}
   },
-  "n9": {
+  "n12": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
    "class": "ScrollBar",
@@ -311,11 +359,11 @@
     "Name": "Root",
     "Layout": "Dock",
     "Children": [
-     "n10"
+     "n13"
     ]
    }
   },
-  "n10": {
+  "n13": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
    "class": "ScrollBar",
@@ -323,22 +371,22 @@
     "Name": "Track",
     "Layout": "Dock",
     "Children": [
-     "n11",
-     "n12",
-     "n13"
+     "n14",
+     "n15",
+     "n16"
     ]
    }
   },
-  "n11": {
+  "n14": {
    "type": "GraphicClickArea",
    "typeIndex": 573,
    "class": "ScrollBar",
    "props": {
     "Name": "ScrollUp",
-    "Model": "n6"
+    "Model": "n9"
    }
   },
-  "n12": {
+  "n15": {
    "type": "GraphicClickArea",
    "typeIndex": 573,
    "class": "ScrollBar",
@@ -347,7 +395,7 @@
     "Model": "?sym#5"
    }
   },
-  "n13": {
+  "n16": {
    "type": "ScrollBarArea",
    "typeIndex": 574,
    "class": "ScrollBar",
@@ -361,19 +409,19 @@
     "StartedDragging": "?sym#15"
    }
   },
-  "n14": {
+  "n17": {
    "type": "RotateShow",
    "typeIndex": 5,
    "class": "ScrollBar",
    "props": {}
   },
-  "n15": {
+  "n18": {
    "type": "RotateShow",
    "typeIndex": 5,
    "class": "ScrollBar",
    "props": {}
   },
-  "n16": {
+  "n19": {
    "type": "DrillBackwardIn",
    "typeIndex": 203,
    "class": "ScrollBar",
@@ -385,7 +433,7 @@
     ]
    }
   },
-  "n17": {
+  "n20": {
    "type": "DrillBackwardIn",
    "typeIndex": 203,
    "class": "ScrollBar",
@@ -397,7 +445,7 @@
     ]
    }
   },
-  "n18": {
+  "n21": {
    "type": "Animations",
    "typeIndex": 144,
    "class": "ScrollBar",
@@ -405,12 +453,12 @@
     "Name": "ComponentShow",
     "Type": 1,
     "Keyframes": [
-     "n19",
-     "n20"
+     "n22",
+     "n23"
     ]
    }
   },
-  "n19": {
+  "n22": {
    "type": "DatePicker",
    "typeIndex": 521,
    "class": "ScrollBar",
@@ -424,7 +472,7 @@
     ]
    }
   },
-  "n20": {
+  "n23": {
    "type": "DatePicker",
    "typeIndex": 521,
    "class": "ScrollBar",
@@ -433,7 +481,7 @@
     "Value": 1.0
    }
   },
-  "n21": {
+  "n24": {
    "type": "PageAnimationContext",
    "typeIndex": 532,
    "class": "ScrollBar",
@@ -442,24 +490,6 @@
     "HandlerStage": 6,
     "ClickType": 2
    }
-  },
-  "n22": {
-   "type": "PageAnimations",
-   "typeIndex": 153,
-   "class": "ScrollBarArea",
-   "props": {}
-  },
-  "n23": {
-   "type": "PageAnimations",
-   "typeIndex": 153,
-   "class": "ScrollBarArea",
-   "props": {}
-  },
-  "n24": {
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "typeIndex": 13,
-   "class": "ScrollBarArea",
-   "props": {}
   },
   "n25": {
    "type": "PageAnimations",
@@ -474,17 +504,35 @@
    "props": {}
   },
   "n27": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "class": "ScrollBarArea",
+   "props": {}
+  },
+  "n28": {
+   "type": "PageAnimations",
+   "typeIndex": 153,
+   "class": "ScrollBarArea",
+   "props": {}
+  },
+  "n29": {
+   "type": "PageAnimations",
+   "typeIndex": 153,
+   "class": "ScrollBarArea",
+   "props": {}
+  },
+  "n30": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
    "class": "ScrollBarArea",
    "props": {
     "Name": "Root",
     "Children": [
-     "n28"
+     "n31"
     ]
    }
   },
-  "n28": {
+  "n31": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
    "class": "ScrollBarArea",
@@ -492,13 +540,13 @@
     "Name": "ScrollableRegion",
     "Layout": "Form",
     "Children": [
-     "n29",
-     "n30",
-     "n31"
+     "n32",
+     "n33",
+     "n34"
     ]
    }
   },
-  "n29": {
+  "n32": {
    "type": "ColorClickArea",
    "typeIndex": 577,
    "class": "ScrollBarArea",
@@ -509,7 +557,7 @@
     "Alpha": 0.0
    }
   },
-  "n30": {
+  "n33": {
    "type": "ColorClickArea",
    "typeIndex": 577,
    "class": "ScrollBarArea",
@@ -520,7 +568,7 @@
     "Alpha": 0.0
    }
   },
-  "n31": {
+  "n34": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
    "class": "ScrollBarArea",
@@ -533,7 +581,7 @@
     ]
    }
   },
-  "n32": {
+  "n35": {
    "type": "DrillBackwardIn",
    "typeIndex": 203,
    "class": "ScrollBarArea",
@@ -560,7 +608,7 @@
     ]
    }
   },
-  "n33": {
+  "n36": {
    "type": "DrillBackwardIn",
    "typeIndex": 203,
    "class": "ScrollBarArea",
@@ -582,89 +630,6 @@
     ],
     "Right": [
      4899,
-     1.0,
-     0.0
-    ]
-   }
-  },
-  "n34": {
-   "type": "DrillBackwardIn",
-   "typeIndex": 203,
-   "class": "ScrollBarArea",
-   "props": {
-    "Top": [
-     2611,
-     1.0,
-     0.0
-    ],
-    "Bottom": [
-     4899,
-     1.0,
-     0.0
-    ],
-    "Left": [
-     2611,
-     0.0,
-     0.0
-    ],
-    "Right": [
-     2611,
-     1.0,
-     0.0
-    ]
-   }
-  },
-  "n35": {
-   "type": "DrillBackwardIn",
-   "typeIndex": 203,
-   "class": "ScrollBarArea",
-   "props": {
-    "Top": [
-     2611,
-     0.0,
-     -3.0
-    ],
-    "Bottom": [
-     2611,
-     1.0,
-     3.0
-    ],
-    "Left": [
-     2611,
-     0.0,
-     -3.0
-    ],
-    "Right": [
-     2611,
-     1.0,
-     0.0
-    ],
-    "ContributesToWidth": false,
-    "ContributesToHeight": false
-   }
-  },
-  "n36": {
-   "type": "DrillBackwardIn",
-   "typeIndex": 203,
-   "class": "ScrollBarArea",
-   "props": {
-    "Left": [
-     4899,
-     0.0,
-     0.0
-    ],
-    "Right": [
-     2611,
-     0.0,
-     0.0
-    ],
-    "Top": [
-     2611,
-     0.0,
-     0.0
-    ],
-    "Bottom": [
-     2611,
      1.0,
      0.0
     ]
@@ -675,6 +640,89 @@
    "typeIndex": 203,
    "class": "ScrollBarArea",
    "props": {
+    "Top": [
+     2611,
+     1.0,
+     0.0
+    ],
+    "Bottom": [
+     4899,
+     1.0,
+     0.0
+    ],
+    "Left": [
+     2611,
+     0.0,
+     0.0
+    ],
+    "Right": [
+     2611,
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "n38": {
+   "type": "DrillBackwardIn",
+   "typeIndex": 203,
+   "class": "ScrollBarArea",
+   "props": {
+    "Top": [
+     2611,
+     0.0,
+     -3.0
+    ],
+    "Bottom": [
+     2611,
+     1.0,
+     3.0
+    ],
+    "Left": [
+     2611,
+     0.0,
+     -3.0
+    ],
+    "Right": [
+     2611,
+     1.0,
+     0.0
+    ],
+    "ContributesToWidth": false,
+    "ContributesToHeight": false
+   }
+  },
+  "n39": {
+   "type": "DrillBackwardIn",
+   "typeIndex": 203,
+   "class": "ScrollBarArea",
+   "props": {
+    "Left": [
+     4899,
+     0.0,
+     0.0
+    ],
+    "Right": [
+     2611,
+     0.0,
+     0.0
+    ],
+    "Top": [
+     2611,
+     0.0,
+     0.0
+    ],
+    "Bottom": [
+     2611,
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "n40": {
+   "type": "DrillBackwardIn",
+   "typeIndex": 203,
+   "class": "ScrollBarArea",
+   "props": {
     "Left": [
      4899,
      0.5,
@@ -697,7 +745,7 @@
     ]
    }
   },
-  "n38": {
+  "n41": {
    "type": "DrillBackwardIn",
    "typeIndex": 203,
    "class": "ScrollBarArea",
@@ -724,7 +772,7 @@
     ]
    }
   },
-  "n39": {
+  "n42": {
    "type": "DrillBackwardIn",
    "typeIndex": 203,
    "class": "ScrollBarArea",
@@ -753,49 +801,49 @@
     "ContributesToHeight": false
    }
   },
-  "n40": {
-   "type": "DrillBackwardIn",
-   "typeIndex": 203,
-   "class": "ScrollBarArea",
-   "props": {}
-  },
-  "n41": {
-   "type": "DrillBackwardIn",
-   "typeIndex": 203,
-   "class": "ScrollBarArea",
-   "props": {}
-  },
-  "n42": {
-   "type": "RotateShow",
-   "typeIndex": 5,
-   "class": "ScrollBarArea",
-   "props": {}
-  },
   "n43": {
-   "type": "RotateShow",
-   "typeIndex": 5,
+   "type": "DrillBackwardIn",
+   "typeIndex": 203,
    "class": "ScrollBarArea",
    "props": {}
   },
   "n44": {
-   "type": "StaggerDelayTotal",
-   "typeIndex": 15,
+   "type": "DrillBackwardIn",
+   "typeIndex": 203,
    "class": "ScrollBarArea",
    "props": {}
   },
   "n45": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "ScrollBarArea",
+   "props": {}
+  },
+  "n46": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "ScrollBarArea",
+   "props": {}
+  },
+  "n47": {
    "type": "StaggerDelayTotal",
    "typeIndex": 15,
    "class": "ScrollBarArea",
    "props": {}
   },
-  "n46": {
+  "n48": {
+   "type": "StaggerDelayTotal",
+   "typeIndex": 15,
+   "class": "ScrollBarArea",
+   "props": {}
+  },
+  "n49": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
    "class": "ScrollBarArea",
    "props": {}
   },
-  "n47": {
+  "n50": {
    "type": "SlideFullLeftFadeIn",
    "typeIndex": 575,
    "class": "ScrollBarArea",
@@ -805,10 +853,10 @@
     "DragType": 7
    }
   },
-  "n48": {
+  "n51": {
    "type": "ReaderboardMaximumDelay",
    "typeIndex": 579,
-   "class": "ScrollBarArea",
+   "class": "ClickArea",
    "props": {
     "AutoRepeat": true,
     "Enabled": false,
@@ -816,20 +864,20 @@
     "Color": "?get"
    }
   },
-  "n49": {
+  "n52": {
    "type": "SlideFullLeftFadeIn",
    "typeIndex": 575,
-   "class": "ScrollBarArea",
+   "class": "ClickArea",
    "props": {
     "Name": "Dragger",
     "HandlerStage": 2,
     "DragType": 7
    }
   },
-  "n50": {
+  "n53": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": "ScrollBarArea",
+   "class": "ColorClickArea",
    "props": {
     "Name": "Content",
     "Background": "?get",
@@ -839,31 +887,31 @@
     ]
    }
   },
-  "n51": {
+  "n54": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
-   "class": "ScrollBarArea",
+   "class": "GraphicClickArea",
    "props": {}
   },
-  "n52": {
+  "n55": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": "ScrollBarArea",
+   "class": "GraphicClickArea",
    "props": {
     "Name": "AnimateScroll",
     "Children": [
-     "n53"
+     "n56"
     ]
    }
   },
-  "n53": {
+  "n56": {
    "type": "staggerIndex",
    "typeIndex": 545,
-   "class": "ScrollBarArea",
+   "class": "GraphicClickArea",
    "props": {
     "Name": "Orientation",
     "Font": "?get",
-    "Content": "n51",
+    "Content": "n54",
     "Alignment": [
      2,
      2
@@ -883,14 +931,14 @@
   "ScrollBarBase": {
    "nodes": [
     "n1",
-    "n4",
-    "n5",
-    "n6"
+    "n7",
+    "n8",
+    "n9"
    ],
    "roots": [
     "n1",
-    "n4",
-    "n5"
+    "n7",
+    "n8"
    ],
    "this": "n1",
    "content": null
@@ -898,9 +946,6 @@
   "ScrollBar": {
    "nodes": [
     "n2",
-    "n7",
-    "n8",
-    "n9",
     "n10",
     "n11",
     "n12",
@@ -912,29 +957,29 @@
     "n18",
     "n19",
     "n20",
-    "n21"
+    "n21",
+    "n22",
+    "n23",
+    "n24"
    ],
    "roots": [
     "n2",
-    "n7",
-    "n8",
-    "n14",
-    "n15",
-    "n16",
+    "n10",
+    "n11",
     "n17",
-    "n18"
+    "n18",
+    "n19",
+    "n20",
+    "n21"
    ],
    "this": "n2",
    "content": [
-    "n9"
+    "n12"
    ]
   },
   "ScrollBarArea": {
    "nodes": [
     "n3",
-    "n22",
-    "n23",
-    "n24",
     "n25",
     "n26",
     "n27",
@@ -960,21 +1005,15 @@
     "n47",
     "n48",
     "n49",
-    "n50",
-    "n51",
-    "n52",
-    "n53"
+    "n50"
    ],
    "roots": [
     "n3",
-    "n22",
-    "n23",
-    "n24",
     "n25",
     "n26",
-    "n32",
-    "n33",
-    "n34",
+    "n27",
+    "n28",
+    "n29",
     "n35",
     "n36",
     "n37",
@@ -987,22 +1026,64 @@
     "n44",
     "n45",
     "n46",
-    "n48"
+    "n47",
+    "n48",
+    "n49"
    ],
    "this": "n3",
    "content": [
-    "n27",
-    "n50",
+    "n30"
+   ]
+  },
+  "ClickArea": {
+   "nodes": [
+    "n4",
+    "n51",
     "n52"
+   ],
+   "roots": [
+    "n4",
+    "n51"
+   ],
+   "this": "n4",
+   "content": null
+  },
+  "ColorClickArea": {
+   "nodes": [
+    "n5",
+    "n53"
+   ],
+   "roots": [
+    "n5"
+   ],
+   "this": "n5",
+   "content": [
+    "n53"
+   ]
+  },
+  "GraphicClickArea": {
+   "nodes": [
+    "n6",
+    "n54",
+    "n55",
+    "n56"
+   ],
+   "roots": [
+    "n6"
+   ],
+   "this": "n6",
+   "content": [
+    "n55"
    ]
   }
  },
  "classwise": true,
+ "classwiseSource": "record.class",
  "meta": {
   "insns": 985,
   "steps": 827,
-  "nodes": 53,
-  "roots": 33,
+  "nodes": 56,
+  "roots": 36,
   "warnCount": 0,
   "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }

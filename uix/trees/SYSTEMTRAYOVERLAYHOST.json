@@ -12,7 +12,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:SYSTEMTRAYOVERLAYHOST",
+   "type": "this:SystemTrayOverlayInfo",
    "name": null,
    "subtree": 4
   },
@@ -43,9 +43,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:SYSTEMTRAYOVERLAYHOST",
+   "type": "this:SystemTrayOverlayInfo",
    "typeIndex": null,
-   "class": null,
+   "class": "SystemTrayOverlayInfo",
    "props": {
     "Content": [
      "n2"
@@ -55,7 +55,7 @@
   "n2": {
    "type": "actionCenterPanelLayoutInput",
    "typeIndex": 257,
-   "class": null,
+   "class": "SystemTrayOverlayInfo",
    "props": {
     "Name": "BackgroundClip",
     "Orientation": 1,
@@ -68,7 +68,7 @@
   "n3": {
    "type": "actionCenterPanelLayoutInput",
    "typeIndex": 257,
-   "class": null,
+   "class": "SystemTrayOverlayInfo",
    "props": {
     "Name": "HorizontalClip",
     "Orientation": 0,
@@ -81,7 +81,7 @@
   "n4": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
-   "class": null,
+   "class": "SystemTrayOverlayInfo",
    "props": {
     "Name": "SystemTrayHost",
     "AutomationId": "?get"
@@ -90,7 +90,7 @@
   "n5": {
    "type": "SystemTrayDynamic",
    "typeIndex": 117,
-   "class": null,
+   "class": "SystemTrayOverlayInfo",
    "props": {
     "ViewProperties": "?get"
    }
@@ -98,7 +98,7 @@
   "n6": {
    "type": "AnimDuration",
    "typeIndex": 15,
-   "class": null,
+   "class": "SystemTrayOverlayInfo",
    "props": {
     "Name": "RawClipGoingAwayAnimation",
     "Keyframes": [
@@ -110,7 +110,7 @@
   "n7": {
    "type": "ApplicationBarLabelStyles",
    "typeIndex": 163,
-   "class": null,
+   "class": "SystemTrayOverlayInfo",
    "props": {
     "Time": 0.0,
     "Value": "?get",
@@ -124,7 +124,7 @@
   "n8": {
    "type": "ApplicationBarLabelStyles",
    "typeIndex": 163,
-   "class": null,
+   "class": "SystemTrayOverlayInfo",
    "props": {
     "Time": 1.0,
     "Value": "?get",
@@ -134,7 +134,7 @@
   "n9": {
    "type": "DisplayAwareStyle",
    "typeIndex": 92,
-   "class": null,
+   "class": "SystemTrayOverlayInfo",
    "props": {
     "Name": "ClipGoingAwayAnimation",
     "Source": "n6"
@@ -143,7 +143,7 @@
   "n10": {
    "type": "AnimDuration",
    "typeIndex": 15,
-   "class": null,
+   "class": "SystemTrayOverlayInfo",
    "props": {
     "Name": "ResetClipGoingAwayAnimation",
     "Keyframes": [
@@ -155,7 +155,7 @@
   "n11": {
    "type": "ApplicationBarLabelStyles",
    "typeIndex": 163,
-   "class": null,
+   "class": "SystemTrayOverlayInfo",
    "props": {
     "Time": 0.0,
     "RelativeTo": 3
@@ -164,7 +164,7 @@
   "n12": {
    "type": "ApplicationBarLabelStyles",
    "typeIndex": 163,
-   "class": null,
+   "class": "SystemTrayOverlayInfo",
    "props": {
     "Time": 0.10000000149011612,
     "RelativeTo": 3
@@ -173,7 +173,7 @@
   "n13": {
    "type": "SystemTraySlider",
    "typeIndex": 813,
-   "class": null,
+   "class": "SystemTrayOverlayInfo",
    "props": {
     "StartBigLayoutRotation": "?get"
    }
@@ -183,14 +183,44 @@
   "SystemTrayOverlayInfo",
   "SystemTrayOverlayHost"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "SystemTrayOverlayInfo": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13"
+   ],
+   "roots": [
+    "n1",
+    "n5",
+    "n9",
+    "n10",
+    "n13"
+   ],
+   "this": "n1",
+   "content": [
+    "n2"
+   ]
+  }
+ },
+ "classwise": true,
+ "classwiseSource": "record-index(assumed)",
  "meta": {
   "insns": 361,
   "steps": 254,
   "nodes": 13,
   "roots": 5,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

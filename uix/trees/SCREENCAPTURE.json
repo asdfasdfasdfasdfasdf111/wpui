@@ -4,12 +4,13 @@
  "source": "sysui/blobs/ShellChrome/uib_59.bin",
  "roots": [
   "n1",
-  "n3",
+  "n2",
   "n4",
   "n5",
   "n6",
   "n7",
-  "n11"
+  "n8",
+  "n12"
  ],
  "rootInfo": [
   {
@@ -19,14 +20,14 @@
    "subtree": 2
   },
   {
-   "id": "n3",
-   "type": "InMiniMode",
+   "id": "n2",
+   "type": "this:Animations",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n4",
-   "type": "SizeAnimation",
+   "type": "InMiniMode",
    "name": null,
    "subtree": 1
   },
@@ -38,18 +39,24 @@
   },
   {
    "id": "n6",
-   "type": "navBarHeight",
+   "type": "SizeAnimation",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n7",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
    "type": "AnimDuration",
    "name": "ScreenCaptureFadeIn",
    "subtree": 4
   },
   {
-   "id": "n11",
+   "id": "n12",
    "type": "AnimDuration",
    "name": "ScreenCaptureFadeOut",
    "subtree": 3
@@ -62,11 +69,17 @@
    "class": "ScreenCapture",
    "props": {
     "Content": [
-     "n2"
+     "n3"
     ]
    }
   },
   "n2": {
+   "type": "this:Animations",
+   "typeIndex": null,
+   "class": "Animations",
+   "props": {}
+  },
+  "n3": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
    "class": "ScreenCapture",
@@ -77,7 +90,7 @@
     "Visible": false
    }
   },
-  "n3": {
+  "n4": {
    "type": "InMiniMode",
    "typeIndex": 233,
    "class": "ScreenCapture",
@@ -87,12 +100,6 @@
     "Enabled": false
    }
   },
-  "n4": {
-   "type": "SizeAnimation",
-   "typeIndex": 96,
-   "class": "ScreenCapture",
-   "props": {}
-  },
   "n5": {
    "type": "SizeAnimation",
    "typeIndex": 96,
@@ -100,6 +107,12 @@
    "props": {}
   },
   "n6": {
+   "type": "SizeAnimation",
+   "typeIndex": 96,
+   "class": "ScreenCapture",
+   "props": {}
+  },
+  "n7": {
    "type": "navBarHeight",
    "typeIndex": 19,
    "class": "ScreenCapture",
@@ -107,65 +120,65 @@
     "Priority": 2
    }
   },
-  "n7": {
+  "n8": {
    "type": "AnimDuration",
    "typeIndex": 15,
-   "class": "ScreenCapture",
+   "class": "Animations",
    "props": {
     "Name": "ScreenCaptureFadeIn",
     "Type": 1,
     "Keyframes": [
-     "n8",
      "n9",
-     "n10"
+     "n10",
+     "n11"
     ]
    }
   },
-  "n8": {
+  "n9": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
-   "class": "ScreenCapture",
+   "class": "Animations",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
     "RelativeTo": 1
    }
   },
-  "n9": {
+  "n10": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
-   "class": "ScreenCapture",
+   "class": "Animations",
    "props": {
     "Time": 0.10000000149011612,
     "Value": 1.0
    }
   },
-  "n10": {
+  "n11": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
-   "class": "ScreenCapture",
+   "class": "Animations",
    "props": {
     "Time": 0.20000000298023224,
     "Value": 1.0
    }
   },
-  "n11": {
+  "n12": {
    "type": "AnimDuration",
    "typeIndex": 15,
-   "class": "ScreenCapture",
+   "class": "Animations",
    "props": {
     "Name": "ScreenCaptureFadeOut",
     "Type": 2,
     "Keyframes": [
-     "n12",
-     "n13"
+     "n13",
+     "n14"
     ]
    }
   },
-  "n12": {
+  "n13": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
-   "class": "ScreenCapture",
+   "class": "Animations",
    "props": {
     "Time": 0.0,
     "Value": 1.0,
@@ -176,10 +189,10 @@
     "RelativeTo": 1
    }
   },
-  "n13": {
+  "n14": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
-   "class": "ScreenCapture",
+   "class": "Animations",
    "props": {
     "Time": 0.5,
     "Value": 0.0
@@ -194,40 +207,51 @@
   "ScreenCapture": {
    "nodes": [
     "n1",
-    "n2",
     "n3",
     "n4",
     "n5",
     "n6",
-    "n7",
+    "n7"
+   ],
+   "roots": [
+    "n1",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ],
+   "this": "n1",
+   "content": [
+    "n3"
+   ]
+  },
+  "Animations": {
+   "nodes": [
+    "n2",
     "n8",
     "n9",
     "n10",
     "n11",
     "n12",
-    "n13"
+    "n13",
+    "n14"
    ],
    "roots": [
-    "n1",
-    "n3",
-    "n4",
-    "n5",
-    "n6",
-    "n7",
-    "n11"
+    "n2",
+    "n8",
+    "n12"
    ],
-   "this": "n1",
-   "content": [
-    "n2"
-   ]
+   "this": "n2",
+   "content": null
   }
  },
  "classwise": true,
+ "classwiseSource": "record.class",
  "meta": {
   "insns": 402,
   "steps": 319,
-  "nodes": 13,
-  "roots": 7,
+  "nodes": 14,
+  "roots": 8,
   "warnCount": 0,
   "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }

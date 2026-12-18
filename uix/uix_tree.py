@@ -58,6 +58,9 @@ def classwise_entry(path):
     return _CLASSWISE.get(rel)
 
 
+_CSRC = {}
+
+
 def class_starts(path):
     """-> [(start_pc, class_name), ...]（升序）；None = 没信息"""
     e = classwise_entry(path)
@@ -65,15 +68,21 @@ def class_starts(path):
         return None
     classes = [c["name"] for c in e.get("classes", [])]
     if len(classes) == 1:
+        _CSRC[os.path.abspath(path)] = "single-class"
         return [(0, classes[0])]
     recs = e.get("export_records") or []
     if recs and not any(r.get("class") for r in recs) and len(recs) <= len(classes):
         # 记录里没带 class 名：按 lead 的假设「记录顺序 = typeRefs 顺序」，
-        # 第 i 条 record <-> 第 i 个 class（先用着，agent-1 正在核实）
+        # 第 i 条 record <-> 第 i 个 class（**假设**，见 classwiseSource）
         for i, r in enumerate(recs):
             r = dict(r)
             r["class"] = classes[i]
             recs[i] = r
+        _CSRC[os.path.abspath(path)] = "record-index(assumed)"
+    elif recs and any(r.get("class") for r in recs):
+        _CSRC[os.path.abspath(path)] = "record.class"
+    else:
+        _CSRC[os.path.abspath(path)] = "segments"
     mins = {}
     for r in recs:
         if not r.get("class"):
@@ -677,6 +686,7 @@ def build_tree(path, tmpl_name=None):
         "classes": classes,
         "classGroups": class_groups,
         "classwise": bool(tvm.cstarts),
+        "classwiseSource": _CSRC.get(os.path.abspath(path)),
         "meta": {
             "insns": len(tvm.ins),
             "steps": len(tvm.trace),

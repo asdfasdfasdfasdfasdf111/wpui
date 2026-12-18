@@ -12,7 +12,7 @@
   "n7",
   "n8",
   "n9",
-  "n11",
+  "n10",
   "n12",
   "n13",
   "n14",
@@ -22,22 +22,23 @@
   "n18",
   "n19",
   "n20",
-  "n27",
+  "n21",
   "n28",
   "n29",
   "n30",
   "n31",
   "n32",
-  "n35",
-  "n38",
+  "n33",
+  "n36",
   "n39",
   "n40",
   "n41",
   "n42",
-  "n44",
-  "n48",
+  "n43",
+  "n45",
   "n49",
-  "n50"
+  "n50",
+  "n51"
  ],
  "rootInfo": [
   {
@@ -50,29 +51,29 @@
    "id": "n2",
    "type": "this:ViewCaptionControls",
    "name": null,
-   "subtree": 11
+   "subtree": 6
   },
   {
    "id": "n3",
-   "type": "ApplicationBarSmallLabelStyle",
+   "type": "this:CaptionControlsButton",
    "name": null,
-   "subtree": 1
+   "subtree": 6
   },
   {
    "id": "n4",
-   "type": "CaptionControlsButtonType",
+   "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n5",
-   "type": "ApplicationBarSmallLabelStyle",
+   "type": "CaptionControlsButtonType",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n6",
-   "type": "totalSystemTrayHeight",
+   "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
   },
@@ -95,20 +96,20 @@
    "subtree": 1
   },
   {
-   "id": "n11",
-   "type": "NocenterPanel",
+   "id": "n10",
+   "type": "totalSystemTrayHeight",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n12",
-   "type": "navBarHeight",
+   "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n13",
-   "type": "totalSystemTrayHeight",
+   "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
@@ -126,13 +127,13 @@
   },
   {
    "id": "n16",
-   "type": "ApplicationBar",
+   "type": "totalSystemTrayHeight",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n17",
-   "type": "totalSystemTrayHeight",
+   "type": "ApplicationBar",
    "name": null,
    "subtree": 1
   },
@@ -155,10 +156,10 @@
    "subtree": 1
   },
   {
-   "id": "n27",
-   "type": "CaptionControlsButtonData",
+   "id": "n21",
+   "type": "totalSystemTrayHeight",
    "name": null,
-   "subtree": 2
+   "subtree": 1
   },
   {
    "id": "n28",
@@ -168,13 +169,13 @@
   },
   {
    "id": "n29",
-   "type": "quickSettingsHeight",
+   "type": "CaptionControlsButtonData",
    "name": null,
-   "subtree": 1
+   "subtree": 2
   },
   {
    "id": "n30",
-   "type": "InMiniMode",
+   "type": "quickSettingsHeight",
    "name": null,
    "subtree": 1
   },
@@ -182,35 +183,35 @@
    "id": "n31",
    "type": "InMiniMode",
    "name": null,
-   "subtree": 2
+   "subtree": 1
   },
   {
    "id": "n32",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n33",
    "type": "AnimDuration",
    "name": "ShowAnimation",
    "subtree": 4
   },
   {
-   "id": "n35",
+   "id": "n36",
    "type": "AnimDuration",
    "name": "HideAnimation",
    "subtree": 3
   },
   {
-   "id": "n38",
+   "id": "n39",
    "type": "SizeAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n39",
-   "type": "CaptionControlsButton",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n40",
-   "type": "RawMoveAnimation",
+   "type": "CaptionControlsButton",
    "name": null,
    "subtree": 1
   },
@@ -227,14 +228,14 @@
    "subtree": 1
   },
   {
-   "id": "n44",
-   "type": "CaptionControlsButtonData",
+   "id": "n43",
+   "type": "RawMoveAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n48",
-   "type": "totalSystemTrayHeight",
+   "id": "n45",
+   "type": "CaptionControlsButtonData",
    "name": null,
    "subtree": 1
   },
@@ -246,6 +247,12 @@
   },
   {
    "id": "n50",
+   "type": "totalSystemTrayHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n51",
    "type": "totalSystemTrayHeight",
    "name": null,
    "subtree": 1
@@ -264,28 +271,37 @@
    "class": "ViewCaptionControls",
    "props": {
     "Content": [
-     "n21",
-     "n45"
-    ],
-    "Input": [
-     "n51",
-     "n52"
+     "n22"
     ]
    }
   },
   "n3": {
+   "type": "this:CaptionControlsButton",
+   "typeIndex": null,
+   "class": "CaptionControlsButton",
+   "props": {
+    "Content": [
+     "n46"
+    ],
+    "Input": [
+     "n52",
+     "n53"
+    ]
+   }
+  },
+  "n4": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
    "class": "CaptionControlsButtonData",
    "props": {}
   },
-  "n4": {
+  "n5": {
    "type": "CaptionControlsButtonType",
    "typeIndex": 971,
    "class": "CaptionControlsButtonData",
    "props": {}
   },
-  "n5": {
+  "n6": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
    "class": "CaptionControlsButtonData",
@@ -293,12 +309,6 @@
     "CaptionControlsHiding": false,
     "CaptionControlsClipWidth": "?MathAdd"
    }
-  },
-  "n6": {
-   "type": "totalSystemTrayHeight",
-   "typeIndex": 21,
-   "class": "CaptionControlsButtonData",
-   "props": {}
   },
   "n7": {
    "type": "totalSystemTrayHeight",
@@ -325,21 +335,21 @@
    "props": {}
   },
   "n11": {
+   "type": "totalSystemTrayHeight",
+   "typeIndex": 21,
+   "class": "CaptionControlsButtonData",
+   "props": {}
+  },
+  "n12": {
    "type": "NocenterPanel",
    "typeIndex": 6,
    "class": "CaptionControlsButtonData",
    "props": {}
   },
-  "n12": {
+  "n13": {
    "type": "navBarHeight",
    "typeIndex": 19,
    "class": "CaptionControlsButtonData",
-   "props": {}
-  },
-  "n13": {
-   "type": "totalSystemTrayHeight",
-   "typeIndex": 21,
-   "class": "ViewCaptionControls",
    "props": {}
   },
   "n14": {
@@ -355,14 +365,14 @@
    "props": {}
   },
   "n16": {
-   "type": "ApplicationBar",
-   "typeIndex": 12,
+   "type": "totalSystemTrayHeight",
+   "typeIndex": 21,
    "class": "ViewCaptionControls",
    "props": {}
   },
   "n17": {
-   "type": "totalSystemTrayHeight",
-   "typeIndex": 21,
+   "type": "ApplicationBar",
+   "typeIndex": 12,
    "class": "ViewCaptionControls",
    "props": {}
   },
@@ -385,6 +395,12 @@
    "props": {}
   },
   "n21": {
+   "type": "totalSystemTrayHeight",
+   "typeIndex": 21,
+   "class": "ViewCaptionControls",
+   "props": {}
+  },
+  "n22": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
    "class": "ViewCaptionControls",
@@ -393,13 +409,13 @@
     "Layout": "Dock",
     "Visible": false,
     "Children": [
-     "n22",
      "n23",
-     "n24"
+     "n24",
+     "n25"
     ]
    }
   },
-  "n22": {
+  "n23": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
    "class": "ViewCaptionControls",
@@ -412,7 +428,7 @@
     ]
    }
   },
-  "n23": {
+  "n24": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
    "class": "ViewCaptionControls",
@@ -425,23 +441,17 @@
     ]
    }
   },
-  "n24": {
+  "n25": {
    "type": "CollapseMenus",
    "typeIndex": 258,
    "class": "ViewCaptionControls",
    "props": {
     "Name": "CaptionControlsButtonPanel",
-    "Source": "n10",
+    "Source": "n11",
     "LayoutInput": "Client",
     "Layout": "HorizontalFlow",
     "ContentName": "#InlineContent0.0"
    }
-  },
-  "n25": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
-   "class": "ViewCaptionControls",
-   "props": {}
   },
   "n26": {
    "type": "navBarHeight",
@@ -450,34 +460,40 @@
    "props": {}
   },
   "n27": {
-   "type": "CaptionControlsButtonData",
-   "typeIndex": 973,
+   "type": "navBarHeight",
+   "typeIndex": 19,
    "class": "ViewCaptionControls",
-   "props": {
-    "AutomationId": "MinimizeButton",
-    "ButtonType": 0,
-    "CommandHandler": "n25",
-    "IconPath": "glyphs://Segoe MDL2 Assets,12px!E921"
-   }
+   "props": {}
   },
   "n28": {
    "type": "CaptionControlsButtonData",
    "typeIndex": 973,
    "class": "ViewCaptionControls",
    "props": {
-    "AutomationId": "CloseButton",
-    "ButtonType": 1,
+    "AutomationId": "MinimizeButton",
+    "ButtonType": 0,
     "CommandHandler": "n26",
-    "IconPath": "glyphs://Segoe MDL2 Assets,12px!E8BB"
+    "IconPath": "glyphs://Segoe MDL2 Assets,12px!E921"
    }
   },
   "n29": {
+   "type": "CaptionControlsButtonData",
+   "typeIndex": 973,
+   "class": "ViewCaptionControls",
+   "props": {
+    "AutomationId": "CloseButton",
+    "ButtonType": 1,
+    "CommandHandler": "n27",
+    "IconPath": "glyphs://Segoe MDL2 Assets,12px!E8BB"
+   }
+  },
+  "n30": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
    "class": "ViewCaptionControls",
    "props": {}
   },
-  "n30": {
+  "n31": {
    "type": "InMiniMode",
    "typeIndex": 233,
    "class": "ViewCaptionControls",
@@ -487,7 +503,7 @@
     "Enabled": false
    }
   },
-  "n31": {
+  "n32": {
    "type": "InMiniMode",
    "typeIndex": 233,
    "class": "ViewCaptionControls",
@@ -495,11 +511,11 @@
     "Interval": 2000,
     "AutoRepeat": false,
     "Enabled": false,
-    "Content": "n43",
+    "Content": "n44",
     "Visible": "?prop#3107"
    }
   },
-  "n32": {
+  "n33": {
    "type": "AnimDuration",
    "typeIndex": 15,
    "class": "ViewCaptionControls",
@@ -507,19 +523,10 @@
     "Name": "ShowAnimation",
     "Type": 1,
     "Keyframes": [
-     "n33",
-     "n34"
+     "n34",
+     "n35"
     ],
-    "Content": "n26"
-   }
-  },
-  "n33": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "class": "ViewCaptionControls",
-   "props": {
-    "Time": 0.0,
-    "Value": 0.0
+    "Content": "n27"
    }
   },
   "n34": {
@@ -527,11 +534,20 @@
    "typeIndex": 173,
    "class": "ViewCaptionControls",
    "props": {
+    "Time": 0.0,
+    "Value": 0.0
+   }
+  },
+  "n35": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "ViewCaptionControls",
+   "props": {
     "Time": 0.0010000000474974513,
     "Value": 1.0
    }
   },
-  "n35": {
+  "n36": {
    "type": "AnimDuration",
    "typeIndex": 15,
    "class": "ViewCaptionControls",
@@ -539,13 +555,13 @@
     "Name": "HideAnimation",
     "Type": 2,
     "Keyframes": [
-     "n36",
-     "n37"
+     "n37",
+     "n38"
     ],
     "Background": "?prop#3108"
    }
   },
-  "n36": {
+  "n37": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
    "class": "ViewCaptionControls",
@@ -554,7 +570,7 @@
     "Value": 1.0
    }
   },
-  "n37": {
+  "n38": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
    "class": "ViewCaptionControls",
@@ -563,13 +579,13 @@
     "Value": 0.0
    }
   },
-  "n38": {
+  "n39": {
    "type": "SizeAnimation",
    "typeIndex": 96,
    "class": "ViewCaptionControls",
    "props": {}
   },
-  "n39": {
+  "n40": {
    "type": "CaptionControlsButton",
    "typeIndex": 977,
    "class": "ViewCaptionControls",
@@ -577,74 +593,74 @@
     "ButtonData": "?sym#29"
    }
   },
-  "n40": {
+  "n41": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
-   "class": "ViewCaptionControls",
+   "class": "CaptionControlsButton",
    "props": {
     "Source": "?prop#3105",
     "TintColor": "?prop#3106"
    }
   },
-  "n41": {
+  "n42": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
-   "class": "ViewCaptionControls",
+   "class": "CaptionControlsButton",
    "props": {
     "Source": "?prop#3105",
     "TintColor": "?prop#3110"
    }
   },
-  "n42": {
+  "n43": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
-   "class": "ViewCaptionControls",
+   "class": "CaptionControlsButton",
    "props": {
     "Source": "?prop#3105",
     "TintColor": "?prop#3111"
    }
   },
-  "n43": {
+  "n44": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
-   "class": "ViewCaptionControls",
+   "class": "CaptionControlsButton",
    "props": {
     "Source": "?static.ThresholdBorderAccentUri",
     "ChromaReplacement": "?prop#3106"
    }
   },
-  "n44": {
+  "n45": {
    "type": "CaptionControlsButtonData",
    "typeIndex": 973,
-   "class": "ViewCaptionControls",
+   "class": "CaptionControlsButton",
    "props": {}
   },
-  "n45": {
+  "n46": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": "ViewCaptionControls",
+   "class": "CaptionControlsButton",
    "props": {
     "Name": "Root",
     "MinimumSize": "?static.CaptionControls_ButtonSize",
     "MaximumSize": "?static.CaptionControls_ButtonSize",
     "Children": [
-     "n46",
-     "n47"
+     "n47",
+     "n48"
     ]
-   }
-  },
-  "n46": {
-   "type": "AlphaAnimation",
-   "typeIndex": 215,
-   "class": "ViewCaptionControls",
-   "props": {
-    "Name": "HighContrastBorder"
    }
   },
   "n47": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
-   "class": "ViewCaptionControls",
+   "class": "CaptionControlsButton",
+   "props": {
+    "Name": "HighContrastBorder"
+   }
+  },
+  "n48": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "class": "CaptionControlsButton",
    "props": {
     "Name": "ButtonIcon",
     "Alignment": [
@@ -653,37 +669,37 @@
     ]
    }
   },
-  "n48": {
-   "type": "totalSystemTrayHeight",
-   "typeIndex": 21,
-   "class": "ViewCaptionControls",
-   "props": {}
-  },
   "n49": {
    "type": "totalSystemTrayHeight",
    "typeIndex": 21,
-   "class": "ViewCaptionControls",
+   "class": "CaptionControlsButton",
    "props": {}
   },
   "n50": {
    "type": "totalSystemTrayHeight",
    "typeIndex": 21,
-   "class": "ViewCaptionControls",
+   "class": "CaptionControlsButton",
    "props": {}
   },
   "n51": {
+   "type": "totalSystemTrayHeight",
+   "typeIndex": 21,
+   "class": "CaptionControlsButton",
+   "props": {}
+  },
+  "n52": {
    "type": "actionCenterUIType",
    "typeIndex": 236,
-   "class": "ViewCaptionControls",
+   "class": "CaptionControlsButton",
    "props": {
     "Name": "Dragger",
     "Handle": false
    }
   },
-  "n52": {
+  "n53": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
-   "class": "ViewCaptionControls",
+   "class": "CaptionControlsButton",
    "props": {
     "Name": "Clicker",
     "HandlerStage": 2,
@@ -700,7 +716,6 @@
   "CaptionControlsButtonData": {
    "nodes": [
     "n1",
-    "n3",
     "n4",
     "n5",
     "n6",
@@ -709,19 +724,20 @@
     "n9",
     "n10",
     "n11",
-    "n12"
+    "n12",
+    "n13"
    ],
    "roots": [
     "n1",
-    "n3",
     "n4",
     "n5",
     "n6",
     "n7",
     "n8",
     "n9",
-    "n11",
-    "n12"
+    "n10",
+    "n12",
+    "n13"
    ],
    "this": "n1",
    "content": null
@@ -729,7 +745,6 @@
   "ViewCaptionControls": {
    "nodes": [
     "n2",
-    "n13",
     "n14",
     "n15",
     "n16",
@@ -756,7 +771,36 @@
     "n37",
     "n38",
     "n39",
-    "n40",
+    "n40"
+   ],
+   "roots": [
+    "n2",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n36",
+    "n39",
+    "n40"
+   ],
+   "this": "n2",
+   "content": [
+    "n22"
+   ]
+  },
+  "CaptionControlsButton": {
+   "nodes": [
+    "n3",
     "n41",
     "n42",
     "n43",
@@ -768,48 +812,32 @@
     "n49",
     "n50",
     "n51",
-    "n52"
+    "n52",
+    "n53"
    ],
    "roots": [
-    "n2",
-    "n13",
-    "n14",
-    "n15",
-    "n16",
-    "n17",
-    "n18",
-    "n19",
-    "n20",
-    "n27",
-    "n28",
-    "n29",
-    "n30",
-    "n31",
-    "n32",
-    "n35",
-    "n38",
-    "n39",
-    "n40",
+    "n3",
     "n41",
     "n42",
-    "n44",
-    "n48",
+    "n43",
+    "n45",
     "n49",
-    "n50"
+    "n50",
+    "n51"
    ],
-   "this": "n2",
+   "this": "n3",
    "content": [
-    "n21",
-    "n45"
+    "n46"
    ]
   }
  },
  "classwise": true,
+ "classwiseSource": "record.class",
  "meta": {
   "insns": 719,
   "steps": 647,
-  "nodes": 52,
-  "roots": 35,
+  "nodes": 53,
+  "roots": 36,
   "warnCount": 0,
   "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }

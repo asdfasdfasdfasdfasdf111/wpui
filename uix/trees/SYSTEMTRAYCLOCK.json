@@ -4,11 +4,11 @@
  "source": "sysui/blobs/ShellChrome/uib_74.bin",
  "roots": [
   "n1",
-  "n6",
+  "n2",
   "n7",
   "n8",
-  "n11",
-  "n14",
+  "n9",
+  "n12",
   "n15",
   "n16",
   "n17",
@@ -17,130 +17,137 @@
   "n20",
   "n21",
   "n22",
-  "n26",
-  "n29",
-  "n34",
+  "n23",
+  "n27",
+  "n30",
   "n35",
   "n36",
-  "n37"
+  "n37",
+  "n38"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:SystemTrayClockOverlayHost",
    "name": null,
-   "subtree": 5
+   "subtree": 2
   },
   {
-   "id": "n6",
+   "id": "n2",
+   "type": "this:SystemTrayClock",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n7",
    "type": "Clock",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n7",
+   "id": "n8",
    "type": "SystemTrayDynamic",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n8",
+   "id": "n9",
    "type": "AnimDuration",
    "name": "ClockMoveAnimation",
    "subtree": 3
   },
   {
-   "id": "n11",
+   "id": "n12",
    "type": "AnimDuration",
    "name": "ClockTransportAnimation",
    "subtree": 3
   },
   {
-   "id": "n14",
+   "id": "n15",
    "type": "DisplayAwareStyle",
    "name": "ClockRainDownAnimation",
    "subtree": 1
   },
   {
-   "id": "n15",
+   "id": "n16",
    "type": "DisplayAwareStyle",
    "name": "ClockRainDownAnimation90",
    "subtree": 1
   },
   {
-   "id": "n16",
+   "id": "n17",
    "type": "DisplayAwareStyle",
    "name": "ClockRainDownAnimation180",
    "subtree": 1
   },
   {
-   "id": "n17",
+   "id": "n18",
    "type": "DisplayAwareStyle",
    "name": "ClockRainDownAnimation270",
    "subtree": 1
   },
   {
-   "id": "n18",
+   "id": "n19",
    "type": "DisplayAwareStyle",
    "name": "ClockRainUpAnimation",
    "subtree": 1
   },
   {
-   "id": "n19",
+   "id": "n20",
    "type": "DisplayAwareStyle",
    "name": "ClockRainUpAnimation90",
    "subtree": 1
   },
   {
-   "id": "n20",
+   "id": "n21",
    "type": "DisplayAwareStyle",
    "name": "ClockRainUpAnimation180",
    "subtree": 1
   },
   {
-   "id": "n21",
+   "id": "n22",
    "type": "DisplayAwareStyle",
    "name": "ClockRainUpAnimation270",
    "subtree": 1
   },
   {
-   "id": "n22",
+   "id": "n23",
    "type": "AnimDuration",
    "name": "ClockFadeIn",
    "subtree": 4
   },
   {
-   "id": "n26",
+   "id": "n27",
    "type": "AnimDuration",
    "name": "ClockAppear",
    "subtree": 3
   },
   {
-   "id": "n29",
+   "id": "n30",
    "type": "AnimDuration",
    "name": "ClockDisappear",
    "subtree": 3
   },
   {
-   "id": "n34",
+   "id": "n35",
    "type": "ApplicationBarMediumLabelStyle",
    "name": "ClockShowAnimation",
    "subtree": 3
   },
   {
-   "id": "n35",
+   "id": "n36",
    "type": "ApplicationBarMediumLabelStyle",
    "name": "ClockHideAnimation",
    "subtree": 3
   },
   {
-   "id": "n36",
+   "id": "n37",
    "type": "SizeAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n37",
+   "id": "n38",
    "type": "SystemTraySlider",
    "name": null,
    "subtree": 1
@@ -153,12 +160,21 @@
    "class": "SystemTrayClockOverlayHost",
    "props": {
     "Content": [
-     "n2",
      "n3"
     ]
    }
   },
   "n2": {
+   "type": "this:SystemTrayClock",
+   "typeIndex": null,
+   "class": "SystemTrayClock",
+   "props": {
+    "Content": [
+     "n4"
+    ]
+   }
+  },
+  "n3": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
    "class": "SystemTrayClockOverlayHost",
@@ -167,10 +183,10 @@
     "AutomationId": "?get"
    }
   },
-  "n3": {
+  "n4": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "Root",
     "Layout": "HorizontalFlow",
@@ -179,25 +195,25 @@
      1
     ],
     "Children": [
-     "n4"
-    ]
-   }
-  },
-  "n4": {
-   "type": "private_UpdateNocenterPanelMaximumHeight",
-   "typeIndex": 167,
-   "class": "SystemTrayClockOverlayHost",
-   "props": {
-    "Name": "RotateRoot",
-    "Children": [
      "n5"
     ]
    }
   },
   "n5": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "class": "SystemTrayClock",
+   "props": {
+    "Name": "RotateRoot",
+    "Children": [
+     "n6"
+    ]
+   }
+  },
+  "n6": {
    "type": "SystemTrayClockText",
    "typeIndex": 962,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "SystemTrayClockText",
     "TrayHelper": "?sym#26",
@@ -208,37 +224,37 @@
     ]
    }
   },
-  "n6": {
+  "n7": {
    "type": "Clock",
    "typeIndex": 519,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {}
   },
-  "n7": {
+  "n8": {
    "type": "SystemTrayDynamic",
    "typeIndex": 117,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "ViewProperties": "?get"
    }
   },
-  "n8": {
+  "n9": {
    "type": "AnimDuration",
    "typeIndex": 15,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "ClockMoveAnimation",
     "Type": 3,
     "Keyframes": [
-     "n9",
-     "n10"
+     "n10",
+     "n11"
     ]
    }
   },
-  "n9": {
+  "n10": {
    "type": "SipHost",
    "typeIndex": 158,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Time": 0.0,
     "RelativeTo": 1,
@@ -248,31 +264,31 @@
     ]
    }
   },
-  "n10": {
+  "n11": {
    "type": "SipHost",
    "typeIndex": 158,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Time": 1.0,
     "RelativeTo": 3
    }
   },
-  "n11": {
+  "n12": {
    "type": "AnimDuration",
    "typeIndex": 15,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "ClockTransportAnimation",
     "Keyframes": [
-     "n12",
-     "n13"
+     "n13",
+     "n14"
     ]
    }
   },
-  "n12": {
+  "n13": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
@@ -283,209 +299,209 @@
     ]
    }
   },
-  "n13": {
+  "n14": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Time": 1.0,
     "Value": 1.0,
     "RelativeTo": 3
    }
   },
-  "n14": {
+  "n15": {
    "type": "DisplayAwareStyle",
    "typeIndex": 92,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "ClockRainDownAnimation",
     "Source": "?static.SystemTrayIconRainDown",
     "Delay": 0.0
    }
   },
-  "n15": {
+  "n16": {
    "type": "DisplayAwareStyle",
    "typeIndex": 92,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "ClockRainDownAnimation90",
     "Source": "?static.SystemTrayClockRainDown90",
     "Delay": 0.0
    }
   },
-  "n16": {
+  "n17": {
    "type": "DisplayAwareStyle",
    "typeIndex": 92,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "ClockRainDownAnimation180",
     "Source": "?static.SystemTrayClockRainDown180",
     "Delay": 0.0
    }
   },
-  "n17": {
+  "n18": {
    "type": "DisplayAwareStyle",
    "typeIndex": 92,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "ClockRainDownAnimation270",
     "Source": "?static.SystemTrayClockRainDown270",
     "Delay": 0.0
    }
   },
-  "n18": {
+  "n19": {
    "type": "DisplayAwareStyle",
    "typeIndex": 92,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "ClockRainUpAnimation",
     "Source": "?static.SystemTrayIconRainUp",
     "Delay": 0.0
    }
   },
-  "n19": {
+  "n20": {
    "type": "DisplayAwareStyle",
    "typeIndex": 92,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "ClockRainUpAnimation90",
     "Source": "?static.SystemTrayClockRainUp90",
     "Delay": 0.0
    }
   },
-  "n20": {
+  "n21": {
    "type": "DisplayAwareStyle",
    "typeIndex": 92,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "ClockRainUpAnimation180",
     "Source": "?static.SystemTrayClockRainUp180",
     "Delay": 0.0
    }
   },
-  "n21": {
+  "n22": {
    "type": "DisplayAwareStyle",
    "typeIndex": 92,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "ClockRainUpAnimation270",
     "Source": "?static.SystemTrayClockRainUp270",
     "Delay": 0.0
    }
   },
-  "n22": {
+  "n23": {
    "type": "AnimDuration",
    "typeIndex": 15,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "ClockFadeIn",
     "Keyframes": [
-     "n23",
      "n24",
-     "n25"
+     "n25",
+     "n26"
     ]
-   }
-  },
-  "n23": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "class": "SystemTrayClockOverlayHost",
-   "props": {
-    "Time": 0.0,
-    "Value": 0.0
    }
   },
   "n24": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
-    "Time": 0.5,
+    "Time": 0.0,
     "Value": 0.0
    }
   },
   "n25": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
+   "props": {
+    "Time": 0.5,
+    "Value": 0.0
+   }
+  },
+  "n26": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "SystemTrayClock",
    "props": {
     "Time": 0.800000011920929,
     "Value": 1.0
    }
   },
-  "n26": {
+  "n27": {
    "type": "AnimDuration",
    "typeIndex": 15,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "ClockAppear",
     "Keyframes": [
-     "n27",
-     "n28"
+     "n28",
+     "n29"
     ]
-   }
-  },
-  "n27": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "class": "SystemTrayClockOverlayHost",
-   "props": {
-    "Time": 0.0,
-    "Value": 1.0
    }
   },
   "n28": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
+   "props": {
+    "Time": 0.0,
+    "Value": 1.0
+   }
+  },
+  "n29": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "SystemTrayClock",
    "props": {
     "Time": 0.0010000000474974513,
     "Value": 1.0
    }
   },
-  "n29": {
+  "n30": {
    "type": "AnimDuration",
    "typeIndex": 15,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "Name": "ClockDisappear",
     "Keyframes": [
-     "n30",
-     "n31"
+     "n31",
+     "n32"
     ]
-   }
-  },
-  "n30": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "class": "SystemTrayClockOverlayHost",
-   "props": {
-    "Time": 0.0,
-    "Value": 0.0
    }
   },
   "n31": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0
+   }
+  },
+  "n32": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "SystemTrayClock",
    "props": {
     "Time": 0.0010000000474974513,
     "Value": 0.0
    }
   },
-  "n32": {
+  "n33": {
    "type": "UpdateCanBeExpandedLater",
    "typeIndex": 16,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "ChosenIndex": 0,
-    "Options": "n33"
+    "Options": "n34"
    }
   },
-  "n33": {
+  "n34": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "#65535": [
      "Rain",
@@ -497,52 +513,52 @@
     ]
    }
   },
-  "n34": {
-   "type": "ApplicationBarMediumLabelStyle",
-   "typeIndex": 17,
-   "class": "SystemTrayClockOverlayHost",
-   "props": {
-    "Name": "ClockShowAnimation",
-    "Expression": "n32",
-    "Type": 1,
-    "Options": {
-     "Showing": "n14",
-     "Keypad_KeypadButtonPanelAreaHeight": "n15",
-     "DeviceLockCredentialsModel": "n16",
-     "SelectedCredential": "n17",
-     "ApplicationBar_ApplicationMenuSize4ItemsCustomUri": "n22",
-     "IsReady": "n26"
-    }
-   }
-  },
   "n35": {
    "type": "ApplicationBarMediumLabelStyle",
    "typeIndex": 17,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
-    "Name": "ClockHideAnimation",
-    "Expression": "n32",
-    "Type": 2,
+    "Name": "ClockShowAnimation",
+    "Expression": "n33",
+    "Type": 1,
     "Options": {
-     "Showing": "n18",
-     "Keypad_KeypadButtonPanelAreaHeight": "n19",
-     "DeviceLockCredentialsModel": "n20",
-     "SelectedCredential": "n21",
-     "ApplicationBar_ApplicationMenuSize4ItemsCustomUri": "?static.MessageToastFadeOut",
-     "IsReady": "n29"
+     "Showing": "n15",
+     "Keypad_KeypadButtonPanelAreaHeight": "n16",
+     "DeviceLockCredentialsModel": "n17",
+     "SelectedCredential": "n18",
+     "ApplicationBar_ApplicationMenuSize4ItemsCustomUri": "n23",
+     "IsReady": "n27"
     }
    }
   },
   "n36": {
-   "type": "SizeAnimation",
-   "typeIndex": 96,
-   "class": "SystemTrayClockOverlayHost",
-   "props": {}
+   "type": "ApplicationBarMediumLabelStyle",
+   "typeIndex": 17,
+   "class": "SystemTrayClock",
+   "props": {
+    "Name": "ClockHideAnimation",
+    "Expression": "n33",
+    "Type": 2,
+    "Options": {
+     "Showing": "n19",
+     "Keypad_KeypadButtonPanelAreaHeight": "n20",
+     "DeviceLockCredentialsModel": "n21",
+     "SelectedCredential": "n22",
+     "ApplicationBar_ApplicationMenuSize4ItemsCustomUri": "?static.MessageToastFadeOut",
+     "IsReady": "n30"
+    }
+   }
   },
   "n37": {
+   "type": "SizeAnimation",
+   "typeIndex": 96,
+   "class": "SystemTrayClock",
+   "props": {}
+  },
+  "n38": {
    "type": "SystemTraySlider",
    "typeIndex": 813,
-   "class": "SystemTrayClockOverlayHost",
+   "class": "SystemTrayClock",
    "props": {
     "StartBigLayoutRotation": "?get"
    }
@@ -556,8 +572,19 @@
   "SystemTrayClockOverlayHost": {
    "nodes": [
     "n1",
+    "n3"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": "n1",
+   "content": [
+    "n3"
+   ]
+  },
+  "SystemTrayClock": {
+   "nodes": [
     "n2",
-    "n3",
     "n4",
     "n5",
     "n6",
@@ -591,15 +618,15 @@
     "n34",
     "n35",
     "n36",
-    "n37"
+    "n37",
+    "n38"
    ],
    "roots": [
-    "n1",
-    "n6",
+    "n2",
     "n7",
     "n8",
-    "n11",
-    "n14",
+    "n9",
+    "n12",
     "n15",
     "n16",
     "n17",
@@ -608,26 +635,27 @@
     "n20",
     "n21",
     "n22",
-    "n26",
-    "n29",
-    "n34",
+    "n23",
+    "n27",
+    "n30",
     "n35",
     "n36",
-    "n37"
+    "n37",
+    "n38"
    ],
-   "this": "n1",
+   "this": "n2",
    "content": [
-    "n2",
-    "n3"
+    "n4"
    ]
   }
  },
  "classwise": true,
+ "classwiseSource": "record.class",
  "meta": {
   "insns": 749,
   "steps": 577,
-  "nodes": 37,
-  "roots": 20,
+  "nodes": 38,
+  "roots": 21,
   "warnCount": 0,
   "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }

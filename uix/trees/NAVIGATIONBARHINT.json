@@ -13,8 +13,8 @@
   "n8",
   "n9",
   "n10",
-  "n19",
-  "n22",
+  "n11",
+  "n20",
   "n23",
   "n24",
   "n25",
@@ -28,7 +28,8 @@
   "n33",
   "n34",
   "n35",
-  "n38"
+  "n36",
+  "n39"
  ],
  "rootInfo": [
   {
@@ -45,85 +46,85 @@
   },
   {
    "id": "n3",
-   "type": "Handlebar",
+   "type": "this:HintCheckBoxStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n4",
-   "type": "ApplicationBarUIAProxy",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n5",
    "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
+   "id": "n5",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
    "id": "n6",
-   "type": "totalSystemTrayHeight",
+   "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n7",
-   "type": "ThemeOverride",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n8",
-   "type": "NocenterPanel",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n9",
    "type": "totalSystemTrayHeight",
    "name": null,
    "subtree": 1
   },
   {
+   "id": "n8",
+   "type": "ThemeOverride",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
    "id": "n10",
+   "type": "totalSystemTrayHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n11",
    "type": "RawMoveAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n19",
+   "id": "n20",
    "type": "ApplicationBar",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n22",
+   "id": "n23",
    "type": "ApplicationBarMediumLabelStyle",
    "name": "MoveAnimation",
    "subtree": 3
   },
   {
-   "id": "n23",
+   "id": "n24",
    "type": "DisplayAwareStyle",
    "name": "Show",
    "subtree": 1
   },
   {
-   "id": "n24",
+   "id": "n25",
    "type": "DisplayAwareStyle",
    "name": "Hide",
    "subtree": 1
   },
   {
-   "id": "n25",
-   "type": "SizeAnimation",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n26",
-   "type": "RawMoveAnimation",
+   "type": "SizeAnimation",
    "name": null,
    "subtree": 1
   },
@@ -165,24 +166,30 @@
   },
   {
    "id": "n33",
-   "type": "HintButtonStyle",
+   "type": "RawMoveAnimation",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n34",
-   "type": "HintCheckBoxStyle",
+   "type": "HintButtonStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n35",
+   "type": "HintCheckBoxStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n36",
    "type": "AnimDuration",
    "name": "HintMoveUp",
    "subtree": 3
   },
   {
-   "id": "n38",
+   "id": "n39",
    "type": "AnimDuration",
    "name": "HintMoveDown",
    "subtree": 3
@@ -195,7 +202,7 @@
    "class": "NavigationBarHint",
    "props": {
     "Content": [
-     "n11"
+     "n12"
     ]
    }
   },
@@ -206,48 +213,54 @@
    "props": {}
   },
   "n3": {
+   "type": "this:HintCheckBoxStyle",
+   "typeIndex": null,
+   "class": "HintCheckBoxStyle",
+   "props": {}
+  },
+  "n4": {
    "type": "Handlebar",
    "typeIndex": 11,
    "class": "NavigationBarHint",
    "props": {}
   },
-  "n4": {
+  "n5": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
    "class": "NavigationBarHint",
    "props": {}
   },
-  "n5": {
+  "n6": {
    "type": "Handlebar",
    "typeIndex": 11,
    "class": "NavigationBarHint",
    "props": {}
   },
-  "n6": {
+  "n7": {
    "type": "totalSystemTrayHeight",
    "typeIndex": 21,
    "class": "NavigationBarHint",
    "props": {}
   },
-  "n7": {
+  "n8": {
    "type": "ThemeOverride",
    "typeIndex": 106,
    "class": "NavigationBarHint",
    "props": {}
   },
-  "n8": {
+  "n9": {
    "type": "NocenterPanel",
    "typeIndex": 6,
    "class": "NavigationBarHint",
    "props": {}
   },
-  "n9": {
+  "n10": {
    "type": "totalSystemTrayHeight",
    "typeIndex": 21,
    "class": "NavigationBarHint",
    "props": {}
   },
-  "n10": {
+  "n11": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
    "class": "NavigationBarHint",
@@ -256,7 +269,7 @@
     "TintColor": "?get"
    }
   },
-  "n11": {
+  "n12": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
    "class": "NavigationBarHint",
@@ -268,13 +281,13 @@
     ],
     "Visible": false,
     "Children": [
-     "n12",
      "n13",
-     "n18"
+     "n14",
+     "n19"
     ]
    }
   },
-  "n12": {
+  "n13": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
    "class": "NavigationBarHint",
@@ -292,7 +305,7 @@
     "Visible": false
    }
   },
-  "n13": {
+  "n14": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
    "class": "NavigationBarHint",
@@ -301,14 +314,14 @@
     "Layout": "Dock",
     "Padding": "?static.NavBar_UserEducationHintPanelPadding",
     "Children": [
-     "n14",
      "n15",
      "n16",
-     "n17"
+     "n17",
+     "n18"
     ]
    }
   },
-  "n14": {
+  "n15": {
    "type": "NoKeyFocusCheckBox",
    "typeIndex": 926,
    "class": "NavigationBarHint",
@@ -324,7 +337,7 @@
     "AutomationId": "HintCheckBox"
    }
   },
-  "n15": {
+  "n16": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
    "class": "NavigationBarHint",
@@ -337,7 +350,7 @@
     ]
    }
   },
-  "n16": {
+  "n17": {
    "type": "Label",
    "typeIndex": 218,
    "class": "NavigationBarHint",
@@ -355,7 +368,7 @@
     "WordWrap": true
    }
   },
-  "n17": {
+  "n18": {
    "type": "NoKeyFocusButton",
    "typeIndex": 927,
    "class": "NavigationBarHint",
@@ -371,7 +384,7 @@
     "AutomationId": "HintButton"
    }
   },
-  "n18": {
+  "n19": {
    "type": "DeadZone",
    "typeIndex": 448,
    "class": "NavigationBarHint",
@@ -379,22 +392,22 @@
     "Name": "DeadZone"
    }
   },
-  "n19": {
+  "n20": {
    "type": "ApplicationBar",
    "typeIndex": 12,
    "class": "NavigationBarHint",
    "props": {}
   },
-  "n20": {
+  "n21": {
    "type": "UpdateCanBeExpandedLater",
    "typeIndex": 16,
    "class": "NavigationBarHint",
    "props": {
-    "Options": "n21",
+    "Options": "n22",
     "ChosenIndex": 2
    }
   },
-  "n21": {
+  "n22": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
    "class": "NavigationBarHint",
@@ -406,21 +419,21 @@
     ]
    }
   },
-  "n22": {
+  "n23": {
    "type": "ApplicationBarMediumLabelStyle",
    "typeIndex": 17,
    "class": "NavigationBarHint",
    "props": {
     "Name": "MoveAnimation",
-    "Expression": "n20",
+    "Expression": "n21",
     "Type": 3,
     "Options": {
-     "LOCK_YES_KEY": "n23",
-     "LOCK_NO_KEY": "n24"
+     "LOCK_YES_KEY": "n24",
+     "LOCK_NO_KEY": "n25"
     }
    }
   },
-  "n23": {
+  "n24": {
    "type": "DisplayAwareStyle",
    "typeIndex": 92,
    "class": "NavigationBarHint",
@@ -429,7 +442,7 @@
     "Source": "?static.HintMoveUp"
    }
   },
-  "n24": {
+  "n25": {
    "type": "DisplayAwareStyle",
    "typeIndex": 92,
    "class": "NavigationBarHint",
@@ -438,20 +451,11 @@
     "Source": "?static.HintMoveDown"
    }
   },
-  "n25": {
+  "n26": {
    "type": "SizeAnimation",
    "typeIndex": 96,
    "class": "NavigationBarHint",
    "props": {}
-  },
-  "n26": {
-   "type": "RawMoveAnimation",
-   "typeIndex": 55,
-   "class": "NavigationBarHint",
-   "props": {
-    "Source": "?static.ThresholdBorderAccentUri",
-    "ChromaReplacement": "?call.Interpolation"
-   }
   },
   "n27": {
    "type": "RawMoveAnimation",
@@ -465,10 +469,10 @@
   "n28": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
-   "class": "HintButtonStyle",
+   "class": "NavigationBarHint",
    "props": {
-    "Source": "glyphs://Segoe MDL2 Assets,20px!E001",
-    "TintColor": "?call.Interpolation"
+    "Source": "?static.ThresholdBorderAccentUri",
+    "ChromaReplacement": "?call.Interpolation"
    }
   },
   "n29": {
@@ -485,8 +489,8 @@
    "typeIndex": 55,
    "class": "HintButtonStyle",
    "props": {
-    "Source": "?static.ThresholdBorderAccentUri",
-    "ChromaReplacement": "?call.Interpolation"
+    "Source": "glyphs://Segoe MDL2 Assets,20px!E001",
+    "TintColor": "?call.Interpolation"
    }
   },
   "n31": {
@@ -508,73 +512,43 @@
    }
   },
   "n33": {
-   "type": "HintButtonStyle",
-   "typeIndex": 923,
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
    "class": "HintButtonStyle",
-   "props": {}
+   "props": {
+    "Source": "?static.ThresholdBorderAccentUri",
+    "ChromaReplacement": "?call.Interpolation"
+   }
   },
   "n34": {
-   "type": "HintCheckBoxStyle",
-   "typeIndex": 924,
-   "class": "HintButtonStyle",
+   "type": "HintButtonStyle",
+   "typeIndex": 923,
+   "class": "HintCheckBoxStyle",
    "props": {}
   },
   "n35": {
+   "type": "HintCheckBoxStyle",
+   "typeIndex": 924,
+   "class": "HintCheckBoxStyle",
+   "props": {}
+  },
+  "n36": {
    "type": "AnimDuration",
    "typeIndex": 15,
-   "class": "HintButtonStyle",
+   "class": "HintCheckBoxStyle",
    "props": {
     "Name": "HintMoveUp",
     "Type": 3,
     "Keyframes": [
-     "n36",
-     "n37"
-    ]
-   }
-  },
-  "n36": {
-   "type": "SipHost",
-   "typeIndex": 158,
-   "class": "HintButtonStyle",
-   "props": {
-    "Time": 0.0,
-    "RelativeTo": 1,
-    "Interpolation": [
-     7,
-     0.17000000178813934,
-     0.17000000178813934,
-     0.0,
-     1.0
+     "n37",
+     "n38"
     ]
    }
   },
   "n37": {
    "type": "SipHost",
    "typeIndex": 158,
-   "class": "HintButtonStyle",
-   "props": {
-    "Time": 0.3499999940395355,
-    "Value": 0.0,
-    "RelativeTo": 3
-   }
-  },
-  "n38": {
-   "type": "AnimDuration",
-   "typeIndex": 15,
-   "class": "HintButtonStyle",
-   "props": {
-    "Name": "HintMoveDown",
-    "Type": 3,
-    "Keyframes": [
-     "n39",
-     "n40"
-    ]
-   }
-  },
-  "n39": {
-   "type": "SipOverlayInfo",
-   "typeIndex": 153,
-   "class": "HintButtonStyle",
+   "class": "HintCheckBoxStyle",
    "props": {
     "Time": 0.0,
     "RelativeTo": 1,
@@ -587,10 +561,49 @@
     ]
    }
   },
+  "n38": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "class": "HintCheckBoxStyle",
+   "props": {
+    "Time": 0.3499999940395355,
+    "Value": 0.0,
+    "RelativeTo": 3
+   }
+  },
+  "n39": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "class": "HintCheckBoxStyle",
+   "props": {
+    "Name": "HintMoveDown",
+    "Type": 3,
+    "Keyframes": [
+     "n40",
+     "n41"
+    ]
+   }
+  },
   "n40": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
-   "class": "HintButtonStyle",
+   "class": "HintCheckBoxStyle",
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     7,
+     0.17000000178813934,
+     0.17000000178813934,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "n41": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "class": "HintCheckBoxStyle",
    "props": {
     "Time": 0.25,
     "RelativeTo": 3
@@ -607,7 +620,6 @@
   "NavigationBarHint": {
    "nodes": [
     "n1",
-    "n3",
     "n4",
     "n5",
     "n6",
@@ -631,11 +643,11 @@
     "n24",
     "n25",
     "n26",
-    "n27"
+    "n27",
+    "n28"
    ],
    "roots": [
     "n1",
-    "n3",
     "n4",
     "n5",
     "n6",
@@ -643,58 +655,70 @@
     "n8",
     "n9",
     "n10",
-    "n19",
-    "n22",
+    "n11",
+    "n20",
     "n23",
     "n24",
     "n25",
     "n26",
-    "n27"
+    "n27",
+    "n28"
    ],
    "this": "n1",
    "content": [
-    "n11"
+    "n12"
    ]
   },
   "HintButtonStyle": {
    "nodes": [
     "n2",
-    "n28",
     "n29",
     "n30",
     "n31",
     "n32",
-    "n33",
+    "n33"
+   ],
+   "roots": [
+    "n2",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "HintCheckBoxStyle": {
+   "nodes": [
+    "n3",
     "n34",
     "n35",
     "n36",
     "n37",
     "n38",
     "n39",
-    "n40"
+    "n40",
+    "n41"
    ],
    "roots": [
-    "n2",
-    "n28",
-    "n29",
-    "n30",
-    "n31",
-    "n32",
-    "n33",
+    "n3",
     "n34",
     "n35",
-    "n38"
+    "n36",
+    "n39"
    ],
-   "this": "n2",
+   "this": "n3",
    "content": null
   }
  },
  "classwise": true,
+ "classwiseSource": "record-index(assumed)",
  "meta": {
   "insns": 690,
   "steps": 637,
-  "nodes": 40,
-  "roots": 26,
+  "nodes": 41,
+  "roots": 27,
   "warnCount": 0,
   "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }

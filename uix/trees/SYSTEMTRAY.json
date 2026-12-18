@@ -4,80 +4,94 @@
  "source": "sysui/blobs/ShellChrome/uib_72.bin",
  "roots": [
   "n1",
-  "n16",
-  "n17",
+  "n2",
+  "n3",
   "n18",
   "n19",
   "n20",
+  "n21",
   "n22",
-  "n25",
-  "n26",
+  "n24",
   "n27",
-  "n28"
+  "n28",
+  "n29",
+  "n30"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:SYSTEMTRAY",
    "name": null,
-   "subtree": 15
-  },
-  {
-   "id": "n16",
-   "type": "HandlebarQuickTopEdge",
-   "name": null,
    "subtree": 1
   },
   {
-   "id": "n17",
-   "type": "HandlebarQuickTopEdge",
+   "id": "n2",
+   "type": "this:SystemTray",
+   "name": null,
+   "subtree": 15
+  },
+  {
+   "id": "n3",
+   "type": "this:AccessibleSystemTray",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n18",
-   "type": "SystemTrayDynamic",
+   "type": "HandlebarQuickTopEdge",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n19",
-   "type": "InMiniMode",
+   "type": "HandlebarQuickTopEdge",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n20",
+   "type": "SystemTrayDynamic",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n21",
    "type": "InMiniMode",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n22",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n24",
    "type": "ApplicationBarLargeLabelStylePressed",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n25",
-   "type": "SystemTrayIcon",
-   "name": null,
-   "subtree": 3
-  },
-  {
-   "id": "n26",
-   "type": "SystemTrayIcon",
-   "name": null,
-   "subtree": 3
-  },
-  {
    "id": "n27",
+   "type": "SystemTrayIcon",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n28",
+   "type": "SystemTrayIcon",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n29",
    "type": "SystemTrayIcon",
    "name": null,
    "subtree": 4
   },
   {
-   "id": "n28",
+   "id": "n30",
    "type": "SystemTrayIcon",
    "name": null,
    "subtree": 3
@@ -88,20 +102,32 @@
    "type": "this:SYSTEMTRAY",
    "typeIndex": null,
    "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:SystemTray",
+   "typeIndex": null,
+   "class": "SystemTray",
    "props": {
     "Content": [
-     "n2"
+     "n4"
     ],
     "Input": [
-     "n23",
-     "n24"
+     "n25",
+     "n26"
     ]
    }
   },
-  "n2": {
+  "n3": {
+   "type": "this:AccessibleSystemTray",
+   "typeIndex": null,
+   "class": "AccessibleSystemTray",
+   "props": {}
+  },
+  "n4": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "Root",
     "Alignment": [
@@ -109,75 +135,75 @@
      1
     ],
     "Children": [
-     "n3",
-     "n4",
-     "n5"
+     "n5",
+     "n6",
+     "n7"
     ]
    }
   },
-  "n3": {
+  "n5": {
    "type": "ProgressIndicator",
    "typeIndex": 935,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "ProgressIndicator",
     "TrayHelper": "?sym#23",
     "ProgressIndicatorModel": "?get"
    }
   },
-  "n4": {
+  "n6": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "MouseHoverOverlay",
     "Visible": false
    }
   },
-  "n5": {
+  "n7": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "SystemTrayFull",
     "Layout": "VerticalFlow",
     "Children": [
-     "n6",
-     "n11"
+     "n8",
+     "n13"
     ]
    }
   },
-  "n6": {
+  "n8": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "SystemTrayBody",
     "Layout": "Dock",
     "Children": [
-     "n7",
-     "n10"
+     "n9",
+     "n12"
     ]
    }
   },
-  "n7": {
+  "n9": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "SystemTrayStacks",
     "Layout": "Dock",
     "LayoutInput": "Client",
     "Children": [
-     "n8",
-     "n9"
+     "n10",
+     "n11"
     ]
    }
   },
-  "n8": {
+  "n10": {
    "type": "CollapseMenus",
    "typeIndex": 258,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "LeftStackIconRepeater",
     "AutomationId": "LeftStackIconRepeater",
@@ -186,10 +212,10 @@
     "ContentName": "#InlineContent2.0"
    }
   },
-  "n9": {
+  "n11": {
    "type": "CollapseMenus",
    "typeIndex": 258,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "RightStackIconRepeater",
     "AutomationId": "RightStackIconRepeater",
@@ -198,31 +224,31 @@
     "ContentName": "#InlineContent2.1"
    }
   },
-  "n10": {
+  "n12": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "ClockPanel"
    }
   },
-  "n11": {
+  "n13": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "SystemTrayExtended",
     "Layout": "Dock",
     "Children": [
-     "n12",
-     "n13"
+     "n14",
+     "n15"
     ]
    }
   },
-  "n12": {
+  "n14": {
    "type": "CollapseMenus",
    "typeIndex": 258,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "LeftStackIconRepeaterExtended",
     "AutomationId": "LeftStackIconRepeaterExtended",
@@ -232,10 +258,10 @@
     "ContentName": "#InlineContent2.2"
    }
   },
-  "n13": {
+  "n15": {
    "type": "CollapseMenus",
    "typeIndex": 258,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "RightStackIconRepeaterExtended",
     "AutomationId": "RightStackIconRepeaterExtended",
@@ -244,85 +270,85 @@
     "ContentName": "#InlineContent2.3"
    }
   },
-  "n14": {
+  "n16": {
    "type": "StackedPanel",
    "typeIndex": 88,
-   "class": null,
+   "class": "SystemTray",
    "props": {}
   },
-  "n15": {
+  "n17": {
    "type": "ColorEffect",
    "typeIndex": 248,
-   "class": null,
+   "class": "SystemTray",
    "props": {}
   },
-  "n16": {
+  "n18": {
    "type": "HandlebarQuickTopEdge",
    "typeIndex": 362,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Orientation": 0,
     "Spacing": "?static.SystemTray_IconRepeaterSpacing"
    }
   },
-  "n17": {
+  "n19": {
    "type": "HandlebarQuickTopEdge",
    "typeIndex": 362,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Orientation": 0,
     "Spacing": "?static.SystemTray_IconRepeaterSpacingExtended"
    }
   },
-  "n18": {
+  "n20": {
    "type": "SystemTrayDynamic",
    "typeIndex": 117,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "ViewProperties": "?get"
    }
   },
-  "n19": {
+  "n21": {
    "type": "InMiniMode",
    "typeIndex": 233,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "AutoRepeat": false,
     "Interval": 1000,
     "Enabled": false
    }
   },
-  "n20": {
+  "n22": {
    "type": "InMiniMode",
    "typeIndex": 233,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Interval": 500,
     "AutoRepeat": false,
     "Enabled": false
    }
   },
-  "n21": {
+  "n23": {
    "type": "ApplicationBarLargeLabelStylePressed",
    "typeIndex": 959,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Priority": 1
    }
   },
-  "n22": {
+  "n24": {
    "type": "ApplicationBarLargeLabelStylePressed",
    "typeIndex": 959,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Priority": 2,
     "MinimumSize": "?static.SystemTray_RATMinimumSize"
    }
   },
-  "n23": {
+  "n25": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "TouchHandler",
     "ClickType": 8,
@@ -330,10 +356,10 @@
     "Command": "?get"
    }
   },
-  "n24": {
+  "n26": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "Name": "LeftClicker",
     "ClickType": 1,
@@ -341,17 +367,17 @@
     "Enabled": "?LogicalNot"
    }
   },
-  "n25": {
+  "n27": {
    "type": "SystemTrayIcon",
    "typeIndex": 954,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "AutomationId": "?call.DefaultVisible",
     "Model": "?sym#40",
     "ListModel": "?sym#36",
-    "ProgressTextVisible": "n14",
+    "ProgressTextVisible": "n16",
     "TrayHelper": "?sym#23",
-    "DefaultColorEffect": "n15",
+    "DefaultColorEffect": "n17",
     "FrameState": "?sym#21",
     "Index": "?sym#41",
     "ActionCenter": "?get",
@@ -361,52 +387,52 @@
     ]
    }
   },
-  "n26": {
+  "n28": {
    "type": "SystemTrayIcon",
    "typeIndex": 954,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "AutomationId": "?call.DefaultVisible",
     "Model": "?sym#40",
     "ListModel": "?sym#36",
-    "ProgressTextVisible": "n14",
+    "ProgressTextVisible": "n16",
     "TrayHelper": "?sym#23",
-    "DefaultColorEffect": "n15",
+    "DefaultColorEffect": "n17",
     "FrameState": "?sym#21",
     "Index": "?sym#41",
     "ActionCenter": "?get",
     "DisplayViewModel": "?get"
    }
   },
-  "n27": {
+  "n29": {
    "type": "SystemTrayIcon",
    "typeIndex": 954,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "AutomationId": "?MathAdd",
-    "LayoutInput": "n21",
+    "LayoutInput": "n23",
     "Model": "?sym#40",
     "ListModel": "?sym#36",
-    "ProgressTextVisible": "n14",
+    "ProgressTextVisible": "n16",
     "TrayHelper": "?sym#23",
-    "DefaultColorEffect": "n15",
+    "DefaultColorEffect": "n17",
     "FrameState": "?sym#21",
     "Index": "?sym#41",
     "ActionCenter": "?get",
     "DisplayViewModel": "?get"
    }
   },
-  "n28": {
+  "n30": {
    "type": "SystemTrayIcon",
    "typeIndex": 954,
-   "class": null,
+   "class": "SystemTray",
    "props": {
     "AutomationId": "?MathAdd",
     "Model": "?sym#40",
     "ListModel": "?sym#36",
-    "ProgressTextVisible": "n14",
+    "ProgressTextVisible": "n16",
     "TrayHelper": "?sym#23",
-    "DefaultColorEffect": "n15",
+    "DefaultColorEffect": "n17",
     "FrameState": "?sym#21",
     "MaximumSize": "?static.SystemTray_IconRightExtendedMaximumSize",
     "MinimumSize": "?static.SystemTray_IconRightExtendedMinimumSize",
@@ -420,14 +446,85 @@
   "SystemTray",
   "AccessibleSystemTray"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "SystemTray": {
+   "nodes": [
+    "n2",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30"
+   ],
+   "roots": [
+    "n2",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n24",
+    "n27",
+    "n28",
+    "n29",
+    "n30"
+   ],
+   "this": "n2",
+   "content": [
+    "n4"
+   ]
+  },
+  "AccessibleSystemTray": {
+   "nodes": [
+    "n3"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": null
+  }
+ },
+ "classwise": true,
+ "classwiseSource": "record.class",
  "meta": {
   "insns": 966,
   "steps": 884,
-  "nodes": 28,
-  "roots": 11,
+  "nodes": 30,
+  "roots": 13,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

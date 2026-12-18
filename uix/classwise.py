@@ -94,7 +94,9 @@ def parse_export_records(f, ti, tr, starts):
     """
     d = open(f, "rb").read()
     o, _ = S.parse_uib(f, datatable=table_ctx(f)[0])
-    lo = o["sectionsEnd"]; hi = struct.unpack_from("<I", d, 9)[0]
+    lo = o["sectionsEnd"]
+    hi = struct.unpack_from("<I", d, 9)[0]          # objectStart
+    lim = struct.unpack_from("<I", d, 13)[0] - hi   # object 区长度（offset 相对 objectStart）
     nti = len(ti)
     out = []
     for p in range(lo, min(hi, len(d)) - 30):
@@ -108,7 +110,7 @@ def parse_export_records(f, ti, tr, starts):
                 continue
             extra = struct.unpack_from("<I", d, q)[0]; q += 4
         a1, a2, a3 = struct.unpack_from("<III", d, q); q += 12
-        if not all(x == 0xFFFFFFFF or x < hi for x in (a1, a2, a3)):
+        if not all(x == 0xFFFFFFFF or x < lim for x in (a1, a2, a3)):
             continue
         if q % 4:
             q = (q + 3) & ~3
@@ -119,7 +121,7 @@ def parse_export_records(f, ti, tr, starts):
                 good = False; break
             vs = list(struct.unpack_from("<%dI" % n, d, q)) if n else []
             q += 4 * n
-            if any(v >= hi for v in vs):
+            if any(v >= lim for v in vs):
                 good = False; break
             arrs.append(vs)
         if not good:

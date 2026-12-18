@@ -8,9 +8,9 @@
   "n3",
   "n4",
   "n5",
-  "n7",
+  "n6",
   "n8",
-  "n10",
+  "n9",
   "n11",
   "n12",
   "n13",
@@ -20,7 +20,8 @@
   "n17",
   "n18",
   "n19",
-  "n20"
+  "n20",
+  "n21"
  ],
  "rootInfo": [
   {
@@ -33,53 +34,53 @@
    "id": "n2",
    "type": "this:VerticalGestureSinkGlobals",
    "name": null,
-   "subtree": 3
+   "subtree": 2
   },
   {
    "id": "n3",
+   "type": "this:VerticalGestureSinkModel",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n4",
    "type": "MessageToastHandlebarGestureInfo",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n4",
+   "id": "n5",
    "type": "ApplicationBarUIAProxy",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n5",
+   "id": "n6",
    "type": "VerticalGestureSinkModel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n7",
+   "id": "n8",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n8",
+   "id": "n9",
    "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n10",
+   "id": "n11",
    "type": "SystemTrayDynamic",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n11",
-   "type": "ApplicationBar",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n12",
-   "type": "InMiniMode",
+   "type": "ApplicationBar",
    "name": null,
    "subtree": 1
   },
@@ -97,36 +98,42 @@
   },
   {
    "id": "n15",
-   "type": "MultiFingerHandler",
+   "type": "InMiniMode",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n16",
+   "type": "MultiFingerHandler",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
    "type": "OverlayHandler",
    "name": "InputHandler",
    "subtree": 1
   },
   {
-   "id": "n17",
+   "id": "n18",
    "type": "CommandScrollQuactionIntoView",
    "name": "LeftClicker",
    "subtree": 1
   },
   {
-   "id": "n18",
+   "id": "n19",
    "type": "HandlebarFruitBarRightEdge",
    "name": "FlickHandler",
    "subtree": 1
   },
   {
-   "id": "n19",
+   "id": "n20",
    "type": "actionCenterUIType",
    "name": "DragHandler",
    "subtree": 1
   },
   {
-   "id": "n20",
+   "id": "n21",
    "type": "ShrinkAndHold",
    "name": "EdgeHandler",
    "subtree": 1
@@ -145,30 +152,39 @@
    "class": "VerticalGestureSinkGlobals",
    "props": {
     "Content": [
-     "n6",
-     "n9"
+     "n7"
     ]
    }
   },
   "n3": {
+   "type": "this:VerticalGestureSinkModel",
+   "typeIndex": null,
+   "class": "VerticalGestureSinkModel",
+   "props": {
+    "Content": [
+     "n10"
+    ]
+   }
+  },
+  "n4": {
    "type": "MessageToastHandlebarGestureInfo",
    "typeIndex": 123,
    "class": "VerticalGestureSinkOverlayInfo",
    "props": {}
   },
-  "n4": {
+  "n5": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
    "class": "VerticalGestureSinkGlobals",
    "props": {}
   },
-  "n5": {
+  "n6": {
    "type": "VerticalGestureSinkModel",
    "typeIndex": 125,
    "class": "VerticalGestureSinkGlobals",
    "props": {}
   },
-  "n6": {
+  "n7": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
    "class": "VerticalGestureSinkGlobals",
@@ -177,22 +193,22 @@
     "AutomationId": "?get"
    }
   },
-  "n7": {
+  "n8": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "class": "VerticalGestureSinkGlobals",
-   "props": {}
-  },
-  "n8": {
-   "type": "Handlebar",
-   "typeIndex": 11,
-   "class": "VerticalGestureSinkGlobals",
+   "class": "VerticalGestureSinkModel",
    "props": {}
   },
   "n9": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "class": "VerticalGestureSinkModel",
+   "props": {}
+  },
+  "n10": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": "VerticalGestureSinkGlobals",
+   "class": "VerticalGestureSinkModel",
    "props": {
     "Name": "MainPanel",
     "Alignment": [
@@ -201,36 +217,26 @@
     ]
    }
   },
-  "n10": {
+  "n11": {
    "type": "SystemTrayDynamic",
    "typeIndex": 117,
-   "class": "VerticalGestureSinkGlobals",
+   "class": "VerticalGestureSinkModel",
    "props": {
     "ViewProperties": "?get"
    }
   },
-  "n11": {
+  "n12": {
    "type": "ApplicationBar",
    "typeIndex": 12,
-   "class": "VerticalGestureSinkGlobals",
+   "class": "VerticalGestureSinkModel",
    "props": {}
-  },
-  "n12": {
-   "type": "InMiniMode",
-   "typeIndex": 233,
-   "class": "VerticalGestureSinkGlobals",
-   "props": {
-    "Interval": 300,
-    "AutoRepeat": false,
-    "Enabled": false
-   }
   },
   "n13": {
    "type": "InMiniMode",
    "typeIndex": 233,
-   "class": "VerticalGestureSinkGlobals",
+   "class": "VerticalGestureSinkModel",
    "props": {
-    "Interval": 3000,
+    "Interval": 300,
     "AutoRepeat": false,
     "Enabled": false
    }
@@ -238,52 +244,62 @@
   "n14": {
    "type": "InMiniMode",
    "typeIndex": 233,
-   "class": "VerticalGestureSinkGlobals",
+   "class": "VerticalGestureSinkModel",
+   "props": {
+    "Interval": 3000,
+    "AutoRepeat": false,
+    "Enabled": false
+   }
+  },
+  "n15": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "class": "VerticalGestureSinkModel",
    "props": {
     "Interval": 300,
     "AutoRepeat": false,
     "Enabled": false
    }
   },
-  "n15": {
+  "n16": {
    "type": "MultiFingerHandler",
    "typeIndex": 234,
-   "class": "VerticalGestureSinkGlobals",
+   "class": "VerticalGestureSinkModel",
    "props": {}
   },
-  "n16": {
+  "n17": {
    "type": "OverlayHandler",
    "typeIndex": 242,
-   "class": "VerticalGestureSinkGlobals",
+   "class": "VerticalGestureSinkModel",
    "props": {
     "Name": "InputHandler",
     "HandlerStage": 6
    }
   },
-  "n17": {
+  "n18": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
-   "class": "VerticalGestureSinkGlobals",
+   "class": "VerticalGestureSinkModel",
    "props": {
     "Name": "LeftClicker",
     "ClickType": 1,
     "HandlerStage": 3
    }
   },
-  "n18": {
+  "n19": {
    "type": "HandlebarFruitBarRightEdge",
    "typeIndex": 240,
-   "class": "VerticalGestureSinkGlobals",
+   "class": "VerticalGestureSinkModel",
    "props": {
     "Name": "FlickHandler",
     "HandlerStage": 3,
     "Orientation": 2
    }
   },
-  "n19": {
+  "n20": {
    "type": "actionCenterUIType",
    "typeIndex": 236,
-   "class": "VerticalGestureSinkGlobals",
+   "class": "VerticalGestureSinkModel",
    "props": {
     "Name": "DragHandler",
     "HandlerStage": 3,
@@ -291,10 +307,10 @@
     "Orientation": 2
    }
   },
-  "n20": {
+  "n21": {
    "type": "ShrinkAndHold",
    "typeIndex": 235,
-   "class": "VerticalGestureSinkGlobals",
+   "class": "VerticalGestureSinkModel",
    "props": {
     "Name": "EdgeHandler",
     "ForwardGestureSession": true
@@ -312,11 +328,11 @@
   "VerticalGestureSinkOverlayInfo": {
    "nodes": [
     "n1",
-    "n3"
+    "n4"
    ],
    "roots": [
     "n1",
-    "n3"
+    "n4"
    ],
    "this": "n1",
    "content": null
@@ -324,10 +340,23 @@
   "VerticalGestureSinkGlobals": {
    "nodes": [
     "n2",
-    "n4",
     "n5",
     "n6",
-    "n7",
+    "n7"
+   ],
+   "roots": [
+    "n2",
+    "n5",
+    "n6"
+   ],
+   "this": "n2",
+   "content": [
+    "n7"
+   ]
+  },
+  "VerticalGestureSinkModel": {
+   "nodes": [
+    "n3",
     "n8",
     "n9",
     "n10",
@@ -340,15 +369,13 @@
     "n17",
     "n18",
     "n19",
-    "n20"
+    "n20",
+    "n21"
    ],
    "roots": [
-    "n2",
-    "n4",
-    "n5",
-    "n7",
+    "n3",
     "n8",
-    "n10",
+    "n9",
     "n11",
     "n12",
     "n13",
@@ -358,21 +385,22 @@
     "n17",
     "n18",
     "n19",
-    "n20"
+    "n20",
+    "n21"
    ],
-   "this": "n2",
+   "this": "n3",
    "content": [
-    "n6",
-    "n9"
+    "n10"
    ]
   }
  },
  "classwise": true,
+ "classwiseSource": "record-index(assumed)",
  "meta": {
   "insns": 1622,
   "steps": 1002,
-  "nodes": 20,
-  "roots": 18,
+  "nodes": 21,
+  "roots": 19,
   "warnCount": 0,
   "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
