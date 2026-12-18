@@ -63,14 +63,27 @@ def manifest_meta():
     return meta
 
 
-def find_tile_png(basename):
+def _norm(x):
+    return re.sub(r'[^a-z0-9]', '', x.lower())
+
+
+def find_tile_png(pkg, basename):
+    """match tiles/<prefix>__<basename> by package-derived prefix (dots removed)"""
     if not basename:
         return ''
-    stem = basename.rsplit('.', 1)[0].lower()
+    stem = _norm(basename.rsplit('.', 1)[0])
+    np = _norm(pkg)
+    cands = []
     for f in os.listdir(os.path.join(ROOT, 'tiles')):
-        if f.lower().split('.scale')[0].endswith('__' + stem) or ('__' + stem) in f.lower():
-            return 'tiles/' + f
-    return ''
+        head, _, tail = f.partition('__')
+        if not tail:
+            continue
+        if _norm(tail.split('.scale')[0]) != stem:
+            continue
+        nh = _norm(head)
+        if nh and (np.startswith(nh) or nh.startswith(np) or nh in np):
+            cands.append(f)
+    return ('tiles/' + sorted(cands)[0]) if cands else ''
 
 
 def main():
@@ -100,8 +113,9 @@ def main():
         items.append(dict(
             x=int(MARGIN + r['col'] * (CELL + GAP)), y=int(TOP + r['row'] * (CELL + GAP)),
             w=int(w * CELL + (w - 1) * GAP), h=int(h * CELL + (h - 1) * GAP),
-            color='#0078D4', label=(pkg or r['size'])[:60], glyph='',
-            img=find_tile_png(sq)))
+            color='#0078D4', label=(pkg.split('.')[-1] if pkg else r['size'])[:60], glyph='',
+            pkg=pkg, sq=sq, aumid=r['aumid'],
+            img=find_tile_png(pkg, sq)))
     json.dump(dict(w=1080, h=1920, bg='#000000', items=items,
                    source='LayoutModification.xml + Provisioning provxml GUID map + appx manifest tile art'),
               open(os.path.join(HERE, 'scene_final.json'), 'w', encoding='utf-8'), ensure_ascii=False)

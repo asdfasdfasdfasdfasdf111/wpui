@@ -102,8 +102,8 @@ static unsigned utf8_next(const char **ps) {
 }
 
 /* draw a UTF-8 string with freetype; returns advance width */
-static int draw_text(SDL_Renderer *ren, FT_Face face, const char *txt, int x, int y, int px,
-                     Uint8 r, Uint8 g, Uint8 b) {
+static int draw_text_max(SDL_Renderer *ren, FT_Face face, const char *txt, int x, int y, int px,
+                     Uint8 r, Uint8 g, Uint8 b, int maxw) {
     if (!face) return 0;
     FT_Set_Pixel_Sizes(face, 0, px);
     int pen = x;
@@ -132,8 +132,14 @@ static int draw_text(SDL_Renderer *ren, FT_Face face, const char *txt, int x, in
             SDL_FreeSurface(s);
         }
         pen += gl->advance.x >> 6;
+        if (maxw > 0 && pen - x > maxw) break;
     }
     return pen - x;
+}
+
+static int draw_text(SDL_Renderer *ren, FT_Face face, const char *txt, int x, int y, int px,
+                     Uint8 r, Uint8 g, Uint8 b) {
+    return draw_text_max(ren, face, txt, x, y, px, r, g, b, 0);
 }
 
 /* ---------- PNG via libpng ---------- */
@@ -182,7 +188,9 @@ static void draw_start(SDL_Renderer *ren) {
     }
     for (int i = 0; i < nitems; i++) {
         Item *it = &items[i];
-        if (it->label[0]) draw_text(ren, g_face, it->label, it->x + 10, it->y + it->h - 34, 26, 255, 255, 255);
+        if (!it->label[0]) continue;
+        int fs = it->w < 200 ? 16 : 22;
+        draw_text_max(ren, g_face, it->label, it->x + 8, it->y + it->h - 6 - fs, fs, 255, 255, 255, it->w - 16);
     }
     draw_text(ren, g_face, "14:26", 24, 58, 28, 255, 255, 255);
     /* status bar: signal bars + battery (top-right) */

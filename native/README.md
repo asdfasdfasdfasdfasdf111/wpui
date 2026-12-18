@@ -94,3 +94,22 @@ fca55e1b… → （未找到）
 - 再从 appx 的 AppxManifest.xml 取 `Square150x150Logo` → 在 `tiles/` 里按 basename 匹配 → **20 块里 10 块拿到了真磁贴图**
 - 截图 `wpui_shot_final.png`：20 块真位置 + 真图 + 包名标签
 - 还缺：本地化 app 名（manifest 里是 `ms-resource:`，要 resources.pri）、强调色、剩余 10 块的图（有的包没 manifest / 图名对不上）
+
+## 修「那张图是什么玩意」
+上一版截图的问题（认了）：
+- 标签是包名（`Microsoft.CommsPhone`…）还**互相压字**（没裁剪）
+- `Microsoft.Music`/`Video` 的图匹配错成 `Microsoft.LockApp__Logo`（灰块）
+- 一半磁贴没图；一块显示 `2x2`
+- 全是一个蓝（强调色没找到）
+
+已修：
+1. **文字裁剪**：`draw_text_max(...maxw)` 按磁贴宽度截断；小磁贴字号 16
+2. **图匹配**：`find_tile_png(pkg, basename)` 按「包名归一化前缀 + basename」匹配
+3. **直接抽图**：`tile_art.py` 从 appx 里读 `Square150x150Logo`（含 `.scale-*` 变体）→ `native/tiles/<pkg>.png`（**10/20 命中**）
+4. 标签改成包名最后一段（`People` / `Music` / `WindowsCamera`…）
+
+还不对的地方（下一步）：
+- 本地化 app 名（`ms-resource:` 要 resources.pri）→ 现在是英文包名段
+- 剩 10 块没图（AUMID 的 5 个：CommsPhone/Messaging/windowscommunicationsapps×2/Cortana 等）
+- 强调色 `PhoneAccentColor` 还没找到（现在统一 #0078D4）
+- 磁贴模板结构（badge/文字层）还没按 TILETEMPLATE 树画
