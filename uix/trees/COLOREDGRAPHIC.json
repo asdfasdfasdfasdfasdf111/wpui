@@ -10,7 +10,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:COLOREDGRAPHIC",
+   "type": "this:ColoredGraphic",
    "name": null,
    "subtree": 6
   },
@@ -29,8 +29,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:COLOREDGRAPHIC",
+   "type": "this:ColoredGraphic",
    "typeIndex": null,
+   "class": "ColoredGraphic",
    "props": {
     "Content": [
      "n9"
@@ -40,6 +41,7 @@
   "n2": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
+   "class": "ColoredGraphic",
    "props": {
     "Source": "?sym#0",
     "TintColor": "n3"
@@ -48,36 +50,43 @@
   "n3": {
    "type": "TitleHideAnimation",
    "typeIndex": 6,
+   "class": "ColoredGraphic",
    "props": {}
   },
   "n4": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "ColoredGraphic",
    "props": {}
   },
   "n5": {
    "type": "PopupUIType",
    "typeIndex": 87,
+   "class": "ColoredGraphic",
    "props": {}
   },
   "n6": {
    "type": "HideSmokeLayer",
    "typeIndex": 88,
+   "class": "ColoredGraphic",
    "props": {}
   },
   "n7": {
    "type": "internal_IsModal",
    "typeIndex": 89,
+   "class": "ColoredGraphic",
    "props": {}
   },
   "n8": {
    "type": "internal_IsModal",
    "typeIndex": 89,
+   "class": "ColoredGraphic",
    "props": {}
   },
   "n9": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
+   "class": "ColoredGraphic",
    "props": {
     "Name": "Graphic",
     "SizingPolicy": "n5",
@@ -90,12 +99,36 @@
  "classes": [
   "ColoredGraphic"
  ],
+ "classGroups": {
+  "ColoredGraphic": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n4"
+   ],
+   "this": "n1",
+   "content": [
+    "n9"
+   ]
+  }
+ },
  "meta": {
   "insns": 71,
   "steps": 71,
   "nodes": 9,
   "roots": 3,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

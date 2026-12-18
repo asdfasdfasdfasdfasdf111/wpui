@@ -6,78 +6,85 @@
   "n1",
   "n2",
   "n3",
-  "n9",
+  "n4",
   "n10",
   "n11",
-  "n14",
+  "n12",
   "n15",
   "n16",
   "n17",
-  "n18"
+  "n18",
+  "n19"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:RATING",
    "name": null,
-   "subtree": 13
+   "subtree": 1
   },
   {
    "id": "n2",
+   "type": "this:AccessibleRatingBase",
+   "name": null,
+   "subtree": 13
+  },
+  {
+   "id": "n3",
    "type": "RatingStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n3",
+   "id": "n4",
    "type": "PageAnimationBuilder",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n9",
-   "type": "TitleHideAnimation",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n10",
-   "type": "StaggerDelayTotal",
+   "type": "TitleHideAnimation",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n11",
-   "type": "PageAnimationBuilder",
+   "type": "StaggerDelayTotal",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n14",
-   "type": "customTwistOutTime",
+   "id": "n12",
+   "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n15",
-   "type": "PageAnimationBuilder",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n16",
-   "type": "SlideRightFadeOut",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n17",
    "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
   },
   {
+   "id": "n16",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "SlideRightFadeOut",
+   "name": null,
+   "subtree": 1
+  },
+  {
    "id": "n18",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
    "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
@@ -87,155 +94,181 @@
   "n1": {
    "type": "this:RATING",
    "typeIndex": null,
+   "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:AccessibleRatingBase",
+   "typeIndex": null,
+   "class": "AccessibleRatingBase",
    "props": {
     "Content": [
-     "n4",
-     "n12",
-     "n19"
+     "n5",
+     "n13",
+     "n20"
     ],
     "Input": [
-     "n13"
+     "n14"
     ]
    }
   },
-  "n2": {
+  "n3": {
    "type": "RatingStyle",
    "typeIndex": 282,
-   "props": {}
-  },
-  "n3": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
+   "class": "AccessibleRatingBase",
    "props": {}
   },
   "n4": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "AccessibleRatingBase",
+   "props": {}
+  },
+  "n5": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "AccessibleRatingBase",
    "props": {
     "MouseInteractive": true,
     "Children": [
-     "n5",
-     "n7"
+     "n6",
+     "n8"
     ]
    }
   },
-  "n5": {
+  "n6": {
    "type": "TitleContinuumEnabled",
    "typeIndex": 591,
+   "class": "AccessibleRatingBase",
    "props": {
     "Name": "Foreground",
     "Orientation": 0,
     "FadeSize": 0.0,
     "NearPercent": 0.0,
     "Children": [
-     "n6"
+     "n7"
     ]
    }
   },
-  "n6": {
+  "n7": {
    "type": "staggerIndex",
    "typeIndex": 545,
+   "class": "AccessibleRatingBase",
    "props": {
     "Name": "ForegroundStar1",
     "Content": ""
    }
   },
-  "n7": {
+  "n8": {
    "type": "TitleContinuumEnabled",
    "typeIndex": 591,
+   "class": "AccessibleRatingBase",
    "props": {
     "Name": "Background",
     "Orientation": 0,
     "FadeSize": 0.0,
     "FarPercent": 1.0,
     "Children": [
-     "n8"
+     "n9"
     ]
    }
   },
-  "n8": {
+  "n9": {
    "type": "staggerIndex",
    "typeIndex": 545,
+   "class": "AccessibleRatingBase",
    "props": {
     "Name": "BackgroundStar1",
     "Content": ""
    }
   },
-  "n9": {
+  "n10": {
    "type": "TitleHideAnimation",
    "typeIndex": 6,
-   "props": {}
-  },
-  "n10": {
-   "type": "StaggerDelayTotal",
-   "typeIndex": 15,
+   "class": "AccessibleRatingBase",
    "props": {}
   },
   "n11": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
+   "type": "StaggerDelayTotal",
+   "typeIndex": 15,
+   "class": "AccessibleRatingBase",
    "props": {}
   },
   "n12": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "AccessibleRatingBase",
+   "props": {}
+  },
+  "n13": {
    "type": "RatingSubUI",
    "typeIndex": 726,
+   "class": "AccessibleRatingBase",
    "props": {
     "Name": "SubUI"
    }
   },
-  "n13": {
+  "n14": {
    "type": "SlideFullLeftFadeIn",
    "typeIndex": 575,
+   "class": "AccessibleRatingBase",
    "props": {
     "Name": "Dragger",
     "BeginDragPolicy": 0,
     "HandlerStage": 6
    }
   },
-  "n14": {
+  "n15": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "AccessibleRatingBase",
    "props": {}
   },
-  "n15": {
+  "n16": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
+   "class": "AccessibleRatingBase",
    "props": {
     "Content": true,
     "Visible": "?LogicalNot",
     "Style": "?get"
    }
   },
-  "n16": {
+  "n17": {
    "type": "SlideRightFadeOut",
    "typeIndex": 103,
-   "props": {}
-  },
-  "n17": {
-   "type": "customTwistOutTime",
-   "typeIndex": 9,
+   "class": "AccessibleRatingBase",
    "props": {}
   },
   "n18": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "AccessibleRatingBase",
    "props": {}
   },
   "n19": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "class": "AccessibleRatingBase",
+   "props": {}
+  },
+  "n20": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "AccessibleRatingBase",
    "props": {
     "Name": "Root",
     "Layout": "VerticalFlow",
     "Children": [
-     "n20",
-     "n21"
+     "n21",
+     "n22"
     ]
    }
   },
-  "n20": {
+  "n21": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "AccessibleRatingBase",
    "props": {
     "Name": "HeaderText",
     "AutomationId": "HeaderText",
@@ -243,21 +276,23 @@
     "Margins": "?get"
    }
   },
-  "n21": {
+  "n22": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "AccessibleRatingBase",
    "props": {
     "Name": "LabelPanel",
     "Layout": "HorizontalFlow",
     "Children": [
-     "n22",
-     "n23"
+     "n23",
+     "n24"
     ]
    }
   },
-  "n22": {
+  "n23": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "AccessibleRatingBase",
    "props": {
     "Name": "SubHeaderText",
     "AutomationId": "SubHeaderText",
@@ -265,9 +300,10 @@
     "Margins": "?get"
    }
   },
-  "n23": {
+  "n24": {
    "type": "RatingSubUI",
    "typeIndex": 726,
+   "class": "AccessibleRatingBase",
    "props": {
     "Name": "SubUI",
     "MouseInteractive": true
@@ -281,12 +317,70 @@
   "Rating",
   "AccessibleRating"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "AccessibleRatingBase": {
+   "nodes": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24"
+   ],
+   "roots": [
+    "n2",
+    "n3",
+    "n4",
+    "n10",
+    "n11",
+    "n12",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19"
+   ],
+   "this": "n2",
+   "content": [
+    "n5",
+    "n13",
+    "n20"
+   ]
+  }
+ },
  "meta": {
   "insns": 440,
   "steps": 416,
-  "nodes": 23,
-  "roots": 11,
+  "nodes": 24,
+  "roots": 12,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

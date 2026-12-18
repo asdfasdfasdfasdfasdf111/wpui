@@ -38,6 +38,56 @@ import uix_sections as S                             # noqa: E402
 from uix_consts import find_datatable_for_dir, table_for_blob   # noqa: E402
 
 # --------------------------------------------------------------------------- #
+# class 归属：uix/classwise.json（agent-1 的 class↔segment / export-record 配对）
+#   export_records[].{initProps,initLocals,initContent,initialEval,finalEval,refresh}
+#   都是**相对 objectStart 的 pc**，而且同一个 class 的这些锚点是连着的 ->
+#   用「每个 class 最小锚点」当 class 边界，pc 落点就能判 class。
+# --------------------------------------------------------------------------- #
+_CLASSWISE = None
+
+
+def classwise_entry(path):
+    """blob 的 classwise 条目（key 是相对 uix/ 的路径）；没有 -> None"""
+    global _CLASSWISE
+    if _CLASSWISE is None:
+        try:
+            _CLASSWISE = json.load(open(os.path.join(HERE, "classwise.json")))["blobs"]
+        except Exception:
+            _CLASSWISE = {}
+    rel = os.path.relpath(os.path.abspath(path), HERE).replace(os.sep, "/")
+    return _CLASSWISE.get(rel)
+
+
+def class_starts(path):
+    """-> [(start_pc, class_name), ...]（升序）；None = 没信息"""
+    e = classwise_entry(path)
+    if not e:
+        return None
+    classes = [c["name"] for c in e.get("classes", [])]
+    if len(classes) == 1:
+        return [(0, classes[0])]
+    mins = {}
+    for r in e.get("export_records") or []:
+        offs = [o for o in (r.get("initProps"), r.get("initLocals"), r.get("initContent"))
+                if o is not None and o != 0xFFFFFFFF]
+        offs += list(r.get("initialEval") or []) + list(r.get("finalEval") or [])
+        offs += list(r.get("refresh") or []) + list(r.get("offs") or [])
+        if offs:
+            mins.setdefault(r["class"], []).extend(offs)
+    pts = sorted(((min(v), k) for k, v in mins.items()), key=lambda t: t[0])
+    # 记录不全的 blob：用 classwise 的 segment 投票补边界（record 锚点优先）
+    seen = {k for _, k in pts}
+    for sg in (e.get("segments") or []):
+        c = sg.get("class_name")
+        if c and c not in seen:
+            pts.append((sg["pc0"], c))
+            seen.add(c)
+    pts = [x for x in pts if x[1]]
+    pts.sort(key=lambda t: (t[0], t[1] or ""))
+    return pts if pts else None
+
+
+# --------------------------------------------------------------------------- #
 # 每个模块（.dll）自己的 import 表 —— startmenu 不是唯一的
 #   DataTable / TypeImports  : datatable 文件（同目录 flags==1 的那个）
 #   member 表(类型N -> 成员) : startmenu 在 0x48A8；别的模块地址不同 -> 扫出来
@@ -122,15 +172,16 @@ UNKNOWN = UNK()
 
 class Node:
     """对象图节点（= ConstructObject/ConstructObjectParam/... 造出来的实例）。"""
-    __slots__ = ("id", "t", "props", "note", "kind", "pc")
+    __slots__ = ("id", "t", "props", "note", "kind", "pc", "cls")
 
-    def __init__(self, nid, t, note="", kind="obj", pc=-1):
+    def __init__(self, nid, t, note="", kind="obj", pc=-1, cls=None):
         self.id = nid
         self.t = t                 # typeIndex（int）或 None
         self.props = {}            # 属性名 -> 值（Node/标量/list/UNK）
         self.note = note
         self.kind = kind           # obj | this
         self.pc = pc
+        self.cls = cls             # 所属 class 名（classwise.json；None = 未定）
 
     def __repr__(self):
         return "<%s#%d t=%s>" % (self.kind, self.id, self.t)
@@ -170,10 +221,34 @@ class TreeVM(VM):
         self.skipped = 0
         self.calc = 0              # 算出来的 Operation 数
         self.unk_calc = 0
+        self.cstarts = None        # [(pc, class)] 或 None
+        self.this_map = {}
+        self.cur_class = None
+
+    # ---- class 归属 ------------------------------------------------------
+    def class_of(self, pc):
+        if not self.cstarts:
+            return None
+        cls = None
+        for st, c in self.cstarts:
+            if st <= pc:
+                cls = c
+            else:
+                break
+        return cls
+
+    def get_this(self, cls):
+        key = cls or ""
+        n = self.this_map.get(key)
+        if n is None:
+            n = self.new_node(None, "this", kind="this")
+            n.cls = cls
+            self.this_map[key] = n
+        return n
 
     # ---- 节点工厂 --------------------------------------------------------
     def new_node(self, t, note="", kind="obj", pc=-1):
-        n = Node(len(self.nodes) + 1, t, note, kind, pc)
+        n = Node(len(self.nodes) + 1, t, note, kind, pc, getattr(self, "cur_class", None))
         self.nodes.append(n)
         return n
 
@@ -453,12 +528,16 @@ class TreeVM(VM):
                 if nxt in self.by_pc:
                     starts.append(nxt)
         # Zune Interpreter.Run: 进来先 stack.Push(instance) —— 每个「脚本段」的栈底是 this
-        if self.this is None:
-            self.this = self.new_node(None, "this", kind="this")
-        work = deque((p, [self.this]) for p in starts)
+        # classwise 有 class 边界时：每个 class 一个 this（this.Content 就按 class 分开了）
+        work = deque()
+        for p in starts:
+            c = self.class_of(p)
+            work.append((p, [self.get_this(c)], c))
         steps = 0
         while work and steps < self.max_steps:
-            pc, st0 = work.popleft()
+            pc, st0, cls0 = work.popleft()
+            self.cur_class = cls0
+            self.this = self.get_this(cls0)
             self.stack = list(st0)
             while pc in self.by_pc and pc not in seen and steps < self.max_steps:
                 seen.add(pc)
@@ -471,7 +550,8 @@ class TreeVM(VM):
                 if r == "term":
                     nxt = pc + ins.size
                     if nxt in self.by_pc:
-                        work.append((nxt, []))
+                        c = self.class_of(nxt)
+                        work.append((nxt, [self.get_this(c)], c))
                     break
                 if isinstance(r, tuple):
                     if r[0] == "jump":
@@ -484,7 +564,7 @@ class TreeVM(VM):
                         elif taken is False:
                             pc = pc + ins.size
                         else:
-                            work.append((tgt, list(self.stack)))   # 未知 -> 两边都排
+                            work.append((tgt, list(self.stack), self.cur_class))
                             pc = pc + ins.size
                         continue
                 pc = pc + ins.size
@@ -514,6 +594,7 @@ def build_tree(path, tmpl_name=None):
                  sym_blocks=sb, consts=tab["consts"])
     if tmpl_name:
         tvm.tmpl_name = tmpl_name
+    tvm.cstarts = class_starts(path)
     tvm.run()
 
     # 引用关系：谁是别人的子对象
@@ -532,7 +613,7 @@ def build_tree(path, tmpl_name=None):
 
     def typename(n):
         if n.kind == "this":
-            return "this:%s" % tvm.tmpl_name
+            return "this:%s" % (n.cls or tvm.tmpl_name)
         if n.t is not None and n.t < len(tvm.ti):
             return tvm.ti[n.t]
         return "#%s" % n.t
@@ -542,7 +623,8 @@ def build_tree(path, tmpl_name=None):
         props = {}
         for k, v in n.props.items():
             props[k] = _val_to_json(v, nidmap)
-        nodes[nidmap[n.id]] = {"type": typename(n), "typeIndex": n.t, "props": props}
+        nodes[nidmap[n.id]] = {"type": typename(n), "typeIndex": n.t,
+                               "class": n.cls, "props": props}
 
     def _subtree_size(root, seen=None):
         seen = seen or set()
@@ -557,6 +639,26 @@ def build_tree(path, tmpl_name=None):
                     c += _subtree_size(x, seen)
         return c
 
+    # ---- 按 class 分组（classwise.json） ---------------------------------
+    groups = {}
+    for n in tvm.nodes:
+        groups.setdefault(n.cls or "(unassigned)", []).append(nidmap[n.id])
+    class_groups = {}
+    for g, ids in groups.items():
+        class_groups[g] = {
+            "nodes": ids,
+            "roots": [nidmap[r.id] for r in roots if (r.cls or "(unassigned)") == g],
+            "this": nidmap[tvm.this_map[g].id] if g in tvm.this_map and g else None,
+            "content": None,
+        }
+        tn = tvm.this_map.get(g if g != "(unassigned)" else "")
+        if tn is not None:
+            c = tn.props.get("Content")
+            if isinstance(c, list):
+                class_groups[g]["content"] = [_val_to_json(x, nidmap) for x in c]
+            elif c is not None:
+                class_groups[g]["content"] = [_val_to_json(c, nidmap)]
+
     root_info = [{"id": nidmap[r.id], "type": typename(r),
                   "name": r.props.get("Name") if isinstance(r.props.get("Name"), str) else None,
                   "subtree": _subtree_size(r)} for r in roots]
@@ -568,14 +670,17 @@ def build_tree(path, tmpl_name=None):
         "rootInfo": root_info,
         "nodes": nodes,
         "classes": classes,
+        "classGroups": class_groups,
         "meta": {
             "insns": len(tvm.ins),
             "steps": len(tvm.trace),
             "nodes": len(tvm.nodes),
             "roots": len(roots),
             "warnCount": len(tvm.warnings),
-            "note": "approx tree: block-sweep (no export entry-offset table); "
-                    "this.Content 是 list = 每个 class 的 initializeContent 各一个",
+            "note": "approx tree: block-sweep; class 归属 = uix/classwise.json "
+                    "(export_records 锚点当 class 边界)，每个 class 一个 this"
+                    if tvm.cstarts else
+                    "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this",
         },
     }
     return doc, tvm

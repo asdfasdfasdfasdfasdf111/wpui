@@ -16,7 +16,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:TILETEMPLATECALENDAR",
+   "type": "this:TemplateCalendar",
    "name": null,
    "subtree": 13
   },
@@ -71,8 +71,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:TILETEMPLATECALENDAR",
+   "type": "this:TemplateCalendar",
    "typeIndex": null,
+   "class": "TemplateCalendar",
    "props": {
     "Content": [
      "n3"
@@ -82,11 +83,13 @@
   "n2": {
    "type": "moving",
    "typeIndex": 54,
+   "class": "TemplateCalendar",
    "props": {}
   },
   "n3": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplateCalendar",
    "props": {
     "Name": "MainPanel",
     "Layout": "Dock",
@@ -103,6 +106,7 @@
   "n4": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateCalendar",
    "props": {
     "Name": "DescriptionText",
     "LayoutInput": "Top",
@@ -121,6 +125,7 @@
   "n5": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateCalendar",
    "props": {
     "Name": "LocationText",
     "LayoutInput": "Top",
@@ -136,6 +141,7 @@
   "n6": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateCalendar",
    "props": {
     "Name": "TimeText",
     "LayoutInput": "Top",
@@ -153,6 +159,7 @@
   "n7": {
    "type": "downloadState",
    "typeIndex": 189,
+   "class": "TemplateCalendar",
    "props": {
     "Name": "IconDayNameAndNumber",
     "Layout": "n8",
@@ -165,6 +172,7 @@
   "n8": {
    "type": "ListHelper",
    "typeIndex": 216,
+   "class": "TemplateCalendar",
    "props": {
     "Orientation": 0,
     "Spacing": "?static.TileTemplateCalendarDayNameNumberSpacing"
@@ -173,6 +181,7 @@
   "n9": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateCalendar",
    "props": {
     "Name": "DayNameText",
     "Alignment": [
@@ -185,6 +194,7 @@
   "n10": {
    "type": "ApplicationOrderRefreshPending",
    "typeIndex": 225,
+   "class": "TemplateCalendar",
    "props": {
     "Orientation": 1,
     "FarOffset": "?static.TileTemplateCalendarDayNumberClip",
@@ -197,6 +207,7 @@
   "n11": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplateCalendar",
    "props": {
     "Name": "SmallGraphic",
     "Alignment": [
@@ -213,6 +224,7 @@
   "n12": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateCalendar",
    "props": {
     "Name": "DayNumberText",
     "BoundsType": 7
@@ -221,6 +233,7 @@
   "n13": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplateCalendar",
    "props": {
     "Name": "ConflictIndicator",
     "LayoutInput": "Top",
@@ -234,6 +247,7 @@
   "n14": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateCalendar",
    "props": {
     "Name": "TitleText",
     "LayoutInput": "Bottom",
@@ -249,16 +263,19 @@
   "n15": {
    "type": "AsyncHelper",
    "typeIndex": 97,
+   "class": "TemplateCalendar",
    "props": {}
   },
   "n16": {
    "type": "AsyncHelper",
    "typeIndex": 97,
+   "class": "TemplateCalendar",
    "props": {}
   },
   "n17": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateCalendar",
    "props": {
     "FontFace": "?static.FontFaceSemiBold",
     "FontSize": "?static.TileTemplateNormalFontSize"
@@ -267,6 +284,7 @@
   "n18": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateCalendar",
    "props": {
     "FontFace": "?static.FontFaceSemiBold",
     "FontSize": "?static.TileTemplateCalendarNumberFontSize",
@@ -276,6 +294,7 @@
   "n19": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateCalendar",
    "props": {
     "FontFace": "?static.FontFaceSemiBold",
     "FontSize": "?static.TileTemplateCalendarDayNumberSmallFontSize",
@@ -285,6 +304,7 @@
   "n20": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateCalendar",
    "props": {
     "FontFace": "?static.FontFaceSemiBold",
     "FontSize": "?static.TileTemplateNormalFontSize"
@@ -293,6 +313,7 @@
   "n21": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateCalendar",
    "props": {
     "FontFace": "?static.FontFaceSemiBold",
     "FontSize": "?static.TileTemplateNormalFontSize",
@@ -303,12 +324,54 @@
  "classes": [
   "TemplateCalendar"
  ],
+ "classGroups": {
+  "TemplateCalendar": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21"
+   ],
+   "this": "n1",
+   "content": [
+    "n3"
+   ]
+  }
+ },
  "meta": {
   "insns": 678,
   "steps": 609,
   "nodes": 21,
   "roots": 9,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

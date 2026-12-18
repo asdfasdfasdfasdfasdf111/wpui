@@ -24,6 +24,7 @@
   "n1": {
    "type": "this:ACTIONCENTERSHEEN",
    "typeIndex": null,
+   "class": null,
    "props": {
     "Content": [
      "n3"
@@ -33,11 +34,13 @@
   "n2": {
    "type": "Handlebar",
    "typeIndex": 11,
+   "class": null,
    "props": {}
   },
   "n3": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": null,
    "props": {
     "Name": "MainPanel",
     "Children": [
@@ -48,6 +51,7 @@
   "n4": {
    "type": "VerticalGestureSink",
    "typeIndex": 230,
+   "class": null,
    "props": {
     "Name": "SheenSink",
     "DragRelativeToLastPosition": true,
@@ -62,12 +66,30 @@
   "ActionCenterSheen",
   "ActionCenterSheenClickBehavior"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "roots": [
+    "n1",
+    "n2"
+   ],
+   "this": null,
+   "content": [
+    "n3"
+   ]
+  }
+ },
  "meta": {
   "insns": 108,
   "steps": 76,
   "nodes": 4,
   "roots": 2,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
  }
 }

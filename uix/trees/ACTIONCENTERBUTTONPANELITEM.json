@@ -5,27 +5,28 @@
  "roots": [
   "n1",
   "n2",
-  "n4",
+  "n3",
   "n5",
   "n6",
-  "n7"
+  "n7",
+  "n8"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:ACTIONCENTERBUTTONPANELITEM",
+   "type": "this:ActionCenterButtonPanelItem",
    "name": null,
    "subtree": 6
   },
   {
    "id": "n2",
-   "type": "Handlebar",
+   "type": "this:AccessibleActionCenterButtonPanelItem",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n4",
-   "type": "ApplicationBarSmallLabelStyle",
+   "id": "n3",
+   "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
@@ -37,12 +38,18 @@
   },
   {
    "id": "n6",
-   "type": "SipPreferredVisibility",
+   "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n7",
+   "type": "SipPreferredVisibility",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
    "type": "NocenterPanel",
    "name": null,
    "subtree": 1
@@ -50,71 +57,87 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:ACTIONCENTERBUTTONPANELITEM",
+   "type": "this:ActionCenterButtonPanelItem",
    "typeIndex": null,
+   "class": "ActionCenterButtonPanelItem",
    "props": {
     "Content": [
-     "n8"
+     "n9"
     ]
    }
   },
   "n2": {
-   "type": "Handlebar",
-   "typeIndex": 11,
+   "type": "this:AccessibleActionCenterButtonPanelItem",
+   "typeIndex": null,
+   "class": "AccessibleActionCenterButtonPanelItem",
    "props": {}
   },
   "n3": {
-   "type": "ApplicationBarSmallLabelStyle",
-   "typeIndex": 29,
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "class": "ActionCenterButtonPanelItem",
    "props": {}
   },
   "n4": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "ActionCenterButtonPanelItem",
    "props": {}
   },
   "n5": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "ActionCenterButtonPanelItem",
+   "props": {}
+  },
+  "n6": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "class": "ActionCenterButtonPanelItem",
    "props": {
     "Visibility": 2
    }
   },
-  "n6": {
+  "n7": {
    "type": "SipPreferredVisibility",
    "typeIndex": 26,
-   "props": {}
-  },
-  "n7": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
+   "class": "ActionCenterButtonPanelItem",
    "props": {}
   },
   "n8": {
-   "type": "private_UpdateNocenterPanelMaximumHeight",
-   "typeIndex": 167,
-   "props": {
-    "Name": "Background",
-    "Children": [
-     "n9"
-    ]
-   }
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "ActionCenterButtonPanelItem",
+   "props": {}
   },
   "n9": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ActionCenterButtonPanelItem",
    "props": {
-    "Name": "InnerPanel",
-    "Layout": "HorizontalFlow",
+    "Name": "Background",
     "Children": [
-     "n10",
-     "n11"
+     "n10"
     ]
    }
   },
   "n10": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "class": "ActionCenterButtonPanelItem",
+   "props": {
+    "Name": "InnerPanel",
+    "Layout": "HorizontalFlow",
+    "Children": [
+     "n11",
+     "n12"
+    ]
+   }
+  },
+  "n11": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "ActionCenterButtonPanelItem",
    "props": {
     "Name": "Label",
     "Alignment": [
@@ -125,9 +148,10 @@
     "Margins": "?static.ActionCenter_ButtonPanelItemLabelMargins"
    }
   },
-  "n11": {
+  "n12": {
    "type": "ColoredGraphic",
    "typeIndex": 244,
+   "class": "ActionCenterButtonPanelItem",
    "props": {
     "Name": "Graphic",
     "Alignment": [
@@ -139,7 +163,7 @@
      0.5,
      0.5
     ],
-    "Source": "n3",
+    "Source": "n4",
     "StretchingPolicy": 3
    }
   }
@@ -148,12 +172,51 @@
   "ActionCenterButtonPanelItem",
   "AccessibleActionCenterButtonPanelItem"
  ],
+ "classGroups": {
+  "ActionCenterButtonPanelItem": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12"
+   ],
+   "roots": [
+    "n1",
+    "n3",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ],
+   "this": "n1",
+   "content": [
+    "n9"
+   ]
+  },
+  "AccessibleActionCenterButtonPanelItem": {
+   "nodes": [
+    "n2"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 185,
   "steps": 147,
-  "nodes": 11,
-  "roots": 6,
+  "nodes": 12,
+  "roots": 7,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

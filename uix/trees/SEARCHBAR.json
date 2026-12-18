@@ -19,36 +19,38 @@
   "n14",
   "n15",
   "n16",
-  "n17"
+  "n17",
+  "n18",
+  "n19"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:SEARCHBAR",
+   "type": "this:SearchBar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n2",
-   "type": "SerializedSearchBarState",
+   "type": "this:StaticResources",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n3",
-   "type": "customTwistOutTime",
+   "type": "this:SerializedSearchBarState",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n4",
-   "type": "PageAnimationBuilder",
+   "type": "SerializedSearchBarState",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n5",
-   "type": "PageAnimationBuilder",
+   "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
   },
@@ -60,7 +62,7 @@
   },
   {
    "id": "n7",
-   "type": "RotateShow",
+   "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
@@ -90,31 +92,31 @@
   },
   {
    "id": "n12",
-   "type": "RotateShow",
+   "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n13",
-   "type": "SearchBarListHolder",
+   "type": "RotateShow",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n14",
-   "type": "ReaderboardMaximumDelay",
+   "type": "RotateShow",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n15",
-   "type": "PageAnimationBuilder",
+   "type": "SearchBarListHolder",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n16",
-   "type": "PageAnimationBuilder",
+   "type": "ReaderboardMaximumDelay",
    "name": null,
    "subtree": 1
   },
@@ -123,17 +125,43 @@
    "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
   }
  ],
  "nodes": {
   "n1": {
-   "type": "this:SEARCHBAR",
+   "type": "this:SearchBar",
    "typeIndex": null,
+   "class": "SearchBar",
    "props": {}
   },
   "n2": {
+   "type": "this:StaticResources",
+   "typeIndex": null,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:SerializedSearchBarState",
+   "typeIndex": null,
+   "class": "SerializedSearchBarState",
+   "props": {}
+  },
+  "n4": {
    "type": "SerializedSearchBarState",
    "typeIndex": 704,
+   "class": "StaticResources",
    "props": {
     "Filter": "",
     "Visible": false,
@@ -141,82 +169,97 @@
     "HasKeyFocus": "?sym#14"
    }
   },
-  "n3": {
+  "n5": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
-   "props": {}
-  },
-  "n4": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
-   "props": {}
-  },
-  "n5": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
+   "class": "StaticResources",
    "props": {}
   },
   "n6": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
+   "class": "StaticResources",
    "props": {}
   },
   "n7": {
-   "type": "RotateShow",
-   "typeIndex": 5,
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "StaticResources",
    "props": {}
   },
   "n8": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
+   "class": "StaticResources",
    "props": {}
   },
   "n9": {
    "type": "RotateShow",
    "typeIndex": 5,
+   "class": "StaticResources",
    "props": {}
   },
   "n10": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
+   "class": "StaticResources",
    "props": {}
   },
   "n11": {
    "type": "RotateShow",
    "typeIndex": 5,
+   "class": "StaticResources",
    "props": {}
   },
   "n12": {
-   "type": "RotateShow",
-   "typeIndex": 5,
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "StaticResources",
    "props": {}
   },
   "n13": {
-   "type": "SearchBarListHolder",
-   "typeIndex": 568,
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "StaticResources",
    "props": {}
   },
   "n14": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n15": {
+   "type": "SearchBarListHolder",
+   "typeIndex": 568,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n16": {
    "type": "ReaderboardMaximumDelay",
    "typeIndex": 579,
+   "class": "StaticResources",
    "props": {
     "Interval": 500,
     "AutoRepeat": false
    }
   },
-  "n15": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
-   "props": {}
-  },
-  "n16": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
-   "props": {}
-  },
   "n17": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
+   "class": "SerializedSearchBarState",
+   "props": {}
+  },
+  "n18": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "SerializedSearchBarState",
+   "props": {}
+  },
+  "n19": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "SerializedSearchBarState",
    "props": {}
   }
  },
@@ -225,12 +268,76 @@
   "SearchBar",
   "SerializedSearchBarState"
  ],
+ "classGroups": {
+  "SearchBar": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "StaticResources": {
+   "nodes": [
+    "n2",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16"
+   ],
+   "roots": [
+    "n2",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "SerializedSearchBarState": {
+   "nodes": [
+    "n3",
+    "n17",
+    "n18",
+    "n19"
+   ],
+   "roots": [
+    "n3",
+    "n17",
+    "n18",
+    "n19"
+   ],
+   "this": "n3",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 318,
   "steps": 309,
-  "nodes": 17,
-  "roots": 17,
+  "nodes": 19,
+  "roots": 19,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

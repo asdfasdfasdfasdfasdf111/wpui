@@ -9,7 +9,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:STATUSTRAY",
+   "type": "this:StatusTray",
    "name": null,
    "subtree": 3
   },
@@ -22,8 +22,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:STATUSTRAY",
+   "type": "this:StatusTray",
    "typeIndex": null,
+   "class": "StatusTray",
    "props": {
     "Content": [
      "n2"
@@ -33,6 +34,7 @@
   "n2": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "StatusTray",
    "props": {
     "Padding": [
      4.0,
@@ -52,6 +54,7 @@
   "n3": {
    "type": "CollapseMenus",
    "typeIndex": 258,
+   "class": "StatusTray",
    "props": {
     "Source": "?get",
     "ContentName": "#InlineContent0.0"
@@ -60,6 +63,7 @@
   "n4": {
    "type": "StatusTrayItem",
    "typeIndex": 930,
+   "class": "StatusTray",
    "props": {
     "AutomationId": "?get",
     "StatusTrayItemViewModel": "?sym#1"
@@ -69,12 +73,30 @@
  "classes": [
   "StatusTray"
  ],
+ "classGroups": {
+  "StatusTray": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "roots": [
+    "n1",
+    "n4"
+   ],
+   "this": "n1",
+   "content": [
+    "n2"
+   ]
+  }
+ },
  "meta": {
   "insns": 30,
   "steps": 30,
   "nodes": 4,
   "roots": 2,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

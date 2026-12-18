@@ -7,49 +7,63 @@
   "n2",
   "n3",
   "n4",
-  "n9",
+  "n5",
+  "n6",
   "n11",
-  "n12"
+  "n13",
+  "n14"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:LABELEDFIELDSLIST",
+   "type": "this:LabeledFieldsList",
    "name": null,
-   "subtree": 5
+   "subtree": 4
   },
   {
    "id": "n2",
-   "type": "SipHide",
+   "type": "this:LabeledField",
    "name": null,
-   "subtree": 1
+   "subtree": 2
   },
   {
    "id": "n3",
-   "type": "SearchBarContext",
+   "type": "this:LabeledFieldData",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n4",
+   "type": "SipHide",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "SearchBarContext",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
    "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n9",
+   "id": "n11",
    "type": "LabeledField",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n11",
+   "id": "n13",
    "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n12",
+   "id": "n14",
    "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
@@ -57,52 +71,74 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:LABELEDFIELDSLIST",
+   "type": "this:LabeledFieldsList",
    "typeIndex": null,
+   "class": "LabeledFieldsList",
    "props": {
     "Content": [
-     "n6",
-     "n10"
+     "n8"
     ]
    }
   },
   "n2": {
+   "type": "this:LabeledField",
+   "typeIndex": null,
+   "class": "LabeledField",
+   "props": {
+    "Content": [
+     "n12"
+    ]
+   }
+  },
+  "n3": {
+   "type": "this:LabeledFieldData",
+   "typeIndex": null,
+   "class": "LabeledFieldData",
+   "props": {}
+  },
+  "n4": {
    "type": "SipHide",
    "typeIndex": 230,
+   "class": "LabeledFieldsList",
    "props": {
     "Spacing": "?get",
     "Orientation": 1
    }
   },
-  "n3": {
+  "n5": {
    "type": "SearchBarContext",
    "typeIndex": 43,
-   "props": {}
-  },
-  "n4": {
-   "type": "customTwistOutTime",
-   "typeIndex": 9,
-   "props": {}
-  },
-  "n5": {
-   "type": "LabeledFieldsListStyle",
-   "typeIndex": 168,
+   "class": "LabeledFieldsList",
    "props": {}
   },
   "n6": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "class": "LabeledFieldsList",
+   "props": {}
+  },
+  "n7": {
+   "type": "LabeledFieldsListStyle",
+   "typeIndex": 168,
+   "class": "LabeledFieldsList",
+   "props": {}
+  },
+  "n8": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "LabeledFieldsList",
    "props": {
     "Layout": "VerticalFlow",
     "Children": [
-     "n7",
-     "n8"
+     "n9",
+     "n10"
     ]
    }
   },
-  "n7": {
+  "n9": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "LabeledFieldsList",
    "props": {
     "Name": "HeaderLabel",
     "WordWrap": true,
@@ -110,41 +146,46 @@
     "AutomationId": "HeaderLabel"
    }
   },
-  "n8": {
+  "n10": {
    "type": "CheckBoxSlideOut",
    "typeIndex": 555,
+   "class": "LabeledFieldsList",
    "props": {
     "Name": "Fields",
     "AutomationId": "Fields",
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n9": {
+  "n11": {
    "type": "LabeledField",
    "typeIndex": 650,
+   "class": "LabeledFieldsList",
    "props": {
     "Title": "?get",
     "Value": "?get",
-    "Style": "n5"
+    "Style": "n7"
    }
   },
-  "n10": {
+  "n12": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "LabeledField",
    "props": {
     "Name": "FieldLabel",
     "WordWrap": true,
     "TextFlowDirection": 1
    }
   },
-  "n11": {
+  "n13": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "LabeledFieldData",
    "props": {}
   },
-  "n12": {
+  "n14": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "LabeledFieldData",
    "props": {}
   }
  },
@@ -153,12 +194,65 @@
   "LabeledField",
   "LabeledFieldData"
  ],
+ "classGroups": {
+  "LabeledFieldsList": {
+   "nodes": [
+    "n1",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11"
+   ],
+   "roots": [
+    "n1",
+    "n4",
+    "n5",
+    "n6",
+    "n11"
+   ],
+   "this": "n1",
+   "content": [
+    "n8"
+   ]
+  },
+  "LabeledField": {
+   "nodes": [
+    "n2",
+    "n12"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": [
+    "n12"
+   ]
+  },
+  "LabeledFieldData": {
+   "nodes": [
+    "n3",
+    "n13",
+    "n14"
+   ],
+   "roots": [
+    "n3",
+    "n13",
+    "n14"
+   ],
+   "this": "n3",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 143,
   "steps": 143,
-  "nodes": 12,
-  "roots": 7,
+  "nodes": 14,
+  "roots": 9,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

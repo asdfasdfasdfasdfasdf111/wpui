@@ -16,7 +16,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:TILETEMPLATECALENDARMODERN",
+   "type": "this:TemplateCalendarModern",
    "name": null,
    "subtree": 14
   },
@@ -71,8 +71,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:TILETEMPLATECALENDARMODERN",
+   "type": "this:TemplateCalendarModern",
    "typeIndex": null,
+   "class": "TemplateCalendarModern",
    "props": {
     "Content": [
      "n3"
@@ -82,11 +83,13 @@
   "n2": {
    "type": "moving",
    "typeIndex": 54,
+   "class": "TemplateCalendarModern",
    "props": {}
   },
   "n3": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplateCalendarModern",
    "props": {
     "Name": "MainPanel",
     "Children": [
@@ -98,6 +101,7 @@
   "n4": {
    "type": "BadgeCountOrGlyph",
    "typeIndex": 202,
+   "class": "TemplateCalendarModern",
    "props": {
     "Name": "Badge",
     "AutomationId": "NotificationIndicator"
@@ -106,6 +110,7 @@
   "n5": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplateCalendarModern",
    "props": {
     "Name": "HighContrastBorder",
     "Layout": "Dock",
@@ -122,6 +127,7 @@
   "n6": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateCalendarModern",
    "props": {
     "Name": "DescriptionText",
     "LayoutInput": "Top",
@@ -139,6 +145,7 @@
   "n7": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateCalendarModern",
    "props": {
     "Name": "LocationText",
     "LayoutInput": "Top",
@@ -154,6 +161,7 @@
   "n8": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateCalendarModern",
    "props": {
     "Name": "TimeText",
     "LayoutInput": "Top",
@@ -170,6 +178,7 @@
   "n9": {
    "type": "downloadState",
    "typeIndex": 189,
+   "class": "TemplateCalendarModern",
    "props": {
     "Name": "IconDayNameAndNumber",
     "Layout": "n10",
@@ -182,6 +191,7 @@
   "n10": {
    "type": "ListHelper",
    "typeIndex": 216,
+   "class": "TemplateCalendarModern",
    "props": {
     "Orientation": 0,
     "Spacing": "?static.TileTemplateCalendarDayNameNumberSpacing"
@@ -190,6 +200,7 @@
   "n11": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateCalendarModern",
    "props": {
     "Name": "DayNameText",
     "Alignment": [
@@ -202,6 +213,7 @@
   "n12": {
    "type": "ApplicationOrderRefreshPending",
    "typeIndex": 225,
+   "class": "TemplateCalendarModern",
    "props": {
     "Orientation": 1,
     "FarOffset": "?static.TileTemplateCalendarDayNumberClip",
@@ -220,6 +232,7 @@
   "n13": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplateCalendarModern",
    "props": {
     "Name": "SmallGraphic"
    }
@@ -227,6 +240,7 @@
   "n14": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateCalendarModern",
    "props": {
     "Name": "DayNumberText",
     "BoundsType": 7
@@ -235,6 +249,7 @@
   "n15": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateCalendarModern",
    "props": {
     "Name": "ShortNameText",
     "LayoutInput": "Bottom",
@@ -256,11 +271,13 @@
   "n16": {
    "type": "AsyncHelper",
    "typeIndex": 97,
+   "class": "TemplateCalendarModern",
    "props": {}
   },
   "n17": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateCalendarModern",
    "props": {
     "FontFace": "?static.FontFaceSemiBold",
     "FontSize": "?static.TileTemplateTileTitleFontSize"
@@ -269,6 +286,7 @@
   "n18": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateCalendarModern",
    "props": {
     "FontFace": "?static.FontFaceSemiBold",
     "FontSize": "?static.TileTemplateCalendarNumberFontSize",
@@ -278,6 +296,7 @@
   "n19": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateCalendarModern",
    "props": {
     "FontFace": "?static.FontFaceSemiBold",
     "FontSize": "?static.TileTemplateCalendarDayNumberSmallFontSize",
@@ -287,6 +306,7 @@
   "n20": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateCalendarModern",
    "props": {
     "FontFace": "?static.FontFaceSemiBold",
     "FontSize": "?static.TileTemplateTileTitleFontSize"
@@ -295,6 +315,7 @@
   "n21": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateCalendarModern",
    "props": {
     "FontFace": "?static.FontFaceSemiBold",
     "FontSize": "?static.TileTemplateNormalFontSize",
@@ -304,6 +325,7 @@
   "n22": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateCalendarModern",
    "props": {
     "FontFace": "?MathAdd",
     "FontSize": "?static.TileTemplateNormalFontSize",
@@ -314,12 +336,55 @@
  "classes": [
   "TemplateCalendarModern"
  ],
+ "classGroups": {
+  "TemplateCalendarModern": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22"
+   ],
+   "this": "n1",
+   "content": [
+    "n3"
+   ]
+  }
+ },
  "meta": {
   "insns": 718,
   "steps": 607,
   "nodes": 22,
   "roots": 9,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

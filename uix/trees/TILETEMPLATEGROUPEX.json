@@ -10,7 +10,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:TILETEMPLATEGROUPEX",
+   "type": "this:TemplateGroupEx",
    "name": null,
    "subtree": 1
   },
@@ -29,18 +29,21 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:TILETEMPLATEGROUPEX",
+   "type": "this:TemplateGroupEx",
    "typeIndex": null,
+   "class": "TemplateGroupEx",
    "props": {}
   },
   "n2": {
    "type": "moving",
    "typeIndex": 54,
+   "class": "TemplateGroupEx",
    "props": {}
   },
   "n3": {
    "type": "CellRectangle",
    "typeIndex": 172,
+   "class": "TemplateGroupEx",
    "props": {
     "Interval": 3000,
     "AutoRepeat": false,
@@ -51,12 +54,28 @@
  "classes": [
   "TemplateGroupEx"
  ],
+ "classGroups": {
+  "TemplateGroupEx": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "this": "n1",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 145,
   "steps": 136,
   "nodes": 3,
   "roots": 3,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

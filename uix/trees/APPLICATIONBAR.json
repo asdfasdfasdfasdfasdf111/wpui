@@ -12,7 +12,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:APPLICATIONBAR",
+   "type": "this:ApplicationBarCustomContent",
    "name": null,
    "subtree": 1
   },
@@ -43,40 +43,65 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:APPLICATIONBAR",
+   "type": "this:ApplicationBarCustomContent",
    "typeIndex": null,
+   "class": "ApplicationBarCustomContent",
    "props": {}
   },
   "n2": {
    "type": "AppToAppBackwardInInverseAlpha",
    "typeIndex": 10,
+   "class": "ApplicationBarCustomContent",
    "props": {}
   },
   "n3": {
    "type": "RotateShow",
    "typeIndex": 5,
+   "class": "ApplicationBarCustomContent",
    "props": {}
   },
   "n4": {
    "type": "RotateShow",
    "typeIndex": 5,
+   "class": "ApplicationBarCustomContent",
    "props": {}
   },
   "n5": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "ApplicationBarCustomContent",
    "props": {}
   }
  },
  "classes": [
   "ApplicationBarCustomContent"
  ],
+ "classGroups": {
+  "ApplicationBarCustomContent": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5"
+   ],
+   "this": "n1",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 13,
   "steps": 13,
   "nodes": 5,
   "roots": 5,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

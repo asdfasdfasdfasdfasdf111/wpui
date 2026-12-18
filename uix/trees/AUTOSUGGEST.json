@@ -10,40 +10,43 @@
   "n5",
   "n6",
   "n7",
-  "n13",
-  "n14",
-  "n15",
+  "n8",
+  "n9",
+  "n10",
+  "n16",
   "n17",
-  "n18"
+  "n18",
+  "n20",
+  "n21"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:AUTOSUGGEST",
-   "name": null,
-   "subtree": 6
-  },
-  {
-   "id": "n2",
-   "type": "SlideUp",
+   "type": "this:AutoSuggest",
    "name": null,
    "subtree": 1
   },
   {
+   "id": "n2",
+   "type": "this:AutoSuggestUI",
+   "name": null,
+   "subtree": 6
+  },
+  {
    "id": "n3",
-   "type": "customTwistOutTime",
+   "type": "this:AutoSuggestEditBoxListItem",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n4",
-   "type": "AutoSuggestStyle",
+   "type": "this:AutoSuggestListGroupHeader",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n5",
-   "type": "NavigatedFromListItemHideAnimation",
+   "type": "SlideUp",
    "name": null,
    "subtree": 1
   },
@@ -55,36 +58,54 @@
   },
   {
    "id": "n7",
+   "type": "AutoSuggestStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "NavigatedFromListItemHideAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
    "type": "SearchBarListHolder",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n13",
+   "id": "n16",
    "type": "AppToAppBackwardOutInverseAlpha",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n14",
-   "type": "DrillBackwardIn",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n15",
-   "type": "DrillBackwardIn",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n17",
+   "type": "DrillBackwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "DrillBackwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n20",
    "type": "AutoSuggestListItemStyle",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n18",
+   "id": "n21",
    "type": "AutoSuggestListGroupHeaderStyle",
    "name": null,
    "subtree": 1
@@ -92,127 +113,113 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:AUTOSUGGEST",
+   "type": "this:AutoSuggest",
    "typeIndex": null,
+   "class": "AutoSuggest",
+   "props": {}
+  },
+  "n2": {
+   "type": "this:AutoSuggestUI",
+   "typeIndex": null,
+   "class": "AutoSuggestUI",
    "props": {
     "Content": [
-     "n8"
+     "n11"
     ]
    }
   },
-  "n2": {
+  "n3": {
+   "type": "this:AutoSuggestEditBoxListItem",
+   "typeIndex": null,
+   "class": "AutoSuggestEditBoxListItem",
+   "props": {}
+  },
+  "n4": {
+   "type": "this:AutoSuggestListGroupHeader",
+   "typeIndex": null,
+   "class": "AutoSuggestListGroupHeader",
+   "props": {}
+  },
+  "n5": {
    "type": "SlideUp",
    "typeIndex": 68,
+   "class": "AutoSuggest",
    "props": {
     "SingleSelect": true,
     "SourceList": null,
     "LayoutInput": "?typeof#566"
    }
   },
-  "n3": {
-   "type": "customTwistOutTime",
-   "typeIndex": 9,
-   "props": {}
-  },
-  "n4": {
-   "type": "AutoSuggestStyle",
-   "typeIndex": 69,
-   "props": {}
-  },
-  "n5": {
-   "type": "NavigatedFromListItemHideAnimation",
-   "typeIndex": 70,
-   "props": {}
-  },
   "n6": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "AutoSuggest",
    "props": {}
   },
   "n7": {
-   "type": "SearchBarListHolder",
-   "typeIndex": 568,
+   "type": "AutoSuggestStyle",
+   "typeIndex": 69,
+   "class": "AutoSuggest",
    "props": {}
   },
   "n8": {
+   "type": "NavigatedFromListItemHideAnimation",
+   "typeIndex": 70,
+   "class": "AutoSuggest",
+   "props": {}
+  },
+  "n9": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "class": "AutoSuggest",
+   "props": {}
+  },
+  "n10": {
+   "type": "SearchBarListHolder",
+   "typeIndex": 568,
+   "class": "AutoSuggest",
+   "props": {}
+  },
+  "n11": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "AutoSuggestUI",
    "props": {
     "Name": "Root",
     "Layout": "Dock",
-    "Children": [
-     "n9"
-    ]
-   }
-  },
-  "n9": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
-   "props": {
-    "Layout": "Form",
-    "Children": [
-     "n10"
-    ]
-   }
-  },
-  "n10": {
-   "type": "DrillBackwardOut",
-   "typeIndex": 542,
-   "props": {
-    "Name": "Background",
-    "HorizontalAlignment": 1,
-    "LayoutInput": "n11",
     "Children": [
      "n12"
     ]
    }
   },
-  "n11": {
-   "type": "DrillBackwardIn",
-   "typeIndex": 203,
+  "n12": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "AutoSuggestUI",
    "props": {
-    "Left": [
-     4899,
-     0.0,
-     0.0
-    ],
-    "Right": [
-     4899,
-     1.0,
-     0.0
-    ],
-    "Top": [
-     4899,
-     0.0,
-     0.0
+    "Layout": "Form",
+    "Children": [
+     "n13"
     ]
    }
   },
-  "n12": {
-   "type": "List",
-   "typeIndex": 570,
-   "props": {
-    "Name": "List",
-    "AutomationId": "AutoSuggestList",
-    "Margins": "?MathAdd",
-    "Padding": "?static.AutoSuggestListPadding",
-    "ItemType": "?get",
-    "Selection": "?get",
-    "Grouping": "?get",
-    "GroupHeaderType": "?get",
-    "FooterType": "?get",
-    "EmptyListUIType": "?get",
-    "Style": "?static.NoPaddingListStyle"
-   }
-  },
   "n13": {
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "typeIndex": 13,
-   "props": {}
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "class": "AutoSuggestUI",
+   "props": {
+    "Name": "Background",
+    "HorizontalAlignment": 1,
+    "LayoutInput": "n14",
+    "Children": [
+     "n15"
+    ]
+   }
   },
   "n14": {
    "type": "DrillBackwardIn",
    "typeIndex": 203,
+   "class": "AutoSuggestUI",
    "props": {
     "Left": [
      4899,
@@ -232,8 +239,55 @@
    }
   },
   "n15": {
+   "type": "List",
+   "typeIndex": 570,
+   "class": "AutoSuggestUI",
+   "props": {
+    "Name": "List",
+    "AutomationId": "AutoSuggestList",
+    "Margins": "?MathAdd",
+    "Padding": "?static.AutoSuggestListPadding",
+    "ItemType": "?get",
+    "Selection": "?get",
+    "Grouping": "?get",
+    "GroupHeaderType": "?get",
+    "FooterType": "?get",
+    "EmptyListUIType": "?get",
+    "Style": "?static.NoPaddingListStyle"
+   }
+  },
+  "n16": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "class": "AutoSuggestUI",
+   "props": {}
+  },
+  "n17": {
    "type": "DrillBackwardIn",
    "typeIndex": 203,
+   "class": "AutoSuggestUI",
+   "props": {
+    "Left": [
+     4899,
+     0.0,
+     0.0
+    ],
+    "Right": [
+     4899,
+     1.0,
+     0.0
+    ],
+    "Top": [
+     4899,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "n18": {
+   "type": "DrillBackwardIn",
+   "typeIndex": 203,
+   "class": "AutoSuggestUI",
    "props": {
     "Left": [
      4899,
@@ -253,21 +307,24 @@
     "AutoSuggestString": null
    }
   },
-  "n16": {
+  "n19": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "AutoSuggestEditBoxListItem",
    "props": {}
   },
-  "n17": {
+  "n20": {
    "type": "AutoSuggestListItemStyle",
    "typeIndex": 84,
+   "class": "AutoSuggestEditBoxListItem",
    "props": {
-    "Style": "n16"
+    "Style": "n19"
    }
   },
-  "n18": {
+  "n21": {
    "type": "AutoSuggestListGroupHeaderStyle",
    "typeIndex": 86,
+   "class": "AutoSuggestListGroupHeader",
    "props": {}
   }
  },
@@ -277,12 +334,84 @@
   "AutoSuggestEditBoxListItem",
   "AutoSuggestListGroupHeader"
  ],
+ "classGroups": {
+  "AutoSuggest": {
+   "nodes": [
+    "n1",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10"
+   ],
+   "roots": [
+    "n1",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "AutoSuggestUI": {
+   "nodes": [
+    "n2",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "roots": [
+    "n2",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "this": "n2",
+   "content": [
+    "n11"
+   ]
+  },
+  "AutoSuggestEditBoxListItem": {
+   "nodes": [
+    "n3",
+    "n19",
+    "n20"
+   ],
+   "roots": [
+    "n3",
+    "n20"
+   ],
+   "this": "n3",
+   "content": null
+  },
+  "AutoSuggestListGroupHeader": {
+   "nodes": [
+    "n4",
+    "n21"
+   ],
+   "roots": [
+    "n4",
+    "n21"
+   ],
+   "this": "n4",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 522,
   "steps": 419,
-  "nodes": 18,
-  "roots": 12,
+  "nodes": 21,
+  "roots": 15,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

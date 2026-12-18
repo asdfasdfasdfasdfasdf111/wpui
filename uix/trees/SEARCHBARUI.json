@@ -10,7 +10,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:SEARCHBARUI",
+   "type": "this:SearchBarUI",
    "name": null,
    "subtree": 4
   },
@@ -29,8 +29,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:SEARCHBARUI",
+   "type": "this:SearchBarUI",
    "typeIndex": null,
+   "class": "SearchBarUI",
    "props": {
     "Content": [
      "n4"
@@ -40,16 +41,19 @@
   "n2": {
    "type": "AppToAppBackwardOutInverseAlpha",
    "typeIndex": 13,
+   "class": "SearchBarUI",
    "props": {}
   },
   "n3": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "SearchBarUI",
    "props": {}
   },
   "n4": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "SearchBarUI",
    "props": {
     "Name": "Root",
     "Alignment": [
@@ -65,6 +69,7 @@
   "n5": {
    "type": "EditBox",
    "typeIndex": 156,
+   "class": "SearchBarUI",
    "props": {
     "Name": "SearchBox",
     "PlaceholderText": "?call.Content",
@@ -83,6 +88,7 @@
   "n6": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "SearchBarUI",
    "props": {
     "Name": "SearchBoxColoredBackground",
     "Margins": "?static.SearchBarBackgroundPanelMargins"
@@ -92,12 +98,33 @@
  "classes": [
   "SearchBarUI"
  ],
+ "classGroups": {
+  "SearchBarUI": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "this": "n1",
+   "content": [
+    "n4"
+   ]
+  }
+ },
  "meta": {
   "insns": 327,
   "steps": 294,
   "nodes": 6,
   "roots": 3,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

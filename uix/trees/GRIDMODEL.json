@@ -73,36 +73,43 @@
   "n1": {
    "type": "this:GRIDMODEL",
    "typeIndex": null,
+   "class": null,
    "props": {}
   },
   "n2": {
    "type": "moving",
    "typeIndex": 54,
+   "class": null,
    "props": {}
   },
   "n3": {
    "type": "ClearButton",
    "typeIndex": 4,
+   "class": null,
    "props": {}
   },
   "n4": {
    "type": "ClearButton",
    "typeIndex": 4,
+   "class": null,
    "props": {}
   },
   "n5": {
    "type": "CellRectangle",
    "typeIndex": 65,
+   "class": null,
    "props": {}
   },
   "n6": {
    "type": "ClearButton",
    "typeIndex": 4,
+   "class": null,
    "props": {}
   },
   "n7": {
    "type": "List",
    "typeIndex": 64,
+   "class": null,
    "props": {
     "Priority": 2
    }
@@ -110,11 +117,13 @@
   "n8": {
    "type": "private_UpdateAccessibleName",
    "typeIndex": 71,
+   "class": null,
    "props": {}
   },
   "n9": {
    "type": "CellLocation",
    "typeIndex": 72,
+   "class": null,
    "props": {
     "X": "?cast#21",
     "Y": "?cast#21"
@@ -126,12 +135,40 @@
   "GridModel",
   "NavigationDirection"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "this": null,
+   "content": null
+  }
+ },
  "meta": {
   "insns": 371,
   "steps": 278,
   "nodes": 9,
   "roots": 9,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
  }
 }

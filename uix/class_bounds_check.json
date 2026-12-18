@@ -1,0 +1,6739 @@
+{
+ "schema": "uix-classbounds-check/1",
+ "note": "export_records 顺序 == typeRefs(class) 顺序；initContent offset 落在 ConstructObject 上；slot 集合看 symbol 块。由 uix_tree roots / blobj constructs / classwise 交叉验。",
+ "blobs": {
+  "startmenu/uib_01.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "CellSize",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "CellLocation",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "CellRectangle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "startmenu/uib_02.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ClickableLabel",
+     "initContent": 64,
+     "initConstruct": "Label",
+     "initDep": "Label",
+     "slots": [
+      0,
+      1,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "NavigationButton",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "Styles",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 3,
+     "class": "BorderlessButtonStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 4,
+   "n_class": 4
+  },
+  "startmenu/uib_10.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "StartPagePanoramaStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "PanoramaBackgroundModel",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "HidingPanoramaPane",
+     "initContent": 331,
+     "initConstruct": "GroupHeaderDivider",
+     "initDep": "UIXGlobal",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 3,
+     "class": "GridHelper",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 4,
+     "class": "QuickLaunchPane",
+     "initContent": 866,
+     "initConstruct": "TileGrid",
+     "initDep": "res://StartMenu!GridAdapter.uix",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 5,
+     "class": "ApplicationListPane",
+     "initContent": 1229,
+     "initConstruct": "ApplicationsPage",
+     "initDep": "res://StartMenu!ApplicationsPage.uix",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 6,
+     "class": "StartPage",
+     "initContent": 6438,
+     "initConstruct": "downloadState",
+     "initDep": "UIXGlobal",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 7,
+     "class": "DarkenEffect",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 8,
+     "class": "StartPanoBackgroundPane",
+     "initContent": 8860,
+     "initConstruct": "GroupHeader",
+     "initDep": "UIXGlobal",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 9,
+     "class": "BackgroundParallaxWrapper",
+     "initContent": 9067,
+     "initConstruct": "downloadState",
+     "initDep": "UIXGlobal",
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 10,
+     "class": "AccessiblePanoramaNavigation",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 11,
+     "class": "PanoramaNavigation",
+     "initContent": 9471,
+     "initConstruct": "downloadState",
+     "initDep": "UIXGlobal",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      10,
+      11
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 12,
+   "n_class": 12
+  },
+  "startmenu/uib_11.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "PersonaHostModel",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "PersonaHost",
+     "initContent": 448,
+     "initConstruct": "GroupHeaderDivider",
+     "initDep": "UIXGlobal",
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "startmenu/uib_18.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "TemplateCycleEx",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [],
+     "slot0": false,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "startmenu/uib_29.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "TemplateContactEx",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "startmenu/uib_30.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "TemplateGroupEx",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      22
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "startmenu/uib_36.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "CellAdapter",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "startmenu/uib_40.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "GridInteractivityHelper",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/PhoneShellUI/uib_06.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ShellProxyUI",
+     "initContent": 93,
+     "initConstruct": "AccessibleApplicationItem",
+     "initDep": "ApplicationsPage",
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "Default",
+     "initContent": 221,
+     "initConstruct": "AccessibleApplicationItem",
+     "initDep": "ApplicationsPage",
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/PhoneShellUI/uib_07.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "Directory",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/PhoneShellUI/uib_08.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "AccessibleExpanded",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "Expanded",
+     "initContent": 1219,
+     "initConstruct": "ApplicationsListHelper",
+     "initDep": "ApplicationsPage",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      23,
+      24
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/PhoneShellUI/uib_09.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "Default",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/PhoneShellUI/uib_12.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "MaskedArea",
+     "initContent": 135,
+     "initConstruct": "ApplicationsListHelper",
+     "initDep": "ApplicationsPage",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/PhoneShellUI/uib_15.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ErrorPage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/PhoneShellUI/uib_18.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "PinPageTemplate",
+     "initContent": 318,
+     "initConstruct": "ApplicationsListHelper",
+     "initDep": "res://StartMenu!ApplicationsPage.uix",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/PhoneShellUI/uib_19.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "RealModel",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      11,
+      12,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/PhoneShellUI/uib_20.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ShellProxyUI",
+     "initContent": 69,
+     "initConstruct": "AccessibleApplicationItem",
+     "initDep": "ApplicationsPage",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_10.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "GlyphStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "BioUnlockFeedback",
+     "initContent": 140,
+     "initConstruct": "StaticResources",
+     "initDep": "TileTemplateFlipModern",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "BioFeedback",
+     "initContent": 724,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "sysui/blobs/ShellChrome/uib_101.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "PersonaHostModel",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "PersonaHost",
+     "initContent": 393,
+     "initConstruct": "StaticResources",
+     "initDep": "TileTemplateFlipModern",
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/ShellChrome/uib_11.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "BurnInProtectionLayer",
+     "initContent": 856,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "Styles",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/ShellChrome/uib_14.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "Clock",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_22.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "LockPopupMessageUI",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "LockPolicyEnforcedMessage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "PolicyRelaxedNotification",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 3,
+     "class": "LockPolicyNotificationMessage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 4,
+     "class": "LockGatherCredentials",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      3,
+      4,
+      6,
+      7,
+      8
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 5,
+     "class": "FullDialogPopup",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 6,
+     "class": "LargeHighLooseScaled",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 7,
+     "class": "DialogTitleLabelStyleScaled",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 8,
+     "class": "Styles",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 9,
+     "class": "FullDialogUI",
+     "initContent": 1508,
+     "initConstruct": "GridScrollerContentModel",
+     "initDep": "Grid",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 10,
+     "class": "FullDialogContent",
+     "initContent": 2777,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 11,
+     "class": "GatherCredentialsErrorMessage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 12,
+     "class": "DeviceWipeMessage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 13,
+     "class": "DeviceWipeUIPopup",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 14,
+     "class": "FullScreenDeviceWipeUIPopup",
+     "initContent": 3427,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 15,
+     "class": "DeviceWipeMessageContent",
+     "initContent": 3504,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      1,
+      2
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 16,
+     "class": "PreventWipeChallenge",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 17,
+     "class": "PreventWipeChallengePopup",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 18,
+     "class": "PreventWipeChallengeDialogUI",
+     "initContent": 4258,
+     "initConstruct": "DropTarget",
+     "initDep": "GridDrop",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 19,
+     "class": "PreventWipeChallengeDialogContent",
+     "initContent": 4899,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 20,
+     "class": "PreventWipeChallengeDialogScrollerContent",
+     "initContent": 5403,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 21,
+   "n_class": 21
+  },
+  "sysui/blobs/ShellChrome/uib_26.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "DisplayDimmerAdapter",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "DisplayDimmerHost",
+     "initContent": 182,
+     "initConstruct": "StaticResources",
+     "initDep": "TileTemplateFlipModern",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "DisplayDimmerUI",
+     "initContent": 281,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "sysui/blobs/ShellChrome/uib_27.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "StaticResources",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "MinimizedDockingControllerAdapter",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "DockingControllerMinimizedHost",
+     "initContent": 831,
+     "initConstruct": "StaticResources",
+     "initDep": "TileTemplateFlipModern",
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 3,
+     "class": "MinimizedUI",
+     "initContent": 1179,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 4,
+     "class": "AccessibleMinimizedUI",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 5,
+   "n_class": 5
+  },
+  "sysui/blobs/ShellChrome/uib_30.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "HighlightBorder",
+     "initContent": 425,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_31.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "InactiveDisplayOverlayAdapter",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "InactiveDisplayOverlayHost",
+     "initContent": 218,
+     "initConstruct": "StaticResources",
+     "initDep": "TileTemplateFlipModern",
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "InactiveDisplayOverlayUI",
+     "initContent": 1026,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "sysui/blobs/ShellChrome/uib_32.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "KeypadModel",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "ButtonModel",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "Keypad",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      1,
+      3,
+      4
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 3,
+     "class": "KeypadDisplayArea",
+     "initContent": 1925,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      14,
+      15
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 4,
+   "n_class": 4
+  },
+  "sysui/blobs/ShellChrome/uib_33.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "Keyboard",
+     "initContent": 625,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "KeypadButton",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/ShellChrome/uib_34.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "Letterbox",
+     "initContent": 71,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_36.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "LockAppComponentInfo",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "LockAppHost",
+     "initContent": 169,
+     "initConstruct": "StaticResources",
+     "initDep": "TileTemplateFlipModern",
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "LockAppHostUI",
+     "initContent": 1069,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "sysui/blobs/ShellChrome/uib_37.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ChromeInRenderTarget",
+     "initContent": 111,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_42.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "Styles",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "MouseCursor",
+     "initContent": 621,
+     "initConstruct": "ScrollQuickLaunchToTop",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/ShellChrome/uib_43.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "MouseEdgeGestureSource",
+     "initContent": 334,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "MouseHoverArea",
+     "initContent": 590,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/ShellChrome/uib_45.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "NavigationBarMouseInvokeArea",
+     "initContent": 227,
+     "initConstruct": "type#815",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_46.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "StatusTray",
+     "initContent": 0,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_47.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "StatusTrayItem",
+     "initContent": 702,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "AccessibleStatusTrayItem",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/ShellChrome/uib_48.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "OneHandedModeHint",
+     "initContent": 37,
+     "initConstruct": "Resources",
+     "initDep": "SplashStrings",
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_49.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "OverlayAppComponentInfo",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "OverlayAppHostUI",
+     "initContent": 624,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "NonAccessibleOverlayAppHostUI",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "sysui/blobs/ShellChrome/uib_50.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "Overlays",
+     "initContent": 96,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "OverlayHost",
+     "initContent": 170,
+     "initConstruct": "StaticResources",
+     "initDep": "TileTemplateFlipModern",
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/ShellChrome/uib_56.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ProgressIndicator",
+     "initContent": 910,
+     "initConstruct": "SingleClicker",
+     "initDep": "UIXGlobal",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "StaticResources",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "AccessibleProgressIndicator",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "sysui/blobs/ShellChrome/uib_57.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "QuactionHandlebar",
+     "initContent": 970,
+     "initConstruct": "Animations",
+     "initDep": "res://StartMenu!GridCell.uix",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_60.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ScreenProximity",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_61.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "SharingProgressMonitor",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "SharingProgressAdapter",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 2,
+     "class": "SharingProgressStyles",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 3,
+     "class": "ContentSharingBackgroundProgressHost",
+     "initContent": 569,
+     "initConstruct": "StaticResources",
+     "initDep": "TileTemplateFlipModern",
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 4,
+   "n_class": 4
+  },
+  "sysui/blobs/ShellChrome/uib_70.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "SystemTrayComponent",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_75.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "SystemTrayClockText",
+     "initContent": 314,
+     "initConstruct": "Resources",
+     "initDep": "SplashStrings",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "AccessibleSystemTrayClockText",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/ShellChrome/uib_76.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "SystemTrayDynamic",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_77.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "SystemTrayBackgroundOverlayHost",
+     "initContent": 455,
+     "initConstruct": "pixelSize",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "SystemTrayBackground",
+     "initContent": 751,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/ShellChrome/uib_80.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "SystemTraySlider",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_82.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "TaskbarUI",
+     "initContent": 0,
+     "initConstruct": "SingleClicker",
+     "initDep": "UIXGlobal",
+     "slots": [
+      0,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "TaskbarButton",
+     "initContent": 1035,
+     "initConstruct": "SingleClicker",
+     "initDep": "UIXGlobal",
+     "slots": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      25,
+      26
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 2,
+     "class": "AccessibleTaskbarButton",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "sysui/blobs/ShellChrome/uib_84.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "TilePinnedNotification",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_85.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "WaitOverlayInfo",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "WaitCursorHost",
+     "initContent": 199,
+     "initConstruct": "StaticResources",
+     "initDep": "TileTemplateFlipModern",
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "WaitCursor",
+     "initContent": 725,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 3,
+     "class": "AccessibleWaitCursor",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 4,
+     "class": "StaticResources",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 5,
+   "n_class": 5
+  },
+  "sysui/blobs/ShellChrome/uib_87.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "Unlockable",
+     "initContent": 828,
+     "initConstruct": "DownloadState",
+     "initDep": "dll://StartMenu",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_89.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ChromeInViewContainer",
+     "initContent": 74,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_90.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "MouseViewChromeActionsGestureSource",
+     "initContent": 305,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "MouseHoverArea",
+     "initContent": 428,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/ShellChrome/uib_93.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ActionCenterButtonPanel",
+     "initContent": 299,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellChrome/uib_94.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ActionCenterButtonPanelItem",
+     "initContent": 339,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "AccessibleActionCenterButtonPanelItem",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/ShellChrome/uib_95.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ActionCenterHandlebar",
+     "initContent": 191,
+     "initConstruct": "Animations",
+     "initDep": "GridCell",
+     "slots": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "AccessibleActionCenterHandlebar",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/ShellChrome/uib_99.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "HandlebarUpdateInfo",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "Handlebar",
+     "initContent": 865,
+     "initConstruct": "SingleClicker",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/ShellControls/uib_07.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "NavigationHintOverlay",
+     "initContent": 54,
+     "initConstruct": "GetTaskId",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "StaticResources",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "ProgressIndicatorStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "sysui/blobs/ShellControls/uib_11.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "Sqm",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellControls/uib_13.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ThemeSettingsPanel",
+     "initContent": 465,
+     "initConstruct": "GetTaskId",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "ThemeItemType",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "PickerBoxItemUI",
+     "initContent": 904,
+     "initConstruct": "GetTaskId",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 3,
+     "class": "ColorButtonUI",
+     "initContent": 1087,
+     "initConstruct": "Token",
+     "initDep": "dll://StartMenu",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 4,
+     "class": "ColorPanelUI",
+     "initContent": 1350,
+     "initConstruct": "GetTaskId",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 5,
+     "class": "CustomColorPanelStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      2,
+      3,
+      4
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 6,
+     "class": "ColorPickerBoxButtonStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 7,
+     "class": "ConfigState",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 8,
+   "n_class": 8
+  },
+  "sysui/blobs/ShellControls/uib_14.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ThemeCPL",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/ShellControls/uib_17.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "TemplateGroup",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "GroupModel",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "GroupFrontPanel",
+     "initContent": 633,
+     "initConstruct": "GetTaskId",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "sysui/blobs/uixmobile/uib_02.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ApplicationBarCustomContent",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/uixmobile/uib_03.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "AutoSuggest",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "AutoSuggestUI",
+     "initContent": 1509,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "AutoSuggestEditBoxListItem",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 3,
+     "class": "AutoSuggestListGroupHeader",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 4,
+   "n_class": 4
+  },
+  "sysui/blobs/uixmobile/uib_05.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "CardHeader",
+     "initContent": 570,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      20,
+      21
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "ContactCardHeader",
+     "initContent": 695,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "AccessibleCardHeader",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 3,
+     "class": "MediaCardHeader",
+     "initContent": 1093,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 4,
+     "class": "CardHeaderImage",
+     "initContent": 1604,
+     "initConstruct": "type#542",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 5,
+   "n_class": 5
+  },
+  "sysui/blobs/uixmobile/uib_06.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "CheckBoxBase",
+     "initContent": 555,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "AccessibleCheckBoxBase",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "CheckBox",
+     "initContent": 1013,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      14
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 3,
+     "class": "AccessibleCheckBox",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 4,
+   "n_class": 4
+  },
+  "sysui/blobs/uixmobile/uib_07.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ColoredGraphic",
+     "initContent": 182,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/uixmobile/uib_13.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "Frame",
+     "initContent": 554,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "FrameHost",
+     "initContent": 677,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "AppHost",
+     "initContent": 1302,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 3,
+     "class": "AppHostAccessibleRoot",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 4,
+   "n_class": 4
+  },
+  "sysui/blobs/uixmobile/uib_15.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "LabeledFieldsList",
+     "initContent": 171,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "LabeledField",
+     "initContent": 393,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 2,
+     "class": "LabeledFieldData",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "sysui/blobs/uixmobile/uib_16.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "LinkCommand",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "LinkedText",
+     "initContent": 460,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "FragmentStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 3,
+     "class": "FragmentColor",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 4,
+     "class": "LinkFragment",
+     "initContent": 1194,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      13,
+      14
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 5,
+     "class": "AccessibleLinkFragment",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 6,
+     "class": "TextRun",
+     "initContent": 1890,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 7,
+   "n_class": 7
+  },
+  "sysui/blobs/uixmobile/uib_17.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ListBase",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "AccessibleListBase",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "ListWithoutScroller",
+     "initContent": 5091,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 3,
+     "class": "List",
+     "initContent": 5798,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 4,
+     "class": "EmptyListUIContent",
+     "initContent": 6405,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 5,
+     "class": "ListLayouts",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 6,
+     "class": "ListScrollerContent",
+     "initContent": 8819,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      22
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 7,
+     "class": "ListProperties",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      36,
+      37,
+      40,
+      42,
+      43
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 8,
+     "class": "SerializedListState",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 9,
+     "class": "MultiSelectButton",
+     "initContent": 11977,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 10,
+     "class": "ListItemWrapper",
+     "initContent": 17309,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 11,
+     "class": "ItemWrapperValues",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 12,
+     "class": "SelectionCheckBoxModel",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 13,
+     "class": "SelectionCheckBox",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 14,
+     "class": "ThresholdSelectionCheckBox",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 15,
+     "class": "SelectionCorner",
+     "initContent": 18425,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 16,
+     "class": "MultiSelectStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 17,
+     "class": "MultiSelectGridStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 18,
+     "class": "MultiSelectNarrowHitPanelStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 19,
+     "class": "ListItem",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      3,
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      24,
+      26
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 20,
+     "class": "AccessibleListItem",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 21,
+     "class": "GroupContainer",
+     "initContent": 23744,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 22,
+     "class": "AccessibleGroupContainer",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 23,
+     "class": "GroupValues",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 24,
+     "class": "ListItemTypeSelector",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 25,
+     "class": "ListHeaderOrFooter",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      1
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 26,
+     "class": "ListGroupHeaderTypeSelector",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      1
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 27,
+     "class": "ListGroupHeader",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      1
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 28,
+     "class": "GroupSelector",
+     "initContent": 24986,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      10,
+      11
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 29,
+     "class": "GroupSelectorPopup",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 30,
+     "class": "GroupSelectorListStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 31,
+     "class": "ThresholdGroupSelectorListStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 32,
+     "class": "AccessibleGroupSelectorUI",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 33,
+     "class": "GroupSelectorUI",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 34,
+     "class": "ThresholdGroupSelectorUI",
+     "initContent": 26818,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 35,
+     "class": "GroupSelectorListItemTypeSelector",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 36,
+     "class": "GroupSelectorModel",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 37,
+     "class": "GroupSelectorItemStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 38,
+     "class": "GroupSelectorItemBase",
+     "initContent": 28187,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      2,
+      3,
+      8
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 39,
+     "class": "GroupSelectorIconItem",
+     "initContent": 28254,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 40,
+     "class": "GroupSelectorTextItem",
+     "initContent": 28502,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 41,
+     "class": "StaticResources",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 42,
+     "class": "ListItemIcon",
+     "initContent": 28888,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 43,
+     "class": "TiltListItem",
+     "initContent": 29037,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 44,
+     "class": "SingleLineListItem",
+     "initContent": 29795,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 45,
+     "class": "DoubleLineListItem",
+     "initContent": 30239,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      10
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 46,
+     "class": "TripleLineListItem",
+     "initContent": 30650,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 47,
+     "class": "IconSingleLineListItem",
+     "initContent": 31677,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 48,
+     "class": "IconDoubleLineListItem",
+     "initContent": 32277,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      13
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 49,
+     "class": "IconTripleLineListItem",
+     "initContent": 32916,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      14
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 50,
+     "class": "IconOnlyListItem",
+     "initContent": 33358,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 51,
+     "class": "ProgressBarSingleLineListItem",
+     "initContent": 33844,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 52,
+     "class": "ProgressBarDoubleLineListItem",
+     "initContent": 34369,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 53,
+     "class": "ProgressBarIconSingleLineListItem",
+     "initContent": 35231,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 54,
+     "class": "ProgressBarIconDoubleLineListItem",
+     "initContent": 35938,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 55,
+   "n_class": 55
+  },
+  "sysui/blobs/uixmobile/uib_18.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "StaticResources",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "CustomScrollerStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "ListNoIndicatorStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 3,
+     "class": "ListPickerBase",
+     "initContent": 1822,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 4,
+     "class": "ListPicker",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 5,
+     "class": "AccessibleListPicker",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 6,
+     "class": "ListPickerModel",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 7,
+     "class": "ListPickerItem",
+     "initContent": 4069,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 8,
+     "class": "AccessibleListPickerItem",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 9,
+   "n_class": 9
+  },
+  "sysui/blobs/uixmobile/uib_22.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "EscalatorMode",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "HideAnimationListener",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 2,
+     "class": "PageRotator",
+     "initContent": 430,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 3,
+     "class": "PageHost",
+     "initContent": 4079,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 4,
+     "class": "PageHeader",
+     "initContent": 5739,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 5,
+     "class": "PageUIState",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 6,
+     "class": "PageBackground",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 7,
+     "class": "HubBackgroundHelper",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 8,
+     "class": "HubPageStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 9,
+     "class": "PageTitleContent",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 10,
+     "class": "DefaultPageTitleContent",
+     "initContent": 7216,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 11,
+     "class": "SettingsPageTitleContent",
+     "initContent": 7335,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 12,
+     "class": "SettingsGraphic",
+     "initContent": 7824,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 13,
+     "class": "Page",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 14,
+     "class": "AccessiblePage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 15,
+     "class": "ListPickerPageInfo",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 16,
+     "class": "ListMultiSelectUIInfo",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 17,
+     "class": "ListGroupSelectorInfo",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 18,
+     "class": "SearchHelper",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 19,
+     "class": "ScrollablePageStyle",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 20,
+     "class": "ScrollablePageHost",
+     "initContent": 12411,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 21,
+     "class": "ScrollablePage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 22,
+     "class": "BasePage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 23,
+     "class": "FixedBasePage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 24,
+     "class": "TitledPage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 25,
+     "class": "SubtitledPage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 26,
+     "class": "FixedTitledPage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 27,
+     "class": "FixedSubtitledPage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 28,
+     "class": "PivotPage",
+     "initContent": 13332,
+     "initConstruct": "LabelBase",
+     "initDep": "Label",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 29,
+     "class": "SinglePivotPage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 30,
+     "class": "SinglePivotPageWithList",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 31,
+     "class": "SubtitledPivotPage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 32,
+     "class": "AccessibleSubtitledPivotPage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 33,
+     "class": "SubtitledSinglePivotPage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 34,
+     "class": "SubtitledSinglePivotPageWithList",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 35,
+     "class": "FullPage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 36,
+     "class": "ThresholdTitledPage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 37,
+     "class": "ThresholdFixedTitledPage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 38,
+     "class": "ThresholdSettingsTitledPage",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 39,
+     "class": "RotateLayouts",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 40,
+     "class": "PageAnimationContext",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 41,
+     "class": "PageAnimationSet",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 42,
+     "class": "CustomPageAnimations",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 43,
+     "class": "SearchBarContext",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 44,
+     "class": "StaticResources",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 45,
+     "class": "AnimatesWithSipState",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 46,
+   "n_class": 46
+  },
+  "sysui/blobs/uixmobile/uib_23.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "PageStackUI",
+     "initContent": 74,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "DirectoryEntry",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "Directory",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "sysui/blobs/uixmobile/uib_24.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "StaticResources",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 1,
+     "class": "PickerBox",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "PickerBoxPrivate",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      10
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 3,
+     "class": "PickerBoxContent",
+     "initContent": 1257,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 4,
+     "class": "PickerBoxItem",
+     "initContent": 1955,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 5,
+   "n_class": 5
+  },
+  "sysui/blobs/uixmobile/uib_26.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "StaticResources",
+     "initContent": 2342,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "Pivot",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      16,
+      19
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 2,
+     "class": "AccessiblePivot",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      16,
+      19
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 3,
+     "class": "PivotPaneState",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 4,
+     "class": "PivotData",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 5,
+     "class": "HeaderScroller",
+     "initContent": 4401,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 6,
+     "class": "PivotHeader",
+     "initContent": 5761,
+     "initConstruct": "",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 7,
+     "class": "AccessiblePivotHeader",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 8,
+     "class": "PivotPaneHost",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 9,
+     "class": "DefaultPivotPaneHost",
+     "initContent": 7306,
+     "initConstruct": "StyledImageButton",
+     "initDep": "GridDrag",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 10,
+     "class": "PivotPane",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 11,
+     "class": "AccessiblePivotPane",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 12,
+     "class": "PivotPaneUIState",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 13,
+     "class": "ScrollablePaneHost",
+     "initContent": 7910,
+     "initConstruct": "StyledImageButton",
+     "initDep": "GridDrag",
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 14,
+     "class": "ScrollablePivotPane",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 15,
+     "class": "Globals",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 16,
+   "n_class": 16
+  },
+  "sysui/blobs/uixmobile/uib_34.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "StaticResources",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      1,
+      2,
+      3,
+      12,
+      14,
+      20,
+      27
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "SearchBar",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "SerializedSearchBarState",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "sysui/blobs/uixmobile/uib_36.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "Slider",
+     "initContent": 2219,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      28,
+      29,
+      30,
+      31,
+      32
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "SliderTick",
+     "initContent": 2952,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "AccessibleSlider",
+     "initContent": 3110,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      4,
+      5,
+      8,
+      10
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    }
+   ],
+   "n_record": 3,
+   "n_class": 3
+  },
+  "sysui/blobs/uixmobile/uib_40.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ThemeEngine",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/uixmobile/uib_41.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ThemedGraphic",
+     "initContent": 202,
+     "initConstruct": "type#542",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 1,
+   "n_class": 1
+  },
+  "sysui/blobs/uixmobile/uib_43.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "TimePicker",
+     "initContent": 562,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "TimeBox",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 2,
+     "class": "TimeBoxPrivate",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      1
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 3,
+     "class": "TimeBoxContent",
+     "initContent": 2032,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 4,
+     "class": "AccessibleTimeBoxContent",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      1
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 5,
+     "class": "TimePickerControlModel",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      10
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 6,
+     "class": "TimePickerWheelItemContent",
+     "initContent": 2999,
+     "initConstruct": "type#542",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 7,
+     "class": "AccessibleTimePickerWheelItemContent",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 8,
+     "class": "HourWheelItemContent",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 9,
+     "class": "MinuteWheelItemContent",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 10,
+     "class": "AmPmWheelItemContent",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 11,
+   "n_class": 11
+  },
+  "sysui/blobs/uixmobile/uib_44.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "ToggleButton",
+     "initContent": 469,
+     "initConstruct": "type#547",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "AccessibleToggleButton",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 2,
+   "n_class": 2
+  },
+  "sysui/blobs/uixmobile/uib_46.bin": {
+   "classes": [
+    {
+     "i": 0,
+     "class": "WheelScroller",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 1,
+     "class": "WheelControlModel",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 2,
+     "class": "AccessibleWheelScroller",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+     ],
+     "slot0": true,
+     "slot_contig0": false
+    },
+    {
+     "i": 3,
+     "class": "WheelModel",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 4,
+     "class": "WheelScrollerContent",
+     "initContent": 2477,
+     "initConstruct": "type#555",
+     "initDep": "",
+     "slots": [
+      0,
+      1,
+      2
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    },
+    {
+     "i": 5,
+     "class": "WheelItemContent",
+     "initContent": 3327,
+     "initConstruct": "type#542",
+     "initDep": "",
+     "slots": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      9
+     ],
+     "slot0": false,
+     "slot_contig0": false
+    },
+    {
+     "i": 6,
+     "class": "AccessibleWheelItemContent",
+     "initContent": null,
+     "initConstruct": null,
+     "initDep": null,
+     "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "slot0": true,
+     "slot_contig0": true
+    }
+   ],
+   "n_record": 7,
+   "n_class": 7
+  }
+ },
+ "total": {
+  "blobs": 85,
+  "classes": 346,
+  "has_content": 143,
+  "content_is_construct": 140,
+  "slot0": 323,
+  "slot_contig0": 253
+ }
+}

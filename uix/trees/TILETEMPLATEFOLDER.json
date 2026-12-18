@@ -21,7 +21,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:TILETEMPLATEFOLDER",
+   "type": "this:FolderTileUnscaledConstants",
    "name": null,
    "subtree": 4
   },
@@ -106,8 +106,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:TILETEMPLATEFOLDER",
+   "type": "this:FolderTileUnscaledConstants",
    "typeIndex": null,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Content": [
      "n9"
@@ -117,6 +118,7 @@
   "n2": {
    "type": "CellSize",
    "typeIndex": 67,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Width": 2,
     "Height": 2,
@@ -127,6 +129,7 @@
   "n3": {
    "type": "CellSize",
    "typeIndex": 67,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Width": 4,
     "Height": 2
@@ -135,6 +138,7 @@
   "n4": {
    "type": "CellSize",
    "typeIndex": 67,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Width": 2,
     "Height": 2
@@ -143,6 +147,7 @@
   "n5": {
    "type": "CellSize",
    "typeIndex": 67,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Width": 3,
     "Height": 3
@@ -151,6 +156,7 @@
   "n6": {
    "type": "CellSize",
    "typeIndex": 67,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Width": 3,
     "Height": 2
@@ -159,6 +165,7 @@
   "n7": {
    "type": "CellSize",
    "typeIndex": 67,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Width": 6,
     "Height": 3
@@ -167,6 +174,7 @@
   "n8": {
    "type": "CellSize",
    "typeIndex": 67,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Width": 6,
     "Height": 2,
@@ -176,6 +184,7 @@
   "n9": {
    "type": "downloadState",
    "typeIndex": 189,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Children": [
      "n10",
@@ -186,6 +195,7 @@
   "n10": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Name": "HighContrastBorder"
    }
@@ -193,6 +203,7 @@
   "n11": {
    "type": "GroupHeaderDivider",
    "typeIndex": 205,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Name": "Content"
    }
@@ -200,6 +211,7 @@
   "n12": {
    "type": "FolderGridModel",
    "typeIndex": 93,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Context": "?sym#7",
     "TileModel": "n2",
@@ -209,16 +221,19 @@
   "n13": {
    "type": "GetIndexForEntryPoint",
    "typeIndex": 46,
+   "class": "FolderTileUnscaledConstants",
    "props": {}
   },
   "n14": {
    "type": "GetIndexForEntryPoint",
    "typeIndex": 46,
+   "class": "FolderTileUnscaledConstants",
    "props": {}
   },
   "n15": {
    "type": "List",
    "typeIndex": 64,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Priority": 2
    }
@@ -226,6 +241,7 @@
   "n16": {
    "type": "List",
    "typeIndex": 64,
+   "class": "FolderTileUnscaledConstants",
    "props": {
     "Priority": 2
    }
@@ -233,11 +249,13 @@
   "n17": {
    "type": "moving",
    "typeIndex": 54,
+   "class": "FolderTileUnscaledConstants",
    "props": {}
   },
   "n18": {
    "type": "Token",
    "typeIndex": 50,
+   "class": "FolderTileUnscaledConstants",
    "props": {}
   }
  },
@@ -248,12 +266,56 @@
   "TemplatePendingFolder",
   "FolderTileConstants"
  ],
+ "classGroups": {
+  "FolderTileUnscaledConstants": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "roots": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "this": "n1",
+   "content": [
+    "n9"
+   ]
+  }
+ },
  "meta": {
   "insns": 415,
   "steps": 300,
   "nodes": 18,
   "roots": 14,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

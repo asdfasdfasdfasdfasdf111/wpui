@@ -87,6 +87,7 @@
   "n1": {
    "type": "this:PICKERBOXBASE",
    "typeIndex": null,
+   "class": null,
    "props": {
     "Content": [
      "n11",
@@ -97,11 +98,13 @@
   "n2": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": null,
    "props": {}
   },
   "n3": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
+   "class": null,
    "props": {
     "Content": "?call.ControlType",
     "Visible": "?RelationalNotEquals",
@@ -112,11 +115,13 @@
   "n4": {
    "type": "RotateShow",
    "typeIndex": 5,
+   "class": null,
    "props": {}
   },
   "n5": {
    "type": "RotateShow",
    "typeIndex": 5,
+   "class": null,
    "props": {
     "Background": "?get",
     "Padding": [
@@ -130,16 +135,19 @@
   "n6": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
+   "class": null,
    "props": {}
   },
   "n7": {
    "type": "PickerBoxBaseStyle",
    "typeIndex": 121,
+   "class": null,
    "props": {}
   },
   "n8": {
    "type": "SystemTrayOptions",
    "typeIndex": 58,
+   "class": null,
    "props": {
     "Opacity": 0.0
    }
@@ -147,16 +155,19 @@
   "n9": {
    "type": "PickerBoxBaseStyle",
    "typeIndex": 121,
+   "class": null,
    "props": {}
   },
   "n10": {
    "type": "DeviceRotation",
    "typeIndex": 59,
+   "class": null,
    "props": {}
   },
   "n11": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": null,
    "props": {
     "Name": "Background",
     "Layout": "VerticalFlow",
@@ -170,6 +181,7 @@
   "n12": {
    "type": "Label",
    "typeIndex": 548,
+   "class": null,
    "props": {
     "Name": "TitleLabel",
     "Style": "?static.LargeStrongHigh",
@@ -179,6 +191,7 @@
   "n13": {
    "type": "PickerBoxBaseContent",
    "typeIndex": 131,
+   "class": null,
    "props": {
     "Name": "Host",
     "Box": true,
@@ -188,6 +201,7 @@
   "n14": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": null,
    "props": {
     "Layout": "Form",
     "Visible": true
@@ -196,11 +210,13 @@
   "n15": {
    "type": "PickerBoxBaseStyle",
    "typeIndex": 121,
+   "class": null,
    "props": {}
   },
   "n16": {
    "type": "PickerBoxCommonUI",
    "typeIndex": 609,
+   "class": null,
    "props": {
     "Name": "PickerContent",
     "AutomationId": "PickerContent",
@@ -212,6 +228,7 @@
   "n17": {
    "type": "ApplicationBarImageCommand",
    "typeIndex": 607,
+   "class": null,
    "props": {
     "Image": "?static.AppBarDone",
     "Label": "?call.Content"
@@ -220,6 +237,7 @@
   "n18": {
    "type": "ApplicationBarImageCommand",
    "typeIndex": 607,
+   "class": null,
    "props": {
     "Image": "?static.AppBarCancel",
     "Label": "?call.Content"
@@ -228,6 +246,7 @@
   "n19": {
    "type": "ApplicationBarWrapper",
    "typeIndex": 57,
+   "class": null,
    "props": {
     "Commands": [
      "n18",
@@ -244,12 +263,55 @@
   "AccessiblePickerBoxBaseUI",
   "PickerBoxBaseContent"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n19"
+   ],
+   "this": null,
+   "content": [
+    "n11",
+    "n16"
+   ]
+  }
+ },
  "meta": {
   "insns": 433,
   "steps": 363,
   "nodes": 19,
   "roots": 11,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
  }
 }

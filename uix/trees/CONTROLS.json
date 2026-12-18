@@ -6,29 +6,50 @@
   "n1",
   "n2",
   "n3",
-  "n6"
+  "n4",
+  "n5",
+  "n6",
+  "n9"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:CONTROLS",
+   "type": "this:ClickableLabel",
    "name": null,
    "subtree": 3
   },
   {
    "id": "n2",
-   "type": "List",
+   "type": "this:NavigationButton",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n3",
-   "type": "private_Click",
+   "type": "this:Styles",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "this:BorderlessButtonStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "List",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n6",
+   "type": "private_Click",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
    "type": "BorderlessButtonStyle",
    "name": null,
    "subtree": 1
@@ -36,20 +57,40 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:CONTROLS",
+   "type": "this:ClickableLabel",
    "typeIndex": null,
+   "class": "ClickableLabel",
    "props": {
     "Content": [
-     "n4"
+     "n7"
     ],
     "Input": [
-     "n5"
+     "n8"
     ]
    }
   },
   "n2": {
+   "type": "this:NavigationButton",
+   "typeIndex": null,
+   "class": "NavigationButton",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:Styles",
+   "typeIndex": null,
+   "class": "Styles",
+   "props": {}
+  },
+  "n4": {
+   "type": "this:BorderlessButtonStyle",
+   "typeIndex": null,
+   "class": "BorderlessButtonStyle",
+   "props": {}
+  },
+  "n5": {
    "type": "List",
    "typeIndex": 64,
+   "class": "ClickableLabel",
    "props": {
     "MaximumSize": [
      30.66659927368164,
@@ -57,30 +98,34 @@
     ]
    }
   },
-  "n3": {
+  "n6": {
    "type": "private_Click",
    "typeIndex": 45,
+   "class": "ClickableLabel",
    "props": {}
   },
-  "n4": {
+  "n7": {
    "type": "Label",
    "typeIndex": 232,
+   "class": "ClickableLabel",
    "props": {
     "Name": "LabelContent",
     "Style": "?static.ExtraLargeHigh"
    }
   },
-  "n5": {
+  "n8": {
    "type": "PopupManager",
    "typeIndex": 239,
+   "class": "ClickableLabel",
    "props": {
     "Name": "SingleClicker",
     "ClickType": 9
    }
   },
-  "n6": {
+  "n9": {
    "type": "BorderlessButtonStyle",
    "typeIndex": 383,
+   "class": "Styles",
    "props": {}
   }
  },
@@ -90,12 +135,64 @@
   "Styles",
   "BorderlessButtonStyle"
  ],
+ "classGroups": {
+  "ClickableLabel": {
+   "nodes": [
+    "n1",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ],
+   "roots": [
+    "n1",
+    "n5",
+    "n6"
+   ],
+   "this": "n1",
+   "content": [
+    "n7"
+   ]
+  },
+  "NavigationButton": {
+   "nodes": [
+    "n2"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "Styles": {
+   "nodes": [
+    "n3",
+    "n9"
+   ],
+   "roots": [
+    "n3",
+    "n9"
+   ],
+   "this": "n3",
+   "content": null
+  },
+  "BorderlessButtonStyle": {
+   "nodes": [
+    "n4"
+   ],
+   "roots": [
+    "n4"
+   ],
+   "this": "n4",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 59,
   "steps": 59,
-  "nodes": 6,
-  "roots": 4,
+  "nodes": 9,
+  "roots": 7,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

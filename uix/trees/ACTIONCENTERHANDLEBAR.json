@@ -3,29 +3,44 @@
  "name": "ACTIONCENTERHANDLEBAR",
  "source": "sysui/blobs/ShellChrome/uib_95.bin",
  "roots": [
-  "n1"
+  "n1",
+  "n2"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:ACTIONCENTERHANDLEBAR",
+   "type": "this:ActionCenterHandlebar",
    "name": null,
    "subtree": 2
+  },
+  {
+   "id": "n2",
+   "type": "this:AccessibleActionCenterHandlebar",
+   "name": null,
+   "subtree": 1
   }
  ],
  "nodes": {
   "n1": {
-   "type": "this:ACTIONCENTERHANDLEBAR",
+   "type": "this:ActionCenterHandlebar",
    "typeIndex": null,
+   "class": "ActionCenterHandlebar",
    "props": {
     "Content": [
-     "n2"
+     "n3"
     ]
    }
   },
   "n2": {
+   "type": "this:AccessibleActionCenterHandlebar",
+   "typeIndex": null,
+   "class": "AccessibleActionCenterHandlebar",
+   "props": {}
+  },
+  "n3": {
    "type": "Handlebar",
    "typeIndex": 259,
+   "class": "ActionCenterHandlebar",
    "props": {
     "Name": "Handlebar"
    }
@@ -35,12 +50,37 @@
   "ActionCenterHandlebar",
   "AccessibleActionCenterHandlebar"
  ],
+ "classGroups": {
+  "ActionCenterHandlebar": {
+   "nodes": [
+    "n1",
+    "n3"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": "n1",
+   "content": [
+    "n3"
+   ]
+  },
+  "AccessibleActionCenterHandlebar": {
+   "nodes": [
+    "n2"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 140,
   "steps": 138,
-  "nodes": 2,
-  "roots": 1,
+  "nodes": 3,
+  "roots": 2,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

@@ -5,51 +5,65 @@
  "roots": [
   "n1",
   "n2",
-  "n5",
-  "n6",
+  "n3",
+  "n4",
   "n7",
   "n8",
-  "n9"
+  "n9",
+  "n10",
+  "n11"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:PAGESTACK",
+   "type": "this:PageStackUI",
    "name": null,
    "subtree": 3
   },
   {
    "id": "n2",
+   "type": "this:DirectoryEntry",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "this:Directory",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
    "type": "PageState",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n5",
-   "type": "Globals",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n6",
-   "type": "PageRotator",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n7",
-   "type": "customTwistOutTime",
+   "type": "Globals",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n8",
-   "type": "PageState",
+   "type": "PageRotator",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n9",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "PageState",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n11",
    "type": "SlideDownFadeOut",
    "name": null,
    "subtree": 1
@@ -57,31 +71,47 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:PAGESTACK",
+   "type": "this:PageStackUI",
    "typeIndex": null,
+   "class": "PageStackUI",
    "props": {
     "Content": [
-     "n3"
+     "n5"
     ]
    }
   },
   "n2": {
-   "type": "PageState",
-   "typeIndex": 42,
+   "type": "this:DirectoryEntry",
+   "typeIndex": null,
+   "class": "DirectoryEntry",
    "props": {}
   },
   "n3": {
+   "type": "this:Directory",
+   "typeIndex": null,
+   "class": "Directory",
+   "props": {}
+  },
+  "n4": {
+   "type": "PageState",
+   "typeIndex": 42,
+   "class": "PageStackUI",
+   "props": {}
+  },
+  "n5": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "PageStackUI",
    "props": {
     "Children": [
-     "n4"
+     "n6"
     ]
    }
   },
-  "n4": {
+  "n6": {
    "type": "CheckBoxSlideOut",
    "typeIndex": 555,
+   "class": "PageStackUI",
    "props": {
     "Name": "PageRepeater",
     "Source": "?get",
@@ -89,31 +119,36 @@
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n5": {
+  "n7": {
    "type": "Globals",
    "typeIndex": 641,
+   "class": "PageStackUI",
    "props": {}
   },
-  "n6": {
+  "n8": {
    "type": "PageRotator",
    "typeIndex": 642,
+   "class": "PageStackUI",
    "props": {
     "PageState": "?sym#6"
    }
   },
-  "n7": {
+  "n9": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "DirectoryEntry",
    "props": {}
   },
-  "n8": {
+  "n10": {
    "type": "PageState",
    "typeIndex": 42,
+   "class": "DirectoryEntry",
    "props": {}
   },
-  "n9": {
+  "n11": {
    "type": "SlideDownFadeOut",
    "typeIndex": 160,
+   "class": "Directory",
    "props": {}
   }
  },
@@ -122,12 +157,60 @@
   "DirectoryEntry",
   "Directory"
  ],
+ "classGroups": {
+  "PageStackUI": {
+   "nodes": [
+    "n1",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ],
+   "roots": [
+    "n1",
+    "n4",
+    "n7",
+    "n8"
+   ],
+   "this": "n1",
+   "content": [
+    "n5"
+   ]
+  },
+  "DirectoryEntry": {
+   "nodes": [
+    "n2",
+    "n9",
+    "n10"
+   ],
+   "roots": [
+    "n2",
+    "n9",
+    "n10"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "Directory": {
+   "nodes": [
+    "n3",
+    "n11"
+   ],
+   "roots": [
+    "n3",
+    "n11"
+   ],
+   "this": "n3",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 142,
   "steps": 135,
-  "nodes": 9,
-  "roots": 7,
+  "nodes": 11,
+  "roots": 9,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

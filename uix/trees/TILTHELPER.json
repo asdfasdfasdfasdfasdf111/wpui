@@ -14,7 +14,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:TILTHELPER",
+   "type": "this:TiltHelper",
    "name": null,
    "subtree": 1
   },
@@ -57,18 +57,21 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:TILTHELPER",
+   "type": "this:TiltHelper",
    "typeIndex": null,
+   "class": "TiltHelper",
    "props": {}
   },
   "n2": {
    "type": "SetViewMoveAnimation",
    "typeIndex": 312,
+   "class": "TiltHelper",
    "props": {}
   },
   "n3": {
    "type": "TurnstileFeatherMaximumDelay",
    "typeIndex": 248,
+   "class": "TiltHelper",
    "props": {
     "Source": "?static.TiltDownAnimation",
     "Magnitude": "?MathSubtract"
@@ -77,33 +80,61 @@
   "n4": {
    "type": "ListItemSlideToFar",
    "typeIndex": 530,
+   "class": "TiltHelper",
    "props": {}
   },
   "n5": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
+   "class": "TiltHelper",
    "props": {}
   },
   "n6": {
    "type": "LabelAnimations",
    "typeIndex": 61,
+   "class": "TiltHelper",
    "props": {}
   },
   "n7": {
    "type": "LabelAnimations",
    "typeIndex": 61,
+   "class": "TiltHelper",
    "props": {}
   }
  },
  "classes": [
   "TiltHelper"
  ],
+ "classGroups": {
+  "TiltHelper": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ],
+   "this": "n1",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 151,
   "steps": 117,
   "nodes": 7,
   "roots": 7,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

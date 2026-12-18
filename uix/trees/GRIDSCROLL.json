@@ -45,6 +45,7 @@
   "n1": {
    "type": "this:GRIDSCROLL",
    "typeIndex": null,
+   "class": null,
    "props": {
     "Content": [
      "n3"
@@ -57,11 +58,13 @@
   "n2": {
    "type": "ClearButton",
    "typeIndex": 4,
+   "class": null,
    "props": {}
   },
   "n3": {
    "type": "Scroller",
    "typeIndex": 400,
+   "class": null,
    "props": {
     "Name": "Scroller",
     "ScrollModel": null
@@ -70,6 +73,7 @@
   "n4": {
    "type": "CellRectangle",
    "typeIndex": 172,
+   "class": null,
    "props": {
     "AutoRepeat": false,
     "Enabled": false
@@ -78,6 +82,7 @@
   "n5": {
    "type": "ChevronClicked",
    "typeIndex": 398,
+   "class": null,
    "props": {
     "Name": "DropTarget",
     "AllowedDropActions": 2,
@@ -88,6 +93,7 @@
   "n6": {
    "type": "ApplicationsListGroupHeader",
    "typeIndex": 31,
+   "class": null,
    "props": {
     "Name": "ScrollToEndAnimation",
     "Type": 3,
@@ -100,6 +106,7 @@
   "n7": {
    "type": "Enabled",
    "typeIndex": 35,
+   "class": null,
    "props": {
     "Time": 0.0,
     "RelativeTo": 1,
@@ -113,6 +120,7 @@
   "n8": {
    "type": "Enabled",
    "typeIndex": 35,
+   "class": null,
    "props": {
     "Time": 0.30000001192092896,
     "RelativeTo": 3
@@ -121,6 +129,7 @@
   "n9": {
    "type": "ApplicationsListGroupHeader",
    "typeIndex": 31,
+   "class": null,
    "props": {
     "Name": "FloatScrollAnimation",
     "Type": 3,
@@ -133,6 +142,7 @@
   "n10": {
    "type": "Enabled",
    "typeIndex": 35,
+   "class": null,
    "props": {
     "Time": 0.0,
     "RelativeTo": 1
@@ -141,6 +151,7 @@
   "n11": {
    "type": "Enabled",
    "typeIndex": 35,
+   "class": null,
    "props": {
     "Time": "?MathDivide",
     "RelativeTo": 3
@@ -152,12 +163,40 @@
   "Constants",
   "Animations"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n4",
+    "n6",
+    "n9"
+   ],
+   "this": null,
+   "content": [
+    "n3"
+   ]
+  }
+ },
  "meta": {
   "insns": 220,
   "steps": 194,
   "nodes": 11,
   "roots": 5,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
  }
 }

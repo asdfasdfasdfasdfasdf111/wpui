@@ -8,59 +8,69 @@
   "n3",
   "n4",
   "n5",
+  "n6",
   "n7",
   "n8",
   "n9",
-  "n10",
   "n11",
-  "n36",
-  "n37",
-  "n38",
-  "n39",
-  "n40"
+  "n12",
+  "n13",
+  "n14",
+  "n15",
+  "n40",
+  "n41",
+  "n42",
+  "n43",
+  "n44"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:CARDHEADER",
+   "type": "this:CardHeader",
    "name": null,
-   "subtree": 27
+   "subtree": 8
   },
   {
    "id": "n2",
-   "type": "RotateShow",
+   "type": "this:ContactCardHeader",
    "name": null,
-   "subtree": 1
+   "subtree": 8
   },
   {
    "id": "n3",
-   "type": "PageAnimationBuilder",
+   "type": "this:AccessibleCardHeader",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n4",
-   "type": "PageAnimationBuilder",
+   "type": "this:MediaCardHeader",
    "name": null,
-   "subtree": 1
+   "subtree": 10
   },
   {
    "id": "n5",
-   "type": "customTwistOutTime",
+   "type": "this:CardHeaderImage",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n6",
+   "type": "RotateShow",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n7",
-   "type": "customTwistOutTime",
+   "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n8",
-   "type": "customTwistOutTime",
+   "type": "PageAnimationBuilder",
    "name": null,
-   "subtree": 3
+   "subtree": 1
   },
   {
    "id": "n9",
@@ -69,43 +79,61 @@
    "subtree": 1
   },
   {
-   "id": "n10",
-   "type": "CardHeaderStyle",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n11",
-   "type": "CardHeaderImageStyle",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n36",
-   "type": "PageAnimationBuilder",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n37",
    "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n38",
-   "type": "AppToAppForwardIn",
+   "id": "n12",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n13",
+   "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n39",
-   "type": "PopupUIType",
+   "id": "n14",
+   "type": "CardHeaderStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "CardHeaderImageStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n40",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n41",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n42",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n43",
+   "type": "PopupUIType",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n44",
    "type": "HideSmokeLayer",
    "name": null,
    "subtree": 1
@@ -113,178 +141,233 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:CARDHEADER",
+   "type": "this:CardHeader",
    "typeIndex": null,
+   "class": "CardHeader",
    "props": {
     "Content": [
-     "n12",
-     "n19",
-     "n27",
-     "n41"
+     "n16"
     ]
    }
   },
   "n2": {
-   "type": "RotateShow",
-   "typeIndex": 5,
-   "props": {}
+   "type": "this:ContactCardHeader",
+   "typeIndex": null,
+   "class": "ContactCardHeader",
+   "props": {
+    "Content": [
+     "n23"
+    ]
+   }
   },
   "n3": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
+   "type": "this:AccessibleCardHeader",
+   "typeIndex": null,
+   "class": "AccessibleCardHeader",
    "props": {}
   },
   "n4": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
-   "props": {}
-  },
-  "n5": {
-   "type": "customTwistOutTime",
-   "typeIndex": 9,
-   "props": {}
-  },
-  "n6": {
-   "type": "customTwistOutTime",
-   "typeIndex": 9,
+   "type": "this:MediaCardHeader",
+   "typeIndex": null,
+   "class": "MediaCardHeader",
    "props": {
-    "MaximumSize": "n26"
+    "Content": [
+     "n31"
+    ]
    }
   },
+  "n5": {
+   "type": "this:CardHeaderImage",
+   "typeIndex": null,
+   "class": "CardHeaderImage",
+   "props": {
+    "Content": [
+     "n45"
+    ]
+   }
+  },
+  "n6": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "CardHeader",
+   "props": {}
+  },
   "n7": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "CardHeader",
+   "props": {}
+  },
+  "n8": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "CardHeader",
+   "props": {}
+  },
+  "n9": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "CardHeader",
+   "props": {}
+  },
+  "n10": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "class": "CardHeader",
+   "props": {
+    "MaximumSize": "n30"
+   }
+  },
+  "n11": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "class": "CardHeader",
    "props": {
     "Visible": "?RelationalEquals",
     "Content": null,
     "Style": "?get"
    }
   },
-  "n8": {
+  "n12": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "CardHeader",
    "props": {
     "Content": "?static.MediaCardHeaderStyle",
     "Visible": "?RelationalNotEquals",
     "SizingPolicy": null,
-    "StretchingPolicy": "n6"
+    "StretchingPolicy": "n10"
    }
   },
-  "n9": {
+  "n13": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "CardHeader",
    "props": {
     "Content": "?get",
     "Background": "?get"
    }
   },
-  "n10": {
+  "n14": {
    "type": "CardHeaderStyle",
    "typeIndex": 287,
+   "class": "CardHeader",
    "props": {
     "Enabled": null
    }
   },
-  "n11": {
+  "n15": {
    "type": "CardHeaderImageStyle",
    "typeIndex": 288,
+   "class": "CardHeader",
    "props": {}
   },
-  "n12": {
+  "n16": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "CardHeader",
    "props": {
     "Name": "Background",
     "Children": [
-     "n13",
-     "n14",
-     "n15",
-     "n16",
      "n17",
-     "n18"
+     "n18",
+     "n19",
+     "n20",
+     "n21",
+     "n22"
     ]
    }
   },
-  "n13": {
+  "n17": {
    "type": "CardHeaderImage",
    "typeIndex": 727,
+   "class": "CardHeader",
    "props": {
     "Name": "HeaderImage"
    }
   },
-  "n14": {
+  "n18": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "CardHeader",
    "props": {
     "Name": "TextContainer"
    }
   },
-  "n15": {
+  "n19": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "CardHeader",
    "props": {
     "Name": "HeaderLabel"
    }
   },
-  "n16": {
+  "n20": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "CardHeader",
    "props": {
     "Name": "SubHeaderLabel"
    }
   },
-  "n17": {
+  "n21": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "CardHeader",
    "props": {
     "Name": "SubHeader2Label"
    }
   },
-  "n18": {
+  "n22": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "CardHeader",
    "props": {
     "Name": "SubHeader3Label"
    }
   },
-  "n19": {
+  "n23": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "ContactCardHeader",
    "props": {
     "Name": "Background",
     "Layout": "HorizontalFlow",
     "Children": [
-     "n20",
-     "n21"
+     "n24",
+     "n25"
     ]
    }
   },
-  "n20": {
+  "n24": {
    "type": "CardHeaderImage",
    "typeIndex": 727,
+   "class": "ContactCardHeader",
    "props": {
     "Name": "AccessibleName",
     "AutomationId": "HeaderImage",
     "Margins": "?static.CardHeaderImageMargins"
    }
   },
-  "n21": {
+  "n25": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "ContactCardHeader",
    "props": {
     "Name": "TextContainer",
     "Layout": "VerticalFlow",
     "Children": [
-     "n22",
-     "n23",
-     "n24",
-     "n25"
+     "n26",
+     "n27",
+     "n28",
+     "n29"
     ]
    }
   },
-  "n22": {
+  "n26": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "ContactCardHeader",
    "props": {
     "Name": "UIPeer",
     "WordWrap": true,
@@ -293,9 +376,10 @@
     "AutomationId": "HeaderLabel"
    }
   },
-  "n23": {
+  "n27": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "ContactCardHeader",
    "props": {
     "Name": "SubHeaderLabel",
     "WordWrap": true,
@@ -304,63 +388,70 @@
     "AutomationId": "SubHeaderLabel"
    }
   },
-  "n24": {
+  "n28": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "ContactCardHeader",
    "props": {
     "Name": "SubHeader2Label",
     "Margins": "?static.CardHeaderSubHeader2Margins",
     "AutomationId": "SubHeader2Label"
    }
   },
-  "n25": {
+  "n29": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "ContactCardHeader",
    "props": {
     "Name": "SubHeader3Label",
     "AutomationId": "SubHeader3Label"
    }
   },
-  "n26": {
+  "n30": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
+   "class": "MediaCardHeader",
    "props": {}
   },
-  "n27": {
+  "n31": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "MediaCardHeader",
    "props": {
     "Name": "Background",
     "Layout": "HorizontalFlow",
     "Children": [
-     "n28",
-     "n31"
+     "n32",
+     "n35"
     ]
    }
   },
-  "n28": {
+  "n32": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "MediaCardHeader",
    "props": {
     "Layout": "VerticalFlow",
     "Children": [
-     "n29",
-     "n30"
+     "n33",
+     "n34"
     ]
    }
   },
-  "n29": {
+  "n33": {
    "type": "CardHeaderImage",
    "typeIndex": 727,
+   "class": "MediaCardHeader",
    "props": {
     "Name": "HeaderImage",
     "AutomationId": "HeaderImage",
     "Margins": "?static.CardHeaderImageMargins"
    }
   },
-  "n30": {
+  "n34": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "MediaCardHeader",
    "props": {
     "Name": "SubHeader3Label",
     "WordWrap": true,
@@ -368,23 +459,25 @@
     "AutomationId": "SubHeader3Label"
    }
   },
-  "n31": {
+  "n35": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "MediaCardHeader",
    "props": {
     "Name": "TextContainer",
     "Layout": "VerticalFlow",
     "Children": [
-     "n32",
-     "n33",
-     "n34",
-     "n35"
+     "n36",
+     "n37",
+     "n38",
+     "n39"
     ]
    }
   },
-  "n32": {
+  "n36": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "MediaCardHeader",
    "props": {
     "Name": "HeaderLabel",
     "WordWrap": true,
@@ -393,9 +486,10 @@
     "AutomationId": "HeaderLabel"
    }
   },
-  "n33": {
+  "n37": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "MediaCardHeader",
    "props": {
     "Name": "SubHeaderLabel",
     "MaximumLines": 2,
@@ -403,61 +497,70 @@
     "AutomationId": "SubHeaderLabel"
    }
   },
-  "n34": {
+  "n38": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "MediaCardHeader",
    "props": {
     "Name": "SubHeader2Label",
     "MaximumLines": 2,
     "AutomationId": "SubHeader2Label"
    }
   },
-  "n35": {
+  "n39": {
    "type": "AppToAppBackwardOut",
    "typeIndex": 242,
+   "class": "MediaCardHeader",
    "props": {
     "Name": "CustomContent"
    }
   },
-  "n36": {
+  "n40": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
-   "props": {}
-  },
-  "n37": {
-   "type": "customTwistOutTime",
-   "typeIndex": 9,
-   "props": {}
-  },
-  "n38": {
-   "type": "AppToAppForwardIn",
-   "typeIndex": 11,
-   "props": {}
-  },
-  "n39": {
-   "type": "PopupUIType",
-   "typeIndex": 87,
-   "props": {}
-  },
-  "n40": {
-   "type": "HideSmokeLayer",
-   "typeIndex": 88,
+   "class": "CardHeaderImage",
    "props": {}
   },
   "n41": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "class": "CardHeaderImage",
+   "props": {}
+  },
+  "n42": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "class": "CardHeaderImage",
+   "props": {}
+  },
+  "n43": {
+   "type": "PopupUIType",
+   "typeIndex": 87,
+   "class": "CardHeaderImage",
+   "props": {}
+  },
+  "n44": {
+   "type": "HideSmokeLayer",
+   "typeIndex": 88,
+   "class": "CardHeaderImage",
+   "props": {}
+  },
+  "n45": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
+   "class": "CardHeaderImage",
    "props": {
     "Name": "Background",
     "Children": [
-     "n42",
-     "n43"
+     "n46",
+     "n47"
     ]
    }
   },
-  "n42": {
+  "n46": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "CardHeaderImage",
    "props": {
     "Name": "EmptyImageLabel",
     "WordWrap": true,
@@ -469,9 +572,10 @@
     "AutomationId": "EmptyImageLabel"
    }
   },
-  "n43": {
+  "n47": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
+   "class": "CardHeaderImage",
    "props": {
     "Name": "Graphic"
    }
@@ -484,12 +588,128 @@
   "MediaCardHeader",
   "CardHeaderImage"
  ],
+ "classGroups": {
+  "CardHeader": {
+   "nodes": [
+    "n1",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22"
+   ],
+   "roots": [
+    "n1",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15"
+   ],
+   "this": "n1",
+   "content": [
+    "n16"
+   ]
+  },
+  "ContactCardHeader": {
+   "nodes": [
+    "n2",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": [
+    "n23"
+   ]
+  },
+  "AccessibleCardHeader": {
+   "nodes": [
+    "n3"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": null
+  },
+  "MediaCardHeader": {
+   "nodes": [
+    "n4",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39"
+   ],
+   "roots": [
+    "n4"
+   ],
+   "this": "n4",
+   "content": [
+    "n31"
+   ]
+  },
+  "CardHeaderImage": {
+   "nodes": [
+    "n5",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n44",
+    "n45",
+    "n46",
+    "n47"
+   ],
+   "roots": [
+    "n5",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n44"
+   ],
+   "this": "n5",
+   "content": [
+    "n45"
+   ]
+  }
+ },
  "meta": {
   "insns": 536,
   "steps": 518,
-  "nodes": 43,
-  "roots": 15,
+  "nodes": 47,
+  "roots": 19,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

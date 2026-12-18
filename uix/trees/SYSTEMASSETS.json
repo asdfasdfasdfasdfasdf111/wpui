@@ -8,27 +8,40 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:SYSTEMASSETS",
+   "type": "this:SystemAssets",
    "name": null,
    "subtree": 1
   }
  ],
  "nodes": {
   "n1": {
-   "type": "this:SYSTEMASSETS",
+   "type": "this:SystemAssets",
    "typeIndex": null,
+   "class": "SystemAssets",
    "props": {}
   }
  },
  "classes": [
   "SystemAssets"
  ],
+ "classGroups": {
+  "SystemAssets": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": "n1",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 0,
   "steps": 0,
   "nodes": 1,
   "roots": 1,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

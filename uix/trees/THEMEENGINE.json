@@ -11,7 +11,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:THEMEENGINE",
+   "type": "this:ThemeEngine",
    "name": null,
    "subtree": 1
   },
@@ -36,13 +36,15 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:THEMEENGINE",
+   "type": "this:ThemeEngine",
    "typeIndex": null,
+   "class": "ThemeEngine",
    "props": {}
   },
   "n2": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
+   "class": "ThemeEngine",
    "props": {
     "Source": "?call.Sealed",
     "NineGrid": "?cast#525",
@@ -52,6 +54,7 @@
   "n3": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
+   "class": "ThemeEngine",
    "props": {
     "Source": "?call.Sealed",
     "NineGrid": "?cast#525",
@@ -61,18 +64,37 @@
   "n4": {
    "type": "RotateShow",
    "typeIndex": 5,
+   "class": "ThemeEngine",
    "props": {}
   }
  },
  "classes": [
   "ThemeEngine"
  ],
+ "classGroups": {
+  "ThemeEngine": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "this": "n1",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 183,
   "steps": 175,
   "nodes": 4,
   "roots": 4,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

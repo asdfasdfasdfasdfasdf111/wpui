@@ -5,58 +5,79 @@
  "roots": [
   "n1",
   "n2",
-  "n6",
-  "n12",
-  "n13",
-  "n14",
+  "n3",
+  "n4",
+  "n5",
+  "n9",
   "n15",
-  "n16"
+  "n16",
+  "n17",
+  "n18",
+  "n19"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:FRAME",
+   "type": "this:Frame",
    "name": null,
-   "subtree": 9
+   "subtree": 2
   },
   {
    "id": "n2",
+   "type": "this:FrameHost",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n3",
+   "type": "this:AppHost",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n4",
+   "type": "this:AppHostAccessibleRoot",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
    "type": "Directory",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n6",
+   "id": "n9",
    "type": "AppReaderboardState",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n12",
+   "id": "n15",
    "type": "Globals",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n13",
+   "id": "n16",
    "type": "ContinuumInactiveBackwardShow",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n14",
+   "id": "n17",
    "type": "PageState",
    "name": "VisiblePage",
    "subtree": 1
   },
   {
-   "id": "n15",
+   "id": "n18",
    "type": "FrameHost",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n16",
+   "id": "n19",
    "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
@@ -64,82 +85,116 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:FRAME",
+   "type": "this:Frame",
    "typeIndex": null,
+   "class": "Frame",
    "props": {
     "Content": [
-     "n3",
-     "n4",
+     "n6"
+    ]
+   }
+  },
+  "n2": {
+   "type": "this:FrameHost",
+   "typeIndex": null,
+   "class": "FrameHost",
+   "props": {
+    "Content": [
      "n7"
+    ]
+   }
+  },
+  "n3": {
+   "type": "this:AppHost",
+   "typeIndex": null,
+   "class": "AppHost",
+   "props": {
+    "Content": [
+     "n10"
     ],
     "FlowDirection": 1
    }
   },
-  "n2": {
-   "type": "Directory",
-   "typeIndex": 163,
+  "n4": {
+   "type": "this:AppHostAccessibleRoot",
+   "typeIndex": null,
+   "class": "AppHostAccessibleRoot",
    "props": {}
   },
-  "n3": {
+  "n5": {
+   "type": "Directory",
+   "typeIndex": 163,
+   "class": "Frame",
+   "props": {}
+  },
+  "n6": {
    "type": "PageStackUI",
    "typeIndex": 644,
+   "class": "Frame",
    "props": {
     "PageStack": null
    }
   },
-  "n4": {
+  "n7": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "FrameHost",
    "props": {
     "Children": [
-     "n5"
+     "n8"
     ]
    }
   },
-  "n5": {
+  "n8": {
    "type": "AppToAppBackwardOut",
    "typeIndex": 242,
+   "class": "FrameHost",
    "props": {
     "Name": "Frame",
     "Navigation": 1792
    }
   },
-  "n6": {
+  "n9": {
    "type": "AppReaderboardState",
    "typeIndex": 52,
+   "class": "AppHost",
    "props": {}
   },
-  "n7": {
+  "n10": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "AppHost",
    "props": {
     "Children": [
-     "n8",
-     "n9"
+     "n11",
+     "n12"
     ]
    }
   },
-  "n8": {
+  "n11": {
    "type": "Readerboard",
    "typeIndex": 293,
+   "class": "AppHost",
    "props": {
     "Name": "Readerboard"
    }
   },
-  "n9": {
+  "n12": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "AppHost",
    "props": {
     "Name": "AppHostRoot",
     "Children": [
-     "n10",
-     "n11"
+     "n13",
+     "n14"
     ]
    }
   },
-  "n10": {
+  "n13": {
    "type": "CheckBoxSlideOut",
    "typeIndex": 555,
+   "class": "AppHost",
    "props": {
     "Name": "Repeater",
     "AutomationId": "FrameRepeater",
@@ -148,41 +203,47 @@
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n11": {
+  "n14": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "AppHost",
    "props": {
     "Name": "Background"
    }
   },
-  "n12": {
+  "n15": {
    "type": "Globals",
    "typeIndex": 641,
+   "class": "AppHost",
    "props": {}
   },
-  "n13": {
+  "n16": {
    "type": "ContinuumInactiveBackwardShow",
    "typeIndex": 626,
+   "class": "AppHost",
    "props": {}
   },
-  "n14": {
+  "n17": {
    "type": "PageState",
    "typeIndex": 42,
+   "class": "AppHost",
    "props": {
     "Name": "VisiblePage"
    }
   },
-  "n15": {
+  "n18": {
    "type": "FrameHost",
    "typeIndex": 648,
+   "class": "AppHost",
    "props": {
     "FrameUI": null,
     "PageStack": "?sym#12"
    }
   },
-  "n16": {
+  "n19": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "AppHostAccessibleRoot",
    "props": {}
   }
  },
@@ -192,12 +253,82 @@
   "AppHost",
   "AppHostAccessibleRoot"
  ],
+ "classGroups": {
+  "Frame": {
+   "nodes": [
+    "n1",
+    "n5",
+    "n6"
+   ],
+   "roots": [
+    "n1",
+    "n5"
+   ],
+   "this": "n1",
+   "content": [
+    "n6"
+   ]
+  },
+  "FrameHost": {
+   "nodes": [
+    "n2",
+    "n7",
+    "n8"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": [
+    "n7"
+   ]
+  },
+  "AppHost": {
+   "nodes": [
+    "n3",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "roots": [
+    "n3",
+    "n9",
+    "n15",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "this": "n3",
+   "content": [
+    "n10"
+   ]
+  },
+  "AppHostAccessibleRoot": {
+   "nodes": [
+    "n4",
+    "n19"
+   ],
+   "roots": [
+    "n4",
+    "n19"
+   ],
+   "this": "n4",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 472,
   "steps": 460,
-  "nodes": 16,
-  "roots": 8,
+  "nodes": 19,
+  "roots": 11,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

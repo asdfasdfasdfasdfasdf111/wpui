@@ -26,7 +26,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:METROICONCOUNTINDICATOR",
+   "type": "this:MetroIconCountIndicator",
    "name": null,
    "subtree": 5
   },
@@ -141,8 +141,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:METROICONCOUNTINDICATOR",
+   "type": "this:MetroIconCountIndicator",
    "typeIndex": null,
+   "class": "MetroIconCountIndicator",
    "props": {
     "Content": [
      "n14"
@@ -152,66 +153,79 @@
   "n2": {
    "type": "AppListIconShadeOpacity",
    "typeIndex": 15,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n3": {
    "type": "AppListIconShadeOpacity",
    "typeIndex": 15,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n4": {
    "type": "ClearButton",
    "typeIndex": 4,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n5": {
    "type": "ClearButton",
    "typeIndex": 4,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n6": {
    "type": "GetBackgroundColor",
    "typeIndex": 21,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n7": {
    "type": "GetBackgroundColor",
    "typeIndex": 21,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n8": {
    "type": "GetBackgroundColor",
    "typeIndex": 21,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n9": {
    "type": "private_Click",
    "typeIndex": 45,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n10": {
    "type": "private_Click",
    "typeIndex": 45,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n11": {
    "type": "private_Click",
    "typeIndex": 45,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n12": {
    "type": "private_Click",
    "typeIndex": 45,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n13": {
    "type": "private_Click",
    "typeIndex": 45,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n14": {
    "type": "downloadState",
    "typeIndex": 189,
+   "class": "MetroIconCountIndicator",
    "props": {
     "Name": "NumberAndIconArea",
     "Children": [
@@ -223,6 +237,7 @@
   "n15": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "MetroIconCountIndicator",
    "props": {
     "Name": "IconGraphic",
     "StretchingPolicy": 2,
@@ -233,6 +248,7 @@
   "n16": {
    "type": "ApplicationOrderRefreshPending",
    "typeIndex": 225,
+   "class": "MetroIconCountIndicator",
    "props": {
     "Orientation": 0,
     "Children": [
@@ -243,6 +259,7 @@
   "n17": {
    "type": "BadgeCountOrGlyph",
    "typeIndex": 202,
+   "class": "MetroIconCountIndicator",
    "props": {
     "Name": "BadgeCountOrGlyph",
     "IsMetroCount": true,
@@ -254,16 +271,19 @@
   "n18": {
    "type": "AsyncHelper",
    "typeIndex": 97,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n19": {
    "type": "Animations",
    "typeIndex": 223,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n20": {
    "type": "ListHelper",
    "typeIndex": 216,
+   "class": "MetroIconCountIndicator",
    "props": {
     "Orientation": 0,
     "DefaultChildAlignment": [
@@ -276,6 +296,7 @@
   "n21": {
    "type": "ListHelper",
    "typeIndex": 216,
+   "class": "MetroIconCountIndicator",
    "props": {
     "Orientation": 0,
     "DefaultChildAlignment": [
@@ -288,11 +309,13 @@
   "n22": {
    "type": "AccessibleClearButton",
    "typeIndex": 30,
+   "class": "MetroIconCountIndicator",
    "props": {}
   },
   "n23": {
    "type": "CellRectangle",
    "typeIndex": 172,
+   "class": "MetroIconCountIndicator",
    "props": {
     "AutoRepeat": false,
     "Enabled": false,
@@ -303,12 +326,66 @@
  "classes": [
   "MetroIconCountIndicator"
  ],
+ "classGroups": {
+  "MetroIconCountIndicator": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23"
+   ],
+   "this": "n1",
+   "content": [
+    "n14"
+   ]
+  }
+ },
  "meta": {
   "insns": 413,
   "steps": 333,
   "nodes": 23,
   "roots": 19,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

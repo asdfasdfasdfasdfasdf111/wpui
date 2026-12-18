@@ -250,19 +250,28 @@ def main():
                     h["class"] = None
             obj["export_records"] = rec
             obj["class_segments_record"] = rec_assigned
-            # 交叉校验：record 给的段 是否也是 slot 法可归的段
-            if ordered and cls_seg:
+            # 交叉校验：record 的 (class,段) 是否在该段的 slot 候选集里
+            have = {x["class_name"] for x in blocks_out if x["class_name"]}
+            complete = set(tr) <= have
+            if ordered and complete:
+                bypc = {s["pc0"]: s for s in seg_out}
                 tot = 0; hit = 0
-                for cn, seglist in rec_assigned.items():
-                    for sg in seglist:
+                for i, h in enumerate(rec):
+                    for o in h["offs"]:
+                        s = bypc.get(o)
+                        if not s:
+                            continue
                         tot += 1
-                        if cn in cls_seg and sg in cls_seg[cn]:
+                        if i in s["cands"]:
                             hit += 1
-                obj["cross_check"] = {"record_segments": tot, "also_in_slot": hit}
+                obj["cross_check"] = {"record_segments": tot, "in_slot_cands": hit}
                 st["cross_total"] += tot; st["cross_hit"] += hit
+                if tot and hit == tot:
+                    st["cross_full"] += 1
         out["blobs"][rel] = obj
 
     out["summary"] = dict(st)
+    out["summary"]["caveat"] = "seg_assigned/seg_ambiguous are only valid for complete-block blobs (4); trust export_records/class_segments_record"
     with open(os.path.join(HERE, "classwise.json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
     print(json.dumps(dict(st), ensure_ascii=False, indent=1))

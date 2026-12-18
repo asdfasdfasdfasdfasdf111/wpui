@@ -6,43 +6,50 @@
   "n1",
   "n2",
   "n3",
-  "n8",
+  "n4",
   "n9",
-  "n10"
+  "n10",
+  "n11"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:READERBOARDTEXT",
    "name": null,
-   "subtree": 5
+   "subtree": 1
   },
   {
    "id": "n2",
+   "type": "this:StaticResources",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n3",
    "type": "private_Click",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n3",
+   "id": "n4",
    "type": "GetBackgroundColor",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n8",
+   "id": "n9",
    "type": "RecentlyAlpha",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n9",
+   "id": "n10",
    "type": "ContainerHasKeyFocus",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n10",
+   "id": "n11",
    "type": "ClearRecentlyAddedListHandle",
    "name": null,
    "subtree": 3
@@ -52,44 +59,56 @@
   "n1": {
    "type": "this:READERBOARDTEXT",
    "typeIndex": null,
+   "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:StaticResources",
+   "typeIndex": null,
+   "class": "StaticResources",
    "props": {
     "Content": [
-     "n4"
+     "n5"
     ]
    }
   },
-  "n2": {
+  "n3": {
    "type": "private_Click",
    "typeIndex": 45,
-   "props": {}
-  },
-  "n3": {
-   "type": "GetBackgroundColor",
-   "typeIndex": 21,
+   "class": "StaticResources",
    "props": {}
   },
   "n4": {
+   "type": "GetBackgroundColor",
+   "typeIndex": 21,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n5": {
    "type": "downloadState",
    "typeIndex": 189,
+   "class": "StaticResources",
    "props": {
     "Name": "Root",
     "Children": [
-     "n5",
-     "n6"
+     "n6",
+     "n7"
     ]
    }
   },
-  "n5": {
+  "n6": {
    "type": "ContainerHasKeyFocus",
    "typeIndex": 190,
+   "class": "StaticResources",
    "props": {
     "Name": "TextRepeater",
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n6": {
+  "n7": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "StaticResources",
    "props": {
     "Name": "Text",
     "BoundsType": 7,
@@ -97,30 +116,33 @@
     "WordWrap": true,
     "DisableEmergencyBreaks": true,
     "FadeSize": 0.0,
-    "NamedStyles": "n7"
-   }
-  },
-  "n7": {
-   "type": "GetIndexForEntryPoint",
-   "typeIndex": 46,
-   "props": {
-    "#65535": {
-     "TileTemplateContentMarginLeftTopBottomHighContrast": "n8"
-    }
+    "NamedStyles": "n8"
    }
   },
   "n8": {
+   "type": "GetIndexForEntryPoint",
+   "typeIndex": 46,
+   "class": "StaticResources",
+   "props": {
+    "#65535": {
+     "TileTemplateContentMarginLeftTopBottomHighContrast": "n9"
+    }
+   }
+  },
+  "n9": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "StaticResources",
    "props": {
     "FontFace": "?static.FontFaceNormal",
     "FontSize": "?static.TileTemplateLargeFontSize",
     "Fragment": true
    }
   },
-  "n9": {
+  "n10": {
    "type": "ContainerHasKeyFocus",
    "typeIndex": 190,
+   "class": "StaticResources",
    "props": {
     "ChildAlignment": [
      1,
@@ -130,9 +152,10 @@
     "ContentName": "#InlineContent0.1"
    }
   },
-  "n10": {
+  "n11": {
    "type": "ClearRecentlyAddedListHandle",
    "typeIndex": 195,
+   "class": "StaticResources",
    "props": {
     "Data": "?sym#6",
     "CenterPointPercent": [
@@ -140,23 +163,25 @@
      0.5,
      0.0
     ],
-    "Margins": "n11",
+    "Margins": "n12",
     "Animations": [
-     "n12"
+     "n13"
     ]
    }
   },
-  "n11": {
+  "n12": {
    "type": "private_ListProperties",
    "typeIndex": 22,
+   "class": "StaticResources",
    "props": {
     "Left": "?get",
     "Top": "?get"
    }
   },
-  "n12": {
+  "n13": {
    "type": "Width",
    "typeIndex": 37,
+   "class": "StaticResources",
    "props": {
     "Delay": "?MathAdd",
     "Source": "?static.ReaderboardTransitionIn"
@@ -167,12 +192,52 @@
   "ReaderboardText",
   "StaticResources"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "StaticResources": {
+   "nodes": [
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13"
+   ],
+   "roots": [
+    "n2",
+    "n3",
+    "n4",
+    "n9",
+    "n10",
+    "n11"
+   ],
+   "this": "n2",
+   "content": [
+    "n5"
+   ]
+  }
+ },
  "meta": {
   "insns": 125,
   "steps": 125,
-  "nodes": 12,
-  "roots": 6,
+  "nodes": 13,
+  "roots": 7,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

@@ -10,7 +10,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:CELLADAPTER",
+   "type": "this:CellAdapter",
    "name": null,
    "subtree": 1
   },
@@ -29,13 +29,15 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:CELLADAPTER",
+   "type": "this:CellAdapter",
    "typeIndex": null,
+   "class": "CellAdapter",
    "props": {}
   },
   "n2": {
    "type": "CellRectangle",
    "typeIndex": 65,
+   "class": "CellAdapter",
    "props": {
     "Left": 0,
     "Top": 0,
@@ -46,18 +48,35 @@
   "n3": {
    "type": "List",
    "typeIndex": 64,
+   "class": "CellAdapter",
    "props": {}
   }
  },
  "classes": [
   "CellAdapter"
  ],
+ "classGroups": {
+  "CellAdapter": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "this": "n1",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 54,
   "steps": 54,
   "nodes": 3,
   "roots": 3,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

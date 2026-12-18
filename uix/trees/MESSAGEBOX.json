@@ -24,6 +24,7 @@
   "n1": {
    "type": "this:MESSAGEBOX",
    "typeIndex": null,
+   "class": null,
    "props": {
     "Content": [
      "n4"
@@ -33,6 +34,7 @@
   "n2": {
    "type": "Popup",
    "typeIndex": 45,
+   "class": null,
    "props": {
     "AppReaderboardState": "?sym#2",
     "PopupManager": "?sym#0",
@@ -46,6 +48,7 @@
   "n3": {
    "type": "SystemTrayOptions",
    "typeIndex": 58,
+   "class": null,
    "props": {
     "Opacity": 0.0
    }
@@ -53,6 +56,7 @@
   "n4": {
    "type": "MessageBoxContentUI",
    "typeIndex": 669,
+   "class": null,
    "props": {
     "Name": "ContentUI",
     "AutomationId": "UIXMessageBoxContentUI",
@@ -67,12 +71,30 @@
   "MessageBoxUI",
   "AccessibleMessageBoxUI"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "roots": [
+    "n2",
+    "n3"
+   ],
+   "this": null,
+   "content": [
+    "n4"
+   ]
+  }
+ },
  "meta": {
   "insns": 388,
   "steps": 293,
   "nodes": 4,
   "roots": 2,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
  }
 }

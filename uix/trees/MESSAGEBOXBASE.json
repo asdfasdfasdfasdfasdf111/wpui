@@ -13,46 +13,47 @@
   "n8",
   "n9",
   "n10",
-  "n12",
+  "n11",
   "n13",
   "n14",
   "n15",
   "n16",
   "n17",
   "n18",
-  "n20",
+  "n19",
   "n21",
   "n22",
   "n23",
-  "n28",
+  "n24",
   "n29",
   "n30",
-  "n35",
-  "n37",
-  "n40",
+  "n31",
+  "n36",
+  "n38",
   "n41",
-  "n43",
-  "n55",
+  "n42",
+  "n44",
   "n56",
-  "n58",
-  "n66"
+  "n57",
+  "n59",
+  "n67"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:MESSAGEBOXBASE",
    "name": null,
-   "subtree": 23
-  },
-  {
-   "id": "n2",
-   "type": "ThresholdDialogExit",
-   "name": null,
    "subtree": 1
   },
   {
+   "id": "n2",
+   "type": "this:MessageBoxOption",
+   "name": null,
+   "subtree": 23
+  },
+  {
    "id": "n3",
-   "type": "TwistInTimeSingleSlice",
+   "type": "ThresholdDialogExit",
    "name": null,
    "subtree": 1
   },
@@ -76,30 +77,30 @@
   },
   {
    "id": "n7",
-   "type": "ReaderboardMaximumDelay",
+   "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n8",
-   "type": "PageAnimationBuilder",
+   "type": "ReaderboardMaximumDelay",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n9",
-   "type": "SearchBarContext",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n10",
    "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n12",
+   "id": "n10",
+   "type": "SearchBarContext",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n11",
    "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
@@ -108,7 +109,7 @@
    "id": "n13",
    "type": "PageAnimationBuilder",
    "name": null,
-   "subtree": 2
+   "subtree": 1
   },
   {
    "id": "n14",
@@ -120,11 +121,11 @@
    "id": "n15",
    "type": "PageAnimationBuilder",
    "name": null,
-   "subtree": 1
+   "subtree": 2
   },
   {
    "id": "n16",
-   "type": "TwistInTimeSingleSlice",
+   "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
@@ -141,8 +142,8 @@
    "subtree": 1
   },
   {
-   "id": "n20",
-   "type": "customTwistOutTime",
+   "id": "n19",
+   "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
@@ -154,21 +155,21 @@
   },
   {
    "id": "n22",
-   "type": "RotateShow",
+   "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n23",
-   "type": "PageAnimationBuilder",
+   "type": "RotateShow",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n28",
-   "type": "SearchBarContext",
+   "id": "n24",
+   "type": "PageAnimationBuilder",
    "name": null,
-   "subtree": 3
+   "subtree": 1
   },
   {
    "id": "n29",
@@ -178,60 +179,66 @@
   },
   {
    "id": "n30",
+   "type": "SearchBarContext",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n31",
    "type": "MessageBoxOption",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n35",
+   "id": "n36",
    "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n37",
-   "type": "TwistInTimeSingleSlice",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n40",
+   "id": "n38",
    "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n41",
+   "type": "TwistInTimeSingleSlice",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n42",
    "type": "DrillBackwardIn",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n43",
+   "id": "n44",
    "type": "DeviceRotation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n55",
+   "id": "n56",
    "type": "MessageBoxScrollerStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n56",
+   "id": "n57",
    "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n58",
+   "id": "n59",
    "type": "MessageBoxButton",
    "name": null,
    "subtree": 3
   },
   {
-   "id": "n66",
+   "id": "n67",
    "type": "MessageBoxButton",
    "name": null,
    "subtree": 4
@@ -241,174 +248,207 @@
   "n1": {
    "type": "this:MESSAGEBOXBASE",
    "typeIndex": null,
+   "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:MessageBoxOption",
+   "typeIndex": null,
+   "class": "MessageBoxOption",
    "props": {
     "Content": [
-     "n31",
-     "n44",
-     "n60"
+     "n32",
+     "n45",
+     "n61"
     ],
     "Input": [
-     "n57"
+     "n58"
     ]
    }
   },
-  "n2": {
+  "n3": {
    "type": "ThresholdDialogExit",
    "typeIndex": 51,
+   "class": null,
    "props": {
     "FontName": "?static.FontFaceNormal",
     "FontSize": "?static.MessageBoxButtonDescriptionFontSize"
    }
   },
-  "n3": {
+  "n4": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
+   "class": null,
    "props": {
     "Width": "?static.MessageBoxMaxWidth",
     "Height": "?static.MessageBoxMaxHeight"
    }
   },
-  "n4": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "props": {}
-  },
   "n5": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
+   "class": null,
    "props": {}
   },
   "n6": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
+   "class": null,
    "props": {}
   },
   "n7": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": null,
+   "props": {}
+  },
+  "n8": {
    "type": "ReaderboardMaximumDelay",
    "typeIndex": 579,
+   "class": null,
    "props": {
     "Interval": "?sym#10",
     "Enabled": true
    }
   },
-  "n8": {
+  "n9": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
-   "props": {}
-  },
-  "n9": {
-   "type": "SearchBarContext",
-   "typeIndex": 43,
+   "class": null,
    "props": {}
   },
   "n10": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
+   "type": "SearchBarContext",
+   "typeIndex": 43,
+   "class": null,
    "props": {}
   },
   "n11": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
-   "props": {
-    "Background": "?prop#1261",
-    "MinimumSize": "n36"
-   }
+   "class": null,
+   "props": {}
   },
   "n12": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
-   "props": {}
+   "class": null,
+   "props": {
+    "Background": "?prop#1261",
+    "MinimumSize": "n37"
+   }
   },
   "n13": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
-   "props": {
-    "MinimumSize": "n38"
-   }
+   "class": null,
+   "props": {}
   },
   "n14": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
+   "class": null,
    "props": {
-    "HitTestMargins": "?static.MessageBoxButtonHitTestMargins",
     "MinimumSize": "n39"
    }
   },
   "n15": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
+   "class": null,
+   "props": {
+    "HitTestMargins": "?static.MessageBoxButtonHitTestMargins",
+    "MinimumSize": "n40"
+   }
+  },
+  "n16": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": null,
    "props": {
     "Visible": "?LogicalOr"
    }
   },
-  "n16": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "props": {}
-  },
   "n17": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
+   "class": null,
    "props": {}
   },
   "n18": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
+   "class": null,
    "props": {}
   },
   "n19": {
-   "type": "MessageBoxOption",
-   "typeIndex": 197,
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": null,
    "props": {}
   },
   "n20": {
-   "type": "customTwistOutTime",
-   "typeIndex": 9,
+   "type": "MessageBoxOption",
+   "typeIndex": 197,
+   "class": null,
    "props": {}
   },
   "n21": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "MessageBoxOption",
    "props": {}
   },
   "n22": {
-   "type": "RotateShow",
-   "typeIndex": 5,
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "class": "MessageBoxOption",
    "props": {}
   },
   "n23": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "MessageBoxOption",
    "props": {}
   },
   "n24": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "MessageBoxOption",
+   "props": {}
+  },
+  "n25": {
    "type": "MessageBoxOption",
    "typeIndex": 197,
+   "class": "MessageBoxOption",
    "props": {
     "Label": "?call.Content",
     "Clicked": null
    }
   },
-  "n25": {
+  "n26": {
    "type": "MessageBoxOption",
    "typeIndex": 197,
+   "class": "MessageBoxOption",
    "props": {
     "Label": "?call.Content",
     "Clicked": null,
     "IsCancel": true
    }
   },
-  "n26": {
+  "n27": {
    "type": "MessageBoxOption",
    "typeIndex": 197,
+   "class": "MessageBoxOption",
    "props": {
     "Label": "?call.Content",
     "Clicked": null
    }
   },
-  "n27": {
+  "n28": {
    "type": "MessageBoxOption",
    "typeIndex": 197,
+   "class": "MessageBoxOption",
    "props": {
     "Label": "?call.Content",
     "Clicked": null,
@@ -420,57 +460,63 @@
     ]
    }
   },
-  "n28": {
+  "n29": {
    "type": "SearchBarContext",
    "typeIndex": 43,
+   "class": "MessageBoxOption",
    "props": {
     "Source": [
-     "n24",
-     "n25"
+     "n25",
+     "n26"
     ],
     "BoundsType": 0
    }
   },
-  "n29": {
+  "n30": {
    "type": "SearchBarContext",
    "typeIndex": 43,
+   "class": "MessageBoxOption",
    "props": {
     "Source": [
-     "n26",
-     "n27"
+     "n27",
+     "n28"
     ],
     "Content": "?prop#1315",
     "Visible": true,
     "Color": "?prop#76"
    }
   },
-  "n30": {
+  "n31": {
    "type": "MessageBoxOption",
    "typeIndex": 197,
+   "class": "MessageBoxOption",
    "props": {}
   },
-  "n31": {
+  "n32": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
+   "class": "MessageBoxOption",
    "props": {
     "Name": "Background",
     "Layout": "VerticalFlow",
     "Children": [
-     "n32",
-     "n33"
+     "n33",
+     "n34"
     ]
-   }
-  },
-  "n32": {
-   "type": "staggerIndex",
-   "typeIndex": 545,
-   "props": {
-    "Name": "Enabled/MessageBoxYesNoOptions"
    }
   },
   "n33": {
    "type": "staggerIndex",
    "typeIndex": 545,
+   "class": "MessageBoxOption",
+   "props": {
+    "Name": "Enabled/MessageBoxYesNoOptions"
+   }
+  },
+  "n34": {
+   "type": "staggerIndex",
+   "typeIndex": 545,
+   "class": "MessageBoxOption",
    "props": {
     "Name": "MessageBoxOKCancelOptions",
     "Font": "?static.MessageBoxButtonDescriptionFont",
@@ -479,48 +525,56 @@
     "Visible": false
    }
   },
-  "n34": {
+  "n35": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "MessageBoxOption",
    "props": {
     "FullScreenBySize": "?LogicalAnd"
    }
   },
-  "n35": {
+  "n36": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
-   "props": {}
-  },
-  "n36": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
+   "class": "MessageBoxOption",
    "props": {}
   },
   "n37": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
+   "class": "MessageBoxOption",
    "props": {}
   },
   "n38": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
+   "class": "MessageBoxOption",
    "props": {}
   },
   "n39": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
+   "class": "MessageBoxOption",
    "props": {}
   },
   "n40": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
+   "class": "MessageBoxOption",
    "props": {}
   },
   "n41": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "MessageBoxOption",
+   "props": {}
+  },
+  "n42": {
    "type": "DrillBackwardIn",
    "typeIndex": 203,
+   "class": "MessageBoxOption",
    "props": {
-    "Left": "n42",
+    "Left": "n43",
     "Right": [
      4899,
      1.0,
@@ -528,14 +582,16 @@
     ]
    }
   },
-  "n42": {
+  "n43": {
    "type": "PageAnimations",
    "typeIndex": 153,
+   "class": "MessageBoxOption",
    "props": {}
   },
-  "n43": {
+  "n44": {
    "type": "DeviceRotation",
    "typeIndex": 59,
+   "class": "MessageBoxOption",
    "props": {
     "Visible": true,
     "Content": "?prop#1311",
@@ -543,79 +599,87 @@
     "Margins": "?static.MessageBoxTitlePaddingWithText"
    }
   },
-  "n44": {
+  "n45": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "MessageBoxOption",
    "props": {
     "Name": "DialogBorder",
     "Layout": "Dock",
     "Children": [
-     "n45",
      "n46",
      "n47",
      "n48",
-     "n49"
+     "n49",
+     "n50"
     ]
-   }
-  },
-  "n45": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
-   "props": {
-    "Name": "DialogBorderLeft",
-    "LayoutInput": "Left"
    }
   },
   "n46": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "MessageBoxOption",
    "props": {
-    "Name": "DialogBorderRight",
-    "LayoutInput": "Right"
+    "Name": "DialogBorderLeft",
+    "LayoutInput": "Left"
    }
   },
   "n47": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "MessageBoxOption",
    "props": {
-    "Name": "DialogBorderTop",
-    "LayoutInput": "Top"
+    "Name": "DialogBorderRight",
+    "LayoutInput": "Right"
    }
   },
   "n48": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "MessageBoxOption",
    "props": {
-    "Name": "DialogBorderBottom",
-    "LayoutInput": "Bottom"
+    "Name": "DialogBorderTop",
+    "LayoutInput": "Top"
    }
   },
   "n49": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "MessageBoxOption",
    "props": {
-    "Name": "DialogBody",
-    "Children": [
-     "n50",
-     "n53"
-    ]
+    "Name": "DialogBorderBottom",
+    "LayoutInput": "Bottom"
    }
   },
   "n50": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "MessageBoxOption",
    "props": {
-    "Name": "Content",
-    "Layout": "Dock",
+    "Name": "DialogBody",
     "Children": [
      "n51",
-     "n52"
+     "n54"
     ]
    }
   },
   "n51": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "MessageBoxOption",
+   "props": {
+    "Name": "Content",
+    "Layout": "Dock",
+    "Children": [
+     "n52",
+     "n53"
+    ]
+   }
+  },
+  "n52": {
    "type": "CheckBoxSlideOut",
    "typeIndex": 555,
+   "class": "MessageBoxOption",
    "props": {
     "AutomationId": "MessageBoxButtonRepeater",
     "Name": "Repeater",
@@ -631,51 +695,57 @@
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n52": {
+  "n53": {
    "type": "Scroller",
    "typeIndex": 599,
+   "class": "MessageBoxOption",
    "props": {
     "AutomationId": "Scroller",
     "Name": "Scroller",
     "ContentType": "?typeof#667",
-    "ContentModel": "n34",
+    "ContentModel": "n35",
     "LayoutInput": "Top",
     "Margins": "?static.MessageBoxHeaderAndBodyMargins",
     "Style": "?call.Content"
    }
   },
-  "n53": {
+  "n54": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "MessageBoxOption",
    "props": {
     "Name": "FullScreenPanel",
-    "Layout": "n54"
+    "Layout": "n55"
    }
   },
-  "n54": {
+  "n55": {
    "type": "PopupAnimations",
    "typeIndex": 668,
+   "class": "MessageBoxOption",
    "props": {
     "SizeToHorizontalChildren": true,
     "SizeToVerticalChildren": false
    }
   },
-  "n55": {
+  "n56": {
    "type": "MessageBoxScrollerStyle",
    "typeIndex": 666,
+   "class": "MessageBoxOption",
    "props": {}
   },
-  "n56": {
+  "n57": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
+   "class": "MessageBoxOption",
    "props": {
     "Source": "?prop#1282",
     "Visible": true
    }
   },
-  "n57": {
+  "n58": {
    "type": "PageAnimationContext",
    "typeIndex": 532,
+   "class": "MessageBoxOption",
    "props": {
     "Name": "ClickEater",
     "ClickType": 15,
@@ -683,40 +753,44 @@
     "Handle": false
    }
   },
-  "n58": {
+  "n59": {
    "type": "MessageBoxButton",
    "typeIndex": 202,
+   "class": "MessageBoxOption",
    "props": {
-    "MessageBoxBase": "n34",
-    "MessageBoxOption": "n19",
+    "MessageBoxBase": "n35",
+    "MessageBoxOption": "n20",
     "LayoutInput": "?call.ThumbHoverColor"
    }
   },
-  "n59": {
+  "n60": {
    "type": "AppToAppBackwardOutInverseAlpha",
    "typeIndex": 13,
+   "class": "MessageBoxOption",
    "props": {
     "CheckBoxValue": "?prop#740"
    }
   },
-  "n60": {
+  "n61": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "MessageBoxOption",
    "props": {
     "Layout": "VerticalFlow",
     "Padding": "?static.MessageBoxContentPadding",
     "Children": [
-     "n61",
      "n62",
      "n63",
      "n64",
-     "n65"
+     "n65",
+     "n66"
     ]
    }
   },
-  "n61": {
+  "n62": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "MessageBoxOption",
    "props": {
     "Name": "ContentMaxSize/Description/MessageBoxNoOption",
     "AutomationId": "MessageBoxTitle",
@@ -726,9 +800,10 @@
     "Visible": false
    }
   },
-  "n62": {
+  "n63": {
    "type": "Label",
    "typeIndex": 548,
+   "class": "MessageBoxOption",
    "props": {
     "Name": "Clicked/MessageBoxOKOption",
     "AutomationId": "MessageBoxMessage",
@@ -737,18 +812,20 @@
     "Visible": false
    }
   },
-  "n63": {
+  "n64": {
    "type": "MessageBoxCustomContent",
    "typeIndex": 664,
+   "class": "MessageBoxOption",
    "props": {
     "Name": "IsCancel/MessageBoxCancelOption",
     "AutomationId": "MessageBoxCustomContent",
     "Model": "?prop#1304"
    }
   },
-  "n64": {
+  "n65": {
    "type": "CheckBoxSlideOut",
    "typeIndex": 555,
+   "class": "MessageBoxOption",
    "props": {
     "AutomationId": "TaskMessageBoxButtonRepeater",
     "Name": "Enabled/MessageBoxYesNoOptions",
@@ -757,9 +834,10 @@
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n65": {
+  "n66": {
    "type": "CheckBox",
    "typeIndex": 41,
+   "class": "MessageBoxOption",
    "props": {
     "Name": "MessageBoxOKCancelOptions",
     "AutomationId": "DontShowAgainCheckBox",
@@ -768,12 +846,13 @@
     "Style": "?prop#1307"
    }
   },
-  "n66": {
+  "n67": {
    "type": "MessageBoxButton",
    "typeIndex": 202,
+   "class": "MessageBoxOption",
    "props": {
-    "MessageBoxBase": "n59",
-    "MessageBoxOption": "n11"
+    "MessageBoxBase": "n60",
+    "MessageBoxOption": "n12"
    }
   }
  },
@@ -791,12 +870,135 @@
   "MessageBoxHeaderAndBody",
   "MessageBoxCustomContent"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20"
+   ],
+   "roots": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19"
+   ],
+   "this": null,
+   "content": null
+  },
+  "MessageBoxOption": {
+   "nodes": [
+    "n2",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n44",
+    "n45",
+    "n46",
+    "n47",
+    "n48",
+    "n49",
+    "n50",
+    "n51",
+    "n52",
+    "n53",
+    "n54",
+    "n55",
+    "n56",
+    "n57",
+    "n58",
+    "n59",
+    "n60",
+    "n61",
+    "n62",
+    "n63",
+    "n64",
+    "n65",
+    "n66",
+    "n67"
+   ],
+   "roots": [
+    "n2",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n29",
+    "n30",
+    "n31",
+    "n36",
+    "n38",
+    "n41",
+    "n42",
+    "n44",
+    "n56",
+    "n57",
+    "n59",
+    "n67"
+   ],
+   "this": "n2",
+   "content": [
+    "n32",
+    "n45",
+    "n61"
+   ]
+  }
+ },
  "meta": {
   "insns": 1334,
   "steps": 1144,
-  "nodes": 66,
-  "roots": 33,
+  "nodes": 67,
+  "roots": 34,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

@@ -11,24 +11,26 @@
   "n6",
   "n7",
   "n8",
-  "n9"
+  "n9",
+  "n10",
+  "n11"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:CELLTYPES",
+   "type": "this:CellSize",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n2",
-   "type": "GetBackgroundColor",
+   "type": "this:CellLocation",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n3",
-   "type": "GetBackgroundColor",
+   "type": "this:CellRectangle",
    "name": null,
    "subtree": 1
   },
@@ -67,52 +69,85 @@
    "type": "GetBackgroundColor",
    "name": null,
    "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "GetBackgroundColor",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n11",
+   "type": "GetBackgroundColor",
+   "name": null,
+   "subtree": 1
   }
  ],
  "nodes": {
   "n1": {
-   "type": "this:CELLTYPES",
+   "type": "this:CellSize",
    "typeIndex": null,
+   "class": "CellSize",
    "props": {}
   },
   "n2": {
-   "type": "GetBackgroundColor",
-   "typeIndex": 21,
+   "type": "this:CellLocation",
+   "typeIndex": null,
+   "class": "CellLocation",
    "props": {}
   },
   "n3": {
-   "type": "GetBackgroundColor",
-   "typeIndex": 21,
+   "type": "this:CellRectangle",
+   "typeIndex": null,
+   "class": "CellRectangle",
    "props": {}
   },
   "n4": {
    "type": "GetBackgroundColor",
    "typeIndex": 21,
+   "class": "CellSize",
    "props": {}
   },
   "n5": {
    "type": "GetBackgroundColor",
    "typeIndex": 21,
+   "class": "CellSize",
    "props": {}
   },
   "n6": {
    "type": "GetBackgroundColor",
    "typeIndex": 21,
+   "class": "CellLocation",
    "props": {}
   },
   "n7": {
    "type": "GetBackgroundColor",
    "typeIndex": 21,
+   "class": "CellLocation",
    "props": {}
   },
   "n8": {
    "type": "GetBackgroundColor",
    "typeIndex": 21,
+   "class": "CellRectangle",
    "props": {}
   },
   "n9": {
    "type": "GetBackgroundColor",
    "typeIndex": 21,
+   "class": "CellRectangle",
+   "props": {}
+  },
+  "n10": {
+   "type": "GetBackgroundColor",
+   "typeIndex": 21,
+   "class": "CellRectangle",
+   "props": {}
+  },
+  "n11": {
+   "type": "GetBackgroundColor",
+   "typeIndex": 21,
+   "class": "CellRectangle",
    "props": {}
   }
  },
@@ -121,12 +156,60 @@
   "CellLocation",
   "CellRectangle"
  ],
+ "classGroups": {
+  "CellSize": {
+   "nodes": [
+    "n1",
+    "n4",
+    "n5"
+   ],
+   "roots": [
+    "n1",
+    "n4",
+    "n5"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "CellLocation": {
+   "nodes": [
+    "n2",
+    "n6",
+    "n7"
+   ],
+   "roots": [
+    "n2",
+    "n6",
+    "n7"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "CellRectangle": {
+   "nodes": [
+    "n3",
+    "n8",
+    "n9",
+    "n10",
+    "n11"
+   ],
+   "roots": [
+    "n3",
+    "n8",
+    "n9",
+    "n10",
+    "n11"
+   ],
+   "this": "n3",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 35,
   "steps": 35,
-  "nodes": 9,
-  "roots": 9,
+  "nodes": 11,
+  "roots": 11,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

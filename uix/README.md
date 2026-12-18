@@ -1721,3 +1721,82 @@ Zune 4.8 `Microsoft.Iris.Animations.Interpolation` 的字段恰好对上（`Inte
 - **A 也落在指令边界**（uib_31 的 1032 ✓）→ A/B 就是两个 init 段（initializeLocalsInput / initializeContent）。
 - 下一步：把「记录头」补齐（A/B 之前那几字节，可能 u16 typeDepth + u16 baseTypeIndex），
   以及把 B 后面那个 `u32 0` 与 `u32 n` 当作两个 array 的 count 继续往下解（uib_31 的后续字段还未知）。
+
+---
+
+## class ↔ 代码段 配对（`classwise.py` / `classwise.json` / `classwise.md`，2026-12-18 晚 7）
+
+针对「多 class 共用一棵 this」：给三种可核对的配对证据，最硬的是 type-export 记录。
+细节表见 `classwise.md`，逐 blob 数据见 `classwise.json`（244 blob）。
+
+### A. type-export 记录：**按 typeRefs 顺序**，直接给 class → 段集合
+配合上面「offset 相对 objectStart」：记录头（补齐了 lead 上一条里缺的 `typeDepth`）是
+```
+u16 typeDepth;  depth>1: u16 baseTypeIndex + u32 baseHash(?)
+u32 initPropertiesOffset / initLocalsInputOffset / initContentOffset
+pad 到 4B; 3× (u32 n + n×u32)  = InitialEval / FinalEval / RefreshGroup offsets
+```
+- **判据**：任一非 -1 offset ∈ 段起点（`uix_vm.chunk_of` 的段首 pc，相对 objectStart）→ 100% 命中；
+  `(a1,a2,a3)==(0,0,0)` 的退化命中丢掉；depth 1..8；depth>1 时 base<TypeImports 数。
+- **顺序 = typeRefs 顺序**：uib_01 3 条（p=92/261/429）→ `initProperties=0/27/76` 正好是段 0/1/4
+  （CellSize/CellLocation/CellRectangle）；uib_10 12 条 ↔ 12 个 class，base 名字全对
+  （StartPagePanoramaStyle→427 PanoramaStyle、HidingPanoramaPane→428 PanoramaPane、
+  QuickLaunchPane/ApplicationListPane→429 HidingPanoramaPane、StartPanoBackgroundPane→431 PanoramaBackgroundPane…）。
+- 产出：**199/244 blob 扫到记录（1183 条）；85 blob 记录数==class 数 → 整表配对**
+  （346/346 class 有 ≥1 段；这些 blob 3625 段里 **1551 段 = 42.8%** 被记录覆盖；剩下的=方法/listener 段，记录后半没解）。
+- uib_10 例：QuickLaunchPane initContent=866（`ConstructObject #423 TileGrid` 段）✓、
+  ApplicationListPane initContent=1229（`#445 ApplicationsPage` 段）✓、StartPage finalEval 25 条。
+
+### B. symbol block → class：member 表 owner 投票（207/309）
+block 名字 → 模块 member 表 owner type → TypeImports 名 → 在 blob 的 typeRefs 里投票：
+207 个 strict block 唯一命中（143 个满票）、25 歧义、77 无票（名字不在 member 表）。
+uib_01：三个 block 满票 = CellSize/CellLocation/CellRectangle；
+uib_10：`@624→PanoramaBackgroundModel(7/7)`、`@1304→GridHelper(5/5)`；`@240` 的名字不在 member 表→无票。
+局限：只有 startmenu/ShellChrome/uixmobile 能取到 member 表（PhoneShellUI/ShellControls 无票）。
+
+### C. 修正：symbol block 的 u16 是**槽位号**，不是块内 0..n-1
+`uix_sections.scan_symbol_blocks` 的 `a==i` 会漏块：uib_10 @0x240 n=8，slots=[21,10,17,13,14,12,22,23]
+（origin 全 1、flag 0x100，名字 AllowWrap/BodyMargins/…）。放宽后 **309 → 817 个块（88 blob 有新块）**
+（uib_12 0→16、uib_02 0→3）。→ op8/9/11/46 的 u16 = 该 class 的 symbol 槽位。
+覆盖仍不足：用到的 6931 个 slot 只覆盖 1568（strict 1150）→ 多数 class 的 symbol 表没扫到。
+
+### D. 段 → class（slot 包含）只在「所有 class 都有 block」的 4 个 blob 可信
+4 个：startmenu/uib_01、startmenu/uib_36（1 class 校验）、ShellChrome/uib_14（Clock）、ShellChrome/uib_84。
+19 唯一 / 2 歧义 / 26 无符号；这 4 个里 record 的 (class,段) 落进 slot 候选 9/10。
+**uib_01 完整配对**：CellSize=seg0（record 0）、CellLocation=seg1（27）、CellRectangle=seg2/3/4（record 76=seg4；
+2/3 的 slot 集 {0,2}/{1,3} 唯一落 CellRectangle）。seg0/seg1 的 slot 都是 {0,1} → 靠 record 顺序定。
+⚠ non-complete blob 不能外推（uib_10 QuickLaunchPane 的 866 slot={2}，slot 候选只有 [1,3]→冲突，因为它的 block 没扫到）。
+
+### E. 还缺
+记录扫描只 199/244（完整 85）→ 需要「顺序解码」（解完 listenerCount/symbolRefCount/symbol 表/
+properties/methods 后按记录长度推进）；记录后半段=剩余 57% 段；PhoneShellUI/ShellControls 的 member 表；
+记录↔class 目前靠顺序（再加 baseHash 独立校验更好）。
+复现：`python3 classwise.py`。
+
+## class 边界第三角度（2026-12-18 晚 5）：type-export record 序 ↔ class 序、initContent → ConstructObject、symbol 槽归零
+
+产物：`class_bounds_check.json`（85 个 record-full blob、346 个 class 的逐条证据）。
+把 classwise.json 的 `export_records`（`initContent` offset）与 `blobj` 的 constructs、`classwise` 的 segments 交叉验：
+
+1. **record 顺序 == typeRefs(class) 顺序**（85 个 blob 的 `len(export_records)==len(classes)`）。
+   例 startmenu/uib_10.bin（12 record / 12 class）：
+   `HidingPanoramaPane→initContent 331→GroupHeaderDivider`、`QuickLaunchPane→866→TileGrid`、
+   `ApplicationListPane→1229→ApplicationsPage`、`StartPanoBackgroundPane→8860→GroupHeader`
+   —— 类名和构造出来的内容根对得上号，说明 record 数组就是按 class 下标排的。
+2. **initContent 就是「一条 ConstructObject」**：346 class 里 initContent≠-1 的 143 个，
+   **140/143（98%）的 offset 正好落在一条 ConstructObject 的 pc 上**（另 3 个不是）。
+   构造类型全是具体类型（TileGrid / ApplicationsPage / GroupHeader / GroupHeaderDivider / Label /
+   AccessibleApplicationItem / ApplicationsListHelper / SingleClicker …）→ 印证 lead 的观察。
+   注意 **构造类型名 != class 名**（140 里 0 个相等）→ class 只能按 record 序对齐，不能按名字对。
+   另有 203/346 的 initContent = -1（Styles/Effect/Model 这类没有 content 的 class，正常）。
+3. **symbol 槽从 0 重新编号（和 symbol block 划分对齐）**：把每个 class 的 record 段并起来看 slot 集合，
+   **323/346 含 slot 0，253/346 正好是 0..k 连续**（268 连续、只有 2 个 class 完全没 slot）。
+   首段（pc 最小那段）min(slot)==0 的 210/331 → 每个 class 的 symbol 块 = 一张自己的 0..n-1 表。
+   注意：之前 classwise 的「段级」cross_check 只有 39/1052 对得上，是段级噪声（段被 slot 法散着分给了很多 class），
+   **class 级的 union 才是干净的判据**。
+4. **uix_tree roots 这条是负结果**：195 个 blob 共 5076 个 root，其中 715 个 root 的 type（或 name）命中 class 名
+   （82/195 有命中）；但命中的 class 下标在 root 序列里不保序（只有 51/82 单调）→ roots 大多是未引用碎片，
+   只能拿来认「这个 blob 里出现了哪些 class 名」，定不了 class 边界。
+
+结论：class 边界用 `export_records[i]`（== class i）的 initContent/initProps/initLocals 最直接；
+`initContent` 处那条 ConstructObject 的类型 = 该 class 的 content 根（不是类名）；每 class 的 symbol 槽从 0 起。

@@ -16,7 +16,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:DEVICELOCKSCREEN",
+   "type": "this:UnlockableScrollerContentModel",
    "name": null,
    "subtree": 25
   },
@@ -71,8 +71,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:DEVICELOCKSCREEN",
+   "type": "this:UnlockableScrollerContentModel",
    "typeIndex": null,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Content": [
      "n8",
@@ -88,6 +89,7 @@
   "n2": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Name": "LockPaneMove",
     "Type": 3,
@@ -104,6 +106,7 @@
   "n3": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Time": 0.0,
     "RelativeTo": 1,
@@ -116,6 +119,7 @@
   "n4": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Time": 0.07999999821186066,
     "RelativeTo": 1,
@@ -128,6 +132,7 @@
   "n5": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Time": 1.0,
     "RelativeTo": 3
@@ -136,6 +141,7 @@
   "n6": {
    "type": "SizeAnimation",
    "typeIndex": 96,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "VerticalLockScrollersMoving": false,
     "HorizontalLockScrollersMoving": false
@@ -144,11 +150,13 @@
   "n7": {
    "type": "LockScreenScrollerStyle",
    "typeIndex": 638,
+   "class": "UnlockableScrollerContentModel",
    "props": {}
   },
   "n8": {
    "type": "Scroller",
    "typeIndex": 373,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Name": "Lock",
     "ContentType": "?typeof#676",
@@ -163,6 +171,7 @@
   "n9": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Layout": "HorizontalFlow",
     "Children": [
@@ -174,6 +183,7 @@
   "n10": {
    "type": "StandardLockScreenPlaceHolder",
    "typeIndex": 679,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Model": "n2"
    }
@@ -181,6 +191,7 @@
   "n11": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Children": [
      "n12",
@@ -191,6 +202,7 @@
   "n12": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Name": "Unlock"
    }
@@ -198,6 +210,7 @@
   "n13": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Name": "Bounce"
    }
@@ -205,16 +218,19 @@
   "n14": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "UnlockableScrollerContentModel",
    "props": {}
   },
   "n15": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "UnlockableScrollerContentModel",
    "props": {}
   },
   "n16": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Name": "PlaceHolderPanel",
     "Alpha": 0.0,
@@ -226,6 +242,7 @@
   "n17": {
    "type": "Button",
    "typeIndex": 332,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Name": "Bounce",
     "Content": "Unlock",
@@ -236,6 +253,7 @@
   "n18": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Interval": 2000,
     "AutoRepeat": false
@@ -244,6 +262,7 @@
   "n19": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Interval": 200,
     "AutoRepeat": false,
@@ -253,11 +272,13 @@
   "n20": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "UnlockableScrollerContentModel",
    "props": {}
   },
   "n21": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Name": "Unlock",
     "Children": [
@@ -268,6 +289,7 @@
   "n22": {
    "type": "KidZoneLockContentTextOnly",
    "typeIndex": 683,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Model": "n2",
     "LockContentModel": "n15",
@@ -278,11 +300,13 @@
   "n23": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "UnlockableScrollerContentModel",
    "props": {}
   },
   "n24": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Name": "Unlock",
     "Children": [
@@ -293,6 +317,7 @@
   "n25": {
    "type": "KidZoneLockContent",
    "typeIndex": 684,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Model": "",
     "LockContentModel": true,
@@ -303,11 +328,13 @@
   "n26": {
    "type": "LockContentModel",
    "typeIndex": 614,
+   "class": "UnlockableScrollerContentModel",
    "props": {}
   },
   "n27": {
    "type": "ButtonModel",
    "typeIndex": 279,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Content": "?call.Assets_DefaultMenuItemStylerPadding"
    }
@@ -315,6 +342,7 @@
   "n28": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "MinimumSize": "n36"
    }
@@ -322,21 +350,25 @@
   "n29": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "UnlockableScrollerContentModel",
    "props": {}
   },
   "n30": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "UnlockableScrollerContentModel",
    "props": {}
   },
   "n31": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "UnlockableScrollerContentModel",
    "props": {}
   },
   "n32": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "MinimumSize": "n33",
     "Children": [
@@ -347,6 +379,7 @@
   "n33": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Width": "?get"
    }
@@ -354,6 +387,7 @@
   "n34": {
    "type": "Scroller",
    "typeIndex": 373,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Name": "Scroller",
     "ContentType": "?typeof#685",
@@ -367,6 +401,7 @@
   "n35": {
    "type": "UnlockableScrollerContentModel",
    "typeIndex": 643,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "ContentType": "?call.SystemTray_IconRepeaterSpacingExtended",
     "ContentModel": "?get",
@@ -379,11 +414,13 @@
   "n36": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "UnlockableScrollerContentModel",
    "props": {}
   },
   "n37": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Layout": "VerticalFlow",
     "Children": [
@@ -395,6 +432,7 @@
   "n38": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Name": "Unlocked"
    }
@@ -402,6 +440,7 @@
   "n39": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "UnlockableScrollerContentModel",
    "props": {
     "Name": "Lock",
     "Alpha": 0.0
@@ -423,12 +462,78 @@
   "UnlockableScroller",
   "UnlockableScrollerContent"
  ],
+ "classGroups": {
+  "UnlockableScrollerContentModel": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39"
+   ],
+   "roots": [
+    "n1",
+    "n6",
+    "n7",
+    "n14",
+    "n19",
+    "n23",
+    "n26",
+    "n27",
+    "n35"
+   ],
+   "this": "n1",
+   "content": [
+    "n8",
+    "n9",
+    "n16",
+    "n21",
+    "n24",
+    "n32",
+    "n37"
+   ]
+  }
+ },
  "meta": {
   "insns": 838,
   "steps": 804,
   "nodes": 39,
   "roots": 9,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

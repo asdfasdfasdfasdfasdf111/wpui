@@ -17,16 +17,29 @@
   "n1": {
    "type": "this:TOKENTEMPLATES",
    "typeIndex": null,
+   "class": null,
    "props": {}
   }
  },
  "classes": [],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  }
+ },
  "meta": {
   "insns": 0,
   "steps": 0,
   "nodes": 1,
   "roots": 1,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
  }
 }

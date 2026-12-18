@@ -8,15 +8,16 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:THEMEDGRAPHIC",
+   "type": "this:ThemedGraphic",
    "name": null,
    "subtree": 6
   }
  ],
  "nodes": {
   "n1": {
-   "type": "this:THEMEDGRAPHIC",
+   "type": "this:ThemedGraphic",
    "typeIndex": null,
+   "class": "ThemedGraphic",
    "props": {
     "Content": [
      "n6"
@@ -26,26 +27,31 @@
   "n2": {
    "type": "PopupUIType",
    "typeIndex": 87,
+   "class": "ThemedGraphic",
    "props": {}
   },
   "n3": {
    "type": "HideSmokeLayer",
    "typeIndex": 88,
+   "class": "ThemedGraphic",
    "props": {}
   },
   "n4": {
    "type": "internal_IsModal",
    "typeIndex": 89,
+   "class": "ThemedGraphic",
    "props": {}
   },
   "n5": {
    "type": "internal_IsModal",
    "typeIndex": 89,
+   "class": "ThemedGraphic",
    "props": {}
   },
   "n6": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
+   "class": "ThemedGraphic",
    "props": {
     "Name": "Graphic",
     "SizingPolicy": "n2",
@@ -58,12 +64,31 @@
  "classes": [
   "ThemedGraphic"
  ],
+ "classGroups": {
+  "ThemedGraphic": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": "n1",
+   "content": [
+    "n6"
+   ]
+  }
+ },
  "meta": {
   "insns": 76,
   "steps": 69,
   "nodes": 6,
   "roots": 1,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

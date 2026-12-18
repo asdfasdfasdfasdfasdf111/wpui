@@ -11,7 +11,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:ACTIONCENTERBUTTONPANEL",
+   "type": "this:ActionCenterButtonPanel",
    "name": null,
    "subtree": 12
   },
@@ -36,8 +36,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:ACTIONCENTERBUTTONPANEL",
+   "type": "this:ActionCenterButtonPanel",
    "typeIndex": null,
+   "class": "ActionCenterButtonPanel",
    "props": {
     "Content": [
      "n5"
@@ -47,21 +48,25 @@
   "n2": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "ActionCenterButtonPanel",
    "props": {}
   },
   "n3": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ActionCenterButtonPanel",
    "props": {}
   },
   "n4": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ActionCenterButtonPanel",
    "props": {}
   },
   "n5": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ActionCenterButtonPanel",
    "props": {
     "Name": "MainPanel",
     "Layout": "Dock",
@@ -74,6 +79,7 @@
   "n6": {
    "type": "ActionCenterButtonPanelItem",
    "typeIndex": 132,
+   "class": "ActionCenterButtonPanel",
    "props": {
     "Name": "ClearAllButton",
     "Alignment": [
@@ -96,6 +102,7 @@
   "n7": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "ActionCenterButtonPanel",
    "props": {
     "Type": 1,
     "Keyframes": [
@@ -107,6 +114,7 @@
   "n8": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "ActionCenterButtonPanel",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
@@ -116,6 +124,7 @@
   "n9": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "ActionCenterButtonPanel",
    "props": {
     "Time": 0.30000001192092896,
     "RelativeTo": 3,
@@ -128,6 +137,7 @@
   "n10": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "ActionCenterButtonPanel",
    "props": {
     "Type": 2,
     "Keyframes": [
@@ -139,6 +149,7 @@
   "n11": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "ActionCenterButtonPanel",
    "props": {
     "Time": 0.0,
     "RelativeTo": 1
@@ -147,6 +158,7 @@
   "n12": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "ActionCenterButtonPanel",
    "props": {
     "Time": 0.30000001192092896,
     "Value": 0.0,
@@ -160,6 +172,7 @@
   "n13": {
    "type": "ActionCenterButtonPanelItem",
    "typeIndex": 132,
+   "class": "ActionCenterButtonPanel",
    "props": {
     "Name": "DrawerButton",
     "Alignment": [
@@ -177,6 +190,7 @@
   "n14": {
    "type": "SipPreferredVisibility",
    "typeIndex": 26,
+   "class": "ActionCenterButtonPanel",
    "props": {
     "AngleDegrees": 180,
     "Axis": [
@@ -189,18 +203,50 @@
   "n15": {
    "type": "SipPreferredVisibility",
    "typeIndex": 26,
+   "class": "ActionCenterButtonPanel",
    "props": {}
   }
  },
  "classes": [
   "ActionCenterButtonPanel"
  ],
+ "classGroups": {
+  "ActionCenterButtonPanel": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n14",
+    "n15"
+   ],
+   "this": "n1",
+   "content": [
+    "n5"
+   ]
+  }
+ },
  "meta": {
   "insns": 189,
   "steps": 178,
   "nodes": 15,
   "roots": 4,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

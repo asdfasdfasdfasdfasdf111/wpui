@@ -10,7 +10,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:TILETEMPLATEDEEPLINKMODERN",
+   "type": "this:TemplateDeepLinkModern",
    "name": null,
    "subtree": 15
   },
@@ -29,8 +29,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:TILETEMPLATEDEEPLINKMODERN",
+   "type": "this:TemplateDeepLinkModern",
    "typeIndex": null,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "Content": [
      "n3"
@@ -40,11 +41,13 @@
   "n2": {
    "type": "moving",
    "typeIndex": 54,
+   "class": "TemplateDeepLinkModern",
    "props": {}
   },
   "n3": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "Name": "Root",
     "Children": [
@@ -56,6 +59,7 @@
   "n4": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "Name": "HighContrastBorder",
     "StretchingPolicy": 1
@@ -64,6 +68,7 @@
   "n5": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "Name": "BackgroundGraphic",
     "Children": [
@@ -76,6 +81,7 @@
   "n6": {
    "type": "downloadState",
    "typeIndex": 189,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "Layout": "Dock",
     "Children": [
@@ -87,6 +93,7 @@
   "n7": {
    "type": "BadgeCountOrGlyph",
    "typeIndex": 202,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "Name": "Badge",
     "Alignment": [
@@ -101,6 +108,7 @@
   "n8": {
    "type": "downloadState",
    "typeIndex": 189,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "Name": "TextPanel",
     "Alignment": [
@@ -118,6 +126,7 @@
   "n9": {
    "type": "ListHelper",
    "typeIndex": 216,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "Orientation": 1,
     "Spacing": "?static.TileTemplateTitleSubtitleSpacing"
@@ -126,6 +135,7 @@
   "n10": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "Name": "SubtitleText",
     "BoundsType": 7,
@@ -135,6 +145,7 @@
   "n11": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "FontFace": "?static.FontFaceSemiLight",
     "FontSize": "?static.TileTemplateTileTitleFontSize"
@@ -143,6 +154,7 @@
   "n12": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "Name": "ShortNameText",
     "BoundsType": 7,
@@ -152,6 +164,7 @@
   "n13": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "FontFace": "?static.FontFaceNormal",
     "FontSize": "?static.TileTemplateTileTitleFontSize"
@@ -160,6 +173,7 @@
   "n14": {
    "type": "downloadState",
    "typeIndex": 189,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "Name": "ContentPanel",
     "Alignment": [
@@ -174,6 +188,7 @@
   "n15": {
    "type": "MultiLineText",
    "typeIndex": 213,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "Name": "MultiLineText"
    }
@@ -181,6 +196,7 @@
   "n16": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplateDeepLinkModern",
    "props": {
     "Name": "IconGraphic"
    }
@@ -188,18 +204,51 @@
   "n17": {
    "type": "AsyncHelper",
    "typeIndex": 97,
+   "class": "TemplateDeepLinkModern",
    "props": {}
   }
  },
  "classes": [
   "TemplateDeepLinkModern"
  ],
+ "classGroups": {
+  "TemplateDeepLinkModern": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n17"
+   ],
+   "this": "n1",
+   "content": [
+    "n3"
+   ]
+  }
+ },
  "meta": {
   "insns": 701,
   "steps": 518,
   "nodes": 17,
   "roots": 3,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

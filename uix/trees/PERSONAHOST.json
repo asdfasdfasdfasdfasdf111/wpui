@@ -5,37 +5,51 @@
  "roots": [
   "n1",
   "n2",
+  "n3",
   "n4",
-  "n5",
-  "n7"
+  "n6",
+  "n7",
+  "n9"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:PERSONAHOST",
    "name": null,
-   "subtree": 2
+   "subtree": 1
   },
   {
    "id": "n2",
-   "type": "PersonaModel",
+   "type": "this:PersonaHostModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "this:PersonaHost",
    "name": null,
    "subtree": 2
   },
   {
    "id": "n4",
-   "type": "List",
+   "type": "PersonaModel",
    "name": null,
-   "subtree": 1
+   "subtree": 2
   },
   {
-   "id": "n5",
+   "id": "n6",
    "type": "List",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n7",
+   "type": "List",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
    "type": "StartPageModel",
    "name": null,
    "subtree": 1
@@ -45,47 +59,66 @@
   "n1": {
    "type": "this:PERSONAHOST",
    "typeIndex": null,
+   "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:PersonaHostModel",
+   "typeIndex": null,
+   "class": "PersonaHostModel",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:PersonaHost",
+   "typeIndex": null,
+   "class": "PersonaHost",
    "props": {
     "Content": [
-     "n6"
+     "n8"
     ]
    }
   },
-  "n2": {
+  "n4": {
    "type": "PersonaModel",
    "typeIndex": 107,
+   "class": null,
    "props": {
     "Color": "?get",
-    "Size": "n3",
+    "Size": "n5",
     "TileFlipKeyframeCommand": "?sym#1",
     "AnimationQueueEmptyCommand": "?sym#2"
    }
   },
-  "n3": {
+  "n5": {
    "type": "AppListIconShadeOpacity",
    "typeIndex": 15,
-   "props": {}
-  },
-  "n4": {
-   "type": "List",
-   "typeIndex": 64,
-   "props": {}
-  },
-  "n5": {
-   "type": "List",
-   "typeIndex": 64,
+   "class": null,
    "props": {}
   },
   "n6": {
+   "type": "List",
+   "typeIndex": 64,
+   "class": "PersonaHostModel",
+   "props": {}
+  },
+  "n7": {
+   "type": "List",
+   "typeIndex": 64,
+   "class": "PersonaHostModel",
+   "props": {}
+  },
+  "n8": {
    "type": "GroupHeaderDivider",
    "typeIndex": 205,
+   "class": "PersonaHost",
    "props": {
     "Name": "Host"
    }
   },
-  "n7": {
+  "n9": {
    "type": "StartPageModel",
    "typeIndex": 129,
+   "class": "PersonaHost",
    "props": {}
   }
  },
@@ -93,12 +126,56 @@
   "PersonaHostModel",
   "PersonaHost"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1",
+    "n4",
+    "n5"
+   ],
+   "roots": [
+    "n1",
+    "n4"
+   ],
+   "this": null,
+   "content": null
+  },
+  "PersonaHostModel": {
+   "nodes": [
+    "n2",
+    "n6",
+    "n7"
+   ],
+   "roots": [
+    "n2",
+    "n6",
+    "n7"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "PersonaHost": {
+   "nodes": [
+    "n3",
+    "n8",
+    "n9"
+   ],
+   "roots": [
+    "n3",
+    "n9"
+   ],
+   "this": "n3",
+   "content": [
+    "n8"
+   ]
+  }
+ },
  "meta": {
   "insns": 149,
   "steps": 131,
-  "nodes": 7,
-  "roots": 5,
+  "nodes": 9,
+  "roots": 7,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

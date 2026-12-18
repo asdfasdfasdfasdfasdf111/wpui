@@ -4,52 +4,73 @@
  "source": "sysui/blobs/ShellChrome/uib_36.bin",
  "roots": [
   "n1",
-  "n5",
-  "n6",
-  "n7",
+  "n2",
+  "n3",
+  "n4",
   "n8",
-  "n12",
-  "n15"
+  "n9",
+  "n10",
+  "n11",
+  "n15",
+  "n18"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:LOCKAPP",
    "name": null,
-   "subtree": 4
+   "subtree": 1
   },
   {
-   "id": "n5",
+   "id": "n2",
+   "type": "this:LockAppComponentInfo",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "this:LockAppHost",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n4",
+   "type": "this:LockAppHostUI",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n8",
    "type": "ActionCenterPanelRightOffset",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n6",
+   "id": "n9",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n7",
+   "id": "n10",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n8",
+   "id": "n11",
    "type": "AnimDuration",
    "name": "HideSlide",
    "subtree": 4
   },
   {
-   "id": "n12",
+   "id": "n15",
    "type": "AnimDuration",
    "name": "ShowAnimation",
    "subtree": 3
   },
   {
-   "id": "n15",
+   "id": "n18",
    "type": "InMiniMode",
    "name": null,
    "subtree": 1
@@ -59,34 +80,59 @@
   "n1": {
    "type": "this:LOCKAPP",
    "typeIndex": null,
+   "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:LockAppComponentInfo",
+   "typeIndex": null,
+   "class": "LockAppComponentInfo",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:LockAppHost",
+   "typeIndex": null,
+   "class": "LockAppHost",
    "props": {
     "Content": [
-     "n2",
-     "n3"
+     "n5"
     ]
    }
   },
-  "n2": {
+  "n4": {
+   "type": "this:LockAppHostUI",
+   "typeIndex": null,
+   "class": "LockAppHostUI",
+   "props": {
+    "Content": [
+     "n6"
+    ]
+   }
+  },
+  "n5": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "LockAppHost",
    "props": {
     "Name": "LockAppPanelHost",
     "AutomationId": "?get"
    }
   },
-  "n3": {
+  "n6": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "LockAppHostUI",
    "props": {
     "Name": "MainPanel",
     "Children": [
-     "n4"
+     "n7"
     ]
    }
   },
-  "n4": {
+  "n7": {
    "type": "EatSipBubbledClicks",
    "typeIndex": 898,
+   "class": "LockAppHostUI",
    "props": {
     "Name": "LockAppContent",
     "CompositionHandle": [
@@ -97,43 +143,48 @@
     "LayoutInput": "?sym#5"
    }
   },
-  "n5": {
+  "n8": {
    "type": "ActionCenterPanelRightOffset",
    "typeIndex": 266,
+   "class": "LockAppHostUI",
    "props": {
     "ContributesToHeight": false,
     "ContributesToWidth": false
    }
   },
-  "n6": {
+  "n9": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "LockAppHostUI",
    "props": {
     "Priority": 2
    }
   },
-  "n7": {
+  "n10": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "LockAppHostUI",
    "props": {
     "Priority": 2
    }
   },
-  "n8": {
+  "n11": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "LockAppHostUI",
    "props": {
     "Name": "HideSlide",
     "Type": 2,
     "Keyframes": [
-     "n9",
-     "n10"
+     "n12",
+     "n13"
     ]
    }
   },
-  "n9": {
+  "n12": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "LockAppHostUI",
    "props": {
     "Time": 0.0,
     "RelativeTo": 1,
@@ -143,52 +194,58 @@
     ]
    }
   },
-  "n10": {
+  "n13": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "LockAppHostUI",
    "props": {
     "Time": 0.4000000059604645,
-    "Value": "n11"
+    "Value": "n14"
    }
   },
-  "n11": {
+  "n14": {
    "type": "BarWasCollapsedWhenDragStarted",
    "typeIndex": 13,
+   "class": "LockAppHostUI",
    "props": {
     "Y": "?MathMultiply"
    }
   },
-  "n12": {
+  "n15": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "LockAppHostUI",
    "props": {
     "Name": "ShowAnimation",
     "Type": 1,
     "Keyframes": [
-     "n13",
-     "n14"
+     "n16",
+     "n17"
     ]
    }
   },
-  "n13": {
+  "n16": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "LockAppHostUI",
    "props": {
     "Time": 0.0,
     "Value": 1.0
    }
   },
-  "n14": {
+  "n17": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "LockAppHostUI",
    "props": {
     "Time": 0.10000000149011612,
     "Value": 1.0
    }
   },
-  "n15": {
+  "n18": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "LockAppHostUI",
    "props": {
     "AutoRepeat": false
    }
@@ -199,12 +256,78 @@
   "LockAppHost",
   "LockAppHostUI"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "LockAppComponentInfo": {
+   "nodes": [
+    "n2"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "LockAppHost": {
+   "nodes": [
+    "n3",
+    "n5"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": [
+    "n5"
+   ]
+  },
+  "LockAppHostUI": {
+   "nodes": [
+    "n4",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "roots": [
+    "n4",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n15",
+    "n18"
+   ],
+   "this": "n4",
+   "content": [
+    "n6"
+   ]
+  }
+ },
  "meta": {
   "insns": 400,
   "steps": 371,
-  "nodes": 15,
-  "roots": 7,
+  "nodes": 18,
+  "roots": 10,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

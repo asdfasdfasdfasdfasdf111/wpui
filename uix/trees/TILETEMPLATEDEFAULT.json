@@ -9,7 +9,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:TILETEMPLATEDEFAULT",
+   "type": "this:TemplateDefault",
    "name": null,
    "subtree": 8
   },
@@ -22,8 +22,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:TILETEMPLATEDEFAULT",
+   "type": "this:TemplateDefault",
    "typeIndex": null,
+   "class": "TemplateDefault",
    "props": {
     "Content": [
      "n3"
@@ -33,11 +34,13 @@
   "n2": {
    "type": "moving",
    "typeIndex": 54,
+   "class": "TemplateDefault",
    "props": {}
   },
   "n3": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplateDefault",
    "props": {
     "Name": "Root",
     "Children": [
@@ -49,6 +52,7 @@
   "n4": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplateDefault",
    "props": {
     "Name": "HighContrastBorder",
     "StretchingPolicy": 1
@@ -57,6 +61,7 @@
   "n5": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplateDefault",
    "props": {
     "Name": "BackgroundGraphic",
     "HorizontalAlignment": 1,
@@ -70,6 +75,7 @@
   "n6": {
    "type": "BadgeCountOrGlyph",
    "typeIndex": 202,
+   "class": "TemplateDefault",
    "props": {
     "Name": "Badge",
     "Alignment": [
@@ -85,6 +91,7 @@
   "n7": {
    "type": "downloadState",
    "typeIndex": 189,
+   "class": "TemplateDefault",
    "props": {
     "Name": "ShortNameTextPanel",
     "Alignment": [
@@ -100,6 +107,7 @@
   "n8": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
+   "class": "TemplateDefault",
    "props": {
     "Name": "ShortNameText",
     "BoundsType": 7,
@@ -109,6 +117,7 @@
   "n9": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
+   "class": "TemplateDefault",
    "props": {
     "FontFace": "?static.FontFaceNormal",
     "FontSize": "?static.TileTemplateTileTitleFontSize"
@@ -118,12 +127,35 @@
  "classes": [
   "TemplateDefault"
  ],
+ "classGroups": {
+  "TemplateDefault": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "roots": [
+    "n1",
+    "n2"
+   ],
+   "this": "n1",
+   "content": [
+    "n3"
+   ]
+  }
+ },
  "meta": {
   "insns": 311,
   "steps": 305,
   "nodes": 9,
   "roots": 2,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

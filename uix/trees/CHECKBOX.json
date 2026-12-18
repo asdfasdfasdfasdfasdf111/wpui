@@ -5,39 +5,42 @@
  "roots": [
   "n1",
   "n2",
-  "n6",
-  "n7",
-  "n8",
-  "n9"
+  "n3",
+  "n4",
+  "n5",
+  "n9",
+  "n10",
+  "n11",
+  "n12"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:CHECKBOX",
+   "type": "this:CheckBoxBase",
    "name": null,
-   "subtree": 9
+   "subtree": 4
   },
   {
    "id": "n2",
+   "type": "this:AccessibleCheckBoxBase",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "this:CheckBox",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n4",
+   "type": "this:AccessibleCheckBox",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
    "type": "PageAnimationBuilder",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n6",
-   "type": "customTwistOutTime",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n7",
-   "type": "PageAnimationBuilder",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n8",
-   "type": "FocusRectCurrentVisibility",
    "name": null,
    "subtree": 1
   },
@@ -46,50 +49,94 @@
    "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n11",
+   "type": "FocusRectCurrentVisibility",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n12",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
   }
  ],
  "nodes": {
   "n1": {
-   "type": "this:CHECKBOX",
+   "type": "this:CheckBoxBase",
    "typeIndex": null,
+   "class": "CheckBoxBase",
    "props": {
     "Content": [
-     "n3",
-     "n10"
+     "n6"
     ]
    }
   },
   "n2": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
+   "type": "this:AccessibleCheckBoxBase",
+   "typeIndex": null,
+   "class": "AccessibleCheckBoxBase",
    "props": {}
   },
   "n3": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
+   "type": "this:CheckBox",
+   "typeIndex": null,
+   "class": "CheckBox",
    "props": {
-    "Name": "Background",
-    "Margins": "?static.CheckBoxPadding",
-    "Children": [
-     "n4"
+    "Content": [
+     "n13"
     ]
    }
   },
   "n4": {
+   "type": "this:AccessibleCheckBox",
+   "typeIndex": null,
+   "class": "AccessibleCheckBox",
+   "props": {}
+  },
+  "n5": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "CheckBoxBase",
+   "props": {}
+  },
+  "n6": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "CheckBoxBase",
+   "props": {
+    "Name": "Background",
+    "Margins": "?static.CheckBoxPadding",
+    "Children": [
+     "n7"
+    ]
+   }
+  },
+  "n7": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
+   "class": "CheckBoxBase",
    "props": {
     "Name": "BackgroundGraphic",
     "MinimumSize": "?get",
     "MaximumSize": "?get",
     "Children": [
-     "n5"
+     "n8"
     ]
    }
   },
-  "n5": {
+  "n8": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
+   "class": "CheckBoxBase",
    "props": {
     "Name": "Checkmark",
     "Alignment": [
@@ -98,29 +145,34 @@
     ]
    }
   },
-  "n6": {
-   "type": "customTwistOutTime",
-   "typeIndex": 9,
-   "props": {}
-  },
-  "n7": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
-   "props": {}
-  },
-  "n8": {
-   "type": "FocusRectCurrentVisibility",
-   "typeIndex": 38,
-   "props": {}
-  },
   "n9": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
+   "class": "AccessibleCheckBoxBase",
    "props": {}
   },
   "n10": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "AccessibleCheckBoxBase",
+   "props": {}
+  },
+  "n11": {
+   "type": "FocusRectCurrentVisibility",
+   "typeIndex": 38,
+   "class": "AccessibleCheckBoxBase",
+   "props": {}
+  },
+  "n12": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "class": "CheckBox",
+   "props": {}
+  },
+  "n13": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "CheckBox",
    "props": {
     "Name": "Root",
     "Alignment": [
@@ -129,13 +181,14 @@
     ],
     "MouseInteractive": true,
     "Children": [
-     "n11"
+     "n14"
     ]
    }
   },
-  "n11": {
+  "n14": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "CheckBox",
    "props": {
     "Name": "Background",
     "Layout": "HorizontalFlow",
@@ -145,27 +198,29 @@
     ],
     "MinimumSize": "?static.CheckBoxMinimumSize",
     "Children": [
-     "n12",
-     "n14"
+     "n15",
+     "n17"
     ]
    }
   },
-  "n12": {
+  "n15": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
+   "class": "CheckBox",
    "props": {
     "Name": "BackgroundGraphic",
     "Margins": "?static.CheckBoxPadding",
     "MinimumSize": "?prop#117",
     "MaximumSize": "?prop#117",
     "Children": [
-     "n13"
+     "n16"
     ]
    }
   },
-  "n13": {
+  "n16": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
+   "class": "CheckBox",
    "props": {
     "Name": "Checkmark",
     "Alignment": [
@@ -174,9 +229,10 @@
     ]
    }
   },
-  "n14": {
+  "n17": {
    "type": "staggerIndex",
    "typeIndex": 545,
+   "class": "CheckBox",
    "props": {
     "Name": "Text",
     "WordWrap": true,
@@ -196,12 +252,76 @@
   "CheckBox",
   "AccessibleCheckBox"
  ],
+ "classGroups": {
+  "CheckBoxBase": {
+   "nodes": [
+    "n1",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ],
+   "roots": [
+    "n1",
+    "n5"
+   ],
+   "this": "n1",
+   "content": [
+    "n6"
+   ]
+  },
+  "AccessibleCheckBoxBase": {
+   "nodes": [
+    "n2",
+    "n9",
+    "n10",
+    "n11"
+   ],
+   "roots": [
+    "n2",
+    "n9",
+    "n10",
+    "n11"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "CheckBox": {
+   "nodes": [
+    "n3",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17"
+   ],
+   "roots": [
+    "n3",
+    "n12"
+   ],
+   "this": "n3",
+   "content": [
+    "n13"
+   ]
+  },
+  "AccessibleCheckBox": {
+   "nodes": [
+    "n4"
+   ],
+   "roots": [
+    "n4"
+   ],
+   "this": "n4",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 361,
   "steps": 261,
-  "nodes": 14,
-  "roots": 6,
+  "nodes": 17,
+  "roots": 9,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

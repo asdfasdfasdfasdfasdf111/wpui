@@ -19,53 +19,56 @@
   "n14",
   "n15",
   "n16",
-  "n43",
-  "n44",
-  "n45",
-  "n52",
-  "n53",
-  "n54"
+  "n17",
+  "n18",
+  "n19",
+  "n46",
+  "n47",
+  "n48",
+  "n55",
+  "n56",
+  "n57"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:SLIDER",
    "name": null,
-   "subtree": 33
+   "subtree": 1
   },
   {
    "id": "n2",
-   "type": "AppToAppBackwardOutInverseAlpha",
+   "type": "this:Slider",
    "name": null,
-   "subtree": 1
+   "subtree": 27
   },
   {
    "id": "n3",
-   "type": "TwistInTimeSingleSlice",
+   "type": "this:SliderTick",
    "name": null,
-   "subtree": 1
+   "subtree": 7
   },
   {
    "id": "n4",
-   "type": "StaggerDelayTotal",
+   "type": "this:AccessibleSlider",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n5",
-   "type": "TwistInTimeSingleSlice",
+   "type": "AppToAppBackwardOutInverseAlpha",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n6",
-   "type": "SearchBarContext",
+   "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n7",
-   "type": "TwistInTimeSingleSlice",
+   "type": "StaggerDelayTotal",
    "name": null,
    "subtree": 1
   },
@@ -77,7 +80,7 @@
   },
   {
    "id": "n9",
-   "type": "AppToAppBackwardOutInverseAlpha",
+   "type": "SearchBarContext",
    "name": null,
    "subtree": 1
   },
@@ -89,72 +92,90 @@
   },
   {
    "id": "n11",
-   "type": "AppToAppBackwardOutInverseAlpha",
+   "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n12",
-   "type": "PageAnimationBuilder",
+   "type": "AppToAppBackwardOutInverseAlpha",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n13",
-   "type": "PageAnimationBuilder",
+   "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n14",
-   "type": "PageAnimationBuilder",
+   "type": "AppToAppBackwardOutInverseAlpha",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n15",
-   "type": "TwistInTimeSingleSlice",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n16",
-   "type": "TwistInTimeSingleSlice",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n43",
-   "type": "SliderTick",
-   "name": "Content",
-   "subtree": 1
-  },
-  {
-   "id": "n44",
-   "type": "StaggerDelayTotal",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n45",
-   "type": "SliderStyle",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n52",
    "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n53",
+   "id": "n16",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "TwistInTimeSingleSlice",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "TwistInTimeSingleSlice",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n46",
+   "type": "SliderTick",
+   "name": "Content",
+   "subtree": 1
+  },
+  {
+   "id": "n47",
+   "type": "StaggerDelayTotal",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n48",
+   "type": "SliderStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n55",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n56",
    "type": "SlideRightFadeOut",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n54",
+   "id": "n57",
    "type": "SlideRightFadeOut",
    "name": null,
    "subtree": 1
@@ -164,103 +185,141 @@
   "n1": {
    "type": "this:SLIDER",
    "typeIndex": null,
+   "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:Slider",
+   "typeIndex": null,
+   "class": "Slider",
    "props": {
     "Content": [
-     "n17",
-     "n46"
+     "n20"
     ],
     "Input": [
-     "n33",
-     "n34",
-     "n35",
      "n36",
      "n37",
      "n38",
      "n39",
      "n40",
      "n41",
-     "n42"
+     "n42",
+     "n43",
+     "n44",
+     "n45"
     ]
    }
   },
-  "n2": {
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "typeIndex": 13,
-   "props": {}
-  },
   "n3": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "props": {}
+   "type": "this:SliderTick",
+   "typeIndex": null,
+   "class": "SliderTick",
+   "props": {
+    "Content": [
+     "n49"
+    ]
+   }
   },
   "n4": {
-   "type": "StaggerDelayTotal",
-   "typeIndex": 15,
+   "type": "this:AccessibleSlider",
+   "typeIndex": null,
+   "class": "AccessibleSlider",
    "props": {}
   },
   "n5": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "class": "Slider",
    "props": {}
   },
   "n6": {
-   "type": "SearchBarContext",
-   "typeIndex": 43,
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Slider",
    "props": {}
   },
   "n7": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
+   "type": "StaggerDelayTotal",
+   "typeIndex": 15,
+   "class": "Slider",
    "props": {}
   },
   "n8": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
+   "class": "Slider",
    "props": {}
   },
   "n9": {
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "typeIndex": 13,
+   "type": "SearchBarContext",
+   "typeIndex": 43,
+   "class": "Slider",
    "props": {}
   },
   "n10": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
+   "class": "Slider",
    "props": {}
   },
   "n11": {
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "typeIndex": 13,
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Slider",
    "props": {}
   },
   "n12": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "class": "Slider",
    "props": {}
   },
   "n13": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Slider",
    "props": {}
   },
   "n14": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "class": "Slider",
    "props": {}
   },
   "n15": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "Slider",
    "props": {}
   },
   "n16": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "Slider",
    "props": {}
   },
   "n17": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "Slider",
+   "props": {}
+  },
+  "n18": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Slider",
+   "props": {}
+  },
+  "n19": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Slider",
+   "props": {}
+  },
+  "n20": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "Slider",
    "props": {
     "Name": "Background",
     "Layout": "VerticalFlow",
@@ -270,14 +329,15 @@
     "MinimumSize": "?static.SliderControlSize",
     "MaximumSize": "?static.SliderControlSize",
     "Children": [
-     "n18",
-     "n30"
+     "n21",
+     "n33"
     ]
    }
   },
-  "n18": {
+  "n21": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "Slider",
    "props": {
     "Name": "Container",
     "ChildAlignment": [
@@ -285,16 +345,17 @@
      2
     ],
     "Children": [
-     "n19",
-     "n20",
-     "n25",
-     "n28"
+     "n22",
+     "n23",
+     "n28",
+     "n31"
     ]
    }
   },
-  "n19": {
+  "n22": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
+   "class": "Slider",
    "props": {
     "Name": "Thumb",
     "StretchingPolicy": 0,
@@ -302,32 +363,35 @@
     "VerticalAlignment": 1
    }
   },
-  "n20": {
+  "n23": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "Slider",
    "props": {
     "Name": "Ticks",
     "LayoutInput": "Top",
     "Children": [
-     "n21"
-    ]
-   }
-  },
-  "n21": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
-   "props": {
-    "Layout": "Dock",
-    "Children": [
-     "n22",
-     "n23",
      "n24"
     ]
    }
   },
-  "n22": {
+  "n24": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "Slider",
+   "props": {
+    "Layout": "Dock",
+    "Children": [
+     "n25",
+     "n26",
+     "n27"
+    ]
+   }
+  },
+  "n25": {
    "type": "SliderTick",
    "typeIndex": 706,
+   "class": "Slider",
    "props": {
     "Name": "FirstTick",
     "LayoutInput": "Left",
@@ -335,9 +399,10 @@
     "Style": "?static.SliderNormalStyle"
    }
   },
-  "n23": {
+  "n26": {
    "type": "CheckBoxSlideOut",
    "typeIndex": 555,
+   "class": "Slider",
    "props": {
     "Name": "Repeater",
     "Layout": "HorizontalFlow",
@@ -345,9 +410,10 @@
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n24": {
+  "n27": {
    "type": "SliderTick",
    "typeIndex": 706,
+   "class": "Slider",
    "props": {
     "Name": "LastTick",
     "LayoutInput": "Right",
@@ -355,64 +421,71 @@
     "Style": "?static.SliderNormalStyle"
    }
   },
-  "n25": {
+  "n28": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
+   "class": "Slider",
    "props": {
     "Name": "Track",
     "Children": [
-     "n26",
-     "n27"
-    ]
-   }
-  },
-  "n26": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
-   "props": {
-    "Name": "TrackFill"
-   }
-  },
-  "n27": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
-   "props": {
-    "Name": "TrackBuffer"
-   }
-  },
-  "n28": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
-   "props": {
-    "Name": "RelativeTargetContainer",
-    "Children": [
-     "n29"
+     "n29",
+     "n30"
     ]
    }
   },
   "n29": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "Slider",
    "props": {
-    "Name": "RelativeTarget"
+    "Name": "TrackFill"
    }
   },
   "n30": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "Slider",
+   "props": {
+    "Name": "TrackBuffer"
+   }
+  },
+  "n31": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "Slider",
+   "props": {
+    "Name": "RelativeTargetContainer",
+    "Children": [
+     "n32"
+    ]
+   }
+  },
+  "n32": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "Slider",
+   "props": {
+    "Name": "RelativeTarget"
+   }
+  },
+  "n33": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "Slider",
    "props": {
     "Name": "Icons",
     "Padding": "?static.SliderIconsPadding",
     "Layout": "Dock",
     "Children": [
-     "n31",
-     "n32"
+     "n34",
+     "n35"
     ]
    }
   },
-  "n31": {
+  "n34": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
+   "class": "Slider",
    "props": {
     "Name": "MinimumGraphic",
     "LayoutInput": "Left",
@@ -420,9 +493,10 @@
     "MaximumSize": "?static.SliderIconSize"
    }
   },
-  "n32": {
+  "n35": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
+   "class": "Slider",
    "props": {
     "Name": "MaximumGraphic",
     "LayoutInput": "Right",
@@ -430,164 +504,186 @@
     "MaximumSize": "?static.SliderIconSize"
    }
   },
-  "n33": {
+  "n36": {
    "type": "SearchBarVisible",
    "typeIndex": 587,
+   "class": "Slider",
    "props": {
     "Name": "MouseWheelHandler",
     "Handle": true
    }
   },
-  "n34": {
+  "n37": {
    "type": "isLandscape",
    "typeIndex": 585,
+   "class": "Slider",
    "props": {
     "Name": "EndKeyHandler",
     "Key": 35
    }
   },
-  "n35": {
+  "n38": {
    "type": "isLandscape",
    "typeIndex": 585,
+   "class": "Slider",
    "props": {
     "Name": "HomeKeyHandler",
     "Key": 36
    }
   },
-  "n36": {
+  "n39": {
    "type": "isLandscape",
    "typeIndex": 585,
+   "class": "Slider",
    "props": {
     "Name": "PageUpKeyHandler",
     "Key": 33
    }
   },
-  "n37": {
+  "n40": {
    "type": "isLandscape",
    "typeIndex": 585,
+   "class": "Slider",
    "props": {
     "Name": "PageDownKeyHandler",
     "Key": 34
    }
   },
-  "n38": {
+  "n41": {
    "type": "isLandscape",
    "typeIndex": 585,
+   "class": "Slider",
    "props": {
     "Name": "UpKeyHandler",
     "Key": 38
    }
   },
-  "n39": {
+  "n42": {
    "type": "isLandscape",
    "typeIndex": 585,
+   "class": "Slider",
    "props": {
     "Name": "DownKeyHandler",
     "Key": 40
    }
   },
-  "n40": {
+  "n43": {
    "type": "isLandscape",
    "typeIndex": 585,
+   "class": "Slider",
    "props": {
     "Name": "RightKeyHandler",
     "Key": 39
    }
   },
-  "n41": {
+  "n44": {
    "type": "isLandscape",
    "typeIndex": 585,
+   "class": "Slider",
    "props": {
     "Name": "LeftKeyHandler",
     "Key": 37
    }
   },
-  "n42": {
+  "n45": {
    "type": "SlideFullLeftFadeIn",
    "typeIndex": 575,
+   "class": "Slider",
    "props": {
     "Name": "Dragger",
     "BeginDragPolicy": 0,
     "Orientation": 1
    }
   },
-  "n43": {
+  "n46": {
    "type": "SliderTick",
    "typeIndex": 706,
+   "class": "Slider",
    "props": {
     "Name": "Content",
     "Width": "?sym#61",
     "Style": "?static.SliderNormalStyle"
    }
   },
-  "n44": {
+  "n47": {
    "type": "StaggerDelayTotal",
    "typeIndex": 15,
-   "props": {}
-  },
-  "n45": {
-   "type": "SliderStyle",
-   "typeIndex": 258,
-   "props": {}
-  },
-  "n46": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
-   "props": {
-    "Name": "Background",
-    "MinimumSize": "n47",
-    "MaximumSize": "n48",
-    "Children": [
-     "n49"
-    ]
-   }
-  },
-  "n47": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
+   "class": "SliderTick",
    "props": {}
   },
   "n48": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
+   "type": "SliderStyle",
+   "typeIndex": 258,
+   "class": "SliderTick",
    "props": {}
   },
   "n49": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "SliderTick",
+   "props": {
+    "Name": "Background",
+    "MinimumSize": "n50",
+    "MaximumSize": "n51",
+    "Children": [
+     "n52"
+    ]
+   }
+  },
+  "n50": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "SliderTick",
+   "props": {}
+  },
+  "n51": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "SliderTick",
+   "props": {}
+  },
+  "n52": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "SliderTick",
    "props": {
     "Name": "Tick",
     "Alignment": [
      3,
      4
     ],
-    "MinimumSize": "n50",
-    "MaximumSize": "n51"
+    "MinimumSize": "n53",
+    "MaximumSize": "n54"
    }
   },
-  "n50": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "props": {}
-  },
-  "n51": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "props": {}
-  },
-  "n52": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
-   "props": {}
-  },
   "n53": {
-   "type": "SlideRightFadeOut",
-   "typeIndex": 103,
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "SliderTick",
    "props": {}
   },
   "n54": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "SliderTick",
+   "props": {}
+  },
+  "n55": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "AccessibleSlider",
+   "props": {}
+  },
+  "n56": {
    "type": "SlideRightFadeOut",
    "typeIndex": 103,
+   "class": "AccessibleSlider",
+   "props": {}
+  },
+  "n57": {
+   "type": "SlideRightFadeOut",
+   "typeIndex": 103,
+   "class": "AccessibleSlider",
    "props": {}
   }
  },
@@ -596,12 +692,132 @@
   "SliderTick",
   "AccessibleSlider"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "Slider": {
+   "nodes": [
+    "n2",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n44",
+    "n45",
+    "n46"
+   ],
+   "roots": [
+    "n2",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n46"
+   ],
+   "this": "n2",
+   "content": [
+    "n20"
+   ]
+  },
+  "SliderTick": {
+   "nodes": [
+    "n3",
+    "n47",
+    "n48",
+    "n49",
+    "n50",
+    "n51",
+    "n52",
+    "n53",
+    "n54"
+   ],
+   "roots": [
+    "n3",
+    "n47",
+    "n48"
+   ],
+   "this": "n3",
+   "content": [
+    "n49"
+   ]
+  },
+  "AccessibleSlider": {
+   "nodes": [
+    "n4",
+    "n55",
+    "n56",
+    "n57"
+   ],
+   "roots": [
+    "n4",
+    "n55",
+    "n56",
+    "n57"
+   ],
+   "this": "n4",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 1015,
   "steps": 933,
-  "nodes": 54,
-  "roots": 22,
+  "nodes": 57,
+  "roots": 25,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

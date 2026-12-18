@@ -4,115 +4,122 @@
  "source": "sysui/blobs/ShellChrome/uib_24.bin",
  "roots": [
   "n1",
-  "n3",
+  "n2",
   "n4",
   "n5",
   "n6",
-  "n8",
+  "n7",
   "n9",
   "n10",
   "n11",
   "n12",
   "n13",
-  "n16",
-  "n20",
-  "n23",
+  "n14",
+  "n17",
+  "n21",
   "n24",
-  "n25"
+  "n25",
+  "n26"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:DEVICELOCKWALLPAPER",
    "name": null,
-   "subtree": 2
-  },
-  {
-   "id": "n3",
-   "type": "NocenterPanel",
-   "name": null,
    "subtree": 1
   },
   {
+   "id": "n2",
+   "type": "this:StaticResources",
+   "name": null,
+   "subtree": 2
+  },
+  {
    "id": "n4",
-   "type": "ApplicationBarSmallLabelStyle",
+   "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n5",
-   "type": "RawMoveAnimation",
+   "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n6",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
    "type": "ColorEffect",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n8",
+   "id": "n9",
    "type": "InMiniMode",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n9",
+   "id": "n10",
    "type": "LockAppWallpaperModel",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n10",
+   "id": "n11",
    "type": "NowPlayingWallpaperModel",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n11",
+   "id": "n12",
    "type": "SingleImageWallpaperModel",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n12",
+   "id": "n13",
    "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n13",
+   "id": "n14",
    "type": "AnimDuration",
    "name": "DeviceLockNowPlayingContentChangeShow",
    "subtree": 3
   },
   {
-   "id": "n16",
+   "id": "n17",
    "type": "AnimDuration",
    "name": "DeviceLockNowPlayingContentChangeHide",
    "subtree": 4
   },
   {
-   "id": "n20",
+   "id": "n21",
    "type": "AnimDuration",
    "name": "DeviceLockNowPlayingContentChangeHideShort",
    "subtree": 3
   },
   {
-   "id": "n23",
+   "id": "n24",
    "type": "ThemeStyles",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n24",
+   "id": "n25",
    "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n25",
+   "id": "n26",
    "type": "totalSystemTrayHeight",
    "name": null,
    "subtree": 1
@@ -122,45 +129,58 @@
   "n1": {
    "type": "this:DEVICELOCKWALLPAPER",
    "typeIndex": null,
-   "props": {
-    "Content": [
-     "n7"
-    ]
-   }
+   "class": null,
+   "props": {}
   },
   "n2": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
-   "props": {}
+   "type": "this:StaticResources",
+   "typeIndex": null,
+   "class": "StaticResources",
+   "props": {
+    "Content": [
+     "n8"
+    ]
+   }
   },
   "n3": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": null,
    "props": {}
   },
   "n4": {
-   "type": "ApplicationBarSmallLabelStyle",
-   "typeIndex": 29,
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": null,
    "props": {}
   },
   "n5": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "class": null,
+   "props": {}
+  },
+  "n6": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
+   "class": null,
    "props": {
     "Source": "?prop#1632",
     "BackgroundColor": "?get"
    }
   },
-  "n6": {
+  "n7": {
    "type": "ColorEffect",
    "typeIndex": 248,
+   "class": "StaticResources",
    "props": {
     "Color": "?static.CredentialsRequiredDimming"
    }
   },
-  "n7": {
+  "n8": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "StaticResources",
    "props": {
     "Name": "ThemeStyles",
     "SizingPolicy": 3,
@@ -172,146 +192,164 @@
     ]
    }
   },
-  "n8": {
+  "n9": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "StaticResources",
    "props": {
     "AutoRepeat": false
    }
   },
-  "n9": {
+  "n10": {
    "type": "LockAppWallpaperModel",
    "typeIndex": 609,
+   "class": "StaticResources",
    "props": {
-    "DeviceLockWallpaper": "n2"
-   }
-  },
-  "n10": {
-   "type": "NowPlayingWallpaperModel",
-   "typeIndex": 610,
-   "props": {
-    "DeviceLockWallpaper": "n2"
+    "DeviceLockWallpaper": "n3"
    }
   },
   "n11": {
-   "type": "SingleImageWallpaperModel",
-   "typeIndex": 611,
+   "type": "NowPlayingWallpaperModel",
+   "typeIndex": 610,
+   "class": "StaticResources",
    "props": {
-    "DeviceLockWallpaper": "n2"
+    "DeviceLockWallpaper": "n3"
    }
   },
   "n12": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
-   "props": {}
+   "type": "SingleImageWallpaperModel",
+   "typeIndex": 611,
+   "class": "StaticResources",
+   "props": {
+    "DeviceLockWallpaper": "n3"
+   }
   },
   "n13": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n14": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "StaticResources",
    "props": {
     "Name": "DeviceLockNowPlayingContentChangeShow",
     "Type": 11,
     "Keyframes": [
-     "n14",
-     "n15"
+     "n15",
+     "n16"
     ]
-   }
-  },
-  "n14": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "props": {
-    "Time": 0.0
    }
   },
   "n15": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
+   "props": {
+    "Time": 0.0
+   }
+  },
+  "n16": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20000000298023224,
     "Value": 1.0,
     "RelativeTo": 3
    }
   },
-  "n16": {
+  "n17": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "StaticResources",
    "props": {
     "Name": "DeviceLockNowPlayingContentChangeHide",
     "Type": 12,
     "Keyframes": [
-     "n17",
      "n18",
-     "n19"
+     "n19",
+     "n20"
     ]
-   }
-  },
-  "n17": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "props": {
-    "Time": 0.0,
-    "RelativeTo": 1
    }
   },
   "n18": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
-    "Time": 1.0,
+    "Time": 0.0,
     "RelativeTo": 1
    }
   },
   "n19": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
+   "props": {
+    "Time": 1.0,
+    "RelativeTo": 1
+   }
+  },
+  "n20": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 2.5,
     "Value": 0.0,
     "RelativeTo": 0
    }
   },
-  "n20": {
+  "n21": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "StaticResources",
    "props": {
     "Name": "DeviceLockNowPlayingContentChangeHideShort",
     "Type": 12,
     "Keyframes": [
-     "n21",
-     "n22"
+     "n22",
+     "n23"
     ]
-   }
-  },
-  "n21": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "props": {
-    "Time": 0.0,
-    "Value": 1.0
    }
   },
   "n22": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
+   "props": {
+    "Time": 0.0,
+    "Value": 1.0
+   }
+  },
+  "n23": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20000000298023224,
     "Value": 0.5
    }
   },
-  "n23": {
+  "n24": {
    "type": "ThemeStyles",
    "typeIndex": 612,
-   "props": {}
-  },
-  "n24": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
+   "class": "StaticResources",
    "props": {}
   },
   "n25": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n26": {
    "type": "totalSystemTrayHeight",
    "typeIndex": 21,
+   "class": "StaticResources",
    "props": {}
   }
  },
@@ -325,12 +363,75 @@
   "StaticResources",
   "ThemeStyles"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "roots": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "this": null,
+   "content": null
+  },
+  "StaticResources": {
+   "nodes": [
+    "n2",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26"
+   ],
+   "roots": [
+    "n2",
+    "n7",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n17",
+    "n21",
+    "n24",
+    "n25",
+    "n26"
+   ],
+   "this": "n2",
+   "content": [
+    "n8"
+   ]
+  }
+ },
  "meta": {
   "insns": 623,
   "steps": 567,
-  "nodes": 25,
-  "roots": 16,
+  "nodes": 26,
+  "roots": 17,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

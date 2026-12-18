@@ -9,47 +9,54 @@
   "n4",
   "n5",
   "n6",
-  "n7"
+  "n7",
+  "n8"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:TILETEMPLATEAGILESTORE",
    "name": null,
-   "subtree": 5
-  },
-  {
-   "id": "n2",
-   "type": "moving",
-   "name": null,
    "subtree": 1
   },
   {
+   "id": "n2",
+   "type": "this:AgileStoreMetroIconCountModel",
+   "name": null,
+   "subtree": 5
+  },
+  {
    "id": "n3",
-   "type": "AgileStoreMetroIconCountModel",
+   "type": "moving",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n4",
-   "type": "GetIndexForEntryPoint",
+   "type": "AgileStoreMetroIconCountModel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n5",
-   "type": "List",
+   "type": "GetIndexForEntryPoint",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n6",
-   "type": "moving",
+   "type": "List",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n7",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
    "type": "ClearButton",
    "name": null,
    "subtree": 1
@@ -59,20 +66,29 @@
   "n1": {
    "type": "this:TILETEMPLATEAGILESTORE",
    "typeIndex": null,
+   "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:AgileStoreMetroIconCountModel",
+   "typeIndex": null,
+   "class": "AgileStoreMetroIconCountModel",
    "props": {
     "Content": [
-     "n8"
+     "n9"
     ]
    }
   },
-  "n2": {
+  "n3": {
    "type": "moving",
    "typeIndex": 54,
+   "class": null,
    "props": {}
   },
-  "n3": {
+  "n4": {
    "type": "AgileStoreMetroIconCountModel",
    "typeIndex": 110,
+   "class": null,
    "props": {
     "TokenModel": "?sym#0",
     "Context": "?sym#1",
@@ -81,9 +97,10 @@
     "TileSize": "?sym#3"
    }
   },
-  "n4": {
+  "n5": {
    "type": "GetIndexForEntryPoint",
    "typeIndex": 46,
+   "class": null,
    "props": {
     "Source": {
      "Expanded": 131076,
@@ -94,37 +111,30 @@
     }
    }
   },
-  "n5": {
+  "n6": {
    "type": "List",
    "typeIndex": 64,
-   "props": {}
-  },
-  "n6": {
-   "type": "moving",
-   "typeIndex": 54,
+   "class": null,
    "props": {}
   },
   "n7": {
-   "type": "ClearButton",
-   "typeIndex": 4,
+   "type": "moving",
+   "typeIndex": 54,
+   "class": null,
    "props": {}
   },
   "n8": {
-   "type": "GroupHeader",
-   "typeIndex": 51,
-   "props": {
-    "Name": "PropertiesChanged",
-    "Children": [
-     "n9"
-    ]
-   }
+   "type": "ClearButton",
+   "typeIndex": 4,
+   "class": "AgileStoreMetroIconCountModel",
+   "props": {}
   },
   "n9": {
-   "type": "ApplicationOrderRefreshPending",
-   "typeIndex": 225,
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "class": "AgileStoreMetroIconCountModel",
    "props": {
-    "Orientation": 0,
-    "FadeSize": 0.0,
+    "Name": "PropertiesChanged",
     "Children": [
      "n10"
     ]
@@ -133,8 +143,9 @@
   "n10": {
    "type": "ApplicationOrderRefreshPending",
    "typeIndex": 225,
+   "class": "AgileStoreMetroIconCountModel",
    "props": {
-    "Orientation": 1,
+    "Orientation": 0,
     "FadeSize": 0.0,
     "Children": [
      "n11"
@@ -142,8 +153,21 @@
    }
   },
   "n11": {
+   "type": "ApplicationOrderRefreshPending",
+   "typeIndex": 225,
+   "class": "AgileStoreMetroIconCountModel",
+   "props": {
+    "Orientation": 1,
+    "FadeSize": 0.0,
+    "Children": [
+     "n12"
+    ]
+   }
+  },
+  "n12": {
    "type": "MetroIconCountIndicator",
    "typeIndex": 96,
+   "class": "AgileStoreMetroIconCountModel",
    "props": {
     "Name": "Context",
     "AutomationId": "IconCountIndicator",
@@ -171,12 +195,52 @@
   "AgileStoreMetroIconCount",
   "Constants"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ],
+   "roots": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ],
+   "this": null,
+   "content": null
+  },
+  "AgileStoreMetroIconCountModel": {
+   "nodes": [
+    "n2",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12"
+   ],
+   "roots": [
+    "n2",
+    "n8"
+   ],
+   "this": "n2",
+   "content": [
+    "n9"
+   ]
+  }
+ },
  "meta": {
   "insns": 582,
   "steps": 543,
-  "nodes": 11,
-  "roots": 7,
+  "nodes": 12,
+  "roots": 8,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

@@ -8,76 +8,118 @@
   "n3",
   "n4",
   "n5",
+  "n6",
+  "n7",
+  "n8",
+  "n9",
+  "n10",
   "n11",
-  "n13",
-  "n14",
-  "n15",
+  "n17",
+  "n19",
   "n20",
-  "n23"
+  "n21",
+  "n26",
+  "n29"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:LINK",
-   "name": null,
-   "subtree": 11
-  },
-  {
-   "id": "n2",
-   "type": "RotateShow",
+   "type": "this:LinkCommand",
    "name": null,
    "subtree": 1
   },
   {
+   "id": "n2",
+   "type": "this:LinkedText",
+   "name": null,
+   "subtree": 4
+  },
+  {
    "id": "n3",
-   "type": "PageAnimationBuilder",
+   "type": "this:FragmentStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n4",
-   "type": "RotateShow",
+   "type": "this:FragmentColor",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n5",
-   "type": "SlideDownFadeOut",
+   "type": "this:LinkFragment",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n6",
+   "type": "this:AccessibleLinkFragment",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "this:TextRun",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n8",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "RotateShow",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n11",
+   "type": "SlideDownFadeOut",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
    "type": "LinkFragment",
    "name": null,
    "subtree": 4
   },
   {
-   "id": "n13",
+   "id": "n19",
    "type": "LinkedTextStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n14",
+   "id": "n20",
    "type": "TitleHideAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n15",
+   "id": "n21",
    "type": "FragmentStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n20",
+   "id": "n26",
    "type": "AppToAppBackwardInInverseAlpha",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n23",
+   "id": "n29",
    "type": "TextRun",
    "name": null,
    "subtree": 4
@@ -85,52 +127,101 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:LINK",
+   "type": "this:LinkCommand",
    "typeIndex": null,
+   "class": "LinkCommand",
+   "props": {}
+  },
+  "n2": {
+   "type": "this:LinkedText",
+   "typeIndex": null,
+   "class": "LinkedText",
    "props": {
     "Content": [
-     "n6",
-     "n16",
-     "n27"
-    ],
-    "Input": [
-     "n22"
+     "n12"
     ]
    }
   },
-  "n2": {
-   "type": "RotateShow",
-   "typeIndex": 5,
-   "props": {}
-  },
   "n3": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
+   "type": "this:FragmentStyle",
+   "typeIndex": null,
+   "class": "FragmentStyle",
    "props": {}
   },
   "n4": {
-   "type": "RotateShow",
-   "typeIndex": 5,
+   "type": "this:FragmentColor",
+   "typeIndex": null,
+   "class": "FragmentColor",
    "props": {}
   },
   "n5": {
-   "type": "SlideDownFadeOut",
-   "typeIndex": 160,
-   "props": {}
-  },
-  "n6": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
+   "type": "this:LinkFragment",
+   "typeIndex": null,
+   "class": "LinkFragment",
    "props": {
-    "Children": [
-     "n7",
-     "n8"
+    "Content": [
+     "n22"
+    ],
+    "Input": [
+     "n28"
     ]
    }
   },
+  "n6": {
+   "type": "this:AccessibleLinkFragment",
+   "typeIndex": null,
+   "class": "AccessibleLinkFragment",
+   "props": {}
+  },
   "n7": {
+   "type": "this:TextRun",
+   "typeIndex": null,
+   "class": "TextRun",
+   "props": {
+    "Content": [
+     "n33"
+    ]
+   }
+  },
+  "n8": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "LinkCommand",
+   "props": {}
+  },
+  "n9": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "LinkedText",
+   "props": {}
+  },
+  "n10": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "LinkedText",
+   "props": {}
+  },
+  "n11": {
+   "type": "SlideDownFadeOut",
+   "typeIndex": 160,
+   "class": "LinkedText",
+   "props": {}
+  },
+  "n12": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "LinkedText",
+   "props": {
+    "Children": [
+     "n13",
+     "n14"
+    ]
+   }
+  },
+  "n13": {
    "type": "CheckBoxSlideOut",
    "typeIndex": 555,
+   "class": "LinkedText",
    "props": {
     "Name": "LinkRepeater",
     "AutomationId": "LinkRepeater",
@@ -141,70 +232,80 @@
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n8": {
+  "n14": {
    "type": "staggerIndex",
    "typeIndex": 545,
+   "class": "LinkedText",
    "props": {
     "Name": "Text"
    }
   },
-  "n9": {
+  "n15": {
    "type": "FragmentStyle",
    "typeIndex": 176,
+   "class": "LinkedText",
    "props": {
     "LinkedTextStyle": "?static.LinkedTextNormalStyle",
     "Enabled": "?prop#1057"
    }
   },
-  "n10": {
+  "n16": {
    "type": "LinkCommand",
    "typeIndex": 175,
+   "class": "LinkedText",
    "props": {}
   },
-  "n11": {
+  "n17": {
    "type": "LinkFragment",
    "typeIndex": 178,
+   "class": "LinkedText",
    "props": {
     "TextFragment": "?sym#12",
-    "Clicked": "n10",
+    "Clicked": "n16",
     "TopOffset": "?cast#10",
-    "Margins": "n12",
-    "FragmentStyle": "n9"
+    "Margins": "n18",
+    "FragmentStyle": "n15"
    }
   },
-  "n12": {
+  "n18": {
    "type": "AppToAppBackwardOutInverseAlpha",
    "typeIndex": 13,
+   "class": "LinkedText",
    "props": {}
   },
-  "n13": {
+  "n19": {
    "type": "LinkedTextStyle",
    "typeIndex": 173,
+   "class": "FragmentStyle",
    "props": {}
   },
-  "n14": {
+  "n20": {
    "type": "TitleHideAnimation",
    "typeIndex": 6,
+   "class": "FragmentColor",
    "props": {}
   },
-  "n15": {
+  "n21": {
    "type": "FragmentStyle",
    "typeIndex": 176,
+   "class": "LinkFragment",
    "props": {}
   },
-  "n16": {
+  "n22": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "LinkFragment",
    "props": {
     "Children": [
-     "n17",
-     "n18"
+     "n23",
+     "n24"
     ]
    }
   },
-  "n17": {
+  "n23": {
    "type": "CheckBoxSlideOut",
    "typeIndex": 555,
+   "class": "LinkFragment",
    "props": {
     "Name": "RunRepeater",
     "Source": "?prop#1061",
@@ -216,69 +317,79 @@
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n18": {
+  "n24": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
+   "class": "LinkFragment",
    "props": {
     "MouseInteractive": true,
     "Visible": false
    }
   },
-  "n19": {
+  "n25": {
    "type": "RotateShow",
    "typeIndex": 5,
-   "props": {}
-  },
-  "n20": {
-   "type": "AppToAppBackwardInInverseAlpha",
-   "typeIndex": 10,
-   "props": {}
-  },
-  "n21": {
-   "type": "FragmentColor",
-   "typeIndex": 180,
-   "props": {}
-  },
-  "n22": {
-   "type": "PageAnimationContext",
-   "typeIndex": 532,
-   "props": {
-    "Name": "Clicker",
-    "Command": "n19"
-   }
-  },
-  "n23": {
-   "type": "TextRun",
-   "typeIndex": 653,
-   "props": {
-    "Data": "?sym#15",
-    "Color": "n21",
-    "MouseInteractive": true,
-    "Padding": "n24",
-    "Margins": "n25"
-   }
-  },
-  "n24": {
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "typeIndex": 13,
-   "props": {}
-  },
-  "n25": {
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "typeIndex": 13,
+   "class": "LinkFragment",
    "props": {}
   },
   "n26": {
-   "type": "customTwistOutTime",
-   "typeIndex": 9,
+   "type": "AppToAppBackwardInInverseAlpha",
+   "typeIndex": 10,
+   "class": "LinkFragment",
    "props": {}
   },
   "n27": {
+   "type": "FragmentColor",
+   "typeIndex": 180,
+   "class": "LinkFragment",
+   "props": {}
+  },
+  "n28": {
+   "type": "PageAnimationContext",
+   "typeIndex": 532,
+   "class": "LinkFragment",
+   "props": {
+    "Name": "Clicker",
+    "Command": "n25"
+   }
+  },
+  "n29": {
+   "type": "TextRun",
+   "typeIndex": 653,
+   "class": "LinkFragment",
+   "props": {
+    "Data": "?sym#15",
+    "Color": "n27",
+    "MouseInteractive": true,
+    "Padding": "n30",
+    "Margins": "n31"
+   }
+  },
+  "n30": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "class": "LinkFragment",
+   "props": {}
+  },
+  "n31": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "class": "LinkFragment",
+   "props": {}
+  },
+  "n32": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "class": "AccessibleLinkFragment",
+   "props": {}
+  },
+  "n33": {
    "type": "angleEnd",
    "typeIndex": 654,
+   "class": "TextRun",
    "props": {
     "Name": "Renderer",
-    "Data": "n26"
+    "Data": "n32"
    }
   }
  },
@@ -291,12 +402,126 @@
   "AccessibleLinkFragment",
   "TextRun"
  ],
+ "classGroups": {
+  "LinkCommand": {
+   "nodes": [
+    "n1",
+    "n8"
+   ],
+   "roots": [
+    "n1",
+    "n8"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "LinkedText": {
+   "nodes": [
+    "n2",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "roots": [
+    "n2",
+    "n9",
+    "n10",
+    "n11",
+    "n17"
+   ],
+   "this": "n2",
+   "content": [
+    "n12"
+   ]
+  },
+  "FragmentStyle": {
+   "nodes": [
+    "n3",
+    "n19"
+   ],
+   "roots": [
+    "n3",
+    "n19"
+   ],
+   "this": "n3",
+   "content": null
+  },
+  "FragmentColor": {
+   "nodes": [
+    "n4",
+    "n20"
+   ],
+   "roots": [
+    "n4",
+    "n20"
+   ],
+   "this": "n4",
+   "content": null
+  },
+  "LinkFragment": {
+   "nodes": [
+    "n5",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31"
+   ],
+   "roots": [
+    "n5",
+    "n21",
+    "n26",
+    "n29"
+   ],
+   "this": "n5",
+   "content": [
+    "n22"
+   ]
+  },
+  "AccessibleLinkFragment": {
+   "nodes": [
+    "n6",
+    "n32"
+   ],
+   "roots": [
+    "n6"
+   ],
+   "this": "n6",
+   "content": null
+  },
+  "TextRun": {
+   "nodes": [
+    "n7",
+    "n33"
+   ],
+   "roots": [
+    "n7"
+   ],
+   "this": "n7",
+   "content": [
+    "n33"
+   ]
+  }
+ },
  "meta": {
   "insns": 554,
   "steps": 518,
-  "nodes": 27,
-  "roots": 11,
+  "nodes": 33,
+  "roots": 17,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

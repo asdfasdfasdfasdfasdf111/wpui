@@ -16,7 +16,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:TILETEMPLATESEARCH",
+   "type": "this:TemplateSearch",
    "name": null,
    "subtree": 1
   },
@@ -71,18 +71,21 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:TILETEMPLATESEARCH",
+   "type": "this:TemplateSearch",
    "typeIndex": null,
+   "class": "TemplateSearch",
    "props": {}
   },
   "n2": {
    "type": "private_ListProperties",
    "typeIndex": 22,
+   "class": "TemplateSearch",
    "props": {}
   },
   "n3": {
    "type": "PersonaHostModel",
    "typeIndex": 108,
+   "class": "TemplateSearch",
    "props": {
     "TileFlipKeyframeCommand": "?sym#21",
     "AnimationQueueEmptyCommand": "?sym#21"
@@ -91,11 +94,13 @@
   "n4": {
    "type": "moving",
    "typeIndex": 54,
+   "class": "TemplateSearch",
    "props": {}
   },
   "n5": {
    "type": "GetIndexForEntryPoint",
    "typeIndex": 46,
+   "class": "TemplateSearch",
    "props": {
     "Source": {
      "Expanded": 3735556,
@@ -119,33 +124,65 @@
   "n6": {
    "type": "private_Click",
    "typeIndex": 45,
+   "class": "TemplateSearch",
    "props": {}
   },
   "n7": {
    "type": "ClearButton",
    "typeIndex": 4,
+   "class": "TemplateSearch",
    "props": {}
   },
   "n8": {
    "type": "StartPageModel",
    "typeIndex": 129,
+   "class": "TemplateSearch",
    "props": {}
   },
   "n9": {
    "type": "List",
    "typeIndex": 64,
+   "class": "TemplateSearch",
    "props": {}
   }
  },
  "classes": [
   "TemplateSearch"
  ],
+ "classGroups": {
+  "TemplateSearch": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "this": "n1",
+   "content": null
+  }
+ },
  "meta": {
   "insns": 521,
   "steps": 502,
   "nodes": 9,
   "roots": 9,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

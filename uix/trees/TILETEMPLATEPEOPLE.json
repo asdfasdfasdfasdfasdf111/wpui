@@ -9,7 +9,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:TILETEMPLATEPEOPLE",
+   "type": "this:TemplatePeople",
    "name": null,
    "subtree": 5
   },
@@ -22,8 +22,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:TILETEMPLATEPEOPLE",
+   "type": "this:TemplatePeople",
    "typeIndex": null,
+   "class": "TemplatePeople",
    "props": {
     "Content": [
      "n2"
@@ -33,6 +34,7 @@
   "n2": {
    "type": "downloadState",
    "typeIndex": 189,
+   "class": "TemplatePeople",
    "props": {
     "Children": [
      "n3",
@@ -43,6 +45,7 @@
   "n3": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplatePeople",
    "props": {
     "Name": "Border",
     "SizingPolicy": 3,
@@ -54,6 +57,7 @@
   "n4": {
    "type": "GroupHeader",
    "typeIndex": 51,
+   "class": "TemplatePeople",
    "props": {
     "Name": "SmallIcon",
     "Content": "res://StartAssets{ScreenResolution}!start.tile.people.small.png"
@@ -62,6 +66,7 @@
   "n5": {
    "type": "GroupHeaderDivider",
    "typeIndex": 205,
+   "class": "TemplatePeople",
    "props": {
     "Name": "PeopleGrid"
    }
@@ -69,6 +74,7 @@
   "n6": {
    "type": "PeopleModel",
    "typeIndex": 309,
+   "class": "TemplatePeople",
    "props": {
     "ContentModel": "?sym#0",
     "LoadImagesSynchronously": "?sym#1"
@@ -78,12 +84,32 @@
  "classes": [
   "TemplatePeople"
  ],
+ "classGroups": {
+  "TemplatePeople": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "roots": [
+    "n1",
+    "n6"
+   ],
+   "this": "n1",
+   "content": [
+    "n2"
+   ]
+  }
+ },
  "meta": {
   "insns": 573,
   "steps": 511,
   "nodes": 6,
   "roots": 2,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }
