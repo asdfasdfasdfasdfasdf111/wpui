@@ -4,66 +4,101 @@
  "source": "sysui/blobs/ShellChrome/uib_85.bin",
  "roots": [
   "n1",
-  "n9",
-  "n10",
-  "n11",
-  "n12",
-  "n13",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
   "n14",
   "n15",
-  "n18"
+  "n16",
+  "n17",
+  "n18",
+  "n19",
+  "n20",
+  "n23"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:WAITCURSOR",
    "name": null,
-   "subtree": 8
+   "subtree": 1
   },
   {
-   "id": "n9",
+   "id": "n2",
+   "type": "this:WaitOverlayInfo",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "this:WaitCursorHost",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n4",
+   "type": "this:WaitCursor",
+   "name": null,
+   "subtree": 7
+  },
+  {
+   "id": "n5",
+   "type": "this:AccessibleWaitCursor",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "this:StaticResources",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
    "type": "Assets",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n10",
+   "id": "n15",
    "type": "DefaultColors",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n11",
+   "id": "n16",
    "type": "ProgressIndicatorStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n12",
+   "id": "n17",
    "type": "SizeAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n13",
+   "id": "n18",
    "type": "CommandScrollQuactionIntoView",
    "name": "Clicker",
    "subtree": 1
   },
   {
-   "id": "n14",
+   "id": "n19",
    "type": "UseThemeColors",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n15",
+   "id": "n20",
    "type": "AnimDuration",
    "name": "WaitCursorShow",
    "subtree": 3
   },
   {
-   "id": "n18",
+   "id": "n23",
    "type": "AnimDuration",
    "name": "WaitCursorHide",
    "subtree": 3
@@ -73,38 +108,75 @@
   "n1": {
    "type": "this:WAITCURSOR",
    "typeIndex": null,
+   "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:WaitOverlayInfo",
+   "typeIndex": null,
+   "class": "WaitOverlayInfo",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:WaitCursorHost",
+   "typeIndex": null,
+   "class": "WaitCursorHost",
    "props": {
     "Content": [
-     "n2",
-     "n3"
+     "n7"
     ]
    }
   },
-  "n2": {
+  "n4": {
+   "type": "this:WaitCursor",
+   "typeIndex": null,
+   "class": "WaitCursor",
+   "props": {
+    "Content": [
+     "n8"
+    ]
+   }
+  },
+  "n5": {
+   "type": "this:AccessibleWaitCursor",
+   "typeIndex": null,
+   "class": "AccessibleWaitCursor",
+   "props": {}
+  },
+  "n6": {
+   "type": "this:StaticResources",
+   "typeIndex": null,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n7": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "WaitCursorHost",
    "props": {
     "Name": "Host",
     "AutomationId": "?get"
    }
   },
-  "n3": {
+  "n8": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "WaitCursor",
    "props": {
     "Name": "Root",
     "Animations": [
      "?static.WaitCursorShow"
     ],
     "Children": [
-     "n4",
-     "n8"
+     "n9",
+     "n13"
     ]
    }
   },
-  "n4": {
+  "n9": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "WaitCursor",
    "props": {
     "Name": "Contents",
     "CenterPointPercent": [
@@ -113,14 +185,15 @@
      0.0
     ],
     "Children": [
-     "n5",
-     "n6"
+     "n10",
+     "n11"
     ]
    }
   },
-  "n5": {
+  "n10": {
    "type": "ProgressBar",
    "typeIndex": 896,
+   "class": "WaitCursor",
    "props": {
     "Name": "ProgressBar",
     "Alignment": [
@@ -132,9 +205,10 @@
     "Style": "?sym#4"
    }
   },
-  "n6": {
+  "n11": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "WaitCursor",
    "props": {
     "Alignment": [
      2,
@@ -144,13 +218,14 @@
     "MaximumSize": "?static.WaitCursor_CursorSize",
     "MinimumSize": "?static.WaitCursor_CursorSize",
     "Children": [
-     "n7"
+     "n12"
     ]
    }
   },
-  "n7": {
+  "n12": {
    "type": "ApplicationBarMediumLabelStylePressed",
    "typeIndex": 251,
+   "class": "WaitCursor",
    "props": {
     "Name": "CursorText",
     "WordWrap": true,
@@ -159,63 +234,72 @@
     "Style": "?static.CursorFont"
    }
   },
-  "n8": {
+  "n13": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "WaitCursor",
    "props": {
     "Name": "RootBackgroundPanel"
    }
   },
-  "n9": {
+  "n14": {
    "type": "Assets",
    "typeIndex": 371,
+   "class": "WaitCursor",
    "props": {}
   },
-  "n10": {
+  "n15": {
    "type": "DefaultColors",
    "typeIndex": 27,
+   "class": "WaitCursor",
    "props": {}
   },
-  "n11": {
+  "n16": {
    "type": "ProgressIndicatorStyle",
    "typeIndex": 894,
+   "class": "WaitCursor",
    "props": {}
   },
-  "n12": {
+  "n17": {
    "type": "SizeAnimation",
    "typeIndex": 96,
+   "class": "WaitCursor",
    "props": {}
   },
-  "n13": {
+  "n18": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
+   "class": "WaitCursor",
    "props": {
     "Name": "Clicker"
    }
   },
-  "n14": {
+  "n19": {
    "type": "UseThemeColors",
    "typeIndex": 22,
+   "class": "StaticResources",
    "props": {
     "FontFace": "?static.FontFaceNormal",
     "FontSize": "?static.LargeSize"
    }
   },
-  "n15": {
+  "n20": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "StaticResources",
    "props": {
     "Name": "WaitCursorShow",
     "Type": 1,
     "Keyframes": [
-     "n16",
-     "n17"
+     "n21",
+     "n22"
     ]
    }
   },
-  "n16": {
+  "n21": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
@@ -226,29 +310,32 @@
     ]
    }
   },
-  "n17": {
+  "n22": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.5,
     "Value": 1.0
    }
   },
-  "n18": {
+  "n23": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "StaticResources",
    "props": {
     "Name": "WaitCursorHide",
     "Type": 2,
     "Keyframes": [
-     "n19",
-     "n20"
+     "n24",
+     "n25"
     ]
    }
   },
-  "n19": {
+  "n24": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "RelativeTo": 1,
@@ -259,9 +346,10 @@
     ]
    }
   },
-  "n20": {
+  "n25": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.5,
     "Value": 0.0
@@ -275,12 +363,106 @@
   "AccessibleWaitCursor",
   "StaticResources"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "WaitOverlayInfo": {
+   "nodes": [
+    "n2"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "WaitCursorHost": {
+   "nodes": [
+    "n3",
+    "n7"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": [
+    "n7"
+   ]
+  },
+  "WaitCursor": {
+   "nodes": [
+    "n4",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "roots": [
+    "n4",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "this": "n4",
+   "content": [
+    "n8"
+   ]
+  },
+  "AccessibleWaitCursor": {
+   "nodes": [
+    "n5"
+   ],
+   "roots": [
+    "n5"
+   ],
+   "this": "n5",
+   "content": null
+  },
+  "StaticResources": {
+   "nodes": [
+    "n6",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25"
+   ],
+   "roots": [
+    "n6",
+    "n19",
+    "n20",
+    "n23"
+   ],
+   "this": "n6",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 355,
   "steps": 325,
-  "nodes": 20,
-  "roots": 9,
+  "nodes": 25,
+  "roots": 14,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

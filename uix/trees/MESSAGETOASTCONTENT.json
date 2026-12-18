@@ -20,7 +20,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:MESSAGETOASTCONTENT",
+   "type": "this:MessageToastContent",
    "name": null,
    "subtree": 10
   },
@@ -99,8 +99,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:MESSAGETOASTCONTENT",
+   "type": "this:MessageToastContent",
    "typeIndex": null,
+   "class": "MessageToastContent",
    "props": {
     "Content": [
      "n8"
@@ -110,36 +111,43 @@
   "n2": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": "MessageToastContent",
    "props": {}
   },
   "n3": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": "MessageToastContent",
    "props": {}
   },
   "n4": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": "MessageToastContent",
    "props": {}
   },
   "n5": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": "MessageToastContent",
    "props": {}
   },
   "n6": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "MessageToastContent",
    "props": {}
   },
   "n7": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "MessageToastContent",
    "props": {}
   },
   "n8": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "MessageToastContent",
    "props": {
     "Name": "Background",
     "Layout": "HorizontalFlow",
@@ -152,6 +160,7 @@
   "n9": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "MessageToastContent",
    "props": {
     "Name": "ImagePanel",
     "Margins": "?static.MessageToast_ImageMargins",
@@ -166,6 +175,7 @@
   "n10": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "MessageToastContent",
    "props": {
     "Name": "HighContrastBorder",
     "SizingPolicy": 3,
@@ -176,6 +186,7 @@
   "n11": {
    "type": "PersonaHost",
    "typeIndex": 831,
+   "class": "MessageToastContent",
    "props": {
     "Name": "PersonaHost",
     "PersonaHostModel": null,
@@ -190,6 +201,7 @@
   "n12": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "MessageToastContent",
    "props": {
     "Name": "LittleImageGraphic",
     "SizingPolicy": 3,
@@ -205,6 +217,7 @@
   "n13": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "MessageToastContent",
    "props": {
     "Name": "BigImageGraphic",
     "SizingPolicy": 3,
@@ -215,6 +228,7 @@
   "n14": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "MessageToastContent",
    "props": {
     "Name": "TextPanel",
     "Children": [
@@ -226,6 +240,7 @@
   "n15": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "MessageToastContent",
    "props": {
     "Name": "TitleText",
     "Style": "?static.ChromeBase",
@@ -236,6 +251,7 @@
   "n16": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "MessageToastContent",
    "props": {
     "Name": "MessageText",
     "Style": "?static.ChromeBodyMid",
@@ -246,16 +262,19 @@
   "n17": {
    "type": "AsyncImage",
    "typeIndex": 511,
+   "class": "MessageToastContent",
    "props": {}
   },
   "n18": {
    "type": "CircleCropEffect",
    "typeIndex": 861,
+   "class": "MessageToastContent",
    "props": {}
   },
   "n19": {
    "type": "HandlebarQuickTopEdge",
    "typeIndex": 362,
+   "class": "MessageToastContent",
    "props": {
     "Orientation": 1
    }
@@ -263,16 +282,19 @@
   "n20": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "MessageToastContent",
    "props": {}
   },
   "n21": {
    "type": "PersonaHostModel",
    "typeIndex": 738,
+   "class": "MessageToastContent",
    "props": {}
   },
   "n22": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
+   "class": "MessageToastContent",
    "props": {
     "Name": "AlternateClicker"
    }
@@ -281,12 +303,60 @@
  "classes": [
   "MessageToastContent"
  ],
+ "classGroups": {
+  "MessageToastContent": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22"
+   ],
+   "this": "n1",
+   "content": [
+    "n8"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 637,
   "steps": 494,
   "nodes": 22,
   "roots": 13,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

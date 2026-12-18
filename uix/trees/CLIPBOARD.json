@@ -5,95 +5,96 @@
  "roots": [
   "n1",
   "n2",
-  "n9",
-  "n14",
-  "n21",
-  "n26",
+  "n3",
+  "n10",
+  "n15",
+  "n22",
   "n27",
-  "n32",
+  "n28",
   "n33",
   "n34",
   "n35",
   "n36",
-  "n42",
-  "n43"
+  "n37",
+  "n43",
+  "n44"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:CLIPBOARD",
+   "type": "this:StaticResources",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "this:ClipboardControls",
    "name": null,
    "subtree": 10
   },
   {
-   "id": "n2",
+   "id": "n3",
    "type": "AnimDuration",
    "name": "ClipboardButtonShowAbove",
    "subtree": 7
   },
   {
-   "id": "n9",
+   "id": "n10",
    "type": "AnimDuration",
    "name": "ClipboardButtonHideAbove",
    "subtree": 5
   },
   {
-   "id": "n14",
+   "id": "n15",
    "type": "AnimDuration",
    "name": "ClipboardButtonShowBelow",
    "subtree": 7
   },
   {
-   "id": "n21",
+   "id": "n22",
    "type": "AnimDuration",
    "name": "ClipboardButtonHideBelow",
    "subtree": 5
   },
   {
-   "id": "n26",
+   "id": "n27",
    "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n27",
+   "id": "n28",
    "type": "SipPreferredVisibility",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n32",
+   "id": "n33",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n33",
+   "id": "n34",
    "type": "BarWasCollapsedWhenDragStarted",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n34",
-   "type": "ApplicationBarUIAProxy",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n35",
-   "type": "BorderedIconButtonStyle",
+   "type": "ApplicationBarUIAProxy",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n36",
-   "type": "ApplicationBarUIAProxy",
+   "type": "BorderedIconButtonStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n42",
-   "type": "RawMoveAnimation",
+   "id": "n37",
+   "type": "ApplicationBarUIAProxy",
    "name": null,
    "subtree": 1
   },
@@ -102,47 +103,63 @@
    "type": "RawMoveAnimation",
    "name": null,
    "subtree": 1
+  },
+  {
+   "id": "n44",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
   }
  ],
  "nodes": {
   "n1": {
-   "type": "this:CLIPBOARD",
+   "type": "this:StaticResources",
    "typeIndex": null,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n2": {
+   "type": "this:ClipboardControls",
+   "typeIndex": null,
+   "class": "ClipboardControls",
    "props": {
     "Content": [
-     "n28",
-     "n37"
+     "n29",
+     "n38"
     ]
    }
   },
-  "n2": {
+  "n3": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "StaticResources",
    "props": {
     "Name": "ClipboardButtonShowAbove",
     "Type": 1,
     "DisableMouseInput": true,
     "Keyframes": [
-     "n3",
      "n4",
      "n5",
      "n6",
      "n7",
-     "n8"
+     "n8",
+     "n9"
     ]
-   }
-  },
-  "n3": {
-   "type": "SipHost",
-   "typeIndex": 158,
-   "props": {
-    "Time": 0.0,
-    "Value": "?static.ClipboardButton_Animation_Position"
    }
   },
   "n4": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "StaticResources",
+   "props": {
+    "Time": 0.0,
+    "Value": "?static.ClipboardButton_Animation_Position"
+   }
+  },
+  "n5": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20000000298023224,
     "Value": "?static.ClipboardButton_Animation_Position",
@@ -152,26 +169,29 @@
     ]
    }
   },
-  "n5": {
+  "n6": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "StaticResources",
    "props": {
     "Time": 0.30000001192092896,
     "Value": 0.0
    }
   },
-  "n6": {
+  "n7": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
     "RelativeTo": 0
    }
   },
-  "n7": {
+  "n8": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20000000298023224,
     "Value": 0.0,
@@ -182,33 +202,36 @@
     ]
    }
   },
-  "n8": {
+  "n9": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20999999344348907,
     "Value": 1.0,
     "RelativeTo": 0
    }
   },
-  "n9": {
+  "n10": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "StaticResources",
    "props": {
     "Name": "ClipboardButtonHideAbove",
     "Type": 2,
     "DisableMouseInput": true,
     "Keyframes": [
-     "n10",
      "n11",
      "n12",
-     "n13"
+     "n13",
+     "n14"
     ]
    }
   },
-  "n10": {
+  "n11": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
@@ -218,17 +241,19 @@
     ]
    }
   },
-  "n11": {
+  "n12": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20000000298023224,
     "Value": "?static.ClipboardButton_Animation_Position"
    }
   },
-  "n12": {
+  "n13": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "Value": 1.0,
@@ -239,43 +264,47 @@
     ]
    }
   },
-  "n13": {
+  "n14": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20000000298023224,
     "Value": 0.0,
     "RelativeTo": 0
    }
   },
-  "n14": {
+  "n15": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "StaticResources",
    "props": {
     "Name": "ClipboardButtonShowBelow",
     "Type": 1,
     "DisableMouseInput": true,
     "Keyframes": [
-     "n15",
      "n16",
      "n17",
      "n18",
      "n19",
-     "n20"
+     "n20",
+     "n21"
     ]
-   }
-  },
-  "n15": {
-   "type": "SipHost",
-   "typeIndex": 158,
-   "props": {
-    "Time": 0.0,
-    "Value": "?MathNegate"
    }
   },
   "n16": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "StaticResources",
+   "props": {
+    "Time": 0.0,
+    "Value": "?MathNegate"
+   }
+  },
+  "n17": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20000000298023224,
     "Value": "?MathNegate",
@@ -285,26 +314,29 @@
     ]
    }
   },
-  "n17": {
+  "n18": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "StaticResources",
    "props": {
     "Time": 0.30000001192092896,
     "Value": 0.0
    }
   },
-  "n18": {
+  "n19": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
     "RelativeTo": 0
    }
   },
-  "n19": {
+  "n20": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20000000298023224,
     "Value": 0.0,
@@ -315,33 +347,36 @@
     ]
    }
   },
-  "n20": {
+  "n21": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20999999344348907,
     "Value": 1.0,
     "RelativeTo": 0
    }
   },
-  "n21": {
+  "n22": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "StaticResources",
    "props": {
     "Name": "ClipboardButtonHideBelow",
     "Type": 2,
     "DisableMouseInput": true,
     "Keyframes": [
-     "n22",
      "n23",
      "n24",
-     "n25"
+     "n25",
+     "n26"
     ]
    }
   },
-  "n22": {
+  "n23": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
@@ -351,17 +386,19 @@
     ]
    }
   },
-  "n23": {
+  "n24": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20000000298023224,
     "Value": "?MathNegate"
    }
   },
-  "n24": {
+  "n25": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "Value": 1.0,
@@ -372,38 +409,43 @@
     ]
    }
   },
-  "n25": {
+  "n26": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20000000298023224,
     "Value": 0.0,
     "RelativeTo": 0
    }
   },
-  "n26": {
+  "n27": {
    "type": "Handlebar",
    "typeIndex": 11,
-   "props": {}
-  },
-  "n27": {
-   "type": "SipPreferredVisibility",
-   "typeIndex": 26,
+   "class": "ClipboardControls",
    "props": {}
   },
   "n28": {
-   "type": "private_UpdateNocenterPanelMaximumHeight",
-   "typeIndex": 167,
-   "props": {
-    "Name": "ScreenPanel",
-    "Children": [
-     "n29"
-    ]
-   }
+   "type": "SipPreferredVisibility",
+   "typeIndex": 26,
+   "class": "ClipboardControls",
+   "props": {}
   },
   "n29": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ClipboardControls",
+   "props": {
+    "Name": "ScreenPanel",
+    "Children": [
+     "n30"
+    ]
+   }
+  },
+  "n30": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "class": "ClipboardControls",
    "props": {
     "Name": "ControlsPanel",
     "Alignment": [
@@ -415,13 +457,14 @@
      2
     ],
     "Children": [
-     "n30"
+     "n31"
     ]
    }
   },
-  "n30": {
+  "n31": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ClipboardControls",
    "props": {
     "Name": "ControlsRotation",
     "CenterPointPercent": [
@@ -430,13 +473,14 @@
      0.0
     ],
     "Children": [
-     "n31"
+     "n32"
     ]
    }
   },
-  "n31": {
+  "n32": {
    "type": "BorderedIconButton",
    "typeIndex": 522,
+   "class": "ClipboardControls",
    "props": {
     "Name": "Copy",
     "AutomationId": "Copy",
@@ -447,39 +491,45 @@
     ]
    }
   },
-  "n32": {
+  "n33": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ClipboardControls",
    "props": {
     "Priority": 2
    }
   },
-  "n33": {
+  "n34": {
    "type": "BarWasCollapsedWhenDragStarted",
    "typeIndex": 13,
+   "class": "ClipboardControls",
    "props": {
     "Z": 1.0,
     "Content": null
    }
   },
-  "n34": {
+  "n35": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
-   "props": {}
-  },
-  "n35": {
-   "type": "BorderedIconButtonStyle",
-   "typeIndex": 520,
+   "class": "ClipboardControls",
    "props": {}
   },
   "n36": {
-   "type": "ApplicationBarUIAProxy",
-   "typeIndex": 9,
+   "type": "BorderedIconButtonStyle",
+   "typeIndex": 520,
+   "class": "ClipboardControls",
    "props": {}
   },
   "n37": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "class": "ClipboardControls",
+   "props": {}
+  },
+  "n38": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ClipboardControls",
    "props": {
     "Name": "Root",
     "HitTestMargins": "?static.Clipboard_ButtonHitTestMargins",
@@ -489,15 +539,16 @@
      2
     ],
     "Children": [
-     "n38",
-     "n40",
-     "n41"
+     "n39",
+     "n41",
+     "n42"
     ]
    }
   },
-  "n38": {
+  "n39": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "ClipboardControls",
    "props": {
     "Name": "Background",
     "StretchingPolicy": 0,
@@ -506,21 +557,23 @@
     "VerticalAlignment": 1,
     "Content": "?get",
     "Children": [
-     "n39"
+     "n40"
     ]
-   }
-  },
-  "n39": {
-   "type": "ApplicationBarMediumLabelStylePressed",
-   "typeIndex": 251,
-   "props": {
-    "Name": "Text",
-    "Visible": false
    }
   },
   "n40": {
    "type": "ApplicationBarMediumLabelStylePressed",
    "typeIndex": 251,
+   "class": "ClipboardControls",
+   "props": {
+    "Name": "Text",
+    "Visible": false
+   }
+  },
+  "n41": {
+   "type": "ApplicationBarMediumLabelStylePressed",
+   "typeIndex": 251,
+   "class": "ClipboardControls",
    "props": {
     "Name": "Circle",
     "Content": "",
@@ -532,9 +585,10 @@
     ]
    }
   },
-  "n41": {
+  "n42": {
    "type": "ApplicationBarMediumLabelStylePressed",
    "typeIndex": 251,
+   "class": "ClipboardControls",
    "props": {
     "Name": "CircleOutline",
     "Content": "",
@@ -546,17 +600,19 @@
     ]
    }
   },
-  "n42": {
+  "n43": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
+   "class": "ClipboardControls",
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets,16px!E8C8",
     "TintColor": "#FFFFFFFF"
    }
   },
-  "n43": {
+  "n44": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
+   "class": "ClipboardControls",
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets,16px!E8C8",
     "TintColor": "#FF000000"
@@ -569,12 +625,93 @@
   "BorderedIconButton",
   "BorderedIconButtonStyle"
  ],
+ "classGroups": {
+  "StaticResources": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26"
+   ],
+   "roots": [
+    "n1",
+    "n3",
+    "n10",
+    "n15",
+    "n22"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "ClipboardControls": {
+   "nodes": [
+    "n2",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n44"
+   ],
+   "roots": [
+    "n2",
+    "n27",
+    "n28",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n43",
+    "n44"
+   ],
+   "this": "n2",
+   "content": [
+    "n29",
+    "n38"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 557,
   "steps": 539,
-  "nodes": 43,
-  "roots": 14,
+  "nodes": 44,
+  "roots": 15,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

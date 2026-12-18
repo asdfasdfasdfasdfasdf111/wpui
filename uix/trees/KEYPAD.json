@@ -12,70 +12,79 @@
   "n7",
   "n8",
   "n9",
+  "n10",
   "n11",
   "n12",
-  "n13",
   "n14",
   "n15",
   "n16",
   "n17",
   "n18",
+  "n19",
   "n20",
   "n21",
-  "n28"
+  "n23",
+  "n24",
+  "n31"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:KEYPAD",
+   "type": "this:KeypadModel",
    "name": null,
-   "subtree": 8
+   "subtree": 1
   },
   {
    "id": "n2",
-   "type": "ApplicationBarSmallLabelStyle",
+   "type": "this:ButtonModel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n3",
-   "type": "navBarHeight",
+   "type": "this:Keypad",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n4",
-   "type": "NocenterPanel",
+   "type": "this:KeypadDisplayArea",
+   "name": null,
+   "subtree": 8
+  },
+  {
+   "id": "n5",
+   "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n5",
-   "type": "ApplicationBarUIAProxy",
-   "name": null,
-   "subtree": 2
-  },
-  {
    "id": "n6",
-   "type": "ButtonModel",
+   "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n7",
-   "type": "ButtonModel",
+   "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n8",
-   "type": "navBarHeight",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n9",
+   "type": "ButtonModel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n9",
-   "type": "navBarHeight",
+   "id": "n10",
+   "type": "ButtonModel",
    "name": null,
    "subtree": 1
   },
@@ -87,12 +96,6 @@
   },
   {
    "id": "n12",
-   "type": "navBarHeight",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n13",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
@@ -111,13 +114,13 @@
   },
   {
    "id": "n16",
-   "type": "ApplicationBarSmallLabelStyle",
+   "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n17",
-   "type": "ApplicationBarSmallLabelStyle",
+   "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
@@ -128,8 +131,14 @@
    "subtree": 1
   },
   {
+   "id": "n19",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
    "id": "n20",
-   "type": "InMiniMode",
+   "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
   },
@@ -140,7 +149,19 @@
    "subtree": 1
   },
   {
-   "id": "n28",
+   "id": "n23",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n24",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n31",
    "type": "InMiniMode",
    "name": null,
    "subtree": 1
@@ -148,159 +169,200 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:KEYPAD",
+   "type": "this:KeypadModel",
    "typeIndex": null,
-   "props": {
-    "Content": [
-     "n22"
-    ]
-   }
+   "class": "KeypadModel",
+   "props": {}
   },
   "n2": {
-   "type": "ApplicationBarSmallLabelStyle",
-   "typeIndex": 29,
+   "type": "this:ButtonModel",
+   "typeIndex": null,
+   "class": "ButtonModel",
    "props": {}
   },
   "n3": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
+   "type": "this:Keypad",
+   "typeIndex": null,
+   "class": "Keypad",
    "props": {}
   },
   "n4": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
-   "props": {}
-  },
-  "n5": {
-   "type": "ApplicationBarUIAProxy",
-   "typeIndex": 9,
+   "type": "this:KeypadDisplayArea",
+   "typeIndex": null,
+   "class": "KeypadDisplayArea",
    "props": {
-    "TextVisible": false,
-    "Content": "n10"
+    "Content": [
+     "n25"
+    ]
    }
   },
+  "n5": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "class": "KeypadModel",
+   "props": {}
+  },
   "n6": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "KeypadModel",
+   "props": {}
+  },
+  "n7": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "KeypadModel",
+   "props": {}
+  },
+  "n8": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "class": "KeypadModel",
+   "props": {
+    "TextVisible": false,
+    "Content": "n13"
+   }
+  },
+  "n9": {
    "type": "ButtonModel",
    "typeIndex": 279,
+   "class": "KeypadModel",
    "props": {
     "Visible": false,
     "Background": "?get"
    }
   },
-  "n7": {
+  "n10": {
    "type": "ButtonModel",
    "typeIndex": 279,
+   "class": "KeypadModel",
    "props": {
     "Content": ""
    }
   },
-  "n8": {
+  "n11": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "KeypadModel",
    "props": {
     "Priority": 2,
     "Visible": "?LogicalAnd"
    }
   },
-  "n9": {
+  "n12": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "KeypadModel",
    "props": {
     "Background": "?get"
    }
   },
-  "n10": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
-   "props": {}
-  },
-  "n11": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
-   "props": {}
-  },
-  "n12": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
-   "props": {}
-  },
   "n13": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "props": {
-    "Priority": 2
-   }
+   "class": "KeypadModel",
+   "props": {}
   },
   "n14": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "props": {
-    "Priority": 2
-   }
+   "class": "KeypadModel",
+   "props": {}
   },
   "n15": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "KeypadModel",
+   "props": {}
+  },
+  "n16": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "KeypadModel",
    "props": {
     "Priority": 2
    }
   },
-  "n16": {
+  "n17": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "KeypadModel",
+   "props": {
+    "Priority": 2
+   }
+  },
+  "n18": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "KeypadModel",
+   "props": {
+    "Priority": 2
+   }
+  },
+  "n19": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "ButtonModel",
    "props": {
     "SuppressInput": false,
     "Content": true
    }
   },
-  "n17": {
+  "n20": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "ButtonModel",
    "props": {}
   },
-  "n18": {
+  "n21": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ButtonModel",
    "props": {}
   },
-  "n19": {
+  "n22": {
    "type": "LockPasswordEditBoxModel",
    "typeIndex": 281,
+   "class": "Keypad",
    "props": {
     "InputEnabled": false,
     "MaxLength": "?get"
    }
   },
-  "n20": {
+  "n23": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "Keypad",
    "props": {
     "Interval": 300,
     "Enabled": false,
     "AutoRepeat": false
    }
   },
-  "n21": {
+  "n24": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "KeypadDisplayArea",
    "props": {}
   },
-  "n22": {
+  "n25": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "KeypadDisplayArea",
    "props": {
     "Name": "DisplayArea",
     "MinimumSize": "?static.Keypad_DisplayAreaSize",
     "MaximumSize": "?static.Keypad_DisplayAreaSize",
     "Children": [
-     "n23",
-     "n25"
+     "n26",
+     "n28"
     ]
    }
   },
-  "n23": {
+  "n26": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "KeypadDisplayArea",
    "props": {
     "Name": "ErrorLayer",
     "Alignment": [
@@ -309,13 +371,14 @@
     ],
     "Visible": false,
     "Children": [
-     "n24"
+     "n27"
     ]
    }
   },
-  "n24": {
+  "n27": {
    "type": "LiveText",
    "typeIndex": 330,
+   "class": "KeypadDisplayArea",
    "props": {
     "Name": "ErrorText",
     "Alignment": [
@@ -327,9 +390,10 @@
     "Color": "?get"
    }
   },
-  "n25": {
+  "n28": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "KeypadDisplayArea",
    "props": {
     "Layout": "HorizontalFlow",
     "Alignment": [
@@ -341,31 +405,34 @@
      2
     ],
     "Children": [
-     "n26",
-     "n27"
+     "n29",
+     "n30"
     ]
    }
   },
-  "n26": {
+  "n29": {
    "type": "LockPasswordEditBox",
    "typeIndex": 324,
+   "class": "KeypadDisplayArea",
    "props": {
     "Name": "EditBox",
-    "Model": "n19"
+    "Model": "n22"
    }
   },
-  "n27": {
+  "n30": {
    "type": "Button",
    "typeIndex": 332,
+   "class": "KeypadDisplayArea",
    "props": {
     "Name": "EnterButton",
     "Content": "?call.Assets_DefaultMenuItemStylerPadding",
     "AutomationId": "EnterButton"
    }
   },
-  "n28": {
+  "n31": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "KeypadDisplayArea",
    "props": {
     "Interval": 1000,
     "Enabled": false,
@@ -379,12 +446,103 @@
   "Keypad",
   "KeypadDisplayArea"
  ],
+ "classGroups": {
+  "KeypadModel": {
+   "nodes": [
+    "n1",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "roots": [
+    "n1",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "ButtonModel": {
+   "nodes": [
+    "n2",
+    "n19",
+    "n20",
+    "n21"
+   ],
+   "roots": [
+    "n2",
+    "n19",
+    "n20",
+    "n21"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "Keypad": {
+   "nodes": [
+    "n3",
+    "n22",
+    "n23"
+   ],
+   "roots": [
+    "n3",
+    "n23"
+   ],
+   "this": "n3",
+   "content": null
+  },
+  "KeypadDisplayArea": {
+   "nodes": [
+    "n4",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31"
+   ],
+   "roots": [
+    "n4",
+    "n24",
+    "n31"
+   ],
+   "this": "n4",
+   "content": [
+    "n25"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 612,
   "steps": 592,
-  "nodes": 28,
-  "roots": 20,
+  "nodes": 31,
+  "roots": 23,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

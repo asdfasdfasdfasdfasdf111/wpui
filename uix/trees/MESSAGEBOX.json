@@ -3,18 +3,39 @@
  "name": "MESSAGEBOX",
  "source": "sysui/blobs/uixmobile/uib_19.bin",
  "roots": [
-  "n2",
-  "n3"
+  "n1",
+  "n3",
+  "n4",
+  "n5",
+  "n6"
  ],
  "rootInfo": [
   {
-   "id": "n2",
-   "type": "Popup",
+   "id": "n1",
+   "type": "this:MESSAGEBOX",
    "name": null,
-   "subtree": 3
+   "subtree": 1
   },
   {
    "id": "n3",
+   "type": "this:MessageBox",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n4",
+   "type": "this:TaskMessageBox",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "Popup",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n6",
    "type": "SystemTrayOptions",
    "name": null,
    "subtree": 1
@@ -25,38 +46,56 @@
    "type": "this:MESSAGEBOX",
    "typeIndex": null,
    "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:PopupMessageBoxBase",
+   "typeIndex": null,
+   "class": "PopupMessageBoxBase",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:MessageBox",
+   "typeIndex": null,
+   "class": "MessageBox",
    "props": {
     "Content": [
-     "n4"
+     "n7"
     ]
    }
   },
-  "n2": {
+  "n4": {
+   "type": "this:TaskMessageBox",
+   "typeIndex": null,
+   "class": "TaskMessageBox",
+   "props": {}
+  },
+  "n5": {
    "type": "Popup",
    "typeIndex": 45,
-   "class": null,
+   "class": "PopupMessageBoxBase",
    "props": {
     "AppReaderboardState": "?sym#2",
     "PopupManager": "?sym#0",
     "PopupUIType": "?typeof#207",
-    "Model": "n1",
+    "Model": "n2",
     "Alignment": "?sym#7",
     "SystemTrayOptions": "?sym#5",
     "TransitionAnimation": "?sym#6"
    }
   },
-  "n3": {
+  "n6": {
    "type": "SystemTrayOptions",
    "typeIndex": 58,
-   "class": null,
+   "class": "PopupMessageBoxBase",
    "props": {
     "Opacity": 0.0
    }
   },
-  "n4": {
+  "n7": {
    "type": "MessageBoxContentUI",
    "typeIndex": 669,
-   "class": null,
+   "class": "MessageBox",
    "props": {
     "Name": "ContentUI",
     "AutomationId": "UIXMessageBoxContentUI",
@@ -71,14 +110,61 @@
   "MessageBoxUI",
   "AccessibleMessageBoxUI"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "PopupMessageBoxBase": {
+   "nodes": [
+    "n2",
+    "n5",
+    "n6"
+   ],
+   "roots": [
+    "n5",
+    "n6"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "MessageBox": {
+   "nodes": [
+    "n3",
+    "n7"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": [
+    "n7"
+   ]
+  },
+  "TaskMessageBox": {
+   "nodes": [
+    "n4"
+   ],
+   "roots": [
+    "n4"
+   ],
+   "this": "n4",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 388,
   "steps": 293,
-  "nodes": 4,
-  "roots": 2,
+  "nodes": 7,
+  "roots": 5,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

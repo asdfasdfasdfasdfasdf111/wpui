@@ -185,6 +185,7 @@
   "n1": {
    "type": "this:POPUP",
    "typeIndex": null,
+   "class": null,
    "props": {
     "Content": [
      "n17"
@@ -194,6 +195,7 @@
   "n2": {
    "type": "ReaderboardConfig",
    "typeIndex": 294,
+   "class": null,
    "props": {
     "HeightOverride": "?sym#13",
     "SliceHeight": "?sym#13",
@@ -205,11 +207,13 @@
   "n3": {
    "type": "private_SetHeight",
    "typeIndex": 292,
+   "class": null,
    "props": {}
   },
   "n4": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": null,
    "props": {
     "CountFramePopups": "?prop#73"
    }
@@ -217,66 +221,79 @@
   "n5": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": null,
    "props": {}
   },
   "n6": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": null,
    "props": {}
   },
   "n7": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": null,
    "props": {}
   },
   "n8": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": null,
    "props": {}
   },
   "n9": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": null,
    "props": {}
   },
   "n10": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": null,
    "props": {}
   },
   "n11": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": null,
    "props": {}
   },
   "n12": {
    "type": "ApplicationBar",
    "typeIndex": 12,
+   "class": null,
    "props": {}
   },
   "n13": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": null,
    "props": {}
   },
   "n14": {
    "type": "ApplicationBar",
    "typeIndex": 12,
+   "class": null,
    "props": {}
   },
   "n15": {
    "type": "ApplicationBar",
    "typeIndex": 12,
+   "class": null,
    "props": {}
   },
   "n16": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": null,
    "props": {}
   },
   "n17": {
    "type": "PopupUI",
    "typeIndex": 299,
+   "class": null,
    "props": {
     "Name": "Host",
     "AutomationId": "PopupHost",
@@ -287,11 +304,13 @@
   "n18": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": null,
    "props": {}
   },
   "n19": {
    "type": "PopupLayer",
    "typeIndex": 405,
+   "class": null,
    "props": {
     "FrameState": null,
     "id": ""
@@ -300,11 +319,13 @@
   "n20": {
    "type": "KeyInvoked",
    "typeIndex": 150,
+   "class": null,
    "props": {}
   },
   "n21": {
    "type": "KeyInvoked",
    "typeIndex": 150,
+   "class": null,
    "props": {
     "IsVisible": false
    }
@@ -312,6 +333,7 @@
   "n22": {
    "type": "PopupManager",
    "typeIndex": 293,
+   "class": null,
    "props": {
     "FrameState": "?call.LocalizedControlType",
     "id": "n4",
@@ -321,31 +343,37 @@
   "n23": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": null,
    "props": {}
   },
   "n24": {
    "type": "KeyInvoked",
    "typeIndex": 150,
+   "class": null,
    "props": {}
   },
   "n25": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
+   "class": null,
    "props": {}
   },
   "n26": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": null,
    "props": {}
   },
   "n27": {
    "type": "SiblingPanel",
    "typeIndex": 14,
+   "class": null,
    "props": {}
   },
   "n28": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": null,
    "props": {}
   }
  },
@@ -357,12 +385,14 @@
   "PopupLayer",
   "PopupManager"
  ],
+ "classGroups": null,
+ "classwise": false,
  "meta": {
   "insns": 633,
   "steps": 556,
   "nodes": 28,
   "roots": 25,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
  }
 }

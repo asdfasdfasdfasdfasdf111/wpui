@@ -15,7 +15,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:UNLOCK",
+   "type": "this:Unlockable",
    "name": null,
    "subtree": 5
   },
@@ -64,8 +64,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:UNLOCK",
+   "type": "this:Unlockable",
    "typeIndex": null,
+   "class": "Unlockable",
    "props": {
     "Content": [
      "n7"
@@ -79,31 +80,37 @@
   "n2": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": "Unlockable",
    "props": {}
   },
   "n3": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": "Unlockable",
    "props": {}
   },
   "n4": {
    "type": "SizeAnimation",
    "typeIndex": 96,
+   "class": "Unlockable",
    "props": {}
   },
   "n5": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "Unlockable",
    "props": {}
   },
   "n6": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": "Unlockable",
    "props": {}
   },
   "n7": {
    "type": "Scroller",
    "typeIndex": 373,
+   "class": "Unlockable",
    "props": {
     "Name": "Scroller",
     "ScrollModel": "?sym#14",
@@ -117,6 +124,7 @@
   "n8": {
    "type": "Letterbox",
    "typeIndex": 505,
+   "class": "Unlockable",
    "props": {
     "ContentPositioningBehavior": 1
    }
@@ -124,16 +132,19 @@
   "n9": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": "Unlockable",
    "props": {}
   },
   "n10": {
    "type": "MultiFingerHandler",
    "typeIndex": 234,
+   "class": "Unlockable",
    "props": {}
   },
   "n11": {
    "type": "OverlayHandler",
    "typeIndex": 242,
+   "class": "Unlockable",
    "props": {
     "Name": "InputHandler",
     "HandlerStage": 6
@@ -142,6 +153,7 @@
   "n12": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
+   "class": "Unlockable",
    "props": {
     "Name": "Click",
     "HandlerStage": 6
@@ -151,12 +163,45 @@
  "classes": [
   "Unlockable"
  ],
+ "classGroups": {
+  "Unlockable": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3",
+    "n5",
+    "n6",
+    "n8",
+    "n9",
+    "n10"
+   ],
+   "this": "n1",
+   "content": [
+    "n7"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 275,
   "steps": 253,
   "nodes": 12,
   "roots": 8,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

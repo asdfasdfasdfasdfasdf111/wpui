@@ -5,58 +5,65 @@
  "roots": [
   "n1",
   "n2",
-  "n5",
+  "n3",
   "n6",
   "n7",
   "n8",
-  "n13",
-  "n14"
+  "n9",
+  "n14",
+  "n15"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:MOUSECURSOR",
+   "type": "this:Styles",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "this:MouseCursor",
    "name": null,
    "subtree": 5
   },
   {
-   "id": "n2",
+   "id": "n3",
    "type": "AnimDuration",
    "name": "ItemRotate",
    "subtree": 3
   },
   {
-   "id": "n5",
+   "id": "n6",
    "type": "RawMoveAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n6",
+   "id": "n7",
    "type": "BarWasCollapsedWhenDragStarted",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n7",
+   "id": "n8",
    "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n8",
+   "id": "n9",
    "type": "SipPreferredVisibility",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n13",
+   "id": "n14",
    "type": "Styles",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n14",
+   "id": "n15",
    "type": "BarWasCollapsedWhenDragStarted",
    "name": null,
    "subtree": 1
@@ -64,30 +71,39 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:MOUSECURSOR",
+   "type": "this:Styles",
    "typeIndex": null,
+   "class": "Styles",
+   "props": {}
+  },
+  "n2": {
+   "type": "this:MouseCursor",
+   "typeIndex": null,
+   "class": "MouseCursor",
    "props": {
     "Content": [
-     "n9"
+     "n10"
     ],
     "FlowDirection": 1
    }
   },
-  "n2": {
+  "n3": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "Styles",
    "props": {
     "Name": "ItemRotate",
     "Type": 7,
     "Keyframes": [
-     "n3",
-     "n4"
+     "n4",
+     "n5"
     ]
    }
   },
-  "n3": {
+  "n4": {
    "type": "private_UpdateAnimDuration",
    "typeIndex": 162,
+   "class": "Styles",
    "props": {
     "Time": 0.0,
     "RelativeTo": 1,
@@ -97,72 +113,83 @@
     ]
    }
   },
-  "n4": {
+  "n5": {
    "type": "private_UpdateAnimDuration",
    "typeIndex": 162,
+   "class": "Styles",
    "props": {
     "Time": 1.0,
     "RelativeTo": 3
    }
   },
-  "n5": {
+  "n6": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
-   "props": {}
-  },
-  "n6": {
-   "type": "BarWasCollapsedWhenDragStarted",
-   "typeIndex": 13,
+   "class": "MouseCursor",
    "props": {}
   },
   "n7": {
-   "type": "Handlebar",
-   "typeIndex": 11,
+   "type": "BarWasCollapsedWhenDragStarted",
+   "typeIndex": 13,
+   "class": "MouseCursor",
    "props": {}
   },
   "n8": {
-   "type": "SipPreferredVisibility",
-   "typeIndex": 26,
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "class": "MouseCursor",
    "props": {}
   },
   "n9": {
+   "type": "SipPreferredVisibility",
+   "typeIndex": 26,
+   "class": "MouseCursor",
+   "props": {}
+  },
+  "n10": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "MouseCursor",
    "props": {
     "Name": "Cursor",
     "StretchingPolicy": 3,
-    "MinimumSize": "n10",
-    "MaximumSize": "n11",
+    "MinimumSize": "n11",
+    "MaximumSize": "n12",
     "Animations": [
-     "n12"
+     "n13"
     ]
    }
-  },
-  "n10": {
-   "type": "ApplicationBarUIAProxy",
-   "typeIndex": 9,
-   "props": {}
   },
   "n11": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "MouseCursor",
    "props": {}
   },
   "n12": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "class": "MouseCursor",
+   "props": {}
+  },
+  "n13": {
    "type": "DisplayAwareStyle",
    "typeIndex": 92,
+   "class": "MouseCursor",
    "props": {
     "Source": "?get"
    }
   },
-  "n13": {
+  "n14": {
    "type": "Styles",
    "typeIndex": 922,
+   "class": "MouseCursor",
    "props": {}
   },
-  "n14": {
+  "n15": {
    "type": "BarWasCollapsedWhenDragStarted",
    "typeIndex": 13,
+   "class": "MouseCursor",
    "props": {
     "Z": 1.0
    }
@@ -172,12 +199,57 @@
   "Styles",
   "MouseCursor"
  ],
+ "classGroups": {
+  "Styles": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5"
+   ],
+   "roots": [
+    "n1",
+    "n3"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "MouseCursor": {
+   "nodes": [
+    "n2",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15"
+   ],
+   "roots": [
+    "n2",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n14",
+    "n15"
+   ],
+   "this": "n2",
+   "content": [
+    "n10"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 214,
   "steps": 204,
-  "nodes": 14,
-  "roots": 8,
+  "nodes": 15,
+  "roots": 9,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

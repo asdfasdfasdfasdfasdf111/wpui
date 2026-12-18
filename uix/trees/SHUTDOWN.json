@@ -5,156 +5,184 @@
  "roots": [
   "n1",
   "n2",
+  "n3",
+  "n4",
+  "n5",
   "n6",
-  "n7",
-  "n8",
-  "n9",
   "n10",
+  "n11",
   "n12",
   "n13",
-  "n29",
-  "n30",
-  "n31",
-  "n32",
+  "n14",
+  "n16",
+  "n17",
+  "n33",
   "n34",
   "n35",
+  "n36",
   "n38",
-  "n41",
+  "n39",
+  "n42",
   "n45",
-  "n48",
   "n49",
-  "n50",
-  "n51"
+  "n52",
+  "n53",
+  "n54",
+  "n55"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:SHUTDOWN",
+   "type": "this:ShutdownScroller",
    "name": null,
-   "subtree": 19
+   "subtree": 1
   },
   {
    "id": "n2",
-   "type": "navBarHeight",
+   "type": "this:Globals",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n3",
+   "type": "this:ShutdownContent",
+   "name": null,
+   "subtree": 16
+  },
+  {
+   "id": "n4",
+   "type": "this:AccessibleShutdownContent",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "this:StaticResources",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n6",
-   "type": "Letterbox",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n7",
-   "type": "Letterbox",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n8",
-   "type": "StackedPanel",
-   "name": null,
-   "subtree": 2
-  },
-  {
-   "id": "n9",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n10",
-   "type": "InMiniMode",
+   "type": "Letterbox",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n11",
+   "type": "Letterbox",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n12",
+   "type": "StackedPanel",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n13",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n16",
    "type": "RawMoveAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n13",
+   "id": "n17",
    "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n29",
+   "id": "n33",
    "type": "ColorEffect",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n30",
+   "id": "n34",
    "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n31",
+   "id": "n35",
    "type": "ShutDownImages",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n32",
+   "id": "n36",
    "type": "ShutDownMessageLabel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n34",
+   "id": "n38",
    "type": "ApplicationBarMediumLabelStyle",
    "name": "ShutdownShow",
    "subtree": 2
   },
   {
-   "id": "n35",
+   "id": "n39",
    "type": "AnimDuration",
    "name": "True",
    "subtree": 3
   },
   {
-   "id": "n38",
+   "id": "n42",
    "type": "AnimDuration",
    "name": "False",
    "subtree": 3
   },
   {
-   "id": "n41",
+   "id": "n45",
    "type": "AnimDuration",
    "name": "ShutdownHint",
    "subtree": 4
   },
   {
-   "id": "n45",
+   "id": "n49",
    "type": "AnimDuration",
    "name": "ShutdownMove",
    "subtree": 3
   },
   {
-   "id": "n48",
+   "id": "n52",
    "type": "RawMoveAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n49",
+   "id": "n53",
    "type": "RawMoveAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n50",
+   "id": "n54",
    "type": "RawMoveAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n51",
+   "id": "n55",
    "type": "RawMoveAnimation",
    "name": null,
    "subtree": 1
@@ -162,33 +190,64 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:SHUTDOWN",
+   "type": "this:ShutdownScroller",
    "typeIndex": null,
+   "class": "ShutdownScroller",
+   "props": {}
+  },
+  "n2": {
+   "type": "this:Globals",
+   "typeIndex": null,
+   "class": "Globals",
    "props": {
     "Content": [
-     "n3",
-     "n14"
+     "n7"
     ]
    }
   },
-  "n2": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
-   "props": {}
-  },
   "n3": {
-   "type": "private_UpdateNocenterPanelMaximumHeight",
-   "typeIndex": 167,
+   "type": "this:ShutdownContent",
+   "typeIndex": null,
+   "class": "ShutdownContent",
    "props": {
-    "Children": [
-     "n4",
-     "n5"
+    "Content": [
+     "n18"
     ]
    }
   },
   "n4": {
+   "type": "this:AccessibleShutdownContent",
+   "typeIndex": null,
+   "class": "AccessibleShutdownContent",
+   "props": {}
+  },
+  "n5": {
+   "type": "this:StaticResources",
+   "typeIndex": null,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n6": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "Globals",
+   "props": {}
+  },
+  "n7": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "class": "Globals",
+   "props": {
+    "Children": [
+     "n8",
+     "n9"
+    ]
+   }
+  },
+  "n8": {
    "type": "Scroller2D",
    "typeIndex": 808,
+   "class": "Globals",
    "props": {
     "Name": "ExitAppCornerEndPosition",
     "AutomationId": "ShutdownConfirmationScroller",
@@ -200,9 +259,10 @@
     "Style": "?static.DeviceLockScrollerStyle"
    }
   },
-  "n5": {
+  "n9": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "Globals",
    "props": {
     "Name": "Shutdown_ShutdownContentMargins",
     "Background": "?get",
@@ -213,98 +273,110 @@
     ]
    }
   },
-  "n6": {
+  "n10": {
    "type": "Letterbox",
    "typeIndex": 505,
+   "class": "Globals",
    "props": {
     "ContentPositioningBehavior": 1,
     "Enabled": true
    }
   },
-  "n7": {
+  "n11": {
    "type": "Letterbox",
    "typeIndex": 505,
+   "class": "Globals",
    "props": {
     "ContentPositioningBehavior": 1,
     "Enabled": false
    }
   },
-  "n8": {
+  "n12": {
    "type": "StackedPanel",
    "typeIndex": 88,
+   "class": "Globals",
    "props": {
-    "MinimumSize": "n11",
-    "MaximumSize": "n11",
+    "MinimumSize": "n15",
+    "MaximumSize": "n15",
     "Visible": "?static.hScrollEnabled"
    }
   },
-  "n9": {
+  "n13": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "Globals",
    "props": {
     "Priority": 2,
     "Visible": "?static.hScrollEnabled"
    }
   },
-  "n10": {
+  "n14": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "Globals",
    "props": {
     "AutoRepeat": false,
     "Enabled": false,
     "Interval": 60000
    }
   },
-  "n11": {
+  "n15": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "ShutdownContent",
    "props": {}
   },
-  "n12": {
+  "n16": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
+   "class": "ShutdownContent",
    "props": {}
   },
-  "n13": {
+  "n17": {
    "type": "Handlebar",
    "typeIndex": 11,
+   "class": "ShutdownContent",
    "props": {}
   },
-  "n14": {
+  "n18": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ShutdownContent",
    "props": {
     "Name": "Shutdown_SwipeRightArrowGraphicMargins",
-    "Margins": "n15",
+    "Margins": "n19",
     "Animations": [
      "?static.ShutdownShow"
     ],
     "Children": [
-     "n16",
-     "n23",
-     "n24"
+     "n20",
+     "n27",
+     "n28"
     ]
    }
   },
-  "n15": {
+  "n19": {
    "type": "Handlebar",
    "typeIndex": 11,
+   "class": "ShutdownContent",
    "props": {}
   },
-  "n16": {
+  "n20": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ShutdownContent",
    "props": {
     "Layout": "HorizontalFlow",
     "Children": [
-     "n17",
-     "n18"
+     "n21",
+     "n22"
     ]
    }
   },
-  "n17": {
+  "n21": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ShutdownContent",
    "props": {
     "Name": "ShutdownThreshold",
     "Layout": "VerticalFlow",
@@ -315,9 +387,10 @@
     "Margins": "?static.Shutdown_ShutdownContentMargins"
    }
   },
-  "n18": {
+  "n22": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ShutdownContent",
    "props": {
     "Name": "Shutdown_ShutdownContentMargins",
     "Layout": "VerticalFlow",
@@ -331,16 +404,17 @@
     ],
     "Margins": "?static.Shutdown_ShutdownContentMargins",
     "Children": [
-     "n19",
-     "n20",
-     "n21",
-     "n22"
+     "n23",
+     "n24",
+     "n25",
+     "n26"
     ]
    }
   },
-  "n19": {
+  "n23": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "ShutdownContent",
    "props": {
     "Name": "ShutdownCancelThreshold",
     "Content": "?call.Assets_DefaultMenuItemStylerPadding",
@@ -351,9 +425,10 @@
     "AccessibleVisibility": 2
    }
   },
-  "n20": {
+  "n24": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "ShutdownContent",
    "props": {
     "Name": "ShutdownStartPosition",
     "Content": "?get",
@@ -361,9 +436,10 @@
     "Margins": "?static.Shutdown_SwipeRightArrowGraphicMargins"
    }
   },
-  "n21": {
+  "n25": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "ShutdownContent",
    "props": {
     "Name": "ExitAppCornerThreshold",
     "Content": "?call.Assets_DefaultMenuItemStylerPadding",
@@ -373,36 +449,40 @@
     "AccessibleVisibility": 2
    }
   },
-  "n22": {
+  "n26": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "ShutdownContent",
    "props": {
     "Name": "ExitAppCornerEndPosition",
     "Content": "?get",
     "Margins": "?static.Shutdown_ShutdownArrowGraphicMargins"
    }
   },
-  "n23": {
+  "n27": {
    "type": "HighContrastDivider",
    "typeIndex": 812,
+   "class": "ShutdownContent",
    "props": {
     "Name": "Shutdown_ShutdownArrowGraphicMargins"
    }
   },
-  "n24": {
+  "n28": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ShutdownContent",
    "props": {
     "Layout": "HorizontalFlow",
     "Children": [
-     "n25",
-     "n27"
+     "n29",
+     "n31"
     ]
    }
   },
-  "n25": {
+  "n29": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "ShutdownContent",
    "props": {
     "Name": "Shutdown_ShutdownShow_Position",
     "StretchingPolicy": 3,
@@ -412,17 +492,19 @@
      2
     ],
     "Visible": false,
-    "MaximumSize": "n26"
+    "MaximumSize": "n30"
    }
   },
-  "n26": {
+  "n30": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "ShutdownContent",
    "props": {}
   },
-  "n27": {
+  "n31": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "ShutdownContent",
    "props": {
     "Name": "Shutdown_ShutdownHint_Position",
     "StretchingPolicy": 3,
@@ -431,68 +513,77 @@
      3,
      2
     ],
-    "MaximumSize": "n28"
+    "MaximumSize": "n32"
    }
   },
-  "n28": {
+  "n32": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "ShutdownContent",
    "props": {}
   },
-  "n29": {
+  "n33": {
    "type": "ColorEffect",
    "typeIndex": 248,
+   "class": "ShutdownContent",
    "props": {
     "Color": "#FFCCCCCC"
    }
   },
-  "n30": {
+  "n34": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "AccessibleShutdownContent",
    "props": {}
   },
-  "n31": {
+  "n35": {
    "type": "ShutDownImages",
    "typeIndex": 730,
+   "class": "AccessibleShutdownContent",
    "props": {}
   },
-  "n32": {
+  "n36": {
    "type": "ShutDownMessageLabel",
    "typeIndex": 731,
+   "class": "AccessibleShutdownContent",
    "props": {}
   },
-  "n33": {
+  "n37": {
    "type": "StackedPanel",
    "typeIndex": 88,
+   "class": "AccessibleShutdownContent",
    "props": {}
   },
-  "n34": {
+  "n38": {
    "type": "ApplicationBarMediumLabelStyle",
    "typeIndex": 17,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Name": "ShutdownShow",
-    "Expression": "n33",
+    "Expression": "n37",
     "Type": 1,
     "Options": {
-     "DefaultBackground": "n35",
-     "SystemTray_OpacityInFullScreenMode": "n38"
+     "DefaultBackground": "n39",
+     "SystemTray_OpacityInFullScreenMode": "n42"
     }
    }
   },
-  "n35": {
+  "n39": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Name": "True",
     "Keyframes": [
-     "n36",
-     "n37"
+     "n40",
+     "n41"
     ]
    }
   },
-  "n36": {
+  "n40": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Time": 0.0,
     "Value": "?MathNegate",
@@ -502,28 +593,31 @@
     ]
    }
   },
-  "n37": {
+  "n41": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Time": 0.5,
     "Value": 0.0
    }
   },
-  "n38": {
+  "n42": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Name": "False",
     "Keyframes": [
-     "n39",
-     "n40"
+     "n43",
+     "n44"
     ]
    }
   },
-  "n39": {
+  "n43": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Time": 0.0,
     "Value": "?static.Shutdown_ShutdownShow_Position",
@@ -533,30 +627,33 @@
     ]
    }
   },
-  "n40": {
+  "n44": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Time": 0.5,
     "Value": 0.0
    }
   },
-  "n41": {
+  "n45": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Name": "ShutdownHint",
     "Loop": -1,
     "Keyframes": [
-     "n42",
-     "n43",
-     "n44"
+     "n46",
+     "n47",
+     "n48"
     ]
    }
   },
-  "n42": {
+  "n46": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Time": 0.0,
     "RelativeTo": 1,
@@ -566,9 +663,10 @@
     ]
    }
   },
-  "n43": {
+  "n47": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Time": 3.0,
     "Value": "?static.Shutdown_ShutdownHint_Position",
@@ -579,67 +677,75 @@
     ]
    }
   },
-  "n44": {
+  "n48": {
    "type": "SipHost",
    "typeIndex": 158,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Time": 6.0,
     "Value": 0.0,
     "RelativeTo": 1
    }
   },
-  "n45": {
+  "n49": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Name": "ShutdownMove",
     "Type": 3,
     "Keyframes": [
-     "n46",
-     "n47"
+     "n50",
+     "n51"
     ]
    }
   },
-  "n46": {
+  "n50": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Time": 0.0,
     "RelativeTo": 1
    }
   },
-  "n47": {
+  "n51": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Time": 0.20000000298023224
    }
   },
-  "n48": {
+  "n52": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets,16px!E70D",
     "TintColor": "?static.TextHighColor"
    }
   },
-  "n49": {
+  "n53": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
+   "class": "AccessibleShutdownContent",
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets,16px!E76C",
     "TintColor": "?static.TextHighColor",
     "FlowDirection": 0
    }
   },
-  "n50": {
+  "n54": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
+   "class": "StaticResources",
    "props": {}
   },
-  "n51": {
+  "n55": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
+   "class": "StaticResources",
    "props": {}
   }
  },
@@ -652,12 +758,140 @@
   "ShutDownImages",
   "ShutDownMessageLabel"
  ],
+ "classGroups": {
+  "ShutdownScroller": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "Globals": {
+   "nodes": [
+    "n2",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14"
+   ],
+   "roots": [
+    "n2",
+    "n6",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14"
+   ],
+   "this": "n2",
+   "content": [
+    "n7"
+   ]
+  },
+  "ShutdownContent": {
+   "nodes": [
+    "n3",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33"
+   ],
+   "roots": [
+    "n3",
+    "n16",
+    "n17",
+    "n33"
+   ],
+   "this": "n3",
+   "content": [
+    "n18"
+   ]
+  },
+  "AccessibleShutdownContent": {
+   "nodes": [
+    "n4",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n44",
+    "n45",
+    "n46",
+    "n47",
+    "n48",
+    "n49",
+    "n50",
+    "n51",
+    "n52",
+    "n53"
+   ],
+   "roots": [
+    "n4",
+    "n34",
+    "n35",
+    "n36",
+    "n38",
+    "n39",
+    "n42",
+    "n45",
+    "n49",
+    "n52",
+    "n53"
+   ],
+   "this": "n4",
+   "content": null
+  },
+  "StaticResources": {
+   "nodes": [
+    "n5",
+    "n54",
+    "n55"
+   ],
+   "roots": [
+    "n5",
+    "n54",
+    "n55"
+   ],
+   "this": "n5",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 888,
   "steps": 808,
-  "nodes": 51,
-  "roots": 22,
+  "nodes": 55,
+  "roots": 26,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

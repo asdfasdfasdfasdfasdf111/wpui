@@ -4,17 +4,24 @@
  "source": "sysui/blobs/ShellChrome/uib_50.bin",
  "roots": [
   "n1",
-  "n5"
+  "n2",
+  "n6"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:OVERLAYS",
+   "type": "this:Overlays",
    "name": null,
-   "subtree": 5
+   "subtree": 4
   },
   {
-   "id": "n5",
+   "id": "n2",
+   "type": "this:OverlayHost",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n6",
    "type": "OverlayHost",
    "name": null,
    "subtree": 1
@@ -22,50 +29,65 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:OVERLAYS",
+   "type": "this:Overlays",
    "typeIndex": null,
+   "class": "Overlays",
    "props": {
     "Content": [
-     "n2",
-     "n6"
+     "n3"
     ]
    }
   },
   "n2": {
-   "type": "private_UpdateNocenterPanelMaximumHeight",
-   "typeIndex": 167,
+   "type": "this:OverlayHost",
+   "typeIndex": null,
+   "class": "OverlayHost",
    "props": {
-    "Children": [
-     "n3",
-     "n4"
+    "Content": [
+     "n7"
     ]
    }
   },
   "n3": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "class": "Overlays",
+   "props": {
+    "Children": [
+     "n4",
+     "n5"
+    ]
+   }
+  },
+  "n4": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "Overlays",
    "props": {
     "Name": "DebugOverlay"
    }
   },
-  "n4": {
+  "n5": {
    "type": "CollapseMenus",
    "typeIndex": 258,
+   "class": "Overlays",
    "props": {
     "Name": "Repeater",
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n5": {
+  "n6": {
    "type": "OverlayHost",
    "typeIndex": 932,
+   "class": "Overlays",
    "props": {
     "Uri": "?sym#4"
    }
   },
-  "n6": {
+  "n7": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "OverlayHost",
    "props": {
     "Name": "Host"
    }
@@ -75,12 +97,45 @@
   "Overlays",
   "OverlayHost"
  ],
+ "classGroups": {
+  "Overlays": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "roots": [
+    "n1",
+    "n6"
+   ],
+   "this": "n1",
+   "content": [
+    "n3"
+   ]
+  },
+  "OverlayHost": {
+   "nodes": [
+    "n2",
+    "n7"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": [
+    "n7"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 61,
   "steps": 58,
-  "nodes": 6,
-  "roots": 2,
+  "nodes": 7,
+  "roots": 3,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

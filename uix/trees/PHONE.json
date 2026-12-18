@@ -5,23 +5,44 @@
  "roots": [
   "n1",
   "n2",
-  "n3"
+  "n3",
+  "n4",
+  "n5",
+  "n6"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:PHONE",
+   "type": "this:Globals",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n2",
-   "type": "ChromeAdapter",
+   "type": "this:CallProgressAdapter",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n3",
+   "type": "this:SimSecurityAdapter",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "this:ECallDialerAdapter",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "ChromeAdapter",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
    "type": "ApplicationBarUIAProxy",
    "name": null,
    "subtree": 1
@@ -29,13 +50,33 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:PHONE",
+   "type": "this:Globals",
    "typeIndex": null,
+   "class": "Globals",
    "props": {}
   },
   "n2": {
+   "type": "this:CallProgressAdapter",
+   "typeIndex": null,
+   "class": "CallProgressAdapter",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:SimSecurityAdapter",
+   "typeIndex": null,
+   "class": "SimSecurityAdapter",
+   "props": {}
+  },
+  "n4": {
+   "type": "this:ECallDialerAdapter",
+   "typeIndex": null,
+   "class": "ECallDialerAdapter",
+   "props": {}
+  },
+  "n5": {
    "type": "ChromeAdapter",
    "typeIndex": 715,
+   "class": "Globals",
    "props": {
     "PhoneDisplayingMinimizedBar": "?get",
     "PhoneDisplayingIncomingCall": "?get",
@@ -49,9 +90,10 @@
     "PhoneUiOrientationAngle": "?call.PlaceholderText"
    }
   },
-  "n3": {
+  "n6": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "CallProgressAdapter",
    "props": {}
   }
  },
@@ -62,12 +104,59 @@
   "ECallDialerAdapter",
   "ExpandedState"
  ],
+ "classGroups": {
+  "Globals": {
+   "nodes": [
+    "n1",
+    "n5"
+   ],
+   "roots": [
+    "n1",
+    "n5"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "CallProgressAdapter": {
+   "nodes": [
+    "n2",
+    "n6"
+   ],
+   "roots": [
+    "n2",
+    "n6"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "SimSecurityAdapter": {
+   "nodes": [
+    "n3"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": null
+  },
+  "ECallDialerAdapter": {
+   "nodes": [
+    "n4"
+   ],
+   "roots": [
+    "n4"
+   ],
+   "this": "n4",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 633,
   "steps": 508,
-  "nodes": 3,
-  "roots": 3,
+  "nodes": 6,
+  "roots": 6,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

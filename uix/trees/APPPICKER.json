@@ -5,93 +5,163 @@
  "roots": [
   "n1",
   "n2",
+  "n3",
   "n4",
+  "n5",
+  "n6",
+  "n7",
   "n8",
   "n9",
-  "n22",
-  "n23",
-  "n31",
+  "n10",
+  "n11",
+  "n12",
+  "n14",
+  "n18",
+  "n19",
   "n32",
   "n33",
-  "n39",
-  "n40",
-  "n47"
+  "n41",
+  "n42",
+  "n43",
+  "n49",
+  "n50",
+  "n57"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:APPPICKER",
    "name": null,
-   "subtree": 30
+   "subtree": 1
   },
   {
    "id": "n2",
+   "type": "this:AppPickerStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "this:InteractionGuard",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n4",
+   "type": "this:AccessibleInteractionGuard",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "this:AppPickerOverlayInfo",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n6",
+   "type": "this:AppPickerHost",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "this:AboveLockHelper",
+   "name": null,
+   "subtree": 13
+  },
+  {
+   "id": "n8",
+   "type": "this:Default",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n9",
+   "type": "this:AppsContainerScroller",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n10",
+   "type": "this:AppItemUI",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n11",
+   "type": "this:AppIconUI",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n12",
    "type": "totalSystemTrayHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n4",
+   "id": "n14",
    "type": "AppPickerStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n8",
+   "id": "n18",
    "type": "SizeAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n9",
+   "id": "n19",
    "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n22",
+   "id": "n32",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n23",
+   "id": "n33",
    "type": "AnimDuration",
    "name": "SlideRightFadeOut",
    "subtree": 6
   },
   {
-   "id": "n31",
+   "id": "n41",
    "type": "RotationAnimations",
    "name": null,
    "subtree": 3
   },
   {
-   "id": "n32",
+   "id": "n42",
    "type": "SiblingPanel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n33",
+   "id": "n43",
    "type": "AboveLockHelper",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n39",
+   "id": "n49",
    "type": "visible",
    "name": "Dragger",
    "subtree": 2
   },
   {
-   "id": "n40",
+   "id": "n50",
    "type": "AppItemUI",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n47",
+   "id": "n57",
    "type": "AsyncImage",
    "name": null,
    "subtree": 1
@@ -101,88 +171,177 @@
   "n1": {
    "type": "this:APPPICKER",
    "typeIndex": null,
-   "props": {
-    "Content": [
-     "n3",
-     "n6",
-     "n10",
-     "n34",
-     "n41",
-     "n44",
-     "n48"
-    ],
-    "Input": [
-     "n5"
-    ]
-   }
+   "class": null,
+   "props": {}
   },
   "n2": {
-   "type": "totalSystemTrayHeight",
-   "typeIndex": 21,
+   "type": "this:AppPickerStyle",
+   "typeIndex": null,
+   "class": "AppPickerStyle",
    "props": {}
   },
   "n3": {
+   "type": "this:InteractionGuard",
+   "typeIndex": null,
+   "class": "InteractionGuard",
+   "props": {
+    "Content": [
+     "n13"
+    ],
+    "Input": [
+     "n15"
+    ]
+   }
+  },
+  "n4": {
+   "type": "this:AccessibleInteractionGuard",
+   "typeIndex": null,
+   "class": "AccessibleInteractionGuard",
+   "props": {}
+  },
+  "n5": {
+   "type": "this:AppPickerOverlayInfo",
+   "typeIndex": null,
+   "class": "AppPickerOverlayInfo",
+   "props": {
+    "Content": [
+     "n16"
+    ]
+   }
+  },
+  "n6": {
+   "type": "this:AppPickerHost",
+   "typeIndex": null,
+   "class": "AppPickerHost",
+   "props": {}
+  },
+  "n7": {
+   "type": "this:AboveLockHelper",
+   "typeIndex": null,
+   "class": "AboveLockHelper",
+   "props": {
+    "Content": [
+     "n20"
+    ]
+   }
+  },
+  "n8": {
+   "type": "this:Default",
+   "typeIndex": null,
+   "class": "Default",
+   "props": {
+    "Content": [
+     "n44"
+    ]
+   }
+  },
+  "n9": {
+   "type": "this:AppsContainerScroller",
+   "typeIndex": null,
+   "class": "AppsContainerScroller",
+   "props": {
+    "Content": [
+     "n51"
+    ]
+   }
+  },
+  "n10": {
+   "type": "this:AppItemUI",
+   "typeIndex": null,
+   "class": "AppItemUI",
+   "props": {
+    "Content": [
+     "n54"
+    ]
+   }
+  },
+  "n11": {
+   "type": "this:AppIconUI",
+   "typeIndex": null,
+   "class": "AppIconUI",
+   "props": {
+    "Content": [
+     "n58"
+    ]
+   }
+  },
+  "n12": {
+   "type": "totalSystemTrayHeight",
+   "typeIndex": 21,
+   "class": "AppPickerStyle",
+   "props": {}
+  },
+  "n13": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "InteractionGuard",
    "props": {
     "Name": "Root",
     "Layout": "Form"
    }
   },
-  "n4": {
+  "n14": {
    "type": "AppPickerStyle",
    "typeIndex": 496,
+   "class": "InteractionGuard",
    "props": {}
   },
-  "n5": {
+  "n15": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
+   "class": "InteractionGuard",
    "props": {
     "Name": "Clicker"
    }
   },
-  "n6": {
+  "n16": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "AppPickerOverlayInfo",
    "props": {
     "Children": [
-     "n7"
+     "n17"
     ]
    }
   },
-  "n7": {
+  "n17": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "AppPickerOverlayInfo",
    "props": {
     "Name": "Host",
     "AutomationId": "Host"
    }
   },
-  "n8": {
+  "n18": {
    "type": "SizeAnimation",
    "typeIndex": 96,
+   "class": "AppPickerOverlayInfo",
    "props": {}
   },
-  "n9": {
+  "n19": {
    "type": "Handlebar",
    "typeIndex": 11,
+   "class": "AboveLockHelper",
    "props": {}
   },
-  "n10": {
+  "n20": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "AboveLockHelper",
    "props": {
     "Name": "Background",
     "Visible": false,
     "Children": [
-     "n11",
-     "n21"
+     "n21",
+     "n31"
     ]
    }
   },
-  "n11": {
+  "n21": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "AboveLockHelper",
    "props": {
     "Name": "RotatedRoot",
     "CenterPointPercent": [
@@ -197,43 +356,46 @@
      "?get"
     ],
     "Children": [
-     "n12"
+     "n22"
     ]
    }
   },
-  "n12": {
+  "n22": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "AboveLockHelper",
    "props": {
     "Name": "ContentRoot",
     "Margins": "?static.AppPicker_Root_Panel",
     "Layout": "VerticalFlow",
     "Animations": [
-     "n13"
+     "n23"
     ],
     "Children": [
-     "n18",
-     "n19"
+     "n28",
+     "n29"
     ]
    }
   },
-  "n13": {
+  "n23": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "AboveLockHelper",
    "props": {
     "Name": "SlideLeftFadeIn",
     "Type": 1,
     "Keyframes": [
-     "n14",
-     "n15",
-     "n16",
-     "n17"
+     "n24",
+     "n25",
+     "n26",
+     "n27"
     ]
    }
   },
-  "n14": {
+  "n24": {
    "type": "ChromeAppBarUI",
    "typeIndex": 157,
+   "class": "AboveLockHelper",
    "props": {
     "Time": 0.0,
     "Value": "?static.AppPicker_PageSlideAnimationOffset",
@@ -243,54 +405,60 @@
     ]
    }
   },
-  "n15": {
+  "n25": {
    "type": "ChromeAppBarUI",
    "typeIndex": 157,
+   "class": "AboveLockHelper",
    "props": {
     "Time": 0.3499999940395355,
     "Value": 0.0
    }
   },
-  "n16": {
+  "n26": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "AboveLockHelper",
    "props": {
     "Time": 0.0,
     "Value": 0.0
    }
   },
-  "n17": {
+  "n27": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "AboveLockHelper",
    "props": {
     "Time": 0.009999999776482582,
     "Value": 1.0
    }
   },
-  "n18": {
+  "n28": {
    "type": "AppsContainerScroller",
    "typeIndex": 499,
+   "class": "AboveLockHelper",
    "props": {
     "ItemInvoked": "?get",
     "AboveLockHelper": "?sym#13"
    }
   },
-  "n19": {
+  "n29": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "AboveLockHelper",
    "props": {
     "Alignment": [
      1,
      3
     ],
     "Children": [
-     "n20"
+     "n30"
     ]
    }
   },
-  "n20": {
+  "n30": {
    "type": "ClickableLabel",
    "typeIndex": 500,
+   "class": "AboveLockHelper",
    "props": {
     "Name": "LensMarket",
     "Style": "?static.ExtraLargeHigh",
@@ -298,34 +466,38 @@
     "AutomationId": "LensMarketLabelInstance"
    }
   },
-  "n21": {
+  "n31": {
    "type": "InteractionGuard",
    "typeIndex": 492,
+   "class": "AboveLockHelper",
    "props": {}
   },
-  "n22": {
+  "n32": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "AboveLockHelper",
    "props": {}
   },
-  "n23": {
+  "n33": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "AboveLockHelper",
    "props": {
     "Name": "SlideRightFadeOut",
     "Type": 2,
     "Keyframes": [
-     "n24",
-     "n25",
-     "n26",
-     "n27",
-     "n28"
+     "n34",
+     "n35",
+     "n36",
+     "n37",
+     "n38"
     ]
    }
   },
-  "n24": {
+  "n34": {
    "type": "ChromeAppBarUI",
    "typeIndex": 157,
+   "class": "AboveLockHelper",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
@@ -335,48 +507,54 @@
     ]
    }
   },
-  "n25": {
+  "n35": {
    "type": "ChromeAppBarUI",
    "typeIndex": 157,
+   "class": "AboveLockHelper",
    "props": {
     "Time": 0.3499999940395355,
     "Value": "?static.AppPicker_PageSlideAnimationOffset"
    }
   },
-  "n26": {
+  "n36": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "AboveLockHelper",
    "props": {
     "Time": 0.0,
     "Value": 1.0
    }
   },
-  "n27": {
+  "n37": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "AboveLockHelper",
    "props": {
     "Time": 0.3400000035762787,
     "Value": 1.0
    }
   },
-  "n28": {
+  "n38": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "AboveLockHelper",
    "props": {
     "Time": 0.3499999940395355,
     "Value": 0.0
    }
   },
-  "n29": {
+  "n39": {
    "type": "UpdateCanBeExpandedLater",
    "typeIndex": 16,
+   "class": "AboveLockHelper",
    "props": {
-    "Options": "n30"
+    "Options": "n40"
    }
   },
-  "n30": {
+  "n40": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
+   "class": "AboveLockHelper",
    "props": {
     "#65535": [
      "None",
@@ -387,31 +565,35 @@
     ]
    }
   },
-  "n31": {
+  "n41": {
    "type": "RotationAnimations",
    "typeIndex": 498,
+   "class": "AboveLockHelper",
    "props": {
-    "PageRotation": "n29"
+    "PageRotation": "n39"
    }
   },
-  "n32": {
+  "n42": {
    "type": "SiblingPanel",
    "typeIndex": 14,
+   "class": "AboveLockHelper",
    "props": {
     "Source": "?get",
     "Visible": false
    }
   },
-  "n33": {
+  "n43": {
    "type": "AboveLockHelper",
    "typeIndex": 495,
+   "class": "AboveLockHelper",
    "props": {
     "DisplayViewModel": null
    }
   },
-  "n34": {
+  "n44": {
    "type": "command",
    "typeIndex": 256,
+   "class": "Default",
    "props": {
     "Name": "AppsContainer",
     "Orientation": 0,
@@ -419,24 +601,26 @@
     "FadeSize": 0.0,
     "MaximumSize": "?static.AppPicker_Scroller_PanelMaxSize",
     "Children": [
-     "n35",
-     "n37"
+     "n45",
+     "n47"
     ]
    }
   },
-  "n35": {
+  "n45": {
    "type": "CollapseMenus",
    "typeIndex": 258,
+   "class": "Default",
    "props": {
     "Name": "AppPickerRepeater",
     "AutomationId": "LensPickerRepeaterInstance",
-    "Layout": "n36",
+    "Layout": "n46",
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n36": {
+  "n46": {
    "type": "RawSizeAnimation",
    "typeIndex": 254,
+   "class": "Default",
    "props": {
     "ReferenceSize": "?static.AppPicker_AppPickerRepeater_GridLayout_ReferenceSize",
     "Orientation": 1,
@@ -445,9 +629,10 @@
     "Spacing": "?static.AppPicker_AppPickerRepeater_GridLayout_Spacing"
    }
   },
-  "n37": {
+  "n47": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "Default",
    "props": {
     "Name": "LonelyLenses",
     "Style": "?static.LargeMidLoose",
@@ -460,28 +645,31 @@
     "AutomationId": "LonelyLensesInstance"
    }
   },
-  "n38": {
+  "n48": {
    "type": "Letterbox",
    "typeIndex": 505,
+   "class": "Default",
    "props": {
     "BackgroundColor": "?prop#1341",
     "Source": "?call.DragRelativeToLastPosition"
    }
   },
-  "n39": {
+  "n49": {
    "type": "visible",
    "typeIndex": 506,
+   "class": "Default",
    "props": {
     "Name": "Dragger",
-    "ScrollModel": "n38",
+    "ScrollModel": "n48",
     "HandlerStage": 6,
     "InertiaEnabled": true,
     "AccordionEnabled": true
    }
   },
-  "n40": {
+  "n50": {
    "type": "AppItemUI",
    "typeIndex": 508,
+   "class": "Default",
    "props": {
     "AppItem": "?get",
     "ItemInvoked": "?MathAdd",
@@ -490,58 +678,64 @@
     "AutomationId": "LensItemInstance"
    }
   },
-  "n41": {
+  "n51": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "AppsContainerScroller",
    "props": {
     "Name": "Background",
     "Children": [
-     "n42",
-     "n43"
+     "n52",
+     "n53"
     ]
    }
   },
-  "n42": {
+  "n52": {
    "type": "AppLockAndMaskUI",
    "typeIndex": 509,
+   "class": "AppsContainerScroller",
    "props": {
     "Name": "AppLockAndMask",
     "Visible": null,
     "AutomationId": "AppLockAndMask"
    }
   },
-  "n43": {
+  "n53": {
    "type": "AppIconUI",
    "typeIndex": 510,
+   "class": "AppsContainerScroller",
    "props": {
     "InstallDir": "?get",
     "AppTitle": "?get",
     "AutomationId": "AppIcon"
    }
   },
-  "n44": {
+  "n54": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "AppItemUI",
    "props": {
     "Name": "Root",
     "Children": [
-     "n45"
+     "n55"
     ]
    }
   },
-  "n45": {
+  "n55": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "AppItemUI",
    "props": {
     "Name": "AppGraphic",
     "Children": [
-     "n46"
+     "n56"
     ]
    }
   },
-  "n46": {
+  "n56": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "AppItemUI",
    "props": {
     "Content": null,
     "Style": "?static.MediumStrongHigh",
@@ -553,25 +747,28 @@
     "AutomationId": "AppTitle"
    }
   },
-  "n47": {
+  "n57": {
    "type": "AsyncImage",
    "typeIndex": 511,
+   "class": "AppItemUI",
    "props": {}
   },
-  "n48": {
+  "n58": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "AppIconUI",
    "props": {
     "Name": "Root",
     "Children": [
-     "n49",
-     "n50"
+     "n59",
+     "n60"
     ]
    }
   },
-  "n49": {
+  "n59": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "AppIconUI",
    "props": {
     "Name": "AppLockedGraphic",
     "Alignment": [
@@ -582,9 +779,10 @@
     "Content": "res://ShellChromeAssets{ScreenResolution}!apppicker.lock.png"
    }
   },
-  "n50": {
+  "n60": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "AppIconUI",
    "props": {
     "Name": "AppLockedMask",
     "Background": "?get",
@@ -605,12 +803,200 @@
   "AppIconUI",
   "AppLockAndMaskUI"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "AppPickerStyle": {
+   "nodes": [
+    "n2",
+    "n12"
+   ],
+   "roots": [
+    "n2",
+    "n12"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "InteractionGuard": {
+   "nodes": [
+    "n3",
+    "n13",
+    "n14",
+    "n15"
+   ],
+   "roots": [
+    "n3",
+    "n14"
+   ],
+   "this": "n3",
+   "content": [
+    "n13"
+   ]
+  },
+  "AccessibleInteractionGuard": {
+   "nodes": [
+    "n4"
+   ],
+   "roots": [
+    "n4"
+   ],
+   "this": "n4",
+   "content": null
+  },
+  "AppPickerOverlayInfo": {
+   "nodes": [
+    "n5",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "roots": [
+    "n5",
+    "n18"
+   ],
+   "this": "n5",
+   "content": [
+    "n16"
+   ]
+  },
+  "AppPickerHost": {
+   "nodes": [
+    "n6"
+   ],
+   "roots": [
+    "n6"
+   ],
+   "this": "n6",
+   "content": null
+  },
+  "AboveLockHelper": {
+   "nodes": [
+    "n7",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41",
+    "n42",
+    "n43"
+   ],
+   "roots": [
+    "n7",
+    "n19",
+    "n32",
+    "n33",
+    "n41",
+    "n42",
+    "n43"
+   ],
+   "this": "n7",
+   "content": [
+    "n20"
+   ]
+  },
+  "Default": {
+   "nodes": [
+    "n8",
+    "n44",
+    "n45",
+    "n46",
+    "n47",
+    "n48",
+    "n49",
+    "n50"
+   ],
+   "roots": [
+    "n8",
+    "n49",
+    "n50"
+   ],
+   "this": "n8",
+   "content": [
+    "n44"
+   ]
+  },
+  "AppsContainerScroller": {
+   "nodes": [
+    "n9",
+    "n51",
+    "n52",
+    "n53"
+   ],
+   "roots": [
+    "n9"
+   ],
+   "this": "n9",
+   "content": [
+    "n51"
+   ]
+  },
+  "AppItemUI": {
+   "nodes": [
+    "n10",
+    "n54",
+    "n55",
+    "n56",
+    "n57"
+   ],
+   "roots": [
+    "n10",
+    "n57"
+   ],
+   "this": "n10",
+   "content": [
+    "n54"
+   ]
+  },
+  "AppIconUI": {
+   "nodes": [
+    "n11",
+    "n58",
+    "n59",
+    "n60"
+   ],
+   "roots": [
+    "n11"
+   ],
+   "this": "n11",
+   "content": [
+    "n58"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 876,
   "steps": 817,
-  "nodes": 50,
-  "roots": 13,
+  "nodes": 60,
+  "roots": 23,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

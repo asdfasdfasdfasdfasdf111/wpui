@@ -19,7 +19,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:LOADINGRESUMING",
+   "type": "this:LoadingResuming",
    "name": null,
    "subtree": 14
   },
@@ -92,8 +92,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:LOADINGRESUMING",
+   "type": "this:LoadingResuming",
    "typeIndex": null,
+   "class": "LoadingResuming",
    "props": {
     "Content": [
      "n8"
@@ -103,36 +104,43 @@
   "n2": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "LoadingResuming",
    "props": {}
   },
   "n3": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "LoadingResuming",
    "props": {}
   },
   "n4": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "LoadingResuming",
    "props": {}
   },
   "n5": {
    "type": "KeyFocus",
    "typeIndex": 148,
+   "class": "LoadingResuming",
    "props": {}
   },
   "n6": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "LoadingResuming",
    "props": {}
   },
   "n7": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "LoadingResuming",
    "props": {}
   },
   "n8": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "LoadingResuming",
    "props": {
     "Name": "Root",
     "Children": [
@@ -143,6 +151,7 @@
   "n9": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "LoadingResuming",
    "props": {
     "Name": "BufferPanel",
     "Children": [
@@ -154,6 +163,7 @@
   "n10": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "LoadingResuming",
    "props": {
     "Name": "TextOverlay",
     "Alignment": [
@@ -175,6 +185,7 @@
   "n11": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "LoadingResuming",
    "props": {
     "Type": 1,
     "Keyframes": [
@@ -186,6 +197,7 @@
   "n12": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "LoadingResuming",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
@@ -198,6 +210,7 @@
   "n13": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "LoadingResuming",
    "props": {
     "Time": 1.0,
     "Value": 1.0
@@ -206,6 +219,7 @@
   "n14": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "LoadingResuming",
    "props": {
     "Type": 2,
     "Keyframes": [
@@ -217,6 +231,7 @@
   "n15": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "LoadingResuming",
    "props": {
     "Time": 0.0,
     "RelativeTo": 1,
@@ -229,6 +244,7 @@
   "n16": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "LoadingResuming",
    "props": {
     "Time": 0.10000000149011612,
     "Value": 0.0
@@ -237,6 +253,7 @@
   "n17": {
    "type": "ProgressBar",
    "typeIndex": 896,
+   "class": "LoadingResuming",
    "props": {
     "Name": "ProgressBar",
     "Style": "?static.LoadingResumingStyle",
@@ -251,6 +268,7 @@
   "n18": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "LoadingResuming",
    "props": {
     "Name": "LoadingResumingLabel",
     "Style": "?static.ThresholdBody",
@@ -265,6 +283,7 @@
   "n19": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "LoadingResuming",
    "props": {
     "Name": "GraphicOverlay",
     "Visible": false,
@@ -276,6 +295,7 @@
   "n20": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "LoadingResuming",
    "props": {
     "Name": "Graphic",
     "SizingPolicy": 3,
@@ -286,16 +306,19 @@
   "n21": {
    "type": "LoadingResumingState",
    "typeIndex": 918,
+   "class": "LoadingResuming",
    "props": {}
   },
   "n22": {
    "type": "LoadingResumingState",
    "typeIndex": 918,
+   "class": "LoadingResuming",
    "props": {}
   },
   "n23": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "LoadingResuming",
    "props": {
     "Interval": 1000,
     "AutoRepeat": false
@@ -304,11 +327,13 @@
   "n24": {
    "type": "SizeAnimation",
    "typeIndex": 96,
+   "class": "LoadingResuming",
    "props": {}
   },
   "n25": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "LoadingResuming",
    "props": {
     "Interval": 500,
     "AutoRepeat": false
@@ -318,12 +343,62 @@
  "classes": [
   "LoadingResuming"
  ],
+ "classGroups": {
+  "LoadingResuming": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25"
+   ],
+   "this": "n1",
+   "content": [
+    "n8"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 827,
   "steps": 638,
   "nodes": 25,
   "roots": 12,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

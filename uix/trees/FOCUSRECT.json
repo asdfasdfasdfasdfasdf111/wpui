@@ -5,58 +5,72 @@
  "roots": [
   "n1",
   "n2",
-  "n17",
-  "n18",
+  "n3",
+  "n4",
   "n19",
   "n20",
   "n21",
-  "n22"
+  "n22",
+  "n23",
+  "n24"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:FOCUSRECT",
    "name": null,
-   "subtree": 15
+   "subtree": 1
   },
   {
    "id": "n2",
+   "type": "this:GlobalFocusRectState",
+   "name": null,
+   "subtree": 14
+  },
+  {
+   "id": "n3",
+   "type": "this:FocusRect",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n4",
    "type": "ThresholdCubicBezier",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n17",
-   "type": "SlideLeftFadeOut",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n18",
-   "type": "SlideLeftFadeOut",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n19",
-   "type": "DrillBackwardOut",
+   "type": "SlideLeftFadeOut",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n20",
-   "type": "AppToAppForwardIn",
+   "type": "SlideLeftFadeOut",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n21",
-   "type": "AppToAppForwardIn",
+   "type": "DrillBackwardOut",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n22",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n23",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n24",
    "type": "SearchBarContext",
    "name": null,
    "subtree": 1
@@ -67,48 +81,63 @@
    "type": "this:FOCUSRECT",
    "typeIndex": null,
    "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:GlobalFocusRectState",
+   "typeIndex": null,
+   "class": "GlobalFocusRectState",
    "props": {
     "Content": [
-     "n3",
-     "n16"
+     "n5"
     ]
    }
   },
-  "n2": {
-   "type": "ThresholdCubicBezier",
-   "typeIndex": 19,
-   "class": null,
-   "props": {}
-  },
   "n3": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
-   "class": null,
+   "type": "this:FocusRect",
+   "typeIndex": null,
+   "class": "FocusRect",
    "props": {
-    "Layout": "Anchor",
-    "Children": [
-     "n4",
-     "n7",
-     "n10",
-     "n13"
+    "Content": [
+     "n18"
     ]
    }
   },
   "n4": {
+   "type": "ThresholdCubicBezier",
+   "typeIndex": 19,
+   "class": "GlobalFocusRectState",
+   "props": {}
+  },
+  "n5": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "GlobalFocusRectState",
+   "props": {
+    "Layout": "Anchor",
+    "Children": [
+     "n6",
+     "n9",
+     "n12",
+     "n15"
+    ]
+   }
+  },
+  "n6": {
    "type": "FocusRectStrip",
    "typeIndex": 732,
-   "class": null,
+   "class": "GlobalFocusRectState",
    "props": {
     "Name": "Left",
     "Vertical": true,
     "Scale": "?call.InvalidIndex",
-    "LayoutInput": "n5"
+    "LayoutInput": "n7"
    }
   },
-  "n5": {
+  "n7": {
    "type": "RotationAnimations",
    "typeIndex": 569,
-   "class": null,
+   "class": "GlobalFocusRectState",
    "props": {
     "Left": [
      4899,
@@ -125,32 +154,32 @@
      0.0,
      0.0
     ],
-    "Bottom": "n6"
+    "Bottom": "n8"
    }
   },
-  "n6": {
+  "n8": {
    "type": "PageAnimations",
    "typeIndex": 153,
-   "class": null,
+   "class": "GlobalFocusRectState",
    "props": {
     "Id": "Parent",
     "Percent": "?get"
    }
   },
-  "n7": {
+  "n9": {
    "type": "FocusRectStrip",
    "typeIndex": 732,
-   "class": null,
+   "class": "GlobalFocusRectState",
    "props": {
     "Name": "Top",
     "Scale": "?call.InvalidIndex",
-    "LayoutInput": "n8"
+    "LayoutInput": "n10"
    }
   },
-  "n8": {
+  "n10": {
    "type": "RotationAnimations",
    "typeIndex": 569,
-   "class": null,
+   "class": "GlobalFocusRectState",
    "props": {
     "Left": [
      4899,
@@ -162,33 +191,33 @@
      0.0,
      0.0
     ],
-    "Right": "n9"
+    "Right": "n11"
    }
   },
-  "n9": {
+  "n11": {
    "type": "PageAnimations",
    "typeIndex": 153,
-   "class": null,
+   "class": "GlobalFocusRectState",
    "props": {
     "Id": "Parent",
     "Percent": "?get"
    }
   },
-  "n10": {
+  "n12": {
    "type": "FocusRectStrip",
    "typeIndex": 732,
-   "class": null,
+   "class": "GlobalFocusRectState",
    "props": {
     "Name": "Right",
     "Vertical": true,
     "Scale": "?call.InvalidIndex",
-    "LayoutInput": "n11"
+    "LayoutInput": "n13"
    }
   },
-  "n11": {
+  "n13": {
    "type": "RotationAnimations",
    "typeIndex": 569,
-   "class": null,
+   "class": "GlobalFocusRectState",
    "props": {
     "Left": [
      4899,
@@ -205,32 +234,32 @@
      0.0,
      0.0
     ],
-    "Bottom": "n12"
+    "Bottom": "n14"
    }
   },
-  "n12": {
+  "n14": {
    "type": "PageAnimations",
    "typeIndex": 153,
-   "class": null,
+   "class": "GlobalFocusRectState",
    "props": {
     "Id": "Parent",
     "Percent": "?get"
    }
   },
-  "n13": {
+  "n15": {
    "type": "FocusRectStrip",
    "typeIndex": 732,
-   "class": null,
+   "class": "GlobalFocusRectState",
    "props": {
     "Name": "Bottom",
     "Scale": "?call.InvalidIndex",
-    "LayoutInput": "n14"
+    "LayoutInput": "n16"
    }
   },
-  "n14": {
+  "n16": {
    "type": "RotationAnimations",
    "typeIndex": 569,
-   "class": null,
+   "class": "GlobalFocusRectState",
    "props": {
     "Left": [
      4899,
@@ -247,73 +276,73 @@
      1.0,
      0.0
     ],
-    "Right": "n15"
+    "Right": "n17"
    }
   },
-  "n15": {
+  "n17": {
    "type": "PageAnimations",
    "typeIndex": 153,
-   "class": null,
+   "class": "GlobalFocusRectState",
    "props": {
     "Id": "Parent",
     "Percent": "?get"
    }
   },
-  "n16": {
+  "n18": {
    "type": "CheckBoxSlideOut",
    "typeIndex": 555,
-   "class": null,
+   "class": "FocusRect",
    "props": {
     "Name": "Repeater",
     "Source": "?static.RepeatList",
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n17": {
+  "n19": {
    "type": "SlideLeftFadeOut",
    "typeIndex": 733,
-   "class": null,
+   "class": "FocusRect",
    "props": {
     "DefaultLayoutInput": "Left"
    }
   },
-  "n18": {
+  "n20": {
    "type": "SlideLeftFadeOut",
    "typeIndex": 733,
-   "class": null,
+   "class": "FocusRect",
    "props": {
     "DefaultLayoutInput": "Top"
    }
   },
-  "n19": {
+  "n21": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
-   "class": null,
+   "class": "FocusRect",
    "props": {
     "Content": null,
     "StretchingPolicy": 0
    }
   },
-  "n20": {
+  "n22": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
-   "class": null,
+   "class": "FocusRect",
    "props": {
     "Source": "?static.FocusRectHorizontalUri"
    }
   },
-  "n21": {
+  "n23": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
-   "class": null,
+   "class": "FocusRect",
    "props": {
     "Source": "?static.FocusRectVerticalUri"
    }
   },
-  "n22": {
+  "n24": {
    "type": "SearchBarContext",
    "typeIndex": 43,
-   "class": null,
+   "class": "FocusRect",
    "props": {}
   }
  },
@@ -323,14 +352,77 @@
   "FocusRectStrip",
   "FocusRectGlobals"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "GlobalFocusRectState": {
+   "nodes": [
+    "n2",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17"
+   ],
+   "roots": [
+    "n2",
+    "n4"
+   ],
+   "this": "n2",
+   "content": [
+    "n5"
+   ]
+  },
+  "FocusRect": {
+   "nodes": [
+    "n3",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24"
+   ],
+   "roots": [
+    "n3",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24"
+   ],
+   "this": "n3",
+   "content": [
+    "n18"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 220,
   "steps": 212,
-  "nodes": 22,
-  "roots": 8,
+  "nodes": 24,
+  "roots": 10,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

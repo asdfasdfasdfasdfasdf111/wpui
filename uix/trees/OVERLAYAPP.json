@@ -4,17 +4,38 @@
  "source": "sysui/blobs/ShellChrome/uib_49.bin",
  "roots": [
   "n1",
-  "n10"
+  "n2",
+  "n3",
+  "n4",
+  "n13"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:OVERLAYAPP",
    "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "this:OverlayAppComponentInfo",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "this:OverlayAppHostUI",
+   "name": null,
    "subtree": 9
   },
   {
-   "id": "n10",
+   "id": "n4",
+   "type": "this:NonAccessibleOverlayAppHostUI",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
    "type": "ActionCenterPanelRightOffset",
    "name": null,
    "subtree": 1
@@ -24,25 +45,46 @@
   "n1": {
    "type": "this:OVERLAYAPP",
    "typeIndex": null,
+   "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:OverlayAppComponentInfo",
+   "typeIndex": null,
+   "class": "OverlayAppComponentInfo",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:OverlayAppHostUI",
+   "typeIndex": null,
+   "class": "OverlayAppHostUI",
    "props": {
     "Content": [
-     "n2"
+     "n5"
     ]
    }
   },
-  "n2": {
+  "n4": {
+   "type": "this:NonAccessibleOverlayAppHostUI",
+   "typeIndex": null,
+   "class": "NonAccessibleOverlayAppHostUI",
+   "props": {}
+  },
+  "n5": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "OverlayAppHostUI",
    "props": {
     "Name": "MainPanel",
     "Children": [
-     "n3"
+     "n6"
     ]
    }
   },
-  "n3": {
+  "n6": {
    "type": "EatSipBubbledClicks",
    "typeIndex": 898,
+   "class": "OverlayAppHostUI",
    "props": {
     "Name": "OverlayAppContent",
     "CompositionHandle": [
@@ -52,43 +94,17 @@
     "Visible": false,
     "LayoutInput": "?sym#3",
     "Animations": [
-     "n4",
-     "n7"
+     "n7",
+     "n10"
     ]
-   }
-  },
-  "n4": {
-   "type": "AnimDuration",
-   "typeIndex": 15,
-   "props": {
-    "Type": 1,
-    "Keyframes": [
-     "n5",
-     "n6"
-    ]
-   }
-  },
-  "n5": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "props": {
-    "Time": 0.0,
-    "Value": 0.0
-   }
-  },
-  "n6": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "props": {
-    "Time": 0.5,
-    "Value": 1.0
    }
   },
   "n7": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "OverlayAppHostUI",
    "props": {
-    "Type": 2,
+    "Type": 1,
     "Keyframes": [
      "n8",
      "n9"
@@ -98,23 +114,56 @@
   "n8": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "OverlayAppHostUI",
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0
+   }
+  },
+  "n9": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "OverlayAppHostUI",
+   "props": {
+    "Time": 0.5,
+    "Value": 1.0
+   }
+  },
+  "n10": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "class": "OverlayAppHostUI",
+   "props": {
+    "Type": 2,
+    "Keyframes": [
+     "n11",
+     "n12"
+    ]
+   }
+  },
+  "n11": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "OverlayAppHostUI",
    "props": {
     "Time": 0.0,
     "Value": 1.0,
     "RelativeTo": 1
    }
   },
-  "n9": {
+  "n12": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "OverlayAppHostUI",
    "props": {
     "Time": 0.5,
     "Value": 0.0
    }
   },
-  "n10": {
+  "n13": {
    "type": "ActionCenterPanelRightOffset",
    "typeIndex": 266,
+   "class": "OverlayAppHostUI",
    "props": {
     "ContributesToHeight": false,
     "ContributesToWidth": false
@@ -126,12 +175,67 @@
   "OverlayAppHostUI",
   "NonAccessibleOverlayAppHostUI"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "OverlayAppComponentInfo": {
+   "nodes": [
+    "n2"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "OverlayAppHostUI": {
+   "nodes": [
+    "n3",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13"
+   ],
+   "roots": [
+    "n3",
+    "n13"
+   ],
+   "this": "n3",
+   "content": [
+    "n5"
+   ]
+  },
+  "NonAccessibleOverlayAppHostUI": {
+   "nodes": [
+    "n4"
+   ],
+   "roots": [
+    "n4"
+   ],
+   "this": "n4",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 241,
   "steps": 232,
-  "nodes": 10,
-  "roots": 2,
+  "nodes": 13,
+  "roots": 5,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

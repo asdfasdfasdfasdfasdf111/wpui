@@ -4,17 +4,24 @@
  "source": "sysui/blobs/ShellChrome/uib_91.bin",
  "roots": [
   "n1",
-  "n4"
+  "n2",
+  "n5"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:SYSTEMVIEWCHROMEACTIONSOVERLAY",
+   "type": "this:SystemViewChromeActionsMouseInvokeOverlayInfo",
    "name": null,
-   "subtree": 3
+   "subtree": 2
   },
   {
-   "id": "n4",
+   "id": "n2",
+   "type": "this:SystemViewChromeActionsOverlayHost",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n5",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
@@ -22,26 +29,38 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:SYSTEMVIEWCHROMEACTIONSOVERLAY",
+   "type": "this:SystemViewChromeActionsMouseInvokeOverlayInfo",
    "typeIndex": null,
+   "class": "SystemViewChromeActionsMouseInvokeOverlayInfo",
    "props": {
     "Content": [
-     "n2",
      "n3"
     ]
    }
   },
   "n2": {
+   "type": "this:SystemViewChromeActionsOverlayHost",
+   "typeIndex": null,
+   "class": "SystemViewChromeActionsOverlayHost",
+   "props": {
+    "Content": [
+     "n4"
+    ]
+   }
+  },
+  "n3": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "SystemViewChromeActionsMouseInvokeOverlayInfo",
    "props": {
     "Name": "SystemViewChromeActionsInvokeHost",
     "AutomationId": "?get"
    }
   },
-  "n3": {
+  "n4": {
    "type": "MouseViewChromeActionsGestureSource",
    "typeIndex": 818,
+   "class": "SystemViewChromeActionsOverlayHost",
    "props": {
     "Name": "MouseEdgeGestureSource",
     "ViewChromeGestureCommand": "?sym#4",
@@ -49,9 +68,10 @@
     "MouseCursorModel": "?get"
    }
   },
-  "n4": {
+  "n5": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "SystemViewChromeActionsOverlayHost",
    "props": {}
   }
  },
@@ -60,12 +80,43 @@
   "SystemViewChromeActionsOverlayHost",
   "SystemViewChromeActionsMouseOverlay"
  ],
+ "classGroups": {
+  "SystemViewChromeActionsMouseInvokeOverlayInfo": {
+   "nodes": [
+    "n1",
+    "n3"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": "n1",
+   "content": [
+    "n3"
+   ]
+  },
+  "SystemViewChromeActionsOverlayHost": {
+   "nodes": [
+    "n2",
+    "n4",
+    "n5"
+   ],
+   "roots": [
+    "n2",
+    "n5"
+   ],
+   "this": "n2",
+   "content": [
+    "n4"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 82,
   "steps": 82,
-  "nodes": 4,
-  "roots": 2,
+  "nodes": 5,
+  "roots": 3,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

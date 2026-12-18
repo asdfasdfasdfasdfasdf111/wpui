@@ -227,7 +227,7 @@ def build_apps_canvas(T):
     pi = T.props(n_idx)
     h44 = nums(pi.get("MaximumSize"))
     hh = h44[1] if h44 and len(h44) == 2 else 44.0
-    boxes.append(box(0, 52, W, hh, "Index", "downloadState · " + n_idx + " · ListHelperAdapter",
+    boxes.append(box(0, 52, W, hh, "Index", "downloadState · " + n_idx,
                      T.src(n_idx, ["MinimumSize", "MaximumSize", "Margins", "Layout"]) +
                      [D("h = MaximumSize[1] = %g ; Margins[3] = %g" % (hh, (nums(pi.get("Margins")) or [0, 0, 0, 0])[3]))],
                      cls="header"))
@@ -341,46 +341,65 @@ def build_gridcell_canvas(G, csizes):
 # --------------------------------------------------------------------------- #
 def build_tile_canvas(T):
     boxes = []
-    x0, y0 = 40, 120
-    boxes.append(box(x0, y0, CELL * 2, CELL * 2, "TILETEMPLATEDEFAULT", "1 个 tile = 2×2 格（假设）· this:TILETEMPLATEDEFAULT",
-                     [A("tile 大小假设 2×2 格；TileSize 是 ?sym#3（没解出来）")], cls="tile c0"))
-    # BackgroundGraphic: Layout=Dock, HorizontalAlignment=1
+    X0, Y0, SZ = 40, 56, CELL * 2            # 2×2 格 = 152 px
+
+    boxes.append(box(24, 22, 360, 20, "TILETEMPLATEDEFAULT · this:TILETEMPLATEDEFAULT",
+                     "1 个 tile 假设 = 2×2 格（152×152）", [A("tile 尺寸假设 2×2 格；TileSize=?sym#3 没解出来")], cls="tag"))
+
+    # tile 本体
+    boxes.append(box(X0, Y0, SZ, SZ, "", "", [A("tile 盒 152×152（假设）")], cls="tile c0"))
+
+    # BackgroundGraphic: Layout=Dock, HorizontalAlignment=1 → 撑满
     n_bg = T.one(typ="GroupHeader", name="BackgroundGraphic")
-    boxes.append(box(x0 + 2, y0 + 2, CELL * 2 - 4, CELL * 2 - 4, "BackgroundGraphic", "GroupHeader · " + n_bg + " · Layout=Dock",
-                     T.src(n_bg) + [D("Layout=Dock / HorizontalAlignment=1 → 撑满 tile")], cls="bg"))
+    boxes.append(box(X0 + 2, Y0 + 2, SZ - 4, SZ - 4, "BackgroundGraphic",
+                     "GroupHeader · " + n_bg + " · Layout=Dock, HorizontalAlignment=1",
+                     T.src(n_bg) + [D("Layout=Dock → 撑满 tile（x,y,w,h 都来自这个 Dock 假设）")], cls="bg"))
+
     # Badge: Alignment [3,3] → 右下
     n_b = T.one(typ="BadgeCountOrGlyph")
-    boxes.append(box(x0 + CELL * 2 - 30, y0 + CELL * 2 - 30, 26, 26, "Badge", "BadgeCountOrGlyph · " + n_b + " · Alignment [3,3]",
-                     T.src(n_b) + [A("Alignment [3,3] → 右下（枚举解释见下）；26×26 假定")], cls="badge"))
-    # ShortNameTextPanel: Alignment [1,3]，LayoutInput Client
+    boxes.append(box(X0 + SZ - 32, Y0 + SZ - 32, 26, 26, "Badge", "BadgeCountOrGlyph · " + n_b,
+                     T.src(n_b) + [D("Alignment [3,3] → 右下角；26×26 假定")], cls="badge"))
+
+    # ShortNameTextPanel: Alignment [1,3] → 左下
     n_p = T.one(typ="downloadState", name="ShortNameTextPanel")
-    boxes.append(box(x0 + 4, y0 + CELL * 2 - 34, CELL * 2 - 8, 30, "ShortNameTextPanel", "downloadState · " + n_p + " · Alignment [1,3]",
-                     T.src(n_p) + [A("Alignment [1,3] → 左下；高 30 假定")], cls="text"))
-    # ShortNameText: style -> RecentlyAlpha
+    boxes.append(box(X0 + 4, Y0 + SZ - 40, SZ - 60, 34, "ShortNameTextPanel", "downloadState · " + n_p,
+                     T.src(n_p) + [D("Alignment [1,3] → 左下；LayoutInput=Client → 撑宽（宽=slightly）"),
+                                   A("高 34 假定")], cls="text"))
+
+    # ShortNameText: BoundsType 7, Style -> n9
     n_t = T.one(typ="Invoke_Invoke")
-    boxes.append(box(x0 + 8, y0 + CELL * 2 - 30, 120, 22, "ShortNameText", "Invoke_Invoke · " + n_t + " · BoundsType 7",
-                     T.src(n_t, ["BoundsType", "Style"]) + [A("宽度 120 假定")], cls="text small"))
+    boxes.append(box(X0 + 8, Y0 + SZ - 30, SZ - 76, 22, "ShortNameText", "Invoke_Invoke · " + n_t + " · BoundsType 7",
+                     T.src(n_t, ["BoundsType", "Style"]) + [A("w/h 假定")], cls="text small"))
+
+    # Style → RecentlyAlpha 的 callout
     n_s = T.one(typ="RecentlyAlpha")
-    boxes.append(box(x0 + 8, y0 + CELL * 2 - 30, 120, 22, "RecentlyAlpha (Style)", "RecentlyAlpha · " + n_s,
-                     T.src(n_s), cls="text small style"))
+    boxes.append(box(220, Y0, 236, 88, "Style → RecentlyAlpha (" + n_s + ")",
+                     "FontFace / FontSize = ?static.* （静态属性没解出来）",
+                     T.src(n_s) + [D("ShortNameText.Style = \"%s\" → 这是它的 Style 对象" % n_s)], cls="callout"))
+
+    # 其它节点：HighContrastBorder（没尺寸）
+    n_hb = T.one(typ="GroupHeader", name="HighContrastBorder")
+    boxes.append(box(220, Y0 + 100, 236, 30, "HighContrastBorder", "GroupHeader · " + n_hb + " · StretchingPolicy=1",
+                     T.src(n_hb) + [A("无尺寸/可见性属性 → 没画进 tile")], cls="text small"))
 
     # Alignment 枚举解释表（假设）
     rows = [
         ("[1,1]", "左 / 上（Near）", "StaticBackgroundGraphic n87、BackgroundParallax n46"),
-        ("[1,3]", "左 / 下（Near/Far）", "ShortNameTextPanel n7"),
+        ("[1,3]", "左 / 下（Near·Far）", "ShortNameTextPanel n7 → ShortNameText n8"),
         ("[3,3]", "右 / 下（Far）", "BadgeCountOrGlyph n6"),
         ("[3,2]", "右 / 中", "GridRearrangeActive n100"),
         ("[2,2]", "中 / 中", "Label FocusedItem n23"),
         ("[4,4]", "Client（撑满）", "GroupHeader FilterListHelper n28"),
     ]
-    yy = 400
+    boxes.append(box(24, 248, 400, 20, "Alignment 枚举解释（假设，没有 enum 表）", "", [A("枚举含义是假设")], cls="tag"))
+    yy = 272
     for v, mean, who in rows:
-        boxes.append(box(24, yy, 60, 22, v, "", [A("枚举含义是**假设**（没有 enum 表）")], cls="tag"))
-        boxes.append(box(92, yy, 380, 22, mean + "   ← " + who, "", [A("假设")], cls="tag2"))
+        boxes.append(box(24, yy, 52, 22, v, "", [A("枚举含义是**假设**")], cls="tag"))
+        boxes.append(box(84, yy, 420, 22, mean + "   ← " + who, "", [A("假设")], cls="tag2"))
         yy += 26
     return {"title": "TILETEMPLATEDEFAULT · 一个磁贴（按 Alignment 摆）",
-            "sub": "TILETEMPLATEDEFAULT 的 9 个节点：this → GroupHeader Root → HighContrastBorder / BackgroundGraphic → Badge + ShortNameTextPanel → ShortNameText(Style→RecentlyAlpha)",
-            "w": 480, "h": 620, "boxes": boxes}
+            "sub": "TILETEMPLATEDEFAULT 的 9 个节点：this:TILETEMPLATEDEFAULT → GroupHeader Root →{ HighContrastBorder, BackgroundGraphic →{ Badge, ShortNameTextPanel → ShortNameText(Style→RecentlyAlpha) } }",
+            "w": 480, "h": 470, "boxes": boxes}
 
 
 # --------------------------------------------------------------------------- #
@@ -432,6 +451,7 @@ main{padding:14px 18px}
 .bx.search{background:#161b21;border-color:#2b333c;color:#9aa7b5}
 .bx.badge{background:#c2404d;border-color:#fff;color:#fff}
 .bx.cellpad{border:1px dashed #5a4a2a;background:#191408;color:#e0c98a}
+.bx.callout{border:1px dashed #5a3f5a;background:#120d12;color:#ff9ee0}
 #tip{position:fixed;left:0;top:0;max-width:460px;background:#0b0e11;border:1px solid #3a4652;
      padding:6px 9px;font-size:11px;line-height:1.5;display:none;z-index:50;pointer-events:none;
      box-shadow:0 4px 18px rgba(0,0,0,.7)}

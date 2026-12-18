@@ -8,76 +8,97 @@
   "n3",
   "n4",
   "n5",
-  "n10",
-  "n11",
-  "n12",
+  "n6",
+  "n7",
+  "n8",
+  "n13",
   "n14",
+  "n15",
   "n17",
-  "n19"
+  "n20",
+  "n22"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:POPUPLAYER",
    "name": null,
-   "subtree": 8
+   "subtree": 1
   },
   {
    "id": "n2",
-   "type": "ApplicationBarSmallLabelStyle",
+   "type": "this:PopupLayerOverlayInfo",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n3",
+   "type": "this:PopupLayer",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n4",
+   "type": "this:ClickEater",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n5",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
    "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n4",
+   "id": "n7",
    "type": "DeviceRotation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n5",
+   "id": "n8",
    "type": "UpdateCanBeExpandedLater",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n10",
+   "id": "n13",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n11",
+   "id": "n14",
    "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n12",
+   "id": "n15",
    "type": "MenuMoveAnimationKeyFocusClose",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n14",
+   "id": "n17",
    "type": "SiblingPanel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n17",
+   "id": "n20",
    "type": "RotationAnimations",
    "name": null,
    "subtree": 3
   },
   {
-   "id": "n19",
+   "id": "n22",
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "name": null,
    "subtree": 4
@@ -87,46 +108,75 @@
   "n1": {
    "type": "this:POPUPLAYER",
    "typeIndex": null,
+   "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:PopupLayerOverlayInfo",
+   "typeIndex": null,
+   "class": "PopupLayerOverlayInfo",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:PopupLayer",
+   "typeIndex": null,
+   "class": "PopupLayer",
    "props": {
     "Content": [
-     "n7",
-     "n23"
+     "n10"
     ],
     "Input": [
-     "n18",
-     "n24"
+     "n21"
     ],
     "FlowDirection": 3
    }
   },
-  "n2": {
+  "n4": {
+   "type": "this:ClickEater",
+   "typeIndex": null,
+   "class": "ClickEater",
+   "props": {
+    "Content": [
+     "n26"
+    ],
+    "Input": [
+     "n27"
+    ]
+   }
+  },
+  "n5": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "PopupLayerOverlayInfo",
    "props": {
     "NeedsChromeAppBar": true,
     "UIDelegate": null
    }
   },
-  "n3": {
+  "n6": {
    "type": "Handlebar",
    "typeIndex": 11,
+   "class": "PopupLayerOverlayInfo",
    "props": {}
   },
-  "n4": {
+  "n7": {
    "type": "DeviceRotation",
    "typeIndex": 384,
+   "class": "PopupLayer",
    "props": {}
   },
-  "n5": {
+  "n8": {
    "type": "UpdateCanBeExpandedLater",
    "typeIndex": 16,
+   "class": "PopupLayer",
    "props": {
-    "Options": "n6"
+    "Options": "n9"
    }
   },
-  "n6": {
+  "n9": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
+   "class": "PopupLayer",
    "props": {
     "#65535": [
      1,
@@ -135,9 +185,10 @@
     ]
    }
   },
-  "n7": {
+  "n10": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "PopupLayer",
    "props": {
     "Name": "Background",
     "Navigation": 30464,
@@ -146,14 +197,15 @@
      1
     ],
     "Children": [
-     "n8",
-     "n9"
+     "n11",
+     "n12"
     ]
    }
   },
-  "n8": {
+  "n11": {
    "type": "CollapseMenus",
    "typeIndex": 258,
+   "class": "PopupLayer",
    "props": {
     "Name": "Repeater",
     "AutomationId": "Repeater",
@@ -170,49 +222,57 @@
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n9": {
+  "n12": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "PopupLayer",
    "props": {
     "Name": "ModalLayer",
     "MouseInteractive": true
    }
   },
-  "n10": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
-   "props": {}
-  },
-  "n11": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
-   "props": {}
-  },
-  "n12": {
-   "type": "MenuMoveAnimationKeyFocusClose",
-   "typeIndex": 232,
-   "props": {}
-  },
   "n13": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "PopupLayer",
    "props": {}
   },
   "n14": {
-   "type": "SiblingPanel",
-   "typeIndex": 14,
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "PopupLayer",
    "props": {}
   },
   "n15": {
-   "type": "UpdateCanBeExpandedLater",
-   "typeIndex": 16,
-   "props": {
-    "Options": "n16"
-   }
+   "type": "MenuMoveAnimationKeyFocusClose",
+   "typeIndex": 232,
+   "class": "PopupLayer",
+   "props": {}
   },
   "n16": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "PopupLayer",
+   "props": {}
+  },
+  "n17": {
+   "type": "SiblingPanel",
+   "typeIndex": 14,
+   "class": "PopupLayer",
+   "props": {}
+  },
+  "n18": {
+   "type": "UpdateCanBeExpandedLater",
+   "typeIndex": 16,
+   "class": "PopupLayer",
+   "props": {
+    "Options": "n19"
+   }
+  },
+  "n19": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
+   "class": "PopupLayer",
    "props": {
     "#65535": [
      "None",
@@ -223,43 +283,48 @@
     ]
    }
   },
-  "n17": {
+  "n20": {
    "type": "RotationAnimations",
    "typeIndex": 498,
+   "class": "PopupLayer",
    "props": {
-    "PageRotation": "n15"
+    "PageRotation": "n18"
    }
   },
-  "n18": {
+  "n21": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
+   "class": "PopupLayer",
    "props": {
     "Name": "Clicker",
     "ClickType": 3,
     "Enabled": false
    }
   },
-  "n19": {
+  "n22": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "PopupLayer",
    "props": {
     "LayoutInput": "?get",
     "Children": [
-     "n20",
-     "n21"
+     "n23",
+     "n24"
     ]
    }
   },
-  "n20": {
+  "n23": {
    "type": "PopupHost",
    "typeIndex": 403,
+   "class": "PopupLayer",
    "props": {
     "Popup": "?sym#22"
    }
   },
-  "n21": {
+  "n24": {
    "type": "ClickEater",
    "typeIndex": 526,
+   "class": "PopupLayer",
    "props": {
     "Margins": [
      -99999.0,
@@ -269,25 +334,28 @@
     ],
     "MouseInteractive": true,
     "Visible": "?get",
-    "Clicked": "n13"
+    "Clicked": "n16"
    }
   },
-  "n22": {
+  "n25": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ClickEater",
    "props": {}
   },
-  "n23": {
+  "n26": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ClickEater",
    "props": {}
   },
-  "n24": {
+  "n27": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
+   "class": "ClickEater",
    "props": {
     "Name": "Clicker",
-    "Command": "n22"
+    "Command": "n25"
    }
   }
  },
@@ -297,12 +365,92 @@
   "ClickEater",
   "AccessibleClickEater"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "PopupLayerOverlayInfo": {
+   "nodes": [
+    "n2",
+    "n5",
+    "n6"
+   ],
+   "roots": [
+    "n2",
+    "n5",
+    "n6"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "PopupLayer": {
+   "nodes": [
+    "n3",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24"
+   ],
+   "roots": [
+    "n3",
+    "n7",
+    "n8",
+    "n13",
+    "n14",
+    "n15",
+    "n17",
+    "n20",
+    "n22"
+   ],
+   "this": "n3",
+   "content": [
+    "n10"
+   ]
+  },
+  "ClickEater": {
+   "nodes": [
+    "n4",
+    "n25",
+    "n26",
+    "n27"
+   ],
+   "roots": [
+    "n4"
+   ],
+   "this": "n4",
+   "content": [
+    "n26"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 283,
   "steps": 253,
-  "nodes": 24,
-  "roots": 11,
+  "nodes": 27,
+  "roots": 14,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

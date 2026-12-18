@@ -4,43 +4,45 @@
  "source": "sysui/blobs/ShellChrome/uib_82.bin",
  "roots": [
   "n1",
-  "n4",
-  "n5",
+  "n2",
+  "n3",
   "n6",
   "n7",
   "n8",
-  "n15",
-  "n16",
+  "n9",
+  "n10",
   "n17",
   "n18",
   "n19",
   "n20",
   "n21",
+  "n22",
   "n23",
-  "n24"
+  "n25",
+  "n26"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:TASKBAR",
+   "type": "this:TaskbarUI",
    "name": null,
-   "subtree": 10
+   "subtree": 3
   },
   {
-   "id": "n4",
-   "type": "TaskbarButton",
+   "id": "n2",
+   "type": "this:TaskbarButton",
    "name": null,
-   "subtree": 1
+   "subtree": 8
   },
   {
-   "id": "n5",
-   "type": "ApplicationBarUIAProxy",
+   "id": "n3",
+   "type": "this:AccessibleTaskbarButton",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n6",
-   "type": "RawMoveAnimation",
+   "type": "TaskbarButton",
    "name": null,
    "subtree": 1
   },
@@ -52,25 +54,25 @@
   },
   {
    "id": "n8",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n15",
-   "type": "AsyncHelper",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n16",
-   "type": "totalSystemTrayHeight",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n17",
-   "type": "totalSystemTrayHeight",
+   "type": "AsyncHelper",
    "name": null,
    "subtree": 1
   },
@@ -88,24 +90,36 @@
   },
   {
    "id": "n20",
-   "type": "Handlebar",
+   "type": "totalSystemTrayHeight",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n21",
-   "type": "ApplicationBar",
+   "type": "totalSystemTrayHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n22",
+   "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n23",
+   "type": "ApplicationBar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n25",
    "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n24",
+   "id": "n26",
    "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
@@ -113,31 +127,49 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:TASKBAR",
+   "type": "this:TaskbarUI",
    "typeIndex": null,
+   "class": "TaskbarUI",
    "props": {
     "Content": [
-     "n2",
-     "n9"
-    ],
-    "Input": [
-     "n22"
+     "n4"
     ]
    }
   },
   "n2": {
-   "type": "private_UpdateNocenterPanelMaximumHeight",
-   "typeIndex": 167,
+   "type": "this:TaskbarButton",
+   "typeIndex": null,
+   "class": "TaskbarButton",
    "props": {
-    "Name": "TaskbarPanel",
-    "Children": [
-     "n3"
+    "Content": [
+     "n11"
+    ],
+    "Input": [
+     "n24"
     ]
    }
   },
   "n3": {
+   "type": "this:AccessibleTaskbarButton",
+   "typeIndex": null,
+   "class": "AccessibleTaskbarButton",
+   "props": {}
+  },
+  "n4": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "class": "TaskbarUI",
+   "props": {
+    "Name": "TaskbarPanel",
+    "Children": [
+     "n5"
+    ]
+   }
+  },
+  "n5": {
    "type": "CollapseMenus",
    "typeIndex": 258,
+   "class": "TaskbarUI",
    "props": {
     "Name": "Repeater",
     "Source": "?get",
@@ -145,70 +177,50 @@
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n4": {
+  "n6": {
    "type": "TaskbarButton",
    "typeIndex": 968,
+   "class": "TaskbarUI",
    "props": {
     "Model": "?sym#5",
     "DisplayViewModel": "?sym#0",
     "FrameState": "?sym#1"
    }
   },
-  "n5": {
+  "n7": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "TaskbarButton",
    "props": {}
   },
-  "n6": {
+  "n8": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
+   "class": "TaskbarButton",
    "props": {
     "Source": "?static.ThresholdBorderAccentUri",
     "ChromaReplacement": "?get"
    }
   },
-  "n7": {
+  "n9": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "TaskbarButton",
    "props": {}
-  },
-  "n8": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
-   "props": {}
-  },
-  "n9": {
-   "type": "private_UpdateNocenterPanelMaximumHeight",
-   "typeIndex": 167,
-   "props": {
-    "Name": "Root",
-    "MinimumSize": "?get",
-    "Children": [
-     "n10"
-    ]
-   }
   },
   "n10": {
-   "type": "private_UpdateNocenterPanelMaximumHeight",
-   "typeIndex": 167,
-   "props": {
-    "Name": "TaskBarIconPanel",
-    "Children": [
-     "n11",
-     "n13",
-     "n14"
-    ]
-   }
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "TaskbarButton",
+   "props": {}
   },
   "n11": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "TaskbarButton",
    "props": {
-    "Name": "RunningItemIndicatorOutline",
-    "Alignment": [
-     2,
-     3
-    ],
+    "Name": "Root",
+    "MinimumSize": "?get",
     "Children": [
      "n12"
     ]
@@ -217,13 +229,43 @@
   "n12": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "TaskbarButton",
+   "props": {
+    "Name": "TaskBarIconPanel",
+    "Children": [
+     "n13",
+     "n15",
+     "n16"
+    ]
+   }
+  },
+  "n13": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "class": "TaskbarButton",
+   "props": {
+    "Name": "RunningItemIndicatorOutline",
+    "Alignment": [
+     2,
+     3
+    ],
+    "Children": [
+     "n14"
+    ]
+   }
+  },
+  "n14": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "class": "TaskbarButton",
    "props": {
     "Name": "RunningItemIndicator"
    }
   },
-  "n13": {
+  "n15": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "TaskbarButton",
    "props": {
     "Name": "TaskBarIcon",
     "Alignment": [
@@ -232,51 +274,60 @@
     ]
    }
   },
-  "n14": {
+  "n16": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "TaskbarButton",
    "props": {
     "Name": "HighContrastBorder"
    }
   },
-  "n15": {
+  "n17": {
    "type": "AsyncHelper",
    "typeIndex": 873,
-   "props": {}
-  },
-  "n16": {
-   "type": "totalSystemTrayHeight",
-   "typeIndex": 21,
-   "props": {}
-  },
-  "n17": {
-   "type": "totalSystemTrayHeight",
-   "typeIndex": 21,
+   "class": "TaskbarButton",
    "props": {}
   },
   "n18": {
    "type": "totalSystemTrayHeight",
    "typeIndex": 21,
+   "class": "TaskbarButton",
    "props": {}
   },
   "n19": {
    "type": "totalSystemTrayHeight",
    "typeIndex": 21,
+   "class": "TaskbarButton",
    "props": {}
   },
   "n20": {
-   "type": "Handlebar",
-   "typeIndex": 11,
+   "type": "totalSystemTrayHeight",
+   "typeIndex": 21,
+   "class": "TaskbarButton",
    "props": {}
   },
   "n21": {
-   "type": "ApplicationBar",
-   "typeIndex": 12,
+   "type": "totalSystemTrayHeight",
+   "typeIndex": 21,
+   "class": "TaskbarButton",
    "props": {}
   },
   "n22": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "class": "TaskbarButton",
+   "props": {}
+  },
+  "n23": {
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "class": "TaskbarButton",
+   "props": {}
+  },
+  "n24": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
+   "class": "TaskbarButton",
    "props": {
     "Name": "Click",
     "HandlerStage": 2,
@@ -284,14 +335,16 @@
     "Handle": false
    }
   },
-  "n23": {
+  "n25": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "AccessibleTaskbarButton",
    "props": {}
   },
-  "n24": {
+  "n26": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "AccessibleTaskbarButton",
    "props": {}
   }
  },
@@ -300,12 +353,86 @@
   "TaskbarButton",
   "AccessibleTaskbarButton"
  ],
+ "classGroups": {
+  "TaskbarUI": {
+   "nodes": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "roots": [
+    "n1",
+    "n6"
+   ],
+   "this": "n1",
+   "content": [
+    "n4"
+   ]
+  },
+  "TaskbarButton": {
+   "nodes": [
+    "n2",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24"
+   ],
+   "roots": [
+    "n2",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23"
+   ],
+   "this": "n2",
+   "content": [
+    "n11"
+   ]
+  },
+  "AccessibleTaskbarButton": {
+   "nodes": [
+    "n3",
+    "n25",
+    "n26"
+   ],
+   "roots": [
+    "n3",
+    "n25",
+    "n26"
+   ],
+   "this": "n3",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 416,
   "steps": 367,
-  "nodes": 24,
-  "roots": 15,
+  "nodes": 26,
+  "roots": 17,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

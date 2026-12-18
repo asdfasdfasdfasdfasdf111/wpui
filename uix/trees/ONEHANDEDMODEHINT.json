@@ -10,7 +10,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:ONEHANDEDMODEHINT",
+   "type": "this:OneHandedModeHint",
    "name": null,
    "subtree": 2
   },
@@ -29,8 +29,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:ONEHANDEDMODEHINT",
+   "type": "this:OneHandedModeHint",
    "typeIndex": null,
+   "class": "OneHandedModeHint",
    "props": {
     "Content": [
      "n3"
@@ -40,11 +41,13 @@
   "n2": {
    "type": "Handlebar",
    "typeIndex": 11,
+   "class": "OneHandedModeHint",
    "props": {}
   },
   "n3": {
    "type": "ApplicationBarMediumLabelStylePressed",
    "typeIndex": 251,
+   "class": "OneHandedModeHint",
    "props": {
     "Name": "HintText",
     "Content": "?call.Assets_DefaultMenuItemStylerPadding",
@@ -59,6 +62,7 @@
   "n4": {
    "type": "HandlebarMaximizedBottomEdge",
    "typeIndex": 8,
+   "class": "OneHandedModeHint",
    "props": {
     "FontName": "?static.FontFaceNormal",
     "FontSize": 9.75
@@ -68,12 +72,32 @@
  "classes": [
   "OneHandedModeHint"
  ],
+ "classGroups": {
+  "OneHandedModeHint": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n4"
+   ],
+   "this": "n1",
+   "content": [
+    "n3"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 41,
   "steps": 41,
   "nodes": 4,
   "roots": 3,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

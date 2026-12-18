@@ -22,78 +22,82 @@
   "n17",
   "n18",
   "n19",
-  "n20"
+  "n20",
+  "n21",
+  "n22",
+  "n23",
+  "n24"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:LISTHELPERS",
+   "type": "this:JumpListHelper",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n2",
-   "type": "GroupSelectorOption",
+   "type": "this:FilterListHelper",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n3",
-   "type": "moving",
+   "type": "this:ListHelperAdapter",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n4",
-   "type": "SortGroupProxy",
+   "type": "this:ListHelper",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n5",
-   "type": "GetIndexForEntryPoint",
+   "type": "this:RecentlyInstalledListHelper",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n6",
-   "type": "private_Click",
+   "type": "GroupSelectorOption",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n7",
-   "type": "GetIndexForEntryPoint",
+   "type": "moving",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n8",
-   "type": "moving",
+   "type": "SortGroupProxy",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n9",
-   "type": "moving",
+   "type": "GetIndexForEntryPoint",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n10",
-   "type": "moving",
+   "type": "private_Click",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n11",
-   "type": "GroupIndex",
+   "type": "GetIndexForEntryPoint",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n12",
-   "type": "ClearButton",
+   "type": "moving",
    "name": null,
    "subtree": 1
   },
@@ -105,42 +109,66 @@
   },
   {
    "id": "n14",
-   "type": "ClearButton",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n15",
-   "type": "GroupSelector",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n16",
-   "type": "GetIndexForEntryPoint",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n17",
-   "type": "GetIndexForEntryPoint",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n18",
    "type": "moving",
    "name": null,
    "subtree": 1
   },
   {
+   "id": "n15",
+   "type": "GroupIndex",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n16",
+   "type": "ClearButton",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "ClearButton",
+   "name": null,
+   "subtree": 1
+  },
+  {
    "id": "n19",
-   "type": "GetBackgroundColor",
+   "type": "GroupSelector",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n20",
+   "type": "GetIndexForEntryPoint",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n21",
+   "type": "GetIndexForEntryPoint",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n22",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n23",
+   "type": "GetBackgroundColor",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n24",
    "type": "GetBackgroundColor",
    "name": null,
    "subtree": 1
@@ -148,132 +176,156 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:LISTHELPERS",
+   "type": "this:JumpListHelper",
    "typeIndex": null,
-   "class": null,
+   "class": "JumpListHelper",
    "props": {}
   },
   "n2": {
+   "type": "this:FilterListHelper",
+   "typeIndex": null,
+   "class": "FilterListHelper",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:ListHelperAdapter",
+   "typeIndex": null,
+   "class": "ListHelperAdapter",
+   "props": {}
+  },
+  "n4": {
+   "type": "this:ListHelper",
+   "typeIndex": null,
+   "class": "ListHelper",
+   "props": {}
+  },
+  "n5": {
+   "type": "this:RecentlyInstalledListHelper",
+   "typeIndex": null,
+   "class": "RecentlyInstalledListHelper",
+   "props": {}
+  },
+  "n6": {
    "type": "GroupSelectorOption",
    "typeIndex": 118,
-   "class": null,
+   "class": "JumpListHelper",
    "props": {
     "Content": "?call.Width",
     "Enabled": false
    }
   },
-  "n3": {
+  "n7": {
    "type": "moving",
    "typeIndex": 54,
-   "class": null,
-   "props": {}
-  },
-  "n4": {
-   "type": "SortGroupProxy",
-   "typeIndex": 340,
-   "class": null,
-   "props": {}
-  },
-  "n5": {
-   "type": "GetIndexForEntryPoint",
-   "typeIndex": 46,
-   "class": null,
-   "props": {}
-  },
-  "n6": {
-   "type": "private_Click",
-   "typeIndex": 45,
-   "class": null,
-   "props": {}
-  },
-  "n7": {
-   "type": "GetIndexForEntryPoint",
-   "typeIndex": 46,
-   "class": null,
+   "class": "JumpListHelper",
    "props": {}
   },
   "n8": {
-   "type": "moving",
-   "typeIndex": 54,
-   "class": null,
+   "type": "SortGroupProxy",
+   "typeIndex": 340,
+   "class": "JumpListHelper",
    "props": {}
   },
   "n9": {
-   "type": "moving",
-   "typeIndex": 54,
-   "class": null,
+   "type": "GetIndexForEntryPoint",
+   "typeIndex": 46,
+   "class": "JumpListHelper",
    "props": {}
   },
   "n10": {
-   "type": "moving",
-   "typeIndex": 54,
-   "class": null,
+   "type": "private_Click",
+   "typeIndex": 45,
+   "class": "FilterListHelper",
    "props": {}
   },
   "n11": {
-   "type": "GroupIndex",
-   "typeIndex": 123,
-   "class": null,
-   "props": {
-    "GroupIndex": -1,
-    "ItemIndex": -1
-   }
+   "type": "GetIndexForEntryPoint",
+   "typeIndex": 46,
+   "class": "FilterListHelper",
+   "props": {}
   },
   "n12": {
-   "type": "ClearButton",
-   "typeIndex": 4,
-   "class": null,
+   "type": "moving",
+   "typeIndex": 54,
+   "class": "ListHelperAdapter",
    "props": {}
   },
   "n13": {
    "type": "moving",
    "typeIndex": 54,
-   "class": null,
+   "class": "ListHelperAdapter",
    "props": {}
   },
   "n14": {
-   "type": "ClearButton",
-   "typeIndex": 4,
-   "class": null,
+   "type": "moving",
+   "typeIndex": 54,
+   "class": "ListHelperAdapter",
    "props": {}
   },
   "n15": {
+   "type": "GroupIndex",
+   "typeIndex": 123,
+   "class": "ListHelperAdapter",
+   "props": {
+    "GroupIndex": -1,
+    "ItemIndex": -1
+   }
+  },
+  "n16": {
+   "type": "ClearButton",
+   "typeIndex": 4,
+   "class": "ListHelperAdapter",
+   "props": {}
+  },
+  "n17": {
+   "type": "moving",
+   "typeIndex": 54,
+   "class": "ListHelperAdapter",
+   "props": {}
+  },
+  "n18": {
+   "type": "ClearButton",
+   "typeIndex": 4,
+   "class": "ListHelperAdapter",
+   "props": {}
+  },
+  "n19": {
    "type": "GroupSelector",
    "typeIndex": 122,
-   "class": null,
+   "class": "ListHelperAdapter",
    "props": {
     "Enabled": true,
     "Style": 1
    }
   },
-  "n16": {
+  "n20": {
    "type": "GetIndexForEntryPoint",
    "typeIndex": 46,
-   "class": null,
+   "class": "ListHelperAdapter",
    "props": {}
   },
-  "n17": {
+  "n21": {
    "type": "GetIndexForEntryPoint",
    "typeIndex": 46,
-   "class": null,
+   "class": "ListHelperAdapter",
    "props": {}
   },
-  "n18": {
+  "n22": {
    "type": "moving",
    "typeIndex": 54,
-   "class": null,
+   "class": "ListHelper",
    "props": {}
   },
-  "n19": {
+  "n23": {
    "type": "GetBackgroundColor",
    "typeIndex": 21,
-   "class": null,
+   "class": "RecentlyInstalledListHelper",
    "props": {}
   },
-  "n20": {
+  "n24": {
    "type": "GetBackgroundColor",
    "typeIndex": 21,
-   "class": null,
+   "class": "RecentlyInstalledListHelper",
    "props": {}
   }
  },
@@ -285,14 +337,103 @@
   "RecentlyInstalledListHelper",
   "GroupIndex"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "JumpListHelper": {
+   "nodes": [
+    "n1",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "roots": [
+    "n1",
+    "n6",
+    "n7",
+    "n8",
+    "n9"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "FilterListHelper": {
+   "nodes": [
+    "n2",
+    "n10",
+    "n11"
+   ],
+   "roots": [
+    "n2",
+    "n10",
+    "n11"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "ListHelperAdapter": {
+   "nodes": [
+    "n3",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21"
+   ],
+   "roots": [
+    "n3",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21"
+   ],
+   "this": "n3",
+   "content": null
+  },
+  "ListHelper": {
+   "nodes": [
+    "n4",
+    "n22"
+   ],
+   "roots": [
+    "n4",
+    "n22"
+   ],
+   "this": "n4",
+   "content": null
+  },
+  "RecentlyInstalledListHelper": {
+   "nodes": [
+    "n5",
+    "n23",
+    "n24"
+   ],
+   "roots": [
+    "n5",
+    "n23",
+    "n24"
+   ],
+   "this": "n5",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 1043,
   "steps": 575,
-  "nodes": 20,
-  "roots": 20,
+  "nodes": 24,
+  "roots": 24,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

@@ -9,7 +9,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:LETTERBOX",
+   "type": "this:Letterbox",
    "name": null,
    "subtree": 3
   },
@@ -22,8 +22,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:LETTERBOX",
+   "type": "this:Letterbox",
    "typeIndex": null,
+   "class": "Letterbox",
    "props": {
     "Content": [
      "n3"
@@ -33,11 +34,13 @@
   "n2": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "Letterbox",
    "props": {}
   },
   "n3": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "Letterbox",
    "props": {
     "Layout": "Dock",
     "Background": "#00000000",
@@ -50,6 +53,7 @@
   "n4": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "Letterbox",
    "props": {
     "Name": "Bottom",
     "LayoutInput": "Bottom",
@@ -60,12 +64,31 @@
  "classes": [
   "Letterbox"
  ],
+ "classGroups": {
+  "Letterbox": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "roots": [
+    "n1",
+    "n2"
+   ],
+   "this": "n1",
+   "content": [
+    "n3"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 47,
   "steps": 47,
   "nodes": 4,
   "roots": 2,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

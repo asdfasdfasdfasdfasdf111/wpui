@@ -7,35 +7,56 @@
   "n2",
   "n3",
   "n4",
-  "n5"
+  "n5",
+  "n6",
+  "n7",
+  "n8"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:SHARINGPROGRESS",
+   "type": "this:SharingProgressMonitor",
    "name": null,
-   "subtree": 2
+   "subtree": 1
   },
   {
    "id": "n2",
-   "type": "navBarHeight",
+   "type": "this:SharingProgressAdapter",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n3",
-   "type": "navBarHeight",
+   "type": "this:SharingProgressStyles",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n4",
+   "type": "this:ContentSharingBackgroundProgressHost",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n5",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
    "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n5",
+   "id": "n8",
    "type": "SharingProgressStyles",
    "name": null,
    "subtree": 1
@@ -43,37 +64,61 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:SHARINGPROGRESS",
+   "type": "this:SharingProgressMonitor",
    "typeIndex": null,
-   "props": {
-    "Content": [
-     "n6"
-    ]
-   }
+   "class": "SharingProgressMonitor",
+   "props": {}
   },
   "n2": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
+   "type": "this:SharingProgressAdapter",
+   "typeIndex": null,
+   "class": "SharingProgressAdapter",
    "props": {}
   },
   "n3": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
+   "type": "this:SharingProgressStyles",
+   "typeIndex": null,
+   "class": "SharingProgressStyles",
    "props": {}
   },
   "n4": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
-   "props": {}
+   "type": "this:ContentSharingBackgroundProgressHost",
+   "typeIndex": null,
+   "class": "ContentSharingBackgroundProgressHost",
+   "props": {
+    "Content": [
+     "n9"
+    ]
+   }
   },
   "n5": {
-   "type": "SharingProgressStyles",
-   "typeIndex": 870,
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "SharingProgressAdapter",
    "props": {}
   },
   "n6": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "SharingProgressAdapter",
+   "props": {}
+  },
+  "n7": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "SharingProgressAdapter",
+   "props": {}
+  },
+  "n8": {
+   "type": "SharingProgressStyles",
+   "typeIndex": 870,
+   "class": "SharingProgressAdapter",
+   "props": {}
+  },
+  "n9": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "ContentSharingBackgroundProgressHost",
    "props": {
     "Name": "ContentSharingHost"
    }
@@ -85,12 +130,66 @@
   "SharingProgressStyles",
   "ContentSharingBackgroundProgressHost"
  ],
+ "classGroups": {
+  "SharingProgressMonitor": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "SharingProgressAdapter": {
+   "nodes": [
+    "n2",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ],
+   "roots": [
+    "n2",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "SharingProgressStyles": {
+   "nodes": [
+    "n3"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": null
+  },
+  "ContentSharingBackgroundProgressHost": {
+   "nodes": [
+    "n4",
+    "n9"
+   ],
+   "roots": [
+    "n4"
+   ],
+   "this": "n4",
+   "content": [
+    "n9"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 173,
   "steps": 165,
-  "nodes": 6,
-  "roots": 5,
+  "nodes": 9,
+  "roots": 8,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

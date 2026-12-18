@@ -6,29 +6,36 @@
   "n1",
   "n2",
   "n3",
-  "n6"
+  "n4",
+  "n7"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:PICKERCONTRACTFRAME",
+   "type": "this:PickerContractFrameOverlayInfo",
    "name": null,
-   "subtree": 5
+   "subtree": 3
   },
   {
    "id": "n2",
+   "type": "this:PickerContractFrameElement",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n3",
    "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n3",
+   "id": "n4",
    "type": "ApplicationBarUIAProxy",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n6",
+   "id": "n7",
    "type": "SystemTrayDynamic",
    "name": null,
    "subtree": 1
@@ -36,40 +43,54 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:PICKERCONTRACTFRAME",
+   "type": "this:PickerContractFrameOverlayInfo",
    "typeIndex": null,
+   "class": "PickerContractFrameOverlayInfo",
    "props": {
     "Content": [
-     "n4",
-     "n7"
+     "n5"
     ]
    }
   },
   "n2": {
-   "type": "Handlebar",
-   "typeIndex": 11,
-   "props": {}
+   "type": "this:PickerContractFrameElement",
+   "typeIndex": null,
+   "class": "PickerContractFrameElement",
+   "props": {
+    "Content": [
+     "n8"
+    ]
+   }
   },
   "n3": {
-   "type": "ApplicationBarUIAProxy",
-   "typeIndex": 9,
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "class": "PickerContractFrameOverlayInfo",
    "props": {}
   },
   "n4": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "class": "PickerContractFrameOverlayInfo",
+   "props": {}
+  },
+  "n5": {
    "type": "actionCenterPanelLayoutInput",
    "typeIndex": 257,
+   "class": "PickerContractFrameOverlayInfo",
    "props": {
     "Name": "Root",
     "Orientation": 1,
     "FadeSize": 1.0,
     "Children": [
-     "n5"
+     "n6"
     ]
    }
   },
-  "n5": {
+  "n6": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "PickerContractFrameOverlayInfo",
    "props": {
     "Name": "Host",
     "AutomationId": "?get",
@@ -79,29 +100,32 @@
     ]
    }
   },
-  "n6": {
+  "n7": {
    "type": "SystemTrayDynamic",
    "typeIndex": 117,
+   "class": "PickerContractFrameOverlayInfo",
    "props": {
     "ViewProperties": "?get",
     "Padding": "?static.PickerContractFrame_InstructionText_PaddingLandscape",
     "Content": "?call.Assets_DefaultMenuItemStylerPadding"
    }
   },
-  "n7": {
+  "n8": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "PickerContractFrameElement",
    "props": {
     "Name": "Root",
     "Layout": "VerticalFlow",
     "Children": [
-     "n8"
+     "n9"
     ]
    }
   },
-  "n8": {
+  "n9": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "PickerContractFrameElement",
    "props": {
     "Name": "InstructionText",
     "MaximumLines": 1,
@@ -114,12 +138,49 @@
   "PickerContractFrameElement",
   "PickerContractFrameContent"
  ],
+ "classGroups": {
+  "PickerContractFrameOverlayInfo": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ],
+   "roots": [
+    "n1",
+    "n3",
+    "n4",
+    "n7"
+   ],
+   "this": "n1",
+   "content": [
+    "n5"
+   ]
+  },
+  "PickerContractFrameElement": {
+   "nodes": [
+    "n2",
+    "n8",
+    "n9"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": [
+    "n8"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 263,
   "steps": 214,
-  "nodes": 8,
-  "roots": 4,
+  "nodes": 9,
+  "roots": 5,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

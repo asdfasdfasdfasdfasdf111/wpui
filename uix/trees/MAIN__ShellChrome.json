@@ -9,7 +9,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:MAIN",
+   "type": "this:ChromeInRenderTarget",
    "name": null,
    "subtree": 3
   },
@@ -22,8 +22,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:MAIN",
+   "type": "this:ChromeInRenderTarget",
    "typeIndex": null,
+   "class": "ChromeInRenderTarget",
    "props": {
     "Content": [
      "n3"
@@ -33,11 +34,13 @@
   "n2": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ChromeInRenderTarget",
    "props": {}
   },
   "n3": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ChromeInRenderTarget",
    "props": {
     "Children": [
      "n4"
@@ -47,6 +50,7 @@
   "n4": {
    "type": "Frame",
    "typeIndex": 908,
+   "class": "ChromeInRenderTarget",
    "props": {
     "Name": "Frame",
     "FrameState": "?sym#2",
@@ -57,12 +61,31 @@
  "classes": [
   "ChromeInRenderTarget"
  ],
+ "classGroups": {
+  "ChromeInRenderTarget": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "roots": [
+    "n1",
+    "n2"
+   ],
+   "this": "n1",
+   "content": [
+    "n3"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 50,
   "steps": 50,
   "nodes": 4,
   "roots": 2,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

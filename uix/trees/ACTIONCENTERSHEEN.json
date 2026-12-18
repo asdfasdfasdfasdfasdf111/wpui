@@ -4,17 +4,24 @@
  "source": "sysui/blobs/ShellChrome/uib_96.bin",
  "roots": [
   "n1",
-  "n2"
+  "n2",
+  "n3"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:ACTIONCENTERSHEEN",
    "name": null,
-   "subtree": 3
+   "subtree": 1
   },
   {
    "id": "n2",
+   "type": "this:ActionCenterSheen",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n3",
    "type": "Handlebar",
    "name": null,
    "subtree": 1
@@ -25,33 +32,39 @@
    "type": "this:ACTIONCENTERSHEEN",
    "typeIndex": null,
    "class": null,
-   "props": {
-    "Content": [
-     "n3"
-    ]
-   }
-  },
-  "n2": {
-   "type": "Handlebar",
-   "typeIndex": 11,
-   "class": null,
    "props": {}
   },
-  "n3": {
-   "type": "private_UpdateNocenterPanelMaximumHeight",
-   "typeIndex": 167,
-   "class": null,
+  "n2": {
+   "type": "this:ActionCenterSheen",
+   "typeIndex": null,
+   "class": "ActionCenterSheen",
    "props": {
-    "Name": "MainPanel",
-    "Children": [
+    "Content": [
      "n4"
     ]
    }
   },
+  "n3": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "class": "ActionCenterSheen",
+   "props": {}
+  },
   "n4": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "class": "ActionCenterSheen",
+   "props": {
+    "Name": "MainPanel",
+    "Children": [
+     "n5"
+    ]
+   }
+  },
+  "n5": {
    "type": "VerticalGestureSink",
    "typeIndex": 230,
-   "class": null,
+   "class": "ActionCenterSheen",
    "props": {
     "Name": "SheenSink",
     "DragRelativeToLastPosition": true,
@@ -66,14 +79,41 @@
   "ActionCenterSheen",
   "ActionCenterSheenClickBehavior"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "ActionCenterSheen": {
+   "nodes": [
+    "n2",
+    "n3",
+    "n4",
+    "n5"
+   ],
+   "roots": [
+    "n2",
+    "n3"
+   ],
+   "this": "n2",
+   "content": [
+    "n4"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 108,
   "steps": 76,
-  "nodes": 4,
-  "roots": 2,
+  "nodes": 5,
+  "roots": 3,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

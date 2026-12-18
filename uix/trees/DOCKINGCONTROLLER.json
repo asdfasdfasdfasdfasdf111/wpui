@@ -5,58 +5,86 @@
  "roots": [
   "n1",
   "n2",
-  "n7",
-  "n12",
-  "n13",
-  "n14",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n11",
   "n16",
-  "n23"
+  "n17",
+  "n18",
+  "n20",
+  "n27"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:DOCKINGCONTROLLER",
+   "type": "this:StaticResources",
    "name": null,
-   "subtree": 7
+   "subtree": 1
   },
   {
    "id": "n2",
+   "type": "this:MinimizedDockingControllerAdapter",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "this:DockingControllerMinimizedHost",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n4",
+   "type": "this:MinimizedUI",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n5",
+   "type": "this:AccessibleMinimizedUI",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
    "type": "AnimDuration",
    "name": "HideMinimizedDockingController",
    "subtree": 5
   },
   {
-   "id": "n7",
+   "id": "n11",
    "type": "AnimDuration",
    "name": "ShowMinimizedDockingController",
    "subtree": 5
   },
   {
-   "id": "n12",
+   "id": "n16",
    "type": "Orientation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n13",
+   "id": "n17",
    "type": "ApplicationBarUIAProxy",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n14",
+   "id": "n18",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n16",
+   "id": "n20",
    "type": "SizeAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n23",
+   "id": "n27",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
@@ -64,33 +92,63 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:DOCKINGCONTROLLER",
+   "type": "this:StaticResources",
    "typeIndex": null,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n2": {
+   "type": "this:MinimizedDockingControllerAdapter",
+   "typeIndex": null,
+   "class": "MinimizedDockingControllerAdapter",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:DockingControllerMinimizedHost",
+   "typeIndex": null,
+   "class": "DockingControllerMinimizedHost",
    "props": {
     "Content": [
-     "n15",
-     "n18"
+     "n19"
     ]
    }
   },
-  "n2": {
+  "n4": {
+   "type": "this:MinimizedUI",
+   "typeIndex": null,
+   "class": "MinimizedUI",
+   "props": {
+    "Content": [
+     "n22"
+    ]
+   }
+  },
+  "n5": {
+   "type": "this:AccessibleMinimizedUI",
+   "typeIndex": null,
+   "class": "AccessibleMinimizedUI",
+   "props": {}
+  },
+  "n6": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "StaticResources",
    "props": {
     "Name": "HideMinimizedDockingController",
     "Type": 2,
     "Keyframes": [
-     "n3",
-     "n4",
-     "n5",
-     "n6"
+     "n7",
+     "n8",
+     "n9",
+     "n10"
     ],
     "DockingControllerDisplayingMinimizedBar": "?sym#5"
    }
   },
-  "n3": {
+  "n7": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "Value": [
@@ -104,56 +162,61 @@
      0.8999999761581421,
      0.20000000298023224,
      1.0
-    ]
-   }
-  },
-  "n4": {
-   "type": "SipOverlayInfo",
-   "typeIndex": 153,
-   "props": {
-    "Time": 0.6000000238418579,
-    "Value": [
-     0.0,
-     -48.0,
-     0.0
-    ],
-    "RelativeTo": 3
-   }
-  },
-  "n5": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "props": {
-    "Time": 0.0,
-    "Value": 1.0
-   }
-  },
-  "n6": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "props": {
-    "Time": 0.5299999713897705,
-    "Value": 0.0,
-    "RelativeTo": 3
-   }
-  },
-  "n7": {
-   "type": "AnimDuration",
-   "typeIndex": 15,
-   "props": {
-    "Name": "ShowMinimizedDockingController",
-    "Type": 1,
-    "Keyframes": [
-     "n8",
-     "n9",
-     "n10",
-     "n11"
     ]
    }
   },
   "n8": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "StaticResources",
+   "props": {
+    "Time": 0.6000000238418579,
+    "Value": [
+     0.0,
+     -48.0,
+     0.0
+    ],
+    "RelativeTo": 3
+   }
+  },
+  "n9": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "StaticResources",
+   "props": {
+    "Time": 0.0,
+    "Value": 1.0
+   }
+  },
+  "n10": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "StaticResources",
+   "props": {
+    "Time": 0.5299999713897705,
+    "Value": 0.0,
+    "RelativeTo": 3
+   }
+  },
+  "n11": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "class": "StaticResources",
+   "props": {
+    "Name": "ShowMinimizedDockingController",
+    "Type": 1,
+    "Keyframes": [
+     "n12",
+     "n13",
+     "n14",
+     "n15"
+    ]
+   }
+  },
+  "n12": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "Value": [
@@ -170,9 +233,10 @@
     ]
    }
   },
-  "n9": {
+  "n13": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "StaticResources",
    "props": {
     "Time": 0.6000000238418579,
     "Value": [
@@ -183,65 +247,74 @@
     "RelativeTo": 3
    }
   },
-  "n10": {
+  "n14": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "Value": 0.0
    }
   },
-  "n11": {
+  "n15": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "StaticResources",
    "props": {
     "Time": 0.07000000029802322,
     "Value": 1.0,
     "RelativeTo": 3
    }
   },
-  "n12": {
+  "n16": {
    "type": "Orientation",
    "typeIndex": 104,
+   "class": "MinimizedDockingControllerAdapter",
    "props": {}
   },
-  "n13": {
+  "n17": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "MinimizedDockingControllerAdapter",
    "props": {
-    "Content": "n17"
+    "Content": "n21"
    }
   },
-  "n14": {
+  "n18": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "MinimizedDockingControllerAdapter",
    "props": {
     "Background": "?get"
    }
   },
-  "n15": {
+  "n19": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "DockingControllerMinimizedHost",
    "props": {
     "Name": "DockingControllerMinimizedHost"
    }
   },
-  "n16": {
+  "n20": {
    "type": "SizeAnimation",
    "typeIndex": 96,
+   "class": "DockingControllerMinimizedHost",
    "props": {}
   },
-  "n17": {
+  "n21": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
+   "class": "MinimizedUI",
    "props": {
     "Source": "?static.DockingControllerMinimized_Logo",
     "TintColor": "?get"
    }
   },
-  "n18": {
+  "n22": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "MinimizedUI",
    "props": {
     "Name": "Root",
     "MouseInteractive": true,
@@ -250,14 +323,15 @@
      1
     ],
     "Children": [
-     "n19",
-     "n22"
+     "n23",
+     "n26"
     ]
    }
   },
-  "n19": {
+  "n23": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "MinimizedUI",
    "props": {
     "Name": "Background",
     "Padding": "?static.DockingControllerMinimized_MinimizedText_Padding",
@@ -269,23 +343,25 @@
     ],
     "Layout": "Dock",
     "Children": [
-     "n20",
-     "n21"
+     "n24",
+     "n25"
     ]
    }
   },
-  "n20": {
+  "n24": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "MinimizedUI",
    "props": {
     "Name": "DisplayLogo",
     "Margins": "?static.DockingControllerMinimized_DisplayLogo_Margins",
     "LayoutInput": "Left"
    }
   },
-  "n21": {
+  "n25": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "MinimizedUI",
    "props": {
     "Name": "ConnectionStatus",
     "Style": "?static.ThresholdCaption",
@@ -294,9 +370,10 @@
     "LayoutInput": "Client"
    }
   },
-  "n22": {
+  "n26": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "MinimizedUI",
    "props": {
     "Name": "HighContrastBar",
     "Alignment": [
@@ -306,9 +383,10 @@
     "MinimumSize": "?static.DockingControllerMinimized_HighContrastBarSize"
    }
   },
-  "n23": {
+  "n27": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "MinimizedUI",
    "props": {
     "Priority": 2
    }
@@ -321,12 +399,98 @@
   "MinimizedUI",
   "AccessibleMinimizedUI"
  ],
+ "classGroups": {
+  "StaticResources": {
+   "nodes": [
+    "n1",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15"
+   ],
+   "roots": [
+    "n1",
+    "n6",
+    "n11"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "MinimizedDockingControllerAdapter": {
+   "nodes": [
+    "n2",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "roots": [
+    "n2",
+    "n16",
+    "n17",
+    "n18"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "DockingControllerMinimizedHost": {
+   "nodes": [
+    "n3",
+    "n19",
+    "n20"
+   ],
+   "roots": [
+    "n3",
+    "n20"
+   ],
+   "this": "n3",
+   "content": [
+    "n19"
+   ]
+  },
+  "MinimizedUI": {
+   "nodes": [
+    "n4",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27"
+   ],
+   "roots": [
+    "n4",
+    "n27"
+   ],
+   "this": "n4",
+   "content": [
+    "n22"
+   ]
+  },
+  "AccessibleMinimizedUI": {
+   "nodes": [
+    "n5"
+   ],
+   "roots": [
+    "n5"
+   ],
+   "this": "n5",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 422,
   "steps": 416,
-  "nodes": 23,
-  "roots": 8,
+  "nodes": 27,
+  "roots": 12,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

@@ -5,10 +5,10 @@
  "roots": [
   "n1",
   "n2",
+  "n3",
+  "n4",
   "n5",
   "n6",
-  "n7",
-  "n8",
   "n9",
   "n10",
   "n11",
@@ -18,10 +18,10 @@
   "n15",
   "n16",
   "n17",
-  "n24",
-  "n25",
-  "n26",
-  "n27",
+  "n18",
+  "n19",
+  "n20",
+  "n21",
   "n28",
   "n29",
   "n30",
@@ -30,51 +30,55 @@
   "n33",
   "n34",
   "n35",
+  "n36",
+  "n37",
+  "n38",
   "n39",
-  "n40",
-  "n41",
-  "n42",
-  "n50",
-  "n51",
-  "n52",
-  "n53"
+  "n43",
+  "n44",
+  "n45",
+  "n46",
+  "n54",
+  "n55",
+  "n56",
+  "n57"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:TOGGLESWITCH",
    "name": null,
-   "subtree": 16
+   "subtree": 1
   },
   {
    "id": "n2",
-   "type": "Animations",
-   "name": "ToggleSwitchClickerAnimation",
-   "subtree": 3
+   "type": "this:StaticResources",
+   "name": null,
+   "subtree": 9
+  },
+  {
+   "id": "n3",
+   "type": "this:ToggleSwitchBase",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "this:AccessibleToggleSwitchBase",
+   "name": null,
+   "subtree": 8
   },
   {
    "id": "n5",
-   "type": "AppToAppForwardIn",
+   "type": "this:ToggleSwitch",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n6",
-   "type": "AppToAppForwardIn",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n7",
-   "type": "AppToAppForwardIn",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n8",
-   "type": "AppToAppForwardIn",
-   "name": null,
-   "subtree": 1
+   "type": "Animations",
+   "name": "ToggleSwitchClickerAnimation",
+   "subtree": 3
   },
   {
    "id": "n9",
@@ -120,45 +124,45 @@
   },
   {
    "id": "n16",
-   "type": "AppToAppBackwardOutInverseAlpha",
+   "type": "AppToAppForwardIn",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n17",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n20",
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n21",
    "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n24",
+   "id": "n28",
    "type": "Animations",
    "name": "ToggleSwitchClickerAnimation",
    "subtree": 1
-  },
-  {
-   "id": "n25",
-   "type": "AppToAppForwardIn",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n26",
-   "type": "AppToAppForwardIn",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n27",
-   "type": "AppToAppForwardIn",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n28",
-   "type": "AppToAppForwardIn",
-   "name": null,
-   "subtree": 2
   },
   {
    "id": "n29",
@@ -182,7 +186,7 @@
    "id": "n32",
    "type": "AppToAppForwardIn",
    "name": null,
-   "subtree": 1
+   "subtree": 2
   },
   {
    "id": "n33",
@@ -203,49 +207,73 @@
    "subtree": 1
   },
   {
+   "id": "n36",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n37",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n38",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
    "id": "n39",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n43",
    "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n40",
+   "id": "n44",
    "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n41",
+   "id": "n45",
    "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n42",
+   "id": "n46",
    "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n50",
+   "id": "n54",
    "type": "ListScrollerContentHideAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n51",
+   "id": "n55",
    "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n52",
+   "id": "n56",
    "type": "customTwistOutTime",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n53",
+   "id": "n57",
    "type": "FocusRectCurrentVisibility",
    "name": null,
    "subtree": 1
@@ -256,18 +284,45 @@
    "type": "this:TOGGLESWITCH",
    "typeIndex": null,
    "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:StaticResources",
+   "typeIndex": null,
+   "class": "StaticResources",
    "props": {
     "Content": [
-     "n18",
-     "n43"
+     "n22"
     ],
     "Input": [
-     "n36",
-     "n37"
+     "n40",
+     "n41"
     ]
    }
   },
-  "n2": {
+  "n3": {
+   "type": "this:ToggleSwitchBase",
+   "typeIndex": null,
+   "class": "ToggleSwitchBase",
+   "props": {}
+  },
+  "n4": {
+   "type": "this:AccessibleToggleSwitchBase",
+   "typeIndex": null,
+   "class": "AccessibleToggleSwitchBase",
+   "props": {
+    "Content": [
+     "n47"
+    ]
+   }
+  },
+  "n5": {
+   "type": "this:ToggleSwitch",
+   "typeIndex": null,
+   "class": "ToggleSwitch",
+   "props": {}
+  },
+  "n6": {
    "type": "Animations",
    "typeIndex": 144,
    "class": null,
@@ -275,12 +330,12 @@
     "Name": "ToggleSwitchClickerAnimation",
     "Type": 3,
     "Keyframes": [
-     "n3",
-     "n4"
+     "n7",
+     "n8"
     ]
    }
   },
-  "n3": {
+  "n7": {
    "type": "ListItemHideAnimation",
    "typeIndex": 595,
    "class": null,
@@ -293,7 +348,7 @@
     ]
    }
   },
-  "n4": {
+  "n8": {
    "type": "ListItemHideAnimation",
    "typeIndex": 595,
    "class": null,
@@ -302,48 +357,12 @@
     "RelativeTo": 3
    }
   },
-  "n5": {
-   "type": "AppToAppForwardIn",
-   "typeIndex": 11,
-   "class": null,
-   "props": {
-    "Source": "?sym#5",
-    "TintColor": "?get"
-   }
-  },
-  "n6": {
-   "type": "AppToAppForwardIn",
-   "typeIndex": 11,
-   "class": null,
-   "props": {
-    "Source": "?sym#5",
-    "TintColor": "?get"
-   }
-  },
-  "n7": {
-   "type": "AppToAppForwardIn",
-   "typeIndex": 11,
-   "class": null,
-   "props": {
-    "Source": "?sym#5",
-    "TintColor": "?get"
-   }
-  },
-  "n8": {
-   "type": "AppToAppForwardIn",
-   "typeIndex": 11,
-   "class": null,
-   "props": {
-    "Source": "?sym#5",
-    "TintColor": "?get"
-   }
-  },
   "n9": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
    "class": null,
    "props": {
-    "Source": "?sym#6",
+    "Source": "?sym#5",
     "TintColor": "?get"
    }
   },
@@ -352,7 +371,7 @@
    "typeIndex": 11,
    "class": null,
    "props": {
-    "Source": "?sym#6",
+    "Source": "?sym#5",
     "TintColor": "?get"
    }
   },
@@ -361,7 +380,7 @@
    "typeIndex": 11,
    "class": null,
    "props": {
-    "Source": "?sym#6",
+    "Source": "?sym#5",
     "TintColor": "?get"
    }
   },
@@ -370,7 +389,7 @@
    "typeIndex": 11,
    "class": null,
    "props": {
-    "Source": "?sym#6",
+    "Source": "?sym#5",
     "TintColor": "?get"
    }
   },
@@ -379,7 +398,7 @@
    "typeIndex": 11,
    "class": null,
    "props": {
-    "Source": "?sym#7",
+    "Source": "?sym#6",
     "TintColor": "?get"
    }
   },
@@ -388,7 +407,7 @@
    "typeIndex": 11,
    "class": null,
    "props": {
-    "Source": "?sym#7",
+    "Source": "?sym#6",
     "TintColor": "?get"
    }
   },
@@ -397,59 +416,95 @@
    "typeIndex": 11,
    "class": null,
    "props": {
-    "Source": "?sym#7",
+    "Source": "?sym#6",
     "TintColor": "?get"
    }
   },
   "n16": {
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "typeIndex": 13,
-   "class": null,
-   "props": {}
-  },
-  "n17": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
-   "class": null,
-   "props": {}
-  },
-  "n18": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
    "class": null,
    "props": {
-    "Children": [
-     "n19",
-     "n21"
-    ]
+    "Source": "?sym#6",
+    "TintColor": "?get"
+   }
+  },
+  "n17": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "class": null,
+   "props": {
+    "Source": "?sym#7",
+    "TintColor": "?get"
+   }
+  },
+  "n18": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "class": null,
+   "props": {
+    "Source": "?sym#7",
+    "TintColor": "?get"
    }
   },
   "n19": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "class": null,
+   "props": {
+    "Source": "?sym#7",
+    "TintColor": "?get"
+   }
+  },
+  "n20": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n21": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n22": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "StaticResources",
+   "props": {
+    "Children": [
+     "n23",
+     "n25"
+    ]
+   }
+  },
+  "n23": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "StaticResources",
    "props": {
     "Alignment": [
      1,
      2
     ],
     "Children": [
-     "n20"
+     "n24"
     ]
    }
   },
-  "n20": {
+  "n24": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
-   "class": null,
+   "class": "StaticResources",
    "props": {
     "Name": "Thumb"
    }
   },
-  "n21": {
+  "n25": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "StaticResources",
    "props": {
     "Name": "ToggleBound",
     "Alignment": [
@@ -457,15 +512,15 @@
      2
     ],
     "Children": [
-     "n22",
-     "n23"
+     "n26",
+     "n27"
     ]
    }
   },
-  "n22": {
+  "n26": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
-   "class": null,
+   "class": "StaticResources",
    "props": {
     "Name": "ToggleFilled",
     "Alignment": [
@@ -474,10 +529,10 @@
     ]
    }
   },
-  "n23": {
+  "n27": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
-   "class": null,
+   "class": "StaticResources",
    "props": {
     "Name": "ToggleBorder",
     "Alignment": [
@@ -486,19 +541,19 @@
     ]
    }
   },
-  "n24": {
+  "n28": {
    "type": "Animations",
    "typeIndex": 144,
-   "class": null,
+   "class": "StaticResources",
    "props": {
     "Name": "ToggleSwitchClickerAnimation",
     "Type": 3
    }
   },
-  "n25": {
+  "n29": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
-   "class": null,
+   "class": "StaticResources",
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets, 10px!EC14",
     "TintColor": "?get",
@@ -506,10 +561,10 @@
     "Style": "?static.ThresholdBody"
    }
   },
-  "n26": {
+  "n30": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
-   "class": null,
+   "class": "StaticResources",
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets, 10px!EC14",
     "TintColor": "?get",
@@ -518,10 +573,10 @@
     "Enabled": "glyphs://Segoe MDL2 Assets, 44px!EC11"
    }
   },
-  "n27": {
+  "n31": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
-   "class": null,
+   "class": "StaticResources",
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets, 10px!EC14",
     "TintColor": "?get",
@@ -529,168 +584,168 @@
     "Style": "?static.ThresholdBody"
    }
   },
-  "n28": {
-   "type": "AppToAppForwardIn",
-   "typeIndex": 11,
-   "class": null,
-   "props": {
-    "Source": "glyphs://Segoe MDL2 Assets, 10px!EC14",
-    "TintColor": "?get",
-    "Content": "n38",
-    "Visible": "?LogicalNot",
-    "Style": "?static.ThresholdBody"
-   }
-  },
-  "n29": {
-   "type": "AppToAppForwardIn",
-   "typeIndex": 11,
-   "class": null,
-   "props": {
-    "Source": "glyphs://Segoe MDL2 Assets, 44px!EC11",
-    "TintColor": "?get"
-   }
-  },
-  "n30": {
-   "type": "AppToAppForwardIn",
-   "typeIndex": 11,
-   "class": null,
-   "props": {
-    "Source": "glyphs://Segoe MDL2 Assets, 44px!EC11",
-    "TintColor": "?get"
-   }
-  },
-  "n31": {
-   "type": "AppToAppForwardIn",
-   "typeIndex": 11,
-   "class": null,
-   "props": {
-    "Source": "glyphs://Segoe MDL2 Assets, 44px!EC11",
-    "TintColor": "?get"
-   }
-  },
   "n32": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
-   "class": null,
+   "class": "StaticResources",
    "props": {
-    "Source": "glyphs://Segoe MDL2 Assets, 44px!EC11",
-    "TintColor": "?get"
+    "Source": "glyphs://Segoe MDL2 Assets, 10px!EC14",
+    "TintColor": "?get",
+    "Content": "n42",
+    "Visible": "?LogicalNot",
+    "Style": "?static.ThresholdBody"
    }
   },
   "n33": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
-   "class": null,
+   "class": "StaticResources",
    "props": {
-    "Source": "glyphs://Segoe MDL2 Assets, 44px!EC12",
+    "Source": "glyphs://Segoe MDL2 Assets, 44px!EC11",
     "TintColor": "?get"
    }
   },
   "n34": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
-   "class": null,
+   "class": "StaticResources",
    "props": {
-    "Source": "glyphs://Segoe MDL2 Assets, 44px!EC12",
+    "Source": "glyphs://Segoe MDL2 Assets, 44px!EC11",
     "TintColor": "?get"
    }
   },
   "n35": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
-   "class": null,
+   "class": "StaticResources",
+   "props": {
+    "Source": "glyphs://Segoe MDL2 Assets, 44px!EC11",
+    "TintColor": "?get"
+   }
+  },
+  "n36": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "class": "StaticResources",
+   "props": {
+    "Source": "glyphs://Segoe MDL2 Assets, 44px!EC11",
+    "TintColor": "?get"
+   }
+  },
+  "n37": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "class": "StaticResources",
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets, 44px!EC12",
     "TintColor": "?get"
    }
   },
-  "n36": {
+  "n38": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "class": "StaticResources",
+   "props": {
+    "Source": "glyphs://Segoe MDL2 Assets, 44px!EC12",
+    "TintColor": "?get"
+   }
+  },
+  "n39": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "class": "StaticResources",
+   "props": {
+    "Source": "glyphs://Segoe MDL2 Assets, 44px!EC12",
+    "TintColor": "?get"
+   }
+  },
+  "n40": {
    "type": "PageAnimationContext",
    "typeIndex": 532,
-   "class": null,
+   "class": "StaticResources",
    "props": {
     "Name": "Clicker",
     "ClickType": 105
    }
   },
-  "n37": {
+  "n41": {
    "type": "SlideFullLeftFadeIn",
    "typeIndex": 575,
-   "class": null,
+   "class": "StaticResources",
    "props": {
     "Name": "Dragger",
     "BeginDragPolicy": 1,
     "Orientation": 1
    }
   },
-  "n38": {
+  "n42": {
    "type": "FocusRectCurrentVisibility",
    "typeIndex": 38,
-   "class": null,
-   "props": {}
-  },
-  "n39": {
-   "type": "customTwistOutTime",
-   "typeIndex": 9,
-   "class": null,
-   "props": {}
-  },
-  "n40": {
-   "type": "customTwistOutTime",
-   "typeIndex": 9,
-   "class": null,
-   "props": {}
-  },
-  "n41": {
-   "type": "customTwistOutTime",
-   "typeIndex": 9,
-   "class": null,
-   "props": {}
-  },
-  "n42": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
-   "class": null,
+   "class": "ToggleSwitchBase",
    "props": {}
   },
   "n43": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "class": "AccessibleToggleSwitchBase",
+   "props": {}
+  },
+  "n44": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "class": "AccessibleToggleSwitchBase",
+   "props": {}
+  },
+  "n45": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "class": "AccessibleToggleSwitchBase",
+   "props": {}
+  },
+  "n46": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "AccessibleToggleSwitchBase",
+   "props": {}
+  },
+  "n47": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "AccessibleToggleSwitchBase",
    "props": {
     "Margins": "?static.ToggleSwitchMargins",
-    "Layout": "n44",
+    "Layout": "n48",
     "Children": [
-     "n45",
-     "n49"
+     "n49",
+     "n53"
     ]
    }
   },
-  "n44": {
+  "n48": {
    "type": "SipHide",
    "typeIndex": 230,
-   "class": null,
+   "class": "AccessibleToggleSwitchBase",
    "props": {
     "Orientation": 1
    }
   },
-  "n45": {
+  "n49": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "AccessibleToggleSwitchBase",
    "props": {
     "Layout": "Dock",
     "Children": [
-     "n46",
-     "n47",
-     "n48"
+     "n50",
+     "n51",
+     "n52"
     ]
    }
   },
-  "n46": {
+  "n50": {
    "type": "Label",
    "typeIndex": 548,
-   "class": null,
+   "class": "AccessibleToggleSwitchBase",
    "props": {
     "Name": "ControlLabel",
     "AutomationId": "ControlLabel",
@@ -701,10 +756,10 @@
     "AccessibleVisibility": 2
    }
   },
-  "n47": {
+  "n51": {
    "type": "ToggleSwitchBase",
    "typeIndex": 273,
-   "class": null,
+   "class": "AccessibleToggleSwitchBase",
    "props": {
     "Name": "Toggler",
     "AutomationId": "Toggler",
@@ -716,10 +771,10 @@
     ]
    }
   },
-  "n48": {
+  "n52": {
    "type": "Label",
    "typeIndex": 548,
-   "class": null,
+   "class": "AccessibleToggleSwitchBase",
    "props": {
     "Name": "OnOffLabel",
     "AutomationId": "OnOffLabel",
@@ -733,10 +788,10 @@
     ]
    }
   },
-  "n49": {
+  "n53": {
    "type": "Label",
    "typeIndex": 548,
-   "class": null,
+   "class": "AccessibleToggleSwitchBase",
    "props": {
     "Name": "DescriptionLabel",
     "AutomationId": "DescriptionLabel",
@@ -746,28 +801,28 @@
     "AccessibleVisibility": 2
    }
   },
-  "n50": {
+  "n54": {
    "type": "ListScrollerContentHideAnimation",
    "typeIndex": 130,
-   "class": null,
+   "class": "ToggleSwitch",
    "props": {}
   },
-  "n51": {
+  "n55": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
-   "class": null,
+   "class": "ToggleSwitch",
    "props": {}
   },
-  "n52": {
+  "n56": {
    "type": "customTwistOutTime",
    "typeIndex": 9,
-   "class": null,
+   "class": "ToggleSwitch",
    "props": {}
   },
-  "n53": {
+  "n57": {
    "type": "FocusRectCurrentVisibility",
    "typeIndex": 38,
-   "class": null,
+   "class": "ToggleSwitch",
    "props": {}
   }
  },
@@ -778,14 +833,155 @@
   "ToggleSwitch",
   "AccessibleToggleSwitch"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19"
+   ],
+   "roots": [
+    "n1",
+    "n6",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19"
+   ],
+   "this": null,
+   "content": null
+  },
+  "StaticResources": {
+   "nodes": [
+    "n2",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41"
+   ],
+   "roots": [
+    "n2",
+    "n20",
+    "n21",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39"
+   ],
+   "this": "n2",
+   "content": [
+    "n22"
+   ]
+  },
+  "ToggleSwitchBase": {
+   "nodes": [
+    "n3",
+    "n42"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": null
+  },
+  "AccessibleToggleSwitchBase": {
+   "nodes": [
+    "n4",
+    "n43",
+    "n44",
+    "n45",
+    "n46",
+    "n47",
+    "n48",
+    "n49",
+    "n50",
+    "n51",
+    "n52",
+    "n53"
+   ],
+   "roots": [
+    "n4",
+    "n43",
+    "n44",
+    "n45",
+    "n46"
+   ],
+   "this": "n4",
+   "content": [
+    "n47"
+   ]
+  },
+  "ToggleSwitch": {
+   "nodes": [
+    "n5",
+    "n54",
+    "n55",
+    "n56",
+    "n57"
+   ],
+   "roots": [
+    "n5",
+    "n54",
+    "n55",
+    "n56",
+    "n57"
+   ],
+   "this": "n5",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 833,
   "steps": 751,
-  "nodes": 53,
-  "roots": 35,
+  "nodes": 57,
+  "roots": 39,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

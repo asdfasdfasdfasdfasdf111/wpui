@@ -4,9 +4,9 @@
  "source": "sysui/blobs/ShellChrome/uib_02.bin",
  "roots": [
   "n1",
-  "n7",
-  "n8",
-  "n9",
+  "n2",
+  "n3",
+  "n4",
   "n10",
   "n11",
   "n12",
@@ -21,60 +21,63 @@
   "n21",
   "n22",
   "n23",
-  "n24"
+  "n24",
+  "n25",
+  "n26",
+  "n27"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:ACTIONCENTERHOST",
    "name": null,
-   "subtree": 7
+   "subtree": 1
   },
   {
-   "id": "n7",
+   "id": "n2",
+   "type": "this:ActionCenterPanelOverlayInfo",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "this:ActionCenterPanelOverlayHost",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n4",
+   "type": "this:ActionCenterPanelBase",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n10",
    "type": "SystemTrayDynamic",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n8",
-   "type": "navBarHeight",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n9",
-   "type": "ActionCenterState",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n10",
-   "type": "InMiniMode",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n11",
-   "type": "InMiniMode",
+   "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n12",
-   "type": "navBarHeight",
+   "type": "ActionCenterState",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n13",
-   "type": "navBarHeight",
+   "type": "InMiniMode",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n14",
-   "type": "navBarHeight",
+   "type": "InMiniMode",
    "name": null,
    "subtree": 1
   },
@@ -122,18 +125,36 @@
   },
   {
    "id": "n22",
-   "type": "NocenterPanel",
+   "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n23",
-   "type": "GlobalFocusRectState",
+   "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n24",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n25",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n26",
+   "type": "GlobalFocusRectState",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n27",
    "type": "SizeAnimation",
    "name": null,
    "subtree": 1
@@ -144,41 +165,62 @@
    "type": "this:ACTIONCENTERHOST",
    "typeIndex": null,
    "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:ActionCenterPanelOverlayInfo",
+   "typeIndex": null,
+   "class": "ActionCenterPanelOverlayInfo",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:ActionCenterPanelOverlayHost",
+   "typeIndex": null,
+   "class": "ActionCenterPanelOverlayHost",
    "props": {
     "Content": [
-     "n2",
-     "n3"
-    ],
-    "Input": [
-     "n25"
+     "n5"
     ]
    }
   },
-  "n2": {
+  "n4": {
+   "type": "this:ActionCenterPanelBase",
+   "typeIndex": null,
+   "class": "ActionCenterPanelBase",
+   "props": {
+    "Content": [
+     "n6"
+    ],
+    "Input": [
+     "n28"
+    ]
+   }
+  },
+  "n5": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
-   "class": null,
+   "class": "ActionCenterPanelOverlayHost",
    "props": {
     "Name": "ActionCenterPanelHost",
     "AutomationId": "?get"
    }
   },
-  "n3": {
+  "n6": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {
     "Children": [
-     "n4",
-     "n5",
-     "n6"
+     "n7",
+     "n8",
+     "n9"
     ]
    }
   },
-  "n4": {
+  "n7": {
    "type": "QuickActionCenterView",
    "typeIndex": 139,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {
     "Name": "QuickActionCenterView",
     "ActionCenterModel": "?get",
@@ -191,10 +233,10 @@
     "AutomationId": "QuickSettings"
    }
   },
-  "n5": {
+  "n8": {
    "type": "ActionCenterButtonPanel",
    "typeIndex": 264,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {
     "Name": "ButtonPanel",
     "ActionCenterModel": "?get",
@@ -207,10 +249,10 @@
     "AutomationId": "ButtonPanel"
    }
   },
-  "n6": {
+  "n9": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {
     "Name": "NocenterPanel",
     "Alignment": [
@@ -220,127 +262,127 @@
     "AutomationId": "NocenterPanel"
    }
   },
-  "n7": {
+  "n10": {
    "type": "SystemTrayDynamic",
    "typeIndex": 117,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {
     "ViewProperties": "?get"
    }
   },
-  "n8": {
+  "n11": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {
     "Priority": 2
    }
   },
-  "n9": {
+  "n12": {
    "type": "ActionCenterState",
    "typeIndex": 118,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {}
   },
-  "n10": {
+  "n13": {
    "type": "InMiniMode",
    "typeIndex": 233,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {
     "AutoRepeat": false
    }
   },
-  "n11": {
+  "n14": {
    "type": "InMiniMode",
    "typeIndex": 233,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {
     "Interval": 10,
     "AutoRepeat": false
    }
   },
-  "n12": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
-   "class": null,
-   "props": {}
-  },
-  "n13": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
-   "class": null,
-   "props": {}
-  },
-  "n14": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
-   "class": null,
-   "props": {}
-  },
   "n15": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {}
   },
   "n16": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {}
   },
   "n17": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {}
   },
   "n18": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {}
   },
   "n19": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {}
   },
   "n20": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {}
   },
   "n21": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {}
   },
   "n22": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
-   "class": null,
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "ActionCenterPanelBase",
    "props": {}
   },
   "n23": {
-   "type": "GlobalFocusRectState",
-   "typeIndex": 262,
-   "class": null,
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "ActionCenterPanelBase",
    "props": {}
   },
   "n24": {
-   "type": "SizeAnimation",
-   "typeIndex": 96,
-   "class": null,
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "ActionCenterPanelBase",
    "props": {}
   },
   "n25": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "ActionCenterPanelBase",
+   "props": {}
+  },
+  "n26": {
+   "type": "GlobalFocusRectState",
+   "typeIndex": 262,
+   "class": "ActionCenterPanelBase",
+   "props": {}
+  },
+  "n27": {
+   "type": "SizeAnimation",
+   "typeIndex": 96,
+   "class": "ActionCenterPanelBase",
+   "props": {}
+  },
+  "n28": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
-   "class": null,
+   "class": "ActionCenterPanelBase",
    "props": {
     "Name": "EmptyspaceClicker",
     "InvokeOn": 0.0,
@@ -355,14 +397,101 @@
   "ActionCenterPanelBase",
   "AccessibleActionCenterPanelBase"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "ActionCenterPanelOverlayInfo": {
+   "nodes": [
+    "n2"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "ActionCenterPanelOverlayHost": {
+   "nodes": [
+    "n3",
+    "n5"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": [
+    "n5"
+   ]
+  },
+  "ActionCenterPanelBase": {
+   "nodes": [
+    "n4",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28"
+   ],
+   "roots": [
+    "n4",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27"
+   ],
+   "this": "n4",
+   "content": [
+    "n6"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 771,
   "steps": 666,
-  "nodes": 25,
-  "roots": 19,
+  "nodes": 28,
+  "roots": 22,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

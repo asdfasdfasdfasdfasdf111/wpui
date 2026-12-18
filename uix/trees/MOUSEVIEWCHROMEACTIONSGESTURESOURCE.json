@@ -6,36 +6,43 @@
   "n1",
   "n2",
   "n3",
-  "n6",
-  "n7"
+  "n4",
+  "n7",
+  "n8"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:MOUSEVIEWCHROMEACTIONSGESTURESOURCE",
+   "type": "this:MouseViewChromeActionsGestureSource",
    "name": null,
-   "subtree": 4
+   "subtree": 3
   },
   {
    "id": "n2",
+   "type": "this:MouseHoverArea",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n3",
    "type": "ApplicationBarUIAProxy",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n3",
+   "id": "n4",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n6",
+   "id": "n7",
    "type": "InMiniMode",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n7",
+   "id": "n8",
    "type": "NocenterPanel",
    "name": null,
    "subtree": 1
@@ -43,28 +50,41 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:MOUSEVIEWCHROMEACTIONSGESTURESOURCE",
+   "type": "this:MouseViewChromeActionsGestureSource",
    "typeIndex": null,
+   "class": "MouseViewChromeActionsGestureSource",
    "props": {
     "Content": [
-     "n4",
-     "n8"
+     "n5"
     ]
    }
   },
   "n2": {
-   "type": "ApplicationBarUIAProxy",
-   "typeIndex": 9,
-   "props": {}
+   "type": "this:MouseHoverArea",
+   "typeIndex": null,
+   "class": "MouseHoverArea",
+   "props": {
+    "Content": [
+     "n9"
+    ]
+   }
   },
   "n3": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "class": "MouseViewChromeActionsGestureSource",
    "props": {}
   },
   "n4": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "MouseViewChromeActionsGestureSource",
+   "props": {}
+  },
+  "n5": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "MouseViewChromeActionsGestureSource",
    "props": {
     "Name": "MainPanel",
     "Alignment": [
@@ -72,13 +92,14 @@
      4
     ],
     "Children": [
-     "n5"
+     "n6"
     ]
    }
   },
-  "n5": {
+  "n6": {
    "type": "MouseHoverArea",
    "typeIndex": 817,
+   "class": "MouseViewChromeActionsGestureSource",
    "props": {
     "Name": "TopRightEdgeArea",
     "Alignment": [
@@ -91,23 +112,26 @@
     ]
    }
   },
-  "n6": {
+  "n7": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "MouseViewChromeActionsGestureSource",
    "props": {
     "Interval": "?get",
     "AutoRepeat": false,
     "Enabled": false
    }
   },
-  "n7": {
+  "n8": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": "MouseHoverArea",
    "props": {}
   },
-  "n8": {
+  "n9": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "MouseHoverArea",
    "props": {
     "Name": "DetectionArea",
     "Alignment": [
@@ -122,12 +146,50 @@
   "MouseViewChromeActionsGestureSource",
   "MouseHoverArea"
  ],
+ "classGroups": {
+  "MouseViewChromeActionsGestureSource": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7"
+   ],
+   "roots": [
+    "n1",
+    "n3",
+    "n4",
+    "n7"
+   ],
+   "this": "n1",
+   "content": [
+    "n5"
+   ]
+  },
+  "MouseHoverArea": {
+   "nodes": [
+    "n2",
+    "n8",
+    "n9"
+   ],
+   "roots": [
+    "n2",
+    "n8"
+   ],
+   "this": "n2",
+   "content": [
+    "n9"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 135,
   "steps": 133,
-  "nodes": 8,
-  "roots": 5,
+  "nodes": 9,
+  "roots": 6,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

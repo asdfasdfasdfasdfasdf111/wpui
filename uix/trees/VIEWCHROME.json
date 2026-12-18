@@ -8,15 +8,16 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:VIEWCHROME",
+   "type": "this:ChromeInViewContainer",
    "name": null,
    "subtree": 4
   }
  ],
  "nodes": {
   "n1": {
-   "type": "this:VIEWCHROME",
+   "type": "this:ChromeInViewContainer",
    "typeIndex": null,
+   "class": "ChromeInViewContainer",
    "props": {
     "Content": [
      "n2"
@@ -26,6 +27,7 @@
   "n2": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ChromeInViewContainer",
    "props": {
     "Children": [
      "n3",
@@ -36,6 +38,7 @@
   "n3": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "ChromeInViewContainer",
    "props": {
     "Name": "ViewCaptionControlsHost",
     "AutomationId": "ViewCaptionControls",
@@ -48,6 +51,7 @@
   "n4": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "ChromeInViewContainer",
    "props": {
     "Name": "LoadingResumingHost",
     "AutomationId": "LoadingResuming"
@@ -57,12 +61,30 @@
  "classes": [
   "ChromeInViewContainer"
  ],
+ "classGroups": {
+  "ChromeInViewContainer": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": "n1",
+   "content": [
+    "n2"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 42,
   "steps": 42,
   "nodes": 4,
   "roots": 1,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

@@ -4,8 +4,8 @@
  "source": "sysui/blobs/ShellChrome/uib_38.bin",
  "roots": [
   "n1",
+  "n2",
   "n3",
-  "n4",
   "n5",
   "n6",
   "n7",
@@ -15,8 +15,8 @@
   "n11",
   "n12",
   "n13",
-  "n26",
-  "n27",
+  "n14",
+  "n15",
   "n28",
   "n29",
   "n30",
@@ -44,32 +44,34 @@
   "n52",
   "n53",
   "n54",
-  "n57",
-  "n62",
-  "n63"
+  "n55",
+  "n56",
+  "n59",
+  "n64",
+  "n65"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:MENU",
    "name": null,
-   "subtree": 12
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "this:ContextMenuComponentInfo",
+   "name": null,
+   "subtree": 1
   },
   {
    "id": "n3",
-   "type": "Handlebar",
+   "type": "this:ContextMenuHost",
    "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n4",
-   "type": "ApplicationBarUIAProxy",
-   "name": null,
-   "subtree": 1
+   "subtree": 12
   },
   {
    "id": "n5",
-   "type": "ApplicationBarUIAProxy",
+   "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
@@ -87,25 +89,25 @@
   },
   {
    "id": "n8",
-   "type": "private_AttachDetachAnimation",
+   "type": "ApplicationBarUIAProxy",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n9",
-   "type": "private_AttachDetachAnimation",
+   "type": "ApplicationBarUIAProxy",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n10",
-   "type": "ApplicationBarUIAProxy",
+   "type": "private_AttachDetachAnimation",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n11",
-   "type": "ApplicationBarUIAProxy",
+   "type": "private_AttachDetachAnimation",
    "name": null,
    "subtree": 1
   },
@@ -117,43 +119,43 @@
   },
   {
    "id": "n13",
-   "type": "Handlebar",
+   "type": "ApplicationBarUIAProxy",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n26",
-   "type": "MenuModel",
+   "id": "n14",
+   "type": "ApplicationBarUIAProxy",
    "name": null,
-   "subtree": 3
+   "subtree": 1
   },
   {
-   "id": "n27",
+   "id": "n15",
    "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n28",
-   "type": "attach",
+   "type": "MenuModel",
    "name": null,
-   "subtree": 1
+   "subtree": 3
   },
   {
    "id": "n29",
-   "type": "private_SetHeight",
+   "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n30",
-   "type": "ApplicationBar",
+   "type": "attach",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n31",
-   "type": "ApplicationBar",
+   "type": "private_SetHeight",
    "name": null,
    "subtree": 1
   },
@@ -165,49 +167,49 @@
   },
   {
    "id": "n33",
-   "type": "HandlebarNormalLeftEdge",
+   "type": "ApplicationBar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n34",
-   "type": "InMiniMode",
+   "type": "ApplicationBar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n35",
-   "type": "ApplicationBar",
+   "type": "HandlebarNormalLeftEdge",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n36",
-   "type": "ApplicationBar",
+   "type": "InMiniMode",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n37",
-   "type": "NocenterPanel",
+   "type": "ApplicationBar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n38",
-   "type": "NocenterPanel",
+   "type": "ApplicationBar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n39",
-   "type": "ApplicationBar",
+   "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n40",
-   "type": "ApplicationBar",
+   "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
@@ -237,78 +239,90 @@
   },
   {
    "id": "n45",
-   "type": "NocenterPanel",
+   "type": "ApplicationBar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n46",
-   "type": "navBarHeight",
+   "type": "ApplicationBar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n47",
-   "type": "CommandScrollQuactionIntoView",
-   "name": "Clicker",
-   "subtree": 1
-  },
-  {
-   "id": "n48",
-   "type": "ApplicationBarSmallLabelStyle",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n49",
-   "type": "SiblingPanel",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n50",
    "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
+   "id": "n48",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n49",
+   "type": "CommandScrollQuactionIntoView",
+   "name": "Clicker",
+   "subtree": 1
+  },
+  {
+   "id": "n50",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
    "id": "n51",
-   "type": "ContextMenuStyle",
+   "type": "SiblingPanel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n52",
-   "type": "MenuItemStyler",
+   "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n53",
-   "type": "MenuStyler",
+   "type": "ContextMenuStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n54",
+   "type": "MenuItemStyler",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n55",
+   "type": "MenuStyler",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n56",
    "type": "AnimDuration",
    "name": "ContextMenuVerticalShow",
    "subtree": 3
   },
   {
-   "id": "n57",
+   "id": "n59",
    "type": "AnimDuration",
    "name": "ContextMenuHorizontalShow",
    "subtree": 3
   },
   {
-   "id": "n62",
+   "id": "n64",
    "type": "ApplicationBarMediumLabelStyle",
    "name": "ContextMenuShow",
    "subtree": 3
   },
   {
-   "id": "n63",
+   "id": "n65",
    "type": "UseThemeColors",
    "name": null,
    "subtree": 1
@@ -318,148 +332,157 @@
   "n1": {
    "type": "this:MENU",
    "typeIndex": null,
+   "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:ContextMenuComponentInfo",
+   "typeIndex": null,
+   "class": "ContextMenuComponentInfo",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:ContextMenuHost",
+   "typeIndex": null,
+   "class": "ContextMenuHost",
    "props": {
     "Content": [
-     "n2",
-     "n15"
+     "n4",
+     "n17"
     ]
    }
   },
-  "n2": {
+  "n4": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "ContextMenuHost",
    "props": {
     "Name": "ContextMenuStyler",
     "AutomationId": "?get"
    }
   },
-  "n3": {
+  "n5": {
    "type": "Handlebar",
    "typeIndex": 11,
-   "props": {}
-  },
-  "n4": {
-   "type": "ApplicationBarUIAProxy",
-   "typeIndex": 9,
-   "props": {}
-  },
-  "n5": {
-   "type": "ApplicationBarUIAProxy",
-   "typeIndex": 9,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n6": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n7": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n8": {
-   "type": "private_AttachDetachAnimation",
-   "typeIndex": 856,
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n9": {
-   "type": "private_AttachDetachAnimation",
-   "typeIndex": 856,
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n10": {
-   "type": "ApplicationBarUIAProxy",
-   "typeIndex": 9,
+   "type": "private_AttachDetachAnimation",
+   "typeIndex": 856,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n11": {
-   "type": "ApplicationBarUIAProxy",
-   "typeIndex": 9,
+   "type": "private_AttachDetachAnimation",
+   "typeIndex": 856,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n12": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n13": {
-   "type": "Handlebar",
-   "typeIndex": 11,
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n14": {
-   "type": "navBarHeight",
-   "typeIndex": 19,
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n15": {
-   "type": "private_UpdateNocenterPanelMaximumHeight",
-   "typeIndex": 167,
-   "props": {
-    "Name": "Root",
-    "Children": [
-     "n16"
-    ]
-   }
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "class": "ContextMenuHost",
+   "props": {}
   },
   "n16": {
-   "type": "private_UpdateNocenterPanelMaximumHeight",
-   "typeIndex": 167,
-   "props": {
-    "Name": "RotatePanel",
-    "Children": [
-     "n17"
-    ]
-   }
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "class": "ContextMenuHost",
+   "props": {}
   },
   "n17": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ContextMenuHost",
    "props": {
-    "Name": "Intermediate",
+    "Name": "Root",
     "Children": [
-     "n18",
-     "n19"
+     "n18"
     ]
    }
   },
   "n18": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ContextMenuHost",
    "props": {
-    "Name": "BoundRect"
+    "Name": "RotatePanel",
+    "Children": [
+     "n19"
+    ]
    }
   },
   "n19": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ContextMenuHost",
    "props": {
-    "Name": "PopupLayer",
-    "Layout": "Popup",
-    "Navigation": 1792,
+    "Name": "Intermediate",
     "Children": [
-     "n20"
+     "n20",
+     "n21"
     ]
    }
   },
   "n20": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ContextMenuHost",
    "props": {
-    "Name": "WrapperPanel",
-    "LayoutInput": "?sym#11",
-    "Children": [
-     "n21"
-    ]
+    "Name": "BoundRect"
    }
   },
   "n21": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ContextMenuHost",
    "props": {
-    "Name": "VisualRoot",
-    "Layout": "Dock",
+    "Name": "PopupLayer",
+    "Layout": "Popup",
+    "Navigation": 1792,
     "Children": [
      "n22"
     ]
@@ -468,8 +491,10 @@
   "n22": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ContextMenuHost",
    "props": {
-    "Name": "MenuPanel",
+    "Name": "WrapperPanel",
+    "LayoutInput": "?sym#11",
     "Children": [
      "n23"
     ]
@@ -478,6 +503,30 @@
   "n23": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ContextMenuHost",
+   "props": {
+    "Name": "VisualRoot",
+    "Layout": "Dock",
+    "Children": [
+     "n24"
+    ]
+   }
+  },
+  "n24": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "class": "ContextMenuHost",
+   "props": {
+    "Name": "MenuPanel",
+    "Children": [
+     "n25"
+    ]
+   }
+  },
+  "n25": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "class": "ContextMenuHost",
    "props": {
     "Name": "MenuBorder",
     "Alignment": [
@@ -485,13 +534,14 @@
      1
     ],
     "Children": [
-     "n24"
+     "n26"
     ]
    }
   },
-  "n24": {
+  "n26": {
    "type": "Scroller",
    "typeIndex": 373,
+   "class": "ContextMenuHost",
    "props": {
     "Name": "Menu",
     "Visible": false,
@@ -503,164 +553,192 @@
     "ScrollBarEnabled": false
    }
   },
-  "n25": {
+  "n27": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ContextMenuHost",
    "props": {}
   },
-  "n26": {
+  "n28": {
    "type": "MenuModel",
    "typeIndex": 349,
+   "class": "ContextMenuHost",
    "props": {
     "MenuItemStyler": "?static.ContextMenuItemStyler",
     "MenuStyler": "?static.ContextMenuStyler",
     "MenuItems": "?get",
-    "CloseMenu": "n14",
-    "ExitMenu": "n25"
+    "CloseMenu": "n16",
+    "ExitMenu": "n27"
    }
   },
-  "n27": {
+  "n29": {
    "type": "Handlebar",
    "typeIndex": 11,
+   "class": "ContextMenuHost",
    "props": {}
   },
-  "n28": {
+  "n30": {
    "type": "attach",
    "typeIndex": 7,
+   "class": "ContextMenuHost",
    "props": {
     "Horizontal": 4,
     "Vertical": 1
    }
   },
-  "n29": {
+  "n31": {
    "type": "private_SetHeight",
    "typeIndex": 292,
+   "class": "ContextMenuHost",
    "props": {
     "Placement": "Bottom",
     "StayInBounds": true,
     "ConstrainToTarget": false
    }
   },
-  "n30": {
-   "type": "ApplicationBar",
-   "typeIndex": 12,
-   "props": {}
-  },
-  "n31": {
-   "type": "ApplicationBar",
-   "typeIndex": 12,
-   "props": {}
-  },
   "n32": {
    "type": "ApplicationBar",
    "typeIndex": 12,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n33": {
-   "type": "HandlebarNormalLeftEdge",
-   "typeIndex": 226,
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n34": {
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "class": "ContextMenuHost",
+   "props": {}
+  },
+  "n35": {
+   "type": "HandlebarNormalLeftEdge",
+   "typeIndex": 226,
+   "class": "ContextMenuHost",
+   "props": {}
+  },
+  "n36": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "ContextMenuHost",
    "props": {
     "AutoRepeat": false
    }
   },
-  "n35": {
-   "type": "ApplicationBar",
-   "typeIndex": 12,
-   "props": {}
-  },
-  "n36": {
-   "type": "ApplicationBar",
-   "typeIndex": 12,
-   "props": {}
-  },
   "n37": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n38": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n39": {
-   "type": "ApplicationBar",
-   "typeIndex": 12,
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n40": {
-   "type": "ApplicationBar",
-   "typeIndex": 12,
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n41": {
    "type": "ApplicationBar",
    "typeIndex": 12,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n42": {
    "type": "ApplicationBar",
    "typeIndex": 12,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n43": {
    "type": "ApplicationBar",
    "typeIndex": 12,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n44": {
    "type": "ApplicationBar",
    "typeIndex": 12,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n45": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n46": {
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "class": "ContextMenuHost",
+   "props": {}
+  },
+  "n47": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "ContextMenuHost",
+   "props": {}
+  },
+  "n48": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ContextMenuHost",
    "props": {
     "Priority": 2
    }
   },
-  "n47": {
+  "n49": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
+   "class": "ContextMenuHost",
    "props": {
     "Name": "Clicker",
     "ClickType": 15
    }
   },
-  "n48": {
+  "n50": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
-   "props": {}
-  },
-  "n49": {
-   "type": "SiblingPanel",
-   "typeIndex": 14,
-   "props": {}
-  },
-  "n50": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n51": {
-   "type": "ContextMenuStyle",
-   "typeIndex": 770,
+   "type": "SiblingPanel",
+   "typeIndex": 14,
+   "class": "ContextMenuHost",
    "props": {}
   },
   "n52": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "ContextMenuHost",
+   "props": {}
+  },
+  "n53": {
+   "type": "ContextMenuStyle",
+   "typeIndex": 770,
+   "class": "ContextMenuHost",
+   "props": {}
+  },
+  "n54": {
    "type": "MenuItemStyler",
    "typeIndex": 341,
+   "class": "ContextMenuHost",
    "props": {
     "Foreground": "?get",
     "PressedForeground": "?get",
@@ -673,9 +751,10 @@
     "HasOwnFocusIndicator": true
    }
   },
-  "n53": {
+  "n55": {
    "type": "MenuStyler",
    "typeIndex": 348,
+   "class": "ContextMenuHost",
    "props": {
     "Background": "?get",
     "Padding": "?prop#2416",
@@ -691,21 +770,23 @@
     "IsContextMenuStyle": true
    }
   },
-  "n54": {
+  "n56": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "ContextMenuHost",
    "props": {
     "Name": "ContextMenuVerticalShow",
     "Type": 1,
     "Keyframes": [
-     "n55",
-     "n56"
+     "n57",
+     "n58"
     ]
    }
   },
-  "n55": {
+  "n57": {
    "type": "Model",
    "typeIndex": 859,
+   "class": "ContextMenuHost",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
@@ -714,33 +795,36 @@
      8,
      10.0,
      0.5
-    ]
-   }
-  },
-  "n56": {
-   "type": "Model",
-   "typeIndex": 859,
-   "props": {
-    "Time": 0.20000000298023224,
-    "Value": 1.0,
-    "RelativeTo": 3
-   }
-  },
-  "n57": {
-   "type": "AnimDuration",
-   "typeIndex": 15,
-   "props": {
-    "Name": "ContextMenuHorizontalShow",
-    "Type": 1,
-    "Keyframes": [
-     "n58",
-     "n59"
     ]
    }
   },
   "n58": {
+   "type": "Model",
+   "typeIndex": 859,
+   "class": "ContextMenuHost",
+   "props": {
+    "Time": 0.20000000298023224,
+    "Value": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n59": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "class": "ContextMenuHost",
+   "props": {
+    "Name": "ContextMenuHorizontalShow",
+    "Type": 1,
+    "Keyframes": [
+     "n60",
+     "n61"
+    ]
+   }
+  },
+  "n60": {
    "type": "AppBarVisible",
    "typeIndex": 860,
+   "class": "ContextMenuHost",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
@@ -752,26 +836,29 @@
     ]
    }
   },
-  "n59": {
+  "n61": {
    "type": "AppBarVisible",
    "typeIndex": 860,
+   "class": "ContextMenuHost",
    "props": {
     "Time": 0.20000000298023224,
     "Value": 1.0,
     "RelativeTo": 3
    }
   },
-  "n60": {
+  "n62": {
    "type": "UpdateCanBeExpandedLater",
    "typeIndex": 16,
+   "class": "ContextMenuHost",
    "props": {
     "ChosenIndex": 0,
-    "Options": "n61"
+    "Options": "n63"
    }
   },
-  "n61": {
+  "n63": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
+   "class": "ContextMenuHost",
    "props": {
     "#65535": [
      "Vertical",
@@ -779,22 +866,24 @@
     ]
    }
   },
-  "n62": {
+  "n64": {
    "type": "ApplicationBarMediumLabelStyle",
    "typeIndex": 17,
+   "class": "ContextMenuHost",
    "props": {
     "Name": "ContextMenuShow",
-    "Expression": "n60",
+    "Expression": "n62",
     "Type": 1,
     "Options": {
-     "DockedAreaOfInterest": "n54",
-     "KBBackgroundDimmerColor": "n57"
+     "DockedAreaOfInterest": "n56",
+     "KBBackgroundDimmerColor": "n59"
     }
    }
   },
-  "n63": {
+  "n65": {
    "type": "UseThemeColors",
    "typeIndex": 22,
+   "class": "ContextMenuHost",
    "props": {
     "FontFace": "?static.FontFaceNormal",
     "FontSize": "?static.ThresholdBodySize"
@@ -810,12 +899,153 @@
   "ContextMenuStyle",
   "ContextUIDelgateCommand"
  ],
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "ContextMenuComponentInfo": {
+   "nodes": [
+    "n2"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "ContextMenuHost": {
+   "nodes": [
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n44",
+    "n45",
+    "n46",
+    "n47",
+    "n48",
+    "n49",
+    "n50",
+    "n51",
+    "n52",
+    "n53",
+    "n54",
+    "n55",
+    "n56",
+    "n57",
+    "n58",
+    "n59",
+    "n60",
+    "n61",
+    "n62",
+    "n63",
+    "n64",
+    "n65"
+   ],
+   "roots": [
+    "n3",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n44",
+    "n45",
+    "n46",
+    "n47",
+    "n48",
+    "n49",
+    "n50",
+    "n51",
+    "n52",
+    "n53",
+    "n54",
+    "n55",
+    "n56",
+    "n59",
+    "n64",
+    "n65"
+   ],
+   "this": "n3",
+   "content": [
+    "n4",
+    "n17"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 1857,
   "steps": 1350,
-  "nodes": 63,
-  "roots": 44,
+  "nodes": 65,
+  "roots": 46,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

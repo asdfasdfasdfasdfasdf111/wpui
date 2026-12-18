@@ -14,7 +14,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:SCREENCAPTURE",
+   "type": "this:ScreenCapture",
    "name": null,
    "subtree": 2
   },
@@ -57,8 +57,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:SCREENCAPTURE",
+   "type": "this:ScreenCapture",
    "typeIndex": null,
+   "class": "ScreenCapture",
    "props": {
     "Content": [
      "n2"
@@ -68,6 +69,7 @@
   "n2": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ScreenCapture",
    "props": {
     "Name": "Root",
     "Layout": "Popup",
@@ -78,6 +80,7 @@
   "n3": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "ScreenCapture",
    "props": {
     "AutoRepeat": false,
     "Interval": 2000,
@@ -87,16 +90,19 @@
   "n4": {
    "type": "SizeAnimation",
    "typeIndex": 96,
+   "class": "ScreenCapture",
    "props": {}
   },
   "n5": {
    "type": "SizeAnimation",
    "typeIndex": 96,
+   "class": "ScreenCapture",
    "props": {}
   },
   "n6": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ScreenCapture",
    "props": {
     "Priority": 2
    }
@@ -104,6 +110,7 @@
   "n7": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "ScreenCapture",
    "props": {
     "Name": "ScreenCaptureFadeIn",
     "Type": 1,
@@ -117,6 +124,7 @@
   "n8": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "ScreenCapture",
    "props": {
     "Time": 0.0,
     "Value": 0.0,
@@ -126,6 +134,7 @@
   "n9": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "ScreenCapture",
    "props": {
     "Time": 0.10000000149011612,
     "Value": 1.0
@@ -134,6 +143,7 @@
   "n10": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "ScreenCapture",
    "props": {
     "Time": 0.20000000298023224,
     "Value": 1.0
@@ -142,6 +152,7 @@
   "n11": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "ScreenCapture",
    "props": {
     "Name": "ScreenCaptureFadeOut",
     "Type": 2,
@@ -154,6 +165,7 @@
   "n12": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "ScreenCapture",
    "props": {
     "Time": 0.0,
     "Value": 1.0,
@@ -167,6 +179,7 @@
   "n13": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "ScreenCapture",
    "props": {
     "Time": 0.5,
     "Value": 0.0
@@ -177,12 +190,45 @@
   "ScreenCapture",
   "Animations"
  ],
+ "classGroups": {
+  "ScreenCapture": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13"
+   ],
+   "roots": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n11"
+   ],
+   "this": "n1",
+   "content": [
+    "n2"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 402,
   "steps": 319,
   "nodes": 13,
   "roots": 7,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

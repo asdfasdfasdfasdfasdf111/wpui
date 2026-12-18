@@ -20,27 +20,29 @@
   "n15",
   "n16",
   "n17",
+  "n18",
   "n19",
   "n20",
   "n21",
   "n22",
   "n23",
-  "n25",
+  "n24",
   "n26",
   "n27",
   "n28",
   "n29",
   "n30",
-  "n31",
   "n32",
-  "n55",
-  "n56",
-  "n59",
-  "n60",
-  "n61",
+  "n33",
+  "n34",
+  "n35",
+  "n36",
+  "n37",
+  "n38",
+  "n39",
   "n62",
   "n63",
-  "n64",
+  "n66",
   "n67",
   "n68",
   "n69",
@@ -51,16 +53,14 @@
   "n76",
   "n77",
   "n78",
-  "n79",
-  "n80",
   "n81",
-  "n89",
-  "n90",
-  "n91",
-  "n92",
-  "n93",
-  "n94",
-  "n95",
+  "n82",
+  "n83",
+  "n84",
+  "n85",
+  "n86",
+  "n87",
+  "n88",
   "n96",
   "n97",
   "n98",
@@ -79,54 +79,61 @@
   "n111",
   "n112",
   "n113",
-  "n114"
+  "n114",
+  "n115",
+  "n116",
+  "n117",
+  "n118",
+  "n119",
+  "n120",
+  "n121"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:ZOOMER",
    "name": null,
-   "subtree": 30
-  },
-  {
-   "id": "n2",
-   "type": "ListScrollerContentHideAnimation",
-   "name": null,
    "subtree": 1
   },
   {
+   "id": "n2",
+   "type": "this:Zoomer",
+   "name": null,
+   "subtree": 23
+  },
+  {
    "id": "n3",
-   "type": "ListScrollerContentHideAnimation",
+   "type": "this:AccessibleZoomer",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n4",
-   "type": "ListScrollerContentHideAnimation",
+   "type": "this:ZoomerHeaderFooterWrapper",
    "name": null,
-   "subtree": 1
+   "subtree": 6
   },
   {
    "id": "n5",
-   "type": "ListScrollerContentHideAnimation",
+   "type": "this:ZoomerPanelWrapper",
    "name": null,
-   "subtree": 1
+   "subtree": 3
   },
   {
    "id": "n6",
-   "type": "ThresholdCubicBezier",
+   "type": "this:ZoomerContent",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n7",
-   "type": "ThresholdCubicBezier",
+   "type": "this:SetViewParams",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n8",
-   "type": "SetViewMoveAnimation",
+   "type": "this:SetScaleParams",
    "name": null,
    "subtree": 1
   },
@@ -138,7 +145,7 @@
   },
   {
    "id": "n10",
-   "type": "ThresholdCubicBezier",
+   "type": "ListScrollerContentHideAnimation",
    "name": null,
    "subtree": 1
   },
@@ -150,145 +157,157 @@
   },
   {
    "id": "n12",
-   "type": "TwistInTimeSingleSlice",
+   "type": "ListScrollerContentHideAnimation",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n13",
-   "type": "TwistInTimeSingleSlice",
+   "type": "ThresholdCubicBezier",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n14",
-   "type": "TwistInTimeSingleSlice",
+   "type": "ThresholdCubicBezier",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n15",
-   "type": "TwistInTimeSingleSlice",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n16",
-   "type": "TwistInTimeSingleSlice",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n17",
-   "type": "ZoomerSerializationState",
-   "name": null,
-   "subtree": 2
-  },
-  {
-   "id": "n19",
-   "type": "ListScrollerContentHideAnimation",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n20",
-   "type": "ListScrollerContentHideAnimation",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n21",
    "type": "SetViewMoveAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n22",
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n23",
-   "type": "TiltDownAnimation",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n25",
-   "type": "EnabledZoom",
-   "name": null,
-   "subtree": 2
-  },
-  {
-   "id": "n26",
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n27",
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n28",
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n29",
+   "id": "n16",
    "type": "ListScrollerContentHideAnimation",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n30",
+   "id": "n17",
+   "type": "ThresholdCubicBezier",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "ListScrollerContentHideAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
    "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n31",
-   "type": "ZoomerState",
+   "id": "n20",
+   "type": "TwistInTimeSingleSlice",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n21",
+   "type": "TwistInTimeSingleSlice",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n22",
+   "type": "TwistInTimeSingleSlice",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n23",
+   "type": "TwistInTimeSingleSlice",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n24",
+   "type": "ZoomerSerializationState",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n26",
+   "type": "ListScrollerContentHideAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n27",
+   "type": "ListScrollerContentHideAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n28",
+   "type": "SetViewMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n29",
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n30",
+   "type": "TiltDownAnimation",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n32",
+   "type": "EnabledZoom",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n33",
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n34",
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n35",
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n36",
+   "type": "ListScrollerContentHideAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n37",
+   "type": "TwistInTimeSingleSlice",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n38",
+   "type": "ZoomerState",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n39",
    "type": "ZoomerPanel",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n55",
-   "type": "RotateShow",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n56",
-   "type": "RotateShow",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n59",
-   "type": "TiltDownAnimation",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n60",
-   "type": "TiltDownAnimation",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n61",
-   "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
@@ -300,135 +319,123 @@
   },
   {
    "id": "n63",
-   "type": "ZoomerModel",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n64",
-   "type": "ThresholdCubicBezier",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n67",
    "type": "RotateShow",
    "name": null,
    "subtree": 1
   },
   {
+   "id": "n66",
+   "type": "TiltDownAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n67",
+   "type": "TiltDownAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
    "id": "n68",
-   "type": "twistInTime",
-   "name": "MoveSwitchAnimation",
-   "subtree": 3
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
   },
   {
    "id": "n69",
-   "type": "twistInTime",
-   "name": "ScaleSwitchAnimation",
-   "subtree": 3
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
   },
   {
    "id": "n70",
-   "type": "LabelAnimations",
+   "type": "ZoomerModel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n71",
+   "type": "ThresholdCubicBezier",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n74",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n75",
+   "type": "twistInTime",
+   "name": "MoveSwitchAnimation",
+   "subtree": 3
+  },
+  {
+   "id": "n76",
+   "type": "twistInTime",
+   "name": "ScaleSwitchAnimation",
+   "subtree": 3
+  },
+  {
+   "id": "n77",
+   "type": "LabelAnimations",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n78",
    "type": "Animations",
    "name": "AccordionScale",
    "subtree": 3
   },
   {
-   "id": "n74",
+   "id": "n81",
    "type": "isLandscape",
    "name": "RightKeyHandler",
    "subtree": 1
   },
   {
-   "id": "n75",
+   "id": "n82",
    "type": "isLandscape",
    "name": "LeftKeyHandler",
    "subtree": 1
   },
   {
-   "id": "n76",
+   "id": "n83",
    "type": "isLandscape",
    "name": "DownKeyHandler",
    "subtree": 1
   },
   {
-   "id": "n77",
+   "id": "n84",
    "type": "isLandscape",
    "name": "UpKeyHandler",
    "subtree": 1
   },
   {
-   "id": "n78",
+   "id": "n85",
    "type": "isLandscape",
    "name": "SubtractKeyHandler",
    "subtree": 1
   },
   {
-   "id": "n79",
+   "id": "n86",
    "type": "isLandscape",
    "name": "AddKeyHandler",
    "subtree": 1
   },
   {
-   "id": "n80",
+   "id": "n87",
    "type": "MoveCompleteTime",
    "name": "PinchStretcher",
    "subtree": 1
   },
   {
-   "id": "n81",
+   "id": "n88",
    "type": "SlideFullLeftFadeOut",
    "name": "Dragger",
    "subtree": 3
-  },
-  {
-   "id": "n89",
-   "type": "StaggerDelayTotal",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n90",
-   "type": "StaggerDelayTotal",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n91",
-   "type": "StaggerDelayTotal",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n92",
-   "type": "ThresholdCubicBezier",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n93",
-   "type": "ListScrollerContentHideAnimation",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n94",
-   "type": "ThresholdCubicBezier",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n95",
-   "type": "PageAnimationBuilder",
-   "name": null,
-   "subtree": 1
   },
   {
    "id": "n96",
@@ -450,96 +457,138 @@
   },
   {
    "id": "n99",
-   "type": "ZoomerPanel",
+   "type": "ThresholdCubicBezier",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n100",
-   "type": "PageAnimationBuilder",
+   "type": "ListScrollerContentHideAnimation",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n101",
-   "type": "ListScrollerContentHideAnimation",
+   "type": "ThresholdCubicBezier",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n102",
-   "type": "TwistInTimeSingleSlice",
+   "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n103",
-   "type": "ZoomerState",
+   "type": "StaggerDelayTotal",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n104",
-   "type": "RotateShow",
+   "type": "StaggerDelayTotal",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n105",
-   "type": "RotateShow",
+   "type": "StaggerDelayTotal",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n106",
-   "type": "RotateShow",
+   "type": "ZoomerPanel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n107",
-   "type": "SetViewParams",
+   "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n108",
-   "type": "SetScaleParams",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n109",
-   "type": "SnapToPanelAfterDragCompleteParams",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n110",
-   "type": "StaggerDelayTotal",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n111",
-   "type": "StaggerDelayTotal",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n112",
-   "type": "StaggerDelayTotal",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n113",
    "type": "ListScrollerContentHideAnimation",
    "name": null,
    "subtree": 1
   },
   {
+   "id": "n109",
+   "type": "TwistInTimeSingleSlice",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n110",
+   "type": "ZoomerState",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n111",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n112",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n113",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
    "id": "n114",
+   "type": "SetViewParams",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n115",
+   "type": "SetScaleParams",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n116",
+   "type": "SnapToPanelAfterDragCompleteParams",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n117",
+   "type": "StaggerDelayTotal",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n118",
+   "type": "StaggerDelayTotal",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n119",
+   "type": "StaggerDelayTotal",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n120",
+   "type": "ListScrollerContentHideAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n121",
    "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
@@ -550,57 +599,63 @@
    "type": "this:ZOOMER",
    "typeIndex": null,
    "class": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "this:Zoomer",
+   "typeIndex": null,
+   "class": "Zoomer",
    "props": {
     "Content": [
-     "n33",
-     "n82",
-     "n87"
-    ],
-    "Input": [
-     "n86"
+     "n40"
     ]
    }
   },
-  "n2": {
-   "type": "ListScrollerContentHideAnimation",
-   "typeIndex": 130,
-   "class": null,
-   "props": {}
-  },
   "n3": {
-   "type": "ListScrollerContentHideAnimation",
-   "typeIndex": 130,
-   "class": null,
+   "type": "this:AccessibleZoomer",
+   "typeIndex": null,
+   "class": "AccessibleZoomer",
    "props": {}
   },
   "n4": {
-   "type": "ListScrollerContentHideAnimation",
-   "typeIndex": 130,
-   "class": null,
-   "props": {}
+   "type": "this:ZoomerHeaderFooterWrapper",
+   "typeIndex": null,
+   "class": "ZoomerHeaderFooterWrapper",
+   "props": {
+    "Content": [
+     "n89"
+    ],
+    "Input": [
+     "n93"
+    ]
+   }
   },
   "n5": {
-   "type": "ListScrollerContentHideAnimation",
-   "typeIndex": 130,
-   "class": null,
-   "props": {}
+   "type": "this:ZoomerPanelWrapper",
+   "typeIndex": null,
+   "class": "ZoomerPanelWrapper",
+   "props": {
+    "Content": [
+     "n94"
+    ]
+   }
   },
   "n6": {
-   "type": "ThresholdCubicBezier",
-   "typeIndex": 19,
-   "class": null,
+   "type": "this:ZoomerContent",
+   "typeIndex": null,
+   "class": "ZoomerContent",
    "props": {}
   },
   "n7": {
-   "type": "ThresholdCubicBezier",
-   "typeIndex": 19,
-   "class": null,
+   "type": "this:SetViewParams",
+   "typeIndex": null,
+   "class": "SetViewParams",
    "props": {}
   },
   "n8": {
-   "type": "SetViewMoveAnimation",
-   "typeIndex": 312,
-   "class": null,
+   "type": "this:SetScaleParams",
+   "typeIndex": null,
+   "class": "SetScaleParams",
    "props": {}
   },
   "n9": {
@@ -610,8 +665,8 @@
    "props": {}
   },
   "n10": {
-   "type": "ThresholdCubicBezier",
-   "typeIndex": 19,
+   "type": "ListScrollerContentHideAnimation",
+   "typeIndex": 130,
    "class": null,
    "props": {}
   },
@@ -622,160 +677,202 @@
    "props": {}
   },
   "n12": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
+   "type": "ListScrollerContentHideAnimation",
+   "typeIndex": 130,
    "class": null,
    "props": {}
   },
   "n13": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "class": null,
+   "type": "ThresholdCubicBezier",
+   "typeIndex": 19,
+   "class": "Zoomer",
    "props": {}
   },
   "n14": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "class": null,
+   "type": "ThresholdCubicBezier",
+   "typeIndex": 19,
+   "class": "Zoomer",
    "props": {}
   },
   "n15": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "class": null,
+   "type": "SetViewMoveAnimation",
+   "typeIndex": 312,
+   "class": "Zoomer",
    "props": {}
   },
   "n16": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "class": null,
+   "type": "ListScrollerContentHideAnimation",
+   "typeIndex": 130,
+   "class": "Zoomer",
    "props": {}
   },
   "n17": {
-   "type": "ZoomerSerializationState",
-   "typeIndex": 725,
-   "class": null,
-   "props": {
-    "CurrentScale": "?sym#14",
-    "MinimumScale": "?get",
-    "MaximumScale": "?get",
-    "offset": "n18"
-   }
+   "type": "ThresholdCubicBezier",
+   "typeIndex": 19,
+   "class": "Zoomer",
+   "props": {}
   },
   "n18": {
    "type": "ListScrollerContentHideAnimation",
    "typeIndex": 130,
-   "class": null,
+   "class": "Zoomer",
    "props": {}
   },
   "n19": {
-   "type": "ListScrollerContentHideAnimation",
-   "typeIndex": 130,
-   "class": null,
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Zoomer",
    "props": {}
   },
   "n20": {
-   "type": "ListScrollerContentHideAnimation",
-   "typeIndex": 130,
-   "class": null,
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Zoomer",
    "props": {}
   },
   "n21": {
-   "type": "SetViewMoveAnimation",
-   "typeIndex": 312,
-   "class": null,
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Zoomer",
    "props": {}
   },
   "n22": {
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "typeIndex": 13,
-   "class": null,
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Zoomer",
    "props": {}
   },
   "n23": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n24": {
+   "type": "ZoomerSerializationState",
+   "typeIndex": 725,
+   "class": "Zoomer",
+   "props": {
+    "CurrentScale": "?sym#14",
+    "MinimumScale": "?get",
+    "MaximumScale": "?get",
+    "offset": "n25"
+   }
+  },
+  "n25": {
+   "type": "ListScrollerContentHideAnimation",
+   "typeIndex": 130,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n26": {
+   "type": "ListScrollerContentHideAnimation",
+   "typeIndex": 130,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n27": {
+   "type": "ListScrollerContentHideAnimation",
+   "typeIndex": 130,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n28": {
+   "type": "SetViewMoveAnimation",
+   "typeIndex": 312,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n29": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n30": {
    "type": "TiltDownAnimation",
    "typeIndex": 79,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "ViewLockPercent": 0.0,
     "ItemLockPercent": 0.0,
     "ItemLockOffset": "?cast#15"
    }
   },
-  "n24": {
+  "n31": {
    "type": "ThresholdCubicBezier",
    "typeIndex": 19,
-   "class": null,
-   "props": {}
-  },
-  "n25": {
-   "type": "EnabledZoom",
-   "typeIndex": 721,
-   "class": null,
-   "props": {
-    "MinimumScale": "n24",
-    "MaximumScale": "n24"
-   }
-  },
-  "n26": {
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "typeIndex": 13,
-   "class": null,
-   "props": {}
-  },
-  "n27": {
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "typeIndex": 13,
-   "class": null,
-   "props": {}
-  },
-  "n28": {
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "typeIndex": 13,
-   "class": null,
-   "props": {}
-  },
-  "n29": {
-   "type": "ListScrollerContentHideAnimation",
-   "typeIndex": 130,
-   "class": null,
-   "props": {}
-  },
-  "n30": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "class": null,
-   "props": {}
-  },
-  "n31": {
-   "type": "ZoomerState",
-   "typeIndex": 276,
-   "class": null,
+   "class": "Zoomer",
    "props": {}
   },
   "n32": {
-   "type": "ZoomerPanel",
-   "typeIndex": 277,
-   "class": null,
-   "props": {}
+   "type": "EnabledZoom",
+   "typeIndex": 721,
+   "class": "Zoomer",
+   "props": {
+    "MinimumScale": "n31",
+    "MaximumScale": "n31"
+   }
   },
   "n33": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n34": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n35": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n36": {
+   "type": "ListScrollerContentHideAnimation",
+   "typeIndex": 130,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n37": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n38": {
+   "type": "ZoomerState",
+   "typeIndex": 276,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n39": {
+   "type": "ZoomerPanel",
+   "typeIndex": 277,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n40": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "Root",
     "Children": [
-     "n34",
-     "n35",
-     "n36"
+     "n41",
+     "n42",
+     "n43"
     ]
    }
   },
-  "n34": {
+  "n41": {
    "type": "ScrollIndicator",
    "typeIndex": 589,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "VerticalScrollIndicator",
     "AutomationId": "VerticalScrollIndicator",
@@ -783,10 +880,10 @@
     "Style": "?get"
    }
   },
-  "n35": {
+  "n42": {
    "type": "ScrollIndicator",
    "typeIndex": 589,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "HorizontalScrollIndicator",
     "AutomationId": "HorizontalScrollIndicator",
@@ -794,24 +891,24 @@
     "Style": "?get"
    }
   },
-  "n36": {
+  "n43": {
    "type": "TiltUpAnimation",
    "typeIndex": 590,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "VerticalScroller",
     "Orientation": 1,
     "ScrollModel": "?sym#27",
     "FadeSize": -1.0,
     "Children": [
-     "n37"
+     "n44"
     ]
    }
   },
-  "n37": {
+  "n44": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "VerticalScrollRoot",
     "Layout": "Dock",
@@ -820,16 +917,16 @@
      1
     ],
     "Children": [
-     "n38",
-     "n39",
-     "n40"
+     "n45",
+     "n46",
+     "n47"
     ]
    }
   },
-  "n38": {
+  "n45": {
    "type": "ZoomerHeaderFooterWrapper",
    "typeIndex": 719,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "Header",
     "AutomationId": "ZoomerHeader",
@@ -839,10 +936,10 @@
     "LayoutInput": "Top"
    }
   },
-  "n39": {
+  "n46": {
    "type": "ZoomerHeaderFooterWrapper",
    "typeIndex": 719,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "Footer",
     "AutomationId": "ZoomerFooter",
@@ -852,38 +949,38 @@
     "LayoutInput": "Bottom"
    }
   },
-  "n40": {
+  "n47": {
    "type": "TiltUpAnimation",
    "typeIndex": 590,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "HorizontalScroller",
     "Orientation": 0,
     "ScrollModel": "?sym#28",
     "FadeSize": -1.0,
     "Children": [
-     "n41"
+     "n48"
     ]
    }
   },
-  "n41": {
+  "n48": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "HorizontalMultiPanels",
     "Layout": "Dock",
     "Children": [
-     "n42",
-     "n43",
-     "n44"
+     "n49",
+     "n50",
+     "n51"
     ]
    }
   },
-  "n42": {
+  "n49": {
    "type": "ZoomerPanelWrapper",
    "typeIndex": 720,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "HorizontalLeftPanel",
     "AutomationId": "HorizontalLeftPanel",
@@ -893,10 +990,10 @@
     "LayoutInput": "Left"
    }
   },
-  "n43": {
+  "n50": {
    "type": "ZoomerPanelWrapper",
    "typeIndex": 720,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "HorizontalRightPanel",
     "AutomationId": "HorizontalRightPanel",
@@ -906,25 +1003,25 @@
     "LayoutInput": "Right"
    }
   },
-  "n44": {
+  "n51": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "HorizontalScrollRoot",
     "Layout": "Dock",
     "Children": [
-     "n45",
-     "n46",
-     "n47",
-     "n48"
+     "n52",
+     "n53",
+     "n54",
+     "n55"
     ]
    }
   },
-  "n45": {
+  "n52": {
    "type": "ZoomerHeaderFooterWrapper",
    "typeIndex": 719,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "VerticalSubHeader",
     "AutomationId": "ZoomerVerticalSubHeader",
@@ -934,10 +1031,10 @@
     "LayoutInput": "Left"
    }
   },
-  "n46": {
+  "n53": {
    "type": "ZoomerHeaderFooterWrapper",
    "typeIndex": 719,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "HorizontalSubHeader",
     "AutomationId": "ZoomerHorizontalSubHeader",
@@ -947,10 +1044,10 @@
     "LayoutInput": "Top"
    }
   },
-  "n47": {
+  "n54": {
    "type": "ZoomerPanelWrapper",
    "typeIndex": 720,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "OverlayPanel",
     "AutomationId": "OverlayPanel",
@@ -959,10 +1056,10 @@
     "ZoomerModel": "?sym#34"
    }
   },
-  "n48": {
+  "n55": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "BodyHost",
     "Alignment": [
@@ -970,29 +1067,29 @@
      1
     ],
     "Children": [
-     "n49"
+     "n56"
     ]
    }
   },
-  "n49": {
+  "n56": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "ScaledBodyHost",
     "Children": [
-     "n50",
-     "n51",
-     "n52",
-     "n53",
-     "n54"
+     "n57",
+     "n58",
+     "n59",
+     "n60",
+     "n61"
     ]
    }
   },
-  "n50": {
+  "n57": {
    "type": "ZoomerContent",
    "typeIndex": 715,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "Body",
     "AutomationId": "ZoomerBody",
@@ -1000,10 +1097,10 @@
     "ZoomerModel": "?sym#34"
    }
   },
-  "n51": {
+  "n58": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "BackgroundLeft",
     "Alignment": [
@@ -1012,10 +1109,10 @@
     ]
    }
   },
-  "n52": {
+  "n59": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "BackgroundTop",
     "Alignment": [
@@ -1024,10 +1121,10 @@
     ]
    }
   },
-  "n53": {
+  "n60": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "BackgroundRight",
     "Alignment": [
@@ -1036,10 +1133,10 @@
     ]
    }
   },
-  "n54": {
+  "n61": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "BackgroundBottom",
     "Alignment": [
@@ -1048,88 +1145,88 @@
     ]
    }
   },
-  "n55": {
-   "type": "RotateShow",
-   "typeIndex": 5,
-   "class": null,
-   "props": {}
-  },
-  "n56": {
-   "type": "RotateShow",
-   "typeIndex": 5,
-   "class": null,
-   "props": {}
-  },
-  "n57": {
-   "type": "DisabledAlpha",
-   "typeIndex": 95,
-   "class": null,
-   "props": {}
-  },
-  "n58": {
-   "type": "DisabledAlpha",
-   "typeIndex": 95,
-   "class": null,
-   "props": {}
-  },
-  "n59": {
-   "type": "TiltDownAnimation",
-   "typeIndex": 79,
-   "class": null,
-   "props": {
-    "ViewLockPercent": 0.5
-   }
-  },
-  "n60": {
-   "type": "TiltDownAnimation",
-   "typeIndex": 79,
-   "class": null,
-   "props": {
-    "ViewLockPercent": 0.5
-   }
-  },
-  "n61": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
-   "class": null,
-   "props": {}
-  },
   "n62": {
    "type": "RotateShow",
    "typeIndex": 5,
-   "class": null,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n63": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n64": {
+   "type": "DisabledAlpha",
+   "typeIndex": 95,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n65": {
+   "type": "DisabledAlpha",
+   "typeIndex": 95,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n66": {
+   "type": "TiltDownAnimation",
+   "typeIndex": 79,
+   "class": "Zoomer",
+   "props": {
+    "ViewLockPercent": 0.5
+   }
+  },
+  "n67": {
+   "type": "TiltDownAnimation",
+   "typeIndex": 79,
+   "class": "Zoomer",
+   "props": {
+    "ViewLockPercent": 0.5
+   }
+  },
+  "n68": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "Zoomer",
+   "props": {}
+  },
+  "n69": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "Zoomer",
    "props": {
     "Priority": 2
    }
   },
-  "n63": {
+  "n70": {
    "type": "ZoomerModel",
    "typeIndex": 281,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "MinimumScale": 1.0,
     "MaximumScale": 10.0
    }
   },
-  "n64": {
+  "n71": {
    "type": "ThresholdCubicBezier",
    "typeIndex": 19,
-   "class": null,
+   "class": "Zoomer",
    "props": {}
   },
-  "n65": {
+  "n72": {
    "type": "WheelContentAlpha",
    "typeIndex": 64,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "DefaultIndex": 0,
-    "Options": "n66"
+    "Options": "n73"
    }
   },
-  "n66": {
+  "n73": {
    "type": "SearchBarContext",
    "typeIndex": 43,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "#65535": [
      "None",
@@ -1138,21 +1235,21 @@
     ]
    }
   },
-  "n67": {
+  "n74": {
    "type": "RotateShow",
    "typeIndex": 5,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Priority": 2
    }
   },
-  "n68": {
+  "n75": {
    "type": "twistInTime",
    "typeIndex": 516,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "MoveSwitchAnimation",
-    "Expression": "n65",
+    "Expression": "n72",
     "Type": 3,
     "Options": {
      "DoneButtonText": "?static.SetViewMoveAnimation",
@@ -1160,148 +1257,148 @@
     }
    }
   },
-  "n69": {
+  "n76": {
    "type": "twistInTime",
    "typeIndex": 516,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "ScaleSwitchAnimation",
-    "Expression": "n65",
+    "Expression": "n72",
     "Type": 6,
     "Options": {
      "DoneButtonText": "?static.SetViewScaleAnimation"
     }
    }
   },
-  "n70": {
+  "n77": {
    "type": "LabelAnimations",
    "typeIndex": 61,
-   "class": null,
+   "class": "Zoomer",
    "props": {}
   },
-  "n71": {
+  "n78": {
    "type": "Animations",
    "typeIndex": 144,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "AccordionScale",
     "Keyframes": [
-     "n72",
-     "n73"
+     "n79",
+     "n80"
     ]
    }
   },
-  "n72": {
+  "n79": {
    "type": "HintPanelManageModeHintFlash",
    "typeIndex": 696,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Time": 0.0,
     "RelativeTo": 0
    }
   },
-  "n73": {
+  "n80": {
    "type": "HintPanelManageModeHintFlash",
    "typeIndex": 696,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Time": 0.0010000000474974513,
     "RelativeTo": 0
    }
   },
-  "n74": {
+  "n81": {
    "type": "isLandscape",
    "typeIndex": 585,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "RightKeyHandler",
     "Key": 39
    }
   },
-  "n75": {
+  "n82": {
    "type": "isLandscape",
    "typeIndex": 585,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "LeftKeyHandler",
     "Key": 37
    }
   },
-  "n76": {
+  "n83": {
    "type": "isLandscape",
    "typeIndex": 585,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "DownKeyHandler",
     "Key": 40
    }
   },
-  "n77": {
+  "n84": {
    "type": "isLandscape",
    "typeIndex": 585,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "UpKeyHandler",
     "Key": 38
    }
   },
-  "n78": {
+  "n85": {
    "type": "isLandscape",
    "typeIndex": 585,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "SubtractKeyHandler",
     "Key": 109,
     "RequiredModifiers": 1
    }
   },
-  "n79": {
+  "n86": {
    "type": "isLandscape",
    "typeIndex": 585,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "AddKeyHandler",
     "Key": 107,
     "RequiredModifiers": 1
    }
   },
-  "n80": {
+  "n87": {
    "type": "MoveCompleteTime",
    "typeIndex": 718,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "PinchStretcher",
     "HandlerStage": 6
    }
   },
-  "n81": {
+  "n88": {
    "type": "SlideFullLeftFadeOut",
    "typeIndex": 717,
-   "class": null,
+   "class": "Zoomer",
    "props": {
     "Name": "Dragger",
     "HandlerStage": 6,
     "AccordionEnabled": true,
-    "VerticalScrollModel": "n57",
-    "HorizontalScrollModel": "n58",
+    "VerticalScrollModel": "n64",
+    "HorizontalScrollModel": "n65",
     "PanLockEnabled": true
    }
   },
-  "n82": {
+  "n89": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "ZoomerHeaderFooterWrapper",
    "props": {
     "Children": [
-     "n83",
-     "n84"
+     "n90",
+     "n91"
     ]
    }
   },
-  "n83": {
+  "n90": {
    "type": "ZoomerContent",
    "typeIndex": 715,
-   "class": null,
+   "class": "ZoomerHeaderFooterWrapper",
    "props": {
     "Name": "ViewVector2",
     "AutomationId": "Content",
@@ -1309,44 +1406,44 @@
     "ZoomerModel": 50033
    }
   },
-  "n84": {
+  "n91": {
    "type": "TiltUpAnimation",
    "typeIndex": 590,
-   "class": null,
+   "class": "ZoomerHeaderFooterWrapper",
    "props": {
     "Orientation": 0,
     "ScrollModel": "?call.Content"
    }
   },
-  "n85": {
+  "n92": {
    "type": "DisabledAlpha",
    "typeIndex": 95,
-   "class": null,
+   "class": "ZoomerHeaderFooterWrapper",
    "props": {}
   },
-  "n86": {
+  "n93": {
    "type": "SlideFullRightFadeIn",
    "typeIndex": 584,
-   "class": null,
+   "class": "ZoomerHeaderFooterWrapper",
    "props": {
     "HandlerStage": 6,
-    "ScrollModel": "n85"
+    "ScrollModel": "n92"
    }
   },
-  "n87": {
+  "n94": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "ZoomerPanelWrapper",
    "props": {
     "Children": [
-     "n88"
+     "n95"
     ]
    }
   },
-  "n88": {
+  "n95": {
    "type": "ZoomerContent",
    "typeIndex": 715,
-   "class": null,
+   "class": "ZoomerPanelWrapper",
    "props": {
     "Name": "offset",
     "AutomationId": "Content",
@@ -1354,160 +1451,160 @@
     "ZoomerModel": 50033
    }
   },
-  "n89": {
-   "type": "StaggerDelayTotal",
-   "typeIndex": 15,
-   "class": null,
-   "props": {}
-  },
-  "n90": {
-   "type": "StaggerDelayTotal",
-   "typeIndex": 15,
-   "class": null,
-   "props": {}
-  },
-  "n91": {
-   "type": "StaggerDelayTotal",
-   "typeIndex": 15,
-   "class": null,
-   "props": {}
-  },
-  "n92": {
-   "type": "ThresholdCubicBezier",
-   "typeIndex": 19,
-   "class": null,
-   "props": {}
-  },
-  "n93": {
-   "type": "ListScrollerContentHideAnimation",
-   "typeIndex": 130,
-   "class": null,
-   "props": {}
-  },
-  "n94": {
-   "type": "ThresholdCubicBezier",
-   "typeIndex": 19,
-   "class": null,
-   "props": {}
-  },
-  "n95": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
-   "class": null,
-   "props": {}
-  },
   "n96": {
    "type": "StaggerDelayTotal",
    "typeIndex": 15,
-   "class": null,
+   "class": "ZoomerContent",
    "props": {}
   },
   "n97": {
    "type": "StaggerDelayTotal",
    "typeIndex": 15,
-   "class": null,
+   "class": "ZoomerContent",
    "props": {}
   },
   "n98": {
    "type": "StaggerDelayTotal",
    "typeIndex": 15,
-   "class": null,
+   "class": "ZoomerContent",
    "props": {}
   },
   "n99": {
-   "type": "ZoomerPanel",
-   "typeIndex": 277,
-   "class": null,
+   "type": "ThresholdCubicBezier",
+   "typeIndex": 19,
+   "class": "ZoomerContent",
    "props": {}
   },
   "n100": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
-   "class": null,
+   "type": "ListScrollerContentHideAnimation",
+   "typeIndex": 130,
+   "class": "ZoomerContent",
    "props": {}
   },
   "n101": {
-   "type": "ListScrollerContentHideAnimation",
-   "typeIndex": 130,
-   "class": null,
+   "type": "ThresholdCubicBezier",
+   "typeIndex": 19,
+   "class": "ZoomerContent",
    "props": {}
   },
   "n102": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "class": null,
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "ZoomerContent",
    "props": {}
   },
   "n103": {
-   "type": "ZoomerState",
-   "typeIndex": 276,
-   "class": null,
+   "type": "StaggerDelayTotal",
+   "typeIndex": 15,
+   "class": "SetViewParams",
    "props": {}
   },
   "n104": {
-   "type": "RotateShow",
-   "typeIndex": 5,
-   "class": null,
+   "type": "StaggerDelayTotal",
+   "typeIndex": 15,
+   "class": "SetViewParams",
    "props": {}
   },
   "n105": {
-   "type": "RotateShow",
-   "typeIndex": 5,
-   "class": null,
+   "type": "StaggerDelayTotal",
+   "typeIndex": 15,
+   "class": "SetViewParams",
    "props": {}
   },
   "n106": {
-   "type": "RotateShow",
-   "typeIndex": 5,
-   "class": null,
+   "type": "ZoomerPanel",
+   "typeIndex": 277,
+   "class": "SetScaleParams",
    "props": {}
   },
   "n107": {
-   "type": "SetViewParams",
-   "typeIndex": 722,
-   "class": null,
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "SetScaleParams",
    "props": {}
   },
   "n108": {
-   "type": "SetScaleParams",
-   "typeIndex": 723,
-   "class": null,
+   "type": "ListScrollerContentHideAnimation",
+   "typeIndex": 130,
+   "class": "SetScaleParams",
    "props": {}
   },
   "n109": {
-   "type": "SnapToPanelAfterDragCompleteParams",
-   "typeIndex": 724,
-   "class": null,
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "SetScaleParams",
    "props": {}
   },
   "n110": {
-   "type": "StaggerDelayTotal",
-   "typeIndex": 15,
-   "class": null,
+   "type": "ZoomerState",
+   "typeIndex": 276,
+   "class": "SetScaleParams",
    "props": {}
   },
   "n111": {
-   "type": "StaggerDelayTotal",
-   "typeIndex": 15,
-   "class": null,
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "SetScaleParams",
    "props": {}
   },
   "n112": {
-   "type": "StaggerDelayTotal",
-   "typeIndex": 15,
-   "class": null,
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "SetScaleParams",
    "props": {}
   },
   "n113": {
-   "type": "ListScrollerContentHideAnimation",
-   "typeIndex": 130,
-   "class": null,
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "class": "SetScaleParams",
    "props": {}
   },
   "n114": {
+   "type": "SetViewParams",
+   "typeIndex": 722,
+   "class": "SetScaleParams",
+   "props": {}
+  },
+  "n115": {
+   "type": "SetScaleParams",
+   "typeIndex": 723,
+   "class": "SetScaleParams",
+   "props": {}
+  },
+  "n116": {
+   "type": "SnapToPanelAfterDragCompleteParams",
+   "typeIndex": 724,
+   "class": "SetScaleParams",
+   "props": {}
+  },
+  "n117": {
+   "type": "StaggerDelayTotal",
+   "typeIndex": 15,
+   "class": "SetScaleParams",
+   "props": {}
+  },
+  "n118": {
+   "type": "StaggerDelayTotal",
+   "typeIndex": 15,
+   "class": "SetScaleParams",
+   "props": {}
+  },
+  "n119": {
+   "type": "StaggerDelayTotal",
+   "typeIndex": 15,
+   "class": "SetScaleParams",
+   "props": {}
+  },
+  "n120": {
+   "type": "ListScrollerContentHideAnimation",
+   "typeIndex": 130,
+   "class": "SetScaleParams",
+   "props": {}
+  },
+  "n121": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
-   "class": null,
+   "class": "SetScaleParams",
    "props": {}
   }
  },
@@ -1524,14 +1621,290 @@
   "ZoomerSerializationState",
   "ZoomerPanel"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1",
+    "n9",
+    "n10",
+    "n11",
+    "n12"
+   ],
+   "roots": [
+    "n1",
+    "n9",
+    "n10",
+    "n11",
+    "n12"
+   ],
+   "this": null,
+   "content": null
+  },
+  "Zoomer": {
+   "nodes": [
+    "n2",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n44",
+    "n45",
+    "n46",
+    "n47",
+    "n48",
+    "n49",
+    "n50",
+    "n51",
+    "n52",
+    "n53",
+    "n54",
+    "n55",
+    "n56",
+    "n57",
+    "n58",
+    "n59",
+    "n60",
+    "n61",
+    "n62",
+    "n63",
+    "n64",
+    "n65",
+    "n66",
+    "n67",
+    "n68",
+    "n69",
+    "n70",
+    "n71",
+    "n72",
+    "n73",
+    "n74",
+    "n75",
+    "n76",
+    "n77",
+    "n78",
+    "n79",
+    "n80",
+    "n81",
+    "n82",
+    "n83",
+    "n84",
+    "n85",
+    "n86",
+    "n87",
+    "n88"
+   ],
+   "roots": [
+    "n2",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n62",
+    "n63",
+    "n66",
+    "n67",
+    "n68",
+    "n69",
+    "n70",
+    "n71",
+    "n74",
+    "n75",
+    "n76",
+    "n77",
+    "n78",
+    "n81",
+    "n82",
+    "n83",
+    "n84",
+    "n85",
+    "n86",
+    "n87",
+    "n88"
+   ],
+   "this": "n2",
+   "content": [
+    "n40"
+   ]
+  },
+  "AccessibleZoomer": {
+   "nodes": [
+    "n3"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": null
+  },
+  "ZoomerHeaderFooterWrapper": {
+   "nodes": [
+    "n4",
+    "n89",
+    "n90",
+    "n91",
+    "n92",
+    "n93"
+   ],
+   "roots": [
+    "n4"
+   ],
+   "this": "n4",
+   "content": [
+    "n89"
+   ]
+  },
+  "ZoomerPanelWrapper": {
+   "nodes": [
+    "n5",
+    "n94",
+    "n95"
+   ],
+   "roots": [
+    "n5"
+   ],
+   "this": "n5",
+   "content": [
+    "n94"
+   ]
+  },
+  "ZoomerContent": {
+   "nodes": [
+    "n6",
+    "n96",
+    "n97",
+    "n98",
+    "n99",
+    "n100",
+    "n101",
+    "n102"
+   ],
+   "roots": [
+    "n6",
+    "n96",
+    "n97",
+    "n98",
+    "n99",
+    "n100",
+    "n101",
+    "n102"
+   ],
+   "this": "n6",
+   "content": null
+  },
+  "SetViewParams": {
+   "nodes": [
+    "n7",
+    "n103",
+    "n104",
+    "n105"
+   ],
+   "roots": [
+    "n7",
+    "n103",
+    "n104",
+    "n105"
+   ],
+   "this": "n7",
+   "content": null
+  },
+  "SetScaleParams": {
+   "nodes": [
+    "n8",
+    "n106",
+    "n107",
+    "n108",
+    "n109",
+    "n110",
+    "n111",
+    "n112",
+    "n113",
+    "n114",
+    "n115",
+    "n116",
+    "n117",
+    "n118",
+    "n119",
+    "n120",
+    "n121"
+   ],
+   "roots": [
+    "n8",
+    "n106",
+    "n107",
+    "n108",
+    "n109",
+    "n110",
+    "n111",
+    "n112",
+    "n113",
+    "n114",
+    "n115",
+    "n116",
+    "n117",
+    "n118",
+    "n119",
+    "n120",
+    "n121"
+   ],
+   "this": "n8",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 2726,
   "steps": 2453,
-  "nodes": 114,
-  "roots": 77,
+  "nodes": 121,
+  "roots": 84,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

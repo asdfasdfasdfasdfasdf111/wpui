@@ -5,50 +5,52 @@
  "roots": [
   "n1",
   "n2",
-  "n7",
-  "n8",
+  "n3",
+  "n4",
   "n9",
   "n10",
   "n11",
   "n12",
-  "n15",
-  "n18",
-  "n19"
+  "n13",
+  "n14",
+  "n17",
+  "n20",
+  "n21"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:PROGRESSINDICATOR",
+   "type": "this:ProgressIndicator",
    "name": null,
    "subtree": 5
   },
   {
    "id": "n2",
+   "type": "this:StaticResources",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "this:AccessibleProgressIndicator",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
    "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n7",
+   "id": "n9",
    "type": "Assets",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n8",
-   "type": "ProgressIndicatorStyle",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n9",
-   "type": "SipEnabled",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n10",
-   "type": "SipEnabled",
+   "type": "ProgressIndicatorStyle",
    "name": null,
    "subtree": 1
   },
@@ -60,24 +62,36 @@
   },
   {
    "id": "n12",
+   "type": "SipEnabled",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
+   "type": "SipEnabled",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
    "type": "AnimDuration",
    "name": "ProgressTextShow",
    "subtree": 3
   },
   {
-   "id": "n15",
+   "id": "n17",
    "type": "AnimDuration",
    "name": "ProgressTextHide",
    "subtree": 3
   },
   {
-   "id": "n18",
+   "id": "n20",
    "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n19",
+   "id": "n21",
    "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
@@ -85,41 +99,58 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:PROGRESSINDICATOR",
+   "type": "this:ProgressIndicator",
    "typeIndex": null,
+   "class": "ProgressIndicator",
    "props": {
     "Content": [
-     "n3"
-    ]
-   }
-  },
-  "n2": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
-   "props": {}
-  },
-  "n3": {
-   "type": "private_UpdateNocenterPanelMaximumHeight",
-   "typeIndex": 167,
-   "props": {
-    "Name": "Root",
-    "Children": [
-     "n4",
      "n5"
     ]
    }
   },
+  "n2": {
+   "type": "this:StaticResources",
+   "typeIndex": null,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:AccessibleProgressIndicator",
+   "typeIndex": null,
+   "class": "AccessibleProgressIndicator",
+   "props": {}
+  },
   "n4": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "ProgressIndicator",
+   "props": {}
+  },
+  "n5": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "class": "ProgressIndicator",
+   "props": {
+    "Name": "Root",
+    "Children": [
+     "n6",
+     "n7"
+    ]
+   }
+  },
+  "n6": {
    "type": "ProgressBar",
    "typeIndex": 896,
+   "class": "ProgressIndicator",
    "props": {
     "Name": "ProgressBar",
     "Style": "?sym#3"
    }
   },
-  "n5": {
+  "n7": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "ProgressIndicator",
    "props": {
     "Name": "ProgressTextRotationPanel",
     "CenterPointPercent": [
@@ -128,13 +159,14 @@
      0.0
     ],
     "Children": [
-     "n6"
+     "n8"
     ]
    }
   },
-  "n6": {
+  "n8": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "ProgressIndicator",
    "props": {
     "Name": "ProgressText",
     "Style": "?static.MediumHigh",
@@ -144,52 +176,59 @@
     ]
    }
   },
-  "n7": {
+  "n9": {
    "type": "Assets",
    "typeIndex": 371,
+   "class": "ProgressIndicator",
    "props": {}
-  },
-  "n8": {
-   "type": "ProgressIndicatorStyle",
-   "typeIndex": 894,
-   "props": {}
-  },
-  "n9": {
-   "type": "SipEnabled",
-   "typeIndex": 25,
-   "props": {
-    "AngleDegrees": 0
-   }
   },
   "n10": {
-   "type": "SipEnabled",
-   "typeIndex": 25,
-   "props": {
-    "AngleDegrees": 90
-   }
+   "type": "ProgressIndicatorStyle",
+   "typeIndex": 894,
+   "class": "ProgressIndicator",
+   "props": {}
   },
   "n11": {
    "type": "SipEnabled",
    "typeIndex": 25,
+   "class": "ProgressIndicator",
+   "props": {
+    "AngleDegrees": 0
+   }
+  },
+  "n12": {
+   "type": "SipEnabled",
+   "typeIndex": 25,
+   "class": "ProgressIndicator",
+   "props": {
+    "AngleDegrees": 90
+   }
+  },
+  "n13": {
+   "type": "SipEnabled",
+   "typeIndex": 25,
+   "class": "ProgressIndicator",
    "props": {
     "AngleDegrees": 270
    }
   },
-  "n12": {
+  "n14": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "StaticResources",
    "props": {
     "Name": "ProgressTextShow",
     "Type": 1,
     "Keyframes": [
-     "n13",
-     "n14"
+     "n15",
+     "n16"
     ]
    }
   },
-  "n13": {
+  "n15": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "Value": "?static.ProgressIndicator_ProgressText_Position",
@@ -200,29 +239,32 @@
     ]
    }
   },
-  "n14": {
+  "n16": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20000000298023224,
     "RelativeTo": 3
    }
   },
-  "n15": {
+  "n17": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "StaticResources",
    "props": {
     "Name": "ProgressTextHide",
     "Type": 2,
     "Keyframes": [
-     "n16",
-     "n17"
+     "n18",
+     "n19"
     ]
    }
   },
-  "n16": {
+  "n18": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "StaticResources",
    "props": {
     "Time": 0.0,
     "RelativeTo": 1,
@@ -233,22 +275,25 @@
     ]
    }
   },
-  "n17": {
+  "n19": {
    "type": "SipOverlayInfo",
    "typeIndex": 153,
+   "class": "StaticResources",
    "props": {
     "Time": 0.20000000298023224,
     "Value": "?static.ProgressIndicator_ProgressText_Position"
    }
   },
-  "n18": {
+  "n20": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "AccessibleProgressIndicator",
    "props": {}
   },
-  "n19": {
+  "n21": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "AccessibleProgressIndicator",
    "props": {}
   }
  },
@@ -257,12 +302,75 @@
   "StaticResources",
   "AccessibleProgressIndicator"
  ],
+ "classGroups": {
+  "ProgressIndicator": {
+   "nodes": [
+    "n1",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13"
+   ],
+   "roots": [
+    "n1",
+    "n4",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13"
+   ],
+   "this": "n1",
+   "content": [
+    "n5"
+   ]
+  },
+  "StaticResources": {
+   "nodes": [
+    "n2",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19"
+   ],
+   "roots": [
+    "n2",
+    "n14",
+    "n17"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "AccessibleProgressIndicator": {
+   "nodes": [
+    "n3",
+    "n20",
+    "n21"
+   ],
+   "roots": [
+    "n3",
+    "n20",
+    "n21"
+   ],
+   "this": "n3",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 392,
   "steps": 362,
-  "nodes": 19,
-  "roots": 11,
+  "nodes": 21,
+  "roots": 13,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

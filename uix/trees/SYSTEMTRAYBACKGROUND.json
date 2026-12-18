@@ -4,17 +4,24 @@
  "source": "sysui/blobs/ShellChrome/uib_77.bin",
  "roots": [
   "n1",
-  "n5"
+  "n2",
+  "n6"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:SYSTEMTRAYBACKGROUND",
+   "type": "this:SystemTrayBackgroundOverlayHost",
    "name": null,
-   "subtree": 5
+   "subtree": 4
   },
   {
-   "id": "n5",
+   "id": "n2",
+   "type": "this:SystemTrayBackground",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n6",
    "type": "SystemTraySlider",
    "name": null,
    "subtree": 1
@@ -22,33 +29,32 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:SYSTEMTRAYBACKGROUND",
+   "type": "this:SystemTrayBackgroundOverlayHost",
    "typeIndex": null,
+   "class": "SystemTrayBackgroundOverlayHost",
    "props": {
     "Content": [
-     "n2",
-     "n6"
+     "n3"
     ]
    }
   },
   "n2": {
-   "type": "actionCenterPanelLayoutInput",
-   "typeIndex": 257,
+   "type": "this:SystemTrayBackground",
+   "typeIndex": null,
+   "class": "SystemTrayBackground",
    "props": {
-    "Name": "MainClip",
-    "Orientation": 1,
-    "ShowNear": false,
-    "Children": [
-     "n3"
+    "Content": [
+     "n7"
     ]
    }
   },
   "n3": {
    "type": "actionCenterPanelLayoutInput",
    "typeIndex": 257,
+   "class": "SystemTrayBackgroundOverlayHost",
    "props": {
-    "Name": "HorizontalClip",
-    "Orientation": 0,
+    "Name": "MainClip",
+    "Orientation": 1,
     "ShowNear": false,
     "Children": [
      "n4"
@@ -56,23 +62,39 @@
    }
   },
   "n4": {
+   "type": "actionCenterPanelLayoutInput",
+   "typeIndex": 257,
+   "class": "SystemTrayBackgroundOverlayHost",
+   "props": {
+    "Name": "HorizontalClip",
+    "Orientation": 0,
+    "ShowNear": false,
+    "Children": [
+     "n5"
+    ]
+   }
+  },
+  "n5": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "SystemTrayBackgroundOverlayHost",
    "props": {
     "Name": "SystemTrayHost",
     "AutomationId": "?get"
    }
   },
-  "n5": {
+  "n6": {
    "type": "SystemTraySlider",
    "typeIndex": 813,
+   "class": "SystemTrayBackgroundOverlayHost",
    "props": {
     "StartBigLayoutRotation": "?get"
    }
   },
-  "n6": {
+  "n7": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "SystemTrayBackground",
    "props": {
     "Name": "Background",
     "Layout": "Form"
@@ -83,12 +105,45 @@
   "SystemTrayBackgroundOverlayHost",
   "SystemTrayBackground"
  ],
+ "classGroups": {
+  "SystemTrayBackgroundOverlayHost": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "roots": [
+    "n1",
+    "n6"
+   ],
+   "this": "n1",
+   "content": [
+    "n3"
+   ]
+  },
+  "SystemTrayBackground": {
+   "nodes": [
+    "n2",
+    "n7"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": [
+    "n7"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 228,
   "steps": 199,
-  "nodes": 6,
-  "roots": 2,
+  "nodes": 7,
+  "roots": 3,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

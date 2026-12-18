@@ -9,7 +9,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:NAVIGATIONBARMOUSEINVOKEAREA",
+   "type": "this:NavigationBarMouseInvokeArea",
    "name": null,
    "subtree": 2
   },
@@ -22,8 +22,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:NAVIGATIONBARMOUSEINVOKEAREA",
+   "type": "this:NavigationBarMouseInvokeArea",
    "typeIndex": null,
+   "class": "NavigationBarMouseInvokeArea",
    "props": {
     "Content": [
      "n2"
@@ -33,6 +34,7 @@
   "n2": {
    "type": "MouseEdgeGestureSource",
    "typeIndex": 815,
+   "class": "NavigationBarMouseInvokeArea",
    "props": {
     "Name": "MouseEdgeGestureSource",
     "EnableBottomEdge": true,
@@ -44,18 +46,37 @@
   "n3": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "NavigationBarMouseInvokeArea",
    "props": {}
   }
  },
  "classes": [
   "NavigationBarMouseInvokeArea"
  ],
+ "classGroups": {
+  "NavigationBarMouseInvokeArea": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "roots": [
+    "n1",
+    "n3"
+   ],
+   "this": "n1",
+   "content": [
+    "n2"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 89,
   "steps": 89,
   "nodes": 3,
   "roots": 2,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

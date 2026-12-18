@@ -3,7 +3,9 @@
  "name": "CONTROLS",
  "source": "sysui/blobs/ShellChrome/uib_15.bin",
  "roots": [
+  "n1",
   "n3",
+  "n4",
   "n5",
   "n6",
   "n7",
@@ -14,152 +16,249 @@
   "n12",
   "n13",
   "n14",
+  "n15",
+  "n16",
+  "n17",
+  "n18",
+  "n19",
   "n20",
-  "n23",
+  "n21",
+  "n22",
   "n24",
+  "n26",
   "n27",
   "n28",
   "n29",
+  "n30",
+  "n31",
+  "n32",
+  "n33",
   "n34",
   "n35",
-  "n36",
-  "n39",
-  "n42",
+  "n41",
+  "n44",
+  "n45",
   "n48",
   "n49",
-  "n54",
-  "n55"
+  "n50",
+  "n55",
+  "n56",
+  "n57",
+  "n60",
+  "n63",
+  "n69",
+  "n70",
+  "n75",
+  "n76"
  ],
  "rootInfo": [
   {
+   "id": "n1",
+   "type": "this:InteractionGuard",
+   "name": null,
+   "subtree": 3
+  },
+  {
    "id": "n3",
-   "type": "ChromeColors",
+   "type": "this:MessageBoxModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "this:MessageBoxBodyStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n5",
-   "type": "ApplicationBarSmallLabelStyle",
+   "type": "this:MessageBoxButtonStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n6",
-   "type": "MessageBoxBodyStyle",
+   "type": "this:MessageBoxButtonScaledStyle",
    "name": null,
-   "subtree": 1
+   "subtree": 5
   },
   {
    "id": "n7",
-   "type": "MessageBoxButtonScaledStyle",
+   "type": "this:MessageBoxPopupModel",
    "name": null,
-   "subtree": 1
+   "subtree": 3
   },
   {
    "id": "n8",
-   "type": "ChromeCheckBoxScaledStyle",
+   "type": "this:MessageBoxUIModel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n9",
-   "type": "MessageBoxPopupModel",
+   "type": "this:FrameMessageBox",
    "name": null,
-   "subtree": 23
+   "subtree": 5
   },
   {
    "id": "n10",
-   "type": "ChromeDialogSubtitleScaledStyle",
+   "type": "this:InputPanel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n11",
-   "type": "ChromeDialogBodyScaledStyle",
+   "type": "this:AccessibleInputPanel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n12",
-   "type": "Handlebar",
+   "type": "this:LockPasswordEditBoxModel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n13",
-   "type": "private_SetHeight",
+   "type": "this:LockPasswordEditBox",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n14",
-   "type": "ApplicationBarUIAProxy",
+   "type": "this:AccessibleLockPasswordEditBox",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "this:StaticResources",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n16",
+   "type": "this:LockPasswordEditBoxStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "this:AccessiblePopupsUI",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "this:AccessibleMessageBoxUI",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "this:LiveText",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n20",
-   "type": "Assets",
+   "type": "this:AccessibleLiveText",
    "name": null,
-   "subtree": 2
+   "subtree": 1
   },
   {
-   "id": "n23",
-   "type": "ApplicationBarMediumLabelStyle",
-   "name": "SipSizeAnimation",
-   "subtree": 3
+   "id": "n21",
+   "type": "this:NoKeyFocusImageButton",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n22",
+   "type": "this:NoKeyFocusButton",
+   "name": null,
+   "subtree": 1
   },
   {
    "id": "n24",
-   "type": "navBarHeight",
+   "type": "ChromeColors",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n26",
+   "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n27",
-   "type": "ApplicationBarSmallLabelStyle",
+   "type": "MessageBoxBodyStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n28",
-   "type": "NocenterPanel",
+   "type": "MessageBoxButtonScaledStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n29",
-   "type": "ApplicationBarSmallLabelStyle",
+   "type": "ChromeCheckBoxScaledStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n30",
+   "type": "MessageBoxPopupModel",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n31",
+   "type": "ChromeDialogSubtitleScaledStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n32",
+   "type": "ChromeDialogBodyScaledStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n33",
+   "type": "Handlebar",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n34",
-   "type": "ApplicationBarSmallLabelStyle",
+   "type": "private_SetHeight",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n35",
-   "type": "LockPasswordEditBoxStyle",
+   "type": "ApplicationBarUIAProxy",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n36",
-   "type": "AnimDuration",
-   "name": "InteractionGuardShow",
+   "id": "n41",
+   "type": "Assets",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n44",
+   "type": "ApplicationBarMediumLabelStyle",
+   "name": "SipSizeAnimation",
    "subtree": 3
   },
   {
-   "id": "n39",
-   "type": "AnimDuration",
-   "name": "InteractionGuardHide",
-   "subtree": 3
-  },
-  {
-   "id": "n42",
-   "type": "ApplicationBarSmallLabelStyle",
+   "id": "n45",
+   "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
@@ -171,18 +270,66 @@
   },
   {
    "id": "n49",
-   "type": "navBarHeight",
+   "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n54",
+   "id": "n50",
    "type": "ApplicationBarSmallLabelStyle",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n55",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n56",
+   "type": "LockPasswordEditBoxStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n57",
+   "type": "AnimDuration",
+   "name": "InteractionGuardShow",
+   "subtree": 3
+  },
+  {
+   "id": "n60",
+   "type": "AnimDuration",
+   "name": "InteractionGuardHide",
+   "subtree": 3
+  },
+  {
+   "id": "n63",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n69",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n70",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n75",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n76",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
@@ -190,26 +337,171 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:CONTROLS",
+   "type": "this:InteractionGuard",
    "typeIndex": null,
+   "class": "InteractionGuard",
    "props": {
     "Content": [
-     "n2",
-     "n16",
-     "n25",
-     "n31",
-     "n47",
-     "n53"
+     "n23"
     ],
     "Input": [
-     "n4",
-     "n26"
+     "n25"
     ]
    }
   },
   "n2": {
+   "type": "this:AccessibleInteractionGuard",
+   "typeIndex": null,
+   "class": "AccessibleInteractionGuard",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:MessageBoxModel",
+   "typeIndex": null,
+   "class": "MessageBoxModel",
+   "props": {}
+  },
+  "n4": {
+   "type": "this:MessageBoxBodyStyle",
+   "typeIndex": null,
+   "class": "MessageBoxBodyStyle",
+   "props": {}
+  },
+  "n5": {
+   "type": "this:MessageBoxButtonStyle",
+   "typeIndex": null,
+   "class": "MessageBoxButtonStyle",
+   "props": {}
+  },
+  "n6": {
+   "type": "this:MessageBoxButtonScaledStyle",
+   "typeIndex": null,
+   "class": "MessageBoxButtonScaledStyle",
+   "props": {
+    "Content": [
+     "n37"
+    ]
+   }
+  },
+  "n7": {
+   "type": "this:MessageBoxPopupModel",
+   "typeIndex": null,
+   "class": "MessageBoxPopupModel",
+   "props": {
+    "Content": [
+     "n46"
+    ],
+    "Input": [
+     "n47"
+    ]
+   }
+  },
+  "n8": {
+   "type": "this:MessageBoxUIModel",
+   "typeIndex": null,
+   "class": "MessageBoxUIModel",
+   "props": {}
+  },
+  "n9": {
+   "type": "this:FrameMessageBox",
+   "typeIndex": null,
+   "class": "FrameMessageBox",
+   "props": {
+    "Content": [
+     "n52"
+    ]
+   }
+  },
+  "n10": {
+   "type": "this:InputPanel",
+   "typeIndex": null,
+   "class": "InputPanel",
+   "props": {}
+  },
+  "n11": {
+   "type": "this:AccessibleInputPanel",
+   "typeIndex": null,
+   "class": "AccessibleInputPanel",
+   "props": {}
+  },
+  "n12": {
+   "type": "this:LockPasswordEditBoxModel",
+   "typeIndex": null,
+   "class": "LockPasswordEditBoxModel",
+   "props": {}
+  },
+  "n13": {
+   "type": "this:LockPasswordEditBox",
+   "typeIndex": null,
+   "class": "LockPasswordEditBox",
+   "props": {}
+  },
+  "n14": {
+   "type": "this:AccessibleLockPasswordEditBox",
+   "typeIndex": null,
+   "class": "AccessibleLockPasswordEditBox",
+   "props": {}
+  },
+  "n15": {
+   "type": "this:StaticResources",
+   "typeIndex": null,
+   "class": "StaticResources",
+   "props": {
+    "Content": [
+     "n68"
+    ]
+   }
+  },
+  "n16": {
+   "type": "this:LockPasswordEditBoxStyle",
+   "typeIndex": null,
+   "class": "LockPasswordEditBoxStyle",
+   "props": {}
+  },
+  "n17": {
+   "type": "this:AccessiblePopupsUI",
+   "typeIndex": null,
+   "class": "AccessiblePopupsUI",
+   "props": {}
+  },
+  "n18": {
+   "type": "this:AccessibleMessageBoxUI",
+   "typeIndex": null,
+   "class": "AccessibleMessageBoxUI",
+   "props": {}
+  },
+  "n19": {
+   "type": "this:LiveText",
+   "typeIndex": null,
+   "class": "LiveText",
+   "props": {}
+  },
+  "n20": {
+   "type": "this:AccessibleLiveText",
+   "typeIndex": null,
+   "class": "AccessibleLiveText",
+   "props": {}
+  },
+  "n21": {
+   "type": "this:NoKeyFocusImageButton",
+   "typeIndex": null,
+   "class": "NoKeyFocusImageButton",
+   "props": {
+    "Content": [
+     "n74"
+    ]
+   }
+  },
+  "n22": {
+   "type": "this:NoKeyFocusButton",
+   "typeIndex": null,
+   "class": "NoKeyFocusButton",
+   "props": {}
+  },
+  "n23": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "InteractionGuard",
    "props": {
     "Name": "InputEnabled",
     "Layout": "Form",
@@ -219,109 +511,125 @@
     ]
    }
   },
-  "n3": {
+  "n24": {
    "type": "ChromeColors",
    "typeIndex": 40,
+   "class": "InteractionGuard",
    "props": {}
   },
-  "n4": {
+  "n25": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
+   "class": "InteractionGuard",
    "props": {
     "Name": "Clicker"
    }
   },
-  "n5": {
+  "n26": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "AccessibleInteractionGuard",
    "props": {}
   },
-  "n6": {
+  "n27": {
    "type": "MessageBoxBodyStyle",
    "typeIndex": 309,
+   "class": "AccessibleInteractionGuard",
    "props": {}
   },
-  "n7": {
+  "n28": {
    "type": "MessageBoxButtonScaledStyle",
    "typeIndex": 310,
+   "class": "AccessibleInteractionGuard",
    "props": {}
   },
-  "n8": {
+  "n29": {
    "type": "ChromeCheckBoxScaledStyle",
    "typeIndex": 311,
+   "class": "AccessibleInteractionGuard",
    "props": {}
   },
-  "n9": {
+  "n30": {
    "type": "MessageBoxPopupModel",
    "typeIndex": 319,
+   "class": "AccessibleInteractionGuard",
    "props": {
-    "MessageBoxModel": "n1",
+    "MessageBoxModel": "n2",
     "FrameState": "?sym#6",
     "AppReaderboardState": null,
     "DisplayViewModel": "?sym#7",
     "SipAware": false
    }
   },
-  "n10": {
+  "n31": {
    "type": "ChromeDialogSubtitleScaledStyle",
    "typeIndex": 313,
+   "class": "MessageBoxModel",
    "props": {}
   },
-  "n11": {
+  "n32": {
    "type": "ChromeDialogBodyScaledStyle",
    "typeIndex": 314,
+   "class": "MessageBoxModel",
    "props": {}
   },
-  "n12": {
+  "n33": {
    "type": "Handlebar",
    "typeIndex": 11,
+   "class": "MessageBoxModel",
    "props": {}
   },
-  "n13": {
+  "n34": {
    "type": "private_SetHeight",
    "typeIndex": 292,
+   "class": "MessageBoxButtonStyle",
    "props": {
     "Placement": "Top"
    }
   },
-  "n14": {
+  "n35": {
    "type": "ApplicationBarUIAProxy",
    "typeIndex": 9,
+   "class": "MessageBoxButtonScaledStyle",
    "props": {}
   },
-  "n15": {
+  "n36": {
    "type": "MessageBoxPopupModel",
    "typeIndex": 319,
+   "class": "MessageBoxButtonScaledStyle",
    "props": {
     "FrameState": null,
     "AppReaderboardState": null,
     "DisplayViewModel": null
    }
   },
-  "n16": {
+  "n37": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "MessageBoxButtonScaledStyle",
    "props": {
     "Children": [
-     "n17",
-     "n19"
+     "n38",
+     "n40"
     ]
    }
   },
-  "n17": {
+  "n38": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "MessageBoxButtonScaledStyle",
    "props": {
     "Name": "ContentUIBackground",
     "Layout": "Dock",
     "Children": [
-     "n18"
+     "n39"
     ]
    }
   },
-  "n18": {
+  "n39": {
    "type": "MessageBoxContentUI",
    "typeIndex": 409,
+   "class": "MessageBoxButtonScaledStyle",
    "props": {
     "Name": "ContentUI",
     "Alignment": [
@@ -333,28 +641,32 @@
     "TakeKeyboardFocus": true
    }
   },
-  "n19": {
+  "n40": {
    "type": "InteractionGuard",
    "typeIndex": 307,
+   "class": "MessageBoxButtonScaledStyle",
    "props": {}
   },
-  "n20": {
+  "n41": {
    "type": "Assets",
    "typeIndex": 371,
+   "class": "MessageBoxButtonScaledStyle",
    "props": {
-    "Handle": "n15"
+    "Handle": "n36"
    }
   },
-  "n21": {
+  "n42": {
    "type": "UpdateCanBeExpandedLater",
    "typeIndex": 16,
+   "class": "MessageBoxButtonScaledStyle",
    "props": {
-    "Options": "n22"
+    "Options": "n43"
    }
   },
-  "n22": {
+  "n43": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
+   "class": "MessageBoxButtonScaledStyle",
    "props": {
     "#65535": [
      "Up",
@@ -362,69 +674,79 @@
     ]
    }
   },
-  "n23": {
+  "n44": {
    "type": "ApplicationBarMediumLabelStyle",
    "typeIndex": 17,
+   "class": "MessageBoxButtonScaledStyle",
    "props": {
     "Name": "SipSizeAnimation",
     "Type": 5,
-    "Expression": "n21",
+    "Expression": "n42",
     "Options": {
      "Alignment": "?static.SipShow",
      "Margins": "?static.SipHide"
     }
    }
   },
-  "n24": {
+  "n45": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "MessageBoxPopupModel",
    "props": {}
   },
-  "n25": {
+  "n46": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "MessageBoxPopupModel",
    "props": {}
   },
-  "n26": {
+  "n47": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
+   "class": "MessageBoxPopupModel",
    "props": {
     "Name": "ClickHandler"
    }
   },
-  "n27": {
+  "n48": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "MessageBoxUIModel",
    "props": {}
   },
-  "n28": {
+  "n49": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": "MessageBoxUIModel",
    "props": {}
   },
-  "n29": {
+  "n50": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "FrameMessageBox",
    "props": {}
   },
-  "n30": {
+  "n51": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "FrameMessageBox",
    "props": {}
   },
-  "n31": {
+  "n52": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "FrameMessageBox",
    "props": {
     "Children": [
-     "n32",
-     "n33"
+     "n53",
+     "n54"
     ]
    }
   },
-  "n32": {
+  "n53": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "FrameMessageBox",
    "props": {
     "Name": "InputScope",
     "AutomationId": "PlaceholderLabel",
@@ -435,9 +757,10 @@
     "AccessibleVisibility": 2
    }
   },
-  "n33": {
+  "n54": {
    "type": "EditBox",
    "typeIndex": 380,
+   "class": "FrameMessageBox",
    "props": {
     "Name": "Style",
     "AutomationId": "InnerEditBox",
@@ -447,7 +770,7 @@
     "WordWrap": false,
     "ShowPasswordFlip": false,
     "AllowRevealPassword": false,
-    "Submitted": "n30",
+    "Submitted": "n51",
     "Margins": "?static.Controls_LockPasswordEditBoxMargins",
     "CaretScrollPosition": null,
     "Alignment": [
@@ -457,158 +780,180 @@
     "AccessibleVisibility": 2
    }
   },
-  "n34": {
+  "n55": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "InputPanel",
    "props": {}
   },
-  "n35": {
+  "n56": {
    "type": "LockPasswordEditBoxStyle",
    "typeIndex": 325,
+   "class": "AccessibleInputPanel",
    "props": {}
   },
-  "n36": {
+  "n57": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "AccessibleInputPanel",
    "props": {
     "Name": "InteractionGuardShow",
     "Type": 1,
     "Keyframes": [
-     "n37",
-     "n38"
+     "n58",
+     "n59"
     ]
    }
   },
-  "n37": {
+  "n58": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "AccessibleInputPanel",
    "props": {
     "Time": 0.0,
     "Value": 0.0
    }
   },
-  "n38": {
+  "n59": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "AccessibleInputPanel",
    "props": {
     "Time": 0.10000000149011612,
     "Value": 1.0
    }
   },
-  "n39": {
+  "n60": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "AccessibleInputPanel",
    "props": {
     "Name": "InteractionGuardHide",
     "Type": 2,
     "Keyframes": [
-     "n40",
-     "n41"
+     "n61",
+     "n62"
     ]
    }
   },
-  "n40": {
+  "n61": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "AccessibleInputPanel",
    "props": {
     "Time": 0.0,
     "RelativeTo": 1
    }
   },
-  "n41": {
+  "n62": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "AccessibleInputPanel",
    "props": {
     "Time": 0.20000000298023224,
     "Value": 0.0
    }
   },
-  "n42": {
+  "n63": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "StaticResources",
    "props": {}
   },
-  "n43": {
+  "n64": {
    "type": "attach",
    "typeIndex": 7,
+   "class": "StaticResources",
    "props": {}
   },
-  "n44": {
+  "n65": {
    "type": "Handlebar",
    "typeIndex": 11,
+   "class": "StaticResources",
    "props": {}
   },
-  "n45": {
+  "n66": {
    "type": "HandlebarMaximizedBottomEdge",
    "typeIndex": 8,
+   "class": "StaticResources",
    "props": {}
   },
-  "n46": {
+  "n67": {
    "type": "totalSystemTrayHeight",
    "typeIndex": 21,
+   "class": "StaticResources",
    "props": {}
   },
-  "n47": {
+  "n68": {
    "type": "ApplicationBarMediumLabelStylePressed",
    "typeIndex": 251,
+   "class": "StaticResources",
    "props": {
     "Name": "Text",
-    "Alignment": "n43",
-    "Margins": "n44",
-    "Font": "n45",
-    "Color": "n46"
+    "Alignment": "n64",
+    "Margins": "n65",
+    "Font": "n66",
+    "Color": "n67"
    }
   },
-  "n48": {
+  "n69": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "LockPasswordEditBoxStyle",
    "props": {
     "ClickType": 9,
     "KeyFocusOnMouseDown": false,
     "KeyInteractive": false
    }
   },
-  "n49": {
+  "n70": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "LockPasswordEditBoxStyle",
    "props": {
     "Priority": 1,
     "Content": true
    }
   },
-  "n50": {
+  "n71": {
    "type": "Handlebar",
    "typeIndex": 11,
+   "class": "NoKeyFocusImageButton",
    "props": {}
   },
-  "n51": {
+  "n72": {
    "type": "LabelStyle",
    "typeIndex": 79,
+   "class": "NoKeyFocusImageButton",
    "props": {}
   },
-  "n52": {
+  "n73": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": "NoKeyFocusImageButton",
    "props": {}
   },
-  "n53": {
+  "n74": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "NoKeyFocusImageButton",
    "props": {
     "Name": "PlaceholderStyle",
-    "Margins": "n50",
-    "Style": "n51",
-    "WordWrap": "n52"
+    "Margins": "n71",
+    "Style": "n72",
+    "WordWrap": "n73"
    }
   },
-  "n54": {
+  "n75": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "NoKeyFocusButton",
    "props": {}
   },
-  "n55": {
+  "n76": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "NoKeyFocusButton",
    "props": {
     "Priority": 1
    }
@@ -642,12 +987,326 @@
   "LiveLabel",
   "AccessibleLiveLabel"
  ],
+ "classGroups": {
+  "InteractionGuard": {
+   "nodes": [
+    "n1",
+    "n23",
+    "n24",
+    "n25"
+   ],
+   "roots": [
+    "n1",
+    "n24"
+   ],
+   "this": "n1",
+   "content": [
+    "n23"
+   ]
+  },
+  "AccessibleInteractionGuard": {
+   "nodes": [
+    "n2",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30"
+   ],
+   "roots": [
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "MessageBoxModel": {
+   "nodes": [
+    "n3",
+    "n31",
+    "n32",
+    "n33"
+   ],
+   "roots": [
+    "n3",
+    "n31",
+    "n32",
+    "n33"
+   ],
+   "this": "n3",
+   "content": null
+  },
+  "MessageBoxBodyStyle": {
+   "nodes": [
+    "n4"
+   ],
+   "roots": [
+    "n4"
+   ],
+   "this": "n4",
+   "content": null
+  },
+  "MessageBoxButtonStyle": {
+   "nodes": [
+    "n5",
+    "n34"
+   ],
+   "roots": [
+    "n5",
+    "n34"
+   ],
+   "this": "n5",
+   "content": null
+  },
+  "MessageBoxButtonScaledStyle": {
+   "nodes": [
+    "n6",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n44"
+   ],
+   "roots": [
+    "n6",
+    "n35",
+    "n41",
+    "n44"
+   ],
+   "this": "n6",
+   "content": [
+    "n37"
+   ]
+  },
+  "MessageBoxPopupModel": {
+   "nodes": [
+    "n7",
+    "n45",
+    "n46",
+    "n47"
+   ],
+   "roots": [
+    "n7",
+    "n45"
+   ],
+   "this": "n7",
+   "content": [
+    "n46"
+   ]
+  },
+  "MessageBoxUIModel": {
+   "nodes": [
+    "n8",
+    "n48",
+    "n49"
+   ],
+   "roots": [
+    "n8",
+    "n48",
+    "n49"
+   ],
+   "this": "n8",
+   "content": null
+  },
+  "FrameMessageBox": {
+   "nodes": [
+    "n9",
+    "n50",
+    "n51",
+    "n52",
+    "n53",
+    "n54"
+   ],
+   "roots": [
+    "n9",
+    "n50"
+   ],
+   "this": "n9",
+   "content": [
+    "n52"
+   ]
+  },
+  "InputPanel": {
+   "nodes": [
+    "n10",
+    "n55"
+   ],
+   "roots": [
+    "n10",
+    "n55"
+   ],
+   "this": "n10",
+   "content": null
+  },
+  "AccessibleInputPanel": {
+   "nodes": [
+    "n11",
+    "n56",
+    "n57",
+    "n58",
+    "n59",
+    "n60",
+    "n61",
+    "n62"
+   ],
+   "roots": [
+    "n11",
+    "n56",
+    "n57",
+    "n60"
+   ],
+   "this": "n11",
+   "content": null
+  },
+  "LockPasswordEditBoxModel": {
+   "nodes": [
+    "n12"
+   ],
+   "roots": [
+    "n12"
+   ],
+   "this": "n12",
+   "content": null
+  },
+  "LockPasswordEditBox": {
+   "nodes": [
+    "n13"
+   ],
+   "roots": [
+    "n13"
+   ],
+   "this": "n13",
+   "content": null
+  },
+  "AccessibleLockPasswordEditBox": {
+   "nodes": [
+    "n14"
+   ],
+   "roots": [
+    "n14"
+   ],
+   "this": "n14",
+   "content": null
+  },
+  "StaticResources": {
+   "nodes": [
+    "n15",
+    "n63",
+    "n64",
+    "n65",
+    "n66",
+    "n67",
+    "n68"
+   ],
+   "roots": [
+    "n15",
+    "n63"
+   ],
+   "this": "n15",
+   "content": [
+    "n68"
+   ]
+  },
+  "LockPasswordEditBoxStyle": {
+   "nodes": [
+    "n16",
+    "n69",
+    "n70"
+   ],
+   "roots": [
+    "n16",
+    "n69",
+    "n70"
+   ],
+   "this": "n16",
+   "content": null
+  },
+  "AccessiblePopupsUI": {
+   "nodes": [
+    "n17"
+   ],
+   "roots": [
+    "n17"
+   ],
+   "this": "n17",
+   "content": null
+  },
+  "AccessibleMessageBoxUI": {
+   "nodes": [
+    "n18"
+   ],
+   "roots": [
+    "n18"
+   ],
+   "this": "n18",
+   "content": null
+  },
+  "LiveText": {
+   "nodes": [
+    "n19"
+   ],
+   "roots": [
+    "n19"
+   ],
+   "this": "n19",
+   "content": null
+  },
+  "AccessibleLiveText": {
+   "nodes": [
+    "n20"
+   ],
+   "roots": [
+    "n20"
+   ],
+   "this": "n20",
+   "content": null
+  },
+  "NoKeyFocusImageButton": {
+   "nodes": [
+    "n21",
+    "n71",
+    "n72",
+    "n73",
+    "n74"
+   ],
+   "roots": [
+    "n21"
+   ],
+   "this": "n21",
+   "content": [
+    "n74"
+   ]
+  },
+  "NoKeyFocusButton": {
+   "nodes": [
+    "n22",
+    "n75",
+    "n76"
+   ],
+   "roots": [
+    "n22",
+    "n75",
+    "n76"
+   ],
+   "this": "n22",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 1123,
   "steps": 1036,
-  "nodes": 55,
-  "roots": 26,
+  "nodes": 76,
+  "roots": 47,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

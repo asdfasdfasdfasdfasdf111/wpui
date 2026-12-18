@@ -4,17 +4,31 @@
  "source": "sysui/blobs/ShellChrome/uib_26.bin",
  "roots": [
   "n1",
-  "n4"
+  "n2",
+  "n3",
+  "n6"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:DISPLAYDIMMER",
+   "type": "this:DisplayDimmerAdapter",
    "name": null,
-   "subtree": 3
+   "subtree": 1
   },
   {
-   "id": "n4",
+   "id": "n2",
+   "type": "this:DisplayDimmerHost",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n3",
+   "type": "this:DisplayDimmerUI",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n6",
    "type": "AnimDuration",
    "name": "Fade",
    "subtree": 3
@@ -22,25 +36,43 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:DISPLAYDIMMER",
+   "type": "this:DisplayDimmerAdapter",
    "typeIndex": null,
+   "class": "DisplayDimmerAdapter",
+   "props": {}
+  },
+  "n2": {
+   "type": "this:DisplayDimmerHost",
+   "typeIndex": null,
+   "class": "DisplayDimmerHost",
    "props": {
     "Content": [
-     "n2",
-     "n3"
+     "n4"
     ]
    }
   },
-  "n2": {
+  "n3": {
+   "type": "this:DisplayDimmerUI",
+   "typeIndex": null,
+   "class": "DisplayDimmerUI",
+   "props": {
+    "Content": [
+     "n5"
+    ]
+   }
+  },
+  "n4": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "DisplayDimmerHost",
    "props": {
     "Name": "DisplayDimmerHost"
    }
   },
-  "n3": {
+  "n5": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "DisplayDimmerUI",
    "props": {
     "Name": "Overlay",
     "Background": "#FF000000",
@@ -49,30 +81,33 @@
     ]
    }
   },
-  "n4": {
+  "n6": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "DisplayDimmerUI",
    "props": {
     "Name": "Fade",
     "Type": 8,
     "Keyframes": [
-     "n5",
-     "n6"
+     "n7",
+     "n8"
     ]
    }
   },
-  "n5": {
+  "n7": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "DisplayDimmerUI",
    "props": {
     "Time": 0.0,
     "Value": 1.0,
     "RelativeTo": 1
    }
   },
-  "n6": {
+  "n8": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "DisplayDimmerUI",
    "props": {
     "Time": 0.800000011920929,
     "Value": 1.0,
@@ -85,12 +120,55 @@
   "DisplayDimmerHost",
   "DisplayDimmerUI"
  ],
+ "classGroups": {
+  "DisplayDimmerAdapter": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "DisplayDimmerHost": {
+   "nodes": [
+    "n2",
+    "n4"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": [
+    "n4"
+   ]
+  },
+  "DisplayDimmerUI": {
+   "nodes": [
+    "n3",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ],
+   "roots": [
+    "n3",
+    "n6"
+   ],
+   "this": "n3",
+   "content": [
+    "n5"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 113,
   "steps": 107,
-  "nodes": 6,
-  "roots": 2,
+  "nodes": 8,
+  "roots": 4,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

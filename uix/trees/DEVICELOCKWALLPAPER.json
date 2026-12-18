@@ -4,115 +4,164 @@
  "source": "sysui/blobs/ShellChrome/uib_24.bin",
  "roots": [
   "n1",
+  "n2",
   "n3",
   "n4",
   "n5",
   "n6",
+  "n7",
   "n8",
-  "n9",
   "n10",
   "n11",
   "n12",
   "n13",
+  "n15",
   "n16",
+  "n17",
+  "n18",
+  "n19",
   "n20",
   "n23",
-  "n24",
-  "n25"
+  "n27",
+  "n30",
+  "n31",
+  "n32"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:DEVICELOCKWALLPAPER",
    "name": null,
-   "subtree": 2
+   "subtree": 1
   },
   {
-   "id": "n3",
-   "type": "NocenterPanel",
+   "id": "n2",
+   "type": "this:WallpaperGraphicModel",
    "name": null,
    "subtree": 1
   },
   {
+   "id": "n3",
+   "type": "this:WallpaperGraphic",
+   "name": null,
+   "subtree": 2
+  },
+  {
    "id": "n4",
-   "type": "ApplicationBarSmallLabelStyle",
+   "type": "this:SingleImageWallpaperModel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n5",
-   "type": "RawMoveAnimation",
+   "type": "this:NowPlayingWallpaperModel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n6",
-   "type": "ColorEffect",
+   "type": "this:LockAppWallpaperModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "this:DeviceLockWallpaperModel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n8",
-   "type": "InMiniMode",
+   "type": "this:StaticResources",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n9",
-   "type": "LockAppWallpaperModel",
-   "name": null,
-   "subtree": 2
-  },
-  {
    "id": "n10",
-   "type": "NowPlayingWallpaperModel",
+   "type": "NocenterPanel",
    "name": null,
-   "subtree": 2
+   "subtree": 1
   },
   {
    "id": "n11",
-   "type": "SingleImageWallpaperModel",
+   "type": "ApplicationBarSmallLabelStyle",
    "name": null,
-   "subtree": 2
+   "subtree": 1
   },
   {
    "id": "n12",
-   "type": "NocenterPanel",
+   "type": "RawMoveAnimation",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n13",
-   "type": "AnimDuration",
-   "name": "DeviceLockNowPlayingContentChangeShow",
-   "subtree": 3
-  },
-  {
-   "id": "n16",
-   "type": "AnimDuration",
-   "name": "DeviceLockNowPlayingContentChangeHide",
-   "subtree": 4
-  },
-  {
-   "id": "n20",
-   "type": "AnimDuration",
-   "name": "DeviceLockNowPlayingContentChangeHideShort",
-   "subtree": 3
-  },
-  {
-   "id": "n23",
-   "type": "ThemeStyles",
+   "type": "ColorEffect",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n24",
+   "id": "n15",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n16",
+   "type": "LockAppWallpaperModel",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n17",
+   "type": "NowPlayingWallpaperModel",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n18",
+   "type": "SingleImageWallpaperModel",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n19",
    "type": "NocenterPanel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n25",
+   "id": "n20",
+   "type": "AnimDuration",
+   "name": "DeviceLockNowPlayingContentChangeShow",
+   "subtree": 3
+  },
+  {
+   "id": "n23",
+   "type": "AnimDuration",
+   "name": "DeviceLockNowPlayingContentChangeHide",
+   "subtree": 4
+  },
+  {
+   "id": "n27",
+   "type": "AnimDuration",
+   "name": "DeviceLockNowPlayingContentChangeHideShort",
+   "subtree": 3
+  },
+  {
+   "id": "n30",
+   "type": "ThemeStyles",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n31",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n32",
    "type": "totalSystemTrayHeight",
    "name": null,
    "subtree": 1
@@ -123,51 +172,93 @@
    "type": "this:DEVICELOCKWALLPAPER",
    "typeIndex": null,
    "class": null,
-   "props": {
-    "Content": [
-     "n7"
-    ]
-   }
+   "props": {}
   },
   "n2": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
-   "class": null,
+   "type": "this:WallpaperGraphicModel",
+   "typeIndex": null,
+   "class": "WallpaperGraphicModel",
    "props": {}
   },
   "n3": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
-   "class": null,
-   "props": {}
+   "type": "this:WallpaperGraphic",
+   "typeIndex": null,
+   "class": "WallpaperGraphic",
+   "props": {
+    "Content": [
+     "n14"
+    ]
+   }
   },
   "n4": {
-   "type": "ApplicationBarSmallLabelStyle",
-   "typeIndex": 29,
-   "class": null,
+   "type": "this:SingleImageWallpaperModel",
+   "typeIndex": null,
+   "class": "SingleImageWallpaperModel",
    "props": {}
   },
   "n5": {
+   "type": "this:NowPlayingWallpaperModel",
+   "typeIndex": null,
+   "class": "NowPlayingWallpaperModel",
+   "props": {}
+  },
+  "n6": {
+   "type": "this:LockAppWallpaperModel",
+   "typeIndex": null,
+   "class": "LockAppWallpaperModel",
+   "props": {}
+  },
+  "n7": {
+   "type": "this:DeviceLockWallpaperModel",
+   "typeIndex": null,
+   "class": "DeviceLockWallpaperModel",
+   "props": {}
+  },
+  "n8": {
+   "type": "this:StaticResources",
+   "typeIndex": null,
+   "class": "StaticResources",
+   "props": {}
+  },
+  "n9": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "WallpaperGraphicModel",
+   "props": {}
+  },
+  "n10": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "WallpaperGraphicModel",
+   "props": {}
+  },
+  "n11": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "class": "WallpaperGraphicModel",
+   "props": {}
+  },
+  "n12": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
-   "class": null,
+   "class": "WallpaperGraphic",
    "props": {
     "Source": "?prop#1632",
     "BackgroundColor": "?get"
    }
   },
-  "n6": {
+  "n13": {
    "type": "ColorEffect",
    "typeIndex": 248,
-   "class": null,
+   "class": "WallpaperGraphic",
    "props": {
     "Color": "?static.CredentialsRequiredDimming"
    }
   },
-  "n7": {
+  "n14": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
-   "class": null,
+   "class": "WallpaperGraphic",
    "props": {
     "Name": "ThemeStyles",
     "SizingPolicy": 3,
@@ -179,124 +270,51 @@
     ]
    }
   },
-  "n8": {
+  "n15": {
    "type": "InMiniMode",
    "typeIndex": 233,
-   "class": null,
+   "class": "SingleImageWallpaperModel",
    "props": {
     "AutoRepeat": false
    }
   },
-  "n9": {
+  "n16": {
    "type": "LockAppWallpaperModel",
    "typeIndex": 609,
-   "class": null,
+   "class": "DeviceLockWallpaperModel",
    "props": {
-    "DeviceLockWallpaper": "n2"
-   }
-  },
-  "n10": {
-   "type": "NowPlayingWallpaperModel",
-   "typeIndex": 610,
-   "class": null,
-   "props": {
-    "DeviceLockWallpaper": "n2"
-   }
-  },
-  "n11": {
-   "type": "SingleImageWallpaperModel",
-   "typeIndex": 611,
-   "class": null,
-   "props": {
-    "DeviceLockWallpaper": "n2"
-   }
-  },
-  "n12": {
-   "type": "NocenterPanel",
-   "typeIndex": 6,
-   "class": null,
-   "props": {}
-  },
-  "n13": {
-   "type": "AnimDuration",
-   "typeIndex": 15,
-   "class": null,
-   "props": {
-    "Name": "DeviceLockNowPlayingContentChangeShow",
-    "Type": 11,
-    "Keyframes": [
-     "n14",
-     "n15"
-    ]
-   }
-  },
-  "n14": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "class": null,
-   "props": {
-    "Time": 0.0
-   }
-  },
-  "n15": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "class": null,
-   "props": {
-    "Time": 0.20000000298023224,
-    "Value": 1.0,
-    "RelativeTo": 3
-   }
-  },
-  "n16": {
-   "type": "AnimDuration",
-   "typeIndex": 15,
-   "class": null,
-   "props": {
-    "Name": "DeviceLockNowPlayingContentChangeHide",
-    "Type": 12,
-    "Keyframes": [
-     "n17",
-     "n18",
-     "n19"
-    ]
+    "DeviceLockWallpaper": "n9"
    }
   },
   "n17": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "class": null,
+   "type": "NowPlayingWallpaperModel",
+   "typeIndex": 610,
+   "class": "DeviceLockWallpaperModel",
    "props": {
-    "Time": 0.0,
-    "RelativeTo": 1
+    "DeviceLockWallpaper": "n9"
    }
   },
   "n18": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "class": null,
+   "type": "SingleImageWallpaperModel",
+   "typeIndex": 611,
+   "class": "DeviceLockWallpaperModel",
    "props": {
-    "Time": 1.0,
-    "RelativeTo": 1
+    "DeviceLockWallpaper": "n9"
    }
   },
   "n19": {
-   "type": "ActionCenterPanelWidth",
-   "typeIndex": 173,
-   "class": null,
-   "props": {
-    "Time": 2.5,
-    "Value": 0.0,
-    "RelativeTo": 0
-   }
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "class": "DeviceLockWallpaperModel",
+   "props": {}
   },
   "n20": {
    "type": "AnimDuration",
    "typeIndex": 15,
-   "class": null,
+   "class": "DeviceLockWallpaperModel",
    "props": {
-    "Name": "DeviceLockNowPlayingContentChangeHideShort",
-    "Type": 12,
+    "Name": "DeviceLockNowPlayingContentChangeShow",
+    "Type": 11,
     "Keyframes": [
      "n21",
      "n22"
@@ -306,37 +324,110 @@
   "n21": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
-   "class": null,
+   "class": "DeviceLockWallpaperModel",
    "props": {
-    "Time": 0.0,
-    "Value": 1.0
+    "Time": 0.0
    }
   },
   "n22": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
-   "class": null,
+   "class": "DeviceLockWallpaperModel",
+   "props": {
+    "Time": 0.20000000298023224,
+    "Value": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n23": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "class": "DeviceLockWallpaperModel",
+   "props": {
+    "Name": "DeviceLockNowPlayingContentChangeHide",
+    "Type": 12,
+    "Keyframes": [
+     "n24",
+     "n25",
+     "n26"
+    ]
+   }
+  },
+  "n24": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "DeviceLockWallpaperModel",
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1
+   }
+  },
+  "n25": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "DeviceLockWallpaperModel",
+   "props": {
+    "Time": 1.0,
+    "RelativeTo": 1
+   }
+  },
+  "n26": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "DeviceLockWallpaperModel",
+   "props": {
+    "Time": 2.5,
+    "Value": 0.0,
+    "RelativeTo": 0
+   }
+  },
+  "n27": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "class": "DeviceLockWallpaperModel",
+   "props": {
+    "Name": "DeviceLockNowPlayingContentChangeHideShort",
+    "Type": 12,
+    "Keyframes": [
+     "n28",
+     "n29"
+    ]
+   }
+  },
+  "n28": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "DeviceLockWallpaperModel",
+   "props": {
+    "Time": 0.0,
+    "Value": 1.0
+   }
+  },
+  "n29": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "class": "DeviceLockWallpaperModel",
    "props": {
     "Time": 0.20000000298023224,
     "Value": 0.5
    }
   },
-  "n23": {
+  "n30": {
    "type": "ThemeStyles",
    "typeIndex": 612,
-   "class": null,
+   "class": "DeviceLockWallpaperModel",
    "props": {}
   },
-  "n24": {
+  "n31": {
    "type": "NocenterPanel",
    "typeIndex": 6,
-   "class": null,
+   "class": "StaticResources",
    "props": {}
   },
-  "n25": {
+  "n32": {
    "type": "totalSystemTrayHeight",
    "typeIndex": 21,
-   "class": null,
+   "class": "StaticResources",
    "props": {}
   }
  },
@@ -350,14 +441,136 @@
   "StaticResources",
   "ThemeStyles"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "WallpaperGraphicModel": {
+   "nodes": [
+    "n2",
+    "n9",
+    "n10",
+    "n11"
+   ],
+   "roots": [
+    "n2",
+    "n10",
+    "n11"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "WallpaperGraphic": {
+   "nodes": [
+    "n3",
+    "n12",
+    "n13",
+    "n14"
+   ],
+   "roots": [
+    "n3",
+    "n12",
+    "n13"
+   ],
+   "this": "n3",
+   "content": [
+    "n14"
+   ]
+  },
+  "SingleImageWallpaperModel": {
+   "nodes": [
+    "n4",
+    "n15"
+   ],
+   "roots": [
+    "n4",
+    "n15"
+   ],
+   "this": "n4",
+   "content": null
+  },
+  "NowPlayingWallpaperModel": {
+   "nodes": [
+    "n5"
+   ],
+   "roots": [
+    "n5"
+   ],
+   "this": "n5",
+   "content": null
+  },
+  "LockAppWallpaperModel": {
+   "nodes": [
+    "n6"
+   ],
+   "roots": [
+    "n6"
+   ],
+   "this": "n6",
+   "content": null
+  },
+  "DeviceLockWallpaperModel": {
+   "nodes": [
+    "n7",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30"
+   ],
+   "roots": [
+    "n7",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n23",
+    "n27",
+    "n30"
+   ],
+   "this": "n7",
+   "content": null
+  },
+  "StaticResources": {
+   "nodes": [
+    "n8",
+    "n31",
+    "n32"
+   ],
+   "roots": [
+    "n8",
+    "n31",
+    "n32"
+   ],
+   "this": "n8",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 623,
   "steps": 567,
-  "nodes": 25,
-  "roots": 16,
+  "nodes": 32,
+  "roots": 23,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

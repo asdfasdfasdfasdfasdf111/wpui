@@ -5,22 +5,22 @@
  "roots": [
   "n1",
   "n2",
-  "n5",
+  "n3",
   "n6",
   "n7",
   "n8",
-  "n11",
+  "n9",
   "n12",
   "n13",
   "n14",
   "n15",
   "n16",
   "n17",
-  "n19",
-  "n21",
+  "n18",
+  "n20",
   "n22",
   "n23",
-  "n33",
+  "n24",
   "n34",
   "n35",
   "n36",
@@ -30,26 +30,27 @@
   "n40",
   "n41",
   "n42",
-  "n44",
-  "n52",
-  "n53"
+  "n43",
+  "n45",
+  "n53",
+  "n54"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:READERBOARD",
-   "name": null,
-   "subtree": 15
-  },
-  {
-   "id": "n2",
-   "type": "PageAnimationBuilder",
+   "type": "this:ReaderboardConfig",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n5",
-   "type": "AppToAppForwardIn",
+   "id": "n2",
+   "type": "this:Readerboard",
+   "name": null,
+   "subtree": 15
+  },
+  {
+   "id": "n3",
+   "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
@@ -61,37 +62,37 @@
   },
   {
    "id": "n7",
-   "type": "StaggerDelayTotal",
+   "type": "AppToAppForwardIn",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n8",
-   "type": "PageAnimationBuilder",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n11",
-   "type": "DeviceRotation",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n12",
-   "type": "ReaderboardTransition",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n13",
    "type": "StaggerDelayTotal",
    "name": null,
    "subtree": 1
   },
   {
+   "id": "n9",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n12",
+   "type": "DeviceRotation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
+   "type": "ReaderboardTransition",
+   "name": null,
+   "subtree": 1
+  },
+  {
    "id": "n14",
-   "type": "TwistInTimeSingleSlice",
+   "type": "StaggerDelayTotal",
    "name": null,
    "subtree": 1
   },
@@ -114,14 +115,14 @@
    "subtree": 1
   },
   {
-   "id": "n19",
+   "id": "n18",
    "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n21",
-   "type": "Line3HideAnimation",
+   "id": "n20",
+   "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
@@ -133,55 +134,55 @@
   },
   {
    "id": "n23",
+   "type": "Line3HideAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n24",
    "type": "LabelAnimations",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n33",
+   "id": "n34",
    "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n34",
+   "id": "n35",
    "type": "AppToAppBackwardInInverseAlpha",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n35",
+   "id": "n36",
    "type": "ReaderboardSlice",
    "name": null,
    "subtree": 4
   },
   {
-   "id": "n36",
-   "type": "Line3HideAnimation",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n37",
-   "type": "TwistInTimeSingleSlice",
+   "type": "Line3HideAnimation",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n38",
-   "type": "ReaderboardConfig",
+   "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n39",
-   "type": "AppToAppBackwardInInverseAlpha",
+   "type": "ReaderboardConfig",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n40",
-   "type": "Line3HideAnimation",
+   "type": "AppToAppBackwardInInverseAlpha",
    "name": null,
    "subtree": 1
   },
@@ -193,24 +194,30 @@
   },
   {
    "id": "n42",
+   "type": "Line3HideAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n43",
    "type": "AppToAppBackwardInInverseAlpha",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n44",
+   "id": "n45",
    "type": "TwistInTimeSingleSlice",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n52",
+   "id": "n53",
    "type": "PageAnimationBuilder",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n53",
+   "id": "n54",
    "type": "ReaderboardType",
    "name": null,
    "subtree": 1
@@ -218,159 +225,165 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:READERBOARD",
+   "type": "this:ReaderboardConfig",
    "typeIndex": null,
-   "class": null,
+   "class": "ReaderboardConfig",
+   "props": {}
+  },
+  "n2": {
+   "type": "this:Readerboard",
+   "typeIndex": null,
+   "class": "Readerboard",
    "props": {
     "Content": [
-     "n24",
-     "n45"
+     "n25",
+     "n46"
     ]
    }
   },
-  "n2": {
+  "n3": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
-   "class": null,
+   "class": "ReaderboardConfig",
    "props": {}
-  },
-  "n3": {
-   "type": "StaggerDelayTotal",
-   "typeIndex": 15,
-   "class": null,
-   "props": {
-    "NextImage": "n3"
-   }
   },
   "n4": {
    "type": "StaggerDelayTotal",
    "typeIndex": 15,
-   "class": null,
-   "props": {}
+   "class": "ReaderboardConfig",
+   "props": {
+    "NextImage": "n4"
+   }
   },
   "n5": {
-   "type": "AppToAppForwardIn",
-   "typeIndex": 11,
-   "class": null,
+   "type": "StaggerDelayTotal",
+   "typeIndex": 15,
+   "class": "ReaderboardConfig",
    "props": {}
   },
   "n6": {
    "type": "AppToAppForwardIn",
    "typeIndex": 11,
-   "class": null,
+   "class": "ReaderboardConfig",
    "props": {}
   },
   "n7": {
-   "type": "StaggerDelayTotal",
-   "typeIndex": 15,
-   "class": null,
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "class": "ReaderboardConfig",
    "props": {}
   },
   "n8": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
-   "class": null,
+   "type": "StaggerDelayTotal",
+   "typeIndex": 15,
+   "class": "ReaderboardConfig",
    "props": {}
   },
   "n9": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
-   "class": null,
-   "props": {
-    "Padding": "n20",
-    "MinimumSize": "n10"
-   }
+   "class": "ReaderboardConfig",
+   "props": {}
   },
   "n10": {
-   "type": "LabelAnimations",
-   "typeIndex": 61,
-   "class": null,
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "ReaderboardConfig",
    "props": {
-    "Background": "?get",
-    "Margins": "n18",
-    "MaximumSize": "n10",
-    "Layout": "n9"
+    "Padding": "n21",
+    "MinimumSize": "n11"
    }
   },
   "n11": {
+   "type": "LabelAnimations",
+   "typeIndex": 61,
+   "class": "ReaderboardConfig",
+   "props": {
+    "Background": "?get",
+    "Margins": "n19",
+    "MaximumSize": "n11",
+    "Layout": "n10"
+   }
+  },
+  "n12": {
    "type": "DeviceRotation",
    "typeIndex": 59,
-   "class": null,
+   "class": "ReaderboardConfig",
    "props": {
     "Content": "?get"
    }
   },
-  "n12": {
+  "n13": {
    "type": "ReaderboardTransition",
    "typeIndex": 292,
-   "class": null,
+   "class": "ReaderboardConfig",
    "props": {
     "Visible": true,
     "Background": "#FF000000"
    }
   },
-  "n13": {
+  "n14": {
    "type": "StaggerDelayTotal",
    "typeIndex": 15,
-   "class": null,
-   "props": {}
-  },
-  "n14": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "class": null,
+   "class": "Readerboard",
    "props": {}
   },
   "n15": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
-   "class": null,
+   "class": "Readerboard",
    "props": {}
   },
   "n16": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
-   "class": null,
+   "class": "Readerboard",
    "props": {}
   },
   "n17": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
-   "class": null,
+   "class": "Readerboard",
    "props": {}
   },
   "n18": {
-   "type": "AppToAppBackwardOutInverseAlpha",
-   "typeIndex": 13,
-   "class": null,
-   "props": {
-    "Top": "?get"
-   }
-  },
-  "n19": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
-   "class": null,
+   "class": "Readerboard",
    "props": {}
   },
-  "n20": {
+  "n19": {
    "type": "AppToAppBackwardOutInverseAlpha",
    "typeIndex": 13,
-   "class": null,
+   "class": "Readerboard",
    "props": {
     "Top": "?get"
    }
   },
-  "n21": {
-   "type": "Line3HideAnimation",
-   "typeIndex": 80,
-   "class": null,
+  "n20": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Readerboard",
    "props": {}
+  },
+  "n21": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "class": "Readerboard",
+   "props": {
+    "Top": "?get"
+   }
   },
   "n22": {
    "type": "Line3HideAnimation",
    "typeIndex": 80,
-   "class": null,
+   "class": "Readerboard",
+   "props": {}
+  },
+  "n23": {
+   "type": "Line3HideAnimation",
+   "typeIndex": 80,
+   "class": "Readerboard",
    "props": {
     "X": 0.0,
     "Y": "?sym#28",
@@ -378,43 +391,43 @@
     "Height": "?sym#29"
    }
   },
-  "n23": {
+  "n24": {
    "type": "LabelAnimations",
    "typeIndex": 61,
-   "class": null,
+   "class": "Readerboard",
    "props": {}
-  },
-  "n24": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
-   "class": null,
-   "props": {
-    "Name": "Transition",
-    "Visible": false,
-    "Children": [
-     "n25",
-     "n27"
-    ]
-   }
   },
   "n25": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Readerboard",
    "props": {
-    "Name": "MiddleColor",
+    "Name": "Transition",
+    "Visible": false,
     "Children": [
-     "n26"
+     "n26",
+     "n28"
     ]
    }
   },
   "n26": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "Readerboard",
+   "props": {
+    "Name": "MiddleColor",
+    "Children": [
+     "n27"
+    ]
+   }
+  },
+  "n27": {
    "type": "CheckBoxSlideOut",
    "typeIndex": 555,
-   "class": null,
+   "class": "Readerboard",
    "props": {
     "Name": "PlayBottomToTop",
-    "Source": "n4",
+    "Source": "n5",
     "Layout": "VerticalFlow",
     "Margins": [
      0.0,
@@ -429,83 +442,83 @@
     "ContentName": "#InlineContent0.0"
    }
   },
-  "n27": {
+  "n28": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
-   "class": null,
+   "class": "Readerboard",
    "props": {
     "Name": "Rotation",
     "SizingPolicy": 3,
     "StretchingPolicy": 1,
     "Children": [
-     "n28"
+     "n29"
     ]
    }
   },
-  "n28": {
+  "n29": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Readerboard",
    "props": {
     "Name": "AnimationHandle"
    }
   },
-  "n29": {
+  "n30": {
    "type": "SearchBarContext",
    "typeIndex": 43,
-   "class": null,
-   "props": {}
-  },
-  "n30": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "class": null,
+   "class": "Readerboard",
    "props": {}
   },
   "n31": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
-   "class": null,
+   "class": "Readerboard",
    "props": {}
   },
   "n32": {
-   "type": "AppToAppBackwardInInverseAlpha",
-   "typeIndex": 10,
-   "class": null,
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Readerboard",
    "props": {}
   },
   "n33": {
-   "type": "PageAnimationBuilder",
-   "typeIndex": 4,
-   "class": null,
+   "type": "AppToAppBackwardInInverseAlpha",
+   "typeIndex": 10,
+   "class": "Readerboard",
    "props": {}
   },
   "n34": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "class": "Readerboard",
+   "props": {}
+  },
+  "n35": {
    "type": "AppToAppBackwardInInverseAlpha",
    "typeIndex": 10,
-   "class": null,
+   "class": "Readerboard",
    "props": {
-    "SourceRect": "n29",
+    "SourceRect": "n30",
     "Content": "?prop#2037"
    }
   },
-  "n35": {
+  "n36": {
    "type": "ReaderboardSlice",
    "typeIndex": 729,
-   "class": null,
+   "class": "Readerboard",
    "props": {
     "Config": null,
     "Slice": "?get",
     "SourceRect": "?sym#32",
-    "SliceCount": "n32",
-    "SliceSize": "n30",
-    "ScaledSliceSize": "n31"
+    "SliceCount": "n33",
+    "SliceSize": "n31",
+    "ScaledSliceSize": "n32"
    }
   },
-  "n36": {
+  "n37": {
    "type": "Line3HideAnimation",
    "typeIndex": 80,
-   "class": null,
+   "class": "Readerboard",
    "props": {
     "X": "?MathDivide",
     "Y": "?MathDivide",
@@ -513,91 +526,91 @@
     "Height": "?MathDivide"
    }
   },
-  "n37": {
+  "n38": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
-   "class": null,
-   "props": {}
-  },
-  "n38": {
-   "type": "ReaderboardConfig",
-   "typeIndex": 63,
-   "class": null,
+   "class": "Readerboard",
    "props": {}
   },
   "n39": {
-   "type": "AppToAppBackwardInInverseAlpha",
-   "typeIndex": 10,
-   "class": null,
+   "type": "ReaderboardConfig",
+   "typeIndex": 63,
+   "class": "Readerboard",
    "props": {}
   },
   "n40": {
-   "type": "Line3HideAnimation",
-   "typeIndex": 80,
-   "class": null,
+   "type": "AppToAppBackwardInInverseAlpha",
+   "typeIndex": 10,
+   "class": "Readerboard",
    "props": {}
   },
   "n41": {
    "type": "Line3HideAnimation",
    "typeIndex": 80,
-   "class": null,
+   "class": "Readerboard",
    "props": {}
   },
   "n42": {
-   "type": "AppToAppBackwardInInverseAlpha",
-   "typeIndex": 10,
-   "class": null,
+   "type": "Line3HideAnimation",
+   "typeIndex": 80,
+   "class": "Readerboard",
    "props": {}
   },
   "n43": {
-   "type": "TwistInTimeSingleSlice",
-   "typeIndex": 114,
-   "class": null,
+   "type": "AppToAppBackwardInInverseAlpha",
+   "typeIndex": 10,
+   "class": "Readerboard",
    "props": {}
   },
   "n44": {
    "type": "TwistInTimeSingleSlice",
    "typeIndex": 114,
-   "class": null,
+   "class": "Readerboard",
    "props": {}
   },
   "n45": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
-   "class": null,
-   "props": {
-    "Name": "Rotation",
-    "Children": [
-     "n46",
-     "n49"
-    ]
-   }
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "class": "Readerboard",
+   "props": {}
   },
   "n46": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Readerboard",
    "props": {
-    "Name": "PlayBottomToTop",
+    "Name": "Rotation",
     "Children": [
-     "n47"
+     "n47",
+     "n50"
     ]
    }
   },
   "n47": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Readerboard",
    "props": {
+    "Name": "PlayBottomToTop",
     "Children": [
      "n48"
     ]
    }
   },
   "n48": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "Readerboard",
+   "props": {
+    "Children": [
+     "n49"
+    ]
+   }
+  },
+  "n49": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
-   "class": null,
+   "class": "Readerboard",
    "props": {
     "Name": "FlipBackFaceOut",
     "Alignment": [
@@ -605,34 +618,34 @@
      1
     ],
     "SizingPolicy": 3,
-    "MaximumSize": "n43"
-   }
-  },
-  "n49": {
-   "type": "InsertSlideInAnimationEnabled",
-   "typeIndex": 547,
-   "class": null,
-   "props": {
-    "Name": "AnimationHandle",
-    "Children": [
-     "n50"
-    ]
+    "MaximumSize": "n44"
    }
   },
   "n50": {
    "type": "InsertSlideInAnimationEnabled",
    "typeIndex": 547,
-   "class": null,
+   "class": "Readerboard",
    "props": {
+    "Name": "AnimationHandle",
     "Children": [
      "n51"
     ]
    }
   },
   "n51": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "class": "Readerboard",
+   "props": {
+    "Children": [
+     "n52"
+    ]
+   }
+  },
+  "n52": {
    "type": "DrillBackwardOut",
    "typeIndex": 542,
-   "class": null,
+   "class": "Readerboard",
    "props": {
     "Name": "MiddleColor",
     "Alignment": [
@@ -640,19 +653,19 @@
      1
     ],
     "SizingPolicy": 3,
-    "MaximumSize": "n43"
+    "MaximumSize": "n44"
    }
   },
-  "n52": {
+  "n53": {
    "type": "PageAnimationBuilder",
    "typeIndex": 4,
-   "class": null,
+   "class": "Readerboard",
    "props": {}
   },
-  "n53": {
+  "n54": {
    "type": "ReaderboardType",
    "typeIndex": 294,
-   "class": null,
+   "class": "Readerboard",
    "props": {}
   }
  },
@@ -664,14 +677,119 @@
   "ReaderboardTransition",
   "ReaderboardType"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "ReaderboardConfig": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13"
+   ],
+   "roots": [
+    "n1",
+    "n3",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n12",
+    "n13"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "Readerboard": {
+   "nodes": [
+    "n2",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n44",
+    "n45",
+    "n46",
+    "n47",
+    "n48",
+    "n49",
+    "n50",
+    "n51",
+    "n52",
+    "n53",
+    "n54"
+   ],
+   "roots": [
+    "n2",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n20",
+    "n22",
+    "n23",
+    "n24",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40",
+    "n41",
+    "n42",
+    "n43",
+    "n45",
+    "n53",
+    "n54"
+   ],
+   "this": "n2",
+   "content": [
+    "n25",
+    "n46"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 1199,
   "steps": 613,
-  "nodes": 53,
-  "roots": 30,
+  "nodes": 54,
+  "roots": 31,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

@@ -10,7 +10,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:SYSTEMTRAYSLIDER",
+   "type": "this:SystemTraySlider",
    "name": null,
    "subtree": 1
   },
@@ -29,30 +29,50 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:SYSTEMTRAYSLIDER",
+   "type": "this:SystemTraySlider",
    "typeIndex": null,
+   "class": "SystemTraySlider",
    "props": {}
   },
   "n2": {
    "type": "SizeAnimation",
    "typeIndex": 96,
+   "class": "SystemTraySlider",
    "props": {}
   },
   "n3": {
    "type": "SizeAnimation",
    "typeIndex": 96,
+   "class": "SystemTraySlider",
    "props": {}
   }
  },
  "classes": [
   "SystemTraySlider"
  ],
+ "classGroups": {
+  "SystemTraySlider": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3"
+   ],
+   "this": "n1",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 125,
   "steps": 81,
   "nodes": 3,
   "roots": 3,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

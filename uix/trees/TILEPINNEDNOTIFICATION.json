@@ -9,7 +9,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:TILEPINNEDNOTIFICATION",
+   "type": "this:TilePinnedNotification",
    "name": null,
    "subtree": 1
   },
@@ -22,13 +22,15 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:TILEPINNEDNOTIFICATION",
+   "type": "this:TilePinnedNotification",
    "typeIndex": null,
+   "class": "TilePinnedNotification",
    "props": {}
   },
   "n2": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "TilePinnedNotification",
    "props": {
     "AutoRepeat": false,
     "Interval": 2000,
@@ -39,12 +41,27 @@
  "classes": [
   "TilePinnedNotification"
  ],
+ "classGroups": {
+  "TilePinnedNotification": {
+   "nodes": [
+    "n1",
+    "n2"
+   ],
+   "roots": [
+    "n1",
+    "n2"
+   ],
+   "this": "n1",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 73,
   "steps": 73,
   "nodes": 2,
   "roots": 2,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

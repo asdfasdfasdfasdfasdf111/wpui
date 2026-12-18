@@ -5,37 +5,44 @@
  "roots": [
   "n1",
   "n2",
-  "n4",
-  "n6",
-  "n9"
+  "n3",
+  "n5",
+  "n7",
+  "n10"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:GRIDSCROLL",
+   "type": "this:FloatScroller",
    "name": null,
    "subtree": 3
   },
   {
    "id": "n2",
+   "type": "this:Constants",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
    "type": "ClearButton",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n4",
+   "id": "n5",
    "type": "CellRectangle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n6",
+   "id": "n7",
    "type": "ApplicationsListGroupHeader",
    "name": "ScrollToEndAnimation",
    "subtree": 3
   },
   {
-   "id": "n9",
+   "id": "n10",
    "type": "ApplicationsListGroupHeader",
    "name": "FloatScrollAnimation",
    "subtree": 3
@@ -43,46 +50,52 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:GRIDSCROLL",
+   "type": "this:FloatScroller",
    "typeIndex": null,
-   "class": null,
+   "class": "FloatScroller",
    "props": {
     "Content": [
-     "n3"
+     "n4"
     ],
     "Input": [
-     "n5"
+     "n6"
     ]
    }
   },
   "n2": {
-   "type": "ClearButton",
-   "typeIndex": 4,
-   "class": null,
+   "type": "this:Constants",
+   "typeIndex": null,
+   "class": "Constants",
    "props": {}
   },
   "n3": {
+   "type": "ClearButton",
+   "typeIndex": 4,
+   "class": "FloatScroller",
+   "props": {}
+  },
+  "n4": {
    "type": "Scroller",
    "typeIndex": 400,
-   "class": null,
+   "class": "FloatScroller",
    "props": {
     "Name": "Scroller",
     "ScrollModel": null
    }
   },
-  "n4": {
+  "n5": {
    "type": "CellRectangle",
    "typeIndex": 172,
-   "class": null,
+   "class": "FloatScroller",
    "props": {
     "AutoRepeat": false,
     "Enabled": false
    }
   },
-  "n5": {
+  "n6": {
    "type": "ChevronClicked",
    "typeIndex": 398,
-   "class": null,
+   "class": "FloatScroller",
    "props": {
     "Name": "DropTarget",
     "AllowedDropActions": 2,
@@ -90,23 +103,23 @@
     "Handle": false
    }
   },
-  "n6": {
+  "n7": {
    "type": "ApplicationsListGroupHeader",
    "typeIndex": 31,
-   "class": null,
+   "class": "Constants",
    "props": {
     "Name": "ScrollToEndAnimation",
     "Type": 3,
     "Keyframes": [
-     "n7",
-     "n8"
+     "n8",
+     "n9"
     ]
    }
   },
-  "n7": {
+  "n8": {
    "type": "Enabled",
    "typeIndex": 35,
-   "class": null,
+   "class": "Constants",
    "props": {
     "Time": 0.0,
     "RelativeTo": 1,
@@ -117,41 +130,41 @@
     ]
    }
   },
-  "n8": {
+  "n9": {
    "type": "Enabled",
    "typeIndex": 35,
-   "class": null,
+   "class": "Constants",
    "props": {
     "Time": 0.30000001192092896,
     "RelativeTo": 3
    }
   },
-  "n9": {
+  "n10": {
    "type": "ApplicationsListGroupHeader",
    "typeIndex": 31,
-   "class": null,
+   "class": "Constants",
    "props": {
     "Name": "FloatScrollAnimation",
     "Type": 3,
     "Keyframes": [
-     "n10",
-     "n11"
+     "n11",
+     "n12"
     ]
-   }
-  },
-  "n10": {
-   "type": "Enabled",
-   "typeIndex": 35,
-   "class": null,
-   "props": {
-    "Time": 0.0,
-    "RelativeTo": 1
    }
   },
   "n11": {
    "type": "Enabled",
    "typeIndex": 35,
-   "class": null,
+   "class": "Constants",
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1
+   }
+  },
+  "n12": {
+   "type": "Enabled",
+   "typeIndex": 35,
+   "class": "Constants",
    "props": {
     "Time": "?MathDivide",
     "RelativeTo": 3
@@ -163,14 +176,51 @@
   "Constants",
   "Animations"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "FloatScroller": {
+   "nodes": [
+    "n1",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "roots": [
+    "n1",
+    "n3",
+    "n5"
+   ],
+   "this": "n1",
+   "content": [
+    "n4"
+   ]
+  },
+  "Constants": {
+   "nodes": [
+    "n2",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12"
+   ],
+   "roots": [
+    "n2",
+    "n7",
+    "n10"
+   ],
+   "this": "n2",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 220,
   "steps": 194,
-  "nodes": 11,
-  "roots": 5,
+  "nodes": 12,
+  "roots": 6,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

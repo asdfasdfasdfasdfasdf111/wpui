@@ -5,51 +5,65 @@
  "roots": [
   "n1",
   "n2",
+  "n3",
   "n4",
-  "n9",
-  "n10",
+  "n6",
   "n11",
-  "n12"
+  "n12",
+  "n13",
+  "n14"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:BIOMETRICUNLOCKFEEDBACK",
+   "type": "this:GlyphStyle",
    "name": null,
-   "subtree": 6
+   "subtree": 1
   },
   {
    "id": "n2",
+   "type": "this:BioUnlockFeedback",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n3",
+   "type": "this:BioFeedback",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n4",
    "type": "HandlebarMaximizedBottomEdge",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n4",
+   "id": "n6",
    "type": "BioUnlockFeedback",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n9",
+   "id": "n11",
    "type": "GlyphStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n10",
-   "type": "InMiniMode",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n11",
-   "type": "InMiniMode",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n12",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
    "type": "AnimDuration",
    "name": "HideAnimation",
    "subtree": 3
@@ -57,63 +71,86 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:BIOMETRICUNLOCKFEEDBACK",
+   "type": "this:GlyphStyle",
    "typeIndex": null,
+   "class": "GlyphStyle",
+   "props": {}
+  },
+  "n2": {
+   "type": "this:BioUnlockFeedback",
+   "typeIndex": null,
+   "class": "BioUnlockFeedback",
    "props": {
     "Content": [
-     "n3",
      "n5"
     ],
     "FlowDirection": 1
    }
   },
-  "n2": {
+  "n3": {
+   "type": "this:BioFeedback",
+   "typeIndex": null,
+   "class": "BioFeedback",
+   "props": {
+    "Content": [
+     "n7"
+    ],
+    "FlowDirection": 1
+   }
+  },
+  "n4": {
    "type": "HandlebarMaximizedBottomEdge",
    "typeIndex": 8,
+   "class": "GlyphStyle",
    "props": {
     "FontName": "NUIMDL2Assets",
     "FontSize": 48.0
    }
   },
-  "n3": {
+  "n5": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "BioUnlockFeedback",
    "props": {
     "Name": "BioFeedbackUX",
     "Margins": "?static.DeviceLock_BioFeedbackMargins"
    }
   },
-  "n4": {
+  "n6": {
    "type": "BioUnlockFeedback",
    "typeIndex": 513,
+   "class": "BioFeedback",
    "props": {}
   },
-  "n5": {
+  "n7": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "BioFeedback",
    "props": {
     "Name": "RootPanel",
     "Background": "#00000000",
     "Children": [
-     "n6"
-    ]
-   }
-  },
-  "n6": {
-   "type": "private_UpdateNocenterPanelMaximumHeight",
-   "typeIndex": 167,
-   "props": {
-    "Name": "BioFeedbackContent",
-    "Layout": "VerticalFlow",
-    "Children": [
-     "n7",
      "n8"
     ]
    }
   },
-  "n7": {
+  "n8": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "class": "BioFeedback",
+   "props": {
+    "Name": "BioFeedbackContent",
+    "Layout": "VerticalFlow",
+    "Children": [
+     "n9",
+     "n10"
+    ]
+   }
+  },
+  "n9": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "BioFeedback",
    "props": {
     "Name": "FeedbackGlyph",
     "AutomationId": "FeedbackGlyph",
@@ -123,9 +160,10 @@
     "Foreground": "#FFFFFFFF"
    }
   },
-  "n8": {
+  "n10": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "BioFeedback",
    "props": {
     "Name": "FeedbackLabel",
     "AutomationId": "FeedbackLabel",
@@ -136,42 +174,47 @@
     "Foreground": "#FFFFFFFF"
    }
   },
-  "n9": {
+  "n11": {
    "type": "GlyphStyle",
    "typeIndex": 516,
+   "class": "BioFeedback",
    "props": {}
   },
-  "n10": {
+  "n12": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "BioFeedback",
    "props": {
     "Interval": 33,
     "AutoRepeat": true
    }
   },
-  "n11": {
+  "n13": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "BioFeedback",
    "props": {
     "Interval": 0,
     "AutoRepeat": true
    }
   },
-  "n12": {
+  "n14": {
    "type": "AnimDuration",
    "typeIndex": 15,
+   "class": "BioFeedback",
    "props": {
     "Name": "HideAnimation",
     "Type": 2,
     "Keyframes": [
-     "n13",
-     "n14"
+     "n15",
+     "n16"
     ]
    }
   },
-  "n13": {
+  "n15": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "BioFeedback",
    "props": {
     "Time": 0.0,
     "Value": 1.0,
@@ -181,9 +224,10 @@
     ]
    }
   },
-  "n14": {
+  "n16": {
    "type": "ActionCenterPanelWidth",
    "typeIndex": 173,
+   "class": "BioFeedback",
    "props": {
     "Time": 0.10000000149011612,
     "Value": 0.0
@@ -195,12 +239,68 @@
   "BioUnlockFeedback",
   "BioFeedback"
  ],
+ "classGroups": {
+  "GlyphStyle": {
+   "nodes": [
+    "n1",
+    "n4"
+   ],
+   "roots": [
+    "n1",
+    "n4"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "BioUnlockFeedback": {
+   "nodes": [
+    "n2",
+    "n5"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": [
+    "n5"
+   ]
+  },
+  "BioFeedback": {
+   "nodes": [
+    "n3",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16"
+   ],
+   "roots": [
+    "n3",
+    "n6",
+    "n11",
+    "n12",
+    "n13",
+    "n14"
+   ],
+   "this": "n3",
+   "content": [
+    "n7"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 303,
   "steps": 285,
-  "nodes": 14,
-  "roots": 7,
+  "nodes": 16,
+  "roots": 9,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

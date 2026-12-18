@@ -19,7 +19,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:QUACTIONHANDLEBAR",
+   "type": "this:QuactionHandlebar",
    "name": null,
    "subtree": 2
   },
@@ -92,8 +92,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:QUACTIONHANDLEBAR",
+   "type": "this:QuactionHandlebar",
    "typeIndex": null,
+   "class": "QuactionHandlebar",
    "props": {
     "Content": [
      "n6"
@@ -103,26 +104,31 @@
   "n2": {
    "type": "Handlebar",
    "typeIndex": 11,
+   "class": "QuactionHandlebar",
    "props": {}
   },
   "n3": {
    "type": "ApplicationBar",
    "typeIndex": 12,
+   "class": "QuactionHandlebar",
    "props": {}
   },
   "n4": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "QuactionHandlebar",
    "props": {}
   },
   "n5": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "QuactionHandlebar",
    "props": {}
   },
   "n6": {
    "type": "Handlebar",
    "typeIndex": 259,
+   "class": "QuactionHandlebar",
    "props": {
     "Name": "Handlebar",
     "AutomationId": "Handlebar"
@@ -131,6 +137,7 @@
   "n7": {
    "type": "SipPreferredVisibility",
    "typeIndex": 26,
+   "class": "QuactionHandlebar",
    "props": {
     "AngleDegrees": 180,
     "Axis": [
@@ -143,21 +150,25 @@
   "n8": {
    "type": "SipPreferredVisibility",
    "typeIndex": 26,
+   "class": "QuactionHandlebar",
    "props": {}
   },
   "n9": {
    "type": "MultiFingerHandler",
    "typeIndex": 234,
+   "class": "QuactionHandlebar",
    "props": {}
   },
   "n10": {
    "type": "MessageToastHandlebarGestureInfo",
    "typeIndex": 123,
+   "class": "QuactionHandlebar",
    "props": {}
   },
   "n11": {
    "type": "OverlayHandler",
    "typeIndex": 242,
+   "class": "QuactionHandlebar",
    "props": {
     "Name": "InputHandler",
     "HandlerStage": 6
@@ -166,6 +177,7 @@
   "n12": {
    "type": "HandlebarFruitBarRightEdge",
    "typeIndex": 240,
+   "class": "QuactionHandlebar",
    "props": {
     "Name": "FlickHandler",
     "HandlerStage": 3,
@@ -175,6 +187,7 @@
   "n13": {
    "type": "actionCenterUIType",
    "typeIndex": 236,
+   "class": "QuactionHandlebar",
    "props": {
     "Name": "DragHandler",
     "HandlerStage": 3,
@@ -185,12 +198,50 @@
  "classes": [
   "QuactionHandlebar"
  ],
+ "classGroups": {
+  "QuactionHandlebar": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13"
+   ],
+   "this": "n1",
+   "content": [
+    "n6"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 343,
   "steps": 305,
   "nodes": 13,
   "roots": 12,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

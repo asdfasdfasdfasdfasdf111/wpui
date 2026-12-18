@@ -3,81 +3,123 @@
  "name": "CHANGEPIN",
  "source": "sysui/blobs/ShellChrome/uib_12.bin",
  "roots": [
+  "n2",
   "n3",
   "n4",
+  "n5",
+  "n6",
   "n7",
-  "n8",
   "n9",
   "n10",
-  "n12",
   "n13",
   "n14",
-  "n23",
-  "n24"
+  "n15",
+  "n16",
+  "n18",
+  "n19",
+  "n20",
+  "n29",
+  "n30"
  ],
  "rootInfo": [
   {
+   "id": "n2",
+   "type": "this:ChangePinContentBase",
+   "name": null,
+   "subtree": 1
+  },
+  {
    "id": "n3",
+   "type": "this:ChangePinContent",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n4",
+   "type": "this:ChangePinScrollerContentModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "this:PasswordFieldModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "this:NumericPasswordFieldModel",
+   "name": null,
+   "subtree": 8
+  },
+  {
+   "id": "n7",
+   "type": "this:AlphanumericPasswordFieldModel",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n9",
    "type": "AuthenticationInputType",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n4",
+   "id": "n10",
    "type": "ButtonModel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n7",
-   "type": "navBarHeight",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n8",
-   "type": "navBarHeight",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n9",
-   "type": "navBarHeight",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n10",
-   "type": "ChangePinScrollerContentModel",
-   "name": null,
-   "subtree": 15
-  },
-  {
-   "id": "n12",
-   "type": "quickSettingsHeight",
-   "name": null,
-   "subtree": 1
-  },
-  {
    "id": "n13",
-   "type": "KeypadModel",
+   "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n14",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n16",
+   "type": "ChangePinScrollerContentModel",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n18",
+   "type": "quickSettingsHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "KeypadModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n20",
    "type": "NumericPasswordFieldModel",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n23",
+   "id": "n29",
    "type": "PasswordEditBox",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n24",
+   "id": "n30",
    "type": "PasswordEditBox",
    "name": null,
    "subtree": 2
@@ -85,123 +127,182 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:CHANGEPIN",
+   "type": "this:ChangePinContentModel",
    "typeIndex": null,
-   "props": {
-    "Content": [
-     "n11",
-     "n15",
-     "n25"
-    ]
-   }
+   "class": "ChangePinContentModel",
+   "props": {}
   },
   "n2": {
-   "type": "AuthenticationInputType",
-   "typeIndex": 282,
+   "type": "this:ChangePinContentBase",
+   "typeIndex": null,
+   "class": "ChangePinContentBase",
    "props": {}
   },
   "n3": {
-   "type": "AuthenticationInputType",
-   "typeIndex": 282,
-   "props": {}
+   "type": "this:ChangePinContent",
+   "typeIndex": null,
+   "class": "ChangePinContent",
+   "props": {
+    "Content": [
+     "n17"
+    ]
+   }
   },
   "n4": {
+   "type": "this:ChangePinScrollerContentModel",
+   "typeIndex": null,
+   "class": "ChangePinScrollerContentModel",
+   "props": {}
+  },
+  "n5": {
+   "type": "this:PasswordFieldModel",
+   "typeIndex": null,
+   "class": "PasswordFieldModel",
+   "props": {}
+  },
+  "n6": {
+   "type": "this:NumericPasswordFieldModel",
+   "typeIndex": null,
+   "class": "NumericPasswordFieldModel",
+   "props": {
+    "Content": [
+     "n21"
+    ]
+   }
+  },
+  "n7": {
+   "type": "this:AlphanumericPasswordFieldModel",
+   "typeIndex": null,
+   "class": "AlphanumericPasswordFieldModel",
+   "props": {
+    "Content": [
+     "n31"
+    ]
+   }
+  },
+  "n8": {
+   "type": "AuthenticationInputType",
+   "typeIndex": 282,
+   "class": "ChangePinContentModel",
+   "props": {}
+  },
+  "n9": {
+   "type": "AuthenticationInputType",
+   "typeIndex": 282,
+   "class": "ChangePinContentModel",
+   "props": {}
+  },
+  "n10": {
    "type": "ButtonModel",
    "typeIndex": 279,
+   "class": "ChangePinContentModel",
    "props": {
     "Content": "",
     "Enabled": false
    }
   },
-  "n5": {
+  "n11": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ChangePinContentModel",
    "props": {}
   },
-  "n6": {
+  "n12": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ChangePinContentModel",
    "props": {}
   },
-  "n7": {
+  "n13": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ChangePinContentModel",
    "props": {}
   },
-  "n8": {
+  "n14": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ChangePinContentModel",
    "props": {}
   },
-  "n9": {
+  "n15": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "ChangePinContentModel",
    "props": {}
   },
-  "n10": {
+  "n16": {
    "type": "ChangePinScrollerContentModel",
    "typeIndex": 283,
+   "class": "ChangePinContentModel",
    "props": {
     "PageModel": "n1"
    }
   },
-  "n11": {
+  "n17": {
    "type": "Scroller",
    "typeIndex": 373,
+   "class": "ChangePinContent",
    "props": {
     "AutomationId": "EditControls",
     "ContentType": "?typeof#375",
-    "ContentModel": "n2"
+    "ContentModel": "n8"
    }
   },
-  "n12": {
+  "n18": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
+   "class": "ChangePinScrollerContentModel",
    "props": {
     "HasSelectionEverChanged": true
    }
   },
-  "n13": {
+  "n19": {
    "type": "KeypadModel",
    "typeIndex": 280,
+   "class": "ChangePinScrollerContentModel",
    "props": {
     "LeftFnKey": "?get",
     "RightFnKey": "?get"
    }
   },
-  "n14": {
+  "n20": {
    "type": "NumericPasswordFieldModel",
    "typeIndex": 377,
+   "class": "NumericPasswordFieldModel",
    "props": {
     "PageContentModel": "?sym#0",
-    "Label": "n5"
+    "Label": "n11"
    }
   },
-  "n15": {
+  "n21": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "NumericPasswordFieldModel",
    "props": {
     "Children": [
-     "n16",
-     "n21"
+     "n22",
+     "n27"
     ]
    }
   },
-  "n16": {
+  "n22": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "NumericPasswordFieldModel",
    "props": {
     "Layout": "VerticalFlow",
     "Margins": "?static.ChangePin_ChangePinScrollerMargin",
     "Children": [
-     "n17",
-     "n18"
+     "n23",
+     "n24"
     ]
    }
   },
-  "n17": {
+  "n23": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "NumericPasswordFieldModel",
    "props": {
     "Name": "ChangePinPageLabel",
     "AutomationId": "ChangePinPageLabel",
@@ -210,100 +311,110 @@
     "Margins": "?static.ChangePin_ChangePinTitleMargin"
    }
   },
-  "n18": {
+  "n24": {
    "type": "CollapseMenus",
    "typeIndex": 258,
+   "class": "NumericPasswordFieldModel",
    "props": {
     "Source": "?get",
     "Layout": "VerticalFlow",
     "AutomationId": "PasswordFields",
     "ContentSelectors": [
-     "n19",
-     "n20"
+     "n25",
+     "n26"
     ]
    }
   },
-  "n19": {
+  "n25": {
    "type": "MenuIndicatorVisible",
    "typeIndex": 376,
+   "class": "NumericPasswordFieldModel",
    "props": {
     "Type": "?typeof#377",
     "ContentName": "NumericPasswordBox"
    }
   },
-  "n20": {
+  "n26": {
    "type": "MenuIndicatorVisible",
    "typeIndex": 376,
+   "class": "NumericPasswordFieldModel",
    "props": {
     "Type": "?typeof#378",
     "ContentName": "AlphanumericPasswordBox"
    }
   },
-  "n21": {
+  "n27": {
    "type": "InputPanel",
    "typeIndex": 322,
+   "class": "NumericPasswordFieldModel",
    "props": {
     "Name": "BackgroundInput",
     "EatEvents": false
    }
   },
-  "n22": {
+  "n28": {
    "type": "PasswordFieldModel",
    "typeIndex": 286,
+   "class": "NumericPasswordFieldModel",
    "props": {
     "PageContentModel": "?sym#0",
     "Label": "",
     "Content": "?get"
    }
   },
-  "n23": {
+  "n29": {
    "type": "PasswordEditBox",
    "typeIndex": 379,
+   "class": "NumericPasswordFieldModel",
    "props": {
-    "Model": "n6",
+    "Model": "n12",
     "InputScope": 64,
     "AutomationId": "NumericPasswordBox"
    }
   },
-  "n24": {
+  "n30": {
    "type": "PasswordEditBox",
    "typeIndex": 379,
+   "class": "NumericPasswordFieldModel",
    "props": {
-    "Model": "n6",
+    "Model": "n12",
     "InputScope": 66,
     "AutomationId": "AlphanumericPasswordBox"
    }
   },
-  "n25": {
+  "n31": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "AlphanumericPasswordFieldModel",
    "props": {
     "Layout": "VerticalFlow",
     "Children": [
-     "n26",
-     "n27"
+     "n32",
+     "n33"
     ]
    }
   },
-  "n26": {
+  "n32": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "AlphanumericPasswordFieldModel",
    "props": {
     "Name": "Selected",
     "Style": "?static.MediumMid",
     "AutomationId": "Label"
    }
   },
-  "n27": {
+  "n33": {
    "type": "EditBox",
    "typeIndex": 380,
+   "class": "AlphanumericPasswordFieldModel",
    "props": {
     "Name": "PageContentModel",
     "AutomationId": "EditBox",
     "Password": true,
     "WordWrap": false,
     "AcceptsEnter": false,
-    "InputScope": "n22",
+    "InputScope": "n28",
     "AllowCopy": false,
     "AllowPaste": false,
     "MaxLength": "?static.DeviceLockPasswordMaximumLength",
@@ -322,12 +433,127 @@
   "ChangePinScrollerContent",
   "PasswordEditBox"
  ],
+ "classGroups": {
+  "ChangePinContentModel": {
+   "nodes": [
+    "n1",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16"
+   ],
+   "roots": [
+    "n9",
+    "n10",
+    "n13",
+    "n14",
+    "n15",
+    "n16"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "ChangePinContentBase": {
+   "nodes": [
+    "n2"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "ChangePinContent": {
+   "nodes": [
+    "n3",
+    "n17"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": [
+    "n17"
+   ]
+  },
+  "ChangePinScrollerContentModel": {
+   "nodes": [
+    "n4",
+    "n18",
+    "n19"
+   ],
+   "roots": [
+    "n4",
+    "n18",
+    "n19"
+   ],
+   "this": "n4",
+   "content": null
+  },
+  "PasswordFieldModel": {
+   "nodes": [
+    "n5"
+   ],
+   "roots": [
+    "n5"
+   ],
+   "this": "n5",
+   "content": null
+  },
+  "NumericPasswordFieldModel": {
+   "nodes": [
+    "n6",
+    "n20",
+    "n21",
+    "n22",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29",
+    "n30"
+   ],
+   "roots": [
+    "n6",
+    "n20",
+    "n29",
+    "n30"
+   ],
+   "this": "n6",
+   "content": [
+    "n21"
+   ]
+  },
+  "AlphanumericPasswordFieldModel": {
+   "nodes": [
+    "n7",
+    "n31",
+    "n32",
+    "n33"
+   ],
+   "roots": [
+    "n7"
+   ],
+   "this": "n7",
+   "content": [
+    "n31"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 670,
   "steps": 646,
-  "nodes": 27,
-  "roots": 11,
+  "nodes": 33,
+  "roots": 17,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

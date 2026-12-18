@@ -3,12 +3,26 @@
  "name": "TOKENTEMPLATE",
  "source": "startmenu/uib_13.bin",
  "roots": [
-  "n1"
+  "n1",
+  "n2",
+  "n3"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:TOKENTEMPLATE",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "this:TokenContent",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "this:TokenContentWithBackground",
    "name": null,
    "subtree": 1
   }
@@ -19,6 +33,18 @@
    "typeIndex": null,
    "class": null,
    "props": {}
+  },
+  "n2": {
+   "type": "this:TokenContent",
+   "typeIndex": null,
+   "class": "TokenContent",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:TokenContentWithBackground",
+   "typeIndex": null,
+   "class": "TokenContentWithBackground",
+   "props": {}
   }
  },
  "classes": [
@@ -27,14 +53,45 @@
   "TileContentUtils",
   "CodeModelInterop"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "(unassigned)": {
+   "nodes": [
+    "n1"
+   ],
+   "roots": [
+    "n1"
+   ],
+   "this": null,
+   "content": null
+  },
+  "TokenContent": {
+   "nodes": [
+    "n2"
+   ],
+   "roots": [
+    "n2"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "TokenContentWithBackground": {
+   "nodes": [
+    "n3"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": null
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 373,
   "steps": 277,
-  "nodes": 1,
-  "roots": 1,
+  "nodes": 3,
+  "roots": 3,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

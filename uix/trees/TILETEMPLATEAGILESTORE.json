@@ -9,47 +9,61 @@
   "n4",
   "n5",
   "n6",
-  "n7"
+  "n7",
+  "n8",
+  "n9"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:TILETEMPLATEAGILESTORE",
+   "type": "this:TemplateAgileStore",
    "name": null,
-   "subtree": 5
+   "subtree": 1
   },
   {
    "id": "n2",
-   "type": "moving",
+   "type": "this:AgileStoreMetroIconCountModel",
    "name": null,
    "subtree": 1
   },
   {
    "id": "n3",
-   "type": "AgileStoreMetroIconCountModel",
+   "type": "this:AgileStoreMetroIconCount",
    "name": null,
-   "subtree": 1
+   "subtree": 5
   },
   {
    "id": "n4",
-   "type": "GetIndexForEntryPoint",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n5",
-   "type": "List",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n6",
    "type": "moving",
    "name": null,
    "subtree": 1
   },
   {
+   "id": "n5",
+   "type": "AgileStoreMetroIconCountModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "GetIndexForEntryPoint",
+   "name": null,
+   "subtree": 1
+  },
+  {
    "id": "n7",
+   "type": "List",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
    "type": "ClearButton",
    "name": null,
    "subtree": 1
@@ -57,25 +71,37 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:TILETEMPLATEAGILESTORE",
+   "type": "this:TemplateAgileStore",
    "typeIndex": null,
-   "class": null,
-   "props": {
-    "Content": [
-     "n8"
-    ]
-   }
+   "class": "TemplateAgileStore",
+   "props": {}
   },
   "n2": {
-   "type": "moving",
-   "typeIndex": 54,
-   "class": null,
+   "type": "this:AgileStoreMetroIconCountModel",
+   "typeIndex": null,
+   "class": "AgileStoreMetroIconCountModel",
    "props": {}
   },
   "n3": {
+   "type": "this:AgileStoreMetroIconCount",
+   "typeIndex": null,
+   "class": "AgileStoreMetroIconCount",
+   "props": {
+    "Content": [
+     "n10"
+    ]
+   }
+  },
+  "n4": {
+   "type": "moving",
+   "typeIndex": 54,
+   "class": "TemplateAgileStore",
+   "props": {}
+  },
+  "n5": {
    "type": "AgileStoreMetroIconCountModel",
    "typeIndex": 110,
-   "class": null,
+   "class": "TemplateAgileStore",
    "props": {
     "TokenModel": "?sym#0",
     "Context": "?sym#1",
@@ -84,10 +110,10 @@
     "TileSize": "?sym#3"
    }
   },
-  "n4": {
+  "n6": {
    "type": "GetIndexForEntryPoint",
    "typeIndex": 46,
-   "class": null,
+   "class": "TemplateAgileStore",
    "props": {
     "Source": {
      "Expanded": 131076,
@@ -98,63 +124,63 @@
     }
    }
   },
-  "n5": {
+  "n7": {
    "type": "List",
    "typeIndex": 64,
-   "class": null,
-   "props": {}
-  },
-  "n6": {
-   "type": "moving",
-   "typeIndex": 54,
-   "class": null,
-   "props": {}
-  },
-  "n7": {
-   "type": "ClearButton",
-   "typeIndex": 4,
-   "class": null,
+   "class": "TemplateAgileStore",
    "props": {}
   },
   "n8": {
-   "type": "GroupHeader",
-   "typeIndex": 51,
-   "class": null,
-   "props": {
-    "Name": "PropertiesChanged",
-    "Children": [
-     "n9"
-    ]
-   }
+   "type": "moving",
+   "typeIndex": 54,
+   "class": "TemplateAgileStore",
+   "props": {}
   },
   "n9": {
-   "type": "ApplicationOrderRefreshPending",
-   "typeIndex": 225,
-   "class": null,
-   "props": {
-    "Orientation": 0,
-    "FadeSize": 0.0,
-    "Children": [
-     "n10"
-    ]
-   }
+   "type": "ClearButton",
+   "typeIndex": 4,
+   "class": "AgileStoreMetroIconCountModel",
+   "props": {}
   },
   "n10": {
-   "type": "ApplicationOrderRefreshPending",
-   "typeIndex": 225,
-   "class": null,
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "class": "AgileStoreMetroIconCount",
    "props": {
-    "Orientation": 1,
-    "FadeSize": 0.0,
+    "Name": "PropertiesChanged",
     "Children": [
      "n11"
     ]
    }
   },
   "n11": {
+   "type": "ApplicationOrderRefreshPending",
+   "typeIndex": 225,
+   "class": "AgileStoreMetroIconCount",
+   "props": {
+    "Orientation": 0,
+    "FadeSize": 0.0,
+    "Children": [
+     "n12"
+    ]
+   }
+  },
+  "n12": {
+   "type": "ApplicationOrderRefreshPending",
+   "typeIndex": 225,
+   "class": "AgileStoreMetroIconCount",
+   "props": {
+    "Orientation": 1,
+    "FadeSize": 0.0,
+    "Children": [
+     "n13"
+    ]
+   }
+  },
+  "n13": {
    "type": "MetroIconCountIndicator",
    "typeIndex": 96,
-   "class": null,
+   "class": "AgileStoreMetroIconCount",
    "props": {
     "Name": "Context",
     "AutomationId": "IconCountIndicator",
@@ -182,14 +208,63 @@
   "AgileStoreMetroIconCount",
   "Constants"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "TemplateAgileStore": {
+   "nodes": [
+    "n1",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ],
+   "roots": [
+    "n1",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "AgileStoreMetroIconCountModel": {
+   "nodes": [
+    "n2",
+    "n9"
+   ],
+   "roots": [
+    "n2",
+    "n9"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "AgileStoreMetroIconCount": {
+   "nodes": [
+    "n3",
+    "n10",
+    "n11",
+    "n12",
+    "n13"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": [
+    "n10"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 582,
   "steps": 543,
-  "nodes": 11,
-  "roots": 7,
+  "nodes": 13,
+  "roots": 9,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

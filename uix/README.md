@@ -1973,15 +1973,15 @@ nodes 合计 9,239 / roots 5,076 / classes 1,350（200 棵树）。
 - **§0 总览**：708 blob = 523 有对象区 + 58 空 + 127 datatable；**有树 200（192 有对象区 + 8 空）**，有对象区但无树 331；
   树按 dll：ShellChrome 104 · startmenu 47 · uixmobile 49。
 - **§1 屏幕 / 界面 → blob → 树 → 节点数**（每行 `名字 | dll | blob(uib_NN) | 树 file(link tree_view/) | nodes | 状态`），共 13 张表 222 行：
-  1.1 开始屏（STARTPAGE 104 / APPLICATIONSPAGE 146）· 1.2 开始屏骨架 Grid/卡片/数据/样式（24 行）·
+  1.1 开始屏（STARTPAGE 104 / APPLICATIONSPAGE 145）· 1.2 开始屏骨架 Grid/卡片/数据/样式（24 行）·
   1.3 **磁贴模板 TILETEMPLATE***（21 startmenu 有树 + TILEPINNEDNOTIFICATION + ShellControls 3 个无树 + FLIPTILE/PEOPLETILE 无树，27 行）·
   1.4 **状态栏/系统托盘**（STATUSTRAY* + SYSTEMTRAY* ×12 + CLOCK，15 行）· 1.5 **Action Center**（ACTIONCENTER* ×7 + QUICKACTION* ×3，10 行）·
   1.6 **锁屏**（DEVICELOCK* ×6 + LOCKAPP/UNLOCK/BIOMETRICUNLOCKFEEDBACK，9 行）· 1.7 任务切换器/任务栏（TASKSWITCHER 182 / TASKBAR 24）·
   1.8 **应用栏**（APPLICATIONBAR* ×4 + APPBARSIPHOST）· 1.9 **SIP**（SIP 164 / SIPHELPER）· 1.10 **键盘/输入**（KEYPAD* 有树 + Phone/PhoneShellUI keypad + FingerKB 13 个，18 行）·
   1.11 **Splash**（SPLASHSTRINGS 57 个里只有 ShellChrome 那个有树（空 blob，1 node）；RWSPLASHTRACE）·
   1.12 常见控件（uixmobile 48 棵，按 nodes 降序）· 1.13 ShellChrome 其余 58 棵。
-- **§2 统计**：200 棵树里 **nodes 最多 15**（ANIMATIONS 727 · LIST 415 · STYLES__uixmobile 397 · TILETEMPLATEGAMES 238 · PAGE 209 · TASKSWITCHER 182 …）
-  和 **roots 最多 15**（STYLES__uixmobile 394 · ANIMATIONS 292 · LIST 264 · PAGE 156 · DATA__ShellChrome 109 …）。
+- **§2 统计**：200 棵树里 **nodes 最多 15**（ANIMATIONS 727 · LIST 415 · STYLES__uixmobile 396 · TILETEMPLATEGAMES 238 · PAGE 209 · TASKSWITCHER 182 …）
+  和 **roots 最多 15**（STYLES__uixmobile 393 · ANIMATIONS 292 · LIST 264 · PAGE 156 · DATA__ShellChrome 109 …）。
 - **§3 附录**：A 全部 200 棵树（名字/树页链接 | dll | blob | nodes | roots | classes | insns | 状态）；
   B 其它 dll 的 `.uix` blob（≥3 个的 33 个 dll：oobeeng 34 · PhoneShellUI 23 · ShellControls 20 · CommsAppsShared 16 …，全带例子）；
   C 复现命令。

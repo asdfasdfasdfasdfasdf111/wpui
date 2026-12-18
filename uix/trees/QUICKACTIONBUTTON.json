@@ -25,7 +25,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:QUICKACTIONBUTTON",
+   "type": "this:QuickActionButton",
    "name": null,
    "subtree": 6
   },
@@ -134,8 +134,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:QUICKACTIONBUTTON",
+   "type": "this:QuickActionButton",
    "typeIndex": null,
+   "class": "QuickActionButton",
    "props": {
     "Content": [
      "n9"
@@ -145,6 +146,7 @@
   "n2": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
+   "class": "QuickActionButton",
    "props": {
     "Source": "?MathAdd"
    }
@@ -152,6 +154,7 @@
   "n3": {
    "type": "RawMoveAnimation",
    "typeIndex": 55,
+   "class": "QuickActionButton",
    "props": {
     "Source": "?static.ThresholdBorderAccentUri",
     "ChromaReplacement": "?static.COLOR_HIGHLIGHT"
@@ -160,16 +163,19 @@
   "n4": {
    "type": "NocenterPanel",
    "typeIndex": 6,
+   "class": "QuickActionButton",
    "props": {}
   },
   "n5": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "QuickActionButton",
    "props": {}
   },
   "n6": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "QuickActionButton",
    "props": {
     "Visibility": 0
    }
@@ -177,16 +183,19 @@
   "n7": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "QuickActionButton",
    "props": {}
   },
   "n8": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "QuickActionButton",
    "props": {}
   },
   "n9": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "QuickActionButton",
    "props": {
     "Name": "Background",
     "MinimumSize": "?static.QuickSettings_ElementSize",
@@ -202,6 +211,7 @@
   "n10": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "QuickActionButton",
    "props": {
     "Name": "Border",
     "MinimumSize": "?static.QuickSettings_ElementSize",
@@ -212,6 +222,7 @@
   "n11": {
    "type": "AlphaAnimation",
    "typeIndex": 215,
+   "class": "QuickActionButton",
    "props": {
     "Name": "QuickSettingsIcon",
     "Effect": "?sym#14",
@@ -225,6 +236,7 @@
   "n12": {
    "type": "ApplicationBarMediumLabelStylePressed",
    "typeIndex": 251,
+   "class": "QuickActionButton",
    "props": {
     "Name": "Text",
     "Content": "",
@@ -243,6 +255,7 @@
   "n13": {
    "type": "UseThemeColors",
    "typeIndex": 22,
+   "class": "QuickActionButton",
    "props": {
     "FontFace": "?static.FontFaceNormal",
     "FontSize": "?static.ThresholdCaptionSize",
@@ -252,36 +265,43 @@
   "n14": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "QuickActionButton",
    "props": {}
   },
   "n15": {
    "type": "ApplicationMenuMove",
    "typeIndex": 136,
+   "class": "QuickActionButton",
    "props": {}
   },
   "n16": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "QuickActionButton",
    "props": {}
   },
   "n17": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "QuickActionButton",
    "props": {}
   },
   "n18": {
    "type": "ColorEffect",
    "typeIndex": 248,
+   "class": "QuickActionButton",
    "props": {}
   },
   "n19": {
    "type": "ColorEffect",
    "typeIndex": 248,
+   "class": "QuickActionButton",
    "props": {}
   },
   "n20": {
    "type": "InMiniMode",
    "typeIndex": 233,
+   "class": "QuickActionButton",
    "props": {
     "AutoRepeat": true,
     "Interval": 500,
@@ -291,6 +311,7 @@
   "n21": {
    "type": "CommandScrollQuactionIntoView",
    "typeIndex": 165,
+   "class": "QuickActionButton",
    "props": {
     "Name": "ClickAndHold",
     "HandlerStage": 3,
@@ -300,11 +321,13 @@
   "n22": {
    "type": "ApplicationBarSmallLabelStyle",
    "typeIndex": 29,
+   "class": "QuickActionButton",
    "props": {}
   },
   "n23": {
    "type": "ApplicationMenuMove",
    "typeIndex": 136,
+   "class": "QuickActionButton",
    "props": {}
   }
  },
@@ -312,12 +335,66 @@
   "QuickActionButton",
   "AccessibleQuickSettingsButton"
  ],
+ "classGroups": {
+  "QuickActionButton": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22",
+    "n23"
+   ],
+   "this": "n1",
+   "content": [
+    "n9"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 545,
   "steps": 453,
   "nodes": 23,
   "roots": 18,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

@@ -21,7 +21,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:QUICKACTIONCENTERVIEW",
+   "type": "this:QuickActionCenterView",
    "name": null,
    "subtree": 7
   },
@@ -106,9 +106,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:QUICKACTIONCENTERVIEW",
+   "type": "this:QuickActionCenterView",
    "typeIndex": null,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {
     "Content": [
      "n6"
@@ -118,19 +118,19 @@
   "n2": {
    "type": "Handlebar",
    "typeIndex": 11,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {}
   },
   "n3": {
    "type": "Handlebar",
    "typeIndex": 11,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {}
   },
   "n4": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {
     "Visibility": 2
    }
@@ -138,13 +138,13 @@
   "n5": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {}
   },
   "n6": {
    "type": "command",
    "typeIndex": 256,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {
     "Name": "MainQuickActionScroller",
     "Orientation": 1,
@@ -161,7 +161,7 @@
   "n7": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {
     "Name": "QuickActionPanel",
     "Layout": "VerticalFlow",
@@ -175,7 +175,7 @@
   "n8": {
    "type": "CollapseMenus",
    "typeIndex": 258,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {
     "Name": "QuickSettingsButtonExpandedRepeaterFirstLine",
     "AutomationId": "QuickSettingsButtonExpandedRepeaterFirstLine",
@@ -186,7 +186,7 @@
   "n9": {
    "type": "CollapseMenus",
    "typeIndex": 258,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {
     "Name": "QuickSettingsButtonExpandedRepeater",
     "AutomationId": "QuickSettingsButtonExpandedRepeater",
@@ -197,7 +197,7 @@
   "n10": {
    "type": "CollapseMenus",
    "typeIndex": 258,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {
     "Name": "QuickSettingsButtonRepeater",
     "AutomationId": "QuickSettingsButtonRepeater",
@@ -208,7 +208,7 @@
   "n11": {
    "type": "RawSizeAnimation",
    "typeIndex": 254,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {
     "Orientation": 0,
     "AllowWrap": true,
@@ -219,25 +219,25 @@
   "n12": {
    "type": "navBarHeight",
    "typeIndex": 19,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {}
   },
   "n13": {
    "type": "SiblingPanel",
    "typeIndex": 14,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {}
   },
   "n14": {
    "type": "ApplicationBar",
    "typeIndex": 12,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {}
   },
   "n15": {
    "type": "RawSizeAnimation",
    "typeIndex": 254,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {
     "Orientation": 0,
     "AllowWrap": true,
@@ -248,19 +248,19 @@
   "n16": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {}
   },
   "n17": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {}
   },
   "n18": {
    "type": "QuickActionButton",
    "typeIndex": 137,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {
     "QuickActionCenterViewModel": "?get",
     "Model": "?sym#28",
@@ -270,7 +270,7 @@
   "n19": {
    "type": "QuickActionButton",
    "typeIndex": 137,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {
     "QuickActionCenterViewModel": "?get",
     "Model": "?sym#28",
@@ -280,7 +280,7 @@
   "n20": {
    "type": "QuickActionButton",
    "typeIndex": 137,
-   "class": null,
+   "class": "QuickActionCenterView",
    "props": {
     "QuickActionCenterViewModel": "?get",
     "Model": "?sym#28"
@@ -291,14 +291,59 @@
   "QuickActionCenterView",
   "AccessibleQuickSettings"
  ],
- "classGroups": null,
- "classwise": false,
+ "classGroups": {
+  "QuickActionCenterView": {
+   "nodes": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20"
+   ],
+   "roots": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n12",
+    "n13",
+    "n14",
+    "n15",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20"
+   ],
+   "this": "n1",
+   "content": [
+    "n6"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 385,
   "steps": 338,
   "nodes": 20,
   "roots": 14,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }

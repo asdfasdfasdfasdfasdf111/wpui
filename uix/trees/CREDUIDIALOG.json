@@ -4,108 +4,171 @@
  "source": "sysui/blobs/ShellChrome/uib_17.bin",
  "roots": [
   "n1",
+  "n2",
+  "n3",
   "n4",
   "n5",
   "n6",
+  "n7",
+  "n8",
+  "n9",
   "n10",
-  "n11",
-  "n12",
   "n13",
-  "n28",
-  "n29",
-  "n30",
-  "n31",
-  "n32",
-  "n45",
-  "n46"
+  "n14",
+  "n15",
+  "n19",
+  "n20",
+  "n21",
+  "n22",
+  "n37",
+  "n38",
+  "n39",
+  "n40",
+  "n41",
+  "n54",
+  "n55"
  ],
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:CREDUIDIALOG",
+   "type": "this:Styles",
    "name": null,
-   "subtree": 27
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "this:MessageBoxScaledModelNoAutoDismiss",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "this:CredUIDialog",
+   "name": null,
+   "subtree": 8
   },
   {
    "id": "n4",
+   "type": "this:CredUIDialogCustomContent",
+   "name": null,
+   "subtree": 7
+  },
+  {
+   "id": "n5",
+   "type": "this:CredentialsComplexView",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n6",
+   "type": "this:ComplexModeEditField",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n7",
+   "type": "this:ComplexModeCheckboxField",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n8",
+   "type": "this:ComplexModeStaticTextField",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n9",
+   "type": "this:ComplexModeCommandLinkField",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n10",
+   "type": "this:SignInOptionsView",
+   "name": null,
+   "subtree": 8
+  },
+  {
+   "id": "n13",
    "type": "ChromeLinkedTextStyleScaled",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n5",
+   "id": "n14",
    "type": "ChromeCheckBoxScaledStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n6",
+   "id": "n15",
    "type": "ChromeBodyAccentScaled",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n10",
+   "id": "n19",
    "type": "MessageBoxScaledModelNoAutoDismiss",
    "name": null,
    "subtree": 3
   },
   {
-   "id": "n11",
+   "id": "n20",
    "type": "MessageBoxOption",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n12",
+   "id": "n21",
    "type": "MessageBoxOption",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n13",
+   "id": "n22",
    "type": "quickSettingsHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n28",
+   "id": "n37",
    "type": "ComplexModeEditField",
    "name": null,
    "subtree": 3
   },
   {
-   "id": "n29",
+   "id": "n38",
    "type": "ComplexModeCheckboxField",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n30",
+   "id": "n39",
    "type": "ComplexModeStaticTextField",
    "name": null,
    "subtree": 3
   },
   {
-   "id": "n31",
+   "id": "n40",
    "type": "ComplexModeCommandLinkField",
    "name": null,
    "subtree": 2
   },
   {
-   "id": "n32",
+   "id": "n41",
    "type": "navBarHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n45",
+   "id": "n54",
    "type": "quickSettingsHeight",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n46",
+   "id": "n55",
    "type": "Label",
    "name": null,
    "subtree": 1
@@ -113,53 +176,135 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:CREDUIDIALOG",
+   "type": "this:Styles",
    "typeIndex": null,
+   "class": "Styles",
+   "props": {}
+  },
+  "n2": {
+   "type": "this:MessageBoxScaledModelNoAutoDismiss",
+   "typeIndex": null,
+   "class": "MessageBoxScaledModelNoAutoDismiss",
+   "props": {}
+  },
+  "n3": {
+   "type": "this:CredUIDialog",
+   "typeIndex": null,
+   "class": "CredUIDialog",
    "props": {
     "Content": [
-     "n14",
-     "n21",
-     "n33",
-     "n34",
-     "n35",
-     "n36",
-     "n37",
-     "n38"
+     "n23"
     ]
    }
   },
-  "n2": {
+  "n4": {
+   "type": "this:CredUIDialogCustomContent",
+   "typeIndex": null,
+   "class": "CredUIDialogCustomContent",
+   "props": {
+    "Content": [
+     "n30"
+    ]
+   }
+  },
+  "n5": {
+   "type": "this:CredentialsComplexView",
+   "typeIndex": null,
+   "class": "CredentialsComplexView",
+   "props": {
+    "Content": [
+     "n42"
+    ]
+   }
+  },
+  "n6": {
+   "type": "this:ComplexModeEditField",
+   "typeIndex": null,
+   "class": "ComplexModeEditField",
+   "props": {
+    "Content": [
+     "n43"
+    ]
+   }
+  },
+  "n7": {
+   "type": "this:ComplexModeCheckboxField",
+   "typeIndex": null,
+   "class": "ComplexModeCheckboxField",
+   "props": {
+    "Content": [
+     "n44"
+    ]
+   }
+  },
+  "n8": {
+   "type": "this:ComplexModeStaticTextField",
+   "typeIndex": null,
+   "class": "ComplexModeStaticTextField",
+   "props": {
+    "Content": [
+     "n45"
+    ]
+   }
+  },
+  "n9": {
+   "type": "this:ComplexModeCommandLinkField",
+   "typeIndex": null,
+   "class": "ComplexModeCommandLinkField",
+   "props": {
+    "Content": [
+     "n46"
+    ]
+   }
+  },
+  "n10": {
+   "type": "this:SignInOptionsView",
+   "typeIndex": null,
+   "class": "SignInOptionsView",
+   "props": {
+    "Content": [
+     "n47"
+    ]
+   }
+  },
+  "n11": {
    "type": "ChromeDialogSubtitleScaledStyle",
    "typeIndex": 313,
+   "class": "Styles",
    "props": {
     "SaveCheckBoxChecked": "?get",
     "Content": "?prop#618",
     "Checked": "?prop#1475"
    }
   },
-  "n3": {
+  "n12": {
    "type": "ChromeDialogBodyScaledStyle",
    "typeIndex": 314,
+   "class": "Styles",
    "props": {}
   },
-  "n4": {
+  "n13": {
    "type": "ChromeLinkedTextStyleScaled",
    "typeIndex": 543,
+   "class": "Styles",
    "props": {}
   },
-  "n5": {
+  "n14": {
    "type": "ChromeCheckBoxScaledStyle",
    "typeIndex": 311,
+   "class": "Styles",
    "props": {}
   },
-  "n6": {
+  "n15": {
    "type": "ChromeBodyAccentScaled",
    "typeIndex": 551,
+   "class": "Styles",
    "props": {}
   },
-  "n7": {
+  "n16": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "MessageBoxScaledModelNoAutoDismiss",
    "props": {
     "InputScope": 64,
     "MaxLength": "?prop#1606",
@@ -168,48 +313,53 @@
     "Foreground": "?static.AltHighColor"
    }
   },
-  "n8": {
+  "n17": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "MessageBoxScaledModelNoAutoDismiss",
    "props": {}
   },
-  "n9": {
+  "n18": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "MessageBoxScaledModelNoAutoDismiss",
    "props": {
     "Visible": true
    }
   },
-  "n10": {
+  "n19": {
    "type": "MessageBoxScaledModelNoAutoDismiss",
    "typeIndex": 588,
+   "class": "MessageBoxScaledModelNoAutoDismiss",
    "props": {
     "AutomationId": "?call.DefaultVisible",
-    "Dismissed": "n7",
+    "Dismissed": "n16",
     "AutoHideOnTimer": "?RelationalGreaterThan",
     "AutoHideTimeOut": "?prop#1500",
     "LayerId": "?call.DefaultVisible",
     "FrameState": null,
     "SipAware": true,
-    "DisplayViewModel": "n3",
+    "DisplayViewModel": "n12",
     "ViewProperties": "?get",
     "Content": "?get"
    }
   },
-  "n11": {
+  "n20": {
    "type": "MessageBoxOption",
    "typeIndex": 318,
+   "class": "MessageBoxScaledModelNoAutoDismiss",
    "props": {
-    "Clicked": "n8",
+    "Clicked": "n17",
     "Visible": true,
     "Margins": "?prop#173"
    }
   },
-  "n12": {
+  "n21": {
    "type": "MessageBoxOption",
    "typeIndex": 318,
+   "class": "MessageBoxScaledModelNoAutoDismiss",
    "props": {
-    "Clicked": "n9",
+    "Clicked": "n18",
     "IsCancel": true,
     "Alignment": [
      1,
@@ -217,29 +367,32 @@
     ]
    }
   },
-  "n13": {
+  "n22": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
+   "class": "MessageBoxScaledModelNoAutoDismiss",
    "props": {}
   },
-  "n14": {
+  "n23": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "CredUIDialog",
    "props": {
     "Layout": "VerticalFlow",
     "Children": [
-     "n15",
-     "n16",
-     "n17",
-     "n18",
-     "n19",
-     "n20"
+     "n24",
+     "n25",
+     "n26",
+     "n27",
+     "n28",
+     "n29"
     ]
    }
   },
-  "n15": {
+  "n24": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "CredUIDialog",
    "props": {
     "Name": "LinkedTextStyle",
     "AutomationId": "BioFeedbackUXHost",
@@ -247,9 +400,10 @@
     "Unloadable": true
    }
   },
-  "n16": {
+  "n25": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "CredUIDialog",
    "props": {
     "Name": "CheckBoxStyle",
     "AutomationId": "CredentialUXHost",
@@ -260,9 +414,10 @@
     "Margins": "?static.Dialog_CredUI_CredentialUXMargins"
    }
   },
-  "n17": {
+  "n26": {
    "type": "LinkedText",
    "typeIndex": 567,
+   "class": "CredUIDialog",
    "props": {
     "Name": "ErrorLabelStyle",
     "AutomationId": "SignInOptionsLink",
@@ -272,17 +427,19 @@
     "Style": "?static.LinkedTextStyle"
    }
   },
-  "n18": {
+  "n27": {
    "type": "ShrinkAndHoldAnimation",
    "typeIndex": 212,
+   "class": "CredUIDialog",
    "props": {
     "Name": "SignInOptionsUX",
     "AutomationId": "SignInOptionsUXHost"
    }
   },
-  "n19": {
+  "n28": {
    "type": "CheckBox",
    "typeIndex": 333,
+   "class": "CredUIDialog",
    "props": {
     "Name": "SaveCheckBox",
     "AutomationId": "SaveCheckBox",
@@ -293,9 +450,10 @@
     "Style": "?static.CheckBoxStyle"
    }
   },
-  "n20": {
+  "n29": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "CredUIDialog",
    "props": {
     "Name": "ErrorLabel",
     "AutomationId": "ErrorLabel",
@@ -304,107 +462,120 @@
     "Style": "?static.ErrorLabelStyle"
    }
   },
-  "n21": {
+  "n30": {
    "type": "CollapseMenus",
    "typeIndex": 258,
+   "class": "CredUIDialogCustomContent",
    "props": {
     "AutomationId": "CredentialComplexViewRepeater",
     "Source": "?prop#1591",
-    "Layout": "n22",
+    "Layout": "n31",
     "ContentSelectors": [
-     "n23",
-     "n24",
-     "n25",
-     "n26"
+     "n32",
+     "n33",
+     "n34",
+     "n35"
     ]
    }
   },
-  "n22": {
+  "n31": {
    "type": "HandlebarQuickTopEdge",
    "typeIndex": 362,
+   "class": "CredUIDialogCustomContent",
    "props": {
     "Orientation": 1,
     "Spacing": "?static.Dialog_CredUI_CredentialFieldSpacing"
    }
   },
-  "n23": {
+  "n32": {
    "type": "MenuIndicatorVisible",
    "typeIndex": 376,
+   "class": "CredUIDialogCustomContent",
    "props": {
     "Type": "?typeof#554",
     "ContentName": "EditField"
    }
   },
-  "n24": {
+  "n33": {
    "type": "MenuIndicatorVisible",
    "typeIndex": 376,
+   "class": "CredUIDialogCustomContent",
    "props": {
     "Type": "?typeof#555",
     "ContentName": "CheckboxField"
    }
   },
-  "n25": {
+  "n34": {
    "type": "MenuIndicatorVisible",
    "typeIndex": 376,
+   "class": "CredUIDialogCustomContent",
    "props": {
     "Type": "?typeof#556",
     "ContentName": "StaticTextField"
    }
   },
-  "n26": {
+  "n35": {
    "type": "MenuIndicatorVisible",
    "typeIndex": 376,
+   "class": "CredUIDialogCustomContent",
    "props": {
     "Type": "?typeof#557",
     "ContentName": "CommandLinkField"
    }
   },
-  "n27": {
+  "n36": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "CredUIDialogCustomContent",
    "props": {}
   },
-  "n28": {
+  "n37": {
    "type": "ComplexModeEditField",
    "typeIndex": 594,
+   "class": "CredUIDialogCustomContent",
    "props": {
-    "Model": "n7",
-    "PaswordSubmitted": "n27"
+    "Model": "n16",
+    "PaswordSubmitted": "n36"
    }
   },
-  "n29": {
+  "n38": {
    "type": "ComplexModeCheckboxField",
    "typeIndex": 595,
+   "class": "CredUIDialogCustomContent",
    "props": {
-    "Model": "n7"
+    "Model": "n16"
    }
   },
-  "n30": {
+  "n39": {
    "type": "ComplexModeStaticTextField",
    "typeIndex": 596,
+   "class": "CredUIDialogCustomContent",
    "props": {
-    "Model": "n7",
-    "CredentialModel": "n2"
+    "Model": "n16",
+    "CredentialModel": "n11"
    }
   },
-  "n31": {
+  "n40": {
    "type": "ComplexModeCommandLinkField",
    "typeIndex": 597,
+   "class": "CredUIDialogCustomContent",
    "props": {
-    "Model": "n7"
+    "Model": "n16"
    }
   },
-  "n32": {
+  "n41": {
    "type": "navBarHeight",
    "typeIndex": 19,
+   "class": "CredentialsComplexView",
    "props": {
     "Checked": "?prop#1475",
     "Content": "?MathAdd"
    }
   },
-  "n33": {
+  "n42": {
    "type": "EditBox",
    "typeIndex": 380,
+   "class": "CredentialsComplexView",
    "props": {
     "Name": "LinkedTextStyle",
     "PlaceholderText": "?prop#1600",
@@ -416,9 +587,10 @@
     "Style": "?static.EditBoxStyle"
    }
   },
-  "n34": {
+  "n43": {
    "type": "CheckBox",
    "typeIndex": 333,
+   "class": "ComplexModeEditField",
    "props": {
     "Name": "BodyStyle",
     "Content": "?prop#1607",
@@ -426,9 +598,10 @@
     "Style": "?static.CheckBoxStyle"
    }
   },
-  "n35": {
+  "n44": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "ComplexModeCheckboxField",
    "props": {
     "Name": "LinkedTextStyle",
     "Content": "?prop#618",
@@ -441,9 +614,10 @@
     ]
    }
   },
-  "n36": {
+  "n45": {
    "type": "LinkedText",
    "typeIndex": 567,
+   "class": "ComplexModeStaticTextField",
    "props": {
     "Name": "BodyStyle",
     "Style": "?static.LinkedTextStyle",
@@ -455,9 +629,10 @@
     ]
    }
   },
-  "n37": {
+  "n46": {
    "type": "ListWithoutScroller",
    "typeIndex": 602,
+   "class": "ComplexModeCommandLinkField",
    "props": {
     "Name": "BodyStyle",
     "ItemType": "?typeof#604",
@@ -465,7 +640,7 @@
     "IsThreshold": true,
     "StateHighlight": true,
     "SelectedStateHighlight": true,
-    "Model": "n2",
+    "Model": "n11",
     "Margins": [
      -12.0,
      0.0,
@@ -475,9 +650,10 @@
     "Style": "?static.CredListStyle"
    }
   },
-  "n38": {
+  "n47": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "SignInOptionsView",
    "props": {
     "Name": "Background",
     "Layout": "HorizontalFlow",
@@ -486,35 +662,38 @@
      4
     ],
     "Children": [
-     "n39",
-     "n40"
+     "n48",
+     "n49"
     ]
    }
   },
-  "n39": {
+  "n48": {
    "type": "ListItemIcon",
    "typeIndex": 605,
+   "class": "SignInOptionsView",
    "props": {
     "Name": "Icon",
     "Clicked": null,
     "AutomationId": "ListItemIcon"
    }
   },
-  "n40": {
+  "n49": {
    "type": "private_UpdateNocenterPanelMaximumHeight",
    "typeIndex": 167,
+   "class": "SignInOptionsView",
    "props": {
     "Name": "TextPanel",
-    "Layout": "n41",
+    "Layout": "n50",
     "Children": [
-     "n42",
-     "n43"
+     "n51",
+     "n52"
     ]
    }
   },
-  "n41": {
+  "n50": {
    "type": "HandlebarQuickTopEdge",
    "typeIndex": 362,
+   "class": "SignInOptionsView",
    "props": {
     "Orientation": 1,
     "Spacing": [
@@ -523,26 +702,29 @@
     ]
    }
   },
-  "n42": {
+  "n51": {
    "type": "ApplicationBarMediumLabelStylePressed",
    "typeIndex": 251,
+   "class": "SignInOptionsView",
    "props": {
     "Name": "Header",
     "BoundsType": 7
    }
   },
-  "n43": {
+  "n52": {
    "type": "CollapseMenus",
    "typeIndex": 258,
+   "class": "SignInOptionsView",
    "props": {
     "Name": "SecondaryHeaders",
-    "Layout": "n44",
+    "Layout": "n53",
     "ContentName": "#InlineContent4.0"
    }
   },
-  "n44": {
+  "n53": {
    "type": "HandlebarQuickTopEdge",
    "typeIndex": 362,
+   "class": "SignInOptionsView",
    "props": {
     "Orientation": 1,
     "Spacing": [
@@ -551,14 +733,16 @@
     ]
    }
   },
-  "n45": {
+  "n54": {
    "type": "quickSettingsHeight",
    "typeIndex": 103,
+   "class": "SignInOptionsView",
    "props": {}
   },
-  "n46": {
+  "n55": {
    "type": "Label",
    "typeIndex": 218,
+   "class": "SignInOptionsView",
    "props": {
     "Content": "?get",
     "Style": "?static.CredListCaptionStyle"
@@ -578,12 +762,190 @@
   "SignInOptionsView",
   "CredentialItem"
  ],
+ "classGroups": {
+  "Styles": {
+   "nodes": [
+    "n1",
+    "n11",
+    "n12",
+    "n13",
+    "n14",
+    "n15"
+   ],
+   "roots": [
+    "n1",
+    "n13",
+    "n14",
+    "n15"
+   ],
+   "this": "n1",
+   "content": null
+  },
+  "MessageBoxScaledModelNoAutoDismiss": {
+   "nodes": [
+    "n2",
+    "n16",
+    "n17",
+    "n18",
+    "n19",
+    "n20",
+    "n21",
+    "n22"
+   ],
+   "roots": [
+    "n2",
+    "n19",
+    "n20",
+    "n21",
+    "n22"
+   ],
+   "this": "n2",
+   "content": null
+  },
+  "CredUIDialog": {
+   "nodes": [
+    "n3",
+    "n23",
+    "n24",
+    "n25",
+    "n26",
+    "n27",
+    "n28",
+    "n29"
+   ],
+   "roots": [
+    "n3"
+   ],
+   "this": "n3",
+   "content": [
+    "n23"
+   ]
+  },
+  "CredUIDialogCustomContent": {
+   "nodes": [
+    "n4",
+    "n30",
+    "n31",
+    "n32",
+    "n33",
+    "n34",
+    "n35",
+    "n36",
+    "n37",
+    "n38",
+    "n39",
+    "n40"
+   ],
+   "roots": [
+    "n4",
+    "n37",
+    "n38",
+    "n39",
+    "n40"
+   ],
+   "this": "n4",
+   "content": [
+    "n30"
+   ]
+  },
+  "CredentialsComplexView": {
+   "nodes": [
+    "n5",
+    "n41",
+    "n42"
+   ],
+   "roots": [
+    "n5",
+    "n41"
+   ],
+   "this": "n5",
+   "content": [
+    "n42"
+   ]
+  },
+  "ComplexModeEditField": {
+   "nodes": [
+    "n6",
+    "n43"
+   ],
+   "roots": [
+    "n6"
+   ],
+   "this": "n6",
+   "content": [
+    "n43"
+   ]
+  },
+  "ComplexModeCheckboxField": {
+   "nodes": [
+    "n7",
+    "n44"
+   ],
+   "roots": [
+    "n7"
+   ],
+   "this": "n7",
+   "content": [
+    "n44"
+   ]
+  },
+  "ComplexModeStaticTextField": {
+   "nodes": [
+    "n8",
+    "n45"
+   ],
+   "roots": [
+    "n8"
+   ],
+   "this": "n8",
+   "content": [
+    "n45"
+   ]
+  },
+  "ComplexModeCommandLinkField": {
+   "nodes": [
+    "n9",
+    "n46"
+   ],
+   "roots": [
+    "n9"
+   ],
+   "this": "n9",
+   "content": [
+    "n46"
+   ]
+  },
+  "SignInOptionsView": {
+   "nodes": [
+    "n10",
+    "n47",
+    "n48",
+    "n49",
+    "n50",
+    "n51",
+    "n52",
+    "n53",
+    "n54",
+    "n55"
+   ],
+   "roots": [
+    "n10",
+    "n54",
+    "n55"
+   ],
+   "this": "n10",
+   "content": [
+    "n47"
+   ]
+  }
+ },
+ "classwise": true,
  "meta": {
   "insns": 1040,
   "steps": 997,
-  "nodes": 46,
-  "roots": 15,
+  "nodes": 55,
+  "roots": 24,
   "warnCount": 0,
-  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
  }
 }
