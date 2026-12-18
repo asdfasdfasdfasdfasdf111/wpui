@@ -1,0 +1,163 @@
+{
+ "schema": "uix-tree/1",
+ "name": "GRIDSCROLL",
+ "source": "startmenu/uib_43.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n4",
+  "n6",
+  "n9"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:GRIDSCROLL",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n2",
+   "type": "ClearButton",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "CellRectangle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "ApplicationsListGroupHeader",
+   "name": "ScrollToEndAnimation",
+   "subtree": 3
+  },
+  {
+   "id": "n9",
+   "type": "ApplicationsListGroupHeader",
+   "name": "FloatScrollAnimation",
+   "subtree": 3
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:GRIDSCROLL",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n3"
+    ],
+    "Input": [
+     "n5"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ClearButton",
+   "typeIndex": 4,
+   "props": {}
+  },
+  "n3": {
+   "type": "Scroller",
+   "typeIndex": 400,
+   "props": {
+    "Name": "Scroller",
+    "ScrollModel": null
+   }
+  },
+  "n4": {
+   "type": "CellRectangle",
+   "typeIndex": 172,
+   "props": {
+    "AutoRepeat": false,
+    "Enabled": false
+   }
+  },
+  "n5": {
+   "type": "ChevronClicked",
+   "typeIndex": 398,
+   "props": {
+    "Name": "DropTarget",
+    "AllowedDropActions": 2,
+    "HandlerStage": 3,
+    "Handle": false
+   }
+  },
+  "n6": {
+   "type": "ApplicationsListGroupHeader",
+   "typeIndex": 31,
+   "props": {
+    "Name": "ScrollToEndAnimation",
+    "Type": 3,
+    "Keyframes": [
+     "n7",
+     "n8"
+    ]
+   }
+  },
+  "n7": {
+   "type": "Enabled",
+   "typeIndex": 35,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     8,
+     10.0,
+     0.5
+    ]
+   }
+  },
+  "n8": {
+   "type": "Enabled",
+   "typeIndex": 35,
+   "props": {
+    "Time": 0.30000001192092896,
+    "RelativeTo": 3
+   }
+  },
+  "n9": {
+   "type": "ApplicationsListGroupHeader",
+   "typeIndex": 31,
+   "props": {
+    "Name": "FloatScrollAnimation",
+    "Type": 3,
+    "Keyframes": [
+     "n10",
+     "n11"
+    ]
+   }
+  },
+  "n10": {
+   "type": "Enabled",
+   "typeIndex": 35,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1
+   }
+  },
+  "n11": {
+   "type": "Enabled",
+   "typeIndex": 35,
+   "props": {
+    "Time": "?MathDivide",
+    "RelativeTo": 3
+   }
+  }
+ },
+ "classes": [
+  "FloatScroller",
+  "Constants",
+  "Animations"
+ ],
+ "meta": {
+  "insns": 220,
+  "steps": 194,
+  "nodes": 11,
+  "roots": 5,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

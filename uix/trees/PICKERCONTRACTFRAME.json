@@ -1,0 +1,125 @@
+{
+ "schema": "uix-tree/1",
+ "name": "PICKERCONTRACTFRAME",
+ "source": "sysui/blobs/ShellChrome/uib_53.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n6"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:PICKERCONTRACTFRAME",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n2",
+   "type": "Handlebar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "SystemTrayDynamic",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:PICKERCONTRACTFRAME",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n4",
+     "n7"
+    ]
+   }
+  },
+  "n2": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n3": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n4": {
+   "type": "actionCenterPanelLayoutInput",
+   "typeIndex": 257,
+   "props": {
+    "Name": "Root",
+    "Orientation": 1,
+    "FadeSize": 1.0,
+    "Children": [
+     "n5"
+    ]
+   }
+  },
+  "n5": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "Host",
+    "AutomationId": "?get",
+    "Alignment": [
+     1,
+     2
+    ]
+   }
+  },
+  "n6": {
+   "type": "SystemTrayDynamic",
+   "typeIndex": 117,
+   "props": {
+    "ViewProperties": "?get",
+    "Padding": "?static.PickerContractFrame_InstructionText_PaddingLandscape",
+    "Content": "?call.Assets_DefaultMenuItemStylerPadding"
+   }
+  },
+  "n7": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Root",
+    "Layout": "VerticalFlow",
+    "Children": [
+     "n8"
+    ]
+   }
+  },
+  "n8": {
+   "type": "Label",
+   "typeIndex": 218,
+   "props": {
+    "Name": "InstructionText",
+    "MaximumLines": 1,
+    "Style": "?static.SmallHigh"
+   }
+  }
+ },
+ "classes": [
+  "PickerContractFrameOverlayInfo",
+  "PickerContractFrameElement",
+  "PickerContractFrameContent"
+ ],
+ "meta": {
+  "insns": 263,
+  "steps": 214,
+  "nodes": 8,
+  "roots": 4,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

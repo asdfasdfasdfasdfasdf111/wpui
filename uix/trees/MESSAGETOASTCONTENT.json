@@ -1,0 +1,292 @@
+{
+ "schema": "uix-tree/1",
+ "name": "MESSAGETOASTCONTENT",
+ "source": "sysui/blobs/ShellChrome/uib_39.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n7",
+  "n17",
+  "n18",
+  "n19",
+  "n20",
+  "n21",
+  "n22"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:MESSAGETOASTCONTENT",
+   "name": null,
+   "subtree": 10
+  },
+  {
+   "id": "n2",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "AsyncImage",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "CircleCropEffect",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "HandlebarQuickTopEdge",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n20",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n21",
+   "type": "PersonaHostModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n22",
+   "type": "CommandScrollQuactionIntoView",
+   "name": "AlternateClicker",
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:MESSAGETOASTCONTENT",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n8"
+    ]
+   }
+  },
+  "n2": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n3": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n4": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n5": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n6": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n7": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n8": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Background",
+    "Layout": "HorizontalFlow",
+    "Children": [
+     "n9",
+     "n14"
+    ]
+   }
+  },
+  "n9": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "ImagePanel",
+    "Margins": "?static.MessageToast_ImageMargins",
+    "Children": [
+     "n10",
+     "n11",
+     "n12",
+     "n13"
+    ]
+   }
+  },
+  "n10": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "HighContrastBorder",
+    "SizingPolicy": 3,
+    "MinimumSize": "?static.MessageToast_BigImageSize",
+    "MaximumSize": "?static.MessageToast_BigImageSize"
+   }
+  },
+  "n11": {
+   "type": "PersonaHost",
+   "typeIndex": 831,
+   "props": {
+    "Name": "PersonaHost",
+    "PersonaHostModel": null,
+    "AutomationId": "PersonaHost",
+    "Alignment": [
+     1,
+     1
+    ],
+    "Margins": "?static.MessageToast_PersonaHostMargins"
+   }
+  },
+  "n12": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "LittleImageGraphic",
+    "SizingPolicy": 3,
+    "Alignment": [
+     3,
+     3
+    ],
+    "MinimumSize": "?static.MessageToast_LittleImageSize",
+    "MaximumSize": "?static.MessageToast_LittleImageSize",
+    "Visible": false
+   }
+  },
+  "n13": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "BigImageGraphic",
+    "SizingPolicy": 3,
+    "MinimumSize": "?static.MessageToast_BigImageSize",
+    "MaximumSize": "?static.MessageToast_BigImageSize"
+   }
+  },
+  "n14": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "TextPanel",
+    "Children": [
+     "n15",
+     "n16"
+    ]
+   }
+  },
+  "n15": {
+   "type": "Label",
+   "typeIndex": 218,
+   "props": {
+    "Name": "TitleText",
+    "Style": "?static.ChromeBase",
+    "MaximumLines": 2,
+    "Margins": "?static.MessageToast_TitleTextMargins"
+   }
+  },
+  "n16": {
+   "type": "Label",
+   "typeIndex": 218,
+   "props": {
+    "Name": "MessageText",
+    "Style": "?static.ChromeBodyMid",
+    "MaximumLines": 4,
+    "Margins": "?static.MessageToast_MessageTextMargins"
+   }
+  },
+  "n17": {
+   "type": "AsyncImage",
+   "typeIndex": 511,
+   "props": {}
+  },
+  "n18": {
+   "type": "CircleCropEffect",
+   "typeIndex": 861,
+   "props": {}
+  },
+  "n19": {
+   "type": "HandlebarQuickTopEdge",
+   "typeIndex": 362,
+   "props": {
+    "Orientation": 1
+   }
+  },
+  "n20": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n21": {
+   "type": "PersonaHostModel",
+   "typeIndex": 738,
+   "props": {}
+  },
+  "n22": {
+   "type": "CommandScrollQuactionIntoView",
+   "typeIndex": 165,
+   "props": {
+    "Name": "AlternateClicker"
+   }
+  }
+ },
+ "classes": [
+  "MessageToastContent"
+ ],
+ "meta": {
+  "insns": 637,
+  "steps": 494,
+  "nodes": 22,
+  "roots": 13,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

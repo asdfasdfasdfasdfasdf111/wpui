@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UIX 对象树 · TILETEMPLATEDEFAULT</title>
+<style>
+:root{--bg:#000;--fg:#fff;--dim:#8a8f98;--line:#23262b;--panel:#0b0c0e;--accent:#0078d4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font:13px/1.45 "Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+     -webkit-font-smoothing:antialiased;padding-bottom:60px}
+header{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.95);border-bottom:1px solid var(--line);
+       padding:10px 16px 8px;backdrop-filter:blur(4px)}
+h1{font-size:15px;margin:0 0 3px;letter-spacing:.06em;font-weight:600;text-transform:uppercase}
+h1 .nm{color:var(--accent);margin-left:6px}
+.stats{font-size:11.5px;color:var(--dim)}
+.stats b{color:#fff;font-weight:600}
+.note{margin-top:5px;font-size:11px;color:#b9a06a;border-left:2px solid #b9a06a;padding-left:7px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px}
+.tools button{font:inherit;font-size:11.5px;color:#fff;background:#14171a;border:1px solid #33383e;
+              padding:3px 9px;cursor:pointer;border-radius:0}
+.tools button:hover{background:#23282d;border-color:#5a636c}
+.tools input{font:inherit;font-size:11.5px;color:#fff;background:#0f1113;border:1px solid #33383e;
+             padding:3px 8px;min-width:190px;border-radius:0}
+.tools input:focus{outline:none;border-color:var(--accent)}
+#hitcount{font-size:11px;color:var(--dim)}
+.legend{display:flex;gap:5px 10px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;color:var(--dim)}
+.legend .lg{display:inline-flex;align-items:center;gap:4px}
+.legend i{width:9px;height:9px;display:inline-block}
+main{padding:14px 16px 30px;max-width:1500px}
+section{margin-bottom:22px}
+h2{font-size:11.5px;font-weight:600;color:var(--dim);letter-spacing:.09em;text-transform:uppercase;
+   margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+h2 .c{color:#5b636b}
+
+/* ---- 节点盒 ---- */
+.node{border:1px solid #20242a;border-left:3px solid var(--c,#888);background:#0c0e10;
+      margin:0 0 4px;min-width:0}
+.node.soft{border-left-style:double;background:#08090a;border-color:#1a1d21;border-left-color:var(--c,#888)}
+.node > .head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:4px 8px 4px 6px;
+              cursor:pointer;user-select:none;background:linear-gradient(90deg,color-mix(in srgb,var(--c,#888) 16%,#0c0e10) 0%,#0c0e10 46%)}
+.node.soft > .head{background:transparent}
+.node > .head:hover{background-color:#14181c}
+.node.sel > .head{background-color:#1a2430}
+.tw{display:inline-block;width:10px;flex:none;color:var(--dim);font-size:10px;align-self:center}
+.ty{font-weight:600;font-size:12.5px;color:var(--c,#fff);word-break:break-word}
+.node.self .ty{color:#fff}
+.nm{font-size:12px;color:#fff;font-weight:600}
+.nm::before{content:"“"} .nm::after{content:"”"}
+.ti{font:10px/1 ui-monospace,Menlo,Consolas,monospace;color:#5f6870}
+.nid{font:10.5px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);margin-left:auto;padding-left:8px}
+.cnt{font-size:10px;color:#59626b;border:1px solid #2a2f35;padding:0 4px}
+
+.props{padding:2px 8px 5px 22px;display:flex;flex-wrap:wrap;gap:3px 5px}
+.props:empty{display:none}
+.chip{font-size:11px;border:1px solid #22262b;padding:0 5px;color:#cfd6dd;background:#0f1214;
+      max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .k{color:#7f8a94;margin-right:3px}
+.chip.unk .v{color:#8a8f98;font-style:italic}
+.chip.ref{cursor:pointer;border-color:#2a3a4a}
+.chip.ref .k{color:#6fa8d8}
+.chip.ref .v{color:#7cc0f5;text-decoration:underline dotted}
+.chip.more{color:var(--dim);background:transparent;border-style:dashed}
+.props.collapsed > .chip.extra{display:none}
+
+.kids{margin-left:11px;padding-left:9px;border-left:1px solid color-mix(in srgb,var(--c,#888) 34%,#181b1f)}
+.collapsed > .kids{display:none}
+.via{font-size:10px;color:#6c757e;letter-spacing:.04em;margin:5px 0 2px;text-transform:uppercase}
+.via.soft{color:#7a6a9a}
+.via .arrow{color:#4c5560}
+.refbox{border:1px dashed #3a4048;padding:1px 7px;font-size:11px;color:#7cc0f5;cursor:pointer;
+        display:inline-block;margin:0 0 4px}
+.refbox:hover{background:#141c24}
+.empty{color:#4c5560;font-size:11px;padding:4px 0}
+footer{position:fixed;left:0;right:0;bottom:0;background:rgba(0,0,0,.92);border-top:1px solid var(--line);
+       font-size:10.5px;color:#5f6870;padding:4px 16px;display:flex;gap:14px;flex-wrap:wrap}
+footer code{color:#8a8f98}
+body.searching .node:not(.hit):not(.anc){display:none}
+body.searching .node.hit > .head{box-shadow:inset 0 0 0 1px var(--accent)}
+.node.hit > .head .ty{text-decoration:underline}
+.flash{animation:fl .9s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 2px var(--accent);background:#16324a}100%{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>UIX 对象树<span class="nm">TILETEMPLATEDEFAULT</span></h1>
+  <div class="stats">nodes <b>9</b> · roots <b>2</b> · classes <b>1</b> · insns <b>311</b> · steps <b>305</b> · warn <b>0</b> · source <code>startmenu/uib_31.bin</code> · attached(单值引用) <b>1</b></div>
+  <div class="note">⚠ 近似树：approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个</div>
+  <div class="tools">
+    <button id="exp">展开全部</button>
+    <button id="col">折叠全部</button>
+    <button id="dep">折叠到 2 层</button>
+    <input id="q" type="search" placeholder="搜索 type / 属性 / 值 / 节点 id">
+    <span id="hitcount"></span>
+  </div>
+  <div class="legend"><span class="lg"><i style="background:#b69cff"></i>GroupHeader ×3</span><span class="lg"><i style="background:#ffc857"></i>BadgeCountOrGlyph ×1</span><span class="lg"><i style="background:#ff9f43"></i>Invoke_Invoke ×1</span><span class="lg"><i style="background:#ff9f43"></i>RecentlyAlpha ×1</span><span class="lg"><i style="background:#9aa7b5"></i>downloadState ×1</span><span class="lg"><i style="background:#ff7ad9"></i>moving ×1</span><span class="lg"><i style="background:#ffffff"></i>this:TILETEMPLATEDEFAULT ×1</span></div>
+</header>
+<main>
+  <section>
+    <h2>roots <span class="c">(2) · 每个 root 一棵树；子盒缩进 + 父色竖导轨 = 一层</span></h2>
+    <div id="tree"></div>
+  </section>
+</main>
+<footer>
+  <span>classes: TemplateDefault</span>
+  <span>左色条 = 节点 type；<code>→ nX</code> 是单值引用（点它跳转）；<code>⇒</code> = 被引用对象（挂在引用者下面）</span>
+  <span>uix-tree/1 · 近似对象树（VM 实跑，非编译器导出）</span>
+</footer>
+<script id="data" type="application/json">{"nodes":{"n1":{"t":"this:TILETEMPLATEDEFAULT","ti":null,"child":[["Content",["n3"]]],"link":[],"scalar":[]},"n2":{"t":"moving","ti":54,"child":[],"link":[],"scalar":[]},"n3":{"t":"GroupHeader","ti":51,"child":[["Children",["n4","n5"]]],"link":[],"scalar":[["Name","Root"]]},"n4":{"t":"GroupHeader","ti":51,"child":[],"link":[],"scalar":[["Name","HighContrastBorder"],["StretchingPolicy",1]]},"n5":{"t":"GroupHeader","ti":51,"child":[["Children",["n6","n7"]]],"link":[],"scalar":[["Name","BackgroundGraphic"],["HorizontalAlignment",1],["Layout","Dock"]]},"n6":{"t":"BadgeCountOrGlyph","ti":202,"child":[],"link":[],"scalar":[["Name","Badge"],["Alignment",[3,3]],["LayoutInput","Right"],["TileSize","?sym#3"],["IsWithinFolder","?sym#4"],["AutomationId","NotificationIndicator"]]},"n7":{"t":"downloadState","ti":189,"child":[["Children",["n8"]]],"link":[],"scalar":[["Name","ShortNameTextPanel"],["Alignment",[1,3]],["LayoutInput","Client"]]},"n8":{"t":"Invoke_Invoke","ti":191,"child":[],"link":[["Style","n9"]],"scalar":[["Name","ShortNameText"],["BoundsType",7]]},"n9":{"t":"RecentlyAlpha","ti":63,"child":[],"link":[],"scalar":[["FontFace","?static.FontFaceNormal"],["FontSize","?static.TileTemplateTileTitleFontSize"]]}},"roots":["n1","n2"],"attached":{"n9":{"p":"n8","prop":"Style"}},"unattached":[],"colors":{"this:TILETEMPLATEDEFAULT":"#ffffff","moving":"#ff7ad9","GroupHeader":"#b69cff","BadgeCountOrGlyph":"#ffc857","downloadState":"#9aa7b5","Invoke_Invoke":"#ff9f43","RecentlyAlpha":"#ff9f43"}}</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var N = D.nodes, A = D.attached;
+
+  function childrenOf(id){
+    var out = [], n = N[id];
+    (n.child||[]).forEach(function(c){ c[1].forEach(function(k){ out.push({id:k, via:c[0]}); }); });
+    for (var k in A){ if (A[k].p === id) out.push({id:k, via:A[k].prop, soft:true}); }
+    return out;
+  }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function fmt(v){
+    if (v === null || v === undefined) return 'null';
+    if (typeof v === 'string') return v;
+    if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+    if (Array.isArray(v)) return '[' + v.map(fmt).join(', ') + ']';
+    try { return JSON.stringify(v); } catch(e){ return '?'; }
+  }
+  function isUnk(v){ return typeof v === 'string' && v.charAt(0) === '?'; }
+
+  var REFS = {};   // id -> count (由 renderNode 填)
+  var seen = {};
+
+  function chip(k, v){
+    var s = fmt(v), u = isUnk(v) ? ' unk' : '';
+    var full = esc(s);
+    var shown = s.length > 46 ? esc(s.slice(0,44)) + '…' : full;
+    return '<span class="chip'+u+'" title="'+esc(k)+' = '+full+'"><span class="k">'+esc(k)+'</span><span class="v">'+shown+'</span></span>';
+  }
+
+  function renderNode(id, depth, via, path){
+    var n = N[id];
+    if (!n) return '<div class="refbox">缺失节点 '+esc(id)+'</div>';
+    if (path.indexOf(id) >= 0) return '<div class="refbox" data-jump="'+id+'">↻ 引用回自身 ' + esc(id) + '</div>';
+    if (seen[id]) return '<div class="refbox" data-jump="'+id+'">↗ ' + esc(N[id].t) + ' ' + esc(id) + '（同上，点击跳转）</div>';
+    seen[id] = 1;
+
+    var c = D.colors[n.t] || '#888';
+    var name = null, chips = [], rest = 0;
+    var scal = (n.scalar||[]).slice();
+    scal.forEach(function(kv){ if (kv[0] === 'Name' && typeof kv[1] === 'string') name = kv[1]; });
+    scal = scal.filter(function(kv){ return !(kv[0] === 'Name'); });
+    scal.sort(function(a,b){
+      var ia = KEY_PROPS.indexOf(a[0]), ib = KEY_PROPS.indexOf(b[0]);
+      return (ia<0?999:ia) - (ib<0?999:ib);
+    });
+    var MAXC = 8;
+    scal.forEach(function(kv, i){
+      var h = chip(kv[0], kv[1]);
+      if (i >= MAXC){ h = h.replace('class="chip', 'class="chip extra'); rest++; }
+      chips.push(h);
+    });
+    var links = (n.link||[]).map(function(kv){
+      return '<span class="chip ref" data-jump="'+esc(kv[1])+'" title="'+esc(kv[0])+' → '+esc(kv[1])+' ('+esc(N[kv[1]] ? N[kv[1]].t : '?')+')">'+
+             '<span class="k">'+esc(kv[0])+'</span><span class="v">→ '+esc(kv[1])+'</span></span>';
+    });
+    var more = rest ? '<button class="chip more" data-more="1" data-n="'+rest+'">＋'+rest+' 属性</button>' : '';
+    var kids = childrenOf(id);
+    var head = '<div class="head">' +
+        '<span class="tw">' + (kids.length ? '▾' : '·') + '</span>' +
+        '<span class="ty">' + esc(n.t) + '</span>' + (name ? '<span class="nm">' + esc(name) + '</span>' : '') +
+        (n.ti !== null && n.ti !== undefined ? '<span class="ti">#'+n.ti+'</span>' : '') +
+        (kids.length ? '<span class="cnt">'+kids.length+'</span>' : '') +
+        '<span class="nid">'+esc(id)+'</span></div>';
+
+    var kidsH = '';
+    if (kids.length){
+      path.push(id);
+      kidsH = '<div class="kids">';
+      kids.forEach(function(k){
+        if (k.via && k.via !== 'Children') kidsH += '<div class="via'+(k.soft?' soft':'')+'">'+esc(k.via)+' <span class="arrow">'+(k.soft?'⇒':'↓')+'</span></div>';
+        kidsH += renderNode(k.id, depth+1, null, path);
+      });
+      kidsH += '</div>';
+      path.pop();
+    }
+
+    return '<div class="node'+(depth===0?' root':'')+'" data-id="'+esc(id)+'" style="--c:'+c+'">' +
+      head +
+      ((chips.length||links.length) ? '<div class="props">'+chips.join('')+links.join('')+more+'</div>' : '') +
+      kidsH + '</div>';
+  }
+
+  var rootIds = D.roots.concat(D.unattached||[]);
+  var host = document.getElementById('tree');
+  var path = [];
+  var html = '';
+  rootIds.forEach(function(id){ html += renderNode(id, 0, null, path); });
+  // 没有任何 DOM 节点被渲染的（如自己引用自己、不在 roots 也不被引用）单独列出来
+  host.innerHTML = html;
+
+  // ---- 交互 ----
+  host.addEventListener('click', function(ev){
+    var more = ev.target.closest('[data-more]');
+    if (more){ var p = more.closest('.props'); p.classList.toggle('collapsed');
+      more.textContent = p.classList.contains('collapsed') ? ('＋' + more.getAttribute('data-n') + ' 属性') : '收起'; return; }
+    var jump = ev.target.closest('[data-jump]');
+    if (jump){
+      var t = host.querySelector('.node[data-id="'+jump.getAttribute('data-jump')+'"]');
+      if (t){ t.classList.remove('collapsed'); t.scrollIntoView({block:'center'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }
+      return;
+    }
+    var h = ev.target.closest('.head');
+    if (!h) return;
+    var nd = h.parentElement;
+    nd.classList.toggle('collapsed');
+    nd.querySelector(':scope > .head .tw').textContent = nd.classList.contains('collapsed') ? '▸' : (nd.querySelector(':scope > .head .cnt') ? '▾' : '·');
+    document.querySelectorAll('.node.sel').forEach(function(x){ x.classList.remove('sel'); });
+    nd.classList.add('sel');
+  });
+
+  function setAll(collapse){
+    host.querySelectorAll('.node').forEach(function(nd){
+      if (!nd.querySelector(':scope > .head .cnt')) return;
+      nd.classList.toggle('collapsed', collapse);
+      nd.querySelector(':scope > .head .tw').textContent = collapse ? '▸' : '▾';
+    });
+  }
+  function collapseDepth(n){
+    host.querySelectorAll('.node').forEach(function(nd){
+      var d = 0, p = nd.parentElement;
+      while (p){ if (p.classList && p.classList.contains('node')) d++; p = p.parentElement; }
+      var has = !!nd.querySelector(':scope > .head .cnt');
+      if (!has) return;
+      var c = d >= n;
+      nd.classList.toggle('collapsed', c);
+      nd.querySelector(':scope > .head .tw').textContent = c ? '▸' : '▾';
+    });
+  }
+  document.getElementById('exp').onclick = function(){ setAll(false); };
+  document.getElementById('col').onclick = function(){ setAll(true); };
+  document.getElementById('dep').onclick = function(){ collapseDepth(1); };
+
+  // 搜索
+  var box = document.getElementById('q'), hc = document.getElementById('hitcount');
+  function search(q){
+    q = q.trim().toLowerCase();
+    host.querySelectorAll('.node').forEach(function(nd){ nd.classList.remove('hit','anc'); });
+    if (!q){ document.body.classList.remove('searching'); hc.textContent=''; return; }
+    document.body.classList.add('searching');
+    var hit = 0;
+    host.querySelectorAll('.node').forEach(function(nd){
+      var id = nd.getAttribute('data-id'), n = N[id];
+      var hay = (n.t + ' ' + id + ' ' + (n.ti===null?'':n.ti));
+      (n.scalar||[]).forEach(function(kv){ hay += ' ' + kv[0] + '=' + fmt(kv[1]); });
+      if (hay.toLowerCase().indexOf(q) >= 0){
+        nd.classList.add('hit'); hit++;
+        var p = nd.parentElement;
+        while (p){ if (p.classList && p.classList.contains('node')){ p.classList.add('anc'); p.classList.remove('collapsed'); var tw = p.querySelector(':scope > .head .tw'); if (tw) tw.textContent = '▾'; } p = p.parentElement; }
+      }
+    });
+    hc.textContent = hit + ' 命中';
+    if (!hit) setAll(true);
+  }
+  box.addEventListener('input', function(){ search(box.value); });
+  box.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ box.value=''; search(''); } });
+
+  // 初始：折到第 2 层以内（干净点）
+  collapseDepth(2);
+  if (rootIds.length && host.firstElementChild) host.firstElementChild.classList.add('sel');
+})();
+</script>
+</body>
+</html>

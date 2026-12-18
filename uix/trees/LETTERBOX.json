@@ -1,0 +1,71 @@
+{
+ "schema": "uix-tree/1",
+ "name": "LETTERBOX",
+ "source": "sysui/blobs/ShellChrome/uib_34.bin",
+ "roots": [
+  "n1",
+  "n2"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:LETTERBOX",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n2",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:LETTERBOX",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n3"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n3": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Layout": "Dock",
+    "Background": "#00000000",
+    "MouseInteractive": false,
+    "Children": [
+     "n4"
+    ]
+   }
+  },
+  "n4": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Bottom",
+    "LayoutInput": "Bottom",
+    "Background": "#FF000000"
+   }
+  }
+ },
+ "classes": [
+  "Letterbox"
+ ],
+ "meta": {
+  "insns": 47,
+  "steps": 47,
+  "nodes": 4,
+  "roots": 2,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

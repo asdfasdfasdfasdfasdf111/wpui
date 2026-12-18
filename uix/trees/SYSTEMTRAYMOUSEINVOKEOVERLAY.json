@@ -1,0 +1,72 @@
+{
+ "schema": "uix-tree/1",
+ "name": "SYSTEMTRAYMOUSEINVOKEOVERLAY",
+ "source": "sysui/blobs/ShellChrome/uib_79.bin",
+ "roots": [
+  "n1",
+  "n4"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:SYSTEMTRAYMOUSEINVOKEOVERLAY",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n4",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:SYSTEMTRAYMOUSEINVOKEOVERLAY",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2",
+     "n3"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "SystemTrayMouseInvokeHost",
+    "AutomationId": "?get"
+   }
+  },
+  "n3": {
+   "type": "MouseEdgeGestureSource",
+   "typeIndex": 815,
+   "props": {
+    "Name": "MouseEdgeGestureSource",
+    "EnableTopEdge": true,
+    "DisplayViewModel": "?get",
+    "TopEdgeGestureCommand": "?sym#3",
+    "MouseCursorModel": "?get"
+   }
+  },
+  "n4": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  }
+ },
+ "classes": [
+  "SystemTrayMouseInvokeOverlayInfo",
+  "SystemTrayMouseInvokeOverlayHost",
+  "SystemTrayMouseInvokeOverlay"
+ ],
+ "meta": {
+  "insns": 85,
+  "steps": 85,
+  "nodes": 4,
+  "roots": 2,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "schema": "uix-tree/1",
+ "name": "APPBARSIPHOST",
+ "source": "sysui/blobs/ShellChrome/uib_04.bin",
+ "roots": [
+  "n1",
+  "n12",
+  "n13",
+  "n14",
+  "n15"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:APPBARSIPHOST",
+   "name": null,
+   "subtree": 11
+  },
+  {
+   "id": "n12",
+   "type": "SipHelper",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
+   "type": "StackedPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "CommandScrollQuactionIntoView",
+   "name": "EatSipBubbledClicks",
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:APPBARSIPHOST",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2",
+     "n5",
+     "n7",
+     "n10"
+    ]
+   }
+  },
+  "n2": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Children": [
+     "n3",
+     "n4"
+    ]
+   }
+  },
+  "n3": {
+   "type": "Letterbox",
+   "typeIndex": 487,
+   "props": {
+    "Name": "Letterbox",
+    "DisplayViewModel": "?static.Back"
+   }
+  },
+  "n4": {
+   "type": "ApplicationBar",
+   "typeIndex": 452,
+   "props": {
+    "Name": "AppBar",
+    "AutomationId": "ApplicationBar",
+    "Model": false
+   }
+  },
+  "n5": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Children": [
+     "n6"
+    ]
+   }
+  },
+  "n6": {
+   "type": "ApplicationBar",
+   "typeIndex": 452,
+   "props": {
+    "Name": "AppBar",
+    "AutomationId": "ApplicationBar",
+    "IsChromeAppBar": true,
+    "UseThemeColors": true,
+    "IgnoreLetterbox": true,
+    "Model": false
+   }
+  },
+  "n7": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Children": [
+     "n8",
+     "n9"
+    ]
+   }
+  },
+  "n8": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "Host",
+    "AutomationId": "?get"
+   }
+  },
+  "n9": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "FloatingCWHost"
+   }
+  },
+  "n10": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Children": [
+     "n11"
+    ]
+   }
+  },
+  "n11": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "SipHost",
+    "AutomationId": "Sip"
+   }
+  },
+  "n12": {
+   "type": "SipHelper",
+   "typeIndex": 485,
+   "props": {
+    "DisplayViewModel": null
+   }
+  },
+  "n13": {
+   "type": "StackedPanel",
+   "typeIndex": 88,
+   "props": {}
+  },
+  "n14": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {
+    "Priority": 2
+   }
+  },
+  "n15": {
+   "type": "CommandScrollQuactionIntoView",
+   "typeIndex": 165,
+   "props": {
+    "Name": "EatSipBubbledClicks",
+    "HandlerStage": 4,
+    "Handle": true
+   }
+  }
+ },
+ "classes": [
+  "AppBarOverlayInfo",
+  "SipOverlayInfo",
+  "AppBarUI",
+  "ChromeAppBarUI",
+  "SipHost",
+  "SipUI",
+  "AppBarSipUIDelgateCommand"
+ ],
+ "meta": {
+  "insns": 711,
+  "steps": 652,
+  "nodes": 15,
+  "roots": 5,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

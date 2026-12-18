@@ -1,0 +1,101 @@
+{
+ "schema": "uix-tree/1",
+ "name": "CONTROLS",
+ "source": "startmenu/uib_02.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n6"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:CONTROLS",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n2",
+   "type": "List",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "private_Click",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "BorderlessButtonStyle",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:CONTROLS",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n4"
+    ],
+    "Input": [
+     "n5"
+    ]
+   }
+  },
+  "n2": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {
+    "MaximumSize": [
+     30.66659927368164,
+     30.66659927368164
+    ]
+   }
+  },
+  "n3": {
+   "type": "private_Click",
+   "typeIndex": 45,
+   "props": {}
+  },
+  "n4": {
+   "type": "Label",
+   "typeIndex": 232,
+   "props": {
+    "Name": "LabelContent",
+    "Style": "?static.ExtraLargeHigh"
+   }
+  },
+  "n5": {
+   "type": "PopupManager",
+   "typeIndex": 239,
+   "props": {
+    "Name": "SingleClicker",
+    "ClickType": 9
+   }
+  },
+  "n6": {
+   "type": "BorderlessButtonStyle",
+   "typeIndex": 383,
+   "props": {}
+  }
+ },
+ "classes": [
+  "ClickableLabel",
+  "NavigationButton",
+  "Styles",
+  "BorderlessButtonStyle"
+ ],
+ "meta": {
+  "insns": 59,
+  "steps": 59,
+  "nodes": 6,
+  "roots": 4,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "schema": "uix-tree/1",
+ "name": "COLOREDGRAPHIC",
+ "source": "sysui/blobs/uixmobile/uib_07.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n4"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:COLOREDGRAPHIC",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n2",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n4",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:COLOREDGRAPHIC",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n9"
+    ]
+   }
+  },
+  "n2": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "props": {
+    "Source": "?sym#0",
+    "TintColor": "n3"
+   }
+  },
+  "n3": {
+   "type": "TitleHideAnimation",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n4": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n5": {
+   "type": "PopupUIType",
+   "typeIndex": 87,
+   "props": {}
+  },
+  "n6": {
+   "type": "HideSmokeLayer",
+   "typeIndex": 88,
+   "props": {}
+  },
+  "n7": {
+   "type": "internal_IsModal",
+   "typeIndex": 89,
+   "props": {}
+  },
+  "n8": {
+   "type": "internal_IsModal",
+   "typeIndex": 89,
+   "props": {}
+  },
+  "n9": {
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "props": {
+    "Name": "Graphic",
+    "SizingPolicy": "n5",
+    "StretchingPolicy": "n6",
+    "HorizontalAlignment": "n7",
+    "VerticalAlignment": "n8"
+   }
+  }
+ },
+ "classes": [
+  "ColoredGraphic"
+ ],
+ "meta": {
+  "insns": 71,
+  "steps": 71,
+  "nodes": 9,
+  "roots": 3,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

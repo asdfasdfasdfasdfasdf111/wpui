@@ -1,0 +1,408 @@
+{
+ "schema": "uix-tree/1",
+ "name": "ACTIONCENTERFLYOUTPANEL",
+ "source": "sysui/blobs/ShellChrome/uib_01.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n20",
+  "n21",
+  "n22",
+  "n23",
+  "n24",
+  "n27",
+  "n30"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:ACTIONCENTERFLYOUTPANEL",
+   "name": null,
+   "subtree": 13
+  },
+  {
+   "id": "n2",
+   "type": "Handlebar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "ActionCenterPanelRightOffset",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n20",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n21",
+   "type": "ApplicationBar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n22",
+   "type": "ApplicationBar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n23",
+   "type": "ApplicationBar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n24",
+   "type": "AnimDuration",
+   "name": "SizeAnimation",
+   "subtree": 3
+  },
+  {
+   "id": "n27",
+   "type": "AnimDuration",
+   "name": "ScaleAnimation",
+   "subtree": 3
+  },
+  {
+   "id": "n30",
+   "type": "AnimDuration",
+   "name": "MoveAnimation",
+   "subtree": 3
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:ACTIONCENTERFLYOUTPANEL",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n8"
+    ]
+   }
+  },
+  "n2": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n3": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n4": {
+   "type": "ActionCenterPanelRightOffset",
+   "typeIndex": 266,
+   "props": {
+    "Right": "n5",
+    "Top": "n6",
+    "Bottom": "n7",
+    "ContributesToWidth": false,
+    "ContributesToHeight": false
+   }
+  },
+  "n5": {
+   "type": "ActionCenterPanelTopOffset",
+   "typeIndex": 267,
+   "props": {}
+  },
+  "n6": {
+   "type": "ActionCenterPanelTopOffset",
+   "typeIndex": 267,
+   "props": {}
+  },
+  "n7": {
+   "type": "ActionCenterPanelTopOffset",
+   "typeIndex": 267,
+   "props": {}
+  },
+  "n8": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "MainPanel",
+    "Visible": false,
+    "Layout": "n9",
+    "Children": [
+     "n10"
+    ]
+   }
+  },
+  "n9": {
+   "type": "ActionCenterPanelBottomOffset",
+   "typeIndex": 268,
+   "props": {
+    "SizeToHorizontalChildren": false,
+    "SizeToVerticalChildren": false
+   }
+  },
+  "n10": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "ActionCenterVisibleUIPanel",
+    "Navigation": 28672,
+    "Layout": "Dock",
+    "MaximumSize": "n11",
+    "Animations": [
+     "n12"
+    ],
+    "Children": [
+     "n15",
+     "n16"
+    ]
+   }
+  },
+  "n11": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n12": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Type": 3,
+    "Keyframes": [
+     "n13",
+     "n14"
+    ]
+   }
+  },
+  "n13": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     3,
+     10.0
+    ]
+   }
+  },
+  "n14": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "props": {
+    "Time": "?sym#5",
+    "RelativeTo": 3
+   }
+  },
+  "n15": {
+   "type": "Window_Shadow_Left_Graphic",
+   "typeIndex": 278,
+   "props": {
+    "LayoutInput": "Left"
+   }
+  },
+  "n16": {
+   "type": "actionCenterPanelLayoutInput",
+   "typeIndex": 257,
+   "props": {
+    "Name": "StackedPanel",
+    "Layout": "Dock",
+    "Alignment": [
+     4,
+     4
+    ],
+    "ChildAlignment": [
+     1,
+     1
+    ],
+    "MouseInteractive": true,
+    "Orientation": 1,
+    "Children": [
+     "n17",
+     "n18",
+     "n19"
+    ]
+   }
+  },
+  "n17": {
+   "type": "QuickActionCenterView",
+   "typeIndex": 139,
+   "props": {
+    "Name": "QuickActionCenterView",
+    "ActionCenterModel": "?sym#9",
+    "Alignment": [
+     4,
+     0
+    ],
+    "LayoutInput": "Top",
+    "FrameState": "?sym#10",
+    "AutomationId": "QuickSettings"
+   }
+  },
+  "n18": {
+   "type": "ActionCenterButtonPanel",
+   "typeIndex": 264,
+   "props": {
+    "Name": "ButtonPanel",
+    "ActionCenterModel": "?sym#9",
+    "Alignment": [
+     4,
+     0
+    ],
+    "LayoutInput": "Top",
+    "ClearAll": "?sym#12",
+    "AutomationId": "ButtonPanel"
+   }
+  },
+  "n19": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "NocenterPanel",
+    "Alignment": [
+     4,
+     4
+    ],
+    "AutomationId": "NocenterPanel"
+   }
+  },
+  "n20": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "Interval": 0,
+    "AutoRepeat": false
+   }
+  },
+  "n21": {
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "props": {}
+  },
+  "n22": {
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "props": {}
+  },
+  "n23": {
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "props": {}
+  },
+  "n24": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "SizeAnimation",
+    "Type": 4,
+    "Keyframes": [
+     "n25",
+     "n26"
+    ]
+   }
+  },
+  "n25": {
+   "type": "ApplicationBarLabelStyles",
+   "typeIndex": 163,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1
+   }
+  },
+  "n26": {
+   "type": "ApplicationBarLabelStyles",
+   "typeIndex": 163,
+   "props": {
+    "Time": 0.30000001192092896,
+    "RelativeTo": 3,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n27": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "ScaleAnimation",
+    "Type": 6,
+    "Keyframes": [
+     "n28",
+     "n29"
+    ]
+   }
+  },
+  "n28": {
+   "type": "AppBarActionable",
+   "typeIndex": 186,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n29": {
+   "type": "AppBarActionable",
+   "typeIndex": 186,
+   "props": {
+    "Time": 0.30000001192092896,
+    "RelativeTo": 3
+   }
+  },
+  "n30": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "MoveAnimation",
+    "Type": 3,
+    "Keyframes": [
+     "n31",
+     "n32"
+    ]
+   }
+  },
+  "n31": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n32": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "props": {
+    "Time": 0.30000001192092896,
+    "RelativeTo": 3
+   }
+  }
+ },
+ "classes": [
+  "ActionCenterFlyoutPanel"
+ ],
+ "meta": {
+  "insns": 507,
+  "steps": 491,
+  "nodes": 32,
+  "roots": 11,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

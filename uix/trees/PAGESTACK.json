@@ -1,0 +1,133 @@
+{
+ "schema": "uix-tree/1",
+ "name": "PAGESTACK",
+ "source": "sysui/blobs/uixmobile/uib_23.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n5",
+  "n6",
+  "n7",
+  "n8",
+  "n9"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:PAGESTACK",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n2",
+   "type": "PageState",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "Globals",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "PageRotator",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "PageState",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "SlideDownFadeOut",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:PAGESTACK",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n3"
+    ]
+   }
+  },
+  "n2": {
+   "type": "PageState",
+   "typeIndex": 42,
+   "props": {}
+  },
+  "n3": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Children": [
+     "n4"
+    ]
+   }
+  },
+  "n4": {
+   "type": "CheckBoxSlideOut",
+   "typeIndex": 555,
+   "props": {
+    "Name": "PageRepeater",
+    "Source": "?get",
+    "AutomationId": "PageRepeater",
+    "ContentName": "#InlineContent0.0"
+   }
+  },
+  "n5": {
+   "type": "Globals",
+   "typeIndex": 641,
+   "props": {}
+  },
+  "n6": {
+   "type": "PageRotator",
+   "typeIndex": 642,
+   "props": {
+    "PageState": "?sym#6"
+   }
+  },
+  "n7": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n8": {
+   "type": "PageState",
+   "typeIndex": 42,
+   "props": {}
+  },
+  "n9": {
+   "type": "SlideDownFadeOut",
+   "typeIndex": 160,
+   "props": {}
+  }
+ },
+ "classes": [
+  "PageStackUI",
+  "DirectoryEntry",
+  "Directory"
+ ],
+ "meta": {
+  "insns": 142,
+  "steps": 135,
+  "nodes": 9,
+  "roots": 7,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "schema": "uix-tree/1",
+ "name": "DISPLAYDIMMER",
+ "source": "sysui/blobs/ShellChrome/uib_26.bin",
+ "roots": [
+  "n1",
+  "n4"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:DISPLAYDIMMER",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n4",
+   "type": "AnimDuration",
+   "name": "Fade",
+   "subtree": 3
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:DISPLAYDIMMER",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2",
+     "n3"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "DisplayDimmerHost"
+   }
+  },
+  "n3": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Overlay",
+    "Background": "#FF000000",
+    "Animations": [
+     null
+    ]
+   }
+  },
+  "n4": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "Fade",
+    "Type": 8,
+    "Keyframes": [
+     "n5",
+     "n6"
+    ]
+   }
+  },
+  "n5": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "Value": 1.0,
+    "RelativeTo": 1
+   }
+  },
+  "n6": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.800000011920929,
+    "Value": 1.0,
+    "RelativeTo": 3
+   }
+  }
+ },
+ "classes": [
+  "DisplayDimmerAdapter",
+  "DisplayDimmerHost",
+  "DisplayDimmerUI"
+ ],
+ "meta": {
+  "insns": 113,
+  "steps": 107,
+  "nodes": 6,
+  "roots": 2,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

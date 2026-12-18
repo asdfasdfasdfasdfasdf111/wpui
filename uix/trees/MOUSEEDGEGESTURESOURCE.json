@@ -1,0 +1,167 @@
+{
+ "schema": "uix-tree/1",
+ "name": "MOUSEEDGEGESTURESOURCE",
+ "source": "sysui/blobs/ShellChrome/uib_43.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n7",
+  "n8"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:MOUSEEDGEGESTURESOURCE",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n2",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:MOUSEEDGEGESTURESOURCE",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n4",
+     "n9"
+    ],
+    "Input": [
+     "n10"
+    ]
+   }
+  },
+  "n2": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n3": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n4": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "MainPanel",
+    "Layout": "Dock",
+    "Alignment": [
+     4,
+     4
+    ],
+    "Children": [
+     "n5",
+     "n6"
+    ]
+   }
+  },
+  "n5": {
+   "type": "MouseHoverArea",
+   "typeIndex": 814,
+   "props": {
+    "Name": "TopEdgeArea",
+    "LayoutInput": "Top",
+    "Command": "?get",
+    "Edge": 1,
+    "Alignment": [
+     4,
+     0
+    ],
+    "MinimumSize": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "n6": {
+   "type": "MouseHoverArea",
+   "typeIndex": 814,
+   "props": {
+    "Name": "BottomEdgeArea",
+    "LayoutInput": "Bottom",
+    "Command": "?get",
+    "Edge": 2,
+    "Alignment": [
+     4,
+     0
+    ],
+    "MinimumSize": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "n7": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "Interval": "?get",
+    "AutoRepeat": false,
+    "Enabled": false
+   }
+  },
+  "n8": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n9": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "DetectionArea",
+    "Alignment": [
+     4,
+     4
+    ],
+    "MouseInteractive": true
+   }
+  },
+  "n10": {
+   "type": "ShrinkAndHold",
+   "typeIndex": 235,
+   "props": {
+    "Name": "EdgeHandler",
+    "ForwardGestureSession": false
+   }
+  }
+ },
+ "classes": [
+  "MouseEdgeGestureSource",
+  "MouseHoverArea"
+ ],
+ "meta": {
+  "insns": 189,
+  "steps": 182,
+  "nodes": 10,
+  "roots": 5,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

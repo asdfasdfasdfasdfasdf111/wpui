@@ -1,0 +1,856 @@
+{
+ "schema": "uix-tree/1",
+ "name": "ACTIONCENTERSLIDEDOWNPANEL",
+ "source": "sysui/blobs/ShellChrome/uib_03.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n25",
+  "n26",
+  "n27",
+  "n28",
+  "n29",
+  "n30",
+  "n31",
+  "n32",
+  "n33",
+  "n34",
+  "n35",
+  "n36",
+  "n37",
+  "n41",
+  "n45",
+  "n46",
+  "n52",
+  "n56",
+  "n60",
+  "n64"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:ACTIONCENTERSLIDEDOWNPANEL",
+   "name": null,
+   "subtree": 19
+  },
+  {
+   "id": "n2",
+   "type": "Handlebar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "Handlebar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n25",
+   "type": "ApplicationBar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n26",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n27",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n28",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n29",
+   "type": "ActionCenterPanelRightOffset",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n30",
+   "type": "ActionCenterPanelTopOffset",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n31",
+   "type": "ActionCenterPanelTopOffset",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n32",
+   "type": "ActionCenterPanelTopOffset",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n33",
+   "type": "ActionCenterPanelTopOffset",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n34",
+   "type": "ActionCenterPanelTopOffset",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n35",
+   "type": "ActionCenterPanelTopOffset",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n36",
+   "type": "ActionCenterPanelTopOffset",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n37",
+   "type": "ActionCenterPanelTopOffset",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n41",
+   "type": "DisplayAwareStyle",
+   "name": "AlphaAnimation",
+   "subtree": 4
+  },
+  {
+   "id": "n45",
+   "type": "DisplayAwareStyle",
+   "name": "NormalSizeAnimation",
+   "subtree": 4
+  },
+  {
+   "id": "n46",
+   "type": "AnimDuration",
+   "name": "ShrinkAndHoldAnimation",
+   "subtree": 4
+  },
+  {
+   "id": "n52",
+   "type": "ApplicationBarMediumLabelStyle",
+   "name": "SizeAnimation",
+   "subtree": 3
+  },
+  {
+   "id": "n56",
+   "type": "DisplayAwareStyle",
+   "name": "ScaleAnimation",
+   "subtree": 4
+  },
+  {
+   "id": "n60",
+   "type": "DisplayAwareStyle",
+   "name": "MoveAnimation",
+   "subtree": 4
+  },
+  {
+   "id": "n64",
+   "type": "DisplayAwareStyle",
+   "name": "QuickMoveAnimation",
+   "subtree": 4
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:ACTIONCENTERSLIDEDOWNPANEL",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n6"
+    ]
+   }
+  },
+  "n2": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n3": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n4": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n5": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n6": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "MainPanel",
+    "Layout": "Anchor",
+    "Children": [
+     "n7",
+     "n8"
+    ]
+   }
+  },
+  "n7": {
+   "type": "VerticalGestureSink",
+   "typeIndex": 230,
+   "props": {
+    "Name": "HandlebarTouchPanel",
+    "StartOffsetYMaximized": "?get",
+    "LayoutInput": "?sym#9"
+   }
+  },
+  "n8": {
+   "type": "actionCenterPanelLayoutInput",
+   "typeIndex": 257,
+   "props": {
+    "Name": "MainClipPanel",
+    "Visible": false,
+    "Background": "#00000000",
+    "Orientation": 1,
+    "ShowFar": false,
+    "Layout": "n9",
+    "Children": [
+     "n10",
+     "n19",
+     "n21"
+    ]
+   }
+  },
+  "n9": {
+   "type": "ActionCenterPanelBottomOffset",
+   "typeIndex": 268,
+   "props": {
+    "SizeToHorizontalChildren": false,
+    "SizeToVerticalChildren": false
+   }
+  },
+  "n10": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "SiblingPanel",
+    "Layout": "Dock",
+    "Alignment": [
+     4,
+     1
+    ],
+    "LayoutInput": "n11",
+    "Children": [
+     "n12",
+     "n18"
+    ]
+   }
+  },
+  "n11": {
+   "type": "ActionCenterPanelRightOffset",
+   "typeIndex": 266,
+   "props": {
+    "Top": [
+     4914,
+     0.0,
+     0.0
+    ],
+    "Left": [
+     4914,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "n12": {
+   "type": "actionCenterPanelLayoutInput",
+   "typeIndex": 257,
+   "props": {
+    "Name": "StackedPanel",
+    "Navigation": 28672,
+    "Layout": "Dock",
+    "Alignment": [
+     4,
+     4
+    ],
+    "Margins": "n13",
+    "ChildAlignment": [
+     1,
+     1
+    ],
+    "Background": "#00000000",
+    "MouseInteractive": true,
+    "Orientation": 1,
+    "Children": [
+     "n14",
+     "n15",
+     "n16",
+     "n17"
+    ]
+   }
+  },
+  "n13": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n14": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "SystraySpacer",
+    "Alignment": [
+     4,
+     0
+    ],
+    "LayoutInput": "Top"
+   }
+  },
+  "n15": {
+   "type": "QuickActionCenterView",
+   "typeIndex": 139,
+   "props": {
+    "Name": "QuickActionCenterView",
+    "ActionCenterModel": "?sym#34",
+    "Alignment": [
+     4,
+     0
+    ],
+    "LayoutInput": "Top",
+    "FrameState": "?sym#35",
+    "AutomationId": "QuickSettings"
+   }
+  },
+  "n16": {
+   "type": "ActionCenterButtonPanel",
+   "typeIndex": 264,
+   "props": {
+    "Name": "ButtonPanel",
+    "ActionCenterModel": "?sym#34",
+    "Alignment": [
+     4,
+     0
+    ],
+    "LayoutInput": "Top",
+    "ClearAll": "?sym#37",
+    "AutomationId": "ButtonPanel"
+   }
+  },
+  "n17": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "NocenterPanel",
+    "Alignment": [
+     4,
+     0
+    ],
+    "AutomationId": "NocenterPanel"
+   }
+  },
+  "n18": {
+   "type": "ActionCenterHandlebar",
+   "typeIndex": 144,
+   "props": {
+    "Name": "Handlebar",
+    "Alignment": [
+     4,
+     3
+    ],
+    "LayoutInput": "Bottom",
+    "AutomationId": "Handlebar",
+    "VerticalGestureSinkGlobals": "?sym#0"
+   }
+  },
+  "n19": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "SkirtGraphic",
+    "LayoutInput": "n20"
+   }
+  },
+  "n20": {
+   "type": "ActionCenterPanelRightOffset",
+   "typeIndex": 266,
+   "props": {
+    "Top": [
+     4914,
+     0.0,
+     0.0
+    ],
+    "Left": [
+     4914,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "n21": {
+   "type": "ActionCenterSheen",
+   "typeIndex": 243,
+   "props": {
+    "Name": "SheenPanel",
+    "Alignment": [
+     4,
+     4
+    ],
+    "Margins": "n22",
+    "AutomationId": "SheenPanel",
+    "ActionCenter": "?sym#34",
+    "FrameState": "?sym#35",
+    "LayoutInput": "n23"
+   }
+  },
+  "n22": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n23": {
+   "type": "ActionCenterPanelRightOffset",
+   "typeIndex": 266,
+   "props": {
+    "Top": [
+     4914,
+     0.0,
+     0.0
+    ],
+    "Left": [
+     4914,
+     0.0,
+     0.0
+    ],
+    "Right": [
+     4914,
+     1.0,
+     0.0
+    ],
+    "Bottom": [
+     4914,
+     1.0,
+     0.0
+    ]
+   }
+  },
+  "n24": {
+   "type": "ScaleAnimation",
+   "typeIndex": 265,
+   "props": {}
+  },
+  "n25": {
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "props": {}
+  },
+  "n26": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n27": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "AutoRepeat": false
+   }
+  },
+  "n28": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "Interval": 150.00000596046448,
+    "AutoRepeat": false
+   }
+  },
+  "n29": {
+   "type": "ActionCenterPanelRightOffset",
+   "typeIndex": 266,
+   "props": {
+    "ContributesToWidth": false,
+    "ContributesToHeight": false
+   }
+  },
+  "n30": {
+   "type": "ActionCenterPanelTopOffset",
+   "typeIndex": 267,
+   "props": {
+    "Id": "n24",
+    "Percent": 0.0
+   }
+  },
+  "n31": {
+   "type": "ActionCenterPanelTopOffset",
+   "typeIndex": 267,
+   "props": {
+    "Id": "n24",
+    "Percent": 1.0
+   }
+  },
+  "n32": {
+   "type": "ActionCenterPanelTopOffset",
+   "typeIndex": 267,
+   "props": {
+    "Id": "n24",
+    "Percent": 0.5,
+    "Offset": "?MathDivide"
+   }
+  },
+  "n33": {
+   "type": "ActionCenterPanelTopOffset",
+   "typeIndex": 267,
+   "props": {
+    "Id": "n24",
+    "Percent": 0.5,
+    "Offset": "?MathDivide"
+   }
+  },
+  "n34": {
+   "type": "ActionCenterPanelTopOffset",
+   "typeIndex": 267,
+   "props": {
+    "Id": "n24",
+    "Percent": 0.0,
+    "Offset": 0.0
+   }
+  },
+  "n35": {
+   "type": "ActionCenterPanelTopOffset",
+   "typeIndex": 267,
+   "props": {
+    "Id": "n24",
+    "Percent": 1.0,
+    "Offset": "?MathDivide"
+   }
+  },
+  "n36": {
+   "type": "ActionCenterPanelTopOffset",
+   "typeIndex": 267,
+   "props": {
+    "Id": "n24",
+    "Percent": 0.0,
+    "Offset": "?MathDivide"
+   }
+  },
+  "n37": {
+   "type": "ActionCenterPanelTopOffset",
+   "typeIndex": 267,
+   "props": {
+    "Id": "n24",
+    "Percent": 1.0,
+    "Offset": "?MathDivide"
+   }
+  },
+  "n38": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "RawAlphaAnimation",
+    "Type": 8,
+    "Keyframes": [
+     "n39",
+     "n40"
+    ]
+   }
+  },
+  "n39": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1
+   }
+  },
+  "n40": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 1.0,
+    "RelativeTo": 3,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n41": {
+   "type": "DisplayAwareStyle",
+   "typeIndex": 92,
+   "props": {
+    "Name": "AlphaAnimation",
+    "Source": "n38"
+   }
+  },
+  "n42": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "RawSizeAnimation",
+    "Type": 4,
+    "Keyframes": [
+     "n43",
+     "n44"
+    ]
+   }
+  },
+  "n43": {
+   "type": "ApplicationBarLabelStyles",
+   "typeIndex": 163,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1
+   }
+  },
+  "n44": {
+   "type": "ApplicationBarLabelStyles",
+   "typeIndex": 163,
+   "props": {
+    "Time": 1.0,
+    "RelativeTo": 3,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n45": {
+   "type": "DisplayAwareStyle",
+   "typeIndex": 92,
+   "props": {
+    "Name": "NormalSizeAnimation",
+    "Source": "n42"
+   }
+  },
+  "n46": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "ShrinkAndHoldAnimation",
+    "Type": 4,
+    "Keyframes": [
+     "n47",
+     "n48",
+     "n49"
+    ]
+   }
+  },
+  "n47": {
+   "type": "ApplicationBarLabelStyles",
+   "typeIndex": 163,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1
+   }
+  },
+  "n48": {
+   "type": "ApplicationBarLabelStyles",
+   "typeIndex": 163,
+   "props": {
+    "Time": 0.30000001192092896,
+    "RelativeTo": 1
+   }
+  },
+  "n49": {
+   "type": "ApplicationBarLabelStyles",
+   "typeIndex": 163,
+   "props": {
+    "Time": 0.5,
+    "RelativeTo": 3,
+    "Interpolation": [
+     2,
+     150.0
+    ]
+   }
+  },
+  "n50": {
+   "type": "UpdateCanBeExpandedLater",
+   "typeIndex": 16,
+   "props": {
+    "ChosenIndex": 0,
+    "Options": "n51"
+   }
+  },
+  "n51": {
+   "type": "quickSettingsHeight",
+   "typeIndex": 103,
+   "props": {
+    "#65535": [
+     "Normal",
+     "ShrinkAndHold"
+    ]
+   }
+  },
+  "n52": {
+   "type": "ApplicationBarMediumLabelStyle",
+   "typeIndex": 17,
+   "props": {
+    "Name": "SizeAnimation",
+    "Expression": "n50",
+    "Type": 4,
+    "Options": {
+     "ShowExpandCollapse": "n45",
+     "IsVisible": "n46"
+    }
+   }
+  },
+  "n53": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "RawScaleAnimation",
+    "Type": 6,
+    "Keyframes": [
+     "n54",
+     "n55"
+    ]
+   }
+  },
+  "n54": {
+   "type": "AppBarActionable",
+   "typeIndex": 186,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n55": {
+   "type": "AppBarActionable",
+   "typeIndex": 186,
+   "props": {
+    "Time": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n56": {
+   "type": "DisplayAwareStyle",
+   "typeIndex": 92,
+   "props": {
+    "Name": "ScaleAnimation",
+    "Source": "n53"
+   }
+  },
+  "n57": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "RawMoveAnimation",
+    "Type": 3,
+    "Keyframes": [
+     "n58",
+     "n59"
+    ]
+   }
+  },
+  "n58": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n59": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "props": {
+    "Time": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n60": {
+   "type": "DisplayAwareStyle",
+   "typeIndex": 92,
+   "props": {
+    "Name": "MoveAnimation",
+    "Source": "n57"
+   }
+  },
+  "n61": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "RawQuickMoveAnimation",
+    "Type": 3,
+    "Keyframes": [
+     "n62",
+     "n63"
+    ]
+   }
+  },
+  "n62": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     2,
+     60.0
+    ]
+   }
+  },
+  "n63": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "props": {
+    "Time": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n64": {
+   "type": "DisplayAwareStyle",
+   "typeIndex": 92,
+   "props": {
+    "Name": "QuickMoveAnimation",
+    "Source": "n61"
+   }
+  }
+ },
+ "classes": [
+  "ActionCenterSlidedownPanel"
+ ],
+ "meta": {
+  "insns": 1617,
+  "steps": 1313,
+  "nodes": 64,
+  "roots": 25,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

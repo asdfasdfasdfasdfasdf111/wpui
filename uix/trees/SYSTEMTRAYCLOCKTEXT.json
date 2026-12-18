@@ -1,0 +1,77 @@
+{
+ "schema": "uix-tree/1",
+ "name": "SYSTEMTRAYCLOCKTEXT",
+ "source": "sysui/blobs/ShellChrome/uib_75.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n4"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:SYSTEMTRAYCLOCKTEXT",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n2",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "Clock",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:SYSTEMTRAYCLOCKTEXT",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n3"
+    ]
+   }
+  },
+  "n2": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n3": {
+   "type": "ApplicationBarMediumLabelStylePressed",
+   "typeIndex": 251,
+   "props": {
+    "Name": "Text",
+    "Font": "?static.ClockFont",
+    "CenterPointPercent": [
+     0.5,
+     0.5,
+     0.0
+    ],
+    "BoundsType": 7
+   }
+  },
+  "n4": {
+   "type": "Clock",
+   "typeIndex": 519,
+   "props": {}
+  }
+ },
+ "classes": [
+  "SystemTrayClockText",
+  "AccessibleSystemTrayClockText"
+ ],
+ "meta": {
+  "insns": 153,
+  "steps": 136,
+  "nodes": 4,
+  "roots": 3,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

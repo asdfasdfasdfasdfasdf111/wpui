@@ -1,0 +1,206 @@
+{
+ "schema": "uix-tree/1",
+ "name": "BIOMETRICUNLOCKFEEDBACK",
+ "source": "sysui/blobs/ShellChrome/uib_10.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n4",
+  "n9",
+  "n10",
+  "n11",
+  "n12"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:BIOMETRICUNLOCKFEEDBACK",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n2",
+   "type": "HandlebarMaximizedBottomEdge",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "BioUnlockFeedback",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "GlyphStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n11",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n12",
+   "type": "AnimDuration",
+   "name": "HideAnimation",
+   "subtree": 3
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:BIOMETRICUNLOCKFEEDBACK",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n3",
+     "n5"
+    ],
+    "FlowDirection": 1
+   }
+  },
+  "n2": {
+   "type": "HandlebarMaximizedBottomEdge",
+   "typeIndex": 8,
+   "props": {
+    "FontName": "NUIMDL2Assets",
+    "FontSize": 48.0
+   }
+  },
+  "n3": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "BioFeedbackUX",
+    "Margins": "?static.DeviceLock_BioFeedbackMargins"
+   }
+  },
+  "n4": {
+   "type": "BioUnlockFeedback",
+   "typeIndex": 513,
+   "props": {}
+  },
+  "n5": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "RootPanel",
+    "Background": "#00000000",
+    "Children": [
+     "n6"
+    ]
+   }
+  },
+  "n6": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "BioFeedbackContent",
+    "Layout": "VerticalFlow",
+    "Children": [
+     "n7",
+     "n8"
+    ]
+   }
+  },
+  "n7": {
+   "type": "Label",
+   "typeIndex": 218,
+   "props": {
+    "Name": "FeedbackGlyph",
+    "AutomationId": "FeedbackGlyph",
+    "Content": "",
+    "LineAlignment": 1,
+    "Style": "?get",
+    "Foreground": "#FFFFFFFF"
+   }
+  },
+  "n8": {
+   "type": "Label",
+   "typeIndex": 218,
+   "props": {
+    "Name": "FeedbackLabel",
+    "AutomationId": "FeedbackLabel",
+    "Content": "?prop#1389",
+    "LineAlignment": 1,
+    "WordWrap": true,
+    "Style": "?static.ThresholdTitle",
+    "Foreground": "#FFFFFFFF"
+   }
+  },
+  "n9": {
+   "type": "GlyphStyle",
+   "typeIndex": 516,
+   "props": {}
+  },
+  "n10": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "Interval": 33,
+    "AutoRepeat": true
+   }
+  },
+  "n11": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "Interval": 0,
+    "AutoRepeat": true
+   }
+  },
+  "n12": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "HideAnimation",
+    "Type": 2,
+    "Keyframes": [
+     "n13",
+     "n14"
+    ]
+   }
+  },
+  "n13": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "Value": 1.0,
+    "Interpolation": [
+     2,
+     10.0
+    ]
+   }
+  },
+  "n14": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.10000000149011612,
+    "Value": 0.0
+   }
+  }
+ },
+ "classes": [
+  "GlyphStyle",
+  "BioUnlockFeedback",
+  "BioFeedback"
+ ],
+ "meta": {
+  "insns": 303,
+  "steps": 285,
+  "nodes": 14,
+  "roots": 7,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

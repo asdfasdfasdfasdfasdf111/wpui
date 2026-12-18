@@ -1,0 +1,89 @@
+{
+ "schema": "uix-tree/1",
+ "name": "TILETEMPLATEPEOPLE",
+ "source": "startmenu/uib_27.bin",
+ "roots": [
+  "n1",
+  "n6"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:TILETEMPLATEPEOPLE",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n6",
+   "type": "PeopleModel",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:TILETEMPLATEPEOPLE",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2"
+    ]
+   }
+  },
+  "n2": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "props": {
+    "Children": [
+     "n3",
+     "n5"
+    ]
+   }
+  },
+  "n3": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "Border",
+    "SizingPolicy": 3,
+    "Children": [
+     "n4"
+    ]
+   }
+  },
+  "n4": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "SmallIcon",
+    "Content": "res://StartAssets{ScreenResolution}!start.tile.people.small.png"
+   }
+  },
+  "n5": {
+   "type": "GroupHeaderDivider",
+   "typeIndex": 205,
+   "props": {
+    "Name": "PeopleGrid"
+   }
+  },
+  "n6": {
+   "type": "PeopleModel",
+   "typeIndex": 309,
+   "props": {
+    "ContentModel": "?sym#0",
+    "LoadImagesSynchronously": "?sym#1"
+   }
+  }
+ },
+ "classes": [
+  "TemplatePeople"
+ ],
+ "meta": {
+  "insns": 573,
+  "steps": 511,
+  "nodes": 6,
+  "roots": 2,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

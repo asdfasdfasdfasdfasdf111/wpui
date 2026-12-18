@@ -1,0 +1,68 @@
+{
+ "schema": "uix-tree/1",
+ "name": "VIEWCHROME",
+ "source": "sysui/blobs/ShellChrome/uib_89.bin",
+ "roots": [
+  "n1"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:VIEWCHROME",
+   "name": null,
+   "subtree": 4
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:VIEWCHROME",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2"
+    ]
+   }
+  },
+  "n2": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Children": [
+     "n3",
+     "n4"
+    ]
+   }
+  },
+  "n3": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "ViewCaptionControlsHost",
+    "AutomationId": "ViewCaptionControls",
+    "Alignment": [
+     3,
+     1
+    ]
+   }
+  },
+  "n4": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "LoadingResumingHost",
+    "AutomationId": "LoadingResuming"
+   }
+  }
+ },
+ "classes": [
+  "ChromeInViewContainer"
+ ],
+ "meta": {
+  "insns": 42,
+  "steps": 42,
+  "nodes": 4,
+  "roots": 1,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

@@ -1,0 +1,314 @@
+{
+ "schema": "uix-tree/1",
+ "name": "TILETEMPLATECALENDAR",
+ "source": "startmenu/uib_23.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n15",
+  "n16",
+  "n17",
+  "n18",
+  "n19",
+  "n20",
+  "n21"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:TILETEMPLATECALENDAR",
+   "name": null,
+   "subtree": 13
+  },
+  {
+   "id": "n2",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "AsyncHelper",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n16",
+   "type": "AsyncHelper",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "RecentlyAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "RecentlyAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "RecentlyAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n20",
+   "type": "RecentlyAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n21",
+   "type": "RecentlyAlpha",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:TILETEMPLATECALENDAR",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n3"
+    ]
+   }
+  },
+  "n2": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {}
+  },
+  "n3": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "MainPanel",
+    "Layout": "Dock",
+    "Children": [
+     "n4",
+     "n5",
+     "n6",
+     "n7",
+     "n13",
+     "n14"
+    ]
+   }
+  },
+  "n4": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "DescriptionText",
+    "LayoutInput": "Top",
+    "TextFlowDirection": 1,
+    "WordWrap": true,
+    "MaximumLines": 2,
+    "DisableEmergencyBreaks": true,
+    "BoundsType": 7,
+    "FadeSize": 1.0,
+    "Alignment": [
+     1,
+     1
+    ]
+   }
+  },
+  "n5": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "LocationText",
+    "LayoutInput": "Top",
+    "TextFlowDirection": 1,
+    "BoundsType": 7,
+    "FadeSize": 1.0,
+    "Alignment": [
+     1,
+     1
+    ]
+   }
+  },
+  "n6": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "TimeText",
+    "LayoutInput": "Top",
+    "WordWrap": true,
+    "MaximumLines": 2,
+    "DisableEmergencyBreaks": true,
+    "BoundsType": 7,
+    "FadeSize": 1.0,
+    "Alignment": [
+     1,
+     1
+    ]
+   }
+  },
+  "n7": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "props": {
+    "Name": "IconDayNameAndNumber",
+    "Layout": "n8",
+    "Children": [
+     "n9",
+     "n10"
+    ]
+   }
+  },
+  "n8": {
+   "type": "ListHelper",
+   "typeIndex": 216,
+   "props": {
+    "Orientation": 0,
+    "Spacing": "?static.TileTemplateCalendarDayNameNumberSpacing"
+   }
+  },
+  "n9": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "DayNameText",
+    "Alignment": [
+     3,
+     3
+    ],
+    "BoundsType": 7
+   }
+  },
+  "n10": {
+   "type": "ApplicationOrderRefreshPending",
+   "typeIndex": 225,
+   "props": {
+    "Orientation": 1,
+    "FarOffset": "?static.TileTemplateCalendarDayNumberClip",
+    "Children": [
+     "n11",
+     "n12"
+    ]
+   }
+  },
+  "n11": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "SmallGraphic",
+    "Alignment": [
+     2,
+     2
+    ],
+    "StretchingPolicy": 2,
+    "MaximumSize": [
+     28.0,
+     46.0
+    ]
+   }
+  },
+  "n12": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "DayNumberText",
+    "BoundsType": 7
+   }
+  },
+  "n13": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "ConflictIndicator",
+    "LayoutInput": "Top",
+    "StretchingPolicy": 2,
+    "MaximumSize": [
+     15.33329963684082,
+     15.33329963684082
+    ]
+   }
+  },
+  "n14": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "TitleText",
+    "LayoutInput": "Bottom",
+    "Alignment": [
+     1,
+     1
+    ],
+    "BoundsType": 7,
+    "Style": "?sym#9",
+    "FadeSize": 1.0
+   }
+  },
+  "n15": {
+   "type": "AsyncHelper",
+   "typeIndex": 97,
+   "props": {}
+  },
+  "n16": {
+   "type": "AsyncHelper",
+   "typeIndex": 97,
+   "props": {}
+  },
+  "n17": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceSemiBold",
+    "FontSize": "?static.TileTemplateNormalFontSize"
+   }
+  },
+  "n18": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceSemiBold",
+    "FontSize": "?static.TileTemplateCalendarNumberFontSize",
+    "CharacterSpacing": "?static.TileTemplateCalendarDayNumberCharacterSpacing"
+   }
+  },
+  "n19": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceSemiBold",
+    "FontSize": "?static.TileTemplateCalendarDayNumberSmallFontSize",
+    "CharacterSpacing": "?static.TileTemplateCalendarDayNumberSmallCharacterSpacing"
+   }
+  },
+  "n20": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceSemiBold",
+    "FontSize": "?static.TileTemplateNormalFontSize"
+   }
+  },
+  "n21": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceSemiBold",
+    "FontSize": "?static.TileTemplateNormalFontSize",
+    "LineSpacing": "?static.TileTemplateNormalLineSpacing"
+   }
+  }
+ },
+ "classes": [
+  "TemplateCalendar"
+ ],
+ "meta": {
+  "insns": 678,
+  "steps": 609,
+  "nodes": 21,
+  "roots": 9,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

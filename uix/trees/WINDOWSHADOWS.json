@@ -1,0 +1,346 @@
+{
+ "schema": "uix-tree/1",
+ "name": "WINDOWSHADOWS",
+ "source": "sysui/blobs/ShellChrome/uib_86.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n9",
+  "n10",
+  "n11",
+  "n12",
+  "n13",
+  "n14",
+  "n15"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:WINDOWSHADOWS",
+   "name": null,
+   "subtree": 14
+  },
+  {
+   "id": "n2",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n11",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n12",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
+   "type": "totalSystemTrayHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "ApplicationBar",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:WINDOWSHADOWS",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n16",
+     "n19",
+     "n20",
+     "n21",
+     "n22",
+     "n23",
+     "n24",
+     "n25",
+     "n26"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n3": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n4": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n5": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n6": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n7": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {
+    "MaximumSize": "n7",
+    "Background": "?static.BorderColor"
+   }
+  },
+  "n8": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {
+    "MaximumSize": "n8",
+    "Visible": "?LogicalOr",
+    "SourceRect": "n5"
+   }
+  },
+  "n9": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {
+    "Source": "res://ShellChromeAssets{ScreenResolution}!TopShadow8.png",
+    "FlowDirection": 0
+   }
+  },
+  "n10": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {
+    "Source": "res://ShellChromeAssets{ScreenResolution}!RightShadow8.png",
+    "FlowDirection": 0
+   }
+  },
+  "n11": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {
+    "Source": "res://ShellChromeAssets{ScreenResolution}!LeftShadow8.png",
+    "FlowDirection": 0
+   }
+  },
+  "n12": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {
+    "Source": "res://ShellChromeAssets{ScreenResolution}!BottomShadow8.png",
+    "FlowDirection": 0
+   }
+  },
+  "n13": {
+   "type": "totalSystemTrayHeight",
+   "typeIndex": 21,
+   "props": {}
+  },
+  "n14": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n15": {
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "props": {}
+  },
+  "n16": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Children": [
+     "n17",
+     "n18"
+    ]
+   }
+  },
+  "n17": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "Window_Border_Height",
+    "Alignment": "n6"
+   }
+  },
+  "n18": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "Window_Border_Corner_Size",
+    "Content": "n4"
+   }
+  },
+  "n19": {
+   "type": "WindowDecorationsElement",
+   "typeIndex": 277,
+   "props": {
+    "Name": "WindowDecoration",
+    "ShadowContent": "?static.Window_Shadow_Top_Image",
+    "BorderType": 0,
+    "ShadowContentClippingRectangle": "?static.Window_Shadow_LeftCorner_Rect",
+    "BorderAlignment": [
+     3,
+     3
+    ]
+   }
+  },
+  "n20": {
+   "type": "WindowDecorationsElement",
+   "typeIndex": 277,
+   "props": {
+    "Name": "WindowDecoration",
+    "BorderType": 1,
+    "ShadowContent": "?static.Window_Shadow_Top_Image",
+    "ShadowContentClippingRectangle": "?static.Window_Shadow_TopBottomCenter_Rect",
+    "BorderAlignment": [
+     4,
+     3
+    ]
+   }
+  },
+  "n21": {
+   "type": "WindowDecorationsElement",
+   "typeIndex": 277,
+   "props": {
+    "Name": "WindowDecoration",
+    "BorderType": 2,
+    "ShadowContent": "?static.Window_Shadow_Top_Image",
+    "ShadowContentClippingRectangle": "?static.Window_Shadow_RightCorner_Rect",
+    "BorderAlignment": [
+     1,
+     3
+    ]
+   }
+  },
+  "n22": {
+   "type": "WindowDecorationsElement",
+   "typeIndex": 277,
+   "props": {
+    "Name": "WindowDecoration",
+    "BorderType": 5,
+    "ShadowContent": "?static.Window_Shadow_Bottom_Image",
+    "ShadowContentClippingRectangle": "?static.Window_Shadow_LeftCorner_Rect",
+    "BorderAlignment": [
+     3,
+     1
+    ]
+   }
+  },
+  "n23": {
+   "type": "WindowDecorationsElement",
+   "typeIndex": 277,
+   "props": {
+    "Name": "WindowDecoration",
+    "BorderType": 6,
+    "ShadowContent": "?static.Window_Shadow_Bottom_Image",
+    "ShadowContentClippingRectangle": "?static.Window_Shadow_TopBottomCenter_Rect",
+    "BorderAlignment": [
+     4,
+     1
+    ]
+   }
+  },
+  "n24": {
+   "type": "WindowDecorationsElement",
+   "typeIndex": 277,
+   "props": {
+    "Name": "WindowDecoration",
+    "BorderType": 7,
+    "ShadowContent": "?static.Window_Shadow_Bottom_Image",
+    "ShadowContentClippingRectangle": "?static.Window_Shadow_RightCorner_Rect",
+    "BorderAlignment": [
+     1,
+     1
+    ]
+   }
+  },
+  "n25": {
+   "type": "WindowDecorationsElement",
+   "typeIndex": 277,
+   "props": {
+    "Name": "WindowDecoration",
+    "BorderType": 3,
+    "ShadowContent": "?static.Window_Shadow_Left_Image",
+    "ShadowContentClippingRectangle": "?static.Window_Shadow_LeftRight_Rect",
+    "BorderAlignment": [
+     3,
+     4
+    ]
+   }
+  },
+  "n26": {
+   "type": "WindowDecorationsElement",
+   "typeIndex": 277,
+   "props": {
+    "Name": "WindowDecoration",
+    "BorderType": 4,
+    "ShadowContent": "?static.Window_Shadow_Right_Image",
+    "ShadowContentClippingRectangle": "?static.Window_Shadow_LeftRight_Rect",
+    "BorderAlignment": [
+     1,
+     4
+    ]
+   }
+  }
+ },
+ "classes": [
+  "WindowDecoration",
+  "WindowDecorationsElement",
+  "Window_Shadow_TopLeft_Graphic",
+  "Window_Shadow_Top_Graphic",
+  "Window_Shadow_TopRight_Graphic",
+  "Window_Shadow_BottomLeft_Graphic",
+  "Window_Shadow_Bottom_Graphic",
+  "Window_Shadow_BottomRight_Graphic",
+  "Window_Shadow_Left_Graphic",
+  "Window_Shadow_Right_Graphic",
+  "BorderType"
+ ],
+ "meta": {
+  "insns": 409,
+  "steps": 278,
+  "nodes": 26,
+  "roots": 10,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

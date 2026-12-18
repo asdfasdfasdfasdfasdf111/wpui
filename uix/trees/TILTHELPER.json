@@ -1,0 +1,109 @@
+{
+ "schema": "uix-tree/1",
+ "name": "TILTHELPER",
+ "source": "sysui/blobs/uixmobile/uib_42.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n7"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:TILTHELPER",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "SetViewMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "TurnstileFeatherMaximumDelay",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "ListItemSlideToFar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "LabelAnimations",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "LabelAnimations",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:TILTHELPER",
+   "typeIndex": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "SetViewMoveAnimation",
+   "typeIndex": 312,
+   "props": {}
+  },
+  "n3": {
+   "type": "TurnstileFeatherMaximumDelay",
+   "typeIndex": 248,
+   "props": {
+    "Source": "?static.TiltDownAnimation",
+    "Magnitude": "?MathSubtract"
+   }
+  },
+  "n4": {
+   "type": "ListItemSlideToFar",
+   "typeIndex": 530,
+   "props": {}
+  },
+  "n5": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "props": {}
+  },
+  "n6": {
+   "type": "LabelAnimations",
+   "typeIndex": 61,
+   "props": {}
+  },
+  "n7": {
+   "type": "LabelAnimations",
+   "typeIndex": 61,
+   "props": {}
+  }
+ },
+ "classes": [
+  "TiltHelper"
+ ],
+ "meta": {
+  "insns": 151,
+  "steps": 117,
+  "nodes": 7,
+  "roots": 7,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

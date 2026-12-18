@@ -1,0 +1,181 @@
+{
+ "schema": "uix-tree/1",
+ "name": "SYSTEMTRAYOVERLAYHOST",
+ "source": "sysui/blobs/ShellChrome/uib_71.bin",
+ "roots": [
+  "n1",
+  "n5",
+  "n9",
+  "n10",
+  "n13"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:SYSTEMTRAYOVERLAYHOST",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n5",
+   "type": "SystemTrayDynamic",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "DisplayAwareStyle",
+   "name": "ClipGoingAwayAnimation",
+   "subtree": 4
+  },
+  {
+   "id": "n10",
+   "type": "AnimDuration",
+   "name": "ResetClipGoingAwayAnimation",
+   "subtree": 3
+  },
+  {
+   "id": "n13",
+   "type": "SystemTraySlider",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:SYSTEMTRAYOVERLAYHOST",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2"
+    ]
+   }
+  },
+  "n2": {
+   "type": "actionCenterPanelLayoutInput",
+   "typeIndex": 257,
+   "props": {
+    "Name": "BackgroundClip",
+    "Orientation": 1,
+    "ShowNear": false,
+    "Children": [
+     "n3"
+    ]
+   }
+  },
+  "n3": {
+   "type": "actionCenterPanelLayoutInput",
+   "typeIndex": 257,
+   "props": {
+    "Name": "HorizontalClip",
+    "Orientation": 0,
+    "ShowNear": false,
+    "Children": [
+     "n4"
+    ]
+   }
+  },
+  "n4": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "SystemTrayHost",
+    "AutomationId": "?get"
+   }
+  },
+  "n5": {
+   "type": "SystemTrayDynamic",
+   "typeIndex": 117,
+   "props": {
+    "ViewProperties": "?get"
+   }
+  },
+  "n6": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "RawClipGoingAwayAnimation",
+    "Keyframes": [
+     "n7",
+     "n8"
+    ]
+   }
+  },
+  "n7": {
+   "type": "ApplicationBarLabelStyles",
+   "typeIndex": 163,
+   "props": {
+    "Time": 0.0,
+    "Value": "?get",
+    "RelativeTo": 0,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n8": {
+   "type": "ApplicationBarLabelStyles",
+   "typeIndex": 163,
+   "props": {
+    "Time": 1.0,
+    "Value": "?get",
+    "RelativeTo": 0
+   }
+  },
+  "n9": {
+   "type": "DisplayAwareStyle",
+   "typeIndex": 92,
+   "props": {
+    "Name": "ClipGoingAwayAnimation",
+    "Source": "n6"
+   }
+  },
+  "n10": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "ResetClipGoingAwayAnimation",
+    "Keyframes": [
+     "n11",
+     "n12"
+    ]
+   }
+  },
+  "n11": {
+   "type": "ApplicationBarLabelStyles",
+   "typeIndex": 163,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 3
+   }
+  },
+  "n12": {
+   "type": "ApplicationBarLabelStyles",
+   "typeIndex": 163,
+   "props": {
+    "Time": 0.10000000149011612,
+    "RelativeTo": 3
+   }
+  },
+  "n13": {
+   "type": "SystemTraySlider",
+   "typeIndex": 813,
+   "props": {
+    "StartBigLayoutRotation": "?get"
+   }
+  }
+ },
+ "classes": [
+  "SystemTrayOverlayInfo",
+  "SystemTrayOverlayHost"
+ ],
+ "meta": {
+  "insns": 361,
+  "steps": 254,
+  "nodes": 13,
+  "roots": 5,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

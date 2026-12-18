@@ -1,0 +1,308 @@
+{
+ "schema": "uix-tree/1",
+ "name": "POPUPLAYER",
+ "source": "sysui/blobs/ShellChrome/uib_55.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n10",
+  "n11",
+  "n12",
+  "n14",
+  "n17",
+  "n19"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:POPUPLAYER",
+   "name": null,
+   "subtree": 8
+  },
+  {
+   "id": "n2",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "Handlebar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "DeviceRotation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "UpdateCanBeExpandedLater",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n10",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n11",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n12",
+   "type": "MenuMoveAnimationKeyFocusClose",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "SiblingPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "RotationAnimations",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n19",
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "name": null,
+   "subtree": 4
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:POPUPLAYER",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n7",
+     "n23"
+    ],
+    "Input": [
+     "n18",
+     "n24"
+    ],
+    "FlowDirection": 3
+   }
+  },
+  "n2": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "props": {
+    "NeedsChromeAppBar": true,
+    "UIDelegate": null
+   }
+  },
+  "n3": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n4": {
+   "type": "DeviceRotation",
+   "typeIndex": 384,
+   "props": {}
+  },
+  "n5": {
+   "type": "UpdateCanBeExpandedLater",
+   "typeIndex": 16,
+   "props": {
+    "Options": "n6"
+   }
+  },
+  "n6": {
+   "type": "quickSettingsHeight",
+   "typeIndex": 103,
+   "props": {
+    "#65535": [
+     1,
+     2,
+     8
+    ]
+   }
+  },
+  "n7": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Background",
+    "Navigation": 30464,
+    "Alignment": [
+     4,
+     1
+    ],
+    "Children": [
+     "n8",
+     "n9"
+    ]
+   }
+  },
+  "n8": {
+   "type": "CollapseMenus",
+   "typeIndex": 258,
+   "props": {
+    "Name": "Repeater",
+    "AutomationId": "Repeater",
+    "Layout": "Popup",
+    "CenterPointPercent": [
+     0.5,
+     0.5,
+     0.0
+    ],
+    "Animations": [
+     "?get",
+     "?get"
+    ],
+    "ContentName": "#InlineContent0.0"
+   }
+  },
+  "n9": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "ModalLayer",
+    "MouseInteractive": true
+   }
+  },
+  "n10": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n11": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n12": {
+   "type": "MenuMoveAnimationKeyFocusClose",
+   "typeIndex": 232,
+   "props": {}
+  },
+  "n13": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n14": {
+   "type": "SiblingPanel",
+   "typeIndex": 14,
+   "props": {}
+  },
+  "n15": {
+   "type": "UpdateCanBeExpandedLater",
+   "typeIndex": 16,
+   "props": {
+    "Options": "n16"
+   }
+  },
+  "n16": {
+   "type": "quickSettingsHeight",
+   "typeIndex": 103,
+   "props": {
+    "#65535": [
+     "None",
+     "Rotate90CW",
+     "Rotate90CCW",
+     "Rotate180CW",
+     "Rotate180CCW"
+    ]
+   }
+  },
+  "n17": {
+   "type": "RotationAnimations",
+   "typeIndex": 498,
+   "props": {
+    "PageRotation": "n15"
+   }
+  },
+  "n18": {
+   "type": "CommandScrollQuactionIntoView",
+   "typeIndex": 165,
+   "props": {
+    "Name": "Clicker",
+    "ClickType": 3,
+    "Enabled": false
+   }
+  },
+  "n19": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "LayoutInput": "?get",
+    "Children": [
+     "n20",
+     "n21"
+    ]
+   }
+  },
+  "n20": {
+   "type": "PopupHost",
+   "typeIndex": 403,
+   "props": {
+    "Popup": "?sym#22"
+   }
+  },
+  "n21": {
+   "type": "ClickEater",
+   "typeIndex": 526,
+   "props": {
+    "Margins": [
+     -99999.0,
+     -99999.0,
+     -99999.0,
+     -99999.0
+    ],
+    "MouseInteractive": true,
+    "Visible": "?get",
+    "Clicked": "n13"
+   }
+  },
+  "n22": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n23": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {}
+  },
+  "n24": {
+   "type": "CommandScrollQuactionIntoView",
+   "typeIndex": 165,
+   "props": {
+    "Name": "Clicker",
+    "Command": "n22"
+   }
+  }
+ },
+ "classes": [
+  "PopupLayerOverlayInfo",
+  "PopupLayer",
+  "ClickEater",
+  "AccessibleClickEater"
+ ],
+ "meta": {
+  "insns": 283,
+  "steps": 253,
+  "nodes": 24,
+  "roots": 11,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

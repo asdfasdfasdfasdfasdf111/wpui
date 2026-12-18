@@ -1,0 +1,312 @@
+{
+ "schema": "uix-tree/1",
+ "name": "FOCUSRECT",
+ "source": "sysui/blobs/uixmobile/uib_48.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n17",
+  "n18",
+  "n19",
+  "n20",
+  "n21",
+  "n22"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:FOCUSRECT",
+   "name": null,
+   "subtree": 15
+  },
+  {
+   "id": "n2",
+   "type": "ThresholdCubicBezier",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "SlideLeftFadeOut",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "SlideLeftFadeOut",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "DrillBackwardOut",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n20",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n21",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n22",
+   "type": "SearchBarContext",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:FOCUSRECT",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n3",
+     "n16"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ThresholdCubicBezier",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n3": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Layout": "Anchor",
+    "Children": [
+     "n4",
+     "n7",
+     "n10",
+     "n13"
+    ]
+   }
+  },
+  "n4": {
+   "type": "FocusRectStrip",
+   "typeIndex": 732,
+   "props": {
+    "Name": "Left",
+    "Vertical": true,
+    "Scale": "?call.InvalidIndex",
+    "LayoutInput": "n5"
+   }
+  },
+  "n5": {
+   "type": "RotationAnimations",
+   "typeIndex": 569,
+   "props": {
+    "Left": [
+     4899,
+     0.0,
+     0.0
+    ],
+    "Right": [
+     4899,
+     1.0,
+     0.0
+    ],
+    "Top": [
+     4899,
+     0.0,
+     0.0
+    ],
+    "Bottom": "n6"
+   }
+  },
+  "n6": {
+   "type": "PageAnimations",
+   "typeIndex": 153,
+   "props": {
+    "Id": "Parent",
+    "Percent": "?get"
+   }
+  },
+  "n7": {
+   "type": "FocusRectStrip",
+   "typeIndex": 732,
+   "props": {
+    "Name": "Top",
+    "Scale": "?call.InvalidIndex",
+    "LayoutInput": "n8"
+   }
+  },
+  "n8": {
+   "type": "RotationAnimations",
+   "typeIndex": 569,
+   "props": {
+    "Left": [
+     4899,
+     0.0,
+     0.0
+    ],
+    "Top": [
+     4899,
+     0.0,
+     0.0
+    ],
+    "Right": "n9"
+   }
+  },
+  "n9": {
+   "type": "PageAnimations",
+   "typeIndex": 153,
+   "props": {
+    "Id": "Parent",
+    "Percent": "?get"
+   }
+  },
+  "n10": {
+   "type": "FocusRectStrip",
+   "typeIndex": 732,
+   "props": {
+    "Name": "Right",
+    "Vertical": true,
+    "Scale": "?call.InvalidIndex",
+    "LayoutInput": "n11"
+   }
+  },
+  "n11": {
+   "type": "RotationAnimations",
+   "typeIndex": 569,
+   "props": {
+    "Left": [
+     4899,
+     1.0,
+     -1.0
+    ],
+    "Right": [
+     4899,
+     1.0,
+     0.0
+    ],
+    "Top": [
+     4899,
+     0.0,
+     0.0
+    ],
+    "Bottom": "n12"
+   }
+  },
+  "n12": {
+   "type": "PageAnimations",
+   "typeIndex": 153,
+   "props": {
+    "Id": "Parent",
+    "Percent": "?get"
+   }
+  },
+  "n13": {
+   "type": "FocusRectStrip",
+   "typeIndex": 732,
+   "props": {
+    "Name": "Bottom",
+    "Scale": "?call.InvalidIndex",
+    "LayoutInput": "n14"
+   }
+  },
+  "n14": {
+   "type": "RotationAnimations",
+   "typeIndex": 569,
+   "props": {
+    "Left": [
+     4899,
+     0.0,
+     0.0
+    ],
+    "Top": [
+     4899,
+     1.0,
+     -1.0
+    ],
+    "Bottom": [
+     4899,
+     1.0,
+     0.0
+    ],
+    "Right": "n15"
+   }
+  },
+  "n15": {
+   "type": "PageAnimations",
+   "typeIndex": 153,
+   "props": {
+    "Id": "Parent",
+    "Percent": "?get"
+   }
+  },
+  "n16": {
+   "type": "CheckBoxSlideOut",
+   "typeIndex": 555,
+   "props": {
+    "Name": "Repeater",
+    "Source": "?static.RepeatList",
+    "ContentName": "#InlineContent0.0"
+   }
+  },
+  "n17": {
+   "type": "SlideLeftFadeOut",
+   "typeIndex": 733,
+   "props": {
+    "DefaultLayoutInput": "Left"
+   }
+  },
+  "n18": {
+   "type": "SlideLeftFadeOut",
+   "typeIndex": 733,
+   "props": {
+    "DefaultLayoutInput": "Top"
+   }
+  },
+  "n19": {
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "props": {
+    "Content": null,
+    "StretchingPolicy": 0
+   }
+  },
+  "n20": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "props": {
+    "Source": "?static.FocusRectHorizontalUri"
+   }
+  },
+  "n21": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "props": {
+    "Source": "?static.FocusRectVerticalUri"
+   }
+  },
+  "n22": {
+   "type": "SearchBarContext",
+   "typeIndex": 43,
+   "props": {}
+  }
+ },
+ "classes": [
+  "GlobalFocusRectState",
+  "FocusRect",
+  "FocusRectStrip",
+  "FocusRectGlobals"
+ ],
+ "meta": {
+  "insns": 220,
+  "steps": 212,
+  "nodes": 22,
+  "roots": 8,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

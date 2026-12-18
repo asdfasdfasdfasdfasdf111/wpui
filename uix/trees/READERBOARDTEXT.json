@@ -1,0 +1,178 @@
+{
+ "schema": "uix-tree/1",
+ "name": "READERBOARDTEXT",
+ "source": "startmenu/uib_09.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n8",
+  "n9",
+  "n10"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:READERBOARDTEXT",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n2",
+   "type": "private_Click",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "GetBackgroundColor",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "RecentlyAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "ContainerHasKeyFocus",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "ClearRecentlyAddedListHandle",
+   "name": null,
+   "subtree": 3
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:READERBOARDTEXT",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n4"
+    ]
+   }
+  },
+  "n2": {
+   "type": "private_Click",
+   "typeIndex": 45,
+   "props": {}
+  },
+  "n3": {
+   "type": "GetBackgroundColor",
+   "typeIndex": 21,
+   "props": {}
+  },
+  "n4": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "props": {
+    "Name": "Root",
+    "Children": [
+     "n5",
+     "n6"
+    ]
+   }
+  },
+  "n5": {
+   "type": "ContainerHasKeyFocus",
+   "typeIndex": 190,
+   "props": {
+    "Name": "TextRepeater",
+    "ContentName": "#InlineContent0.0"
+   }
+  },
+  "n6": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "Text",
+    "BoundsType": 7,
+    "LineSpacing": "?static.TileTemplateLargeLineSpacing",
+    "WordWrap": true,
+    "DisableEmergencyBreaks": true,
+    "FadeSize": 0.0,
+    "NamedStyles": "n7"
+   }
+  },
+  "n7": {
+   "type": "GetIndexForEntryPoint",
+   "typeIndex": 46,
+   "props": {
+    "#65535": {
+     "TileTemplateContentMarginLeftTopBottomHighContrast": "n8"
+    }
+   }
+  },
+  "n8": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceNormal",
+    "FontSize": "?static.TileTemplateLargeFontSize",
+    "Fragment": true
+   }
+  },
+  "n9": {
+   "type": "ContainerHasKeyFocus",
+   "typeIndex": 190,
+   "props": {
+    "ChildAlignment": [
+     1,
+     1
+    ],
+    "Source": "?get",
+    "ContentName": "#InlineContent0.1"
+   }
+  },
+  "n10": {
+   "type": "ClearRecentlyAddedListHandle",
+   "typeIndex": 195,
+   "props": {
+    "Data": "?sym#6",
+    "CenterPointPercent": [
+     0.0,
+     0.5,
+     0.0
+    ],
+    "Margins": "n11",
+    "Animations": [
+     "n12"
+    ]
+   }
+  },
+  "n11": {
+   "type": "private_ListProperties",
+   "typeIndex": 22,
+   "props": {
+    "Left": "?get",
+    "Top": "?get"
+   }
+  },
+  "n12": {
+   "type": "Width",
+   "typeIndex": 37,
+   "props": {
+    "Delay": "?MathAdd",
+    "Source": "?static.ReaderboardTransitionIn"
+   }
+  }
+ },
+ "classes": [
+  "ReaderboardText",
+  "StaticResources"
+ ],
+ "meta": {
+  "insns": 125,
+  "steps": 125,
+  "nodes": 12,
+  "roots": 6,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

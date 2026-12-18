@@ -1,0 +1,205 @@
+{
+ "schema": "uix-tree/1",
+ "name": "TILETEMPLATEDEEPLINKMODERN",
+ "source": "startmenu/uib_17.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n17"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:TILETEMPLATEDEEPLINKMODERN",
+   "name": null,
+   "subtree": 15
+  },
+  {
+   "id": "n2",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "AsyncHelper",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:TILETEMPLATEDEEPLINKMODERN",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n3"
+    ]
+   }
+  },
+  "n2": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {}
+  },
+  "n3": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "Root",
+    "Children": [
+     "n4",
+     "n5"
+    ]
+   }
+  },
+  "n4": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "HighContrastBorder",
+    "StretchingPolicy": 1
+   }
+  },
+  "n5": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "BackgroundGraphic",
+    "Children": [
+     "n6",
+     "n14",
+     "n16"
+    ]
+   }
+  },
+  "n6": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "props": {
+    "Layout": "Dock",
+    "Children": [
+     "n7",
+     "n8"
+    ]
+   }
+  },
+  "n7": {
+   "type": "BadgeCountOrGlyph",
+   "typeIndex": 202,
+   "props": {
+    "Name": "Badge",
+    "Alignment": [
+     3,
+     3
+    ],
+    "LayoutInput": "Right",
+    "TileSize": "?sym#8",
+    "AutomationId": "NotificationIndicator"
+   }
+  },
+  "n8": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "props": {
+    "Name": "TextPanel",
+    "Alignment": [
+     1,
+     3
+    ],
+    "LayoutInput": "Client",
+    "Layout": "n9",
+    "Children": [
+     "n10",
+     "n12"
+    ]
+   }
+  },
+  "n9": {
+   "type": "ListHelper",
+   "typeIndex": 216,
+   "props": {
+    "Orientation": 1,
+    "Spacing": "?static.TileTemplateTitleSubtitleSpacing"
+   }
+  },
+  "n10": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "SubtitleText",
+    "BoundsType": 7,
+    "Style": "n11"
+   }
+  },
+  "n11": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceSemiLight",
+    "FontSize": "?static.TileTemplateTileTitleFontSize"
+   }
+  },
+  "n12": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "ShortNameText",
+    "BoundsType": 7,
+    "Style": "n13"
+   }
+  },
+  "n13": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceNormal",
+    "FontSize": "?static.TileTemplateTileTitleFontSize"
+   }
+  },
+  "n14": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "props": {
+    "Name": "ContentPanel",
+    "Alignment": [
+     1,
+     1
+    ],
+    "Children": [
+     "n15"
+    ]
+   }
+  },
+  "n15": {
+   "type": "MultiLineText",
+   "typeIndex": 213,
+   "props": {
+    "Name": "MultiLineText"
+   }
+  },
+  "n16": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "IconGraphic"
+   }
+  },
+  "n17": {
+   "type": "AsyncHelper",
+   "typeIndex": 97,
+   "props": {}
+  }
+ },
+ "classes": [
+  "TemplateDeepLinkModern"
+ ],
+ "meta": {
+  "insns": 701,
+  "steps": 518,
+  "nodes": 17,
+  "roots": 3,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

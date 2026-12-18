@@ -1,0 +1,451 @@
+{
+ "schema": "uix-tree/1",
+ "name": "PROGRESSBAR",
+ "source": "sysui/blobs/uixmobile/uib_28.bin",
+ "roots": [
+  "n1",
+  "n16",
+  "n17",
+  "n21",
+  "n25",
+  "n26",
+  "n27",
+  "n28",
+  "n29",
+  "n32",
+  "n33",
+  "n34",
+  "n35",
+  "n38"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:PROGRESSBAR",
+   "name": null,
+   "subtree": 22
+  },
+  {
+   "id": "n16",
+   "type": "TurnstileFeatherMaximumDelay",
+   "name": "IndProgressBarAnim4",
+   "subtree": 8
+  },
+  {
+   "id": "n17",
+   "type": "TurnstileFeatherMaximumDelay",
+   "name": "IndProgressBarAnim5",
+   "subtree": 10
+  },
+  {
+   "id": "n21",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n25",
+   "type": "ProgressModel",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n26",
+   "type": "SlideRightFadeOut",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n27",
+   "type": "SlideRightFadeOut",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n28",
+   "type": "SlideRightFadeOut",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n29",
+   "type": "ThresholdCubicBezier",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n32",
+   "type": "IndeterminateIndicatorDot",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n33",
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n34",
+   "type": "TwistInTimeSingleSlice",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n35",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n38",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:PROGRESSBAR",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n22",
+     "n30",
+     "n31",
+     "n36"
+    ]
+   }
+  },
+  "n2": {
+   "type": "SearchBarContext",
+   "typeIndex": 43,
+   "props": {}
+  },
+  "n3": {
+   "type": "Animations",
+   "typeIndex": 144,
+   "props": {
+    "Name": "ProgressDeterminateAnimation",
+    "Type": 6,
+    "Keyframes": [
+     "n4",
+     "n5"
+    ]
+   }
+  },
+  "n4": {
+   "type": "HintPanelManageModeHintFlash",
+   "typeIndex": 696,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1
+   }
+  },
+  "n5": {
+   "type": "HintPanelManageModeHintFlash",
+   "typeIndex": 696,
+   "props": {
+    "Time": 0.15000000596046448,
+    "RelativeTo": 3
+   }
+  },
+  "n6": {
+   "type": "ReaderboardPixelDelay",
+   "typeIndex": 520,
+   "props": {
+    "Name": "IndProgressBarAnim",
+    "Attribute": 0,
+    "Magnitude": 1.0,
+    "Source": "n7"
+   }
+  },
+  "n7": {
+   "type": "Animations",
+   "typeIndex": 144,
+   "props": {
+    "Type": 15,
+    "Loop": -1,
+    "Keyframes": [
+     "n8",
+     "n9",
+     "n10",
+     "n11",
+     "n12"
+    ]
+   }
+  },
+  "n8": {
+   "type": "NavigatedFromListItemContinuumElementHideAnimation",
+   "typeIndex": 597,
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0,
+    "Interpolation": [
+     3,
+     10.0
+    ]
+   }
+  },
+  "n9": {
+   "type": "NavigatedFromListItemContinuumElementHideAnimation",
+   "typeIndex": 597,
+   "props": {
+    "Time": 0.5,
+    "Value": 0.4000000059604645
+   }
+  },
+  "n10": {
+   "type": "NavigatedFromListItemContinuumElementHideAnimation",
+   "typeIndex": 597,
+   "props": {
+    "Time": 2.0,
+    "Value": 0.6499999761581421,
+    "Interpolation": [
+     2,
+     10.0
+    ]
+   }
+  },
+  "n11": {
+   "type": "NavigatedFromListItemContinuumElementHideAnimation",
+   "typeIndex": 597,
+   "props": {
+    "Time": 2.5999999046325684,
+    "Value": 1.399999976158142
+   }
+  },
+  "n12": {
+   "type": "NavigatedFromListItemContinuumElementHideAnimation",
+   "typeIndex": 597,
+   "props": {
+    "Time": 3.5999999046325684,
+    "Value": 1.399999976158142
+   }
+  },
+  "n13": {
+   "type": "TurnstileFeatherMaximumDelay",
+   "typeIndex": 248,
+   "props": {
+    "Name": "IndProgressBarAnim1",
+    "Source": "n6",
+    "Extend": 0.800000011920929
+   }
+  },
+  "n14": {
+   "type": "TurnstileFeatherMaximumDelay",
+   "typeIndex": 248,
+   "props": {
+    "Name": "IndProgressBarAnim2",
+    "Source": "n6",
+    "Delay": 0.20000000298023224,
+    "Extend": 0.6000000238418579
+   }
+  },
+  "n15": {
+   "type": "TurnstileFeatherMaximumDelay",
+   "typeIndex": 248,
+   "props": {
+    "Name": "IndProgressBarAnim3",
+    "Source": "n6",
+    "Delay": 0.4000000059604645,
+    "Extend": 0.4000000059604645,
+    "Style": "n13",
+    "Enabled": "n2",
+    "Value": "n3",
+    "DeterminateAnimationEnabled": "n14"
+   }
+  },
+  "n16": {
+   "type": "TurnstileFeatherMaximumDelay",
+   "typeIndex": 248,
+   "props": {
+    "Name": "IndProgressBarAnim4",
+    "Source": "n6",
+    "Delay": 0.6000000238418579,
+    "Extend": 0.20000000298023224
+   }
+  },
+  "n17": {
+   "type": "TurnstileFeatherMaximumDelay",
+   "typeIndex": 248,
+   "props": {
+    "Name": "IndProgressBarAnim5",
+    "Source": "n6",
+    "Delay": 0.800000011920929,
+    "Content": null,
+    "Padding": "?prop#1657",
+    "Background": "?prop#1658",
+    "MinimumSize": "n18",
+    "MaximumSize": "n19"
+   }
+  },
+  "n18": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "props": {}
+  },
+  "n19": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "props": {}
+  },
+  "n20": {
+   "type": "StaggerDelayTotal",
+   "typeIndex": 15,
+   "props": {}
+  },
+  "n21": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "props": {}
+  },
+  "n22": {
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "props": {
+    "Name": "IndProgressBarAnim5",
+    "Children": [
+     "n23"
+    ]
+   }
+  },
+  "n23": {
+   "type": "TitleContinuumEnabled",
+   "typeIndex": 591,
+   "props": {
+    "Orientation": 0,
+    "FadeSize": 0.009999999776482582,
+    "Children": [
+     "n24"
+    ]
+   }
+  },
+  "n24": {
+   "type": "Indicator",
+   "typeIndex": 247,
+   "props": {
+    "Name": "IndProgressBarAnim4",
+    "Model": "n15",
+    "AutomationId": "Indicator"
+   }
+  },
+  "n25": {
+   "type": "ProgressModel",
+   "typeIndex": 246,
+   "props": {
+    "Value": "n20",
+    "Enabled": true,
+    "Style": "?static.ProgressBarNormalStyle",
+    "DeterminateAnimationEnabled": true
+   }
+  },
+  "n26": {
+   "type": "SlideRightFadeOut",
+   "typeIndex": 103,
+   "props": {}
+  },
+  "n27": {
+   "type": "SlideRightFadeOut",
+   "typeIndex": 103,
+   "props": {}
+  },
+  "n28": {
+   "type": "SlideRightFadeOut",
+   "typeIndex": 103,
+   "props": {}
+  },
+  "n29": {
+   "type": "ThresholdCubicBezier",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n30": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "Model"
+   }
+  },
+  "n31": {
+   "type": "CheckBoxSlideOut",
+   "typeIndex": 555,
+   "props": {
+    "Name": "Model",
+    "AutomationId": "IndeterminateIndicator",
+    "Source": "?static.ProgressIndeterminateDots",
+    "ContentName": "#InlineContent0.0"
+   }
+  },
+  "n32": {
+   "type": "IndeterminateIndicatorDot",
+   "typeIndex": 701,
+   "props": {
+    "Model": true,
+    "Index": 50012,
+    "Animation": "?call.Content"
+   }
+  },
+  "n33": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "props": {}
+  },
+  "n34": {
+   "type": "TwistInTimeSingleSlice",
+   "typeIndex": 114,
+   "props": {}
+  },
+  "n35": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "props": {
+    "Source": "glyphs://Segoe MDL2 Assets,4px!E91F",
+    "TintColor": "?get"
+   }
+  },
+  "n36": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "IndProgressBarAnim3",
+    "Children": [
+     "n37"
+    ]
+   }
+  },
+  "n37": {
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "props": {
+    "Name": "IndProgressBarAnim2"
+   }
+  },
+  "n38": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "props": {
+    "Source": "glyphs://Segoe MDL2 Assets,4px!E91F",
+    "TintColor": "?get"
+   }
+  }
+ },
+ "classes": [
+  "StaticResources",
+  "ProgressBar",
+  "AccessibleProgressBar",
+  "ProgressModel",
+  "Indicator",
+  "DeterminateIndicator",
+  "IndeterminateIndicator",
+  "IndeterminateIndicatorDot"
+ ],
+ "meta": {
+  "insns": 527,
+  "steps": 493,
+  "nodes": 38,
+  "roots": 14,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

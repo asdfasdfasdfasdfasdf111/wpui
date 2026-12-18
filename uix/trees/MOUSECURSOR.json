@@ -1,0 +1,183 @@
+{
+ "schema": "uix-tree/1",
+ "name": "MOUSECURSOR",
+ "source": "sysui/blobs/ShellChrome/uib_42.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n5",
+  "n6",
+  "n7",
+  "n8",
+  "n13",
+  "n14"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:MOUSECURSOR",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n2",
+   "type": "AnimDuration",
+   "name": "ItemRotate",
+   "subtree": 3
+  },
+  {
+   "id": "n5",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "BarWasCollapsedWhenDragStarted",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "Handlebar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "SipPreferredVisibility",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
+   "type": "Styles",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "BarWasCollapsedWhenDragStarted",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:MOUSECURSOR",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n9"
+    ],
+    "FlowDirection": 1
+   }
+  },
+  "n2": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "ItemRotate",
+    "Type": 7,
+    "Keyframes": [
+     "n3",
+     "n4"
+    ]
+   }
+  },
+  "n3": {
+   "type": "private_UpdateAnimDuration",
+   "typeIndex": 162,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n4": {
+   "type": "private_UpdateAnimDuration",
+   "typeIndex": 162,
+   "props": {
+    "Time": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n5": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {}
+  },
+  "n6": {
+   "type": "BarWasCollapsedWhenDragStarted",
+   "typeIndex": 13,
+   "props": {}
+  },
+  "n7": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n8": {
+   "type": "SipPreferredVisibility",
+   "typeIndex": 26,
+   "props": {}
+  },
+  "n9": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "Cursor",
+    "StretchingPolicy": 3,
+    "MinimumSize": "n10",
+    "MaximumSize": "n11",
+    "Animations": [
+     "n12"
+    ]
+   }
+  },
+  "n10": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n11": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n12": {
+   "type": "DisplayAwareStyle",
+   "typeIndex": 92,
+   "props": {
+    "Source": "?get"
+   }
+  },
+  "n13": {
+   "type": "Styles",
+   "typeIndex": 922,
+   "props": {}
+  },
+  "n14": {
+   "type": "BarWasCollapsedWhenDragStarted",
+   "typeIndex": 13,
+   "props": {
+    "Z": 1.0
+   }
+  }
+ },
+ "classes": [
+  "Styles",
+  "MouseCursor"
+ ],
+ "meta": {
+  "insns": 214,
+  "steps": 204,
+  "nodes": 14,
+  "roots": 8,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "schema": "uix-tree/1",
+ "name": "PICKERBOXBASE",
+ "source": "sysui/blobs/uixmobile/uib_25.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n7",
+  "n8",
+  "n9",
+  "n10",
+  "n19"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:PICKERBOXBASE",
+   "name": null,
+   "subtree": 7
+  },
+  {
+   "id": "n2",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "PickerBoxBaseStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "SystemTrayOptions",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "PickerBoxBaseStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "DeviceRotation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "ApplicationBarWrapper",
+   "name": null,
+   "subtree": 3
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:PICKERBOXBASE",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n11",
+     "n16"
+    ]
+   }
+  },
+  "n2": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n3": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "props": {
+    "Content": "?call.ControlType",
+    "Visible": "?RelationalNotEquals",
+    "Margins": "?static.DateTimePickerTitleMarginsPortrait",
+    "Label": "?get"
+   }
+  },
+  "n4": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "props": {}
+  },
+  "n5": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "props": {
+    "Background": "?get",
+    "Padding": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "n6": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "props": {}
+  },
+  "n7": {
+   "type": "PickerBoxBaseStyle",
+   "typeIndex": 121,
+   "props": {}
+  },
+  "n8": {
+   "type": "SystemTrayOptions",
+   "typeIndex": 58,
+   "props": {
+    "Opacity": 0.0
+   }
+  },
+  "n9": {
+   "type": "PickerBoxBaseStyle",
+   "typeIndex": 121,
+   "props": {}
+  },
+  "n10": {
+   "type": "DeviceRotation",
+   "typeIndex": 59,
+   "props": {}
+  },
+  "n11": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "Background",
+    "Layout": "VerticalFlow",
+    "Children": [
+     "n12",
+     "n13",
+     "n14"
+    ]
+   }
+  },
+  "n12": {
+   "type": "Label",
+   "typeIndex": 548,
+   "props": {
+    "Name": "TitleLabel",
+    "Style": "?static.LargeStrongHigh",
+    "AutomationId": "TitleLabel"
+   }
+  },
+  "n13": {
+   "type": "PickerBoxBaseContent",
+   "typeIndex": 131,
+   "props": {
+    "Name": "Host",
+    "Box": true,
+    "AutomationId": "PickerHost"
+   }
+  },
+  "n14": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Layout": "Form",
+    "Visible": true
+   }
+  },
+  "n15": {
+   "type": "PickerBoxBaseStyle",
+   "typeIndex": 121,
+   "props": {}
+  },
+  "n16": {
+   "type": "PickerBoxCommonUI",
+   "typeIndex": 609,
+   "props": {
+    "Name": "PickerContent",
+    "AutomationId": "PickerContent",
+    "Box": true,
+    "LabelStyle": "?static.LargeStrongHigh",
+    "PickerStyle": "n15"
+   }
+  },
+  "n17": {
+   "type": "ApplicationBarImageCommand",
+   "typeIndex": 607,
+   "props": {
+    "Image": "?static.AppBarDone",
+    "Label": "?call.Content"
+   }
+  },
+  "n18": {
+   "type": "ApplicationBarImageCommand",
+   "typeIndex": 607,
+   "props": {
+    "Image": "?static.AppBarCancel",
+    "Label": "?call.Content"
+   }
+  },
+  "n19": {
+   "type": "ApplicationBarWrapper",
+   "typeIndex": 57,
+   "props": {
+    "Commands": [
+     "n18",
+     "n17"
+    ]
+   }
+  }
+ },
+ "classes": [
+  "PickerBoxBaseStyle",
+  "PickerBoxBase",
+  "PickerBoxCommonUI",
+  "PickerBoxBaseUI",
+  "AccessiblePickerBoxBaseUI",
+  "PickerBoxBaseContent"
+ ],
+ "meta": {
+  "insns": 433,
+  "steps": 363,
+  "nodes": 19,
+  "roots": 11,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

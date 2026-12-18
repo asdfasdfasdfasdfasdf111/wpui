@@ -1,0 +1,403 @@
+{
+ "schema": "uix-tree/1",
+ "name": "SYSTEMTRAY",
+ "source": "sysui/blobs/ShellChrome/uib_72.bin",
+ "roots": [
+  "n1",
+  "n16",
+  "n17",
+  "n18",
+  "n19",
+  "n20",
+  "n22",
+  "n25",
+  "n26",
+  "n27",
+  "n28"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:SYSTEMTRAY",
+   "name": null,
+   "subtree": 15
+  },
+  {
+   "id": "n16",
+   "type": "HandlebarQuickTopEdge",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "HandlebarQuickTopEdge",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "SystemTrayDynamic",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n20",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n22",
+   "type": "ApplicationBarLargeLabelStylePressed",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n25",
+   "type": "SystemTrayIcon",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n26",
+   "type": "SystemTrayIcon",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n27",
+   "type": "SystemTrayIcon",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n28",
+   "type": "SystemTrayIcon",
+   "name": null,
+   "subtree": 3
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:SYSTEMTRAY",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2"
+    ],
+    "Input": [
+     "n23",
+     "n24"
+    ]
+   }
+  },
+  "n2": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Root",
+    "Alignment": [
+     4,
+     1
+    ],
+    "Children": [
+     "n3",
+     "n4",
+     "n5"
+    ]
+   }
+  },
+  "n3": {
+   "type": "ProgressIndicator",
+   "typeIndex": 935,
+   "props": {
+    "Name": "ProgressIndicator",
+    "TrayHelper": "?sym#23",
+    "ProgressIndicatorModel": "?get"
+   }
+  },
+  "n4": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "MouseHoverOverlay",
+    "Visible": false
+   }
+  },
+  "n5": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "SystemTrayFull",
+    "Layout": "VerticalFlow",
+    "Children": [
+     "n6",
+     "n11"
+    ]
+   }
+  },
+  "n6": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "SystemTrayBody",
+    "Layout": "Dock",
+    "Children": [
+     "n7",
+     "n10"
+    ]
+   }
+  },
+  "n7": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "SystemTrayStacks",
+    "Layout": "Dock",
+    "LayoutInput": "Client",
+    "Children": [
+     "n8",
+     "n9"
+    ]
+   }
+  },
+  "n8": {
+   "type": "CollapseMenus",
+   "typeIndex": 258,
+   "props": {
+    "Name": "LeftStackIconRepeater",
+    "AutomationId": "LeftStackIconRepeater",
+    "LayoutInput": "Left",
+    "Layout": "?sym#7",
+    "ContentName": "#InlineContent2.0"
+   }
+  },
+  "n9": {
+   "type": "CollapseMenus",
+   "typeIndex": 258,
+   "props": {
+    "Name": "RightStackIconRepeater",
+    "AutomationId": "RightStackIconRepeater",
+    "LayoutInput": "Right",
+    "Layout": "?sym#7",
+    "ContentName": "#InlineContent2.1"
+   }
+  },
+  "n10": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "ClockPanel"
+   }
+  },
+  "n11": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "SystemTrayExtended",
+    "Layout": "Dock",
+    "Children": [
+     "n12",
+     "n13"
+    ]
+   }
+  },
+  "n12": {
+   "type": "CollapseMenus",
+   "typeIndex": 258,
+   "props": {
+    "Name": "LeftStackIconRepeaterExtended",
+    "AutomationId": "LeftStackIconRepeaterExtended",
+    "Layout": "Stack",
+    "LayoutInput": "Left",
+    "Margins": "?static.SystemTray_LeftStackIconRepeaterExtendedMargins",
+    "ContentName": "#InlineContent2.2"
+   }
+  },
+  "n13": {
+   "type": "CollapseMenus",
+   "typeIndex": 258,
+   "props": {
+    "Name": "RightStackIconRepeaterExtended",
+    "AutomationId": "RightStackIconRepeaterExtended",
+    "LayoutInput": "Right",
+    "Layout": "?sym#8",
+    "ContentName": "#InlineContent2.3"
+   }
+  },
+  "n14": {
+   "type": "StackedPanel",
+   "typeIndex": 88,
+   "props": {}
+  },
+  "n15": {
+   "type": "ColorEffect",
+   "typeIndex": 248,
+   "props": {}
+  },
+  "n16": {
+   "type": "HandlebarQuickTopEdge",
+   "typeIndex": 362,
+   "props": {
+    "Orientation": 0,
+    "Spacing": "?static.SystemTray_IconRepeaterSpacing"
+   }
+  },
+  "n17": {
+   "type": "HandlebarQuickTopEdge",
+   "typeIndex": 362,
+   "props": {
+    "Orientation": 0,
+    "Spacing": "?static.SystemTray_IconRepeaterSpacingExtended"
+   }
+  },
+  "n18": {
+   "type": "SystemTrayDynamic",
+   "typeIndex": 117,
+   "props": {
+    "ViewProperties": "?get"
+   }
+  },
+  "n19": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "AutoRepeat": false,
+    "Interval": 1000,
+    "Enabled": false
+   }
+  },
+  "n20": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "Interval": 500,
+    "AutoRepeat": false,
+    "Enabled": false
+   }
+  },
+  "n21": {
+   "type": "ApplicationBarLargeLabelStylePressed",
+   "typeIndex": 959,
+   "props": {
+    "Priority": 1
+   }
+  },
+  "n22": {
+   "type": "ApplicationBarLargeLabelStylePressed",
+   "typeIndex": 959,
+   "props": {
+    "Priority": 2,
+    "MinimumSize": "?static.SystemTray_RATMinimumSize"
+   }
+  },
+  "n23": {
+   "type": "CommandScrollQuactionIntoView",
+   "typeIndex": 165,
+   "props": {
+    "Name": "TouchHandler",
+    "ClickType": 8,
+    "HandlerStage": 2,
+    "Command": "?get"
+   }
+  },
+  "n24": {
+   "type": "CommandScrollQuactionIntoView",
+   "typeIndex": 165,
+   "props": {
+    "Name": "LeftClicker",
+    "ClickType": 1,
+    "HandlerStage": 2,
+    "Enabled": "?LogicalNot"
+   }
+  },
+  "n25": {
+   "type": "SystemTrayIcon",
+   "typeIndex": 954,
+   "props": {
+    "AutomationId": "?call.DefaultVisible",
+    "Model": "?sym#40",
+    "ListModel": "?sym#36",
+    "ProgressTextVisible": "n14",
+    "TrayHelper": "?sym#23",
+    "DefaultColorEffect": "n15",
+    "FrameState": "?sym#21",
+    "Index": "?sym#41",
+    "ActionCenter": "?get",
+    "DisplayViewModel": "?get",
+    "Animations": [
+     "?static.SystemTrayIconExternalMove"
+    ]
+   }
+  },
+  "n26": {
+   "type": "SystemTrayIcon",
+   "typeIndex": 954,
+   "props": {
+    "AutomationId": "?call.DefaultVisible",
+    "Model": "?sym#40",
+    "ListModel": "?sym#36",
+    "ProgressTextVisible": "n14",
+    "TrayHelper": "?sym#23",
+    "DefaultColorEffect": "n15",
+    "FrameState": "?sym#21",
+    "Index": "?sym#41",
+    "ActionCenter": "?get",
+    "DisplayViewModel": "?get"
+   }
+  },
+  "n27": {
+   "type": "SystemTrayIcon",
+   "typeIndex": 954,
+   "props": {
+    "AutomationId": "?MathAdd",
+    "LayoutInput": "n21",
+    "Model": "?sym#40",
+    "ListModel": "?sym#36",
+    "ProgressTextVisible": "n14",
+    "TrayHelper": "?sym#23",
+    "DefaultColorEffect": "n15",
+    "FrameState": "?sym#21",
+    "Index": "?sym#41",
+    "ActionCenter": "?get",
+    "DisplayViewModel": "?get"
+   }
+  },
+  "n28": {
+   "type": "SystemTrayIcon",
+   "typeIndex": 954,
+   "props": {
+    "AutomationId": "?MathAdd",
+    "Model": "?sym#40",
+    "ListModel": "?sym#36",
+    "ProgressTextVisible": "n14",
+    "TrayHelper": "?sym#23",
+    "DefaultColorEffect": "n15",
+    "FrameState": "?sym#21",
+    "MaximumSize": "?static.SystemTray_IconRightExtendedMaximumSize",
+    "MinimumSize": "?static.SystemTray_IconRightExtendedMinimumSize",
+    "Index": "?sym#41",
+    "ActionCenter": "?get",
+    "DisplayViewModel": "?get"
+   }
+  }
+ },
+ "classes": [
+  "SystemTray",
+  "AccessibleSystemTray"
+ ],
+ "meta": {
+  "insns": 966,
+  "steps": 884,
+  "nodes": 28,
+  "roots": 11,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

@@ -1,0 +1,600 @@
+{
+ "schema": "uix-tree/1",
+ "name": "TILETEMPLATEMETROCOUNTMODERN",
+ "source": "startmenu/uib_20.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n15",
+  "n16",
+  "n17",
+  "n18",
+  "n19",
+  "n27",
+  "n35",
+  "n41",
+  "n46"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:TILETEMPLATEMETROCOUNTMODERN",
+   "name": null,
+   "subtree": 12
+  },
+  {
+   "id": "n2",
+   "type": "AppListIconShadeOpacity",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "LocalizedControlType",
+   "name": "LargeContentTextShow",
+   "subtree": 1
+  },
+  {
+   "id": "n16",
+   "type": "ApplicationItem",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "RecentlyAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "RecentlyAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "Width",
+   "name": "LargeContentTextShow",
+   "subtree": 8
+  },
+  {
+   "id": "n27",
+   "type": "Width",
+   "name": "LargeContentTextContentChangeShow",
+   "subtree": 8
+  },
+  {
+   "id": "n35",
+   "type": "Width",
+   "name": "LargeContentTextContentChangeHide",
+   "subtree": 6
+  },
+  {
+   "id": "n41",
+   "type": "ApplicationsListGroupHeader",
+   "name": "IconChangeShow",
+   "subtree": 5
+  },
+  {
+   "id": "n46",
+   "type": "ApplicationsListGroupHeader",
+   "name": "IconChangeHide",
+   "subtree": 3
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:TILETEMPLATEMETROCOUNTMODERN",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n4"
+    ]
+   }
+  },
+  "n2": {
+   "type": "AppListIconShadeOpacity",
+   "typeIndex": 15,
+   "props": {}
+  },
+  "n3": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {}
+  },
+  "n4": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "Root",
+    "Children": [
+     "n5",
+     "n6",
+     "n7"
+    ]
+   }
+  },
+  "n5": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "HighContrastBorder"
+   }
+  },
+  "n6": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "ShortNameText",
+    "BoundsType": 7,
+    "Alignment": [
+     1,
+     3
+    ],
+    "Margins": "?static.TileTemplateContentMarginLeftBottom"
+   }
+  },
+  "n7": {
+   "type": "ApplicationOrderRefreshPending",
+   "typeIndex": 225,
+   "props": {
+    "Orientation": 0,
+    "FadeSize": 0.0,
+    "Children": [
+     "n8"
+    ]
+   }
+  },
+  "n8": {
+   "type": "ApplicationOrderRefreshPending",
+   "typeIndex": 225,
+   "props": {
+    "Orientation": 1,
+    "FadeSize": 0.0,
+    "Children": [
+     "n9",
+     "n14"
+    ]
+   }
+  },
+  "n9": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "props": {
+    "Name": "LargeContent",
+    "Padding": "?static.TileTemplateMetroCountLargeContentPadding",
+    "Layout": "n10",
+    "Children": [
+     "n11",
+     "n12",
+     "n13"
+    ]
+   }
+  },
+  "n10": {
+   "type": "ListHelper",
+   "typeIndex": 216,
+   "props": {
+    "Orientation": 1,
+    "Spacing": "?static.TileTemplateMetroCountLargeContentSpacing"
+   }
+  },
+  "n11": {
+   "type": "Label",
+   "typeIndex": 232,
+   "props": {
+    "Name": "LargeContent1Text",
+    "Style": "?static.ThresholdBody",
+    "Margins": [
+     0.0,
+     0.0,
+     0.0,
+     9.199999809265137
+    ]
+   }
+  },
+  "n12": {
+   "type": "Label",
+   "typeIndex": 232,
+   "props": {
+    "Name": "LargeContent2Text",
+    "Style": "?static.ThresholdCaption",
+    "Alpha": 0.6000000238418579,
+    "Margins": [
+     0.0,
+     0.0,
+     0.0,
+     7.5
+    ]
+   }
+  },
+  "n13": {
+   "type": "Label",
+   "typeIndex": 232,
+   "props": {
+    "Name": "LargeContent3Text",
+    "Style": "?static.ThresholdCaption",
+    "Alpha": 0.6000000238418579
+   }
+  },
+  "n14": {
+   "type": "MetroIconCountIndicator",
+   "typeIndex": 96,
+   "props": {
+    "Name": "IconCountIndicator",
+    "AutomationId": "IconCountIndicator",
+    "TileSize": "?sym#15",
+    "Size": "?sym#16",
+    "TokenContext": "?sym#17",
+    "LoadImagesSynchronously": "?sym#18",
+    "BadgeType": "?call.FontName",
+    "BadgeValue": "?call.FontName"
+   }
+  },
+  "n15": {
+   "type": "LocalizedControlType",
+   "typeIndex": 33,
+   "props": {
+    "Name": "LargeContentTextShow",
+    "Type": 1,
+    "ExpressionDelegate": "?method#61",
+    "Options": {
+     "PositionsChanged": "?static.LargeContentTextShow"
+    }
+   }
+  },
+  "n16": {
+   "type": "ApplicationItem",
+   "typeIndex": 92,
+   "props": {}
+  },
+  "n17": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceNormal",
+    "FontSize": "?static.TileTemplateTileTitleFontSize"
+   }
+  },
+  "n18": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceNormal",
+    "FontSize": "?static.TileTemplateMetroCountSmallTitleFontSize",
+    "LineSpacing": "?static.TileTemplateMetroCountSmallTitleLineSpacing"
+   }
+  },
+  "n19": {
+   "type": "Width",
+   "typeIndex": 37,
+   "props": {
+    "Name": "LargeContentTextShow",
+    "Filter": 8,
+    "Delay": 0.07000000029802322,
+    "Source": "n20"
+   }
+  },
+  "n20": {
+   "type": "ApplicationsListGroupHeader",
+   "typeIndex": 31,
+   "props": {
+    "Type": 1,
+    "Keyframes": [
+     "n21",
+     "n22",
+     "n23",
+     "n24",
+     "n25",
+     "n26"
+    ]
+   }
+  },
+  "n21": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 0.0,
+    "Value": 80.0,
+    "RelativeTo": 3
+   }
+  },
+  "n22": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 0.4000000059604645,
+    "Value": 80.0,
+    "RelativeTo": 3,
+    "Interpolation": [
+     3,
+     150.0
+    ]
+   }
+  },
+  "n23": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 0.75,
+    "Value": 0.0,
+    "RelativeTo": 3
+   }
+  },
+  "n24": {
+   "type": "CustomScrollerStyle",
+   "typeIndex": 162,
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0
+   }
+  },
+  "n25": {
+   "type": "CustomScrollerStyle",
+   "typeIndex": 162,
+   "props": {
+    "Time": 0.4000000059604645,
+    "Value": 0.0
+   }
+  },
+  "n26": {
+   "type": "CustomScrollerStyle",
+   "typeIndex": 162,
+   "props": {
+    "Time": 0.8999999761581421,
+    "Value": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n27": {
+   "type": "Width",
+   "typeIndex": 37,
+   "props": {
+    "Name": "LargeContentTextContentChangeShow",
+    "Filter": 8,
+    "Delay": 0.07000000029802322,
+    "Source": "n28"
+   }
+  },
+  "n28": {
+   "type": "ApplicationsListGroupHeader",
+   "typeIndex": 31,
+   "props": {
+    "Type": 11,
+    "Keyframes": [
+     "n29",
+     "n30",
+     "n31",
+     "n32",
+     "n33",
+     "n34"
+    ]
+   }
+  },
+  "n29": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 0.0,
+    "Value": 80.0,
+    "RelativeTo": 3
+   }
+  },
+  "n30": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 0.4000000059604645,
+    "Value": 80.0,
+    "RelativeTo": 3,
+    "Interpolation": [
+     3,
+     150.0
+    ]
+   }
+  },
+  "n31": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 0.75,
+    "Value": 0.0,
+    "RelativeTo": 3
+   }
+  },
+  "n32": {
+   "type": "CustomScrollerStyle",
+   "typeIndex": 162,
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0
+   }
+  },
+  "n33": {
+   "type": "CustomScrollerStyle",
+   "typeIndex": 162,
+   "props": {
+    "Time": 0.4000000059604645,
+    "Value": 0.0
+   }
+  },
+  "n34": {
+   "type": "CustomScrollerStyle",
+   "typeIndex": 162,
+   "props": {
+    "Time": 0.8999999761581421,
+    "Value": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n35": {
+   "type": "Width",
+   "typeIndex": 37,
+   "props": {
+    "Name": "LargeContentTextContentChangeHide",
+    "Filter": 8,
+    "Delay": 0.05000000074505806,
+    "Source": "n36"
+   }
+  },
+  "n36": {
+   "type": "ApplicationsListGroupHeader",
+   "typeIndex": 31,
+   "props": {
+    "Type": 12,
+    "Keyframes": [
+     "n37",
+     "n38",
+     "n39",
+     "n40"
+    ]
+   }
+  },
+  "n37": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0,
+    "RelativeTo": 3,
+    "Interpolation": [
+     2,
+     150.0
+    ]
+   }
+  },
+  "n38": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 0.16699999570846558,
+    "Value": -80.0,
+    "RelativeTo": 3
+   }
+  },
+  "n39": {
+   "type": "CustomScrollerStyle",
+   "typeIndex": 162,
+   "props": {
+    "Time": 0.0,
+    "Value": 1.0
+   }
+  },
+  "n40": {
+   "type": "CustomScrollerStyle",
+   "typeIndex": 162,
+   "props": {
+    "Time": 0.3499999940395355,
+    "Value": 0.0,
+    "RelativeTo": 3
+   }
+  },
+  "n41": {
+   "type": "ApplicationsListGroupHeader",
+   "typeIndex": 31,
+   "props": {
+    "Name": "IconChangeShow",
+    "Type": 11,
+    "Keyframes": [
+     "n42",
+     "n43",
+     "n44",
+     "n45"
+    ]
+   }
+  },
+  "n42": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 0.0,
+    "Value": 120.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     3,
+     150.0
+    ]
+   }
+  },
+  "n43": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 0.3499999940395355,
+    "Value": 0.0,
+    "RelativeTo": 1
+   }
+  },
+  "n44": {
+   "type": "CustomScrollerStyle",
+   "typeIndex": 162,
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0
+   }
+  },
+  "n45": {
+   "type": "CustomScrollerStyle",
+   "typeIndex": 162,
+   "props": {
+    "Time": 0.3499999940395355,
+    "Value": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n46": {
+   "type": "ApplicationsListGroupHeader",
+   "typeIndex": 31,
+   "props": {
+    "Name": "IconChangeHide",
+    "Type": 12,
+    "Keyframes": [
+     "n47",
+     "n48"
+    ]
+   }
+  },
+  "n47": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0,
+    "RelativeTo": 3,
+    "Interpolation": [
+     2,
+     150.0
+    ]
+   }
+  },
+  "n48": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 0.16699999570846558,
+    "Value": -30.0,
+    "RelativeTo": 3
+   }
+  }
+ },
+ "classes": [
+  "TemplateMetroCountModern",
+  "StaticResources"
+ ],
+ "meta": {
+  "insns": 904,
+  "steps": 845,
+  "nodes": 48,
+  "roots": 12,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

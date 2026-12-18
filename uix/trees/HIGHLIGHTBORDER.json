@@ -1,0 +1,132 @@
+{
+ "schema": "uix-tree/1",
+ "name": "HIGHLIGHTBORDER",
+ "source": "sysui/blobs/ShellChrome/uib_30.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:HIGHLIGHTBORDER",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n2",
+   "type": "Handlebar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:HIGHLIGHTBORDER",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n6"
+    ]
+   }
+  },
+  "n2": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n3": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n4": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n5": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n6": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Border",
+    "Layout": "Dock",
+    "Children": [
+     "n7",
+     "n8",
+     "n9",
+     "n10"
+    ]
+   }
+  },
+  "n7": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Top",
+    "LayoutInput": "Top"
+   }
+  },
+  "n8": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Bottom",
+    "LayoutInput": "Bottom"
+   }
+  },
+  "n9": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Left",
+    "LayoutInput": "Left"
+   }
+  },
+  "n10": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Right",
+    "LayoutInput": "Right"
+   }
+  }
+ },
+ "classes": [
+  "HighlightBorder"
+ ],
+ "meta": {
+  "insns": 162,
+  "steps": 162,
+  "nodes": 10,
+  "roots": 5,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

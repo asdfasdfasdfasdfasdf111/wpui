@@ -1,0 +1,203 @@
+{
+ "schema": "uix-tree/1",
+ "name": "FRAME",
+ "source": "sysui/blobs/uixmobile/uib_13.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n6",
+  "n12",
+  "n13",
+  "n14",
+  "n15",
+  "n16"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:FRAME",
+   "name": null,
+   "subtree": 9
+  },
+  {
+   "id": "n2",
+   "type": "Directory",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "AppReaderboardState",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n12",
+   "type": "Globals",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
+   "type": "ContinuumInactiveBackwardShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "PageState",
+   "name": "VisiblePage",
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "FrameHost",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n16",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:FRAME",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n3",
+     "n4",
+     "n7"
+    ],
+    "FlowDirection": 1
+   }
+  },
+  "n2": {
+   "type": "Directory",
+   "typeIndex": 163,
+   "props": {}
+  },
+  "n3": {
+   "type": "PageStackUI",
+   "typeIndex": 644,
+   "props": {
+    "PageStack": null
+   }
+  },
+  "n4": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Children": [
+     "n5"
+    ]
+   }
+  },
+  "n5": {
+   "type": "AppToAppBackwardOut",
+   "typeIndex": 242,
+   "props": {
+    "Name": "Frame",
+    "Navigation": 1792
+   }
+  },
+  "n6": {
+   "type": "AppReaderboardState",
+   "typeIndex": 52,
+   "props": {}
+  },
+  "n7": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Children": [
+     "n8",
+     "n9"
+    ]
+   }
+  },
+  "n8": {
+   "type": "Readerboard",
+   "typeIndex": 293,
+   "props": {
+    "Name": "Readerboard"
+   }
+  },
+  "n9": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "AppHostRoot",
+    "Children": [
+     "n10",
+     "n11"
+    ]
+   }
+  },
+  "n10": {
+   "type": "CheckBoxSlideOut",
+   "typeIndex": 555,
+   "props": {
+    "Name": "Repeater",
+    "AutomationId": "FrameRepeater",
+    "Source": "?get",
+    "MouseInteractive": true,
+    "ContentName": "#InlineContent0.0"
+   }
+  },
+  "n11": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "Background"
+   }
+  },
+  "n12": {
+   "type": "Globals",
+   "typeIndex": 641,
+   "props": {}
+  },
+  "n13": {
+   "type": "ContinuumInactiveBackwardShow",
+   "typeIndex": 626,
+   "props": {}
+  },
+  "n14": {
+   "type": "PageState",
+   "typeIndex": 42,
+   "props": {
+    "Name": "VisiblePage"
+   }
+  },
+  "n15": {
+   "type": "FrameHost",
+   "typeIndex": 648,
+   "props": {
+    "FrameUI": null,
+    "PageStack": "?sym#12"
+   }
+  },
+  "n16": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  }
+ },
+ "classes": [
+  "Frame",
+  "FrameHost",
+  "AppHost",
+  "AppHostAccessibleRoot"
+ ],
+ "meta": {
+  "insns": 472,
+  "steps": 460,
+  "nodes": 16,
+  "roots": 8,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "schema": "uix-tree/1",
+ "name": "TOGGLEBUTTON",
+ "source": "sysui/blobs/uixmobile/uib_44.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n10"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:TOGGLEBUTTON",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n2",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "FocusRectCurrentVisibility",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:TOGGLEBUTTON",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n7"
+    ]
+   }
+  },
+  "n2": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n3": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n4": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n5": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n6": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "props": {}
+  },
+  "n7": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "Background",
+    "Layout": "VerticalFlow",
+    "Children": [
+     "n8",
+     "n9"
+    ]
+   }
+  },
+  "n8": {
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "props": {
+    "Name": "Graphic",
+    "MaximumSize": "?static.ToggleButtonGraphicSize",
+    "Alignment": [
+     2,
+     2
+    ]
+   }
+  },
+  "n9": {
+   "type": "staggerIndex",
+   "typeIndex": 545,
+   "props": {
+    "Name": "Text",
+    "Alignment": [
+     2,
+     2
+    ],
+    "WordWrap": true,
+    "MaximumLines": 2,
+    "Margins": "?static.ToggleButtonTextMargins"
+   }
+  },
+  "n10": {
+   "type": "FocusRectCurrentVisibility",
+   "typeIndex": 38,
+   "props": {}
+  }
+ },
+ "classes": [
+  "ToggleButton",
+  "AccessibleToggleButton"
+ ],
+ "meta": {
+  "insns": 235,
+  "steps": 203,
+  "nodes": 10,
+  "roots": 7,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "schema": "uix-tree/1",
+ "name": "OVERLAYAPP",
+ "source": "sysui/blobs/ShellChrome/uib_49.bin",
+ "roots": [
+  "n1",
+  "n10"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:OVERLAYAPP",
+   "name": null,
+   "subtree": 9
+  },
+  {
+   "id": "n10",
+   "type": "ActionCenterPanelRightOffset",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:OVERLAYAPP",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2"
+    ]
+   }
+  },
+  "n2": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "MainPanel",
+    "Children": [
+     "n3"
+    ]
+   }
+  },
+  "n3": {
+   "type": "EatSipBubbledClicks",
+   "typeIndex": 898,
+   "props": {
+    "Name": "OverlayAppContent",
+    "CompositionHandle": [
+     -1,
+     -1
+    ],
+    "Visible": false,
+    "LayoutInput": "?sym#3",
+    "Animations": [
+     "n4",
+     "n7"
+    ]
+   }
+  },
+  "n4": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Type": 1,
+    "Keyframes": [
+     "n5",
+     "n6"
+    ]
+   }
+  },
+  "n5": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0
+   }
+  },
+  "n6": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.5,
+    "Value": 1.0
+   }
+  },
+  "n7": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Type": 2,
+    "Keyframes": [
+     "n8",
+     "n9"
+    ]
+   }
+  },
+  "n8": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "Value": 1.0,
+    "RelativeTo": 1
+   }
+  },
+  "n9": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.5,
+    "Value": 0.0
+   }
+  },
+  "n10": {
+   "type": "ActionCenterPanelRightOffset",
+   "typeIndex": 266,
+   "props": {
+    "ContributesToHeight": false,
+    "ContributesToWidth": false
+   }
+  }
+ },
+ "classes": [
+  "OverlayAppComponentInfo",
+  "OverlayAppHostUI",
+  "NonAccessibleOverlayAppHostUI"
+ ],
+ "meta": {
+  "insns": 241,
+  "steps": 232,
+  "nodes": 10,
+  "roots": 2,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

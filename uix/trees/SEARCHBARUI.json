@@ -1,0 +1,103 @@
+{
+ "schema": "uix-tree/1",
+ "name": "SEARCHBARUI",
+ "source": "sysui/blobs/uixmobile/uib_35.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:SEARCHBARUI",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n2",
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:SEARCHBARUI",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n4"
+    ]
+   }
+  },
+  "n2": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "props": {}
+  },
+  "n3": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n4": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "Root",
+    "Alignment": [
+     0,
+     1
+    ],
+    "Children": [
+     "n5",
+     "n6"
+    ]
+   }
+  },
+  "n5": {
+   "type": "EditBox",
+   "typeIndex": 156,
+   "props": {
+    "Name": "SearchBox",
+    "PlaceholderText": "?call.Content",
+    "WordWrap": false,
+    "MaxLength": "?get",
+    "Alignment": [
+     0,
+     1
+    ],
+    "InputScope": 50,
+    "AutomationId": "SearchBox",
+    "AccessibleName": "?call.Content",
+    "BuddyButtonClicked": "?get"
+   }
+  },
+  "n6": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "SearchBoxColoredBackground",
+    "Margins": "?static.SearchBarBackgroundPanelMargins"
+   }
+  }
+ },
+ "classes": [
+  "SearchBarUI"
+ ],
+ "meta": {
+  "insns": 327,
+  "steps": 294,
+  "nodes": 6,
+  "roots": 3,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

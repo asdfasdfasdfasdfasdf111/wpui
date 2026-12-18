@@ -1,0 +1,133 @@
+{
+ "schema": "uix-tree/1",
+ "name": "MOUSEVIEWCHROMEACTIONSGESTURESOURCE",
+ "source": "sysui/blobs/ShellChrome/uib_90.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n6",
+  "n7"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:MOUSEVIEWCHROMEACTIONSGESTURESOURCE",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n2",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:MOUSEVIEWCHROMEACTIONSGESTURESOURCE",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n4",
+     "n8"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n3": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n4": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "MainPanel",
+    "Alignment": [
+     4,
+     4
+    ],
+    "Children": [
+     "n5"
+    ]
+   }
+  },
+  "n5": {
+   "type": "MouseHoverArea",
+   "typeIndex": 817,
+   "props": {
+    "Name": "TopRightEdgeArea",
+    "Alignment": [
+     3,
+     1
+    ],
+    "MinimumSize": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "n6": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "Interval": "?get",
+    "AutoRepeat": false,
+    "Enabled": false
+   }
+  },
+  "n7": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n8": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "DetectionArea",
+    "Alignment": [
+     4,
+     4
+    ],
+    "MouseInteractive": true
+   }
+  }
+ },
+ "classes": [
+  "MouseViewChromeActionsGestureSource",
+  "MouseHoverArea"
+ ],
+ "meta": {
+  "insns": 135,
+  "steps": 133,
+  "nodes": 8,
+  "roots": 5,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

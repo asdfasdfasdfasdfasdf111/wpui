@@ -1,0 +1,63 @@
+{
+ "schema": "uix-tree/1",
+ "name": "CELLADAPTER",
+ "source": "startmenu/uib_36.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:CELLADAPTER",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "CellRectangle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "List",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:CELLADAPTER",
+   "typeIndex": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "CellRectangle",
+   "typeIndex": 65,
+   "props": {
+    "Left": 0,
+    "Top": 0,
+    "Right": 1,
+    "Bottom": 1
+   }
+  },
+  "n3": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {}
+  }
+ },
+ "classes": [
+  "CellAdapter"
+ ],
+ "meta": {
+  "insns": 54,
+  "steps": 54,
+  "nodes": 3,
+  "roots": 3,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

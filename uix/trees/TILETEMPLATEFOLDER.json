@@ -1,0 +1,259 @@
+{
+ "schema": "uix-tree/1",
+ "name": "TILETEMPLATEFOLDER",
+ "source": "startmenu/uib_21.bin",
+ "roots": [
+  "n1",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n7",
+  "n8",
+  "n12",
+  "n13",
+  "n14",
+  "n15",
+  "n16",
+  "n17",
+  "n18"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:TILETEMPLATEFOLDER",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n3",
+   "type": "CellSize",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "CellSize",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "CellSize",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "CellSize",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "CellSize",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "CellSize",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n12",
+   "type": "FolderGridModel",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n13",
+   "type": "GetIndexForEntryPoint",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "GetIndexForEntryPoint",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "List",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n16",
+   "type": "List",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "Token",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:TILETEMPLATEFOLDER",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n9"
+    ]
+   }
+  },
+  "n2": {
+   "type": "CellSize",
+   "typeIndex": 67,
+   "props": {
+    "Width": 2,
+    "Height": 2,
+    "Content": "?get",
+    "AccessibleName": "?call.NonWrappedContent5"
+   }
+  },
+  "n3": {
+   "type": "CellSize",
+   "typeIndex": 67,
+   "props": {
+    "Width": 4,
+    "Height": 2
+   }
+  },
+  "n4": {
+   "type": "CellSize",
+   "typeIndex": 67,
+   "props": {
+    "Width": 2,
+    "Height": 2
+   }
+  },
+  "n5": {
+   "type": "CellSize",
+   "typeIndex": 67,
+   "props": {
+    "Width": 3,
+    "Height": 3
+   }
+  },
+  "n6": {
+   "type": "CellSize",
+   "typeIndex": 67,
+   "props": {
+    "Width": 3,
+    "Height": 2
+   }
+  },
+  "n7": {
+   "type": "CellSize",
+   "typeIndex": 67,
+   "props": {
+    "Width": 6,
+    "Height": 3
+   }
+  },
+  "n8": {
+   "type": "CellSize",
+   "typeIndex": 67,
+   "props": {
+    "Width": 6,
+    "Height": 2,
+    "Value": true
+   }
+  },
+  "n9": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "props": {
+    "Children": [
+     "n10",
+     "n11"
+    ]
+   }
+  },
+  "n10": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "HighContrastBorder"
+   }
+  },
+  "n11": {
+   "type": "GroupHeaderDivider",
+   "typeIndex": 205,
+   "props": {
+    "Name": "Content"
+   }
+  },
+  "n12": {
+   "type": "FolderGridModel",
+   "typeIndex": 93,
+   "props": {
+    "Context": "?sym#7",
+    "TileModel": "n2",
+    "LoadImagesSynchronously": "?sym#8"
+   }
+  },
+  "n13": {
+   "type": "GetIndexForEntryPoint",
+   "typeIndex": 46,
+   "props": {}
+  },
+  "n14": {
+   "type": "GetIndexForEntryPoint",
+   "typeIndex": 46,
+   "props": {}
+  },
+  "n15": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {
+    "Priority": 2
+   }
+  },
+  "n16": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {
+    "Priority": 2
+   }
+  },
+  "n17": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {}
+  },
+  "n18": {
+   "type": "Token",
+   "typeIndex": 50,
+   "props": {}
+  }
+ },
+ "classes": [
+  "FolderTileUnscaledConstants",
+  "TemplateFolderBase",
+  "TemplateFolder",
+  "TemplatePendingFolder",
+  "FolderTileConstants"
+ ],
+ "meta": {
+  "insns": 415,
+  "steps": 300,
+  "nodes": 18,
+  "roots": 14,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

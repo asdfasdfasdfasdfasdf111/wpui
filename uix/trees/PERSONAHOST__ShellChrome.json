@@ -1,0 +1,89 @@
+{
+ "schema": "uix-tree/1",
+ "name": "PERSONAHOST",
+ "source": "sysui/blobs/ShellChrome/uib_101.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:PERSONAHOST",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n2",
+   "type": "PersonaModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:PERSONAHOST",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n5"
+    ]
+   }
+  },
+  "n2": {
+   "type": "PersonaModel",
+   "typeIndex": 737,
+   "props": {
+    "Color": "?get",
+    "AnimationQueueEmptyCommand": "?sym#1",
+    "Size": [
+     67.0,
+     78.0
+    ]
+   }
+  },
+  "n3": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n4": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "props": {}
+  },
+  "n5": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "Host"
+   }
+  }
+ },
+ "classes": [
+  "PersonaHostModel",
+  "PersonaHost"
+ ],
+ "meta": {
+  "insns": 130,
+  "steps": 117,
+  "nodes": 5,
+  "roots": 4,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

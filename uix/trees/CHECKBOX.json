@@ -1,0 +1,207 @@
+{
+ "schema": "uix-tree/1",
+ "name": "CHECKBOX",
+ "source": "sysui/blobs/uixmobile/uib_06.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n6",
+  "n7",
+  "n8",
+  "n9"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:CHECKBOX",
+   "name": null,
+   "subtree": 9
+  },
+  {
+   "id": "n2",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "FocusRectCurrentVisibility",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:CHECKBOX",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n3",
+     "n10"
+    ]
+   }
+  },
+  "n2": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "props": {}
+  },
+  "n3": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "Background",
+    "Margins": "?static.CheckBoxPadding",
+    "Children": [
+     "n4"
+    ]
+   }
+  },
+  "n4": {
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "props": {
+    "Name": "BackgroundGraphic",
+    "MinimumSize": "?get",
+    "MaximumSize": "?get",
+    "Children": [
+     "n5"
+    ]
+   }
+  },
+  "n5": {
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "props": {
+    "Name": "Checkmark",
+    "Alignment": [
+     2,
+     2
+    ]
+   }
+  },
+  "n6": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n7": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "props": {}
+  },
+  "n8": {
+   "type": "FocusRectCurrentVisibility",
+   "typeIndex": 38,
+   "props": {}
+  },
+  "n9": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n10": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "Root",
+    "Alignment": [
+     1,
+     0
+    ],
+    "MouseInteractive": true,
+    "Children": [
+     "n11"
+    ]
+   }
+  },
+  "n11": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "Background",
+    "Layout": "HorizontalFlow",
+    "ChildAlignment": [
+     0,
+     1
+    ],
+    "MinimumSize": "?static.CheckBoxMinimumSize",
+    "Children": [
+     "n12",
+     "n14"
+    ]
+   }
+  },
+  "n12": {
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "props": {
+    "Name": "BackgroundGraphic",
+    "Margins": "?static.CheckBoxPadding",
+    "MinimumSize": "?prop#117",
+    "MaximumSize": "?prop#117",
+    "Children": [
+     "n13"
+    ]
+   }
+  },
+  "n13": {
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "props": {
+    "Name": "Checkmark",
+    "Alignment": [
+     2,
+     2
+    ]
+   }
+  },
+  "n14": {
+   "type": "staggerIndex",
+   "typeIndex": 545,
+   "props": {
+    "Name": "Text",
+    "WordWrap": true,
+    "LineSpacing": "?static.ThresholdBodyLeading",
+    "BoundsType": 7,
+    "Margins": "?static.CheckBoxLabelPadding",
+    "Alignment": [
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "classes": [
+  "CheckBoxBase",
+  "AccessibleCheckBoxBase",
+  "CheckBox",
+  "AccessibleCheckBox"
+ ],
+ "meta": {
+  "insns": 361,
+  "steps": 261,
+  "nodes": 14,
+  "roots": 6,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

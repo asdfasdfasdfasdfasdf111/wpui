@@ -1,0 +1,329 @@
+{
+ "schema": "uix-tree/1",
+ "name": "LOADINGRESUMING",
+ "source": "sysui/blobs/ShellChrome/uib_35.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n7",
+  "n21",
+  "n22",
+  "n23",
+  "n24",
+  "n25"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:LOADINGRESUMING",
+   "name": null,
+   "subtree": 14
+  },
+  {
+   "id": "n2",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "KeyFocus",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n21",
+   "type": "LoadingResumingState",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n22",
+   "type": "LoadingResumingState",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n23",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n24",
+   "type": "SizeAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n25",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:LOADINGRESUMING",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n8"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n3": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n4": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n5": {
+   "type": "KeyFocus",
+   "typeIndex": 148,
+   "props": {}
+  },
+  "n6": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n7": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n8": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Root",
+    "Children": [
+     "n9"
+    ]
+   }
+  },
+  "n9": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "BufferPanel",
+    "Children": [
+     "n10",
+     "n19"
+    ]
+   }
+  },
+  "n10": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "TextOverlay",
+    "Alignment": [
+     0,
+     2
+    ],
+    "Layout": "VerticalFlow",
+    "Visible": false,
+    "Animations": [
+     "n11",
+     "n14"
+    ],
+    "Children": [
+     "n17",
+     "n18"
+    ]
+   }
+  },
+  "n11": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Type": 1,
+    "Keyframes": [
+     "n12",
+     "n13"
+    ]
+   }
+  },
+  "n12": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0,
+    "Interpolation": [
+     3,
+     10.0
+    ]
+   }
+  },
+  "n13": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 1.0,
+    "Value": 1.0
+   }
+  },
+  "n14": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Type": 2,
+    "Keyframes": [
+     "n15",
+     "n16"
+    ]
+   }
+  },
+  "n15": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     2,
+     10.0
+    ]
+   }
+  },
+  "n16": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.10000000149011612,
+    "Value": 0.0
+   }
+  },
+  "n17": {
+   "type": "ProgressBar",
+   "typeIndex": 896,
+   "props": {
+    "Name": "ProgressBar",
+    "Style": "?static.LoadingResumingStyle",
+    "Margins": "?static.LoadingResuming_ProgressBarMargins",
+    "Alignment": [
+     4,
+     0
+    ],
+    "IsIndeterminate": true
+   }
+  },
+  "n18": {
+   "type": "Label",
+   "typeIndex": 218,
+   "props": {
+    "Name": "LoadingResumingLabel",
+    "Style": "?static.ThresholdBody",
+    "Alignment": [
+     2,
+     0
+    ],
+    "Content": "?call.Assets_DefaultMenuItemStylerPadding",
+    "AutomationId": "LoadingResumingLabel"
+   }
+  },
+  "n19": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "GraphicOverlay",
+    "Visible": false,
+    "Children": [
+     "n20"
+    ]
+   }
+  },
+  "n20": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "Graphic",
+    "SizingPolicy": 3,
+    "HorizontalAlignment": 1,
+    "VerticalAlignment": 1
+   }
+  },
+  "n21": {
+   "type": "LoadingResumingState",
+   "typeIndex": 918,
+   "props": {}
+  },
+  "n22": {
+   "type": "LoadingResumingState",
+   "typeIndex": 918,
+   "props": {}
+  },
+  "n23": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "Interval": 1000,
+    "AutoRepeat": false
+   }
+  },
+  "n24": {
+   "type": "SizeAnimation",
+   "typeIndex": 96,
+   "props": {}
+  },
+  "n25": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "Interval": 500,
+    "AutoRepeat": false
+   }
+  }
+ },
+ "classes": [
+  "LoadingResuming"
+ ],
+ "meta": {
+  "insns": 827,
+  "steps": 638,
+  "nodes": 25,
+  "roots": 12,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

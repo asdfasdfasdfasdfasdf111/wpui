@@ -1,0 +1,71 @@
+{
+ "schema": "uix-tree/1",
+ "name": "SYSTEMVIEWCHROMEACTIONSOVERLAY",
+ "source": "sysui/blobs/ShellChrome/uib_91.bin",
+ "roots": [
+  "n1",
+  "n4"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:SYSTEMVIEWCHROMEACTIONSOVERLAY",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n4",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:SYSTEMVIEWCHROMEACTIONSOVERLAY",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2",
+     "n3"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "SystemViewChromeActionsInvokeHost",
+    "AutomationId": "?get"
+   }
+  },
+  "n3": {
+   "type": "MouseViewChromeActionsGestureSource",
+   "typeIndex": 818,
+   "props": {
+    "Name": "MouseEdgeGestureSource",
+    "ViewChromeGestureCommand": "?sym#4",
+    "DisplayViewModel": "?sym#3",
+    "MouseCursorModel": "?get"
+   }
+  },
+  "n4": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  }
+ },
+ "classes": [
+  "SystemViewChromeActionsMouseInvokeOverlayInfo",
+  "SystemViewChromeActionsOverlayHost",
+  "SystemViewChromeActionsMouseOverlay"
+ ],
+ "meta": {
+  "insns": 82,
+  "steps": 82,
+  "nodes": 4,
+  "roots": 2,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

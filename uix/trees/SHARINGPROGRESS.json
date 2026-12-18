@@ -1,0 +1,96 @@
+{
+ "schema": "uix-tree/1",
+ "name": "SHARINGPROGRESS",
+ "source": "sysui/blobs/ShellChrome/uib_61.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:SHARINGPROGRESS",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n2",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "SharingProgressStyles",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:SHARINGPROGRESS",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n6"
+    ]
+   }
+  },
+  "n2": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n3": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n4": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n5": {
+   "type": "SharingProgressStyles",
+   "typeIndex": 870,
+   "props": {}
+  },
+  "n6": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "ContentSharingHost"
+   }
+  }
+ },
+ "classes": [
+  "SharingProgressMonitor",
+  "SharingProgressAdapter",
+  "SharingProgressStyles",
+  "ContentSharingBackgroundProgressHost"
+ ],
+ "meta": {
+  "insns": 173,
+  "steps": 165,
+  "nodes": 6,
+  "roots": 5,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

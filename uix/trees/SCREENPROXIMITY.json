@@ -1,0 +1,61 @@
+{
+ "schema": "uix-tree/1",
+ "name": "SCREENPROXIMITY",
+ "source": "sysui/blobs/ShellChrome/uib_60.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:SCREENPROXIMITY",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "ProximitySensor",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:SCREENPROXIMITY",
+   "typeIndex": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "ProximitySensor",
+   "typeIndex": 820,
+   "props": {}
+  },
+  "n3": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "Interval": "?static.CheckScreenCoveredInterval",
+    "AutoRepeat": false
+   }
+  }
+ },
+ "classes": [
+  "ScreenProximity"
+ ],
+ "meta": {
+  "insns": 92,
+  "steps": 87,
+  "nodes": 3,
+  "roots": 3,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

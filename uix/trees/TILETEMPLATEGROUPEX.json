@@ -1,0 +1,62 @@
+{
+ "schema": "uix-tree/1",
+ "name": "TILETEMPLATEGROUPEX",
+ "source": "startmenu/uib_30.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:TILETEMPLATEGROUPEX",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "CellRectangle",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:TILETEMPLATEGROUPEX",
+   "typeIndex": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {}
+  },
+  "n3": {
+   "type": "CellRectangle",
+   "typeIndex": 172,
+   "props": {
+    "Interval": 3000,
+    "AutoRepeat": false,
+    "Enabled": false
+   }
+  }
+ },
+ "classes": [
+  "TemplateGroupEx"
+ ],
+ "meta": {
+  "insns": 145,
+  "steps": 136,
+  "nodes": 3,
+  "roots": 3,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

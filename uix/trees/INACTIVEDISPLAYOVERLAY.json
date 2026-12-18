@@ -1,0 +1,203 @@
+{
+ "schema": "uix-tree/1",
+ "name": "INACTIVEDISPLAYOVERLAY",
+ "source": "sysui/blobs/ShellChrome/uib_31.bin",
+ "roots": [
+  "n1",
+  "n3",
+  "n4",
+  "n5",
+  "n14"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:INACTIVEDISPLAYOVERLAY",
+   "name": null,
+   "subtree": 10
+  },
+  {
+   "id": "n3",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "Handlebar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "CommandScrollQuactionIntoView",
+   "name": "Click",
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:INACTIVEDISPLAYOVERLAY",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2",
+     "n6"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "InactiveDisplayOverlayHost"
+   }
+  },
+  "n3": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {
+    "Source": "?call.PREVENT_WIPE_EDIT_LABEL"
+   }
+  },
+  "n4": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n5": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {
+    "Source": "glyphs://Segoe MDL2 Assets,128px!E815",
+    "TintColor": "?static.TextHighColor"
+   }
+  },
+  "n6": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Root",
+    "MouseInteractive": true,
+    "Layout": "Dock",
+    "Alignment": [
+     4,
+     4
+    ],
+    "Children": [
+     "n7"
+    ]
+   }
+  },
+  "n7": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Background",
+    "Children": [
+     "n8",
+     "n11"
+    ]
+   }
+  },
+  "n8": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "OverlayImagePanel",
+    "Alignment": [
+     2,
+     2
+    ],
+    "Children": [
+     "n9",
+     "n10"
+    ]
+   }
+  },
+  "n9": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "OverlayGlyph",
+    "StretchingPolicy": 0,
+    "Alignment": [
+     2,
+     2
+    ]
+   }
+  },
+  "n10": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "OverlayImage",
+    "SizingPolicy": 3,
+    "StretchingPolicy": 3,
+    "HorizontalAlignment": 1,
+    "VerticalAlignment": 1
+   }
+  },
+  "n11": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Alignment": [
+     2,
+     2
+    ],
+    "Layout": "n12",
+    "Children": [
+     "n13"
+    ]
+   }
+  },
+  "n12": {
+   "type": "HandlebarQuickTopEdge",
+   "typeIndex": 362,
+   "props": {
+    "Orientation": 1,
+    "Spacing": "?static.InactiveDisplayOverlay_Text_Spacing"
+   }
+  },
+  "n13": {
+   "type": "Label",
+   "typeIndex": 218,
+   "props": {
+    "Name": "Text",
+    "Alignment": [
+     2,
+     2
+    ],
+    "Style": "?static.InactiveDisplayOverlayText",
+    "AutomationId": "OverlayText"
+   }
+  },
+  "n14": {
+   "type": "CommandScrollQuactionIntoView",
+   "typeIndex": 165,
+   "props": {
+    "Name": "Click"
+   }
+  }
+ },
+ "classes": [
+  "InactiveDisplayOverlayAdapter",
+  "InactiveDisplayOverlayHost",
+  "InactiveDisplayOverlayUI"
+ ],
+ "meta": {
+  "insns": 367,
+  "steps": 354,
+  "nodes": 14,
+  "roots": 5,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

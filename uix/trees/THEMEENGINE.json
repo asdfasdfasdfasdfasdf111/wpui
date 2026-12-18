@@ -1,0 +1,78 @@
+{
+ "schema": "uix-tree/1",
+ "name": "THEMEENGINE",
+ "source": "sysui/blobs/uixmobile/uib_40.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:THEMEENGINE",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "AppToAppForwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:THEMEENGINE",
+   "typeIndex": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "props": {
+    "Source": "?call.Sealed",
+    "NineGrid": "?cast#525",
+    "ChromaReplacement": "?sym#10"
+   }
+  },
+  "n3": {
+   "type": "AppToAppForwardIn",
+   "typeIndex": 11,
+   "props": {
+    "Source": "?call.Sealed",
+    "NineGrid": "?cast#525",
+    "ChromaReplacement": "?sym#10"
+   }
+  },
+  "n4": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "props": {}
+  }
+ },
+ "classes": [
+  "ThemeEngine"
+ ],
+ "meta": {
+  "insns": 183,
+  "steps": 175,
+  "nodes": 4,
+  "roots": 4,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

@@ -1,0 +1,332 @@
+{
+ "schema": "uix-tree/1",
+ "name": "DOCKINGCONTROLLER",
+ "source": "sysui/blobs/ShellChrome/uib_27.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n7",
+  "n12",
+  "n13",
+  "n14",
+  "n16",
+  "n23"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:DOCKINGCONTROLLER",
+   "name": null,
+   "subtree": 7
+  },
+  {
+   "id": "n2",
+   "type": "AnimDuration",
+   "name": "HideMinimizedDockingController",
+   "subtree": 5
+  },
+  {
+   "id": "n7",
+   "type": "AnimDuration",
+   "name": "ShowMinimizedDockingController",
+   "subtree": 5
+  },
+  {
+   "id": "n12",
+   "type": "Orientation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n14",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n16",
+   "type": "SizeAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n23",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:DOCKINGCONTROLLER",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n15",
+     "n18"
+    ]
+   }
+  },
+  "n2": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "HideMinimizedDockingController",
+    "Type": 2,
+    "Keyframes": [
+     "n3",
+     "n4",
+     "n5",
+     "n6"
+    ],
+    "DockingControllerDisplayingMinimizedBar": "?sym#5"
+   }
+  },
+  "n3": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "props": {
+    "Time": 0.0,
+    "Value": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Interpolation": [
+     7,
+     0.10000000149011612,
+     0.8999999761581421,
+     0.20000000298023224,
+     1.0
+    ]
+   }
+  },
+  "n4": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "props": {
+    "Time": 0.6000000238418579,
+    "Value": [
+     0.0,
+     -48.0,
+     0.0
+    ],
+    "RelativeTo": 3
+   }
+  },
+  "n5": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "Value": 1.0
+   }
+  },
+  "n6": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.5299999713897705,
+    "Value": 0.0,
+    "RelativeTo": 3
+   }
+  },
+  "n7": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "ShowMinimizedDockingController",
+    "Type": 1,
+    "Keyframes": [
+     "n8",
+     "n9",
+     "n10",
+     "n11"
+    ]
+   }
+  },
+  "n8": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "props": {
+    "Time": 0.0,
+    "Value": [
+     0.0,
+     -48.0,
+     0.0
+    ],
+    "Interpolation": [
+     7,
+     0.10000000149011612,
+     0.8999999761581421,
+     0.20000000298023224,
+     1.0
+    ]
+   }
+  },
+  "n9": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "props": {
+    "Time": 0.6000000238418579,
+    "Value": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "RelativeTo": 3
+   }
+  },
+  "n10": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0
+   }
+  },
+  "n11": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.07000000029802322,
+    "Value": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n12": {
+   "type": "Orientation",
+   "typeIndex": 104,
+   "props": {}
+  },
+  "n13": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {
+    "Content": "n17"
+   }
+  },
+  "n14": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {
+    "Background": "?get"
+   }
+  },
+  "n15": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "DockingControllerMinimizedHost"
+   }
+  },
+  "n16": {
+   "type": "SizeAnimation",
+   "typeIndex": 96,
+   "props": {}
+  },
+  "n17": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {
+    "Source": "?static.DockingControllerMinimized_Logo",
+    "TintColor": "?get"
+   }
+  },
+  "n18": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Root",
+    "MouseInteractive": true,
+    "Alignment": [
+     0,
+     1
+    ],
+    "Children": [
+     "n19",
+     "n22"
+    ]
+   }
+  },
+  "n19": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Background",
+    "Padding": "?static.DockingControllerMinimized_MinimizedText_Padding",
+    "MinimumSize": "?static.DockingControllerMinimized_Background_Size",
+    "MaximumSize": "?static.DockingControllerMinimized_Background_Size",
+    "ChildAlignment": [
+     0,
+     3
+    ],
+    "Layout": "Dock",
+    "Children": [
+     "n20",
+     "n21"
+    ]
+   }
+  },
+  "n20": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "DisplayLogo",
+    "Margins": "?static.DockingControllerMinimized_DisplayLogo_Margins",
+    "LayoutInput": "Left"
+   }
+  },
+  "n21": {
+   "type": "Label",
+   "typeIndex": 218,
+   "props": {
+    "Name": "ConnectionStatus",
+    "Style": "?static.ThresholdCaption",
+    "Margins": "?static.DockingControllerMinimized_StatusText_Margins",
+    "AutomationId": "ConnectionStatus",
+    "LayoutInput": "Client"
+   }
+  },
+  "n22": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "HighContrastBar",
+    "Alignment": [
+     4,
+     3
+    ],
+    "MinimumSize": "?static.DockingControllerMinimized_HighContrastBarSize"
+   }
+  },
+  "n23": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {
+    "Priority": 2
+   }
+  }
+ },
+ "classes": [
+  "StaticResources",
+  "MinimizedDockingControllerAdapter",
+  "DockingControllerMinimizedHost",
+  "MinimizedUI",
+  "AccessibleMinimizedUI"
+ ],
+ "meta": {
+  "insns": 422,
+  "steps": 416,
+  "nodes": 23,
+  "roots": 8,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

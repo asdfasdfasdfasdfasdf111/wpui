@@ -1,0 +1,73 @@
+{
+ "schema": "uix-tree/1",
+ "name": "PHONE",
+ "source": "sysui/blobs/ShellChrome/uib_51.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:PHONE",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "ChromeAdapter",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:PHONE",
+   "typeIndex": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "ChromeAdapter",
+   "typeIndex": 715,
+   "props": {
+    "PhoneDisplayingMinimizedBar": "?get",
+    "PhoneDisplayingIncomingCall": "?get",
+    "PhoneDesiresSystemTray": "?get",
+    "PhoneDesiresPhoneSystemTrayIcons": "?get",
+    "PhoneRequiresSystemTrayHidden": "?get",
+    "PhoneDisplayingAnyFrameBasedUi": "?get",
+    "PhoneUiPermitsProgressIndicator": "?get",
+    "PhoneHasCalls": "?get",
+    "PhonePartiallyObscuringContent": "?get",
+    "PhoneUiOrientationAngle": "?call.PlaceholderText"
+   }
+  },
+  "n3": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  }
+ },
+ "classes": [
+  "Globals",
+  "CallProgressAdapter",
+  "SimSecurityAdapter",
+  "ECallDialerAdapter",
+  "ExpandedState"
+ ],
+ "meta": {
+  "insns": 633,
+  "steps": 508,
+  "nodes": 3,
+  "roots": 3,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

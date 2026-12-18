@@ -1,0 +1,288 @@
+{
+ "schema": "uix-tree/1",
+ "name": "AUTOSUGGEST",
+ "source": "sysui/blobs/uixmobile/uib_03.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n7",
+  "n13",
+  "n14",
+  "n15",
+  "n17",
+  "n18"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:AUTOSUGGEST",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n2",
+   "type": "SlideUp",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "AutoSuggestStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "NavigatedFromListItemHideAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "SearchBarListHolder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "DrillBackwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "DrillBackwardIn",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "AutoSuggestListItemStyle",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n18",
+   "type": "AutoSuggestListGroupHeaderStyle",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:AUTOSUGGEST",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n8"
+    ]
+   }
+  },
+  "n2": {
+   "type": "SlideUp",
+   "typeIndex": 68,
+   "props": {
+    "SingleSelect": true,
+    "SourceList": null,
+    "LayoutInput": "?typeof#566"
+   }
+  },
+  "n3": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n4": {
+   "type": "AutoSuggestStyle",
+   "typeIndex": 69,
+   "props": {}
+  },
+  "n5": {
+   "type": "NavigatedFromListItemHideAnimation",
+   "typeIndex": 70,
+   "props": {}
+  },
+  "n6": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n7": {
+   "type": "SearchBarListHolder",
+   "typeIndex": 568,
+   "props": {}
+  },
+  "n8": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "Root",
+    "Layout": "Dock",
+    "Children": [
+     "n9"
+    ]
+   }
+  },
+  "n9": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Layout": "Form",
+    "Children": [
+     "n10"
+    ]
+   }
+  },
+  "n10": {
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "props": {
+    "Name": "Background",
+    "HorizontalAlignment": 1,
+    "LayoutInput": "n11",
+    "Children": [
+     "n12"
+    ]
+   }
+  },
+  "n11": {
+   "type": "DrillBackwardIn",
+   "typeIndex": 203,
+   "props": {
+    "Left": [
+     4899,
+     0.0,
+     0.0
+    ],
+    "Right": [
+     4899,
+     1.0,
+     0.0
+    ],
+    "Top": [
+     4899,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "n12": {
+   "type": "List",
+   "typeIndex": 570,
+   "props": {
+    "Name": "List",
+    "AutomationId": "AutoSuggestList",
+    "Margins": "?MathAdd",
+    "Padding": "?static.AutoSuggestListPadding",
+    "ItemType": "?get",
+    "Selection": "?get",
+    "Grouping": "?get",
+    "GroupHeaderType": "?get",
+    "FooterType": "?get",
+    "EmptyListUIType": "?get",
+    "Style": "?static.NoPaddingListStyle"
+   }
+  },
+  "n13": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "props": {}
+  },
+  "n14": {
+   "type": "DrillBackwardIn",
+   "typeIndex": 203,
+   "props": {
+    "Left": [
+     4899,
+     0.0,
+     0.0
+    ],
+    "Right": [
+     4899,
+     1.0,
+     0.0
+    ],
+    "Top": [
+     4899,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "n15": {
+   "type": "DrillBackwardIn",
+   "typeIndex": 203,
+   "props": {
+    "Left": [
+     4899,
+     0.0,
+     0.0
+    ],
+    "Right": [
+     4899,
+     1.0,
+     0.0
+    ],
+    "Bottom": [
+     4899,
+     1.0,
+     0.0
+    ],
+    "AutoSuggestString": null
+   }
+  },
+  "n16": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n17": {
+   "type": "AutoSuggestListItemStyle",
+   "typeIndex": 84,
+   "props": {
+    "Style": "n16"
+   }
+  },
+  "n18": {
+   "type": "AutoSuggestListGroupHeaderStyle",
+   "typeIndex": 86,
+   "props": {}
+  }
+ },
+ "classes": [
+  "AutoSuggest",
+  "AutoSuggestUI",
+  "AutoSuggestEditBoxListItem",
+  "AutoSuggestListGroupHeader"
+ ],
+ "meta": {
+  "insns": 522,
+  "steps": 419,
+  "nodes": 18,
+  "roots": 12,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

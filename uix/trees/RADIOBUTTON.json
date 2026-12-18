@@ -1,0 +1,256 @@
+{
+ "schema": "uix-tree/1",
+ "name": "RADIOBUTTON",
+ "source": "sysui/blobs/uixmobile/uib_29.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n9",
+  "n10",
+  "n12",
+  "n17",
+  "n18",
+  "n19"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:RADIOBUTTON",
+   "name": null,
+   "subtree": 8
+  },
+  {
+   "id": "n2",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "RadioButtonModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "RadioButtonItemStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "PageAnimationBuilder",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n12",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "RadioButton",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n18",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "RadioButtonStyle",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:RADIOBUTTON",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n5",
+     "n13"
+    ]
+   }
+  },
+  "n2": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n3": {
+   "type": "RadioButtonModel",
+   "typeIndex": 249,
+   "props": {}
+  },
+  "n4": {
+   "type": "RadioButtonItemStyle",
+   "typeIndex": 250,
+   "props": {}
+  },
+  "n5": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "Background",
+    "Layout": "HorizontalFlow",
+    "ChildAlignment": [
+     0,
+     1
+    ],
+    "MinimumSize": "?static.RadioButtonMinimumSize",
+    "Children": [
+     "n6",
+     "n8"
+    ]
+   }
+  },
+  "n6": {
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "props": {
+    "Name": "BackgroundGraphic",
+    "MinimumSize": "?get",
+    "MaximumSize": "?get",
+    "Margins": "?static.RadioButtonPadding",
+    "Children": [
+     "n7"
+    ]
+   }
+  },
+  "n7": {
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "props": {
+    "Name": "Glyph"
+   }
+  },
+  "n8": {
+   "type": "staggerIndex",
+   "typeIndex": 545,
+   "props": {
+    "Name": "Text",
+    "WordWrap": true,
+    "BoundsType": 7,
+    "MaximumLines": 3,
+    "LineSpacing": "?static.RadioButtonLineSpacing",
+    "Margins": "?static.RadioButtonLabelPadding"
+   }
+  },
+  "n9": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n10": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "props": {
+    "Content": true,
+    "Visible": "?LogicalNot"
+   }
+  },
+  "n11": {
+   "type": "WheelContentAlpha",
+   "typeIndex": 64,
+   "props": {}
+  },
+  "n12": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n13": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Layout": "VerticalFlow",
+    "Children": [
+     "n14",
+     "n15"
+    ]
+   }
+  },
+  "n14": {
+   "type": "Label",
+   "typeIndex": 548,
+   "props": {
+    "Name": "TitleLabel",
+    "Style": "?static.MediumMid",
+    "WordWrap": true,
+    "AutomationId": "TitleLabel",
+    "AccessibleVisibility": 2
+   }
+  },
+  "n15": {
+   "type": "CheckBoxSlideOut",
+   "typeIndex": 555,
+   "props": {
+    "Name": "RadioButtonRepeater",
+    "AutomationId": "RadioButtonRepeater",
+    "ChildAlignment": [
+     1,
+     0
+    ],
+    "Layout": "VerticalFlow",
+    "ContentName": "#InlineContent0.0"
+   }
+  },
+  "n16": {
+   "type": "RadioButtonItemStyle",
+   "typeIndex": 250,
+   "props": {
+    "RadioButtonStyle": "?static.RadioButtonNormalStyle"
+   }
+  },
+  "n17": {
+   "type": "RadioButton",
+   "typeIndex": 252,
+   "props": {
+    "Model": "?RelationalEquals",
+    "GroupModel": "n11",
+    "RadioButtonItemStyle": "n16"
+   }
+  },
+  "n18": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n19": {
+   "type": "RadioButtonStyle",
+   "typeIndex": 253,
+   "props": {}
+  }
+ },
+ "classes": [
+  "RadioButtonModel",
+  "RadioButton",
+  "AccessibleRadioButton",
+  "RadioButtonGroup",
+  "AccessibleRadioButtonGroup",
+  "RadioButtonItemStyle"
+ ],
+ "meta": {
+  "insns": 451,
+  "steps": 415,
+  "nodes": 19,
+  "roots": 10,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

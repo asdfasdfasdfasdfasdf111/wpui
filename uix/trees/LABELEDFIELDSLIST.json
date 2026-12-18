@@ -1,0 +1,164 @@
+{
+ "schema": "uix-tree/1",
+ "name": "LABELEDFIELDSLIST",
+ "source": "sysui/blobs/uixmobile/uib_15.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n9",
+  "n11",
+  "n12"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:LABELEDFIELDSLIST",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n2",
+   "type": "SipHide",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "SearchBarContext",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "LabeledField",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n11",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n12",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:LABELEDFIELDSLIST",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n6",
+     "n10"
+    ]
+   }
+  },
+  "n2": {
+   "type": "SipHide",
+   "typeIndex": 230,
+   "props": {
+    "Spacing": "?get",
+    "Orientation": 1
+   }
+  },
+  "n3": {
+   "type": "SearchBarContext",
+   "typeIndex": 43,
+   "props": {}
+  },
+  "n4": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n5": {
+   "type": "LabeledFieldsListStyle",
+   "typeIndex": 168,
+   "props": {}
+  },
+  "n6": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Layout": "VerticalFlow",
+    "Children": [
+     "n7",
+     "n8"
+    ]
+   }
+  },
+  "n7": {
+   "type": "Label",
+   "typeIndex": 548,
+   "props": {
+    "Name": "HeaderLabel",
+    "WordWrap": true,
+    "MaximumLines": 2,
+    "AutomationId": "HeaderLabel"
+   }
+  },
+  "n8": {
+   "type": "CheckBoxSlideOut",
+   "typeIndex": 555,
+   "props": {
+    "Name": "Fields",
+    "AutomationId": "Fields",
+    "ContentName": "#InlineContent0.0"
+   }
+  },
+  "n9": {
+   "type": "LabeledField",
+   "typeIndex": 650,
+   "props": {
+    "Title": "?get",
+    "Value": "?get",
+    "Style": "n5"
+   }
+  },
+  "n10": {
+   "type": "Label",
+   "typeIndex": 548,
+   "props": {
+    "Name": "FieldLabel",
+    "WordWrap": true,
+    "TextFlowDirection": 1
+   }
+  },
+  "n11": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n12": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  }
+ },
+ "classes": [
+  "LabeledFieldsList",
+  "LabeledField",
+  "LabeledFieldData"
+ ],
+ "meta": {
+  "insns": 143,
+  "steps": 143,
+  "nodes": 12,
+  "roots": 7,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

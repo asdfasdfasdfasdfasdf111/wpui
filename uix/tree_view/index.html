@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UIX 对象树可视化 — 索引</title>
+<style>
+:root{--bg:#f5f5f8;--fg:#1c1c22;--muted:#6a6a78;--line:#d9d9e2;--accent:#2b6cb0;}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+header{padding:16px 22px;background:#fff;border-bottom:1px solid var(--line)}
+h1{margin:0 0 4px;font-size:20px}
+.note{font-size:12.5px;color:#7a4b00;background:#fff6df;border:1px solid #f0dca6;border-radius:5px;padding:8px 10px;margin-top:8px;max-width:900px}
+main{padding:18px 22px;max-width:1100px}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+th{background:#f0f0f6;font-size:12px;color:var(--muted);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+code{background:#eeeef4;border-radius:3px;padding:0 3px;font-size:12px}
+footer{padding:10px 22px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header><h1>UIX 对象树可视化 — 索引</h1><div>由 <code>tree_view.py</code> 生成：把 <code>trees/*.json</code>（uix-tree/1）变成单文件 HTML，数据内联，file:// 直接开。</div><div class="note">⚠ <b>这是逆向来的对象树（近似）</b>，不是运行时真对象树：由 uix_tree.py 在 uix_vm 之上「执行」UIX 对象区字节码（块级覆盖扫描，无 export 入口表）；分支条件多为 UNK、没有真类型系统、同 blob 的多个 class 共用一个 <code>this</code>。</div></header>
+<main><table><thead><tr><th>树</th><th>source</th><th>nodes</th><th>roots</th><th>classes</th><th>insns</th><th>steps</th><th>meta.note</th></tr></thead><tbody><tr><td><a href="STARTPAGE.html"><b>STARTPAGE</b></a></td><td><code>startmenu/uib_10.bin</code></td><td class=num>93</td><td class=num>58</td><td class=num>12</td><td class=num>2779</td><td class=num>2523</td><td>approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个</td></tr>
+<tr><td><a href="APPLICATIONSPAGE.html"><b>APPLICATIONSPAGE</b></a></td><td><code>startmenu/uib_00.bin</code></td><td class=num>145</td><td class=num>61</td><td class=num>22</td><td class=num>3777</td><td class=num>3359</td><td>approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个</td></tr>
+<tr><td><a href="GRIDCELL.html"><b>GRIDCELL</b></a></td><td><code>startmenu/uib_38.bin</code></td><td class=num>128</td><td class=num>76</td><td class=num>6</td><td class=num>2835</td><td class=num>2383</td><td>approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个</td></tr>
+<tr><td><a href="TILETEMPLATEDEFAULT.html"><b>TILETEMPLATEDEFAULT</b></a></td><td><code>startmenu/uib_31.bin</code></td><td class=num>9</td><td class=num>2</td><td class=num>1</td><td class=num>311</td><td class=num>305</td><td>approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个</td></tr></tbody></table><p>每页：左侧可折叠树（节点显示 type）· 右侧 props / Children / 被引用 / pc · 顶部有搜索框（type / 属性名 / 值 / 节点 id）。</p></main><footer>uix/tree_view/index.html</footer></body></html>

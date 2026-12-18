@@ -1,0 +1,710 @@
+{
+ "schema": "uix-tree/1",
+ "name": "MAIN",
+ "source": "startmenu/uib_07.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n9",
+  "n10",
+  "n30",
+  "n31",
+  "n32",
+  "n33",
+  "n34",
+  "n35",
+  "n36",
+  "n37",
+  "n42",
+  "n43",
+  "n45",
+  "n46",
+  "n47",
+  "n50",
+  "n51",
+  "n52",
+  "n53",
+  "n54",
+  "n55",
+  "n56",
+  "n57"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:MAIN",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n2",
+   "type": "DirectoryEntry",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "Directory",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "StartPageModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "SystemTrayOptions",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "StartPageModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "private_Click",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n30",
+   "type": "MessageBox",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n31",
+   "type": "MessageBox",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n32",
+   "type": "MessageBox",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n33",
+   "type": "MessageBox",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n34",
+   "type": "MessageBox",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n35",
+   "type": "MessageBox",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n36",
+   "type": "MessageBox",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n37",
+   "type": "StartPageModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n42",
+   "type": "MessageBox",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n43",
+   "type": "MessageBox",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n45",
+   "type": "MessageBoxOption",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n46",
+   "type": "CatastrophicErrorHelper",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n47",
+   "type": "ClearButton",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n50",
+   "type": "StartPageModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n51",
+   "type": "PageState",
+   "name": "PageState",
+   "subtree": 1
+  },
+  {
+   "id": "n52",
+   "type": "List",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n53",
+   "type": "List",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n54",
+   "type": "CellRectangle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n55",
+   "type": "CellRectangle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n56",
+   "type": "EscalatorMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n57",
+   "type": "MessageBox",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:MAIN",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n6",
+     "n48"
+    ]
+   }
+  },
+  "n2": {
+   "type": "DirectoryEntry",
+   "typeIndex": 435,
+   "props": {
+    "UI": "res://StartMenu!Main.uix#DefaultPage",
+    "Transition": 7
+   }
+  },
+  "n3": {
+   "type": "Directory",
+   "typeIndex": 437,
+   "props": {}
+  },
+  "n4": {
+   "type": "StartPageModel",
+   "typeIndex": 129,
+   "props": {
+    "BackgroundColor": "?get"
+   }
+  },
+  "n5": {
+   "type": "SystemTrayOptions",
+   "typeIndex": 441,
+   "props": {
+    "Opacity": 0.0
+   }
+  },
+  "n6": {
+   "type": "ApplicationOrderRefreshPending",
+   "typeIndex": 225,
+   "props": {
+    "Layout": "Dock",
+    "Children": [
+     "n7"
+    ]
+   }
+  },
+  "n7": {
+   "type": "ApplicationOrderRefreshPending",
+   "typeIndex": 225,
+   "props": {
+    "Name": "RootVertical",
+    "Orientation": 1,
+    "Alignment": [
+     1,
+     3
+    ],
+    "LayoutInput": "Client",
+    "Children": [
+     "n8"
+    ]
+   }
+  },
+  "n8": {
+   "type": "Default",
+   "typeIndex": 468,
+   "props": {
+    "Name": "Start",
+    "PopupManager": "?sym#23",
+    "Animations": [
+     "?static.TurnstileLayerIn",
+     "?static.TurnstileLayerOut"
+    ]
+   }
+  },
+  "n9": {
+   "type": "StartPageModel",
+   "typeIndex": 129,
+   "props": {}
+  },
+  "n10": {
+   "type": "private_Click",
+   "typeIndex": 45,
+   "props": {}
+  },
+  "n11": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {
+    "Title": "?call.Width",
+    "Message": "?call.Width"
+   }
+  },
+  "n12": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {}
+  },
+  "n13": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {
+    "Margins": "n44",
+    "Tiles": "?call.Now",
+    "Applications": "?call.IsEastAsianUserLocale",
+    "RecentlyInstalledApplications": "?call.START_PAGE_CALENDAR_DATEFORMAT_EA"
+   }
+  },
+  "n14": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {}
+  },
+  "n15": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {}
+  },
+  "n16": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {
+    "Source": [
+     "n17"
+    ]
+   }
+  },
+  "n17": {
+   "type": "MessageBoxOption",
+   "typeIndex": 371,
+   "props": {
+    "Label": "?call.Width",
+    "IsCancel": true
+   }
+  },
+  "n18": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {
+    "Source": [
+     "n19",
+     "n20"
+    ]
+   }
+  },
+  "n19": {
+   "type": "MessageBoxOption",
+   "typeIndex": 371,
+   "props": {
+    "Label": "?call.Width",
+    "Clicked": "n11"
+   }
+  },
+  "n20": {
+   "type": "MessageBoxOption",
+   "typeIndex": 371,
+   "props": {
+    "Label": "?call.Width",
+    "IsCancel": true
+   }
+  },
+  "n21": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {
+    "Source": [
+     "n22",
+     "n23"
+    ]
+   }
+  },
+  "n22": {
+   "type": "MessageBoxOption",
+   "typeIndex": 371,
+   "props": {
+    "Label": "?call.Width",
+    "Clicked": "n12"
+   }
+  },
+  "n23": {
+   "type": "MessageBoxOption",
+   "typeIndex": 371,
+   "props": {
+    "Label": "?call.Width",
+    "IsCancel": true
+   }
+  },
+  "n24": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {
+    "Source": [
+     "n25",
+     "n26"
+    ]
+   }
+  },
+  "n25": {
+   "type": "MessageBoxOption",
+   "typeIndex": 371,
+   "props": {
+    "Label": "?call.Width",
+    "Clicked": "n13"
+   }
+  },
+  "n26": {
+   "type": "MessageBoxOption",
+   "typeIndex": 371,
+   "props": {
+    "Label": "?call.Width",
+    "IsCancel": true
+   }
+  },
+  "n27": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {
+    "Source": [
+     "n28",
+     "n29"
+    ]
+   }
+  },
+  "n28": {
+   "type": "MessageBoxOption",
+   "typeIndex": 371,
+   "props": {
+    "Label": "?call.Width",
+    "Clicked": "n14"
+   }
+  },
+  "n29": {
+   "type": "MessageBoxOption",
+   "typeIndex": 371,
+   "props": {
+    "Label": "?call.Width",
+    "Clicked": "n15",
+    "IsCancel": true
+   }
+  },
+  "n30": {
+   "type": "MessageBox",
+   "typeIndex": 134,
+   "props": {
+    "PopupManager": "?sym#23",
+    "Title": "?call.Width",
+    "Message": "?call.Width",
+    "MessageBoxOptions": "n21",
+    "MessageBoxCategory": 1
+   }
+  },
+  "n31": {
+   "type": "MessageBox",
+   "typeIndex": 134,
+   "props": {
+    "PopupManager": "?sym#23",
+    "Title": "?call.Width",
+    "Message": "?call.Width",
+    "MessageBoxOptions": "n18",
+    "MessageBoxCategory": 1
+   }
+  },
+  "n32": {
+   "type": "MessageBox",
+   "typeIndex": 134,
+   "props": {
+    "PopupManager": "?sym#23",
+    "Title": "?call.Width",
+    "Message": "?call.Width",
+    "MessageBoxOptions": "n24",
+    "MessageBoxCategory": 1
+   }
+  },
+  "n33": {
+   "type": "MessageBox",
+   "typeIndex": 134,
+   "props": {
+    "PopupManager": "?sym#23",
+    "Title": "?call.Width",
+    "Message": "?call.Width",
+    "MessageBoxOptions": "n24",
+    "MessageBoxCategory": 1,
+    "Enabled": true
+   }
+  },
+  "n34": {
+   "type": "MessageBox",
+   "typeIndex": 134,
+   "props": {
+    "PopupManager": "?sym#23",
+    "Title": "?call.Width",
+    "Message": "?call.Width",
+    "MessageBoxOptions": "n16",
+    "MessageBoxCategory": 1
+   }
+  },
+  "n35": {
+   "type": "MessageBox",
+   "typeIndex": 134,
+   "props": {
+    "PopupManager": "?sym#23",
+    "Title": "?call.Width",
+    "Message": "?call.Width",
+    "MessageBoxOptions": "n16",
+    "MessageBoxCategory": 1
+   }
+  },
+  "n36": {
+   "type": "MessageBox",
+   "typeIndex": 134,
+   "props": {
+    "PopupManager": "?sym#23",
+    "Title": "?call.Width",
+    "Message": "?call.Width",
+    "MessageBoxOptions": "n27",
+    "MessageBoxCategory": 1
+   }
+  },
+  "n37": {
+   "type": "StartPageModel",
+   "typeIndex": 129,
+   "props": {
+    "LongIdle": false,
+    "InKidZone": "?prop#1302",
+    "InAppCorner": "?call.IconGraphicUri",
+    "IsLockdownActive": "?call.IsLargeWithContent",
+    "ResetPositionRequested": false,
+    "InEscalator": "?LogicalNot",
+    "PopupManager": "?call.LargeContentTextContentChangeHide",
+    "SearchBarUIEnabled": false,
+    "LogicallyVisible": false,
+    "Obscured": "?sym#23"
+   }
+  },
+  "n38": {
+   "type": "MessageBoxOption",
+   "typeIndex": 371,
+   "props": {
+    "Label": "?call.Width",
+    "LongIdle": true
+   }
+  },
+  "n39": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {
+    "Source": [
+     "n38"
+    ],
+    "KidZoneWelcomeDisplayed": true
+   }
+  },
+  "n40": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {
+    "Source": [
+     "n38",
+     "?static.MessageBoxCancelOption"
+    ]
+   }
+  },
+  "n41": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {}
+  },
+  "n42": {
+   "type": "MessageBox",
+   "typeIndex": 134,
+   "props": {
+    "Title": "?call.Width",
+    "Message": "?call.Width",
+    "MessageBoxOptions": "n39",
+    "MessageBoxCategory": 1,
+    "Dismissed": "n41",
+    "PopupManager": 1
+   }
+  },
+  "n43": {
+   "type": "MessageBox",
+   "typeIndex": 134,
+   "props": {
+    "Title": "?call.Width",
+    "Message": "?call.Width",
+    "MessageBoxOptions": "n40",
+    "MessageBoxCategory": 2,
+    "PopupManager": 1
+   }
+  },
+  "n44": {
+   "type": "private_ListProperties",
+   "typeIndex": 22,
+   "props": {}
+  },
+  "n45": {
+   "type": "MessageBoxOption",
+   "typeIndex": 371,
+   "props": {
+    "Label": "?get",
+    "IsCancel": true
+   }
+  },
+  "n46": {
+   "type": "CatastrophicErrorHelper",
+   "typeIndex": 477,
+   "props": {
+    "PopupManager": "?call.LargeContentTextContentChangeHide"
+   }
+  },
+  "n47": {
+   "type": "ClearButton",
+   "typeIndex": 4,
+   "props": {}
+  },
+  "n48": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "props": {
+    "Layout": "Form",
+    "Children": [
+     "n49"
+    ]
+   }
+  },
+  "n49": {
+   "type": "StartPage",
+   "typeIndex": 454,
+   "props": {
+    "Name": "StartPage",
+    "AutomationId": "StartPage"
+   }
+  },
+  "n50": {
+   "type": "StartPageModel",
+   "typeIndex": 129,
+   "props": {}
+  },
+  "n51": {
+   "type": "PageState",
+   "typeIndex": 130,
+   "props": {
+    "Name": "PageState"
+   }
+  },
+  "n52": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {
+    "Priority": 2
+   }
+  },
+  "n53": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {
+    "Priority": 2
+   }
+  },
+  "n54": {
+   "type": "CellRectangle",
+   "typeIndex": 172,
+   "props": {
+    "Interval": 1000,
+    "AutoRepeat": false
+   }
+  },
+  "n55": {
+   "type": "CellRectangle",
+   "typeIndex": 172,
+   "props": {
+    "Interval": 30000,
+    "AutoRepeat": false,
+    "Enabled": true
+   }
+  },
+  "n56": {
+   "type": "EscalatorMode",
+   "typeIndex": 476,
+   "props": {}
+  },
+  "n57": {
+   "type": "MessageBox",
+   "typeIndex": 134,
+   "props": {
+    "PopupManager": null
+   }
+  }
+ },
+ "classes": [
+  "Directory",
+  "Frame",
+  "DefaultPage",
+  "CatastrophicErrorHelper",
+  "Default"
+ ],
+ "meta": {
+  "insns": 1614,
+  "steps": 1547,
+  "nodes": 57,
+  "roots": 28,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

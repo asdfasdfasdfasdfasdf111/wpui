@@ -1,0 +1,192 @@
+{
+ "schema": "uix-tree/1",
+ "name": "KEYPADALPHANUMERIC",
+ "source": "sysui/blobs/ShellChrome/uib_33.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n12",
+  "n13",
+  "n14"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:KEYPADALPHANUMERIC",
+   "name": null,
+   "subtree": 9
+  },
+  {
+   "id": "n2",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "Handlebar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n12",
+   "type": "SipOverlayInfo",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
+   "type": "ButtonModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "KeypadButtonStyle",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:KEYPADALPHANUMERIC",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n5"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n3": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n4": {
+   "type": "LockPasswordEditBoxModel",
+   "typeIndex": 281,
+   "props": {
+    "InputEnabled": true,
+    "InputScope": "?sym#1"
+   }
+  },
+  "n5": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Root",
+    "Layout": "Dock",
+    "Alignment": [
+     1,
+     1
+    ],
+    "Children": [
+     "n6",
+     "n7",
+     "n8"
+    ]
+   }
+  },
+  "n6": {
+   "type": "SipUI",
+   "typeIndex": 490,
+   "props": {
+    "Name": "SipHost",
+    "Id": "?sym#0",
+    "LayoutInput": "Client",
+    "OverlayHandler": "?sym#7",
+    "Alignment": [
+     1,
+     1
+    ]
+   }
+  },
+  "n7": {
+   "type": "KeypadDisplayArea",
+   "typeIndex": 370,
+   "props": {
+    "Name": "DisplayArea",
+    "AllowEnterButton": false,
+    "KeypadModel": "?sym#10",
+    "EditBoxModel": "n4",
+    "LayoutInput": "Top",
+    "TransparentBackground": false
+   }
+  },
+  "n8": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "ButtonPanel",
+    "LayoutInput": "Bottom",
+    "Margins": "?static.Keypad_ButtonGridMargins",
+    "Layout": "n9",
+    "Children": [
+     "n10",
+     "n11"
+    ]
+   }
+  },
+  "n9": {
+   "type": "RawSizeAnimation",
+   "typeIndex": 254,
+   "props": {
+    "Columns": 2,
+    "Spacing": "?static.Keypad_ButtonGridSpacing"
+   }
+  },
+  "n10": {
+   "type": "KeypadButton",
+   "typeIndex": 686,
+   "props": {
+    "Name": "LeftFnKey",
+    "AutomationId": "LeftFnKey"
+   }
+  },
+  "n11": {
+   "type": "KeypadButton",
+   "typeIndex": 686,
+   "props": {
+    "Name": "RightFnKey",
+    "AutomationId": "RightFnKey"
+   }
+  },
+  "n12": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 368,
+   "props": {
+    "Id": "?sym#0",
+    "DisplayViewModel": null,
+    "SipPreferredVisibility": true
+   }
+  },
+  "n13": {
+   "type": "ButtonModel",
+   "typeIndex": 279,
+   "props": {}
+  },
+  "n14": {
+   "type": "KeypadButtonStyle",
+   "typeIndex": 36,
+   "props": {}
+  }
+ },
+ "classes": [
+  "Keyboard",
+  "KeypadButton"
+ ],
+ "meta": {
+  "insns": 342,
+  "steps": 338,
+  "nodes": 14,
+  "roots": 6,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "schema": "uix-tree/1",
+ "name": "OVERLAYS",
+ "source": "sysui/blobs/ShellChrome/uib_50.bin",
+ "roots": [
+  "n1",
+  "n5"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:OVERLAYS",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n5",
+   "type": "OverlayHost",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:OVERLAYS",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2",
+     "n6"
+    ]
+   }
+  },
+  "n2": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Children": [
+     "n3",
+     "n4"
+    ]
+   }
+  },
+  "n3": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "DebugOverlay"
+   }
+  },
+  "n4": {
+   "type": "CollapseMenus",
+   "typeIndex": 258,
+   "props": {
+    "Name": "Repeater",
+    "ContentName": "#InlineContent0.0"
+   }
+  },
+  "n5": {
+   "type": "OverlayHost",
+   "typeIndex": 932,
+   "props": {
+    "Uri": "?sym#4"
+   }
+  },
+  "n6": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "Host"
+   }
+  }
+ },
+ "classes": [
+  "Overlays",
+  "OverlayHost"
+ ],
+ "meta": {
+  "insns": 61,
+  "steps": 58,
+  "nodes": 6,
+  "roots": 2,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

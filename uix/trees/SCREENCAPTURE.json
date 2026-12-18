@@ -1,0 +1,188 @@
+{
+ "schema": "uix-tree/1",
+ "name": "SCREENCAPTURE",
+ "source": "sysui/blobs/ShellChrome/uib_59.bin",
+ "roots": [
+  "n1",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n7",
+  "n11"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:SCREENCAPTURE",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n3",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "SizeAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "SizeAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "AnimDuration",
+   "name": "ScreenCaptureFadeIn",
+   "subtree": 4
+  },
+  {
+   "id": "n11",
+   "type": "AnimDuration",
+   "name": "ScreenCaptureFadeOut",
+   "subtree": 3
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:SCREENCAPTURE",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2"
+    ]
+   }
+  },
+  "n2": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Root",
+    "Layout": "Popup",
+    "Background": "?call.QuickSettings_Margins",
+    "Visible": false
+   }
+  },
+  "n3": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "AutoRepeat": false,
+    "Interval": 2000,
+    "Enabled": false
+   }
+  },
+  "n4": {
+   "type": "SizeAnimation",
+   "typeIndex": 96,
+   "props": {}
+  },
+  "n5": {
+   "type": "SizeAnimation",
+   "typeIndex": 96,
+   "props": {}
+  },
+  "n6": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {
+    "Priority": 2
+   }
+  },
+  "n7": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "ScreenCaptureFadeIn",
+    "Type": 1,
+    "Keyframes": [
+     "n8",
+     "n9",
+     "n10"
+    ]
+   }
+  },
+  "n8": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0,
+    "RelativeTo": 1
+   }
+  },
+  "n9": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.10000000149011612,
+    "Value": 1.0
+   }
+  },
+  "n10": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.20000000298023224,
+    "Value": 1.0
+   }
+  },
+  "n11": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "ScreenCaptureFadeOut",
+    "Type": 2,
+    "Keyframes": [
+     "n12",
+     "n13"
+    ]
+   }
+  },
+  "n12": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "Value": 1.0,
+    "Interpolation": [
+     3,
+     150.0
+    ],
+    "RelativeTo": 1
+   }
+  },
+  "n13": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.5,
+    "Value": 0.0
+   }
+  }
+ },
+ "classes": [
+  "ScreenCapture",
+  "Animations"
+ ],
+ "meta": {
+  "insns": 402,
+  "steps": 319,
+  "nodes": 13,
+  "roots": 7,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

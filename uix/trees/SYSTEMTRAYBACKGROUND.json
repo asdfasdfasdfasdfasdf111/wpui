@@ -1,0 +1,94 @@
+{
+ "schema": "uix-tree/1",
+ "name": "SYSTEMTRAYBACKGROUND",
+ "source": "sysui/blobs/ShellChrome/uib_77.bin",
+ "roots": [
+  "n1",
+  "n5"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:SYSTEMTRAYBACKGROUND",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n5",
+   "type": "SystemTraySlider",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:SYSTEMTRAYBACKGROUND",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2",
+     "n6"
+    ]
+   }
+  },
+  "n2": {
+   "type": "actionCenterPanelLayoutInput",
+   "typeIndex": 257,
+   "props": {
+    "Name": "MainClip",
+    "Orientation": 1,
+    "ShowNear": false,
+    "Children": [
+     "n3"
+    ]
+   }
+  },
+  "n3": {
+   "type": "actionCenterPanelLayoutInput",
+   "typeIndex": 257,
+   "props": {
+    "Name": "HorizontalClip",
+    "Orientation": 0,
+    "ShowNear": false,
+    "Children": [
+     "n4"
+    ]
+   }
+  },
+  "n4": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "SystemTrayHost",
+    "AutomationId": "?get"
+   }
+  },
+  "n5": {
+   "type": "SystemTraySlider",
+   "typeIndex": 813,
+   "props": {
+    "StartBigLayoutRotation": "?get"
+   }
+  },
+  "n6": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Background",
+    "Layout": "Form"
+   }
+  }
+ },
+ "classes": [
+  "SystemTrayBackgroundOverlayHost",
+  "SystemTrayBackground"
+ ],
+ "meta": {
+  "insns": 228,
+  "steps": 199,
+  "nodes": 6,
+  "roots": 2,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "schema": "uix-tree/1",
+ "name": "LOCKAPP",
+ "source": "sysui/blobs/ShellChrome/uib_36.bin",
+ "roots": [
+  "n1",
+  "n5",
+  "n6",
+  "n7",
+  "n8",
+  "n12",
+  "n15"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:LOCKAPP",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n5",
+   "type": "ActionCenterPanelRightOffset",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "AnimDuration",
+   "name": "HideSlide",
+   "subtree": 4
+  },
+  {
+   "id": "n12",
+   "type": "AnimDuration",
+   "name": "ShowAnimation",
+   "subtree": 3
+  },
+  {
+   "id": "n15",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:LOCKAPP",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2",
+     "n3"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "LockAppPanelHost",
+    "AutomationId": "?get"
+   }
+  },
+  "n3": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "MainPanel",
+    "Children": [
+     "n4"
+    ]
+   }
+  },
+  "n4": {
+   "type": "EatSipBubbledClicks",
+   "typeIndex": 898,
+   "props": {
+    "Name": "LockAppContent",
+    "CompositionHandle": [
+     -1,
+     -1
+    ],
+    "Visible": false,
+    "LayoutInput": "?sym#5"
+   }
+  },
+  "n5": {
+   "type": "ActionCenterPanelRightOffset",
+   "typeIndex": 266,
+   "props": {
+    "ContributesToHeight": false,
+    "ContributesToWidth": false
+   }
+  },
+  "n6": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {
+    "Priority": 2
+   }
+  },
+  "n7": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {
+    "Priority": 2
+   }
+  },
+  "n8": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "HideSlide",
+    "Type": 2,
+    "Keyframes": [
+     "n9",
+     "n10"
+    ]
+   }
+  },
+  "n9": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     2,
+     10.0
+    ]
+   }
+  },
+  "n10": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "props": {
+    "Time": 0.4000000059604645,
+    "Value": "n11"
+   }
+  },
+  "n11": {
+   "type": "BarWasCollapsedWhenDragStarted",
+   "typeIndex": 13,
+   "props": {
+    "Y": "?MathMultiply"
+   }
+  },
+  "n12": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "ShowAnimation",
+    "Type": 1,
+    "Keyframes": [
+     "n13",
+     "n14"
+    ]
+   }
+  },
+  "n13": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "Value": 1.0
+   }
+  },
+  "n14": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.10000000149011612,
+    "Value": 1.0
+   }
+  },
+  "n15": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "AutoRepeat": false
+   }
+  }
+ },
+ "classes": [
+  "LockAppComponentInfo",
+  "LockAppHost",
+  "LockAppHostUI"
+ ],
+ "meta": {
+  "insns": 400,
+  "steps": 371,
+  "nodes": 15,
+  "roots": 7,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

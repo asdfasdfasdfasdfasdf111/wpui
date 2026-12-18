@@ -1,0 +1,205 @@
+{
+ "schema": "uix-tree/1",
+ "name": "TILETEMPLATEDEEPLINK",
+ "source": "startmenu/uib_16.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n17"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:TILETEMPLATEDEEPLINK",
+   "name": null,
+   "subtree": 14
+  },
+  {
+   "id": "n2",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "AsyncHelper",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:TILETEMPLATEDEEPLINK",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n4"
+    ]
+   }
+  },
+  "n2": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {}
+  },
+  "n3": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {}
+  },
+  "n4": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "Root",
+    "Children": [
+     "n5",
+     "n6"
+    ]
+   }
+  },
+  "n5": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "HighContrastBorder",
+    "StretchingPolicy": 1
+   }
+  },
+  "n6": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "BackgroundGraphic",
+    "Children": [
+     "n7",
+     "n13",
+     "n16"
+    ]
+   }
+  },
+  "n7": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "props": {
+    "Name": "TextPanel",
+    "Alignment": [
+     1,
+     3
+    ],
+    "Layout": "n8",
+    "Children": [
+     "n9",
+     "n11"
+    ]
+   }
+  },
+  "n8": {
+   "type": "ListHelper",
+   "typeIndex": 216,
+   "props": {
+    "Orientation": 1,
+    "Spacing": "?static.TileTemplateTitleSubtitleSpacing"
+   }
+  },
+  "n9": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "SubtitleText",
+    "BoundsType": 7,
+    "Style": "n10"
+   }
+  },
+  "n10": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceSemiLight",
+    "FontSize": "?static.TileTemplateTileTitleFontSize"
+   }
+  },
+  "n11": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "TitleText",
+    "BoundsType": 7,
+    "Style": "n12"
+   }
+  },
+  "n12": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceNormal",
+    "FontSize": "?static.TileTemplateTileTitleFontSize"
+   }
+  },
+  "n13": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "props": {
+    "Name": "ContentPanel",
+    "Alignment": [
+     1,
+     1
+    ],
+    "Children": [
+     "n14"
+    ]
+   }
+  },
+  "n14": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "ContentText",
+    "FadeSize": 1.0,
+    "WordWrap": true,
+    "DisableEmergencyBreaks": true,
+    "BoundsType": 7,
+    "Style": "n15"
+   }
+  },
+  "n15": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceNormal",
+    "FontSize": "?static.TileTemplateLargeFontSize",
+    "LineSpacing": "?static.TileTemplateLargeLineSpacing"
+   }
+  },
+  "n16": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "IconGraphic"
+   }
+  },
+  "n17": {
+   "type": "AsyncHelper",
+   "typeIndex": 97,
+   "props": {}
+  }
+ },
+ "classes": [
+  "TemplateDeepLink"
+ ],
+ "meta": {
+  "insns": 471,
+  "steps": 402,
+  "nodes": 17,
+  "roots": 4,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

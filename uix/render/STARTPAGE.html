@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UIX 对象树 · STARTPAGE</title>
+<style>
+:root{--bg:#000;--fg:#fff;--dim:#8a8f98;--line:#23262b;--panel:#0b0c0e;--accent:#0078d4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font:13px/1.45 "Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+     -webkit-font-smoothing:antialiased;padding-bottom:60px}
+header{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.95);border-bottom:1px solid var(--line);
+       padding:10px 16px 8px;backdrop-filter:blur(4px)}
+h1{font-size:15px;margin:0 0 3px;letter-spacing:.06em;font-weight:600;text-transform:uppercase}
+h1 .nm{color:var(--accent);margin-left:6px}
+.stats{font-size:11.5px;color:var(--dim)}
+.stats b{color:#fff;font-weight:600}
+.note{margin-top:5px;font-size:11px;color:#b9a06a;border-left:2px solid #b9a06a;padding-left:7px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px}
+.tools button{font:inherit;font-size:11.5px;color:#fff;background:#14171a;border:1px solid #33383e;
+              padding:3px 9px;cursor:pointer;border-radius:0}
+.tools button:hover{background:#23282d;border-color:#5a636c}
+.tools input{font:inherit;font-size:11.5px;color:#fff;background:#0f1113;border:1px solid #33383e;
+             padding:3px 8px;min-width:190px;border-radius:0}
+.tools input:focus{outline:none;border-color:var(--accent)}
+#hitcount{font-size:11px;color:var(--dim)}
+.legend{display:flex;gap:5px 10px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;color:var(--dim)}
+.legend .lg{display:inline-flex;align-items:center;gap:4px}
+.legend i{width:9px;height:9px;display:inline-block}
+main{padding:14px 16px 30px;max-width:1500px}
+section{margin-bottom:22px}
+h2{font-size:11.5px;font-weight:600;color:var(--dim);letter-spacing:.09em;text-transform:uppercase;
+   margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+h2 .c{color:#5b636b}
+
+/* ---- 节点盒 ---- */
+.node{border:1px solid #20242a;border-left:3px solid var(--c,#888);background:#0c0e10;
+      margin:0 0 4px;min-width:0}
+.node.soft{border-left-style:double;background:#08090a;border-color:#1a1d21;border-left-color:var(--c,#888)}
+.node > .head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:4px 8px 4px 6px;
+              cursor:pointer;user-select:none;background:linear-gradient(90deg,color-mix(in srgb,var(--c,#888) 16%,#0c0e10) 0%,#0c0e10 46%)}
+.node.soft > .head{background:transparent}
+.node > .head:hover{background-color:#14181c}
+.node.sel > .head{background-color:#1a2430}
+.tw{display:inline-block;width:10px;flex:none;color:var(--dim);font-size:10px;align-self:center}
+.ty{font-weight:600;font-size:12.5px;color:var(--c,#fff);word-break:break-word}
+.node.self .ty{color:#fff}
+.nm{font-size:12px;color:#fff;font-weight:600}
+.nm::before{content:"“"} .nm::after{content:"”"}
+.ti{font:10px/1 ui-monospace,Menlo,Consolas,monospace;color:#5f6870}
+.nid{font:10.5px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--dim);margin-left:auto;padding-left:8px}
+.cnt{font-size:10px;color:#59626b;border:1px solid #2a2f35;padding:0 4px}
+
+.props{padding:2px 8px 5px 22px;display:flex;flex-wrap:wrap;gap:3px 5px}
+.props:empty{display:none}
+.chip{font-size:11px;border:1px solid #22262b;padding:0 5px;color:#cfd6dd;background:#0f1214;
+      max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .k{color:#7f8a94;margin-right:3px}
+.chip.unk .v{color:#8a8f98;font-style:italic}
+.chip.ref{cursor:pointer;border-color:#2a3a4a}
+.chip.ref .k{color:#6fa8d8}
+.chip.ref .v{color:#7cc0f5;text-decoration:underline dotted}
+.chip.more{color:var(--dim);background:transparent;border-style:dashed}
+.props.collapsed > .chip.extra{display:none}
+
+.kids{margin-left:11px;padding-left:9px;border-left:1px solid color-mix(in srgb,var(--c,#888) 34%,#181b1f)}
+.collapsed > .kids{display:none}
+.via{font-size:10px;color:#6c757e;letter-spacing:.04em;margin:5px 0 2px;text-transform:uppercase}
+.via.soft{color:#7a6a9a}
+.via .arrow{color:#4c5560}
+.refbox{border:1px dashed #3a4048;padding:1px 7px;font-size:11px;color:#7cc0f5;cursor:pointer;
+        display:inline-block;margin:0 0 4px}
+.refbox:hover{background:#141c24}
+.empty{color:#4c5560;font-size:11px;padding:4px 0}
+footer{position:fixed;left:0;right:0;bottom:0;background:rgba(0,0,0,.92);border-top:1px solid var(--line);
+       font-size:10.5px;color:#5f6870;padding:4px 16px;display:flex;gap:14px;flex-wrap:wrap}
+footer code{color:#8a8f98}
+body.searching .node:not(.hit):not(.anc){display:none}
+body.searching .node.hit > .head{box-shadow:inset 0 0 0 1px var(--accent)}
+.node.hit > .head .ty{text-decoration:underline}
+.flash{animation:fl .9s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 2px var(--accent);background:#16324a}100%{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>UIX 对象树<span class="nm">STARTPAGE</span></h1>
+  <div class="stats">nodes <b>93</b> · roots <b>58</b> · classes <b>12</b> · insns <b>2779</b> · steps <b>2523</b> · warn <b>0</b> · source <code>startmenu/uib_10.bin</code> · attached(单值引用) <b>14</b></div>
+  <div class="note">⚠ 近似树：approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个</div>
+  <div class="tools">
+    <button id="exp">展开全部</button>
+    <button id="col">折叠全部</button>
+    <button id="dep">折叠到 2 层</button>
+    <input id="q" type="search" placeholder="搜索 type / 属性 / 值 / 节点 id">
+    <span id="hitcount"></span>
+  </div>
+  <div class="legend"><span class="lg"><i style="background:#c0c4cc"></i>private_GroupValues ×8</span><span class="lg"><i style="background:#5ac8fa"></i>AppListIconShadeOpacity ×6</span><span class="lg"><i style="background:#b69cff"></i>ApplicationsListGroupHeader ×6</span><span class="lg"><i style="background:#5ac8fa"></i>List ×6</span><span class="lg"><i style="background:#9aa7b5"></i>downloadState ×6</span><span class="lg"><i style="background:#ff9f43"></i>ClearButton ×5</span><span class="lg"><i style="background:#ff7ad9"></i>DisableShowHideAnimations ×4</span><span class="lg"><i style="background:#9aa7b5"></i>ScrollerPadding ×4</span><span class="lg"><i style="background:#7be07b"></i>EnterpriseManaged ×3</span><span class="lg"><i style="background:#ff7ad9"></i>Styles ×3</span><span class="lg"><i style="background:#ff7ad9"></i>moving ×3</span><span class="lg"><i style="background:#ff9f43"></i>Clicker ×2</span><span class="lg"><i style="background:#b69cff"></i>Content ×2</span><span class="lg"><i style="background:#9aa7b5"></i>DownloadUIState ×2</span><span class="lg"><i style="background:#7be07b"></i>ExpandTextAndChevron ×2</span><span class="lg"><i style="background:#4ca8ff"></i>GridHelper ×2</span><span class="lg"><i style="background:#9aa7b5"></i>PageState ×2</span><span class="lg"><i style="background:#9aa7b5"></i>PanoramaPaneState ×2</span><span class="lg"><i style="background:#9aa7b5"></i>ParallaxScrollInfo ×2</span><span class="lg"><i style="background:#9aa7b5"></i>StartPageModel ×2</span><span class="lg"><i style="background:#b69cff"></i>ApplicationItem ×1</span><span class="lg"><i style="background:#4ca8ff"></i>ApplicationsPage ×1</span><span class="lg"><i style="background:#9aa7b5"></i>BackgroundParallaxWrapper ×1</span><span class="lg"><i style="background:#ffc857"></i>ColoredGraphic ×1</span><span class="lg"><i style="background:#7be07b"></i>DarkenEffect ×1</span><span class="lg"><i style="background:#ff7ad9"></i>DetachExpandCollapseAnimations ×1</span><span class="lg"><i style="background:#b69cff"></i>GetBackgroundColor ×1</span><span class="lg"><i style="background:#b69cff"></i>GroupHeader ×1</span><span class="lg"><i style="background:#b69cff"></i>GroupHeaderDivider ×1</span><span class="lg"><i style="background:#c0c4cc"></i>IsThreshold ×1</span><span class="lg"><i style="background:#7be07b"></i>Label ×1</span><span class="lg"><i style="background:#b69cff"></i>Panorama ×1</span><span class="lg"><i style="background:#9aa7b5"></i>PanoramaBackgroundModel ×1</span><span class="lg"><i style="background:#b69cff"></i>PanoramaNavigation ×1</span><span class="lg"><i style="background:#c0c4cc"></i>ShadowBoxEffect ×1</span><span class="lg"><i style="background:#ff7ad9"></i>StartPagePanoramaStyle ×1</span><span class="lg"><i style="background:#4ca8ff"></i>TileGrid ×1</span><span class="lg"><i style="background:#ff7ad9"></i>UninstallMessageBox ×1</span><span class="lg"><i style="background:#ff9f43"></i>private_Click ×1</span><span class="lg"><i style="background:#5ac8fa"></i>private_ListProperties ×1</span><span class="lg"><i style="background:#ffffff"></i>this:STARTPAGE ×1</span></div>
+</header>
+<main>
+  <section>
+    <h2>roots <span class="c">(58) · 每个 root 一棵树；子盒缩进 + 父色竖导轨 = 一层</span></h2>
+    <div id="tree"></div>
+  </section>
+</main>
+<footer>
+  <span>classes: StartPagePanoramaStyle · PanoramaBackgroundModel · HidingPanoramaPane · GridHelper · QuickLaunchPane · ApplicationListPane · StartPage · DarkenEffect · StartPanoBackgroundPane · BackgroundParallaxWrapper · AccessiblePanoramaNavigation · PanoramaNavigation</span>
+  <span>左色条 = 节点 type；<code>→ nX</code> 是单值引用（点它跳转）；<code>⇒</code> = 被引用对象（挂在引用者下面）</span>
+  <span>uix-tree/1 · 近似对象树（VM 实跑，非编译器导出）</span>
+</footer>
+<script id="data" type="application/json">{"nodes":{"n1":{"t":"this:STARTPAGE","ti":null,"child":[["Content",["n6","n12","n16","n31","n76","n84","n88"]]],"link":[],"scalar":[["FlowDirection",1]]},"n2":{"t":"List","ti":64,"child":[],"link":[],"scalar":[]},"n3":{"t":"ClearButton","ti":4,"child":[],"link":[],"scalar":[]},"n4":{"t":"EnterpriseManaged","ti":16,"child":[],"link":[],"scalar":[]},"n5":{"t":"ClearButton","ti":4,"child":[],"link":[],"scalar":[]},"n6":{"t":"GroupHeaderDivider","ti":205,"child":[],"link":[],"scalar":[["Name","DropTargetActive/PageAnimationContext"]]},"n7":{"t":"List","ti":64,"child":[],"link":[],"scalar":[]},"n8":{"t":"List","ti":64,"child":[],"link":[],"scalar":[["RearrangeMode","?prop#1166"],["DropTargetActive","?prop#1168"]]},"n9":{"t":"List","ti":64,"child":[],"link":[],"scalar":[["Items","?prop#1162"]]},"n10":{"t":"ClearButton","ti":4,"child":[],"link":[["ShowingQuickLaunch","n11"]],"scalar":[["GridRearrangeActive","?prop#1166"]]},"n11":{"t":"ClearButton","ti":4,"child":[],"link":[],"scalar":[]},"n12":{"t":"TileGrid","ti":423,"child":[],"link":[],"scalar":[["Name","CollapseFolderRequested/InKidZone"],["Animations",["?static.PageContentNavigateAway"]]]},"n13":{"t":"PageState","ti":130,"child":[],"link":[["MaximumSize","n15"],["MinimumSize","n15"]],"scalar":[["Name","PageState"],["Applications","?prop#1173"]]},"n14":{"t":"GridHelper","ti":444,"child":[],"link":[["ApplicationsListVisible","n9"]],"scalar":[]},"n15":{"t":"AppListIconShadeOpacity","ti":15,"child":[],"link":[],"scalar":[["Width","?MathDivide"]]},"n16":{"t":"ApplicationsPage","ti":445,"child":[],"link":[],"scalar":[["Name","AccessibleName"],["AutomationId","ApplicationsPage"],["Animations",["?static.PageContentNavigateAway"]]]},"n17":{"t":"Content","ti":17,"child":[],"link":[],"scalar":[]},"n18":{"t":"private_GroupValues","ti":170,"child":[],"link":[],"scalar":[["Time",0.0],["Value",0.0]]},"n19":{"t":"private_GroupValues","ti":170,"child":[],"link":[],"scalar":[["Time","?call.ThemeStyles"],["Value","?MathNegate"]]},"n20":{"t":"private_GroupValues","ti":170,"child":[],"link":[],"scalar":[["Time",0.0],["Value","?MathNegate"]]},"n21":{"t":"private_GroupValues","ti":170,"child":[],"link":[],"scalar":[["Time",0.0010000000474974513],["Value","?MathNegate"]]},"n22":{"t":"DisableShowHideAnimations","ti":271,"child":[],"link":[],"scalar":[["Time",0.0],["Value",0.0]]},"n23":{"t":"DisableShowHideAnimations","ti":271,"child":[],"link":[],"scalar":[["Time","?get"],["Value","?MathNegate"]]},"n24":{"t":"DisableShowHideAnimations","ti":271,"child":[],"link":[],"scalar":[["Time",0.0],["Value","?MathNegate"]]},"n25":{"t":"DisableShowHideAnimations","ti":271,"child":[],"link":[],"scalar":[["Time",0.0010000000474974513],["Value","?MathNegate"]]},"n26":{"t":"AppListIconShadeOpacity","ti":15,"child":[],"link":[],"scalar":[["Width","?call.AccessibleName"],["Height","?call.AccessibleName"]]},"n27":{"t":"ShadowBoxEffect","ti":430,"child":[],"link":[["Image","n17"]],"scalar":[["UVReference","?call.LongIdle"]]},"n28":{"t":"List","ti":64,"child":[],"link":[],"scalar":[]},"n29":{"t":"GetBackgroundColor","ti":21,"child":[],"link":[],"scalar":[]},"n30":{"t":"ParallaxScrollInfo","ti":404,"child":[],"link":[],"scalar":[]},"n31":{"t":"downloadState","ti":189,"child":[["Children",["n32","n33"]]],"link":[],"scalar":[["Layout","Dock"],["Navigation",16384]]},"n32":{"t":"PanoramaNavigation","ti":432,"child":[],"link":[],"scalar":[["Name","PanoramaNavigation"],["Background","?get"],["LayoutInput","Bottom"],["Clicked",true],["PageModel","?sym#10"]]},"n33":{"t":"downloadState","ti":189,"child":[["Children",["n34","n35"]]],"link":[],"scalar":[["LayoutInput","Client"]]},"n34":{"t":"Panorama","ti":451,"child":[],"link":[],"scalar":[["Name","Panorama"],["BackgroundType","?typeof#452"],["BackgroundModel","?sym#27"],["Style","?sym#15"],["Panes","?sym#18"],["PanelNavigation",0]]},"n35":{"t":"downloadState","ti":189,"child":[["Children",["n36"]]],"link":[],"scalar":[["Name","BackgroundParallaxHorizontalTransform"],["Alignment",[1,1]],["LayerScope","?static.PageAreaOfInterest"],["Margins",[0.0,0.0,0.0,-9999.0]]]},"n36":{"t":"BackgroundParallaxWrapper","ti":453,"child":[],"link":[],"scalar":[["Name","BackgroundParallaxReference"]]},"n37":{"t":"List","ti":64,"child":[],"link":[],"scalar":[]},"n38":{"t":"GridHelper","ti":444,"child":[],"link":[],"scalar":[["Color","#FFFFFFFF"]]},"n39":{"t":"StartPageModel","ti":129,"child":[],"link":[],"scalar":[]},"n40":{"t":"PageState","ti":130,"child":[],"link":[],"scalar":[["Name","PageState"]]},"n41":{"t":"ClearButton","ti":4,"child":[],"link":[],"scalar":[]},"n42":{"t":"StartPagePanoramaStyle","ti":446,"child":[],"link":[],"scalar":[]},"n43":{"t":"PanoramaPaneState","ti":443,"child":[],"link":[["Model","n39"]],"scalar":[["Type","?typeof#447"],["LeftSideLockBump",false],["AccessibleName","?call.Width"],["Value","?call.ThemeStyles"],["DoFade","?LogicalAnd"],["MaximumValue",0.9200000166893005],["LightTheme","?RelationalEquals"]]},"n44":{"t":"PanoramaPaneState","ti":443,"child":[],"link":[["Model","n39"]],"scalar":[["Type","?typeof#448"],["LeftSideLockBump",false],["AccessibleName","?call.Width"]]},"n45":{"t":"moving","ti":54,"child":[["Source",["n44","n43"]]],"link":[["MinimumSize","n70"],["Content","n68"]],"scalar":[["Visible",null]]},"n46":{"t":"moving","ti":54,"child":[["Source",["n43"]]],"link":[],"scalar":[]},"n47":{"t":"moving","ti":54,"child":[["Source",["n44"]]],"link":[],"scalar":[]},"n48":{"t":"ApplicationsListGroupHeader","ti":31,"child":[],"link":[],"scalar":[["Name","BackgroundVerticalParallaxIdleAnimation"],["Type",15],["Loop",-1],["TimeSourcePolicy",1]]},"n49":{"t":"ApplicationsListGroupHeader","ti":31,"child":[],"link":[],"scalar":[["Name","BackgroundVerticalParallaxSetPositionAnimation"],["Type",15]]},"n50":{"t":"ApplicationsListGroupHeader","ti":31,"child":[],"link":[],"scalar":[["Name","BackgroundHorizontalParallaxIdleAnimation"],["Type",15],["Loop",-1],["TimeSourcePolicy",1]]},"n51":{"t":"ApplicationsListGroupHeader","ti":31,"child":[],"link":[],"scalar":[["Name","BackgroundHorizontalParallaxSetPositionAnimation"],["Type",15]]},"n52":{"t":"AppListIconShadeOpacity","ti":15,"child":[],"link":[],"scalar":[]},"n53":{"t":"PanoramaBackgroundModel","ti":450,"child":[],"link":[],"scalar":[]},"n54":{"t":"Styles","ti":7,"child":[],"link":[],"scalar":[]},"n55":{"t":"EnterpriseManaged","ti":16,"child":[],"link":[],"scalar":[]},"n56":{"t":"DownloadUIState","ti":459,"child":[],"link":[["Input1","n57"],["Input2","n60"]],"scalar":[["ColorOperation",2],["AlphaOperation",2]]},"n57":{"t":"DownloadUIState","ti":459,"child":[],"link":[["Input1","n58"],["Input2","n59"]],"scalar":[["ColorOperation",7],["AlphaOperation",2]]},"n58":{"t":"IsThreshold","ti":180,"child":[],"link":[],"scalar":[["Name","DefaultImage"]]},"n59":{"t":"Clicker","ti":463,"child":[],"link":[],"scalar":[["Name","ScreenColorElement"]]},"n60":{"t":"Clicker","ti":463,"child":[],"link":[],"scalar":[["Name","MultiplyColorElement"]]},"n61":{"t":"Styles","ti":7,"child":[],"link":[],"scalar":[["TimeSource","?get"]]},"n62":{"t":"ExpandTextAndChevron","ti":457,"child":[["Keyframes",["n63","n64"]]],"link":[],"scalar":[]},"n63":{"t":"ScrollerPadding","ti":458,"child":[],"link":[],"scalar":[["Time",0.0],["RelativeTo",1],["Interpolation",[3,150.0]]]},"n64":{"t":"ScrollerPadding","ti":458,"child":[],"link":[],"scalar":[["Time",1.0]]},"n65":{"t":"ExpandTextAndChevron","ti":457,"child":[["Keyframes",["n66","n67"]]],"link":[],"scalar":[]},"n66":{"t":"ScrollerPadding","ti":458,"child":[],"link":[],"scalar":[["Time",0.0]]},"n67":{"t":"ScrollerPadding","ti":458,"child":[],"link":[],"scalar":[["Time",0.0010000000474974513]]},"n68":{"t":"Content","ti":17,"child":[],"link":[],"scalar":[]},"n69":{"t":"AppListIconShadeOpacity","ti":15,"child":[],"link":[],"scalar":[["Width","?call.AccessibleName"],["Height","?call.AccessibleName"]]},"n70":{"t":"AppListIconShadeOpacity","ti":15,"child":[],"link":[],"scalar":[]},"n71":{"t":"private_GroupValues","ti":170,"child":[],"link":[],"scalar":[["Time",0.0],["Value",0.0]]},"n72":{"t":"private_GroupValues","ti":170,"child":[],"link":[],"scalar":[["Time","?call.ThemeStyles"],["Value","?MathNegate"]]},"n73":{"t":"private_GroupValues","ti":170,"child":[],"link":[["Interpolation","n74"]],"scalar":[["Time",0.0],["RelativeTo",1]]},"n74":{"t":"DetachExpandCollapseAnimations","ti":466,"child":[],"link":[],"scalar":[]},"n75":{"t":"private_GroupValues","ti":170,"child":[],"link":[],"scalar":[["Time",0.10000000149011612],["Value","?MathNegate"]]},"n76":{"t":"GroupHeader","ti":51,"child":[],"link":[["Effect","n43"]],"scalar":[["Name","StaticBackgroundGraphic"],["StretchingPolicy",1],["Alignment",[1,1]],["Margins",[0.0,0.0,0.0,-9999.0]]]},"n77":{"t":"ParallaxScrollInfo","ti":404,"child":[],"link":[],"scalar":[]},"n78":{"t":"ApplicationsListGroupHeader","ti":31,"child":[],"link":[["Foreground","n79"]],"scalar":[["Name","BackgroundVerticalParallaxIdleAnimation"],["Type",15],["Loop",-1],["TimeSourcePolicy",1],["Content","?call.Width"]]},"n79":{"t":"ApplicationsListGroupHeader","ti":31,"child":[],"link":[["Margins","n85"]],"scalar":[["Name","BackgroundVerticalParallaxSetPositionAnimation"],["Type",15],["Source","glyphs://Segoe MDL2 Assets,16px!E72A"]]},"n80":{"t":"AppListIconShadeOpacity","ti":15,"child":[],"link":[],"scalar":[]},"n81":{"t":"EnterpriseManaged","ti":16,"child":[],"link":[],"scalar":[]},"n82":{"t":"DarkenEffect","ti":465,"child":[],"link":[],"scalar":[]},"n83":{"t":"ApplicationItem","ti":92,"child":[],"link":[],"scalar":[]},"n84":{"t":"downloadState","ti":189,"child":[],"link":[],"scalar":[["Name","AccessibleName"]]},"n85":{"t":"private_ListProperties","ti":22,"child":[],"link":[],"scalar":[]},"n86":{"t":"private_Click","ti":45,"child":[],"link":[],"scalar":[]},"n87":{"t":"StartPageModel","ti":129,"child":[],"link":[],"scalar":[]},"n88":{"t":"downloadState","ti":189,"child":[["Children",["n89"]]],"link":[],"scalar":[["Name","PressBackground"],["MaximumSize",[0.0,44.0]],["MinimumSize",[0.0,44.0]],["Animations",["?static.AppListHintNavigateTo"]]]},"n89":{"t":"downloadState","ti":189,"child":[["Children",["n90","n91"]]],"link":[],"scalar":[["Name","GridRearrangeActive"],["Alignment",[3,2]],["Layout","HorizontalFlow"]]},"n90":{"t":"Label","ti":232,"child":[],"link":[],"scalar":[["Name","DropTargetActive/PageAnimationContext"],["Margins",[0.0,2.75,0.0,0.0]],["Style","?static.ThresholdBody"],["Foreground","?get"]]},"n91":{"t":"ColoredGraphic","ti":278,"child":[],"link":[],"scalar":[["Name","HorizontalScrollerCurrentPosition"],["MaximumSize",[16.0,16.0]],["MinimumSize",[16.0,16.0]]]},"n92":{"t":"UninstallMessageBox","ti":221,"child":[],"link":[],"scalar":[]},"n93":{"t":"Styles","ti":173,"child":[],"link":[],"scalar":[]}},"roots":["n1","n2","n3","n4","n5","n7","n8","n10","n13","n14","n18","n19","n20","n21","n22","n23","n24","n25","n26","n27","n28","n29","n30","n37","n38","n40","n41","n42","n45","n46","n47","n48","n49","n50","n51","n52","n53","n54","n55","n56","n61","n62","n65","n69","n71","n72","n73","n75","n77","n78","n80","n81","n82","n83","n86","n87","n92","n93"],"attached":{"n9":{"p":"n14","prop":"ApplicationsListVisible"},"n11":{"p":"n10","prop":"ShowingQuickLaunch"},"n15":{"p":"n13","prop":"MaximumSize"},"n17":{"p":"n27","prop":"Image"},"n39":{"p":"n43","prop":"Model"},"n57":{"p":"n56","prop":"Input1"},"n58":{"p":"n57","prop":"Input1"},"n59":{"p":"n57","prop":"Input2"},"n60":{"p":"n56","prop":"Input2"},"n68":{"p":"n45","prop":"Content"},"n70":{"p":"n45","prop":"MinimumSize"},"n74":{"p":"n73","prop":"Interpolation"},"n79":{"p":"n78","prop":"Foreground"},"n85":{"p":"n79","prop":"Margins"}},"unattached":[],"colors":{"this:STARTPAGE":"#ffffff","List":"#5ac8fa","ClearButton":"#ff9f43","EnterpriseManaged":"#7be07b","GroupHeaderDivider":"#b69cff","TileGrid":"#4ca8ff","PageState":"#9aa7b5","GridHelper":"#4ca8ff","AppListIconShadeOpacity":"#5ac8fa","ApplicationsPage":"#4ca8ff","Content":"#b69cff","private_GroupValues":"#c0c4cc","DisableShowHideAnimations":"#ff7ad9","ShadowBoxEffect":"#c0c4cc","GetBackgroundColor":"#b69cff","ParallaxScrollInfo":"#9aa7b5","downloadState":"#9aa7b5","PanoramaNavigation":"#b69cff","Panorama":"#b69cff","BackgroundParallaxWrapper":"#9aa7b5","StartPageModel":"#9aa7b5","StartPagePanoramaStyle":"#ff7ad9","PanoramaPaneState":"#9aa7b5","moving":"#ff7ad9","ApplicationsListGroupHeader":"#b69cff","PanoramaBackgroundModel":"#9aa7b5","Styles":"#ff7ad9","DownloadUIState":"#9aa7b5","IsThreshold":"#c0c4cc","Clicker":"#ff9f43","ExpandTextAndChevron":"#7be07b","ScrollerPadding":"#9aa7b5","DetachExpandCollapseAnimations":"#ff7ad9","GroupHeader":"#b69cff","DarkenEffect":"#7be07b","ApplicationItem":"#b69cff","private_ListProperties":"#5ac8fa","private_Click":"#ff9f43","Label":"#7be07b","ColoredGraphic":"#ffc857","UninstallMessageBox":"#ff7ad9"}}</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var N = D.nodes, A = D.attached;
+
+  function childrenOf(id){
+    var out = [], n = N[id];
+    (n.child||[]).forEach(function(c){ c[1].forEach(function(k){ out.push({id:k, via:c[0]}); }); });
+    for (var k in A){ if (A[k].p === id) out.push({id:k, via:A[k].prop, soft:true}); }
+    return out;
+  }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function fmt(v){
+    if (v === null || v === undefined) return 'null';
+    if (typeof v === 'string') return v;
+    if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+    if (Array.isArray(v)) return '[' + v.map(fmt).join(', ') + ']';
+    try { return JSON.stringify(v); } catch(e){ return '?'; }
+  }
+  function isUnk(v){ return typeof v === 'string' && v.charAt(0) === '?'; }
+
+  var REFS = {};   // id -> count (由 renderNode 填)
+  var seen = {};
+
+  function chip(k, v){
+    var s = fmt(v), u = isUnk(v) ? ' unk' : '';
+    var full = esc(s);
+    var shown = s.length > 46 ? esc(s.slice(0,44)) + '…' : full;
+    return '<span class="chip'+u+'" title="'+esc(k)+' = '+full+'"><span class="k">'+esc(k)+'</span><span class="v">'+shown+'</span></span>';
+  }
+
+  function renderNode(id, depth, via, path){
+    var n = N[id];
+    if (!n) return '<div class="refbox">缺失节点 '+esc(id)+'</div>';
+    if (path.indexOf(id) >= 0) return '<div class="refbox" data-jump="'+id+'">↻ 引用回自身 ' + esc(id) + '</div>';
+    if (seen[id]) return '<div class="refbox" data-jump="'+id+'">↗ ' + esc(N[id].t) + ' ' + esc(id) + '（同上，点击跳转）</div>';
+    seen[id] = 1;
+
+    var c = D.colors[n.t] || '#888';
+    var name = null, chips = [], rest = 0;
+    var scal = (n.scalar||[]).slice();
+    scal.forEach(function(kv){ if (kv[0] === 'Name' && typeof kv[1] === 'string') name = kv[1]; });
+    scal = scal.filter(function(kv){ return !(kv[0] === 'Name'); });
+    scal.sort(function(a,b){
+      var ia = KEY_PROPS.indexOf(a[0]), ib = KEY_PROPS.indexOf(b[0]);
+      return (ia<0?999:ia) - (ib<0?999:ib);
+    });
+    var MAXC = 8;
+    scal.forEach(function(kv, i){
+      var h = chip(kv[0], kv[1]);
+      if (i >= MAXC){ h = h.replace('class="chip', 'class="chip extra'); rest++; }
+      chips.push(h);
+    });
+    var links = (n.link||[]).map(function(kv){
+      return '<span class="chip ref" data-jump="'+esc(kv[1])+'" title="'+esc(kv[0])+' → '+esc(kv[1])+' ('+esc(N[kv[1]] ? N[kv[1]].t : '?')+')">'+
+             '<span class="k">'+esc(kv[0])+'</span><span class="v">→ '+esc(kv[1])+'</span></span>';
+    });
+    var more = rest ? '<button class="chip more" data-more="1" data-n="'+rest+'">＋'+rest+' 属性</button>' : '';
+    var kids = childrenOf(id);
+    var head = '<div class="head">' +
+        '<span class="tw">' + (kids.length ? '▾' : '·') + '</span>' +
+        '<span class="ty">' + esc(n.t) + '</span>' + (name ? '<span class="nm">' + esc(name) + '</span>' : '') +
+        (n.ti !== null && n.ti !== undefined ? '<span class="ti">#'+n.ti+'</span>' : '') +
+        (kids.length ? '<span class="cnt">'+kids.length+'</span>' : '') +
+        '<span class="nid">'+esc(id)+'</span></div>';
+
+    var kidsH = '';
+    if (kids.length){
+      path.push(id);
+      kidsH = '<div class="kids">';
+      kids.forEach(function(k){
+        if (k.via && k.via !== 'Children') kidsH += '<div class="via'+(k.soft?' soft':'')+'">'+esc(k.via)+' <span class="arrow">'+(k.soft?'⇒':'↓')+'</span></div>';
+        kidsH += renderNode(k.id, depth+1, null, path);
+      });
+      kidsH += '</div>';
+      path.pop();
+    }
+
+    return '<div class="node'+(depth===0?' root':'')+'" data-id="'+esc(id)+'" style="--c:'+c+'">' +
+      head +
+      ((chips.length||links.length) ? '<div class="props">'+chips.join('')+links.join('')+more+'</div>' : '') +
+      kidsH + '</div>';
+  }
+
+  var rootIds = D.roots.concat(D.unattached||[]);
+  var host = document.getElementById('tree');
+  var path = [];
+  var html = '';
+  rootIds.forEach(function(id){ html += renderNode(id, 0, null, path); });
+  // 没有任何 DOM 节点被渲染的（如自己引用自己、不在 roots 也不被引用）单独列出来
+  host.innerHTML = html;
+
+  // ---- 交互 ----
+  host.addEventListener('click', function(ev){
+    var more = ev.target.closest('[data-more]');
+    if (more){ var p = more.closest('.props'); p.classList.toggle('collapsed');
+      more.textContent = p.classList.contains('collapsed') ? ('＋' + more.getAttribute('data-n') + ' 属性') : '收起'; return; }
+    var jump = ev.target.closest('[data-jump]');
+    if (jump){
+      var t = host.querySelector('.node[data-id="'+jump.getAttribute('data-jump')+'"]');
+      if (t){ t.classList.remove('collapsed'); t.scrollIntoView({block:'center'}); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }
+      return;
+    }
+    var h = ev.target.closest('.head');
+    if (!h) return;
+    var nd = h.parentElement;
+    nd.classList.toggle('collapsed');
+    nd.querySelector(':scope > .head .tw').textContent = nd.classList.contains('collapsed') ? '▸' : (nd.querySelector(':scope > .head .cnt') ? '▾' : '·');
+    document.querySelectorAll('.node.sel').forEach(function(x){ x.classList.remove('sel'); });
+    nd.classList.add('sel');
+  });
+
+  function setAll(collapse){
+    host.querySelectorAll('.node').forEach(function(nd){
+      if (!nd.querySelector(':scope > .head .cnt')) return;
+      nd.classList.toggle('collapsed', collapse);
+      nd.querySelector(':scope > .head .tw').textContent = collapse ? '▸' : '▾';
+    });
+  }
+  function collapseDepth(n){
+    host.querySelectorAll('.node').forEach(function(nd){
+      var d = 0, p = nd.parentElement;
+      while (p){ if (p.classList && p.classList.contains('node')) d++; p = p.parentElement; }
+      var has = !!nd.querySelector(':scope > .head .cnt');
+      if (!has) return;
+      var c = d >= n;
+      nd.classList.toggle('collapsed', c);
+      nd.querySelector(':scope > .head .tw').textContent = c ? '▸' : '▾';
+    });
+  }
+  document.getElementById('exp').onclick = function(){ setAll(false); };
+  document.getElementById('col').onclick = function(){ setAll(true); };
+  document.getElementById('dep').onclick = function(){ collapseDepth(1); };
+
+  // 搜索
+  var box = document.getElementById('q'), hc = document.getElementById('hitcount');
+  function search(q){
+    q = q.trim().toLowerCase();
+    host.querySelectorAll('.node').forEach(function(nd){ nd.classList.remove('hit','anc'); });
+    if (!q){ document.body.classList.remove('searching'); hc.textContent=''; return; }
+    document.body.classList.add('searching');
+    var hit = 0;
+    host.querySelectorAll('.node').forEach(function(nd){
+      var id = nd.getAttribute('data-id'), n = N[id];
+      var hay = (n.t + ' ' + id + ' ' + (n.ti===null?'':n.ti));
+      (n.scalar||[]).forEach(function(kv){ hay += ' ' + kv[0] + '=' + fmt(kv[1]); });
+      if (hay.toLowerCase().indexOf(q) >= 0){
+        nd.classList.add('hit'); hit++;
+        var p = nd.parentElement;
+        while (p){ if (p.classList && p.classList.contains('node')){ p.classList.add('anc'); p.classList.remove('collapsed'); var tw = p.querySelector(':scope > .head .tw'); if (tw) tw.textContent = '▾'; } p = p.parentElement; }
+      }
+    });
+    hc.textContent = hit + ' 命中';
+    if (!hit) setAll(true);
+  }
+  box.addEventListener('input', function(){ search(box.value); });
+  box.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ box.value=''; search(''); } });
+
+  // 初始：折到第 2 层以内（干净点）
+  collapseDepth(2);
+  if (rootIds.length && host.firstElementChild) host.firstElementChild.classList.add('sel');
+})();
+</script>
+</body>
+</html>

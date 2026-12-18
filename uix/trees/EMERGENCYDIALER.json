@@ -1,0 +1,186 @@
+{
+ "schema": "uix-tree/1",
+ "name": "EMERGENCYDIALER",
+ "source": "sysui/blobs/ShellChrome/uib_28.bin",
+ "roots": [
+  "n1",
+  "n3",
+  "n7",
+  "n8",
+  "n11",
+  "n12",
+  "n14"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:EMERGENCYDIALER",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n3",
+   "type": "Handlebar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "Assets",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n11",
+   "type": "MessageBoxModel",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n12",
+   "type": "quickSettingsHeight",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n14",
+   "type": "PopupLayerOverlayInfo",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:EMERGENCYDIALER",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2",
+     "n4"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "Host"
+   }
+  },
+  "n3": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n4": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Root",
+    "Children": [
+     "n5",
+     "n6"
+    ]
+   }
+  },
+  "n5": {
+   "type": "PopupLayer",
+   "typeIndex": 558,
+   "props": {
+    "OverlayHandler": "?sym#10",
+    "AutomationId": "EmergencyDialerPopupLayer"
+   }
+  },
+  "n6": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "Host"
+   }
+  },
+  "n7": {
+   "type": "Assets",
+   "typeIndex": 371,
+   "props": {}
+  },
+  "n8": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n9": {
+   "type": "quickSettingsHeight",
+   "typeIndex": 103,
+   "props": {
+    "Source": [
+     "n10"
+    ]
+   }
+  },
+  "n10": {
+   "type": "MessageBoxOption",
+   "typeIndex": 318,
+   "props": {
+    "Label": "?get",
+    "IsCancel": true
+   }
+  },
+  "n11": {
+   "type": "MessageBoxModel",
+   "typeIndex": 317,
+   "props": {
+    "Title": "?call.Assets_DefaultMenuItemStylerPadding",
+    "Message": "?call.Assets_DefaultMenuItemStylerPadding",
+    "MessageBoxOptions": "n9",
+    "MessageBoxCategory": 1,
+    "LayerId": "?get",
+    "FrameState": "?get",
+    "DisplayViewModel": null,
+    "AppReaderboardState": null,
+    "ViewProperties": "?get"
+   }
+  },
+  "n12": {
+   "type": "quickSettingsHeight",
+   "typeIndex": 103,
+   "props": {
+    "Source": [
+     "n13"
+    ]
+   }
+  },
+  "n13": {
+   "type": "MessageBoxOption",
+   "typeIndex": 318,
+   "props": {
+    "Label": "?get",
+    "IsCancel": true
+   }
+  },
+  "n14": {
+   "type": "PopupLayerOverlayInfo",
+   "typeIndex": 524,
+   "props": {
+    "Id": "?get"
+   }
+  }
+ },
+ "classes": [
+  "EmergencyDialerHost",
+  "EmergencyDialer"
+ ],
+ "meta": {
+  "insns": 341,
+  "steps": 336,
+  "nodes": 14,
+  "roots": 7,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

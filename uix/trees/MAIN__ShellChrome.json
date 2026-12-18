@@ -1,0 +1,68 @@
+{
+ "schema": "uix-tree/1",
+ "name": "MAIN",
+ "source": "sysui/blobs/ShellChrome/uib_37.bin",
+ "roots": [
+  "n1",
+  "n2"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:MAIN",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n2",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:MAIN",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n3"
+    ]
+   }
+  },
+  "n2": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n3": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Children": [
+     "n4"
+    ]
+   }
+  },
+  "n4": {
+   "type": "Frame",
+   "typeIndex": 908,
+   "props": {
+    "Name": "Frame",
+    "FrameState": "?sym#2",
+    "DisplayViewModel": "?sym#3"
+   }
+  }
+ },
+ "classes": [
+  "ChromeInRenderTarget"
+ ],
+ "meta": {
+  "insns": 50,
+  "steps": 50,
+  "nodes": 4,
+  "roots": 2,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

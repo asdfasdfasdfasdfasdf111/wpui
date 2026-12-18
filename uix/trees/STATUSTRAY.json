@@ -1,0 +1,80 @@
+{
+ "schema": "uix-tree/1",
+ "name": "STATUSTRAY",
+ "source": "sysui/blobs/ShellChrome/uib_46.bin",
+ "roots": [
+  "n1",
+  "n4"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:STATUSTRAY",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n4",
+   "type": "StatusTrayItem",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:STATUSTRAY",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2"
+    ]
+   }
+  },
+  "n2": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Padding": [
+     4.0,
+     0.0,
+     4.0,
+     0.0
+    ],
+    "ChildAlignment": [
+     2,
+     4
+    ],
+    "Children": [
+     "n3"
+    ]
+   }
+  },
+  "n3": {
+   "type": "CollapseMenus",
+   "typeIndex": 258,
+   "props": {
+    "Source": "?get",
+    "ContentName": "#InlineContent0.0"
+   }
+  },
+  "n4": {
+   "type": "StatusTrayItem",
+   "typeIndex": 930,
+   "props": {
+    "AutomationId": "?get",
+    "StatusTrayItemViewModel": "?sym#1"
+   }
+  }
+ },
+ "classes": [
+  "StatusTray"
+ ],
+ "meta": {
+  "insns": 30,
+  "steps": 30,
+  "nodes": 4,
+  "roots": 2,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

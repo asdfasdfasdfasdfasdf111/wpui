@@ -1,0 +1,78 @@
+{
+ "schema": "uix-tree/1",
+ "name": "MESSAGEBOX",
+ "source": "sysui/blobs/uixmobile/uib_19.bin",
+ "roots": [
+  "n2",
+  "n3"
+ ],
+ "rootInfo": [
+  {
+   "id": "n2",
+   "type": "Popup",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n3",
+   "type": "SystemTrayOptions",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:MESSAGEBOX",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n4"
+    ]
+   }
+  },
+  "n2": {
+   "type": "Popup",
+   "typeIndex": 45,
+   "props": {
+    "AppReaderboardState": "?sym#2",
+    "PopupManager": "?sym#0",
+    "PopupUIType": "?typeof#207",
+    "Model": "n1",
+    "Alignment": "?sym#7",
+    "SystemTrayOptions": "?sym#5",
+    "TransitionAnimation": "?sym#6"
+   }
+  },
+  "n3": {
+   "type": "SystemTrayOptions",
+   "typeIndex": 58,
+   "props": {
+    "Opacity": 0.0
+   }
+  },
+  "n4": {
+   "type": "MessageBoxContentUI",
+   "typeIndex": 669,
+   "props": {
+    "Name": "ContentUI",
+    "AutomationId": "UIXMessageBoxContentUI",
+    "Model": "?sym#0"
+   }
+  }
+ },
+ "classes": [
+  "PopupMessageBoxBase",
+  "MessageBox",
+  "TaskMessageBox",
+  "MessageBoxUI",
+  "AccessibleMessageBoxUI"
+ ],
+ "meta": {
+  "insns": 388,
+  "steps": 293,
+  "nodes": 4,
+  "roots": 2,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

@@ -1,0 +1,292 @@
+{
+ "schema": "uix-tree/1",
+ "name": "PICKERBOX",
+ "source": "sysui/blobs/uixmobile/uib_24.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n5",
+  "n7",
+  "n8",
+  "n9",
+  "n11",
+  "n12",
+  "n13",
+  "n14",
+  "n15",
+  "n18"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:PICKERBOX",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n2",
+   "type": "ThresholdDialogExit",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n5",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n9",
+   "type": "PickerBoxPrivate",
+   "name": null,
+   "subtree": 3
+  },
+  {
+   "id": "n11",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n12",
+   "type": "ListPickerModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
+   "type": "ListPickerModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "ItemWrapperValues",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "ThresholdDialogExit",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:PICKERBOX",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n10",
+     "n16"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ThresholdDialogExit",
+   "typeIndex": 51,
+   "props": {
+    "FontName": "?get",
+    "FontSize": "?get",
+    "FontStyle": 4,
+    "SourceList": "n3"
+   }
+  },
+  "n3": {
+   "type": "Scroller",
+   "typeIndex": 305,
+   "props": {}
+  },
+  "n4": {
+   "type": "SlideUp",
+   "typeIndex": 68,
+   "props": {
+    "SingleSelect": true,
+    "SourceList": null
+   }
+  },
+  "n5": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {
+    "private_ItemsAreSelectable": "?LogicalNot",
+    "Source": "?get"
+   }
+  },
+  "n6": {
+   "type": "PageAnimationBuilder",
+   "typeIndex": 4,
+   "props": {}
+  },
+  "n7": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "props": {
+    "HitTestMargins": "?static.PickerBoxItemStyleHitTestMargins"
+   }
+  },
+  "n8": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "props": {}
+  },
+  "n9": {
+   "type": "PickerBoxPrivate",
+   "typeIndex": 184,
+   "props": {
+    "PopupManager": "?sym#16",
+    "Selection": "n4",
+    "ItemType": "?typeof#655",
+    "Source": null,
+    "BoxContentType": "?typeof#657",
+    "Grouping": false,
+    "GroupHeaderType": "?typeof#85",
+    "ShowEmptyGroups": "n6",
+    "ListStyle": "?static.ThresholdListNormalStyle",
+    "Layout": "?static.VerticalFlow",
+    "ListModel": null,
+    "HeaderType": "?typeof#224",
+    "FooterType": "?typeof#224"
+   }
+  },
+  "n10": {
+   "type": "List",
+   "typeIndex": 570,
+   "props": {
+    "Name": "Title",
+    "AutomationId": "List",
+    "Source": "?get",
+    "ItemType": "?get",
+    "Grouping": "?get",
+    "GroupHeaderType": "?get",
+    "ShowEmptyGroups": "?get",
+    "Style": "?get",
+    "Layout": "?get",
+    "Model": "?get",
+    "HeaderType": "?get",
+    "FooterType": "?get",
+    "private_IsInPickerBox": true,
+    "IsThreshold": true,
+    "StateHighlight": true,
+    "SelectedStateHighlight": true
+   }
+  },
+  "n11": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "props": {
+    "Priority": 2
+   }
+  },
+  "n12": {
+   "type": "ListPickerModel",
+   "typeIndex": 185,
+   "props": {
+    "ItemType": "?get",
+    "Style": "?static.ListPickerNormalStyle",
+    "BoxStyle": "?get",
+    "Expanded": true,
+    "Enabled": true,
+    "IsInPickerBox": true,
+    "ItemCenterPointPercent": [
+     0.0,
+     0.2800000011920929,
+     0.0
+    ]
+   }
+  },
+  "n13": {
+   "type": "ListPickerModel",
+   "typeIndex": 185,
+   "props": {}
+  },
+  "n14": {
+   "type": "ItemWrapperValues",
+   "typeIndex": 83,
+   "props": {}
+  },
+  "n15": {
+   "type": "ThresholdDialogExit",
+   "typeIndex": 51,
+   "props": {
+    "FontName": "?static.FontFaceNormal",
+    "FontSize": "?static.ListPickerFontSize"
+   }
+  },
+  "n16": {
+   "type": "InsertSlideInAnimationEnabled",
+   "typeIndex": 547,
+   "props": {
+    "Name": "Grouping",
+    "Layout": "HorizontalFlow",
+    "MinimumSize": "?get",
+    "Children": [
+     "n17",
+     "n19"
+    ]
+   }
+  },
+  "n17": {
+   "type": "CheckBoxBase",
+   "typeIndex": 39,
+   "props": {
+    "Name": "DoneButtonText",
+    "AutomationId": "PickerBoxCheckBox",
+    "Alignment": [
+     1,
+     1
+    ],
+    "Margins": "?MathSubtract"
+   }
+  },
+  "n18": {
+   "type": "AppToAppBackwardOutInverseAlpha",
+   "typeIndex": 13,
+   "props": {}
+  },
+  "n19": {
+   "type": "staggerIndex",
+   "typeIndex": 545,
+   "props": {
+    "Name": "IsVisible",
+    "BoundsType": 7,
+    "LineSpacing": "?static.PickerBoxLineSpacing",
+    "Margins": "?get"
+   }
+  }
+ },
+ "classes": [
+  "StaticResources",
+  "PickerBox",
+  "PickerBoxPrivate",
+  "PickerBoxContent",
+  "PickerBoxItem"
+ ],
+ "meta": {
+  "insns": 610,
+  "steps": 566,
+  "nodes": 19,
+  "roots": 12,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

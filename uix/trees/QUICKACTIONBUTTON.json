@@ -1,0 +1,323 @@
+{
+ "schema": "uix-tree/1",
+ "name": "QUICKACTIONBUTTON",
+ "source": "sysui/blobs/ShellChrome/uib_98.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n7",
+  "n8",
+  "n14",
+  "n15",
+  "n16",
+  "n17",
+  "n18",
+  "n19",
+  "n20",
+  "n21",
+  "n22",
+  "n23"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:QUICKACTIONBUTTON",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n2",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "ApplicationMenuMove",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n16",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n18",
+   "type": "ColorEffect",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "ColorEffect",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n20",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n21",
+   "type": "CommandScrollQuactionIntoView",
+   "name": "ClickAndHold",
+   "subtree": 1
+  },
+  {
+   "id": "n22",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n23",
+   "type": "ApplicationMenuMove",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:QUICKACTIONBUTTON",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n9"
+    ]
+   }
+  },
+  "n2": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {
+    "Source": "?MathAdd"
+   }
+  },
+  "n3": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {
+    "Source": "?static.ThresholdBorderAccentUri",
+    "ChromaReplacement": "?static.COLOR_HIGHLIGHT"
+   }
+  },
+  "n4": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n5": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "props": {}
+  },
+  "n6": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "props": {
+    "Visibility": 0
+   }
+  },
+  "n7": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n8": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n9": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Background",
+    "MinimumSize": "?static.QuickSettings_ElementSize",
+    "MaximumSize": "?static.QuickSettings_ElementSize",
+    "Margins": "?static.QuickSettings_ElementMargins",
+    "Children": [
+     "n10",
+     "n11",
+     "n12"
+    ]
+   }
+  },
+  "n10": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "Border",
+    "MinimumSize": "?static.QuickSettings_ElementSize",
+    "MaximumSize": "?static.QuickSettings_ElementSize",
+    "SizingPolicy": 3
+   }
+  },
+  "n11": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "QuickSettingsIcon",
+    "Effect": "?sym#14",
+    "Alignment": [
+     1,
+     1
+    ],
+    "Margins": "?static.QuickSettings_IconMargins"
+   }
+  },
+  "n12": {
+   "type": "ApplicationBarMediumLabelStylePressed",
+   "typeIndex": 251,
+   "props": {
+    "Name": "Text",
+    "Content": "",
+    "Alignment": [
+     1,
+     3
+    ],
+    "WordWrap": true,
+    "MaximumLines": 2,
+    "BoundsType": 7,
+    "DisableEmergencyBreaks": true,
+    "Margins": "?static.QuickSettings_TextMargins",
+    "Style": "n13"
+   }
+  },
+  "n13": {
+   "type": "UseThemeColors",
+   "typeIndex": 22,
+   "props": {
+    "FontFace": "?static.FontFaceNormal",
+    "FontSize": "?static.ThresholdCaptionSize",
+    "LineSpacing": "?static.ThresholdCaptionLeading"
+   }
+  },
+  "n14": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n15": {
+   "type": "ApplicationMenuMove",
+   "typeIndex": 136,
+   "props": {}
+  },
+  "n16": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "props": {}
+  },
+  "n17": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "props": {}
+  },
+  "n18": {
+   "type": "ColorEffect",
+   "typeIndex": 248,
+   "props": {}
+  },
+  "n19": {
+   "type": "ColorEffect",
+   "typeIndex": 248,
+   "props": {}
+  },
+  "n20": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "AutoRepeat": true,
+    "Interval": 500,
+    "Enabled": false
+   }
+  },
+  "n21": {
+   "type": "CommandScrollQuactionIntoView",
+   "typeIndex": 165,
+   "props": {
+    "Name": "ClickAndHold",
+    "HandlerStage": 3,
+    "ClickType": 18
+   }
+  },
+  "n22": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "props": {}
+  },
+  "n23": {
+   "type": "ApplicationMenuMove",
+   "typeIndex": 136,
+   "props": {}
+  }
+ },
+ "classes": [
+  "QuickActionButton",
+  "AccessibleQuickSettingsButton"
+ ],
+ "meta": {
+  "insns": 545,
+  "steps": 453,
+  "nodes": 23,
+  "roots": 18,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

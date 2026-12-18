@@ -1,0 +1,159 @@
+{
+ "schema": "uix-tree/1",
+ "name": "ACTIONCENTERBUTTONPANELITEM",
+ "source": "sysui/blobs/ShellChrome/uib_94.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n4",
+  "n5",
+  "n6",
+  "n7"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:ACTIONCENTERBUTTONPANELITEM",
+   "name": null,
+   "subtree": 6
+  },
+  {
+   "id": "n2",
+   "type": "Handlebar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "SipPreferredVisibility",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:ACTIONCENTERBUTTONPANELITEM",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n8"
+    ]
+   }
+  },
+  "n2": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n3": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "props": {}
+  },
+  "n4": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "props": {}
+  },
+  "n5": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "props": {
+    "Visibility": 2
+   }
+  },
+  "n6": {
+   "type": "SipPreferredVisibility",
+   "typeIndex": 26,
+   "props": {}
+  },
+  "n7": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n8": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Background",
+    "Children": [
+     "n9"
+    ]
+   }
+  },
+  "n9": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "InnerPanel",
+    "Layout": "HorizontalFlow",
+    "Children": [
+     "n10",
+     "n11"
+    ]
+   }
+  },
+  "n10": {
+   "type": "Label",
+   "typeIndex": 218,
+   "props": {
+    "Name": "Label",
+    "Alignment": [
+     0,
+     2
+    ],
+    "Style": "?static.ChromeBodyAccent",
+    "Margins": "?static.ActionCenter_ButtonPanelItemLabelMargins"
+   }
+  },
+  "n11": {
+   "type": "ColoredGraphic",
+   "typeIndex": 244,
+   "props": {
+    "Name": "Graphic",
+    "Alignment": [
+     0,
+     2
+    ],
+    "CenterPointPercent": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "Source": "n3",
+    "StretchingPolicy": 3
+   }
+  }
+ },
+ "classes": [
+  "ActionCenterButtonPanelItem",
+  "AccessibleActionCenterButtonPanelItem"
+ ],
+ "meta": {
+  "insns": 185,
+  "steps": 147,
+  "nodes": 11,
+  "roots": 6,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

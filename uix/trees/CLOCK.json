@@ -1,0 +1,49 @@
+{
+ "schema": "uix-tree/1",
+ "name": "CLOCK",
+ "source": "sysui/blobs/ShellChrome/uib_14.bin",
+ "roots": [
+  "n1",
+  "n2"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:CLOCK",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:CLOCK",
+   "typeIndex": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "Enabled": false,
+    "AutoRepeat": false
+   }
+  }
+ },
+ "classes": [
+  "Clock"
+ ],
+ "meta": {
+  "insns": 55,
+  "steps": 53,
+  "nodes": 2,
+  "roots": 2,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

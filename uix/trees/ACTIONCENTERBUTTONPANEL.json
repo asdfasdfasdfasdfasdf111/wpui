@@ -1,0 +1,206 @@
+{
+ "schema": "uix-tree/1",
+ "name": "ACTIONCENTERBUTTONPANEL",
+ "source": "sysui/blobs/ShellChrome/uib_93.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n14",
+  "n15"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:ACTIONCENTERBUTTONPANEL",
+   "name": null,
+   "subtree": 12
+  },
+  {
+   "id": "n2",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "SipPreferredVisibility",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "SipPreferredVisibility",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:ACTIONCENTERBUTTONPANEL",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n5"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n3": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n4": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n5": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "MainPanel",
+    "Layout": "Dock",
+    "Children": [
+     "n6",
+     "n13"
+    ]
+   }
+  },
+  "n6": {
+   "type": "ActionCenterButtonPanelItem",
+   "typeIndex": 132,
+   "props": {
+    "Name": "ClearAllButton",
+    "Alignment": [
+     1,
+     4
+    ],
+    "LayoutInput": "Left",
+    "GraphicIconPath": "glyphs://Segoe MDL2 Assets,9px!E894",
+    "ActionCenterModel": "?sym#4",
+    "Content": "?call.Assets_DefaultMenuItemStylerPadding",
+    "AccessibleName": "?call.Assets_DefaultMenuItemStylerPadding",
+    "Clicked": "n3",
+    "AutomationId": "ClearAllButton",
+    "Animations": [
+     "n7",
+     "n10"
+    ]
+   }
+  },
+  "n7": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Type": 1,
+    "Keyframes": [
+     "n8",
+     "n9"
+    ]
+   }
+  },
+  "n8": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0,
+    "RelativeTo": 1
+   }
+  },
+  "n9": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.30000001192092896,
+    "RelativeTo": 3,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n10": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Type": 2,
+    "Keyframes": [
+     "n11",
+     "n12"
+    ]
+   }
+  },
+  "n11": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1
+   }
+  },
+  "n12": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.30000001192092896,
+    "Value": 0.0,
+    "RelativeTo": 3,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n13": {
+   "type": "ActionCenterButtonPanelItem",
+   "typeIndex": 132,
+   "props": {
+    "Name": "DrawerButton",
+    "Alignment": [
+     3,
+     4
+    ],
+    "LayoutInput": "Right",
+    "GraphicIconPath": "glyphs://Segoe MDL2 Assets,12px!E70E",
+    "ActionCenterModel": "?sym#4",
+    "Clicked": "n4",
+    "RightAligned": true,
+    "AutomationId": "DrawerButton"
+   }
+  },
+  "n14": {
+   "type": "SipPreferredVisibility",
+   "typeIndex": 26,
+   "props": {
+    "AngleDegrees": 180,
+    "Axis": [
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "n15": {
+   "type": "SipPreferredVisibility",
+   "typeIndex": 26,
+   "props": {}
+  }
+ },
+ "classes": [
+  "ActionCenterButtonPanel"
+ ],
+ "meta": {
+  "insns": 189,
+  "steps": 178,
+  "nodes": 15,
+  "roots": 4,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

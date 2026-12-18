@@ -1,0 +1,73 @@
+{
+ "schema": "uix-tree/1",
+ "name": "STEERINGWHEELSHEEN",
+ "source": "sysui/blobs/ShellChrome/uib_67.bin",
+ "roots": [
+  "n1"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:STEERINGWHEELSHEEN",
+   "name": null,
+   "subtree": 4
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:STEERINGWHEELSHEEN",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2"
+    ],
+    "Input": [
+     "n4"
+    ]
+   }
+  },
+  "n2": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "SheenPanel",
+    "Alignment": [
+     4,
+     4
+    ],
+    "Alpha": 0.0,
+    "Children": [
+     "n3"
+    ]
+   }
+  },
+  "n3": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "SheenGraphic"
+   }
+  },
+  "n4": {
+   "type": "CommandScrollQuactionIntoView",
+   "typeIndex": 165,
+   "props": {
+    "Name": "Clicker",
+    "HandlerStage": 3,
+    "Handle": true
+   }
+  }
+ },
+ "classes": [
+  "SteeringWheelSheen",
+  "SteeringWheelSheenClickBehavior"
+ ],
+ "meta": {
+  "insns": 82,
+  "steps": 65,
+  "nodes": 4,
+  "roots": 1,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

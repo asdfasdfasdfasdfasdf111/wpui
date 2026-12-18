@@ -33,7 +33,72 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import uix_vm                                        # noqa: E402
-from uix_vm import VM, load_imports                  # noqa: E402
+from uix_vm import VM                                # noqa: E402
+import uix_sections as S                             # noqa: E402
+from uix_consts import find_datatable_for_dir, table_for_blob   # noqa: E402
+
+# --------------------------------------------------------------------------- #
+# 每个模块（.dll）自己的 import 表 —— startmenu 不是唯一的
+#   DataTable / TypeImports  : datatable 文件（同目录 flags==1 的那个）
+#   member 表(类型N -> 成员) : startmenu 在 0x48A8；别的模块地址不同 -> 扫出来
+# --------------------------------------------------------------------------- #
+_MODCACHE = {}
+
+
+def _find_member_table(d, dt, ntypes):
+    """扫 u32 count + count*(u16 typeIdx,u32 nameIdx)，要求 max(typeIdx)==ntypes-1。"""
+    import struct as _st
+    N = len(d)
+    for i in range(0, N - 8, 2):
+        cnt = _st.unpack_from('<I', d, i)[0]
+        if not (100 <= cnt <= 20000) or i + 4 + 6 * cnt > N:
+            continue
+        mx = -1
+        ok = True
+        for j in range(cnt):
+            t, ni = _st.unpack_from('<HI', d, i + 4 + 6 * j)
+            if t >= ntypes or ni >= len(dt):
+                ok = False
+                break
+            if t > mx:
+                mx = t
+        if ok and mx == ntypes - 1:
+            return i, cnt
+    return None
+
+
+def module_tables(path):
+    """-> dict(ti, ti_dep, mm, mo, dt, consts)  （按 blob 所属模块缓存）"""
+    dirpath = os.path.dirname(os.path.abspath(path))
+    if dirpath in _MODCACHE:
+        return _MODCACHE[dirpath]
+    tab = {"ti": [], "ti_dep": [], "mm": [], "mo": [], "dt": None, "consts": None}
+    try:
+        dtp = find_datatable_for_dir(dirpath)
+        if dtp:
+            dd = open(dtp, "rb").read()
+            orig = S.parse_shared_import_tables
+            S.parse_shared_import_tables = lambda d, dt: {"members": [], "count": 0}
+            try:
+                out, dt = S.parse_datatable_file(dd)
+            finally:
+                S.parse_shared_import_tables = orig
+            tab["dt"] = dt
+            recs = out["typeImports"]["records"]
+            tab["ti"] = [r["name"] for r in recs]
+            tab["ti_dep"] = [r.get("dependent") for r in recs]
+            fm = _find_member_table(dd, dt, len(recs))
+            if fm:
+                off, cnt = fm
+                for j in range(cnt):
+                    t, ni = struct.unpack_from("<HI", dd, off + 4 + 6 * j)
+                    tab["mm"].append(dt.get(ni))
+                    tab["mo"].append(t)
+        tab["consts"] = table_for_blob(path)
+    except Exception:
+        pass
+    _MODCACHE[dirpath] = tab
+    return tab
 from uix_opcode_semantics import UNARY_OPS, OPERATION_NAMES   # noqa: E402
 import uix_consts                                    # noqa: E402
 
@@ -430,16 +495,23 @@ class TreeVM(VM):
 # 结果成形
 # --------------------------------------------------------------------------- #
 def build_tree(path, tmpl_name=None):
-    vm = uix_vm.load(path)
-    # 换成 TreeVM 的语义：重建一个 TreeVM（复用同一个 load 逻辑）
+    path = os.path.abspath(path)
     data = open(path, "rb").read()
     obj_start, obj_end = struct.unpack_from("<II", data, 9)
-    dt = vm.dt
-    consts = vm.consts
-    tvm = TreeVM(data, obj_start, obj_end, dt=dt, names=True,
-                 type_names=vm.ti, type_deps=vm.ti_dep,
-                 member_names=vm.mm, member_owner=vm.mo,
-                 sym_blocks=vm.sym_blocks, consts=consts)
+    tab = module_tables(path)
+    # symbol blocks（这个 blob 自己的；按模块的 DataTable 解）
+    sb = []
+    classes = []
+    try:
+        out, _ = S.parse_uib(path, datatable=tab["dt"])
+        sb = [[sy["name"] for sy in b["symbols"]] for b in out.get("symbolBlocks", [])]
+        classes = [r["name"] for r in out["sections"]["typeRefs"]["records"]]
+    except Exception:
+        sb = []
+    tvm = TreeVM(data, obj_start, obj_end, dt=tab["dt"], names=True,
+                 type_names=tab["ti"], type_deps=tab["ti_dep"],
+                 member_names=tab["mm"], member_owner=tab["mo"],
+                 sym_blocks=sb, consts=tab["consts"])
     if tmpl_name:
         tvm.tmpl_name = tmpl_name
     tvm.run()
@@ -472,13 +544,6 @@ def build_tree(path, tmpl_name=None):
             props[k] = _val_to_json(v, nidmap)
         nodes[nidmap[n.id]] = {"type": typename(n), "typeIndex": n.t, "props": props}
 
-    # blob 里定义的 class 名（uix_sections 的 typeRefs；和 object 区里的 class 一一对应）
-    classes = []
-    try:
-        o, _ = __import__("uix_sections").parse_uib(path)
-        classes = [r["name"] for r in o["sections"]["typeRefs"]["records"]]
-    except Exception:
-        pass
     def _subtree_size(root, seen=None):
         seen = seen or set()
         if root.id in seen:
@@ -516,10 +581,104 @@ def build_tree(path, tmpl_name=None):
     return doc, tvm
 
 
+# --------------------------------------------------------------------------- #
+# 批量：名字（uix_blob_names.json 的 resname）+ 撞名后缀
+# --------------------------------------------------------------------------- #
+_NAMES = None
+
+
+def blob_name(path):
+    """sysui/blobs/<dll>/uib_NN.bin 或 startmenu/uib_NN.bin -> resname（去 .UIX）"""
+    global _NAMES
+    if _NAMES is None:
+        try:
+            d = json.load(open(os.path.join(HERE, "uix_blob_names.json")))
+            _NAMES = {(b["dll"].replace(".dll", ""), b["index"]): b.get("resname")
+                      for b in d["blobs"]}
+        except Exception:
+            _NAMES = {}
+    p = os.path.abspath(path)
+    fn = os.path.basename(p)                       # uib_NN.bin
+    try:
+        idx = int(fn.split("_")[1].split(".")[0])
+    except Exception:
+        return os.path.splitext(fn)[0]
+    stem = os.path.basename(os.path.dirname(p))
+    nm = _NAMES.get((stem, idx)) or os.path.splitext(fn)[0]
+    return nm.replace(".UIX", "")
+
+
+def dllstem(path):
+    return os.path.basename(os.path.dirname(os.path.abspath(path)))
+
+
+def batch_run(paths, verbose=True):
+    outs = os.path.join(HERE, "trees")
+    os.makedirs(outs, exist_ok=True)
+    ok = fail = 0
+    for p in paths:
+        p = os.path.abspath(p)
+        nm = blob_name(p)
+        target = os.path.join(outs, nm + ".json")
+        if os.path.exists(target):
+            try:
+                old = json.load(open(target))
+                oldsrc = os.path.join(HERE, old.get("source", ""))
+                if os.path.abspath(oldsrc) != p:
+                    target = os.path.join(outs, "%s__%s.json" % (nm, dllstem(p)))
+            except Exception:
+                target = os.path.join(outs, "%s__%s.json" % (nm, dllstem(p)))
+        try:
+            doc, vm = build_tree(p, nm)
+            json.dump(doc, open(target, "w"), ensure_ascii=False, indent=1)
+            ok += 1
+            if verbose:
+                print("  %-34s nodes=%4d roots=%3d  -> %s"
+                      % (nm, doc["meta"]["nodes"], doc["meta"]["roots"],
+                         os.path.basename(target)))
+        except Exception as e:
+            fail += 1
+            print("  FAIL %s: %r" % (p, e))
+    return ok, fail
+
+
+def _blob_paths(dllstem_, filt=None):
+    """uix_blob_names.json -> 该 dll 的 blob 路径列表（filt: 名字子串集合）"""
+    global _NAMES
+    if _NAMES is None:
+        blob_name(os.path.join(HERE, "startmenu", "uib_00.bin"))
+    d = json.load(open(os.path.join(HERE, "uix_blob_names.json")))["blobs"]
+    out = []
+    for b in d:
+        if b["dll"].replace(".dll", "") != dllstem_ or b.get("kind") != "blob":
+            continue
+        rn = (b.get("resname") or "")
+        if filt and not any(x in rn for x in filt):
+            continue
+        if dllstem_ == "startmenu":
+            p = os.path.join(HERE, "startmenu", "uib_%02d.bin" % b["index"])
+        else:
+            p = os.path.join(HERE, "sysui", "blobs", dllstem_, "uib_%02d.bin" % b["index"])
+        if os.path.exists(p):
+            out.append(p)
+    return out
+
+
 def main(argv):
     args = [a for a in argv if not a.startswith("--")]
     outs = os.path.join(HERE, "trees")
     os.makedirs(outs, exist_ok=True)
+    if "--batch" in argv:
+        tot_ok = tot_fail = 0
+        print("== startmenu (all)")
+        o, f = batch_run(_blob_paths("startmenu")); tot_ok += o; tot_fail += f
+        print("== ShellChrome (shell/start-ish)")
+        flt = ("ACTIONCENTER", "DEVICELOCK", "STATUSTRAY", "LOCKAPP", "STARTPAGE")
+        o, f = batch_run(_blob_paths("ShellChrome", flt)); tot_ok += o; tot_fail += f
+        print("== uixmobile (all)")
+        o, f = batch_run(_blob_paths("uixmobile")); tot_ok += o; tot_fail += f
+        print("batch: ok=%d fail=%d" % (tot_ok, tot_fail))
+        return 0
     if "--core" in argv or "--all" in argv:
         names = {
             "startmenu/uib_10.bin": "STARTPAGE",

@@ -1,0 +1,286 @@
+{
+ "schema": "uix-tree/1",
+ "name": "WAITCURSOR",
+ "source": "sysui/blobs/ShellChrome/uib_85.bin",
+ "roots": [
+  "n1",
+  "n9",
+  "n10",
+  "n11",
+  "n12",
+  "n13",
+  "n14",
+  "n15",
+  "n18"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:WAITCURSOR",
+   "name": null,
+   "subtree": 8
+  },
+  {
+   "id": "n9",
+   "type": "Assets",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "DefaultColors",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n11",
+   "type": "ProgressIndicatorStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n12",
+   "type": "SizeAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
+   "type": "CommandScrollQuactionIntoView",
+   "name": "Clicker",
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "UseThemeColors",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "AnimDuration",
+   "name": "WaitCursorShow",
+   "subtree": 3
+  },
+  {
+   "id": "n18",
+   "type": "AnimDuration",
+   "name": "WaitCursorHide",
+   "subtree": 3
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:WAITCURSOR",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2",
+     "n3"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "Host",
+    "AutomationId": "?get"
+   }
+  },
+  "n3": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Root",
+    "Animations": [
+     "?static.WaitCursorShow"
+    ],
+    "Children": [
+     "n4",
+     "n8"
+    ]
+   }
+  },
+  "n4": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Contents",
+    "CenterPointPercent": [
+     0.5,
+     0.5,
+     0.0
+    ],
+    "Children": [
+     "n5",
+     "n6"
+    ]
+   }
+  },
+  "n5": {
+   "type": "ProgressBar",
+   "typeIndex": 896,
+   "props": {
+    "Name": "ProgressBar",
+    "Alignment": [
+     0,
+     2
+    ],
+    "Margins": "?static.WaitCursor_ProgressBarMargins",
+    "IsIndeterminate": true,
+    "Style": "?sym#4"
+   }
+  },
+  "n6": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Alignment": [
+     2,
+     2
+    ],
+    "Margins": "?static.WaitCursor_CursorMargins",
+    "MaximumSize": "?static.WaitCursor_CursorSize",
+    "MinimumSize": "?static.WaitCursor_CursorSize",
+    "Children": [
+     "n7"
+    ]
+   }
+  },
+  "n7": {
+   "type": "ApplicationBarMediumLabelStylePressed",
+   "typeIndex": 251,
+   "props": {
+    "Name": "CursorText",
+    "WordWrap": true,
+    "MaximumLines": 2,
+    "FadeSize": 1.0,
+    "Style": "?static.CursorFont"
+   }
+  },
+  "n8": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "RootBackgroundPanel"
+   }
+  },
+  "n9": {
+   "type": "Assets",
+   "typeIndex": 371,
+   "props": {}
+  },
+  "n10": {
+   "type": "DefaultColors",
+   "typeIndex": 27,
+   "props": {}
+  },
+  "n11": {
+   "type": "ProgressIndicatorStyle",
+   "typeIndex": 894,
+   "props": {}
+  },
+  "n12": {
+   "type": "SizeAnimation",
+   "typeIndex": 96,
+   "props": {}
+  },
+  "n13": {
+   "type": "CommandScrollQuactionIntoView",
+   "typeIndex": 165,
+   "props": {
+    "Name": "Clicker"
+   }
+  },
+  "n14": {
+   "type": "UseThemeColors",
+   "typeIndex": 22,
+   "props": {
+    "FontFace": "?static.FontFaceNormal",
+    "FontSize": "?static.LargeSize"
+   }
+  },
+  "n15": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "WaitCursorShow",
+    "Type": 1,
+    "Keyframes": [
+     "n16",
+     "n17"
+    ]
+   }
+  },
+  "n16": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0,
+    "Interpolation": [
+     8,
+     10.0,
+     0.5
+    ]
+   }
+  },
+  "n17": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.5,
+    "Value": 1.0
+   }
+  },
+  "n18": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "WaitCursorHide",
+    "Type": 2,
+    "Keyframes": [
+     "n19",
+     "n20"
+    ]
+   }
+  },
+  "n19": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     9,
+     10.0,
+     0.5
+    ]
+   }
+  },
+  "n20": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.5,
+    "Value": 0.0
+   }
+  }
+ },
+ "classes": [
+  "WaitOverlayInfo",
+  "WaitCursorHost",
+  "WaitCursor",
+  "AccessibleWaitCursor",
+  "StaticResources"
+ ],
+ "meta": {
+  "insns": 355,
+  "steps": 325,
+  "nodes": 20,
+  "roots": 9,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

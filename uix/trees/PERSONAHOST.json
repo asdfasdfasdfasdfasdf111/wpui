@@ -1,0 +1,104 @@
+{
+ "schema": "uix-tree/1",
+ "name": "PERSONAHOST",
+ "source": "startmenu/uib_11.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n4",
+  "n5",
+  "n7"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:PERSONAHOST",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n2",
+   "type": "PersonaModel",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n4",
+   "type": "List",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "List",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "StartPageModel",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:PERSONAHOST",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n6"
+    ]
+   }
+  },
+  "n2": {
+   "type": "PersonaModel",
+   "typeIndex": 107,
+   "props": {
+    "Color": "?get",
+    "Size": "n3",
+    "TileFlipKeyframeCommand": "?sym#1",
+    "AnimationQueueEmptyCommand": "?sym#2"
+   }
+  },
+  "n3": {
+   "type": "AppListIconShadeOpacity",
+   "typeIndex": 15,
+   "props": {}
+  },
+  "n4": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {}
+  },
+  "n5": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {}
+  },
+  "n6": {
+   "type": "GroupHeaderDivider",
+   "typeIndex": 205,
+   "props": {
+    "Name": "Host"
+   }
+  },
+  "n7": {
+   "type": "StartPageModel",
+   "typeIndex": 129,
+   "props": {}
+  }
+ },
+ "classes": [
+  "PersonaHostModel",
+  "PersonaHost"
+ ],
+ "meta": {
+  "insns": 149,
+  "steps": 131,
+  "nodes": 7,
+  "roots": 5,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

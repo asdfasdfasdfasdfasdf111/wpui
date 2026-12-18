@@ -1,0 +1,294 @@
+{
+ "schema": "uix-tree/1",
+ "name": "TILETEMPLATEADAPTIVE",
+ "source": "startmenu/uib_35.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n16",
+  "n17"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:TILETEMPLATEADAPTIVE",
+   "name": null,
+   "subtree": 11
+  },
+  {
+   "id": "n2",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "AsyncImage",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "AppListIconShadeOpacity",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "ApplicationItem",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n16",
+   "type": "AsyncImage",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n17",
+   "type": "Height",
+   "name": "PeekAnimation",
+   "subtree": 7
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:TILETEMPLATEADAPTIVE",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n6"
+    ]
+   }
+  },
+  "n2": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {}
+  },
+  "n3": {
+   "type": "AsyncImage",
+   "typeIndex": 326,
+   "props": {
+    "ForceFrameworkDecode": true,
+    "BackgroundColor": "#00000000",
+    "Source": "?get"
+   }
+  },
+  "n4": {
+   "type": "AppListIconShadeOpacity",
+   "typeIndex": 15,
+   "props": {}
+  },
+  "n5": {
+   "type": "ApplicationItem",
+   "typeIndex": 92,
+   "props": {}
+  },
+  "n6": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "Root",
+    "Children": [
+     "n7",
+     "n8",
+     "n13",
+     "n15"
+    ]
+   }
+  },
+  "n7": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "HighContrastBorder",
+    "StretchingPolicy": 1
+   }
+  },
+  "n8": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "props": {
+    "Layout": "Dock",
+    "Children": [
+     "n9",
+     "n10"
+    ]
+   }
+  },
+  "n9": {
+   "type": "BadgeCountOrGlyph",
+   "typeIndex": 202,
+   "props": {
+    "Name": "Badge",
+    "Alignment": [
+     3,
+     3
+    ],
+    "LayoutInput": "Right",
+    "TileSize": "?sym#6",
+    "IsWithinFolder": "?sym#7",
+    "AutomationId": "NotificationIndicator"
+   }
+  },
+  "n10": {
+   "type": "downloadState",
+   "typeIndex": 189,
+   "props": {
+    "Name": "ShortNameTextPanel",
+    "Alignment": [
+     1,
+     3
+    ],
+    "LayoutInput": "Client",
+    "Children": [
+     "n11"
+    ]
+   }
+  },
+  "n11": {
+   "type": "Invoke_Invoke",
+   "typeIndex": 191,
+   "props": {
+    "Name": "ShortNameText",
+    "BoundsType": 7,
+    "Style": "n12"
+   }
+  },
+  "n12": {
+   "type": "RecentlyAlpha",
+   "typeIndex": 63,
+   "props": {
+    "FontFace": "?static.FontFaceNormal",
+    "FontSize": "?static.TileTemplateTileTitleFontSize"
+   }
+  },
+  "n13": {
+   "type": "UpdateContextMenu",
+   "typeIndex": 304,
+   "props": {
+    "Orientation": 1,
+    "FadeSize": 0.0,
+    "Children": [
+     "n14"
+    ]
+   }
+  },
+  "n14": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "AdaptiveTileGraphic",
+    "Content": null,
+    "SizingPolicy": 3,
+    "StretchingPolicy": 3
+   }
+  },
+  "n15": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "BackgroundGraphic"
+   }
+  },
+  "n16": {
+   "type": "AsyncImage",
+   "typeIndex": 326,
+   "props": {}
+  },
+  "n17": {
+   "type": "Height",
+   "typeIndex": 36,
+   "props": {
+    "Name": "PeekAnimation",
+    "Attribute": 1,
+    "Magnitude": 1.0,
+    "Source": "n18"
+   }
+  },
+  "n18": {
+   "type": "ApplicationsListGroupHeader",
+   "typeIndex": 31,
+   "props": {
+    "Keyframes": [
+     "n19",
+     "n20",
+     "n21",
+     "n22",
+     "n23"
+    ]
+   }
+  },
+  "n19": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 0.0,
+    "Value": 0.0,
+    "Interpolation": [
+     7,
+     0.5,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "n20": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 1.3329999446868896,
+    "Value": -0.5
+   }
+  },
+  "n21": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 4.5,
+    "Value": -0.5,
+    "Interpolation": [
+     7,
+     0.5,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "n22": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 5.833000183105469,
+    "Value": 0.0
+   }
+  },
+  "n23": {
+   "type": "private_GroupValues",
+   "typeIndex": 170,
+   "props": {
+    "Time": 8.833000183105469,
+    "Value": 0.0
+   }
+  }
+ },
+ "classes": [
+  "TemplateAdaptive",
+  "StaticResources"
+ ],
+ "meta": {
+  "insns": 405,
+  "steps": 399,
+  "nodes": 23,
+  "roots": 7,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

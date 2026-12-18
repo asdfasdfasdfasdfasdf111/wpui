@@ -1,0 +1,182 @@
+{
+ "schema": "uix-tree/1",
+ "name": "TILETEMPLATEAGILESTORE",
+ "source": "startmenu/uib_34.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n7"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:TILETEMPLATEAGILESTORE",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n2",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "AgileStoreMetroIconCountModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "GetIndexForEntryPoint",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "List",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "moving",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "ClearButton",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:TILETEMPLATEAGILESTORE",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n8"
+    ]
+   }
+  },
+  "n2": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {}
+  },
+  "n3": {
+   "type": "AgileStoreMetroIconCountModel",
+   "typeIndex": 110,
+   "props": {
+    "TokenModel": "?sym#0",
+    "Context": "?sym#1",
+    "PropertiesChanged": null,
+    "Size": "?sym#2",
+    "TileSize": "?sym#3"
+   }
+  },
+  "n4": {
+   "type": "GetIndexForEntryPoint",
+   "typeIndex": 46,
+   "props": {
+    "Source": {
+     "Expanded": 131076,
+     "GroupHeaderFooterHide": 131128,
+     "Style": 131167,
+     "ProgressBarStyle": 131297,
+     "Dragging": 131179
+    }
+   }
+  },
+  "n5": {
+   "type": "List",
+   "typeIndex": 64,
+   "props": {}
+  },
+  "n6": {
+   "type": "moving",
+   "typeIndex": 54,
+   "props": {}
+  },
+  "n7": {
+   "type": "ClearButton",
+   "typeIndex": 4,
+   "props": {}
+  },
+  "n8": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "props": {
+    "Name": "PropertiesChanged",
+    "Children": [
+     "n9"
+    ]
+   }
+  },
+  "n9": {
+   "type": "ApplicationOrderRefreshPending",
+   "typeIndex": 225,
+   "props": {
+    "Orientation": 0,
+    "FadeSize": 0.0,
+    "Children": [
+     "n10"
+    ]
+   }
+  },
+  "n10": {
+   "type": "ApplicationOrderRefreshPending",
+   "typeIndex": 225,
+   "props": {
+    "Orientation": 1,
+    "FadeSize": 0.0,
+    "Children": [
+     "n11"
+    ]
+   }
+  },
+  "n11": {
+   "type": "MetroIconCountIndicator",
+   "typeIndex": 96,
+   "props": {
+    "Name": "Context",
+    "AutomationId": "IconCountIndicator",
+    "TileSize": "?get",
+    "Size": "?get",
+    "Alignment": [
+     2,
+     2
+    ],
+    "TokenContext": "?get",
+    "LoadImagesSynchronously": "?get",
+    "BadgeType": "2",
+    "BadgeValue": "?call.FontName",
+    "Animations": [
+     "?static.IconCountIndicatorMove",
+     "?static.IconChangeShow",
+     "?static.IconChangeHide"
+    ]
+   }
+  }
+ },
+ "classes": [
+  "TemplateAgileStore",
+  "AgileStoreMetroIconCountModel",
+  "AgileStoreMetroIconCount",
+  "Constants"
+ ],
+ "meta": {
+  "insns": 582,
+  "steps": 543,
+  "nodes": 11,
+  "roots": 7,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

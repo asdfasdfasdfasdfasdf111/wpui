@@ -1,0 +1,69 @@
+{
+ "schema": "uix-tree/1",
+ "name": "THEMEDGRAPHIC",
+ "source": "sysui/blobs/uixmobile/uib_41.bin",
+ "roots": [
+  "n1"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:THEMEDGRAPHIC",
+   "name": null,
+   "subtree": 6
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:THEMEDGRAPHIC",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n6"
+    ]
+   }
+  },
+  "n2": {
+   "type": "PopupUIType",
+   "typeIndex": 87,
+   "props": {}
+  },
+  "n3": {
+   "type": "HideSmokeLayer",
+   "typeIndex": 88,
+   "props": {}
+  },
+  "n4": {
+   "type": "internal_IsModal",
+   "typeIndex": 89,
+   "props": {}
+  },
+  "n5": {
+   "type": "internal_IsModal",
+   "typeIndex": 89,
+   "props": {}
+  },
+  "n6": {
+   "type": "DrillBackwardOut",
+   "typeIndex": 542,
+   "props": {
+    "Name": "Graphic",
+    "SizingPolicy": "n2",
+    "StretchingPolicy": "n3",
+    "HorizontalAlignment": "n4",
+    "VerticalAlignment": "n5"
+   }
+  }
+ },
+ "classes": [
+  "ThemedGraphic"
+ ],
+ "meta": {
+  "insns": 76,
+  "steps": 69,
+  "nodes": 6,
+  "roots": 1,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "schema": "uix-tree/1",
+ "name": "APPLICATIONBAR",
+ "source": "sysui/blobs/uixmobile/uib_02.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:APPLICATIONBAR",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n2",
+   "type": "AppToAppBackwardInInverseAlpha",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "RotateShow",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "customTwistOutTime",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:APPLICATIONBAR",
+   "typeIndex": null,
+   "props": {}
+  },
+  "n2": {
+   "type": "AppToAppBackwardInInverseAlpha",
+   "typeIndex": 10,
+   "props": {}
+  },
+  "n3": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "props": {}
+  },
+  "n4": {
+   "type": "RotateShow",
+   "typeIndex": 5,
+   "props": {}
+  },
+  "n5": {
+   "type": "customTwistOutTime",
+   "typeIndex": 9,
+   "props": {}
+  }
+ },
+ "classes": [
+  "ApplicationBarCustomContent"
+ ],
+ "meta": {
+  "insns": 13,
+  "steps": 13,
+  "nodes": 5,
+  "roots": 5,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

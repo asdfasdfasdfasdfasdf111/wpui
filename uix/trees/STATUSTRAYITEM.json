@@ -1,0 +1,224 @@
+{
+ "schema": "uix-tree/1",
+ "name": "STATUSTRAYITEM",
+ "source": "sysui/blobs/ShellChrome/uib_47.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n10",
+  "n11",
+  "n12",
+  "n13",
+  "n14",
+  "n15"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:STATUSTRAYITEM",
+   "name": null,
+   "subtree": 4
+  },
+  {
+   "id": "n2",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n11",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n12",
+   "type": "RawMoveAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n13",
+   "type": "CommandScrollQuactionIntoView",
+   "name": "Clicker",
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n15",
+   "type": "ApplicationBarSmallLabelStyle",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:STATUSTRAYITEM",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n7"
+    ]
+   }
+  },
+  "n2": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {
+    "Source": "?get",
+    "TintColor": "?get"
+   }
+  },
+  "n3": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {
+    "Source": "?get",
+    "TintColor": "?call.Interpolation"
+   }
+  },
+  "n4": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {
+    "Source": "?get",
+    "TintColor": "?call.Interpolation"
+   }
+  },
+  "n5": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {
+    "Source": "?static.ThresholdBorderAccentUri",
+    "ChromaReplacement": "?get"
+   }
+  },
+  "n6": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n7": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Background",
+    "MinimumSize": [
+     32.0,
+     0.0
+    ],
+    "MaximumSize": [
+     32.0,
+     0.0
+    ],
+    "Children": [
+     "n8",
+     "n9"
+    ]
+   }
+  },
+  "n8": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "HighContrastBorder"
+   }
+  },
+  "n9": {
+   "type": "AlphaAnimation",
+   "typeIndex": 215,
+   "props": {
+    "Name": "Icon",
+    "Alignment": [
+     2,
+     2
+    ]
+   }
+  },
+  "n10": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {}
+  },
+  "n11": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {}
+  },
+  "n12": {
+   "type": "RawMoveAnimation",
+   "typeIndex": 55,
+   "props": {}
+  },
+  "n13": {
+   "type": "CommandScrollQuactionIntoView",
+   "typeIndex": 165,
+   "props": {
+    "Name": "Clicker",
+    "HandlerStage": 6,
+    "ClickType": 105
+   }
+  },
+  "n14": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "props": {}
+  },
+  "n15": {
+   "type": "ApplicationBarSmallLabelStyle",
+   "typeIndex": 29,
+   "props": {}
+  }
+ },
+ "classes": [
+  "StatusTrayItem",
+  "AccessibleStatusTrayItem"
+ ],
+ "meta": {
+  "insns": 273,
+  "steps": 245,
+  "nodes": 15,
+  "roots": 12,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

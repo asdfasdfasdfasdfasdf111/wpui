@@ -1,0 +1,434 @@
+{
+ "schema": "uix-tree/1",
+ "name": "DEVICELOCKSCREEN",
+ "source": "sysui/blobs/ShellChrome/uib_23.bin",
+ "roots": [
+  "n1",
+  "n6",
+  "n7",
+  "n14",
+  "n19",
+  "n23",
+  "n26",
+  "n27",
+  "n35"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:DEVICELOCKSCREEN",
+   "name": null,
+   "subtree": 25
+  },
+  {
+   "id": "n6",
+   "type": "SizeAnimation",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "LockScreenScrollerStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n14",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n19",
+   "type": "InMiniMode",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n23",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n26",
+   "type": "LockContentModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n27",
+   "type": "ButtonModel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n35",
+   "type": "UnlockableScrollerContentModel",
+   "name": null,
+   "subtree": 6
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:DEVICELOCKSCREEN",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n8",
+     "n9",
+     "n16",
+     "n21",
+     "n24",
+     "n32",
+     "n37"
+    ]
+   }
+  },
+  "n2": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "LockPaneMove",
+    "Type": 3,
+    "Keyframes": [
+     "n3",
+     "n4",
+     "n5"
+    ],
+    "IsKidZoneLockScreenShowing": true,
+    "ShouldShowKidZoneBackstop": true,
+    "AppShowing": true
+   }
+  },
+  "n3": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n4": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "props": {
+    "Time": 0.07999999821186066,
+    "RelativeTo": 1,
+    "Interpolation": [
+     3,
+     150.0
+    ]
+   }
+  },
+  "n5": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "props": {
+    "Time": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n6": {
+   "type": "SizeAnimation",
+   "typeIndex": 96,
+   "props": {
+    "VerticalLockScrollersMoving": false,
+    "HorizontalLockScrollersMoving": false
+   }
+  },
+  "n7": {
+   "type": "LockScreenScrollerStyle",
+   "typeIndex": 638,
+   "props": {}
+  },
+  "n8": {
+   "type": "Scroller",
+   "typeIndex": 373,
+   "props": {
+    "Name": "Lock",
+    "ContentType": "?typeof#676",
+    "ContentModel": "n2",
+    "Style": "?static.LockScrollerStyle",
+    "Orientation": 0,
+    "MoveAnimation": "?static.LockPaneMove",
+    "MoveAnimationHandle": "?static.MyAnimationHandle",
+    "AccordionEnabled": false
+   }
+  },
+  "n9": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Layout": "HorizontalFlow",
+    "Children": [
+     "n10",
+     "n11"
+    ]
+   }
+  },
+  "n10": {
+   "type": "StandardLockScreenPlaceHolder",
+   "typeIndex": 679,
+   "props": {
+    "Model": "n2"
+   }
+  },
+  "n11": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Children": [
+     "n12",
+     "n13"
+    ]
+   }
+  },
+  "n12": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "Unlock"
+   }
+  },
+  "n13": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "Bounce"
+   }
+  },
+  "n14": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n15": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n16": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "PlaceHolderPanel",
+    "Alpha": 0.0,
+    "Children": [
+     "n17"
+    ]
+   }
+  },
+  "n17": {
+   "type": "Button",
+   "typeIndex": 332,
+   "props": {
+    "Name": "Bounce",
+    "Content": "Unlock",
+    "Clicked": "n15",
+    "Visible": false
+   }
+  },
+  "n18": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "Interval": 2000,
+    "AutoRepeat": false
+   }
+  },
+  "n19": {
+   "type": "InMiniMode",
+   "typeIndex": 233,
+   "props": {
+    "Interval": 200,
+    "AutoRepeat": false,
+    "MaximumSize": "n20"
+   }
+  },
+  "n20": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n21": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Unlock",
+    "Children": [
+     "n22"
+    ]
+   }
+  },
+  "n22": {
+   "type": "KidZoneLockContentTextOnly",
+   "typeIndex": 683,
+   "props": {
+    "Model": "n2",
+    "LockContentModel": "n15",
+    "DeviceLockWallpaper": null,
+    "EmergencyKey": "n18"
+   }
+  },
+  "n23": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n24": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Unlock",
+    "Children": [
+     "n25"
+    ]
+   }
+  },
+  "n25": {
+   "type": "KidZoneLockContent",
+   "typeIndex": 684,
+   "props": {
+    "Model": "",
+    "LockContentModel": true,
+    "DeviceLockWallpaper": false,
+    "EmergencyKey": 0.0
+   }
+  },
+  "n26": {
+   "type": "LockContentModel",
+   "typeIndex": 614,
+   "props": {}
+  },
+  "n27": {
+   "type": "ButtonModel",
+   "typeIndex": 279,
+   "props": {
+    "Content": "?call.Assets_DefaultMenuItemStylerPadding"
+   }
+  },
+  "n28": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {
+    "MinimumSize": "n36"
+   }
+  },
+  "n29": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n30": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n31": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  },
+  "n32": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "MinimumSize": "n33",
+    "Children": [
+     "n34"
+    ]
+   }
+  },
+  "n33": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {
+    "Width": "?get"
+   }
+  },
+  "n34": {
+   "type": "Scroller",
+   "typeIndex": 373,
+   "props": {
+    "Name": "Scroller",
+    "ContentType": "?typeof#685",
+    "ContentModel": "?sym#8",
+    "Style": "?static.LockScrollerStyle",
+    "Orientation": 1,
+    "MoveAnimation": "?static.LockPaneMove",
+    "AccordionEnabled": false
+   }
+  },
+  "n35": {
+   "type": "UnlockableScrollerContentModel",
+   "typeIndex": 643,
+   "props": {
+    "ContentType": "?call.SystemTray_IconRepeaterSpacingExtended",
+    "ContentModel": "?get",
+    "Unlocked": "n28",
+    "Lock": "n29",
+    "Unlock": "n30",
+    "Bounce": "n31"
+   }
+  },
+  "n36": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n37": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Layout": "VerticalFlow",
+    "Children": [
+     "n38",
+     "n39"
+    ]
+   }
+  },
+  "n38": {
+   "type": "ShrinkAndHoldAnimation",
+   "typeIndex": 212,
+   "props": {
+    "Name": "Unlocked"
+   }
+  },
+  "n39": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "Lock",
+    "Alpha": 0.0
+   }
+  }
+ },
+ "classes": [
+  "LockScreenScrollerStyle",
+  "StaticResources",
+  "LockScreen",
+  "LockScreenSelectorContent",
+  "StandardLockScreenPlaceHolder",
+  "KidZoneLockScreenTextOnly",
+  "AccessibleKidZoneLock",
+  "KidZoneLockScreen",
+  "UnlockableContent",
+  "KidZoneLockScreenBase",
+  "UnlockableScrollerContentModel",
+  "UnlockableScroller",
+  "UnlockableScrollerContent"
+ ],
+ "meta": {
+  "insns": 838,
+  "steps": 804,
+  "nodes": 39,
+  "roots": 9,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

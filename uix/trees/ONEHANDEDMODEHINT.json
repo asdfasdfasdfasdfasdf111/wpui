@@ -1,0 +1,79 @@
+{
+ "schema": "uix-tree/1",
+ "name": "ONEHANDEDMODEHINT",
+ "source": "sysui/blobs/ShellChrome/uib_48.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n4"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:ONEHANDEDMODEHINT",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n2",
+   "type": "Handlebar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "HandlebarMaximizedBottomEdge",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:ONEHANDEDMODEHINT",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n3"
+    ]
+   }
+  },
+  "n2": {
+   "type": "Handlebar",
+   "typeIndex": 11,
+   "props": {}
+  },
+  "n3": {
+   "type": "ApplicationBarMediumLabelStylePressed",
+   "typeIndex": 251,
+   "props": {
+    "Name": "HintText",
+    "Content": "?call.Assets_DefaultMenuItemStylerPadding",
+    "Color": "?get",
+    "Font": "?sym#0",
+    "WordWrap": true,
+    "LineAlignment": 1,
+    "MaximumLines": 4,
+    "Alpha": 0.6000000238418579
+   }
+  },
+  "n4": {
+   "type": "HandlebarMaximizedBottomEdge",
+   "typeIndex": 8,
+   "props": {
+    "FontName": "?static.FontFaceNormal",
+    "FontSize": 9.75
+   }
+  }
+ },
+ "classes": [
+  "OneHandedModeHint"
+ ],
+ "meta": {
+  "insns": 41,
+  "steps": 41,
+  "nodes": 4,
+  "roots": 3,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

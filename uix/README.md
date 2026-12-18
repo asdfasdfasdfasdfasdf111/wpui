@@ -1240,3 +1240,120 @@ python3 uix_tree.py startmenu/uib_31.bin
    形状/属性/Children 是对的。
 5. 分支条件多为 `?`（常量算得出的才有值），所以「哪些分支会真跑」还是**近似**；
    目前唯一确定的策略：`JumpIfFalse` 等取 fall-through，未知分支两边都排进 DFS。
+
+---
+
+## 对象树可视化网页 `tree_view.py`（2026-12-18）
+
+`python3 tree_view.py` → `tree_view/<NAME>.html`（+ `tree_view/index.html`）。
+把 `trees/*.json`（uix-tree/1）变成**单文件 standalone HTML**：数据内联、无 fetch、无外部资源，
+`file://` 双击就能开。**4 个树 + index 全部已生成**：
+
+| 文件 | 大小 | nodes | roots | classes |
+|---|---:|---:|---:|---:|
+| `tree_view/STARTPAGE.html` | 31,494 B | 93 | 58 | 12 |
+| `tree_view/APPLICATIONSPAGE.html` | 39,938 B | 145 | 61 | 22 |
+| `tree_view/GRIDCELL.html` | 37,983 B | 128 | 76 | 6 |
+| `tree_view/TILETEMPLATEDEFAULT.html` | 17,512 B | 9 | 2 | 1 |
+| `tree_view/index.html` | 3,552 B | — | — | 导航（4 个链接） |
+
+合计 ~130KB。`tree_view/` 里就这 5 个文件（`trees/` 目录后来被别的 agent 铺到 113 个 json，
+本轮按要求只生成这 4 个；想全出就 `python3 tree_view.py --all`）。
+
+页面结构：
+- **顶栏**：name · nodes · roots · classes · source · meta(insns/steps/warnCount) · blob(dll#idx)，
+  外加一条黄条说明「**这是逆向来的对象树（近似）**」（块扫描 / 分支 UNK / 无类型系统 / 多 class 共用 `this`）。
+- **左**：可折叠树（节点显示 `nX` + type + 子节点数；`▸` 展开）。工具条：搜索框 + 展开/折叠/只展开 roots。
+- **搜索**：按 type / **属性名** / 属性值 / 节点 id 过滤；显示「N 个匹配（匹配 + 它们的祖先）」，
+  命中的节点自动展开，命中列表可点。
+- **右**：节点详情 —— `type`、typeIndex、**构造 pc**、props 表（名=值，≥110 字符截断、title 有全文）、
+  Children 表（每条 = `prop → 子节点`，可点）、**被引用**（谁在哪个 prop 里指它）、路径面包屑；
+  以及「这个 type 在 bytecode 里被构造的 pc 列表」。
+- 「子节点」= props 里**值恰好是节点 id** 的项（`Children` / `Content` / `Source` / `Keyframes` / `Model` … 都算，
+  与 props 顺序一致）；能区分 root（`rootInfo.subtree` 也在数据里）与「非 root 可达」的孤儿。
+- 这是 **DAG 不是树**：有节点被多个父节点引用（STARTPAGE 4 个、GRIDCELL 1 个）。
+  第二次出现只画一行占位 `↗ nX (重复引用，已见上方)`（回环标 `↺ (cycle)`），不重复展开；完整引用面看右栏「被引用」。
+
+两处**额外增强**（`tree_view.py` 里，都是 try/except 可降级的）：
+1. **每节点 pc** —— 重跑 `uix_tree.build_tree(source)`（同源同种子，只有 `doc['nodes']` 与
+   `trees/*.json` 完全一致才用），`tvm.nodes[i-1].pc` → 节点 `n{i}` 的**构造 pc**（相对 objectStart）。
+   四个树都拿到了（`hasPc=true`）。实测 STARTPAGE n12(TileGrid) pc=866。
+2. **type→pc**（`typePc`）—— 从 `blobj/*.json` 按 `relpath == source` 找同源 blob，取 `constructs` 的
+   `(pc, name)` 聚合：STARTPAGE 38 个 type、APPLICATIONSPAGE 47、GRIDCELL 31、TILETEMPLATEDEFAULT 6
+   有「在 bytecode 哪几个 pc 被构造过」。blobj 摘要（insns/steps/counts）也带进页面。
+
+其它：
+- `python3 tree_view.py` 默认只出 4 个核心树（`CORE`）；`--all` = trees/ 全部；`python3 tree_view.py trees/X.json`
+  只生成一个（单文件模式不写 index）；`--no-pc` / `--no-blobj` 跳过两项增强。
+- 校验：headless Chrome `--dump-dom` 四个页面都渲染成功（无 JS 错）；搜索 `tilegrid` → STARTPAGE
+  命中 1 个、树里剩 2 行（命中 n12 + 祖先 n1）；搜索 `children`（属性名）→ 命中 5/17/4/3。
+  全展开 STARTPAGE 93 个节点 + 4 条重复引用占位 = 97 行；GRIDCELL 128+1；APPLICATIONSPAGE 145 + 孤儿组；
+  TILETEMPLATEDEFAULT 9/9。
+- 没有引入任何 JS 库；CSS/JS/DATA 全部内联在 HTML 里（约 14KB 模板 + 树 JSON）。
+
+---
+
+## 对象树铺开 + class 入口偏移表的线索（2026-12-18 晚 2）
+
+### B. `uix_tree.py --batch` → `trees/` 113 个 blob（结构铺满）
+- **startmenu 47**、**ShellChrome 19**（ACTIONCENTER* / DEVICELOCK* / STATUSTRAY* / LOCKAPP / STARTPAGE 相关）、
+  **uixmobile 47**，一共 113 个 `trees/<NAME>.json`，0 失败。
+- **按模块取表**（以前只认 startmenu）：
+  - `uix_sections.parse_datatable_file` 对**别的模块的 datatable 也能解 typeImports**
+    （ShellChrome 978 条 / uixmobile 835 / ShellControls 233 / PhoneShellUI 299）。
+  - **member 表地址每个模块不一样**（startmenu 在 0x48A8， ShellChrome 在 39400， uixmobile 在 37284）→
+    `uix_tree._find_member_table()` 扫描：`u32 count` + count×`(u16 typeIdx,u32 nameIdx)`，
+    要求所有 typeIdx < ntypes 且 **max(typeIdx)==ntypes-1**，取第一个命中。
+    命中后 `members[i].name` / `typeIndex` 就是该模块自己的（ShellChrome 3116 条 / uixmobile 3187 条）。
+  - symbol 块：`parse_uib(path, datatable=模块dt)`；
+  - 常量：`uix_consts.table_for_blob(path)`（自动找同目录 datatable）。
+  - `classes`（typeRefs）现在也按模块 dt 解 → BUTTON 12 个 class：TiltBase/…/ButtonBase/…；CHECKBOX 4 个；
+    STARTPAGE 12 个。
+- 撞名（跨 dll 同名）沿用约定：`trees/<NAME>__<dllstem>.json`（例：STYLES__uixmobile.json、
+  CONTROLS__uixmobile.json、FRAME__uixmobile.json）。
+
+### A. class 边界 / 入口偏移表：找到「记录」形状了（还没有批量解析）
+在 pre-object 区（sectionsEnd..objectStart）里追到了 Zune `PersistTypeExportDefinitions` 的那种记录：
+
+```
+... <4B 类型哈希 = typeRefs[i].val> ...  ff ff ff ff | u32 A | u32 B | 4a 对齐 | 00 00 00 00 | u32 n | n×u32
+```
+- **B = initializeContent 段的起点**（验证过）：
+  - uib_31: `(-1, 1032, 854)` → 854 正是 `ConstructObject #51 GroupHeader "Root"` 那段（trace 里 854 起）。
+  - uib_10: `(1613)` 的 866 = `ConstructObject #423 TileGrid` 段；`(1985)` 的 1229 = `ConstructObject #445 ApplicationsPage` 段。
+  - 记录前面的 4B 哈希 == `typeRefs[i].val`：uib_31 的 `0x1eca3c79`=TemplateDefault；
+    uib_10 那两条都是 `0xe5044747` = **HidingPanoramaPane**（所以能用哈希把记录对回 class 名）。
+- **A** = 另一个 init 段（疑似 initializeLocalsInput）；`-1` = 该 class 的 initializeProperties 没有。
+- 记录后面跟着 `4a` 对齐 + `u32 0` + `u32 n` + **n 个 block 起点**（uib_31 n=7：262,268,278,311,346,450,474；
+  uib_10 记录 1613 n=8）→ 对应 Zune 的 InitialEvaluateOffsets / FinalEvaluateOffsets / RefreshGroupOffsets。
+- uib_31 另有 `u32 11` + 11 个偏移（524..731，正是 `NEW51→LookupSymbol→Listen→ReturnVoid` 的 listener 段）。
+- **卡在哪**：uib_10 12 个 class 里只扫到 2 条带 `-1` 的记录（数组噪声太大，`u32,u32,u32` 全是
+  block 起点时会狂命中）。需要「记录头」判据（Zune 是 `u16 TypeDepth` [+ `u16 base`] 打头，
+  但 WP 这几条记录前的字节还没对上）才能 12 条全解出来 → 解出来后 `trees/` 就能按 class 分组、
+  不用 `this` 共用了。
+
+---
+
+## 系统界面对象树：ShellChrome 补全到 104/104（uix_tree，2026-12-18 晚 3）
+
+- 用 `uix_tree.build_tree(relpath, NAME)`（按模块取表的新版）给 **ShellChrome 补了 87 个 blob 的树**
+  （之前 batch 有 17 个），`trees/` 现在 **200 个 json**：
+  **startmenu 47 + uixmobile 49 + ShellChrome 104**（三个模块的非 datatable blob 全覆盖），
+  共 **9026 个节点**（startmenu 2192 / uixmobile 3230 / ShellChrome 3604）；`warnCount` 全 0。
+- lead 点的优先级（节点数/根数）：
+  - ShellChrome：`ACTIONCENTERFLYOUTPANEL` uib_01 32/11、`ACTIONCENTERHOST` uib_02 25/19、
+    `STATUSTRAY` uib_46 4/2、`STATUSTRAYITEM` uib_47 15/12、`SYSTEMTRAY` uib_72 28/11、
+    `SYSTEMTRAYCOMPONENT` uib_70 1/1、`SYSTEMTRAYOVERLAYHOST` uib_71 13/5、`SYSTEMTRAYICON` uib_73 48/21、
+    `SYSTEMTRAYCLOCK` uib_74 37/20、`DEVICELOCK` uib_19 83/41、`LOCKAPP` uib_36 15/7、`UNLOCK` uib_87 12/8、
+    `TASKSWITCHER` uib_83 182/93、`SIP` uib_63 164/63、`QUICKACTIONCENTERVIEW` uib_97 20/14
+  - uixmobile：`LIST` uib_17 362/211、`LABEL` uib_14 32/17、`PAGE` uib_22 165/112、`PANORAMA` uib_21 166/101
+    （这四个在 batch 那轮已有，没重写）。
+- ⚠️ 对名字：lead 说的「STATUSTRAY (uib_72)」里 uib_72 实际是 **`SYSTEMTRAY.UIX`**；`STATUSTRAY.UIX` 是
+  **uib_46**（4 节点，很小）。两个都出了树，别混。
+- 撞名（cross-dll）按既有约定写成 `trees/<NAME>__ShellChrome.json`：
+  APPLICATIONBAR、CONTROLS、DATA、FRAME、MAIN、PERSONAHOST、STYLES（这 7 个 `trees/<NAME>.json` 是别的 dll 的）。
+- 漏/局限（每棵树 `meta.note` 里还是原话）：block-sweep 近似（入口偏移表仍未解）、
+  `this.Content` 把各 class 的 initializeContent 合成一个 list、roots 很多
+  （TASKSWITCHER 93 roots / SIP 63 / PAGE 112 / LIST 211 …）→ 多段没连起来；
+  看结构可以，不能当精确控件树。大块：ANIMATIONS 727 节点、STYLES__uixmobile 396、LIST 362、
+  TASKSWITCHER 182、STYLES(startmenu) 180、PANORAMA 166、SIP 164。

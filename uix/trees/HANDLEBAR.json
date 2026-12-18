@@ -1,0 +1,496 @@
+{
+ "schema": "uix-tree/1",
+ "name": "HANDLEBAR",
+ "source": "sysui/blobs/ShellChrome/uib_99.bin",
+ "roots": [
+  "n1",
+  "n2",
+  "n3",
+  "n4",
+  "n5",
+  "n6",
+  "n7",
+  "n8",
+  "n16",
+  "n20",
+  "n24",
+  "n28",
+  "n34",
+  "n38"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:HANDLEBAR",
+   "name": null,
+   "subtree": 5
+  },
+  {
+   "id": "n2",
+   "type": "ApplicationBar",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n3",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n4",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n5",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n6",
+   "type": "NocenterPanel",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n7",
+   "type": "ApplicationBarUIAProxy",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n8",
+   "type": "HandlebarUpdateInfo",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n16",
+   "type": "DisplayAwareStyle",
+   "name": "SizeAnimation",
+   "subtree": 4
+  },
+  {
+   "id": "n20",
+   "type": "DisplayAwareStyle",
+   "name": "MoveAnimation",
+   "subtree": 4
+  },
+  {
+   "id": "n24",
+   "type": "DisplayAwareStyle",
+   "name": "AlphaAnimation",
+   "subtree": 4
+  },
+  {
+   "id": "n28",
+   "type": "DisplayAwareStyle",
+   "name": "AlphaGoingAwayAnimation",
+   "subtree": 4
+  },
+  {
+   "id": "n34",
+   "type": "DisplayAwareStyle",
+   "name": "FruitBarShowAnimation",
+   "subtree": 6
+  },
+  {
+   "id": "n38",
+   "type": "DisplayAwareStyle",
+   "name": "FruitBarHideAnimation",
+   "subtree": 4
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:HANDLEBAR",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n9"
+    ]
+   }
+  },
+  "n2": {
+   "type": "ApplicationBar",
+   "typeIndex": 12,
+   "props": {}
+  },
+  "n3": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n4": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n5": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n6": {
+   "type": "NocenterPanel",
+   "typeIndex": 6,
+   "props": {}
+  },
+  "n7": {
+   "type": "ApplicationBarUIAProxy",
+   "typeIndex": 9,
+   "props": {}
+  },
+  "n8": {
+   "type": "HandlebarUpdateInfo",
+   "typeIndex": 140,
+   "props": {}
+  },
+  "n9": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "HandlebarPanel",
+    "Children": [
+     "n10",
+     "n11",
+     "n12"
+    ]
+   }
+  },
+  "n10": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "TopStroke",
+    "MinimumSize": [
+     0.0,
+     1.0
+    ],
+    "Alignment": [
+     4,
+     1
+    ],
+    "Background": "?get"
+   }
+  },
+  "n11": {
+   "type": "ColoredGraphic",
+   "typeIndex": 244,
+   "props": {
+    "Name": "HandlebarGripper",
+    "Alignment": [
+     2,
+     2
+    ],
+    "Source": "glyphs://Segoe MDL2 Assets,16px!E76F"
+   }
+  },
+  "n12": {
+   "type": "private_UpdateNocenterPanelMaximumHeight",
+   "typeIndex": 167,
+   "props": {
+    "Name": "BottomStroke",
+    "MinimumSize": [
+     0.0,
+     1.0
+    ],
+    "Alignment": [
+     4,
+     3
+    ]
+   }
+  },
+  "n13": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "RawSizeAnimation",
+    "Type": 4,
+    "CenterPointPercent": [
+     0.5,
+     0.5,
+     0.0
+    ],
+    "Keyframes": [
+     "n14",
+     "n15"
+    ]
+   }
+  },
+  "n14": {
+   "type": "AccessibleApplicationBar",
+   "typeIndex": 159,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n15": {
+   "type": "AccessibleApplicationBar",
+   "typeIndex": 159,
+   "props": {
+    "Time": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n16": {
+   "type": "DisplayAwareStyle",
+   "typeIndex": 92,
+   "props": {
+    "Name": "SizeAnimation",
+    "Source": "n13"
+   }
+  },
+  "n17": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "RawMoveAnimation",
+    "Type": 3,
+    "CenterPointPercent": [
+     0.5,
+     0.5,
+     0.0
+    ],
+    "Keyframes": [
+     "n18",
+     "n19"
+    ]
+   }
+  },
+  "n18": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n19": {
+   "type": "SipOverlayInfo",
+   "typeIndex": 153,
+   "props": {
+    "Time": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n20": {
+   "type": "DisplayAwareStyle",
+   "typeIndex": 92,
+   "props": {
+    "Name": "MoveAnimation",
+    "Source": "n17"
+   }
+  },
+  "n21": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "RawAlphaAnimation",
+    "Type": 8,
+    "Keyframes": [
+     "n22",
+     "n23"
+    ]
+   }
+  },
+  "n22": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1
+   }
+  },
+  "n23": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 1.0,
+    "RelativeTo": 3,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n24": {
+   "type": "DisplayAwareStyle",
+   "typeIndex": 92,
+   "props": {
+    "Name": "AlphaAnimation",
+    "Source": "n21"
+   }
+  },
+  "n25": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "RawAlphaGoingAwayAnimation",
+    "Type": 2,
+    "Keyframes": [
+     "n26",
+     "n27"
+    ]
+   }
+  },
+  "n26": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 1,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n27": {
+   "type": "ActionCenterPanelWidth",
+   "typeIndex": 173,
+   "props": {
+    "Time": 1.0,
+    "Value": 0.699999988079071,
+    "RelativeTo": 0,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n28": {
+   "type": "DisplayAwareStyle",
+   "typeIndex": 92,
+   "props": {
+    "Name": "AlphaGoingAwayAnimation",
+    "Source": "n25"
+   }
+  },
+  "n29": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "RawFruitBarShowAnimation",
+    "Type": 1,
+    "Keyframes": [
+     "n30",
+     "n31",
+     "n32",
+     "n33"
+    ]
+   }
+  },
+  "n30": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 3,
+    "Interpolation": [
+     1,
+     10.0
+    ],
+    "Value": "?MathNegate"
+   }
+  },
+  "n31": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "props": {
+    "Time": 0.6000000238418579,
+    "RelativeTo": 3
+   }
+  },
+  "n32": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "props": {
+    "Time": 0.800000011920929,
+    "RelativeTo": 3,
+    "Value": "?MathNegate"
+   }
+  },
+  "n33": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "props": {
+    "Time": 1.0,
+    "RelativeTo": 3
+   }
+  },
+  "n34": {
+   "type": "DisplayAwareStyle",
+   "typeIndex": 92,
+   "props": {
+    "Name": "FruitBarShowAnimation",
+    "Source": "n29"
+   }
+  },
+  "n35": {
+   "type": "AnimDuration",
+   "typeIndex": 15,
+   "props": {
+    "Name": "RawFruitBarHideAnimation",
+    "Type": 2,
+    "Keyframes": [
+     "n36",
+     "n37"
+    ]
+   }
+  },
+  "n36": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "props": {
+    "Time": 0.0,
+    "RelativeTo": 3,
+    "Interpolation": [
+     1,
+     10.0
+    ]
+   }
+  },
+  "n37": {
+   "type": "SipHost",
+   "typeIndex": 158,
+   "props": {
+    "Time": 3.0,
+    "RelativeTo": 3,
+    "Value": "?MathNegate"
+   }
+  },
+  "n38": {
+   "type": "DisplayAwareStyle",
+   "typeIndex": 92,
+   "props": {
+    "Name": "FruitBarHideAnimation",
+    "Source": "n35"
+   }
+  }
+ },
+ "classes": [
+  "HandlebarUpdateInfo",
+  "Handlebar"
+ ],
+ "meta": {
+  "insns": 484,
+  "steps": 431,
+  "nodes": 38,
+  "roots": 14,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}

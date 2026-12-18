@@ -1,0 +1,61 @@
+{
+ "schema": "uix-tree/1",
+ "name": "NAVIGATIONBARMOUSEINVOKEAREA",
+ "source": "sysui/blobs/ShellChrome/uib_45.bin",
+ "roots": [
+  "n1",
+  "n3"
+ ],
+ "rootInfo": [
+  {
+   "id": "n1",
+   "type": "this:NAVIGATIONBARMOUSEINVOKEAREA",
+   "name": null,
+   "subtree": 2
+  },
+  {
+   "id": "n3",
+   "type": "navBarHeight",
+   "name": null,
+   "subtree": 1
+  }
+ ],
+ "nodes": {
+  "n1": {
+   "type": "this:NAVIGATIONBARMOUSEINVOKEAREA",
+   "typeIndex": null,
+   "props": {
+    "Content": [
+     "n2"
+    ]
+   }
+  },
+  "n2": {
+   "type": "MouseEdgeGestureSource",
+   "typeIndex": 815,
+   "props": {
+    "Name": "MouseEdgeGestureSource",
+    "EnableBottomEdge": true,
+    "DisplayViewModel": "?sym#1",
+    "BottomEdgeGestureCommand": "?sym#3",
+    "MouseCursorModel": "?get"
+   }
+  },
+  "n3": {
+   "type": "navBarHeight",
+   "typeIndex": 19,
+   "props": {}
+  }
+ },
+ "classes": [
+  "NavigationBarMouseInvokeArea"
+ ],
+ "meta": {
+  "insns": 89,
+  "steps": 89,
+  "nodes": 3,
+  "roots": 2,
+  "warnCount": 0,
+  "note": "approx tree: block-sweep (no export entry-offset table); this.Content 是 list = 每个 class 的 initializeContent 各一个"
+ }
+}
