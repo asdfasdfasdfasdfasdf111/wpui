@@ -608,6 +608,19 @@ def selftest(verbose=True):
         chk(t.kind_of_type(7) == "color", "type7 color")
         chk(t.kind_of_type(22) == "f32x4", "type22 f32x4")
         chk(t.kind_of_type(32) == "f32x3", "type32 f32x3")
+        # typeIndex 的名字（TypeImports；0xFFFE 走 uix_typeids.NAMES[id]）
+        # 这些是 startmenu 的 **typeIndex**（不是 uix_typeids 的 id）
+        tn = {4: "Boolean", 7: "Color", 16: "Single", 21: "Int32", 45: "String",
+              15: "Size", 22: "Inset", 32: "Vector3", 70: "Vector2", 71: "Rectangle",
+              161: "Interpolation", 204: "DockLayoutInput", 197: "Point",
+              193: "ItemAlignment", 169: "Rotation"}
+        chk(len(t.type_imports()) == 478, "478 typeImports (%d)" % len(t.type_imports()))
+        for k, v in tn.items():
+            chk(t.type_name(k) == v, "type_name(%d)==%s (got %r)" % (k, v, t.type_name(k)))
+        chk(t.type_dep(4) == "UIXGlobal" and t.type_uixglobal_id(4) == 17,
+            "type#4 UIXGlobal id 17")
+        chk(t.type_dep(65) != "UIXGlobal" and t.type_name(65) == "CellRectangle",
+            "type#65 CellRectangle (dep %r)" % (t.type_dep(65),))
 
     # 每个模块：op37 最大下标 < 常量表 count
     for d in ("startmenu", "sysui/blobs/ShellChrome", "sysui/blobs/uixmobile",

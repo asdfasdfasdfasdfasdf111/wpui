@@ -1572,3 +1572,135 @@ op22（原 `PropertyXXX?`）不是 21 的重复：22 是 parent=0 的静态 get�
 - `uix_opcode_semantics.py`：只改 SEM 里上述条目的 name/conf/ev 字符串（条目数仍 61，未删任何其它内容）；
   另 import 验证 + `uix_vm.py` 跑通（`startmenu/uib_05.bin` 正常）。
 - `opcode_layouts.json`：同步 name_guess/name_confidence，并**只补**一个 `evidence` 字段（= SEM 的 ev）。
+
+
+---
+
+## 六轮：「内建类型槽」解出来了 —— TypeImports 里 dep==0xFFFE 的第二字段是 **UIXGlobal type id**（`uix_typeids.py`，2026-12-18）
+
+**结论：** `TypeImports` 表里那 150 条 `dependentIndex == 0xFFFE`（Zune `MapIndexToDependent(65534)` = `MarkupSystem.UIXGlobal`）
+的记录是 4 字节 `u16 0xFFFE | u16 X`，**X 不是 DataTable 字符串下标**，而是一个**跨模块固定的 UIXGlobal type id**；
+名字就是 uixn.dll 里那串 4246 字符、按字母序的 type 名池（`uix_typeids.NAMES[id]`，**322 条**）。
+之前读成 `ClearButton`/`EnterpriseManaged`/`GetBackgroundColor` 只是「X 当 DataTable 下标」的巧合（DataTable 有 3173 条，任何下标都有串）。
+op32 的 `opHost`、op30/31/33/34 的 type、op37 常量表的 `typeIndex` 全是**同一张 TypeImports**，
+所以现在都能叫出真名（4=Boolean、16=Single、21=Int32、45=String、7=Color、161=Interpolation、204=DockLayoutInput …）。
+
+### A. 铁证：同一个语义在所有模块里 X 完全一致（DataTable 串完全不同）
+
+| 语义 | startmenu | ShellChrome | uixmobile | PhoneShellUI | 旧读法（DataTable 串，各模块不同） |
+|---|---:|---:|---:|---:|---|
+| Boolean | 17 | 17 | 17 | 17 | ClearButton / NocenterPanel / customTwistOutTime / Graphic |
+| Single (f32) | 199 | 199 | 199 | 199 | EnterpriseManaged / ApplicationBar / StaggerDelayTotal / Enabled |
+| Int32 | 122 | 122 | 122 | 122 | GetBackgroundColor / SiblingPanel / AppToAppBackwardInInverseAlpha / unlockButton |
+| String | 209 | 209 | 209 | 209 | private_Click / ApplicationBarSmallLabelStyle / … |
+| Color | 37 | 37 | 37 | 37 | Styles / … |
+
+（17/199/122/209/37 这 5 个「是哪种」来自 `uix_consts` 的 payload 形状 + op32 对账：
+ LogicalAnd/Or/Not 的 host 恒 = 那个 1 字节 bool；MathNegate 恒 = 那个 4 字节 float；…）
+`uix_typeids.name(17)='Boolean'`, `37='Color'`, `122='Int32'`, `199='Single'`, `209='String'` —— **5/5 命中**。
+
+再抽一批**常量的 payload 形状**和名字对照（全对，都是 UIXGlobal id）：
+
+| id | 名字 | 常量 payload | 名字 | 常量 payload |
+|---:|---|---|---:|---|---|
+| 200 | Size | f32x2 (2 浮点) | 121 | Inset | f32x4 (4 浮点=左/上/右/下) |
+| 233 | Vector2 | f32x2 | 234 | Vector3 | f32x3 |
+| 172 | Rectangle | f32x4 (x,y,w,h) | 160 | Point | f32x2 |
+| 131 | ItemAlignment | 2 字节（两枚 1B enum） | 177 | Rotation | f32x4+u8 |
+| 127 | Interpolation | 变长（u32 + k×f32，见 D） | 62 | DockLayoutInput | 5 个 canonical（Left/Top/Right/Bottom/Client） |
+| 37 | Color | 4B ARGB | 17 | Boolean | 1B |
+
+（204=typeIndex 62 → DockLayoutInput：`uib_00` 里 const#1099 'Left' 被赋给 `LayoutInput` 属性，和语义完全对上；
+ 161=typeIndex 127 → Interpolation：const#81 赋给 `State.Interpolation`，值 (7, 0.1,0.9,0.2,1.0) 就是 cubic-bezier。）
+`UIXGlobal` 条目数：startmenu 150、ShellChrome 168、uixmobile 181、PhoneShellUI 96、ShellControls 99（3 个 *Res 各 7）。
+所有 8 个 datatable 的 TypeImports 都解析出来了（478 / 978 / 835 / 299 / 233 / 9 / 9 / 9），**0 条 unresolved**。
+
+### B. 名字池（`uix_typeids.NAMES`，322 条）是怎么来的
+
+`uixn-iris-markup-strings.txt` 第 3 行 = uixn.dll 里一段**连续 4246 字符、按字母序、无分隔符**的类型名池
+（`AccessiblePeerAccessiblePeerStateAggregateIndex…`）。`NAMES[id]` 就是第 id 个切出来的名字：
+- 用 Zune UIX 4.8 源码里的标识符 + 少量 WP 专有名（`AccessiblePeer*`, `UIUIPeerPlaceholder`, `InterpolateElement` …）
+  当词典，做 **「切出来的名字必须字母序非递减」的 DP** 切分 → 320 段 + 2 处补切（`Constants|ScalingMode`, `ZoomPolicy|None`）= 322。
+- 锚点 5 个全中（上表），另外几十个 id 的「名字↔payload 形状」对得上（见 A）。
+- 观察到的 id 最大 = 320（PhoneShellUI）→ 322 条刚好装得下。
+- ⚠ 这是**启发式重建**（词典不全靠手补 4 处：`WindowOneParamDelegate|SimpleDelegate|AccessibleControlType` 那段
+  不严格有序、`UI|UIPeerPlaceholder` 是两份独立名字）。id 尾部（>~300）的名字比头部可靠性低。
+
+### C. op32 判别表（host × opKind，跨 5 个模块 10348 条；全表在 `uix_typeid_hosts.json`）
+
+`python3 uix_typeids.py --hosts` 生成（host 名 = `uix_consts.type_name()`）。227 个 host 名，按 op 集可分 3 类：
+
+| 语义类 | 判据 | host 名 | 条数 |
+|---|---|---|---:|
+| 逻辑 | `LogicalAnd/Or/Not` | **Boolean** | 4104 |
+| 数值（Math*） | 有 `MathAdd/…/MathNegate` | **Single** 2113、**Int32** 1411、**String** 250(只 MathAdd=拼接)、**Inset** 48、**Double** 32、**Vector2** 4、**Point** 3 | 3861 |
+| 只做 `RelationalEquals/NotEquals` | 无 Math、无 Logical | 219 个：`TileSize` 208、`ActionCenterState` 191、`Orientation` 186、`Object` 116、`Image` 79、`List` 78、`ReminderEventType` 59、`LabelStyle` 55、`Type` 51、`PageState` 44、… | 2383 |
+
+Top 行（name / kind=常量表 payload 形状 / 次数 / ops）：
+
+| host | kind | n | ops |
+|---|---|---:|---|
+| Boolean | bool | 4104 | LogicalAnd:1647, LogicalNot:1527, LogicalOr:889, Eq:15, Neq:26 |
+| Single | f32 | 2113 | MathDivide:450, MathSubtract:416, MathAdd:384, MathMultiply:339, MathNegate:126, MathModulus:4, 比较 6 种 394 |
+| Int32 | i32 | 1411 | RelationalEquals:352, MathAdd:226, RelationalGreaterThan:194, MathSubtract:168, RelationalLessThan:125, … |
+| String | str | 250 | MathAdd:93(拼接), RelationalEquals:83, RelationalNotEquals:74 |
+| TileSize | i32 | 208 | Eq:171, Neq:37 |
+| ActionCenterState | i32 | 191 | Eq:157, Neq:34 |
+| Orientation | i32 | 186 | Eq:183, Neq:3 |
+| Object | - | 116 | Neq:74, Eq:42 |
+| Image | str | 79 | Neq:52, Eq:27 |
+| List | - | 78 | Neq:56, Eq:22 |
+| Inset | f32x4 | 48 | MathAdd:17, MathSubtract:16, MathNegate:13 |
+| Double | f64 | 32 | MathMultiply:13, MathDivide:12, … |
+| Color | color | 23 | Eq:16, Neq:7 |
+| Vector2 | f32x2 | 4 | MathMultiply:3, MathSubtract:1 |
+| Point | - | 3 | MathNegate:2, Neq:1 |
+| … | | | （227 行见 json） |
+
+`kind=None` = 该 typeIndex 没在常量表里出现（只有 op32 用到）→ 形状未知。
+**顺带**：`op35 TypeOf` 的 type 集和 op32 的**交集仍是 0**（上一轮结论照样成立）：op35 只用依赖里导出的真类型
+（ApplicationListItem…），op1/op6 两边都用（op1 有过 Boolean/Int32/Panel…）。
+
+### D. 变长常量 code（startmenu 161 = **Interpolation**）：字段解出来了
+
+`161` 的 payload = `u32 kind | k × f32`（k = (len-4)/4，k∈{0,1,2,4}）。5 个模块的 var code **全都是 id 127 = Interpolation**
+（startmenu 161、ShellChrome 155、uixmobile 522、PhoneShellUI 100、ShellControls 131）。
+Zune 4.8 `Microsoft.Iris.Animations.Interpolation` 的字段恰好对上（`InterpolationType` + `Weight` + `BezierHandle1/2` + `EasePercent`）：
+
+| kind | 个数 | 含义（按 Zune Interpolation） |
+|---:|---:|---|
+| 0 | 0 f32 | Linear |
+| 1 | 1 f32 | SCurve（+Weight?） |
+| 2 | 1 f32 | Exp |
+| 3 | 1 f32 | Log |
+| 7 | 4 f32 | **CubicBezier**：x1,y1,x2,y2（如 (0.1,0.9,0.2,1.0)、(0.33,0,0.67,1.0)） |
+| 8 | 2 f32 | EaseIn：Weight + EasePercent（(10.0,0.5)、(10.0,0.25)） |
+| 9 | 2 f32 | EaseOut：同 8 |
+
+- 判据：`uib_00` 里 const#81 = (7, 0.1,0.9,0.2,1.0) → `PropertyInitialize prop=#33 "Interpolation"`（在 `State` 对象上，
+  keyframe 列表），同一常量 4 次；const#74 = (8,10.0,0.5) 等等。
+- **WP 的 `InterpolationType` 比 Zune 多了 `CubicBezier`**：Zune 的枚举是
+  `Linear0,SCurve1,Exp2,Log3,Sine4,Cosine5,Bezier6,EaseIn7,EaseOut8`；WP 观测到 7=4 浮点(CubicBezier)、8/9=2 浮点(EaseIn/EaseOut)
+  → WP 版应是 `… Bezier6, CubicBezier7, EaseIn8, EaseOut9`（4=Sine/5=Cosine/6=Bezier 在本 5 模块没出现）。
+- EasePercent 默认 0.5（Zune `_easePercent = 0.5f`）→ 观测里 (10.0, 0.5) 的第二个值正是 0.5 ✓。
+
+### E. 改动/新文件
+
+- **`uix_typeids.py`（新）**：`NAMES`(322) + `name(i)` / `index_of()` / `ANCHORS` /
+  `host_operation_table()`（op32 判别表）/ `--selftest`（14/14）/ `--hosts [--json out]`.
+- **`uix_consts.py`**：加 `parse_type_imports(data, dt)` + `ConstantsTable.type_imports()/type_name(ty)/
+  type_dep(ty)/type_uixglobal_id(ty)`；`describe()` 现在打 `[i32; type#21 'Int32' mode=Binary paylen=4]`。
+  `--selftest` 33/33（新加 18 条 type_name 断言）。
+- **`uix_vm.py`**：`load_imports()` 里把 478 条 typeImports 的 name 换成 `uix_consts` 解析的（0xFFFE 走 NAMES）→
+  trace 里 `type=#4 "Boolean"`、`type=#21 "Int32"`、`type=#189 "Panel"`、`type=#232 "Label"`。
+  `--selftest` 仍 48/48。
+- **`uix_typeid_hosts.json`（新）**：227 个 host 的 name/kind/count/ops/modules。
+
+### F. 还没定
+- `NAMES` 是**启发式切分**（词典 + 字母序 DP + 4 处手改）；头部 5 锚点和几十个形状吻合，但尾部（>~300）没逐个证。
+  另外「名字池是不是还包含别的表（例如枚举成员名）」也说不清 —— 尾部 `None` 这种名就有这个味道。
+- `dep==0xFFFE` 记录里的 id 与 x 是 0..321 的稠密 id，**有没有单独一张按 id 排的 TypeSchema 数组**（C 数组在 uixn 里）
+  没找到；目前只有「名字池」这个间接证据。
+- UI 类型里 `kind=None` 的 host（Object/List/LabelStyle/…）只能确认「只做 ==/!=」；它们的 `.kind` 要从别的用例补。
+- op35 为什么完全不用 0xFFFE 项、op1 却用（Boolean/Int32/Panel…），没解释。
+- 变长 code 的 `kind 4/5/6`（Sine/Cosine/Bezier?）在本 5 模块的常量里没出现、没验。
