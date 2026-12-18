@@ -1,0 +1,30 @@
+# WPUI 原生壳（Linux 内核手机系统用的 UI shell）
+
+目标不是网页、也不是安卓：**Linux 内核的独立手机系统**（例如 postmarketOS 刷 Mi 4 —— 内核/驱动现成，
+不用我们写驱动）。这一层就是那套系统的 **UI 壳**，数据全部来自对 10586 镜像的逆向。
+
+## 现在有什么
+- `scene_export.py` → `scene.json`：把逆向数据导出成「场景」
+  - 磁贴：`../shell/LayoutModification.xml`（原始 20 块、Size/Column/Row）
+  - 颜色/图：`../theme.json`（29 个 Phone*Color）、`../tiles/*.png`（原始磁贴图）
+  - 网格：6 列 × 12 行（格子是**格坐标**，见 `../uix/startgrid.md`）
+- `main.c`：SDL2 + libpng 的渲染器（macOS 上开发、Linux/aarch64 上直接编）
+  - 读 `scene.json`，画背景 + 20 块磁贴（底色 + 真磁贴图）
+  - headless 截图：`SDL_VIDEODRIVER=dummy ./wpui scene.json shot.bmp`
+
+## 怎么跑
+```
+python3 scene_export.py          # -> scene.json
+make wpui                        # cc main.c -o wpui $(sdl2-config --cflags --libs) -lpng
+SDL_VIDEODRIVER=dummy ./wpui scene.json shot.bmp
+```
+
+## 下一步
+1. 文字层：freetype（本机有 freetype / libpng）→ 磁贴标签、状态栏时钟
+2. 交互：触摸 / 键盘 → 点击磁贴（打开 app 页）
+3. 系统层：Wayland 后端（wlroots）当 compositor，或先做全屏 client 跑在现成 compositor 上
+4. 数据层继续吃 `../uix/trees/*.json`（class 分组对象树）、`../uix/consts_resolved.md` 等
+
+## 为什么不是安卓/不是网页
+- 安卓：不是我们要的系统（用户明确：Linux 内核的独立 OS，不是安卓）
+- 网页：只是前期看效果用的原型（`../uix/render/*.html`），最终要落到原生壳
