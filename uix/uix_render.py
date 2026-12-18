@@ -280,7 +280,6 @@ JS = r"""
   }
   function isUnk(v){ return typeof v === 'string' && v.charAt(0) === '?'; }
 
-  var REFS = {};   // id -> count (由 renderNode 填)
   var seen = {};
 
   function chip(k, v){
@@ -290,7 +289,7 @@ JS = r"""
     return '<span class="chip'+u+'" title="'+esc(k)+' = '+full+'"><span class="k">'+esc(k)+'</span><span class="v">'+shown+'</span></span>';
   }
 
-  function renderNode(id, depth, via, path){
+  function renderNode(id, depth, path){
     var n = N[id];
     if (!n) return '<div class="refbox">缺失节点 '+esc(id)+'</div>';
     if (path.indexOf(id) >= 0) return '<div class="refbox" data-jump="'+id+'">↻ 引用回自身 ' + esc(id) + '</div>';
@@ -332,7 +331,7 @@ JS = r"""
       kidsH = '<div class="kids">';
       kids.forEach(function(k){
         if (k.via && k.via !== 'Children') kidsH += '<div class="via'+(k.soft?' soft':'')+'">'+esc(k.via)+' <span class="arrow">'+(k.soft?'⇒':'↓')+'</span></div>';
-        kidsH += renderNode(k.id, depth+1, null, path);
+        kidsH += renderNode(k.id, depth+1, path);
       });
       kidsH += '</div>';
       path.pop();
@@ -348,8 +347,12 @@ JS = r"""
   var host = document.getElementById('tree');
   var path = [];
   var html = '';
-  rootIds.forEach(function(id){ html += renderNode(id, 0, null, path); });
-  // 没有任何 DOM 节点被渲染的（如自己引用自己、不在 roots 也不被引用）单独列出来
+  D.roots.forEach(function(id){ html += renderNode(id, 0, path); });
+  // 不在 roots、也没被任何属性引用到的（如 self-ref 的 n101）单独列在最后
+  if ((D.unattached||[]).length){
+    html += '<div class="via soft" style="margin-top:14px">UNATTACHED · 不在 roots 也没被引用到（' + D.unattached.length + '）</div>';
+    D.unattached.forEach(function(id){ html += renderNode(id, 0, path); });
+  }
   host.innerHTML = html;
 
   // ---- 交互 ----
@@ -556,6 +559,9 @@ def main(argv):
     outdir = OUTDIR
     args = [a for a in argv[1:]]
     do_all = False
+    if "-h" in args or "--help" in args:
+        print(__doc__)
+        return 0
     if "--out" in args:
         i = args.index("--out")
         outdir = args[i + 1] if i + 1 < len(args) else OUTDIR

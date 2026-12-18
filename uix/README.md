@@ -1243,22 +1243,28 @@ python3 uix_tree.py startmenu/uib_31.bin
 
 ---
 
-## 对象树可视化网页 `tree_view.py`（2026-12-18）
+## 对象树可视化网页 `tree_view.py`（2026-12-18；`--all` 全量版）
 
-`python3 tree_view.py` → `tree_view/<NAME>.html`（+ `tree_view/index.html`）。
+`python3 tree_view.py --all` → `tree_view/<NAME>.html` + `tree_view/index.html`。
 把 `trees/*.json`（uix-tree/1）变成**单文件 standalone HTML**：数据内联、无 fetch、无外部资源，
-`file://` 双击就能开。**4 个树 + index 全部已生成**：
+`file://` 双击就能开。**全量已生成：200 个树页 + index = 201 个文件 / 4,804,347 B（≈4.80 MB）。**
 
-| 文件 | 大小 | nodes | roots | classes |
-|---|---:|---:|---:|---:|
-| `tree_view/STARTPAGE.html` | 31,494 B | 93 | 58 | 12 |
-| `tree_view/APPLICATIONSPAGE.html` | 39,938 B | 145 | 61 | 22 |
-| `tree_view/GRIDCELL.html` | 37,983 B | 128 | 76 | 6 |
-| `tree_view/TILETEMPLATEDEFAULT.html` | 17,512 B | 9 | 2 | 1 |
-| `tree_view/index.html` | 3,552 B | — | — | 导航（4 个链接） |
+| | |
+|---|---:|
+| 树页 | 200（ShellChrome.dll 104 · startmenu.dll 47 · uixmobile.dll 49） |
+| index.html | 43,323 B（可搜索 / 可排序 / 按 dll 或节点数桶归组） |
+| 全部文件 | 201 个 / 4.80 MB（`tree_view/`） |
+| 节点总数 | 9,026（= 各树 nodes 之和） |
+| 单页大小 | 15,535 B（`SPEECHUX`）… 141,559 B（`ANIMATIONS`，727 节点）；`STYLES__uixmobile` 96,581、`LIST` 82,169、`TILETEMPLATEGAMES` 50,133 |
+| 每节点 pc | 200/200 页 `hasPc=true`（uix_tree 重跑拿到的构造 pc） |
 
-合计 ~130KB。`tree_view/` 里就这 5 个文件（`trees/` 目录后来被别的 agent 铺到 113 个 json，
-本轮按要求只生成这 4 个；想全出就 `python3 tree_view.py --all`）。
+**index.html（全量导航）**
+- **搜索**：名字 / 文件名 / dll / source（例：搜 `startpage` → 1 / 200 个树 · 93 节点）
+- **排序**：下拉 name / nodes / roots / classes / insns / steps / dll + 升序/降序按钮；**表头也可点**排序（再点反向）
+- **归组**：`按 dll 归组`（3 组，组头带「N 个 · X 节点」）/ `按节点数桶归组`
+  （0 · 1-9 · 10-49 · 50-99 · 100-249 · 250-499 · 500+）/ `不分组`
+- 顶部实时计数 `N / 200 个树 · X 个节点（当前筛选）`
+- 重名树（`CONTROLS` 等 9 个）→ 链接名带后缀 `CONTROLS__uixmobile`，`name` 列仍写 CONTROLS，`dll` 列区分
 
 页面结构：
 - **顶栏**：name · nodes · roots · classes · source · meta(insns/steps/warnCount) · blob(dll#idx)，
@@ -1421,3 +1427,75 @@ python3 uix_tree.py startmenu/uib_31.bin
 - 现成的 class 边界只能靠**符号块 + chunk 顺序**的启发式（uix_vm 现行）：
   uib_01 判为 c0→blockA(Width/Height), c1→blockB(X/Y), c2..c4→blockC(Left/Top/Right/Bottom)，
   与 typeRefs 顺序一致；Block C 尾巴出现 Width/Height 说明「跨 block 引用」仍可能，别当强断言。
+
+## 对象树 → 嵌套盒子网页：`uix_render.py` → `render/<NAME>.html`（2026-12-18 晚）
+
+`uix_render.py` 读 `trees/*.json`（uix-tree/1），出**单文件 standalone HTML**
+（数据内联在 `<script type="application/json">`，无 fetch / 无 CDN，file:// 双击可看），
+黑底 WP 风格（#000 / 白字 / 方角），把对象树画成**嵌套盒子**：
+
+```
+python3 uix_render.py            # 核心 4 棵：TILETEMPLATEDEFAULT → STARTPAGE → APPLICATIONSPAGE → GRIDCELL
+python3 uix_render.py --all      # trees/ 里全部（现在 200+ 棵）
+python3 uix_render.py trees/X.json
+```
+
+产物 `uix/render/`：`TILETEMPLATEDEFAULT.html` / `STARTPAGE.html` / `APPLICATIONSPAGE.html` /
+`GRIDCELL.html` + `index.html`（导航表）。默认只出 4 棵，别的树用 `--all`（同名文件会撞名 →
+回落用文件名 stem：`CONTROLS__uixmobile`）。
+
+### 怎么画的
+- **节点 = 盒子**：左边 3px **类型色条**（规则表在 `TYPE_RULES`：Grid/Tile 蓝、Cell 青、List 天蓝、
+  GroupHeader 紫、Label/Text 绿、Image/Graphic/Badge 黄、Button/Invoke/Click 橙、Style/Anim 洋红、
+  State/Model/Helper 灰蓝、`this:` 白；没命中的按名字 hash 落一个色）。头部 = 类型名 + `Name`
+  （引号）+ `#typeIndex` + 子节点数 + 节点 id。
+- **子盒**：凡是「值是节点 id 数组」的属性（`Children` / `Content` / `Keyframes` / `Source` / `Input`）
+  都变成子盒，缩进 + 父色竖导轨（`.kids{border-left:2px …}`），非 `Children` 的边标 `CONTENT ↓` 这种 via 标签。
+- **单值引用**（`Style → n9`、`Layout → n6`、`Margins → n17`…）画成蓝 chip，点它跳转 + 闪一下。
+  如果那个对象**只**被引用、不在 roots 里，就把它挂到引用者下面（`STYLE ⇒` 虚线框）——
+  TILETEMPLATEDEFAULT 的 `Invoke_Invoke "ShortNameText"` → `Style ⇒ RecentlyAlpha n9`
+  就这么出来的（`analyze()` 的 attached：roots+child 闭包之外，再按「文档序里第一个引用者」补挂）。
+- **属性 chip**：标量属性全部列出，`KEY_PROPS`（Width/Height/Layout/LayoutInput/Alignment/Margins/
+  Padding/MinimumSize/MaximumSize/Style/Orientation/Visible/AutomationId/Source/Value/Type/FontSize/
+  FontFace/Time/Interpolation/Key）排前面；`?…` 开头的值（`?static.FontFaceNormal`、`?sym#3`）灰斜体 =
+  未知。>8 个属性收成「＋N 属性」，点开。
+- **交互**：点头部折叠（▾/▸）；工具栏「展开全部 / 折叠全部 / 折叠到 2 层」；搜索框过滤
+  （type / 属性名=值 / 节点 id，命中链路上祖先自动展开并标 `.anc`）；图例（类型→颜色×计数，
+  >12 个类型收成「＋N 类型」）；`#expand` 打开即全展开。
+- 共享/成环的节点：第一次出现正常画，之后再出现画成 `↗ GroupHeader n5（同上，点击跳转）`；
+  回边画成 `↻ 引用回自身 nX`（APPLICATIONSPAGE 的 n101 是 `MaximumSize → n101` 自引用、
+  不在 roots 也不被引用 → 落到末尾的 unattached 段）。
+
+### 看到的（4 棵）
+- **TILETEMPLATEDEFAULT**（9 节点 / 2 roots）：`this: TILETEMPLATEDEFAULT` →`Content`→
+  `GroupHeader "Root"` →{`HighContrastBorder`(StretchingPolicy=1), `BackgroundGraphic`(Layout=Dock,
+  HorizontalAlignment=1)→{`BadgeCountOrGlyph "Badge"`(Alignment=[3,3], LayoutInput=Right,
+  AutomationId=NotificationIndicator), `downloadState "ShortNameTextPanel"`(Alignment=[1,3],
+  LayoutInput=Client)→ `Invoke_Invoke "ShortNameText"`(BoundsType=7, Style→n9)→
+  `RecentlyAlpha`(FontFace/FontSize)}}；另一个 root `moving`(#54) 是裸对象。
+- **STARTPAGE**（93/58）：`this: STARTPAGE` Content 下挂 `GroupHeaderDivider` / `TileGrid`
+  ("CollapseFolderRequested/InKidZone") / `ApplicationsPage`("AccessibleName") / `downloadState`→
+  `PanoramaNavigation` / `GroupHeader "StaticBackgroundGraphic"`(Alignment=[1,1], Margins=[0,0,0,-9999])
+  …；越往下节点越像「属性对象」（`ScrollerPadding`、`ScrollBarVisibility`、`Styles`）。
+- **APPLICATIONSPAGE**（145/61，+1 unattached）：主子树 `downloadState "RecentlyInstalledListHelper"`
+  →{`SearchBarUI "ListHelperAdapter"`, `List "ListHelper"`(Style/AutomationId=ApplicationList …)}；
+  下面 `ApplicationOrderRefreshPending "ListHelperAdapter"`→`downloadState "Index"` / `List "UninstallMessageBox"`
+  →{`ChevronButton "JumpListHelper"`, `GroupHeader "FilterListHelper"`}。
+- **GRIDCELL**（128/76）：主子树 13 个 —— `ApplicationOrderRefreshPending "ExpandedGroup"` →
+  `downloadState "Root"` → …；另 76 个 root 大多是 `GetTitle` / `Enabled` / `ClearButton` / `CellRectangle`
+  这类「纯数据小对象」（`GroupHeaderDivider`、`HighContrastBorder`…）。
+- 这几个树里 `Layout` / `Margins` / `LayoutInput` / `Style` 的值经常是**指向另一个节点**（`Layout → n6`
+  的 Graphic、`LayoutInput → n51`），点 chip 能看到那些对象本身（Graphic/Orientation、LayoutInput…）。
+
+### 还缺 / 注意
+1. 树本身仍是**近似树**（`uix_tree.py` 的 block-sweep；class 边界未解）→ 一个 blob 里多 class 的
+   `this.Content` 攒成一个 list（STARTPAGE 7 项、APPLICATIONSPAGE 8 项、GRIDCELL 2 项），
+   所以「一根树」其实是「这个 blob 所有 class 的 initializeContent 平铺」，不是单一页面实例。
+2. 「子节点」的判定是**纯形状**（属性值是节点 id 数组就算边）；`Source`/`Keyframes` 这种动画引用
+   也被当成边了，读图时留意 via 标签。
+3. 类型名一半可疑（`downloadState` / `Invoke_Invoke` / `RecentlyAlpha` 像成员名），颜色规则只能按
+   名字子串来——只是**给个视觉分组**，不代表真类型族。
+4. 值里 `?…`（`?sym#3` `?static.X` `?get`）全是 VM 没解出来的，页面按未知灰斜体显示；没有 source 位置、
+   没有 pc 信息（要 pc 看 `tree_view.py` 那套：它带每节点 pc + blobj constructs）。
+5. 还没有把 `uix_consts` 的真常量 / 静态属性求值补进来（`FontSize=?static.TileTemplateTileTitleFontSize`
+   本可以查表变成 20 之类），也没有把动画 Keyframes 画成时间轴。
