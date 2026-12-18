@@ -65,3 +65,14 @@ SDL_VIDEODRIVER=dummy ./wpui scene.json shot.bmp
 - 磁贴的**内容**（哪个 app 放哪格）：`LayoutModification.xml` 有 20 格 (Column/Row/Size) —— 真数据
 - 磁贴的**图/色/名**：tiles/*.png 真图 + app manifest 的 DisplayName（还没接）+ 强调色（PhoneAccentColor 不在 29 个 Phone*Color 里）
 - 像素几何（CellPixelSize / CellPixelSpacing / CellsPerRow）：来自 native StartUI，UIB 里没有（startgrid.md）
+
+## scene_merged.json（真位置 + 树几何）
+- `scene_merged.py`：20 个磁贴位置/大小来自 **LayoutModification.xml**（镜像里的真数据，Column/Row/Size），
+  格子尺寸/间距来自 `uix_layout` 的树几何（CELL 76@480 → 171@1080），模板名按 span 取
+  （1x1/2x2 → TILETEMPLATEDEFAULT，4x2 → TILETEMPLATEMUSICVIDEO，6x2 → TILETEMPLATELARGE —— 来自 TILETEMPLATEFOLDER 的 CellSize 常量）
+- 截图 `wpui_shot_merged.png`：这就是「真位置 + 树几何」的开始屏（还只有模板名，没有 app 图/名）
+- 数据缺口：
+  - LayoutModification 里只有 **5 个 AppUserModelID**（Microsoft.CommsPhone / Getstarted / Messaging / communicationsapps Mail+Calendar），
+    其余 15 个是 **PhoneLegacyTile ProductID (GUID)** → 没找到 GUID→包的映射表
+  - appx manifest 里 DisplayName 都是 `ms-resource:…`（要 resources.pri 才能解析），tile 图路径有（Square150x150Logo）
+  - 强调色 PhoneAccentColor 不在 29 个 Phone*Color 里
