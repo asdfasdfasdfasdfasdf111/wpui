@@ -1941,3 +1941,56 @@ typeRefs 顺序连续**的 → 取「每个 class 的最小锚点」当 class �
   `class` 字段是 null）、`GRIDCELL` 等 —— record 在但没对上 class 名，仍走「共用 this」、
   `classGroups: null, classwise: false`。等 classwise 把 record→class 配全（或 record 扫描放宽）再跑一遍
   同一条命令即可：`python3 uix_tree.py --batch`。
+
+---
+
+## 开始屏网格几何（`startgrid.md`，2026-12-18 晚 4）
+
+- 新文件 **`uix/startgrid.md`**（只读推导，没改别的）。
+- CELLTYPES(uib_01)：CellSize{Width,Height}、CellLocation{X,Y}、CellRectangle{Left,Top,Right,Bottom} 皆 **Int32 格坐标**；
+  `Width=Right−Left`、`Height=Bottom−Top`（uib_01 trace）；CELLADAPTER(uib_36) 默认 CellRectangle=(0,0,1,1) 单位格。
+  单位是**格不是像素**。
+- **格跨度表（TILETEMPLATEFOLDER uib_21 的 symbol 赋值，const 真值对过）**：
+  MediumPremierTileSize 2×2、LargePremierTileSize 4×2、SmallGridSize 2×2、MediumGridSize 3×3、
+  MediumGridWithTitleSize 3×2、LargeGridSize 6×3、LargeGridWithTitleSize 6×2。
+  GRIDCELL 里 `CellSize==CellSize(1,1)`；GRIDDRAG 里 CellSize(4,2)。
+- **TileSize 是 i32 enum**（无成员名）：op32 比较里出现取值 **0/1/2**（各模板）+ **3/4**（只有 GRIDADAPTER）；
+  名字映射查不到（DataTable 只有散串 small/medium/large）→ 表里标了候选。
+- 网格模型读的几何属性（prop#）：`CellsPerRow`#380、`NumberOfRows`#994、`CellPixelSize`#939、`CellPixelSpacing`#940、
+  `RepeaterMargins`#977、`ScrollerMinimumWidth`#978、`ExpandedGroupHeaderHeight`#292、`ExpandedGroupFooterHeight`#294、`ExpandedGroupCell`#297 …
+- **关键未知**：`CellPixelSize/CellPixelSpacing/CellsPerRow/NumberOfRows` 在 47 个 startmenu trace 里**只有读、没有任何赋值**
+  → 像素尺寸与列数来自 native（StartUI）侧，UIB 里挖不到；GRIDMODEL(uib_42) 没有 symbol 块名（sym#1=4 只是候选列数）。
+
+---
+
+## 「系统 UI 全景图」`SYSTEMUI-MAP.md`（`systemui_map.py`，2026-12-18 21:10）
+
+`python3 systemui_map.py` → **`uix/SYSTEMUI-MAP.md`**（55,380 B，397 行）。
+只读 `sysui/inventory.json` + `uix_blob_names.json` + `trees/*.json`，不改别的。**是 trees/ 21:09 那一版（classwise 版）的 snapshot**：
+nodes 合计 9,239 / roots 5,076 / classes 1,350（200 棵树）。
+
+内容：
+- **§0 总览**：708 blob = 523 有对象区 + 58 空 + 127 datatable；**有树 200（192 有对象区 + 8 空）**，有对象区但无树 331；
+  树按 dll：ShellChrome 104 · startmenu 47 · uixmobile 49。
+- **§1 屏幕 / 界面 → blob → 树 → 节点数**（每行 `名字 | dll | blob(uib_NN) | 树 file(link tree_view/) | nodes | 状态`），共 13 张表 222 行：
+  1.1 开始屏（STARTPAGE 104 / APPLICATIONSPAGE 146）· 1.2 开始屏骨架 Grid/卡片/数据/样式（24 行）·
+  1.3 **磁贴模板 TILETEMPLATE***（21 startmenu 有树 + TILEPINNEDNOTIFICATION + ShellControls 3 个无树 + FLIPTILE/PEOPLETILE 无树，27 行）·
+  1.4 **状态栏/系统托盘**（STATUSTRAY* + SYSTEMTRAY* ×12 + CLOCK，15 行）· 1.5 **Action Center**（ACTIONCENTER* ×7 + QUICKACTION* ×3，10 行）·
+  1.6 **锁屏**（DEVICELOCK* ×6 + LOCKAPP/UNLOCK/BIOMETRICUNLOCKFEEDBACK，9 行）· 1.7 任务切换器/任务栏（TASKSWITCHER 182 / TASKBAR 24）·
+  1.8 **应用栏**（APPLICATIONBAR* ×4 + APPBARSIPHOST）· 1.9 **SIP**（SIP 164 / SIPHELPER）· 1.10 **键盘/输入**（KEYPAD* 有树 + Phone/PhoneShellUI keypad + FingerKB 13 个，18 行）·
+  1.11 **Splash**（SPLASHSTRINGS 57 个里只有 ShellChrome 那个有树（空 blob，1 node）；RWSPLASHTRACE）·
+  1.12 常见控件（uixmobile 48 棵，按 nodes 降序）· 1.13 ShellChrome 其余 58 棵。
+- **§2 统计**：200 棵树里 **nodes 最多 15**（ANIMATIONS 727 · LIST 415 · STYLES__uixmobile 397 · TILETEMPLATEGAMES 238 · PAGE 209 · TASKSWITCHER 182 …）
+  和 **roots 最多 15**（STYLES__uixmobile 394 · ANIMATIONS 292 · LIST 264 · PAGE 156 · DATA__ShellChrome 109 …）。
+- **§3 附录**：A 全部 200 棵树（名字/树页链接 | dll | blob | nodes | roots | classes | insns | 状态）；
+  B 其它 dll 的 `.uix` blob（≥3 个的 33 个 dll：oobeeng 34 · PhoneShellUI 23 · ShellControls 20 · CommsAppsShared 16 …，全带例子）；
+  C 复现命令。
+
+状态图例：**有树**（有 trees/<NAME>.json + tree_view/<NAME>.html）· **无树**（blob 有对象区但无树）·
+**空**（objectStart==objectEnd 的常量/类型表；其中 8 个仍有 1 个 `this` 节点的空树）。
+
+⚠ 同一次还重跑了 `python3 tree_view.py --all`（trees/ 21:09 换了 classwise 版，旧 tree_view 是 20:20 的）：
+200 页 + index 都重生成了；其中 20 页的「每节点 pc」暂时为空（那 20 个 trees json 的 nodes 数目跟现在
+`uix_tree.build_tree()` 重跑的对不上 = 那几棵树是旧版，等 `uix_tree.py --batch` 再刷）；其余 180 页 pc 有。
+顺带把 `tree_view.node_pcs` 的比较放宽成「只比 type/typeIndex/props，`this:` 节点名归一」以适配新版 uix_tree
+（新版节点多了 `class` 键、`this:` 改叫 class 名）。

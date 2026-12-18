@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TILETEMPLATEDEFAULT · 单磁贴</title><style>
+:root{--bg:#000;--fg:#fff;--dim:#8a8f98;--line:#23262b;--accent:#0078d4}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#fff}
+body{font:12px/1.45 "Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;padding:0 0 70px}
+header{padding:12px 18px 10px;border-bottom:1px solid var(--line)}
+h1{font-size:14px;margin:0 0 4px;letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+h1 .nm{color:var(--accent);margin-left:8px}
+.sub{color:var(--dim);font-size:11.5px;margin:0 0 6px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--dim)}
+.legend b{color:#fff;font-weight:600}
+.k-data{color:#7be07b}.k-derived{color:#ffc857}.k-assumed{color:#ff9f43}
+main{padding:14px 18px}
+.stage{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.canv h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 3px;font-weight:600}
+.canv .cap{font-size:11px;color:#5f6870;margin:0 0 6px;max-width:480px}
+.page{position:relative;border:1px solid #2a2f35;background:#050607;overflow:hidden}
+.bx{position:absolute;overflow:hidden;border:1px solid #3a4048;background:#101317;font-size:10.5px;
+    color:#e6ebf0;padding:2px 4px;cursor:pointer;transition:outline-color .1s}
+.bx:hover{outline:2px solid var(--accent);z-index:9}
+.bx .bl{display:block;font-weight:600;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bx .bs{display:block;font-size:9.5px;color:#8a8f98;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bx.tile{color:#fff;border-color:rgba(255,255,255,.35);background:#0078d4}
+.bx.tile .bl{font-size:10px}.bx.tile .bs{color:#dce7f0}
+.bx.c0{background:#0078d4}.bx.c1{background:#00b7c3}.bx.c2{background:#00cc6a}.bx.c3{background:#c79500}
+.bx.c4{background:#c2404d}.bx.c5{background:#6a66c9}.bx.c6{background:#c46a00}.bx.c7{background:#2f7fb8}
+.bx.c8{background:#8e7bd6}.bx.c9{background:#1c8f8a}.bx.c10{background:#4d8a37}.bx.c11{background:#96448f}
+.bx.bg{border-color:#2f3a44;background:#0a0d10;color:#9fb0bd}
+.bx.region{border:1px dashed #333b44;background:transparent;color:#7d8b97}
+.bx.divider{background:#1a1f25;border-color:#2a333c;color:#8a8f98}
+.bx.nav{background:#0d1116;border-color:#2a333c;color:#8a8f98}
+.bx.dot{background:#fff;border:none;padding:0;border-radius:50%}
+.bx.header{background:#1d1a2e;border-color:#3a3560;color:#cfc6ff}
+.bx.row{background:#101418;border-color:#232b33;color:#9aa7b5}
+.bx.row.sel{border-color:#4a6b8a;background:#12202c}
+.bx.text{background:transparent;border:none;color:#e6ebf0;padding:2px 4px}
+.bx.text.small{font-size:9px;color:#a9b6c2}
+.bx.text.style{color:#ff7ad9;border:1px dashed #5a3f5a}
+.bx.tag{background:transparent;border:none;color:#8a8f98;font-size:11px;padding:0}
+.bx.tag2{background:transparent;border:none;color:#9aa7b5;font-size:11px;padding:0}
+.bx.btn{background:#1c2733;border-color:#34506b;color:#bfe0ff}
+.bx.line{background:#5ac8fa;border:none;padding:0}
+.bx.grouplbl{background:transparent;border:none;color:#b69cff;font-weight:600;padding:2px 4px}
+.bx.search{background:#161b21;border-color:#2b333c;color:#9aa7b5}
+.bx.badge{background:#c2404d;border-color:#fff;color:#fff}
+.bx.cellpad{border:1px dashed #5a4a2a;background:#191408;color:#e0c98a}
+#tip{position:fixed;left:0;top:0;max-width:460px;background:#0b0e11;border:1px solid #3a4652;
+     padding:6px 9px;font-size:11px;line-height:1.5;display:none;z-index:50;pointer-events:none;
+     box-shadow:0 4px 18px rgba(0,0,0,.7)}
+#tip .th{font-weight:600;color:#fff;margin-bottom:3px;white-space:normal}
+#tip .row{white-space:normal;color:#b8c4d0}
+#tip .k{font-family:ui-monospace,Menlo,Consolas,monospace;color:#7cc0f5}
+#tip .d{color:#ffc857}#tip .a{color:#ff9f43}#tip .s{color:#7be07b}
+#tip hr{border:0;border-top:1px solid #232b33;margin:3px 0}
+table.src{border-collapse:collapse;margin-top:18px;font-size:10.5px;width:100%;max-width:1400px}
+table.src th{text-align:left;color:var(--dim);font-weight:500;font-size:10px;text-transform:uppercase;
+             letter-spacing:.06em;border-bottom:1px solid #23262b;padding:2px 8px 2px 0}
+table.src td{border-bottom:1px solid #16191d;padding:2px 8px 2px 0;vertical-align:top;color:#b8c4d0}
+table.src td.n{font-family:ui-monospace,Menlo,Consolas,monospace;color:#7cc0f5;white-space:nowrap}
+table.src td.h{color:#8a8f98;white-space:nowrap}
+table.src tr:hover td{background:#0e1216}
+h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:22px 0 4px;font-weight:600}
+footer{position:fixed;left:0;right:0;bottom:0;background:rgba(0,0,0,.93);border-top:1px solid var(--line);
+       font-size:10.5px;color:#5f6870;padding:4px 18px}
+</style></head>
+<body>
+<header>
+  <h1>UIX 布局近似<span class="nm">TILETEMPLATEDEFAULT · 单磁贴</span></h1>
+  <p class="sub">按 trees/*.json 的 Width/Height/MinimumSize/MaximumSize/Margins/Padding/Alignment/Layout/CellSize 摆出来的 2D 预览（480×800 假设画布）。hover 任意盒子看它的每一个尺寸/位置的来源。</p>
+  <div class="legend">
+    <span><b class="k-data">data</b> = 树里节点的属性原值（node·type·prop·raw）</span>
+    <span><b class="k-derived">derived</b> = 由数据算出来的</span>
+    <span><b class="k-assumed">assumed</b> = 我们补的假设（画布/tile 间隙/没尺寸的盒子…）</span>
+  </div>
+</header>
+<main>
+  <div class="stage" id="stage"></div>
+  <h3>来源表 · 每个盒子的每个数字都是哪来的</h3><table class='src'><tr><th>box</th><th>node</th><th>type</th><th>prop</th><th>raw</th><th>how</th></tr><tr><td>TILETEMPLATEDEFAULT</td><td class='n'></td><td></td><td></td><td class='n'>tile 大小假设 2×2 格；TileSize 是 ?sym#3（没解出来）</td><td class='h'>assumed</td></tr><tr><td>BackgroundGraphic</td><td class='n'>n5</td><td>GroupHeader</td><td>Name</td><td class='n'>"BackgroundGraphic"</td><td class='h'>data</td></tr><tr><td>BackgroundGraphic</td><td class='n'>n5</td><td>GroupHeader</td><td>HorizontalAlignment</td><td class='n'>1</td><td class='h'>data</td></tr><tr><td>BackgroundGraphic</td><td class='n'>n5</td><td>GroupHeader</td><td>Layout</td><td class='n'>"Dock"</td><td class='h'>data</td></tr><tr><td>BackgroundGraphic</td><td class='n'>n5</td><td>GroupHeader</td><td>Children</td><td class='n'>["n6", "n7"]</td><td class='h'>data</td></tr><tr><td>BackgroundGraphic</td><td class='n'></td><td></td><td></td><td class='n'>Layout=Dock / HorizontalAlignment=1 → 撑满 tile</td><td class='h'>derived</td></tr><tr><td>Badge</td><td class='n'>n6</td><td>BadgeCountOrGlyph</td><td>Name</td><td class='n'>"Badge"</td><td class='h'>data</td></tr><tr><td>Badge</td><td class='n'>n6</td><td>BadgeCountOrGlyph</td><td>Alignment</td><td class='n'>[3, 3]</td><td class='h'>data</td></tr><tr><td>Badge</td><td class='n'>n6</td><td>BadgeCountOrGlyph</td><td>LayoutInput</td><td class='n'>"Right"</td><td class='h'>data</td></tr><tr><td>Badge</td><td class='n'>n6</td><td>BadgeCountOrGlyph</td><td>TileSize</td><td class='n'>"?sym#3"</td><td class='h'>data</td></tr><tr><td>Badge</td><td class='n'>n6</td><td>BadgeCountOrGlyph</td><td>IsWithinFolder</td><td class='n'>"?sym#4"</td><td class='h'>data</td></tr><tr><td>Badge</td><td class='n'>n6</td><td>BadgeCountOrGlyph</td><td>AutomationId</td><td class='n'>"NotificationIndicator"</td><td class='h'>data</td></tr><tr><td>Badge</td><td class='n'></td><td></td><td></td><td class='n'>Alignment [3,3] → 右下（枚举解释见下）；26×26 假定</td><td class='h'>assumed</td></tr><tr><td>ShortNameTextPanel</td><td class='n'>n7</td><td>downloadState</td><td>Name</td><td class='n'>"ShortNameTextPanel"</td><td class='h'>data</td></tr><tr><td>ShortNameTextPanel</td><td class='n'>n7</td><td>downloadState</td><td>Alignment</td><td class='n'>[1, 3]</td><td class='h'>data</td></tr><tr><td>ShortNameTextPanel</td><td class='n'>n7</td><td>downloadState</td><td>LayoutInput</td><td class='n'>"Client"</td><td class='h'>data</td></tr><tr><td>ShortNameTextPanel</td><td class='n'>n7</td><td>downloadState</td><td>Children</td><td class='n'>["n8"]</td><td class='h'>data</td></tr><tr><td>ShortNameTextPanel</td><td class='n'></td><td></td><td></td><td class='n'>Alignment [1,3] → 左下；高 30 假定</td><td class='h'>assumed</td></tr><tr><td>ShortNameText</td><td class='n'>n8</td><td>Invoke_Invoke</td><td>BoundsType</td><td class='n'>7</td><td class='h'>data</td></tr><tr><td>ShortNameText</td><td class='n'>n8</td><td>Invoke_Invoke</td><td>Style</td><td class='n'>"n9"</td><td class='h'>data</td></tr><tr><td>ShortNameText</td><td class='n'></td><td></td><td></td><td class='n'>宽度 120 假定</td><td class='h'>assumed</td></tr><tr><td>RecentlyAlpha (Style)</td><td class='n'>n9</td><td>RecentlyAlpha</td><td>FontFace</td><td class='n'>"?static.FontFaceNormal"</td><td class='h'>data</td></tr><tr><td>RecentlyAlpha (Style)</td><td class='n'>n9</td><td>RecentlyAlpha</td><td>FontSize</td><td class='n'>"?static.TileTemplateTileTitleFontSize"</td><td class='h'>data</td></tr><tr><td>[1,1]</td><td class='n'></td><td></td><td></td><td class='n'>枚举含义是**假设**（没有 enum 表）</td><td class='h'>assumed</td></tr><tr><td>左 / 上（Near）   ← StaticBackgroundGraphic n87、BackgroundParallax n46</td><td class='n'></td><td></td><td></td><td class='n'>假设</td><td class='h'>assumed</td></tr><tr><td>[1,3]</td><td class='n'></td><td></td><td></td><td class='n'>枚举含义是**假设**（没有 enum 表）</td><td class='h'>assumed</td></tr><tr><td>左 / 下（Near/Far）   ← ShortNameTextPanel n7</td><td class='n'></td><td></td><td></td><td class='n'>假设</td><td class='h'>assumed</td></tr><tr><td>[3,3]</td><td class='n'></td><td></td><td></td><td class='n'>枚举含义是**假设**（没有 enum 表）</td><td class='h'>assumed</td></tr><tr><td>右 / 下（Far）   ← BadgeCountOrGlyph n6</td><td class='n'></td><td></td><td></td><td class='n'>假设</td><td class='h'>assumed</td></tr><tr><td>[3,2]</td><td class='n'></td><td></td><td></td><td class='n'>枚举含义是**假设**（没有 enum 表）</td><td class='h'>assumed</td></tr><tr><td>右 / 中   ← GridRearrangeActive n100</td><td class='n'></td><td></td><td></td><td class='n'>假设</td><td class='h'>assumed</td></tr><tr><td>[2,2]</td><td class='n'></td><td></td><td></td><td class='n'>枚举含义是**假设**（没有 enum 表）</td><td class='h'>assumed</td></tr><tr><td>中 / 中   ← Label FocusedItem n23</td><td class='n'></td><td></td><td></td><td class='n'>假设</td><td class='h'>assumed</td></tr><tr><td>[4,4]</td><td class='n'></td><td></td><td></td><td class='n'>枚举含义是**假设**（没有 enum 表）</td><td class='h'>assumed</td></tr><tr><td>Client（撑满）   ← GroupHeader FilterListHelper n28</td><td class='n'></td><td></td><td></td><td class='n'>假设</td><td class='h'>assumed</td></tr></table>
+  <h3>说明</h3><ul style="color:#8a8f98;font-size:11px;line-height:1.7;max-width:1100px"><li>TILETEMPLATEDEFAULT 的 9 个节点：this:TILETEMPLATEDEFAULT → GroupHeader "Root" →{ HighContrastBorder, BackgroundGraphic →{ BadgeCountOrGlyph "Badge", downloadState "ShortNameTextPanel" → Invoke_Invoke "ShortNameText" → Style→RecentlyAlpha } }。</li><li>Alignment [3,3] / [1,3] 的枚举含义是假设（见表格）；Badge 26×26、文本 30px 高都是 assumed（树里没有像素值）。</li><li>TileSize = ?sym#3（符号没解出来）、FontSize = ?static.TileTemplateTileTitleFontSize（静态属性没解出来）→ 只能留着。</li><li>高对比边框 HighContrastBorder 没有尺寸/可见性属性 → 没画。</li></ul>
+</main>
+<div id="tip"></div>
+<footer>uix_layout.py · trees/*.json (uix-tree/1) · 单文件、数据内联 · 近似布局（非真实排版引擎）</footer>
+<script id="data" type="application/json">{"canvases":[{"title":"TILETEMPLATEDEFAULT · 一个磁贴（按 Alignment 摆）","sub":"TILETEMPLATEDEFAULT 的 9 个节点：this → GroupHeader Root → HighContrastBorder / BackgroundGraphic → Badge + ShortNameTextPanel → ShortNameText(Style→RecentlyAlpha)","w":480,"h":620,"boxes":[{"x":40,"y":120,"w":152.0,"h":152.0,"label":"TILETEMPLATEDEFAULT","sub":"1 个 tile = 2×2 格（假设）· this:TILETEMPLATEDEFAULT","cls":"tile c0","src":[{"how":"assumed","note":"tile 大小假设 2×2 格；TileSize 是 ?sym#3（没解出来）"}],"tip":""},{"x":42,"y":122,"w":148.0,"h":148.0,"label":"BackgroundGraphic","sub":"GroupHeader · n5 · Layout=Dock","cls":"bg","src":[{"n":"n5","t":"GroupHeader","p":"Name","raw":"\"BackgroundGraphic\"","how":"data"},{"n":"n5","t":"GroupHeader","p":"HorizontalAlignment","raw":"1","how":"data"},{"n":"n5","t":"GroupHeader","p":"Layout","raw":"\"Dock\"","how":"data"},{"n":"n5","t":"GroupHeader","p":"Children","raw":"[\"n6\", \"n7\"]","how":"data"},{"how":"derived","note":"Layout=Dock / HorizontalAlignment=1 → 撑满 tile"}],"tip":""},{"x":162.0,"y":242.0,"w":26,"h":26,"label":"Badge","sub":"BadgeCountOrGlyph · n6 · Alignment [3,3]","cls":"badge","src":[{"n":"n6","t":"BadgeCountOrGlyph","p":"Name","raw":"\"Badge\"","how":"data"},{"n":"n6","t":"BadgeCountOrGlyph","p":"Alignment","raw":"[3, 3]","how":"data"},{"n":"n6","t":"BadgeCountOrGlyph","p":"LayoutInput","raw":"\"Right\"","how":"data"},{"n":"n6","t":"BadgeCountOrGlyph","p":"TileSize","raw":"\"?sym#3\"","how":"data"},{"n":"n6","t":"BadgeCountOrGlyph","p":"IsWithinFolder","raw":"\"?sym#4\"","how":"data"},{"n":"n6","t":"BadgeCountOrGlyph","p":"AutomationId","raw":"\"NotificationIndicator\"","how":"data"},{"how":"assumed","note":"Alignment [3,3] → 右下（枚举解释见下）；26×26 假定"}],"tip":""},{"x":44,"y":238.0,"w":144.0,"h":30,"label":"ShortNameTextPanel","sub":"downloadState · n7 · Alignment [1,3]","cls":"text","src":[{"n":"n7","t":"downloadState","p":"Name","raw":"\"ShortNameTextPanel\"","how":"data"},{"n":"n7","t":"downloadState","p":"Alignment","raw":"[1, 3]","how":"data"},{"n":"n7","t":"downloadState","p":"LayoutInput","raw":"\"Client\"","how":"data"},{"n":"n7","t":"downloadState","p":"Children","raw":"[\"n8\"]","how":"data"},{"how":"assumed","note":"Alignment [1,3] → 左下；高 30 假定"}],"tip":""},{"x":48,"y":242.0,"w":120,"h":22,"label":"ShortNameText","sub":"Invoke_Invoke · n8 · BoundsType 7","cls":"text small","src":[{"n":"n8","t":"Invoke_Invoke","p":"BoundsType","raw":"7","how":"data"},{"n":"n8","t":"Invoke_Invoke","p":"Style","raw":"\"n9\"","how":"data"},{"how":"assumed","note":"宽度 120 假定"}],"tip":""},{"x":48,"y":242.0,"w":120,"h":22,"label":"RecentlyAlpha (Style)","sub":"RecentlyAlpha · n9","cls":"text small style","src":[{"n":"n9","t":"RecentlyAlpha","p":"FontFace","raw":"\"?static.FontFaceNormal\"","how":"data"},{"n":"n9","t":"RecentlyAlpha","p":"FontSize","raw":"\"?static.TileTemplateTileTitleFontSize\"","how":"data"}],"tip":""},{"x":24,"y":400,"w":60,"h":22,"label":"[1,1]","sub":"","cls":"tag","src":[{"how":"assumed","note":"枚举含义是**假设**（没有 enum 表）"}],"tip":""},{"x":92,"y":400,"w":380,"h":22,"label":"左 / 上（Near）   ← StaticBackgroundGraphic n87、BackgroundParallax n46","sub":"","cls":"tag2","src":[{"how":"assumed","note":"假设"}],"tip":""},{"x":24,"y":426,"w":60,"h":22,"label":"[1,3]","sub":"","cls":"tag","src":[{"how":"assumed","note":"枚举含义是**假设**（没有 enum 表）"}],"tip":""},{"x":92,"y":426,"w":380,"h":22,"label":"左 / 下（Near/Far）   ← ShortNameTextPanel n7","sub":"","cls":"tag2","src":[{"how":"assumed","note":"假设"}],"tip":""},{"x":24,"y":452,"w":60,"h":22,"label":"[3,3]","sub":"","cls":"tag","src":[{"how":"assumed","note":"枚举含义是**假设**（没有 enum 表）"}],"tip":""},{"x":92,"y":452,"w":380,"h":22,"label":"右 / 下（Far）   ← BadgeCountOrGlyph n6","sub":"","cls":"tag2","src":[{"how":"assumed","note":"假设"}],"tip":""},{"x":24,"y":478,"w":60,"h":22,"label":"[3,2]","sub":"","cls":"tag","src":[{"how":"assumed","note":"枚举含义是**假设**（没有 enum 表）"}],"tip":""},{"x":92,"y":478,"w":380,"h":22,"label":"右 / 中   ← GridRearrangeActive n100","sub":"","cls":"tag2","src":[{"how":"assumed","note":"假设"}],"tip":""},{"x":24,"y":504,"w":60,"h":22,"label":"[2,2]","sub":"","cls":"tag","src":[{"how":"assumed","note":"枚举含义是**假设**（没有 enum 表）"}],"tip":""},{"x":92,"y":504,"w":380,"h":22,"label":"中 / 中   ← Label FocusedItem n23","sub":"","cls":"tag2","src":[{"how":"assumed","note":"假设"}],"tip":""},{"x":24,"y":530,"w":60,"h":22,"label":"[4,4]","sub":"","cls":"tag","src":[{"how":"assumed","note":"枚举含义是**假设**（没有 enum 表）"}],"tip":""},{"x":92,"y":530,"w":380,"h":22,"label":"Client（撑满）   ← GroupHeader FilterListHelper n28","sub":"","cls":"tag2","src":[{"how":"assumed","note":"假设"}],"tip":""}]}]}</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var stage = document.getElementById('stage');
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  D.canvases.forEach(function(cv, ci){
+    var wrap = document.createElement('div'); wrap.className = 'canv';
+    var h = '<h2>' + esc(cv.title) + '</h2><div class="cap">' + esc(cv.sub||'') + '</div>';
+    h += '<div class="page" style="width:'+cv.w+'px;height:'+cv.h+'px">';
+    cv.boxes.forEach(function(b, bi){
+      h += '<div class="bx ' + (b.cls||'') + '" style="left:'+b.x+'px;top:'+b.y+'px;width:'+b.w+'px;height:'+b.h+'px"' +
+           ' data-c="'+ci+'" data-b="'+bi+'">' +
+           (b.label ? '<span class="bl">'+esc(b.label)+'</span>' : '') +
+           (b.sub ? '<span class="bs">'+esc(b.sub)+'</span>' : '') + '</div>';
+    });
+    h += '</div>';
+    wrap.innerHTML = h;
+    stage.appendChild(wrap);
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(b, ev){
+    var h = '<div class="th">' + esc(b.label||'(无标签)') + ' <span style="color:#7f8a94;font-weight:400">' + esc(b.sub||'') + '</span></div>';
+    var rows = (b.src||[]);
+    if (!rows.length) h += '<div class="row" style="color:#8a8f98">（没有来源记录）</div>';
+    rows.forEach(function(e){
+      if (e.how === 'data'){
+        h += '<div class="row"><span class="s">data</span> <span class="k">' + esc(e.n) + '</span> ' + esc(e.t||'') +
+             ' · ' + esc(e.p) + ' = <span class="k">' + esc(e.raw) + '</span></div>';
+      } else if (e.how === 'derived'){
+        h += '<div class="row"><span class="d">derived</span> ' + esc(e.note) + '</div>';
+      } else {
+        h += '<div class="row"><span class="a">assumed</span> ' + esc(e.note) + '</div>';
+      }
+    });
+    if (b.tip) h += '<hr><div class="row">' + esc(b.tip) + '</div>';
+    tip.innerHTML = h;
+    tip.style.display = 'block';
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x = Math.min(ev.clientX + 14, window.innerWidth - tw - 8);
+    var y = Math.min(ev.clientY + 14, window.innerHeight - th - 8);
+    tip.style.left = Math.max(4, x) + 'px';
+    tip.style.top = Math.max(4, y) + 'px';
+  }
+  stage.addEventListener('mousemove', function(ev){
+    var el = ev.target.closest('.bx');
+    if (!el){ tip.style.display = 'none'; return; }
+    var cv = D.canvases[+el.getAttribute('data-c')];
+    var b = cv.boxes[+el.getAttribute('data-b')];
+    showTip(b, ev);
+  });
+  stage.addEventListener('mouseleave', function(){ tip.style.display = 'none'; });
+})();
+</script>
+</body></html>

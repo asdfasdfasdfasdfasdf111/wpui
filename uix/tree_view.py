@@ -37,7 +37,12 @@ def node_pcs(doc):
         import uix_tree
         src = os.path.join(HERE, doc["source"])
         d2, tvm = uix_tree.build_tree(src, doc.get("name"))
-        if d2.get("nodes") != doc.get("nodes"):
+        def _sig(ns):                      # 只比 type/typeIndex/props（新 uix_tree 多了 "class" 键;
+            def t(v):                      #  this: 节点的名字新旧版不一样: 模板名 vs class 名 -> 都归一成 this)
+                s = v.get("type")
+                return "this" if isinstance(s, str) and s.startswith("this:") else s
+            return {k: (t(v), v.get("typeIndex"), v.get("props")) for k, v in ns.items()}
+        if _sig(d2.get("nodes") or {}) != _sig(doc.get("nodes") or {}):
             return {}                      # 现在重跑出来的树和文件里的不一致 -> 不敢用
         out = {}
         for n in tvm.nodes:

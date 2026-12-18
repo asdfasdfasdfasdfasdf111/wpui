@@ -66,8 +66,16 @@ def class_starts(path):
     classes = [c["name"] for c in e.get("classes", [])]
     if len(classes) == 1:
         return [(0, classes[0])]
+    recs = e.get("export_records") or []
+    if recs and not any(r.get("class") for r in recs) and len(recs) <= len(classes):
+        # 记录里没带 class 名：按 lead 的假设「记录顺序 = typeRefs 顺序」，
+        # 第 i 条 record <-> 第 i 个 class（先用着，agent-1 正在核实）
+        for i, r in enumerate(recs):
+            r = dict(r)
+            r["class"] = classes[i]
+            recs[i] = r
     mins = {}
-    for r in e.get("export_records") or []:
+    for r in recs:
         if not r.get("class"):
             continue
         offs = [o for o in (r.get("initProps"), r.get("initLocals"), r.get("initContent"))
@@ -771,6 +779,21 @@ def main(argv):
     args = [a for a in argv if not a.startswith("--")]
     outs = os.path.join(HERE, "trees")
     os.makedirs(outs, exist_ok=True)
+    if "--alltrees" in argv:
+        import glob as _glob
+        paths = []
+        for f in sorted(_glob.glob(os.path.join(HERE, "trees", "*.json"))):
+            try:
+                src = json.load(open(f)).get("source")
+            except Exception:
+                continue
+            if src:
+                paths.append(os.path.join(HERE, src))
+        paths = sorted(set(paths))
+        print("== all existing trees: %d sources" % len(paths))
+        o, f_ = batch_run(paths, verbose=False)
+        print("alltrees: ok=%d fail=%d" % (o, f_))
+        return 0
     if "--batch" in argv:
         tot_ok = tot_fail = 0
         print("== startmenu (all)")
