@@ -42,3 +42,26 @@ SDL_VIDEODRIVER=dummy ./wpui scene.json shot.bmp
 - headless 也能模拟点：`./wpui scene.json out.bmp fonts/msyh.ttc fonts/segmdl2.ttf 340,200`（第 5 个参数 = 模拟点击坐标）
 - 截图：`wpui_shot.png`（开始屏）、`wpui_shot_app.png`（点了"入门"磁贴后的 app 页：< 返回 + app 名 + 图标）
 - app 页目前是占位（"app page (UIX tree)"）——真内容下一步接 `../uix/trees/` 里的树
+
+## 更正：磁贴界面要按逆向数据画（scene_from_trees.py）
+之前 `scene_export.py` 的磁贴是**手写的**（META 表：哪格是哪个 app / 颜色 / 图 / 标签），不是逆向来的。
+现在补了一条**从逆向树算**的路径：
+
+- `scene_from_trees.py` → `scene_trees.json`：调 `../uix/uix_layout.py` 的 `build_tiles_canvas(STARTPAGE树, CellSize表)`
+  得到 18 个盒子（每个盒子带 `src` 源节点标注）：
+  ```
+  bg   StaticBackgroundGraphic (GroupHeader n87 全屏背景层)
+  divider DropTargetActive/PageAnimationContext (GroupHeaderDivider n17)
+  region  TileGrid · CollapseFolderRequested/InKidZone (TileGrid n23 · QuickLaunchPane)
+  12 个 tile：TILETEMPLATEDEFAULT ×5 / METROCOUNT / CALENDAR / MUSICVIDEO / PEOPLE / FLIP / CONTACT / LARGE
+     （尺寸来自 TILETEMPLATEFOLDER 的 CellSize 常量：2×2、4×2、6×2…）
+  nav   PressBackground (downloadState n99 · PanoramaNavigation)
+  dot   ● HorizontalScrollerCurrentPosition (n102)
+  tag   Panorama 页 0
+  ```
+- 截图 `wpui_shot_trees.png`：这是「树算出来的」开始屏（还没接 app 数据，所以只有模板名）
+
+### 还差什么才能「全是逆向的」
+- 磁贴的**内容**（哪个 app 放哪格）：`LayoutModification.xml` 有 20 格 (Column/Row/Size) —— 真数据
+- 磁贴的**图/色/名**：tiles/*.png 真图 + app manifest 的 DisplayName（还没接）+ 强调色（PhoneAccentColor 不在 29 个 Phone*Color 里）
+- 像素几何（CellPixelSize / CellPixelSpacing / CellsPerRow）：来自 native StartUI，UIB 里没有（startgrid.md）
