@@ -1,0 +1,494 @@
+{
+ "note": "UIX (WP10 10586, uixn.dll) 对象区(opcode) 操作数布局。表基址 0x10067612 = tbh 指令地址(0x1006760e)+4, u16 表项 61 条; target = 0x10067612 + 2*entry; opcode N 用第 N-1 项。操作数字节数=执行指针在读取 opcode 之后要前进的字节数。",
+ "switch": "FUN_10067450, tbh [pc,r2] @0x1006760e, cmp r2,#0x3c => 61 opcodes (1..61)",
+ "opcodes": [
+  {
+   "op": 1,
+   "name_guess": "ConstructObject",
+   "name_confidence": "high",
+   "operand_bytes": 2,
+   "fields": "u16 typeIndex -> importTables.TypeImports[i]",
+   "target": "0x100676a0"
+  },
+  {
+   "op": 2,
+   "name_guess": "ConstructObjectIndirect",
+   "name_confidence": "high",
+   "operand_bytes": 2,
+   "fields": "u16 typeIndex -> TypeImports[i]",
+   "target": "0x10067906"
+  },
+  {
+   "op": 3,
+   "name_guess": "ConstructObjectParam",
+   "name_confidence": "high",
+   "operand_bytes": 5,
+   "fields": "u16 typeIndex, u16 ctorIndex, u8 paramCount(构造参数个数, 之后循环从栈弹)",
+   "target": "0x100679ec"
+  },
+  {
+   "op": 4,
+   "name_guess": "ConstructFromString",
+   "name_confidence": "high",
+   "operand_bytes": 4,
+   "fields": "u16 typeIndex, u16 stringIndex",
+   "target": "0x10067e1e"
+  },
+  {
+   "op": 5,
+   "name_guess": "ConstructFromBinary",
+   "name_confidence": "high",
+   "operand_bytes": "2+var",
+   "fields": "u16 typeIndex, 其后是变长 inline blob: handler 调 vtable+0x90(typeSchema, reader), 由 typeSchema 自己 DecodeBinary 消费字节",
+   "target": "0x10067ed4"
+  },
+  {
+   "op": 6,
+   "name_guess": "InitializeInstance",
+   "name_confidence": "high",
+   "operand_bytes": 2,
+   "fields": "u16 typeIndex -> TypeImports[i]",
+   "target": "0x10067f40"
+  },
+  {
+   "op": 7,
+   "name_guess": "InitializeInstanceIndirect",
+   "name_confidence": "high",
+   "operand_bytes": 0,
+   "fields": "(无操作数)",
+   "target": "0x10068028"
+  },
+  {
+   "op": 8,
+   "name_guess": "LookupSymbol?",
+   "name_confidence": "medium",
+   "operand_bytes": 2,
+   "fields": "u16 index -> local_4c0 带 tag 表: tag=(v&0xfffff)>>0x10, id=v&0xffff; handler 按 tag(1/3/4/7...) 分派",
+   "target": "0x1006809c"
+  },
+  {
+   "op": 9,
+   "name_guess": "WriteSymbol?",
+   "name_confidence": "medium",
+   "operand_bytes": 2,
+   "fields": "u16 index -> local_4c0 (先 pop 栈顶, 再按 tag 分派)",
+   "target": "0x100682e0"
+  },
+  {
+   "op": 10,
+   "name_guess": "WriteSymbolPeek?",
+   "name_confidence": "medium",
+   "operand_bytes": 2,
+   "fields": "u16 index -> local_4c0 (不 pop, 用 FUN_10081f40 取栈顶)",
+   "target": "0x1006889a"
+  },
+  {
+   "op": 11,
+   "name_guess": "ClearSymbol?",
+   "name_confidence": "medium",
+   "operand_bytes": 2,
+   "fields": "u16 index -> local_4c0 (pop 栈顶 + 取值)",
+   "target": "0x1006c220"
+  },
+  {
+   "op": 12,
+   "name_guess": "PropertyInitialize?",
+   "name_confidence": "medium",
+   "operand_bytes": 2,
+   "fields": "u16 propertyIndex -> local_4dc+0x1c 对表(每条 8B: {typeIdx, memberIdx}); 再 TypeImports[typeIdx]",
+   "target": "0x100689ae"
+  },
+  {
+   "op": 13,
+   "name_guess": "PropertyInitializeIndirect?",
+   "name_confidence": "medium",
+   "operand_bytes": 2,
+   "fields": "u16 propertyIndex -> local_4dc+0x1c (先 pop 栈)",
+   "target": "0x10068bf6"
+  },
+  {
+   "op": 14,
+   "name_guess": "PropertyListAdd?",
+   "name_confidence": "medium",
+   "operand_bytes": 2,
+   "fields": "u16 propertyIndex -> local_4dc+0x1c (pop 栈顶)",
+   "target": "0x10068fb8"
+  },
+  {
+   "op": 15,
+   "name_guess": "PropertyDictionaryAdd?",
+   "name_confidence": "medium",
+   "operand_bytes": 4,
+   "fields": "u16 propertyIndex, u16 keyIndex",
+   "target": "0x100692e0"
+  },
+  {
+   "op": 16,
+   "name_guess": "PropertyAssign?",
+   "name_confidence": "medium",
+   "operand_bytes": 2,
+   "fields": "u16 propertyIndex -> local_4dc+0x1c",
+   "target": "0x1006937a"
+  },
+  {
+   "op": 17,
+   "name_guess": "PropertyAssignStatic?",
+   "name_confidence": "medium",
+   "operand_bytes": 2,
+   "fields": "u16 propertyIndex -> local_4dc+0x1c",
+   "target": "0x10069766"
+  },
+  {
+   "op": 18,
+   "name_guess": "PropertyGet?",
+   "name_confidence": "medium",
+   "operand_bytes": 2,
+   "fields": "u16 propertyIndex -> local_4dc+0x1c; vtable+0x70(type,slot,out,ctx)",
+   "target": "0x1006992e"
+  },
+  {
+   "op": 19,
+   "name_guess": "PropertyGetPeek?",
+   "name_confidence": "medium",
+   "operand_bytes": 2,
+   "fields": "u16 propertyIndex -> local_4dc+0x1c (换用 FUN_10081f40 而不是 FUN_10078f00)",
+   "target": "0x1006998a"
+  },
+  {
+   "op": 20,
+   "name_guess": "PropertyGetStatic?",
+   "name_confidence": "medium",
+   "operand_bytes": 2,
+   "fields": "u16 propertyIndex -> local_4dc+0x1c",
+   "target": "0x100699e6"
+  },
+  {
+   "op": 21,
+   "name_guess": "PropertyXXX?",
+   "name_confidence": "low",
+   "operand_bytes": 2,
+   "fields": "u16 propertyIndex -> local_4dc+0x1c",
+   "target": "0x1006a154"
+  },
+  {
+   "op": 22,
+   "name_guess": "PropertyXXX?",
+   "name_confidence": "low",
+   "operand_bytes": 2,
+   "fields": "u16 propertyIndex -> local_4dc+0x1c",
+   "target": "0x1006a1b6"
+  },
+  {
+   "op": 23,
+   "name_guess": "MethodInvokeStatic?",
+   "name_confidence": "low",
+   "operand_bytes": 6,
+   "fields": "u16 typeIndex(TypeImports), u16 idx(local_4c0), u16 idx(字符串/常量)",
+   "target": "0x10068e5a"
+  },
+  {
+   "op": 24,
+   "name_guess": "MethodInvoke?",
+   "name_confidence": "medium",
+   "operand_bytes": 3,
+   "fields": "u16 methodIndex -> local_4dc+0x24 对表(8B), u8 paramCount(bit7=push 标志, 低 7 位=参数个数)",
+   "target": "0x1006a408"
+  },
+  {
+   "op": 25,
+   "name_guess": "MethodInvokePeek?",
+   "name_confidence": "medium",
+   "operand_bytes": 3,
+   "fields": "u16 methodIndex -> local_4dc+0x24, u8 paramCount",
+   "target": "0x1006ada0"
+  },
+  {
+   "op": 26,
+   "name_guess": "MethodInvokeStatic?",
+   "name_confidence": "medium",
+   "operand_bytes": 3,
+   "fields": "u16 methodIndex -> local_4dc+0x24, u8 paramCount",
+   "target": "0x1006af4c"
+  },
+  {
+   "op": 27,
+   "name_guess": "MethodInvokePushLastParam?",
+   "name_confidence": "medium",
+   "operand_bytes": 3,
+   "fields": "u16 methodIndex -> local_4dc+0x24 (FUN_10044158+FUN_100457d8), u8 paramCount",
+   "target": "0x1006ae7c"
+  },
+  {
+   "op": 28,
+   "name_guess": "MethodInvokeStaticPushLastParam?",
+   "name_confidence": "medium",
+   "operand_bytes": 3,
+   "fields": "u16 methodIndex -> local_4dc+0x24, u8 paramCount",
+   "target": "0x1006b31a"
+  },
+  {
+   "op": 29,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 2,
+   "fields": "u16 index -> local_4dc+0x24 对表",
+   "target": "0x1006b3ae"
+  },
+  {
+   "op": 30,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 2,
+   "fields": "u16 typeIndex -> TypeImports",
+   "target": "0x1006b3f0"
+  },
+  {
+   "op": 31,
+   "name_guess": "ConvertType?",
+   "name_confidence": "low",
+   "operand_bytes": 4,
+   "fields": "u16 typeIndex -> TypeImports, u16",
+   "target": "0x1006b584"
+  },
+  {
+   "op": 32,
+   "name_guess": "Operation?",
+   "name_confidence": "low",
+   "operand_bytes": 3,
+   "fields": "u16 typeIndex -> TypeImports, u8 opKind",
+   "target": "0x1006b76c"
+  },
+  {
+   "op": 33,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 2,
+   "fields": "u16 typeIndex -> TypeImports",
+   "target": "0x1006bc76"
+  },
+  {
+   "op": 34,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 2,
+   "fields": "u16 typeIndex -> TypeImports",
+   "target": "0x1006bcb6"
+  },
+  {
+   "op": 35,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 2,
+   "fields": "u16 typeIndex -> TypeImports",
+   "target": "0x1006bd10"
+  },
+  {
+   "op": 36,
+   "name_guess": "PushNull?",
+   "name_confidence": "medium",
+   "operand_bytes": 0,
+   "fields": "(无操作数; 往栈压 0)",
+   "target": "0x1006bdbc"
+  },
+  {
+   "op": 37,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 2,
+   "fields": "u16 index -> local_49c+0x10 表",
+   "target": "0x1006bd46"
+  },
+  {
+   "op": 38,
+   "name_guess": "PushThis?",
+   "name_confidence": "low",
+   "operand_bytes": 0,
+   "fields": "(无操作数)",
+   "target": "0x1006be30"
+  },
+  {
+   "op": 39,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 0,
+   "fields": "(无操作数; 只取当前对象)",
+   "target": "0x1006beac"
+  },
+  {
+   "op": 40,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 0,
+   "fields": "(无操作数; goto caseD_28 pop 栈)",
+   "target": "0x1006cfac"
+  },
+  {
+   "op": 41,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 0,
+   "fields": "(无操作数; goto caseD_29 同 40)",
+   "target": "0x1006d00e"
+  },
+  {
+   "op": 42,
+   "name_guess": "JumpIfNullPeek?",
+   "name_confidence": "medium",
+   "operand_bytes": 4,
+   "fields": "u32 target (条件成立时 游标=target)",
+   "target": "0x1006bebc"
+  },
+  {
+   "op": 43,
+   "name_guess": "JumpIf?",
+   "name_confidence": "medium",
+   "operand_bytes": 4,
+   "fields": "u32 target (条件: FUN_10078450(ctx,&DAT_10145d20)!=0)",
+   "target": "0x1006c032"
+  },
+  {
+   "op": 44,
+   "name_guess": "JumpIfFalse?",
+   "name_confidence": "medium",
+   "operand_bytes": 4,
+   "fields": "u32 target (栈顶为 bool 且 ==0 时跳)",
+   "target": "0x1006bf6e"
+  },
+  {
+   "op": 45,
+   "name_guess": "JumpIfTrue?",
+   "name_confidence": "medium",
+   "operand_bytes": 4,
+   "fields": "u32 target (栈顶为 bool 且 ==1 时跳)",
+   "target": "0x1006bfd0"
+  },
+  {
+   "op": 46,
+   "name_guess": "JumpIfDictionaryContains?",
+   "name_confidence": "medium",
+   "operand_bytes": 6,
+   "fields": "u16 idx(local_4c0), u32 target (条件成立时 游标=target)",
+   "target": "0x1006c0a0"
+  },
+  {
+   "op": 47,
+   "name_guess": "JumpIf?",
+   "name_confidence": "medium",
+   "operand_bytes": 4,
+   "fields": "u32 target (FUN_10081f40==0 时跳)",
+   "target": "0x1006c070"
+  },
+  {
+   "op": 48,
+   "name_guess": "Jump",
+   "name_confidence": "high",
+   "operand_bytes": 4,
+   "fields": "u32 target (无条件: 游标=target)",
+   "target": "0x1006c724"
+  },
+  {
+   "op": 49,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 2,
+   "fields": "u16 (给 vtable+0x20(ctx, v) 用)",
+   "target": "0x1006c74c"
+  },
+  {
+   "op": 50,
+   "name_guess": null,
+   "name_confidence": "medium",
+   "operand_bytes": "9|11",
+   "fields": "u16, u8 selector, u16, u32; 仅当 selector==3 时再读 1 个 u16 -> 11",
+   "target": "0x1006c89c"
+  },
+  {
+   "op": 51,
+   "name_guess": null,
+   "name_confidence": "medium",
+   "operand_bytes": 4,
+   "fields": "u16, u16 (FUN_100b6340(ctx, a, b))",
+   "target": "0x1006c78a"
+  },
+  {
+   "op": 52,
+   "name_guess": null,
+   "name_confidence": "medium",
+   "operand_bytes": "11|13",
+   "fields": "u16, u8 selector, u16, u32, u32; 仅当 selector==3 时再读 1 个 u16 -> 13",
+   "target": "0x1006c7aa"
+  },
+  {
+   "op": 53,
+   "name_guess": null,
+   "name_confidence": "high",
+   "operand_bytes": 4,
+   "fields": "u32 (读后丢弃, 无其它副作用)",
+   "target": "0x1006768c"
+  },
+  {
+   "op": 54,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 2,
+   "fields": "u16",
+   "target": "0x1006c988"
+  },
+  {
+   "op": 55,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 2,
+   "fields": "u16 -> local_4c0 表",
+   "target": "0x1006c9ce"
+  },
+  {
+   "op": 56,
+   "name_guess": null,
+   "name_confidence": "medium",
+   "operand_bytes": 5,
+   "fields": "u8 kind, u32 target (条件跳: FUN_100121cc 返回 0 时 游标=target)",
+   "target": "0x1006c1de"
+  },
+  {
+   "op": 57,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 4,
+   "fields": "u32 (转发 FUN_100c9124)",
+   "target": "0x1006ca24"
+  },
+  {
+   "op": 58,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 0,
+   "fields": "(无操作数)",
+   "target": "0x1006ca48"
+  },
+  {
+   "op": 59,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 4,
+   "fields": "u16 typeIndex, u16 idx(成员表)",
+   "target": "0x100688ca"
+  },
+  {
+   "op": 60,
+   "name_guess": null,
+   "name_confidence": "low",
+   "operand_bytes": 4,
+   "fields": "u16 typeIndex, u16 idx(成员表)",
+   "target": "0x1006893a"
+  },
+  {
+   "op": 61,
+   "name_guess": null,
+   "name_confidence": "medium",
+   "operand_bytes": 5,
+   "fields": "u16 typeIndex, u16, u8 paramCount",
+   "target": "0x1006bc12"
+  }
+ ]
+}

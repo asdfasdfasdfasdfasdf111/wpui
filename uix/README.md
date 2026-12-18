@@ -398,3 +398,165 @@ uib_01 block B 的 54 起：
   （要么只信 tbh 表并逐个 handler 读操作数、要么用 Ghidra 的 switch 结构）
 - 状态：UIX 解码仍在半路；已拿到的主要是：UIB 头/TOC、DataTable 字符串表（uib_47）、
   导出类型表（uib_32 的 21 个名字）、OpCode 枚举参照（Zune）、WP 跳转表（≥60 条）
+
+---
+
+## 系统 UI 全盘 UIB 盘点（sysui/，2026-12-18）
+
+工具与产物（都在 `WPUI/uix/sysui/`）：
+- `scan_uib.py` —— 扫 `/Volumes/MainOS`（`Windows/System32/*.dll` + `Windows/SystemApps/**` + `PROGRAMS/CommonFiles/**`）的 `UIB\x1a` 扫描器；
+  会读 header、去伪、算 extent，生成 `inventory.json` / `INVENTORY.md`，并把「系统 UI 相关」blob dump 到 `blobs/<dllstem>/uib_NN.bin`
+- `inventory.json` —— **全部 708 个 blob** 的索引（`{dll,index,offset,size,version,objectStart,objectEnd,uri,savedPath}` + kind/headerType/tag/f2/span/sha256），
+  同时含 127 个 dll 的每 dll 统计、uri 分布、`.uix` 名统计
+- `INVENTORY.md` —— 人读版：每 dll blob 数/字节/uri 分布（去重 uri 前 20 列表）、`blobs/` dump 集、`.uix` 名 top 30
+- `blobs/` —— 12 个系统 UI dll、216 blob、2,738,974 B（startmenu 已有 `../startmenu/uib_00..47.bin`，只索引不再 dump，`inventory.json` 里给了 `existingPath`）
+
+### 全盘数字（这次是逐字节扫描，不是猜）
+- 扫描 2329 个 dll/exe、698,981,904 B；**127 个 dll 含合法 UIB**（全部在 `Windows\System32`；SystemApps / CommonFiles **0**）
+- **708 个 blob = 581 "blob"（带 uri） + 127 "datatable"（uri=NULL）**；合计 `sum f2` = 5,111,330 B，extent 合计 6,484,833 B
+- 每 dll 恒 1 个 datatable，且永远是该 dll 偏移序的**最后一个** blob
+- ⚠️ 修正：**`uixrender.dll` 0 个 `UIB\x1a`**；`uixn.dll` 有 2 个 `UIB\x1a` 字节串但是假阳性（version 读出 0x483fe92d / 0x5549421a）→ 之前「129 个 System32 dll 有 UIB」按严格解析是 127
+- 前几名：uixmobile 50 blob / ShellChrome 105 / startmenu 48 / PhoneShellUI 24 / oobeeng 35 / ShellControls 21 / FingerKB 14
+
+### header 格式（708 个全对上）
+```
++0 u32 'UIB\x1a' | +4 u32 ver=0x509 | +8 u8 headerType(0=blob,1=datatable)
++9 u32 objectStart | +13 u32 objectEnd==f2(blob 长度) | +17 u32 tag
++21 u16 uriLen(bit15=-ASCII, 0xffff=NULL) | +23 uri
+```
+- 普通 blob：`[offset, offset+f2)`；下一个 blob 在 `offset+align8(f2)`（差 0~7 字节零填充）。`tag = 0x80000000|id`，id 只给「编号 blob」；**tag=0 的是类型表/常量表**（startmenu uib_32 = 308B，a=b=308；ShellChrome uib_00 = 101B 同型）
+- **datatable**：+9/+13/+17 三个 u32 相等，**不是长度**（startmenu uib_47：都是 129349，而实际 219120 = 到 EOF）；extent 取到下一个魔数/EOF。`inventory.json` 的 `size` 对它是 extent，原始 +13 值放 `f2`
+- **uri 只有模块级**：一个 dll 里所有 blob 共用同一个 `res://<Module>!_DataTable.uib`（去重后每个 dll 只有 1 个 uri）→ uri 只能认模块，认不出模板名
+- startmenu 现有 48 个 blob 与新扫描**逐字节一致**（差别只是它们按 align8 切、多了尾部 0 填充：43/48 个大小差 1~7B）
+
+### 系统 UI dump 集（`blobs/`；关键词 shellchrome/shellcontrol/shellframe/actioncenter/statusbar/start/phoneshellui/uixmobile/lock）
+uixmobile 50、ShellChrome 105、PhoneShellUI 24、ShellControls 21（+ uixmobile/PhoneShellUI 等 8 个 Assets/Res 小 dll 各 2）
+= 12 dll / 216 blob / 2.74 MB。`startmenu` 已存过，不重 dump。
+
+### `.uix` 资源名（UTF-16 名池 + ASCII 串，去重后）
+- 全盘 424 个不同的 `.uix` 名；每 dll 都能看到（如 ShellChrome 144、startmenu 77、oobeeng 65、uixmobile 51、PhoneShellUI 50、ShellControls 29）
+- 全局最常见：splashstrings(81 dll)、constants(59)、styles(36)、constantsrules(34)、themeengine(26)、list(23)、button(23)、label(23)、page(17)、popupcontrol(16)…
+- startmenu 的「82」= ASCII 侧 `.uix` **出现次数**（82 次；去重 76 名）+ UTF-16 名池 47 个 `.UIX`（`TILETEMPLATEADAPTIVE.UIX`…）→ 去重 77
+- ShellChrome 里能锚到：`actioncenterbuttonpanel.uix / actioncenterflyoutpanel.uix / actioncenterhost.uix / actioncentersheen.uix / systemtray*.uix / statustray*.uix / lockapp.uix / devicelockscreen.uix / unlock.uix / taskbar.uix / clock.uix …`（144 名，见 INVENTORY.md）
+- PhoneShellUI 里：`activecall.uix / incomingcall.uix / callprogressdialog.uix / keypad.uix / phone*.uix …`
+- 每个 dll 的完整名列表在 `inventory.json` 的 `dlls[].uixNames`；前 30 名在每个 dll 段里在 INVENTORY.md
+
+### 下一步建议
+1. ShellChrome（105 blob、144 名、f2 804KB）——状态栏/Action Center/锁屏都在它和它的 Assets 里，优先。
+2. uixmobile（50 blob / 51 名，1.04MB f2）——UIX 控件/模板库（Button/List/DatePicker/Pivot…），是所有壳共用的模板源。
+3. startmenu（已知）、PhoneShellUI（24）、ShellControls（21）。
+4. 解 UIB 的字节码时，`tag`=blob 编号（0x80000000|id）可当对象区索引；`tag=0` 的类型表（startmenu uib_32）先当 schema/type table 用。
+5. 没有被扫描到但可能还有的：`Windows\SystemApps\*` 没有 `.uib`（是全 UWP XBF 系），`PROGRAMS\CommonFiles` 下没有 dll/exe。
+
+## 对象区 opcode 操作数布局表（本轮，已落盘 `opcode_layouts.json`）
+
+### 先说结论：跳转表基址要改成 0x10067612（之前那次差 2 字节）
+- `FUN_10067450` 在 `0x1006760e` 的 `tbh [pc,r2]` 是 4 字节 thumb 指令，ARM 规定表 = **PC = 指令地址+4 = 0x10067612**。
+  上次用的是 0x10067614（=0x10067612+2），所以**整张表错位了一条 opcode**：
+  - 正确：`opcode N → u16 表项 #(N-1) @ 0x10067612+2*(N-1) → target = 0x10067612 + 2*entry`
+  - 上次那张 60 条列表 = 正确表项 #1..#60 = **opcode 2..61**（上次说的 "opcode 1 → 0x10067906"，其实是 opcode 2）
+- 上界：`0x10067608 subs r2,r4,#1` / `0x1006760a cmp r2,#0x3c` / `0x1006760c bhi default`
+  → r2 ∈ [0,0x3c] → **opcode 1..61，共 61 条**（上次只读了 60 条，漏了 opcode 1）。
+  表占 0x10067612..0x1006768c，后面紧跟 opcode 53 的 handler（0x1006768c），正好对齐 → 61 条这一步自洽。
+- 修正后与 Ghidra 反编译出来的 `case 1..61` **一一对应**（Ghidra 的 case 号 = opcode 号）。已用
+  「每个 target 的汇编读序列」和「每个 case 的伪代码读序列」对过（`UixSeq.java`，见下）：
+  e.g. op1 target 0x100676a0 是 `ldrd [r10,#0x14]; adds r1,r2,#2; …; ldrh r2,[r2,r3]` = case 1 的
+  「u16 + TypeImports 边界检查」；op2 0x10067906 是 `mov r0,r10; bl 0x10044158`（=case 2 的 ReadUInt16 helper）。
+- 因此上次 README 里 "opcode 46 (0x2e) → 0x1006c070" 也不对：0x2e=46 的真 handler 是 **0x1006c0a0**；
+  0x1006c070 是 opcode 47。凡是那几段旧结论里的 opcode 号都 +1 才对得上。
+
+### 读游标的三个 helper（本次反编译 FUN_10044158 / 100457d8 / 100442c4）
+- `FUN_10044158(reader)` = **ReadUInt16 → 前进 2**（读 `reader+0x14` 游标、`reader+0x10` buffer，越界走 0x21e 错误）
+- `FUN_100457d8(reader)` = **ReadByte → 前进 1**
+- `FUN_100442c4(reader)` = **ReadUInt32 → 前进 4**
+- `FUN_10071618(reader, v)` = **把游标设成 v**（= 跳转/SetCurrentOffset，不是读操作数）
+- reader 布局确认：`+0x10` buffer、`+0x14` 游标、`+0x18` 长度（就在 param_2 上；内联读法都是
+  `uVar15=*(int*)(param_2+0x14)+N; if (*(uint*)(param_2+0x18) < uVar15) error; …; *(uint*)(param_2+0x14)=uVar15`）
+
+### 61 个 opcode 的操作数字节数（`opcode_layouts.json` 是权威版，这里是速览）
+```
+op  bytes  fields
+1   2      u16 typeIndex                 ConstructObject
+2   2      u16 typeIndex                 ConstructObjectIndirect
+3   5      u16,u16,u8(paramCount)        ConstructObjectParam  (WP 加了个 u8 参数个数)
+4   4      u16 typeIndex,u16 stringIndex ConstructFromString
+5   2+var  u16 typeIndex + 变长 blob      ConstructFromBinary (vtable+0x90(typeSchema,reader) 自解码)
+6   2      u16 typeIndex                 InitializeInstance
+7   0      -                             InitializeInstanceIndirect
+8   2      u16 (local_4c0 带 tag 表)
+9   2      u16
+10  2      u16
+11  2      u16
+12  2      u16 (local_4dc+0x1c 对表, 每条 8B)
+13  2      u16                    "
+14  2      u16                    "
+15  4      u16,u16
+16  2      u16
+17  2      u16
+18  2      u16
+19  2      u16
+20  2      u16
+21  2      u16
+22  2      u16
+23  6      u16,u16,u16
+24  3      u16 methodIndex(local_4dc+0x24), u8 paramCount(bit7=push)
+25  3      u16,u8
+26  3      u16,u8
+27  3      u16,u8
+28  3      u16,u8
+29  2      u16 (local_4dc+0x24)
+30  2      u16 typeIndex
+31  4      u16 typeIndex, u16
+32  3      u16 typeIndex, u8
+33  2      u16 typeIndex
+34  2      u16 typeIndex
+35  2      u16 typeIndex
+36  0      -  (压 0 到栈)
+37  2      u16 (local_49c+0x10 表)
+38  0      -
+39  0      -
+40  0      -  (goto caseD_28: pop 栈)
+41  0      -  (goto caseD_29)
+42  4      u32 target (条件跳)
+43  4      u32 target (条件跳)
+44  4      u32 target (条件跳, 栈顶 bool==0)
+45  4      u32 target (条件跳, 栈顶 bool==1)
+46  6      u16 idx(local_4c0), u32 target (条件跳)
+47  4      u32 target (条件跳)
+48  4      u32 target (无条件: 游标=target)
+49  2      u16
+50  9|11   u16, u8 selector, u16, u32 (+selector==3 时再 1 个 u16)
+51  4      u16,u16 (FUN_100b6340(ctx,a,b))
+52  11|13  u16, u8 selector, u16, u32, u32 (+selector==3 时再 1 个 u16)
+53  4      u32 (读完就丢)
+54  2      u16
+55  2      u16 (local_4c0)
+56  5      u8 kind, u32 target (条件跳)
+57  4      u32 (转发 FUN_1009124)
+58  0      -
+59  4      u16 typeIndex, u16 idx
+60  4      u16 typeIndex, u16 idx
+61  5      u16 typeIndex, u16, u8 paramCount
+```
+
+### 长度确定度
+- **确定（高置信）**：1..7、48、53（+ 由伪代码直接读出、且有汇编/反编译双向证据的绝大多数）
+- **定长但带条件附加读**：50（+0/2）、52（+0/2） → 记成 "9|11" / "11|13"
+- **不定长**：5（u16 之后是 typeSchema 自己 DecodeBinary 消费的 inline blob，长度取决于类型）
+- **0 字节**：7、36、38、39、40、41、58
+- 以「读序列」方式对标过全部 61 个 target（`UixSeq.java` 的输出在 `/tmp/uixwork/seq.log`），
+  与 decompile case 的读序列一致（个别 case 有 ldrh/ldrb 噪声，是 handler 里对其它结构体的读，不影响游标）。
+
+### 复现用到的脚本（都在 /tmp/uixs，新增，没改旧的）
+- `UixTbl2.java`：按 0x10067612 重新 dump 表（61 条），并算 target
+- `UixFirst.java`：打印每个 target 的前 6 条指令
+- `UixSeq.java`：线性扫每个 target，抓 `bl 0x10044158/100457d8/100442c4`、`ldrh/ldrb/ldr [r,r]` → 读序列签名
+- `UixDecomp12.java`：重新反编译 FUN_10067450（输出 /tmp/uixwork/dec12.log，与 uix_dec11.log 相同）
+
+### 还没做 / 不确定
+- `name_guess`：只有 1..7（+ 部分 36/48 之类）能对上 Zune 枚举；8..61 的 WP 编号与 Zune 已经错位
+  （WP 有 61 条、Zune 47 条），表里 `name_confidence` 标了 high/medium/low，**medium/low 只是按形状/表引用猜的，别当真**。
+- 语义仍要逐个看：例如 24..28 都是 (u16 methodIndex, u8 paramCount) 的 method 调用族（5 个变体）、
+  12..22 是 11 个 property 族（Zune 只有 9 个）、42..48/56 是 8 个跳转族。
+- op 50/52 的 selector 语义（switch 的 case 0..3 分别取 local_4dc+0x1c / +0x20 / local_4c0 / TypeImports 的表）
+  还需要对照 Zune 的 JumpIfDictionaryContains / Operation 等确认。
