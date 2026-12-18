@@ -644,3 +644,99 @@ uib_32（纯类型表，objectStart=objectEnd=308）：`0x35` n1=1 → `0x37: fe
   普通文件 idTable(u32×n1) + typeRefs(n2 × 10B)、uib_32 模板表(21)、uib_47 尾部 46 偏移表
 - ❓ idTable 的 u32 含义（像 hash，试过 crc32/fnv/djb2/murmur 对名字不对）、typeRefs 的 tag/val 含义、
   n1/n2 之后到 objectStart 之间的剩余字节、uib_47 的 478 条 typeIdx 指向谁、uib_47 129349 之后 89KB。
+
+---
+
+## 全量对象区反汇编 + 资源名对齐（`uix_scan_all.py`，本轮）
+
+新文件：`uix_scan_all.py`（→ `uix_objcode_stats.md` / `uix_objcode_stats.json` / `uix_blob_names.json`）。
+对 `sysui/inventory.json` 里**所有有字节可读的 blob**（`savedPath` 216 + `existingPath` 48 = 264）逐条跑
+`uix_disasm.disasm(objectStart, objectEnd)`。
+
+### 数字
+| | |
+|---|---:|
+| 可读 blob | 264 |
+| **对象区反汇编成功** | **235** |
+| 失败 / 没走完 | **0** |
+| datatable（headerType=1，无对象区） | 13 |
+| tag=0 空对象区（objectStart==objectEnd） | 16 |
+| 指令总数 | 220,452 |
+| 跳转目标：落对象区内 / 区外 / 落在非指令起点 | 17,212 / 0 / 0 |
+
+- 之前记的「46/46 startmenu + 188/189 sysui」作废：现在 235 个非空对象区**全部**精确走到 `objectEnd`。
+  `uixmobile#17 (LIST.UIX)` 有 10,516 条指令，`disasm()` 默认 `maxn=10000` 会截断 —— 它是唯一一个，
+  脚本用 `maxn=400000`。
+- **跳转目标相对 `objectStart` 编码**（不是绝对偏移）：`abs = objectStart + u32`。
+  17,212 个目标全部落在 `[objectStart, objectEnd)` 且**全在指令起始偏移上**（0 个落空）→ 线性反汇编自洽。
+- **op5（变长, ConstructFromBinary）一次都没出现**（55/61 个 opcode 被用到；缺 5/19/28/53/56/57）
+  → 这就是线性解码能 100% 走完 235 个 blob 的原因。
+- 「16 个空对象区」= tag=0 的常量/类型表（`startmenu#32 TOKENTEMPLATES.UIX`、`ShellChrome#0 SPLASHSTRINGS.UIX`、
+  `uixmobile#39 SYSTEMASSETS.UIX`、`*Assets#0 CONSTANTS.UIX` …）：`objectStart==objectEnd==size`，没有字节码。
+
+### 热 opcode（全量 220,452 条）
+| op | 次数 | 占比 | name_guess |
+|---:|---:|---:|---|
+| 8 | 41,024 | 18.6% | LookupSymbol? |
+| 37 | 24,054 | 10.9% | **（无名，low）** |
+| 12 | 18,408 | 8.3% | PropertyInitialize? |
+| 20 | 17,547 | 7.9% | PropertyGetStatic? |
+| 41 | 12,986 | 5.9% | （无名，low） |
+| 32 | 10,348 | 4.7% | Operation? |
+| 1 | 9,911 | 4.5% | ConstructObject |
+| 11 | 7,935 | 3.6% | ClearSymbol? |
+| 22 | 7,095 | 3.2% | PropertyXXX? |
+| 16 | 7,061 | 3.2% | PropertyAssign? |
+
+家族占比（opcode_layouts 的 name_guess 粗分）：misc 25.2% / symbol 25.2% / property 25.1% / jump 7.8% /
+other 6.2% / construct 5.7% / method 4.6%。
+→ **op8 和 op37 是下一步要定名的两个**（合计 29.5%）；37 到现在连语义都还没猜（`u16 index -> local_49c+0x10 表`）。
+
+### 起名：靠 PE `.rsrc` 数据区偏移，**708/708 全中**（不是靠名字顺序）
+- 做法：`inventory.json` 每个 blob 都有 dll 内文件偏移 `offset`；我们自己写了 PE 资源目录解析
+  （type `#10` → name → lang `#1033`，叶节点 `IMAGE_RESOURCE_DATA_ENTRY.OffsetToData` 折文件偏移），
+  与 `offset` 做 `==` 相等匹配 → 资源名。
+- 结果：**264/264 可读 blob、708/708 全部 blob** 都对上（1:1，无重名无歧义）→ `uix_blob_names.json`。
+- `inventory.json` 的 `dlls[].uixNames` 是**排过序去重**的字符串池（lower-case），且是**超集**：
+  ShellChrome 144 个里只有 104 个是本 dll 的资源名，另外 40 个是依赖表引用的外来 `.uix`（`button.uix` / `label.uix` / …）。
+  → **按名字出现顺序对不上**；按偏移对得上：PE 资源目录里 ShellChrome = 104 个 `.uix` 资源 + 1 个 `_DATATABLE.UIB`
+  = 105 个 blob，一一对应（uixmobile 49+1=50、startmenu 47+1=48 同）。
+- datatable 的 127 个在资源里全叫 `_DATATABLE.UIB`；`uixNames` 里那个 `_DATATABLE.UIB` 原来就是这个。
+- 以前按 uri 只能认出「uixmobile.dll 的某个 blob」，现在每个 blob 都有具体 `.uix` 名：
+  `uixmobile#39 = SYSTEMASSETS.UIX`(228,854 B)、`uixmobile#9 = CONSTANTS.UIX`(83,429 B)、
+  `uixmobile#17 = LIST.UIX`(74KB, 10,516 条指令) 等。
+
+### 找到的关键块（可读 264 个里，名字直查）
+- **开始屏**：`startmenu#10 STARTPAGE.UIX`、`#0 APPLICATIONSPAGE.UIX`、`#37 GRID.UIX`/`#38 GRIDCELL.UIX`/
+  `#39 GRIDDRAG.UIX`/`#40 GRIDDRAGMODEL.UIX`/`#41 GRIDDROP.UIX`/`#42 GRIDMODEL.UIX`/`#43 GRIDSCROLL.UIX`、
+  `#5 GRIDADAPTER.UIX`、`#21 TILETEMPLATEFOLDER.UIX`、`#44 FOLDERGRID*.UIX`
+- **磁贴**：27 个名字含 TILE —— `startmenu#14..31 + #33..35` 全是 `TILETEMPLATE*.UIX`（FLIP / FLIPMODERN / DEEPLINK /
+  DEEPLINKMODERN / CYCLEEX / METROCOUNT / METROCOUNTMODERN / FOLDER / GAMES / CALENDAR / CALENDARMODERN /
+  MUSICVIDEO / MUSICVIDEOMODERN / PEOPLE / PEOPLEMODERN / CONTACTEX / GROUPEX / DEFAULT / SEARCH /
+  AGILESTORE / ADAPTIVE），`ShellControls#15..17 TILETEMPLATECONTACT/CYCLE/GROUP`、`#5 FLIPTILE`、`#8 PEOPLETILE`
+- **状态栏 / 系统托盘**：`ShellChrome#46 STATUSTRAY.UIX`、`#47 STATUSTRAYITEM.UIX`、
+  `#70..81 SYSTEMTRAY*`（SYSTEMTRAY / COMPONENT / OVERLAYHOST / ICON / CLOCK / CLOCKTEXT / DYNAMIC / BACKGROUND /
+  HELPER / MOUSEINVOKEOVERLAY / SLIDER / STATICRESOURCES）
+- **Action Center**：`ShellChrome#1/#2/#3 ACTIONCENTER{FLYOUTPANEL,HOST,SLIDEDOWNPANEL}`、`#93..96 ACTIONCENTER*`、
+  `#97 QUICKACTIONCENTERVIEW.UIX`
+- **锁屏**：`ShellChrome#19..24 DEVICELOCK*`、`#36 LOCKAPP.UIX`、`#87 UNLOCK.UIX`、`#10 BIOMETRICUNLOCKFEEDBACK`、
+  `#14 CLOCK.UIX`
+- **电话**：`PhoneShellUI#0 ACTIVECALL`、`#3 CALLPROGRESSDIALOG`、`#10 INCOMINGCALL`、`#11 KEYPAD`、`ShellChrome#51 PHONE` 等
+- **大件**：`uixmobile#17 LIST.UIX`（10,516 条）、`#38 STYLES.UIX`（6,150）、`#0 ANIMATIONS.UIX`（5,621）、
+  `ShellChrome#83 TASKSWITCHER.UIX`（4,815）、`#29 FRAME.UIX`（4,426）、`uixmobile#21 PANORAMA.UIX`（4,391）、
+  `#22 PAGE.UIX`（4,310）、`ShellChrome#5 APPLICATIONBAR.UIX`（4,080）
+- 输入法候选（CANDIDATE*）不在可读 264 里（那几个 dll 没 dump）→ 只有 `uix_blob_names.json` 里有名字。
+
+### 可疑模板（`uix_objcode_stats.md` 里有 Top 15 全表）
+- 构造族占比最高：`startmenu#1 CELLTYPES.UIX`(22.9%)、`ShellChrome#18 DATA.UIX`(22.6%)、`PhoneShellUI#7 DIRECTORY.UIX`(17.3%)、
+  `ShellControls#4 FLIPGRIDS.UIX`(16.0%)、`ShellControls#12 STYLES.UIX`(14.9%)、`ShellChrome#81 SYSTEMTRAYSTATICRESOURCES.UIX`(13.7%)
+- 符号族占比最高：`ShellChrome#13 MESSAGETOASTHANDLEBARGESTUREINFO.UIX`(44.6%)、`PhoneShellUI#19 SIMSECREALMODEL.UIX`(44.0%)、
+  `ShellControls#0 ASYNCHELPER.UIX`(43.4%)、`uixmobile#40 THEMEENGINE.UIX`(39.3%)
+- 磁贴模板的 opcode 形状（`uix_objcode_stats.md` 有全表）：24 个 `TILETEMPLATE*` 的 op8 占 10%~31%（中位 ~22%），
+  再跟 op37 / op12 / op20 / op16 —— 跟普通 UI 模板同族；`FLIPTILE` 偏 op37(18%)+op12(16%)+op1(8%)。
+
+### 还没做 / 不确定
+- op37（10.9%，第 2 热）的语义没定；op8 = LookupSymbol? 也只是 medium。
+- opcode 家族划分（construct/symbol/property/method/...）是照 `name_guess` 粗分的，仅供排序，不是语义结论。
+- 名字对齐只到「blob ↔ .uix 名」这一层；`uixNames` 里的 `.uix` 名和 blob 里内嵌的字符串（如 startmenu uib_10 的
+  Direct2D 效果名）之间的引用关系还没解。
