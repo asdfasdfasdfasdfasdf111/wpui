@@ -137,3 +137,12 @@ fca55e1b… → （未找到）
   ```
   → 模板规定：Badge 右下、ShortNameText 左下、字号取常量 `TileTemplateTileTitleFontSize`。
 - **还没按模板树画**：现在只是「图铺满 + 左下文字」；badge / 字号常量 还没接。
+
+## 铁律 + 强制（skill: wpui-reverse-only）
+规则写进 skill `~/.agents/skills/wpui-reverse-only/SKILL.md`，并且**有东西管着**：
+- `native/EVIDENCE.json`：每个出现在渲染器里的数字/字符串 → 登记来源（observed / inferred / unknown）
+- `native/check_evidence.py`：自检脚本（禁用手搓值：60% 缩放 / 手写 META 表 / 手写色；场景项必须有来源字段）
+- `native/install_hook.sh` → 装成 `.git/hooks/pre-commit`：**自检不过提交不上去**
+- 已按规则**删掉** `scene_export.py` + `scene.json`（那张手写 META 的开始屏）——现在只用数据来的：
+  `scene_final.py`（LayoutModification + provxml GUID 映射 + appx manifest 图 + 模板树 Alignment）
+- 每个 unknown（格像素 / 字号 / 强调色 / 状态栏布局 / 写死的时钟）在 EVIDENCE.json 里显式标 unknown，交付时说明
