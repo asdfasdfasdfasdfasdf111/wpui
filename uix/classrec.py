@@ -20,7 +20,11 @@ def scan(fn):
         if d[i:i+4] != b'\xff\xff\xff\xff':
             continue
         A, B = struct.unpack_from('<II', d, i + 4)
-        if not (A == 0xffffffff or A in rel) or B not in rel:
+        if not (A == 0xffffffff or A in rel):
+            continue
+        if not (B == 0xffffffff or B in rel):
+            continue
+        if A == 0xffffffff and B == 0xffffffff:
             continue
         j = i + 12
         while j < os_ and d[j] == 0x4a:
