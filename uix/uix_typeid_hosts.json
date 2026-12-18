@@ -1,0 +1,2697 @@
+{
+ "schema": "uix-typeid-hosts/1",
+ "note": "op32 Operation 的 u16 host 空间 == TypeImports 下标；dep==0xFFFE 的用 uix_typeids.NAMES[id]",
+ "hosts": [
+  {
+   "name": "Boolean",
+   "kind": "bool",
+   "count": 4104,
+   "ops": {
+    "LogicalAnd": 1647,
+    "LogicalNot": 1527,
+    "LogicalOr": 889,
+    "RelationalNotEquals": 26,
+    "RelationalEquals": 15
+   },
+   "modules": [
+    "PhoneShellUI",
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Single",
+   "kind": "f32",
+   "count": 2113,
+   "ops": {
+    "RelationalNotEquals": 80,
+    "MathNegate": 126,
+    "MathSubtract": 416,
+    "RelationalLessThan": 63,
+    "MathMultiply": 339,
+    "MathDivide": 450,
+    "MathAdd": 384,
+    "MathModulus": 4,
+    "RelationalGreaterThan": 136,
+    "RelationalGreaterThanEquals": 46,
+    "RelationalLessThanEquals": 14,
+    "RelationalEquals": 55
+   },
+   "modules": [
+    "PhoneShellUI",
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Int32",
+   "kind": "i32",
+   "count": 1411,
+   "ops": {
+    "RelationalGreaterThan": 194,
+    "RelationalLessThan": 125,
+    "RelationalEquals": 352,
+    "MathAdd": 226,
+    "MathSubtract": 168,
+    "RelationalGreaterThanEquals": 89,
+    "RelationalNotEquals": 116,
+    "RelationalLessThanEquals": 19,
+    "MathMultiply": 42,
+    "MathModulus": 44,
+    "MathNegate": 17,
+    "MathDivide": 19
+   },
+   "modules": [
+    "PhoneShellUI",
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "String",
+   "kind": "str",
+   "count": 250,
+   "ops": {
+    "RelationalEquals": 83,
+    "MathAdd": 93,
+    "RelationalNotEquals": 74
+   },
+   "modules": [
+    "PhoneShellUI",
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "TileSize",
+   "kind": "i32",
+   "count": 208,
+   "ops": {
+    "RelationalEquals": 171,
+    "RelationalNotEquals": 37
+   },
+   "modules": [
+    "ShellControls",
+    "startmenu"
+   ]
+  },
+  {
+   "name": "ActionCenterState",
+   "kind": "i32",
+   "count": 191,
+   "ops": {
+    "RelationalEquals": 157,
+    "RelationalNotEquals": 34
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "Orientation",
+   "kind": "i32",
+   "count": 186,
+   "ops": {
+    "RelationalEquals": 183,
+    "RelationalNotEquals": 3
+   },
+   "modules": [
+    "ShellChrome",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Object",
+   "kind": null,
+   "count": 116,
+   "ops": {
+    "RelationalNotEquals": 74,
+    "RelationalEquals": 42
+   },
+   "modules": [
+    "ShellChrome",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Image",
+   "kind": "str",
+   "count": 79,
+   "ops": {
+    "RelationalEquals": 27,
+    "RelationalNotEquals": 52
+   },
+   "modules": [
+    "PhoneShellUI",
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "List",
+   "kind": null,
+   "count": 78,
+   "ops": {
+    "RelationalNotEquals": 56,
+    "RelationalEquals": 22
+   },
+   "modules": [
+    "PhoneShellUI",
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ReminderEventType",
+   "kind": "i32",
+   "count": 59,
+   "ops": {
+    "RelationalEquals": 55,
+    "RelationalNotEquals": 4
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "LabelStyle",
+   "kind": null,
+   "count": 55,
+   "ops": {
+    "RelationalEquals": 55
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Type",
+   "kind": null,
+   "count": 51,
+   "ops": {
+    "RelationalNotEquals": 38,
+    "RelationalEquals": 13
+   },
+   "modules": [
+    "PhoneShellUI",
+    "ShellChrome",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Inset",
+   "kind": "f32x4",
+   "count": 48,
+   "ops": {
+    "MathNegate": 13,
+    "MathAdd": 17,
+    "RelationalNotEquals": 2,
+    "MathSubtract": 16
+   },
+   "modules": [
+    "ShellChrome",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PageState",
+   "kind": null,
+   "count": 44,
+   "ops": {
+    "RelationalNotEquals": 43,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ImageStatus",
+   "kind": "i32",
+   "count": 42,
+   "ops": {
+    "RelationalEquals": 24,
+    "RelationalNotEquals": 18
+   },
+   "modules": [
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "AppAvailabilityState",
+   "kind": "i32",
+   "count": 41,
+   "ops": {
+    "RelationalEquals": 25,
+    "RelationalNotEquals": 16
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "DeviceRotation",
+   "kind": "i32",
+   "count": 41,
+   "ops": {
+    "RelationalEquals": 37,
+    "RelationalNotEquals": 4
+   },
+   "modules": [
+    "PhoneShellUI",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "DragScrollingState",
+   "kind": "i32",
+   "count": 38,
+   "ops": {
+    "RelationalEquals": 27,
+    "RelationalNotEquals": 11
+   },
+   "modules": [
+    "ShellChrome",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Theme",
+   "kind": "i32",
+   "count": 36,
+   "ops": {
+    "RelationalEquals": 36
+   },
+   "modules": [
+    "PhoneShellUI",
+    "ShellChrome",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "StartBackgroundMode",
+   "kind": "i32",
+   "count": 33,
+   "ops": {
+    "RelationalEquals": 33
+   },
+   "modules": [
+    "ShellControls",
+    "startmenu"
+   ]
+  },
+  {
+   "name": "Double",
+   "kind": "f64",
+   "count": 32,
+   "ops": {
+    "RelationalGreaterThan": 2,
+    "MathMultiply": 13,
+    "MathSubtract": 1,
+    "MathDivide": 12,
+    "MathAdd": 2,
+    "MathModulus": 1,
+    "RelationalLessThan": 1
+   },
+   "modules": [
+    "ShellChrome",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ApplicationBarStyle",
+   "kind": "i32",
+   "count": 30,
+   "ops": {
+    "RelationalEquals": 28,
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "SteeringWheelMode",
+   "kind": "i32",
+   "count": 29,
+   "ops": {
+    "RelationalEquals": 25,
+    "RelationalNotEquals": 4
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "Token",
+   "kind": null,
+   "count": 29,
+   "ops": {
+    "RelationalNotEquals": 24,
+    "RelationalEquals": 5
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "SimpleDelegate",
+   "kind": null,
+   "count": 25,
+   "ops": {
+    "RelationalNotEquals": 24,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellChrome",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "SelectionManager",
+   "kind": null,
+   "count": 24,
+   "ops": {
+    "RelationalNotEquals": 22,
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "PhoneShellUI",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Color",
+   "kind": "color",
+   "count": 23,
+   "ops": {
+    "RelationalEquals": 16,
+    "RelationalNotEquals": 7
+   },
+   "modules": [
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PageStyle",
+   "kind": null,
+   "count": 22,
+   "ops": {
+    "RelationalNotEquals": 8,
+    "RelationalEquals": 14
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "EffectInstance",
+   "kind": null,
+   "count": 20,
+   "ops": {
+    "RelationalNotEquals": 15,
+    "RelationalEquals": 5
+   },
+   "modules": [
+    "ShellControls",
+    "startmenu"
+   ]
+  },
+  {
+   "name": "SearchBar",
+   "kind": null,
+   "count": 20,
+   "ops": {
+    "RelationalNotEquals": 19,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "AuthenticationInputType",
+   "kind": "i32",
+   "count": 19,
+   "ops": {
+    "RelationalEquals": 14,
+    "RelationalNotEquals": 5
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "Command",
+   "kind": null,
+   "count": 18,
+   "ops": {
+    "RelationalNotEquals": 16,
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "ShellChrome",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "IAnimation",
+   "kind": null,
+   "count": 17,
+   "ops": {
+    "RelationalNotEquals": 11,
+    "RelationalEquals": 6
+   },
+   "modules": [
+    "ShellChrome",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "KeyboardUIState",
+   "kind": "i32",
+   "count": 16,
+   "ops": {
+    "RelationalEquals": 14,
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "Layout",
+   "kind": "str",
+   "count": 15,
+   "ops": {
+    "RelationalEquals": 15
+   },
+   "modules": [
+    "ShellChrome",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "MessageToastInstance",
+   "kind": null,
+   "count": 15,
+   "ops": {
+    "RelationalNotEquals": 15
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "Size",
+   "kind": "f32x2",
+   "count": 15,
+   "ops": {
+    "RelationalNotEquals": 1,
+    "RelationalEquals": 14
+   },
+   "modules": [
+    "ShellChrome",
+    "ShellControls",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "CredentialModel",
+   "kind": null,
+   "count": 14,
+   "ops": {
+    "RelationalNotEquals": 11,
+    "RelationalEquals": 3
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "QuickActionViewModel",
+   "kind": null,
+   "count": 14,
+   "ops": {
+    "RelationalNotEquals": 14
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "AccessibleControlType",
+   "kind": null,
+   "count": 13,
+   "ops": {
+    "RelationalNotEquals": 12,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellChrome",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "EdgeGestureEdges",
+   "kind": "i32",
+   "count": 13,
+   "ops": {
+    "RelationalEquals": 11,
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "GroupValues",
+   "kind": null,
+   "count": 13,
+   "ops": {
+    "RelationalNotEquals": 13
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Index",
+   "kind": null,
+   "count": 13,
+   "ops": {
+    "RelationalNotEquals": 8,
+    "RelationalEquals": 5
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "FlowDirection",
+   "kind": "i32",
+   "count": 12,
+   "ops": {
+    "RelationalEquals": 12
+   },
+   "modules": [
+    "PhoneShellUI",
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PersonaModel",
+   "kind": null,
+   "count": 12,
+   "ops": {
+    "RelationalNotEquals": 10,
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "ShellChrome",
+    "startmenu"
+   ]
+  },
+  {
+   "name": "ZoomerPanel",
+   "kind": "i32",
+   "count": 12,
+   "ops": {
+    "RelationalEquals": 12
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PersonaHostModel",
+   "kind": null,
+   "count": 11,
+   "ops": {
+    "RelationalNotEquals": 9,
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "ShellChrome",
+    "startmenu"
+   ]
+  },
+  {
+   "name": "TileTemplate",
+   "kind": "i32",
+   "count": 11,
+   "ops": {
+    "RelationalNotEquals": 5,
+    "RelationalEquals": 6
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "AccessibleToggleState",
+   "kind": "i32",
+   "count": 10,
+   "ops": {
+    "RelationalEquals": 10
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PageTransition",
+   "kind": "i32",
+   "count": 10,
+   "ops": {
+    "RelationalEquals": 10
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ScrollerStyle",
+   "kind": null,
+   "count": 10,
+   "ops": {
+    "RelationalEquals": 10
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "AnimationDirection",
+   "kind": "i32",
+   "count": 9,
+   "ops": {
+    "RelationalEquals": 9
+   },
+   "modules": [
+    "ShellControls"
+   ]
+  },
+  {
+   "name": "ApplicationBarButtonImageStyle",
+   "kind": "i32",
+   "count": 9,
+   "ops": {
+    "RelationalEquals": 8,
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "AsyncImage",
+   "kind": null,
+   "count": 9,
+   "ops": {
+    "RelationalNotEquals": 8,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellChrome",
+    "ShellControls"
+   ]
+  },
+  {
+   "name": "DownloadState",
+   "kind": "i32",
+   "count": 9,
+   "ops": {
+    "RelationalNotEquals": 3,
+    "RelationalEquals": 6
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "LoadingResumingAction",
+   "kind": "i32",
+   "count": 9,
+   "ops": {
+    "RelationalEquals": 9
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "LockAppState",
+   "kind": "i32",
+   "count": 9,
+   "ops": {
+    "RelationalNotEquals": 4,
+    "RelationalEquals": 5
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "ReaderboardConfig",
+   "kind": null,
+   "count": 9,
+   "ops": {
+    "RelationalNotEquals": 7,
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ScrollPosition",
+   "kind": null,
+   "count": 9,
+   "ops": {
+    "RelationalNotEquals": 6,
+    "RelationalEquals": 3
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ViewItem",
+   "kind": null,
+   "count": 9,
+   "ops": {
+    "RelationalNotEquals": 8,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "BorderType",
+   "kind": "i32",
+   "count": 8,
+   "ops": {
+    "RelationalEquals": 8
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "Dictionary",
+   "kind": null,
+   "count": 8,
+   "ops": {
+    "RelationalNotEquals": 7,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "EntryPoint",
+   "kind": null,
+   "count": 8,
+   "ops": {
+    "RelationalNotEquals": 6,
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "FullScreenType",
+   "kind": "i32",
+   "count": 8,
+   "ops": {
+    "RelationalEquals": 5,
+    "RelationalNotEquals": 3
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "ListDeserializeState",
+   "kind": "i32",
+   "count": 8,
+   "ops": {
+    "RelationalNotEquals": 2,
+    "RelationalEquals": 6
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ListItemIconStyle",
+   "kind": null,
+   "count": 8,
+   "ops": {
+    "RelationalEquals": 8
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ButtonStyle",
+   "kind": null,
+   "count": 7,
+   "ops": {
+    "RelationalEquals": 7
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Byte",
+   "kind": "bool",
+   "count": 7,
+   "ops": {
+    "RelationalEquals": 6,
+    "RelationalGreaterThan": 1
+   },
+   "modules": [
+    "ShellControls",
+    "startmenu"
+   ]
+  },
+  {
+   "name": "Choice",
+   "kind": null,
+   "count": 7,
+   "ops": {
+    "RelationalNotEquals": 5,
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "ShellChrome",
+    "ShellControls"
+   ]
+  },
+  {
+   "name": "NavBarColor",
+   "kind": "i32",
+   "count": 7,
+   "ops": {
+    "RelationalEquals": 7
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "PageStack",
+   "kind": null,
+   "count": 7,
+   "ops": {
+    "RelationalNotEquals": 5,
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "AppBarSipAnimationState",
+   "kind": "i32",
+   "count": 6,
+   "ops": {
+    "RelationalEquals": 4,
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "AppBarSipUIDelgateCommand",
+   "kind": "i32",
+   "count": 6,
+   "ops": {
+    "RelationalEquals": 6
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "ApplicationItem",
+   "kind": null,
+   "count": 6,
+   "ops": {
+    "RelationalNotEquals": 6
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "AsyncImageStatus",
+   "kind": "i32",
+   "count": 6,
+   "ops": {
+    "RelationalEquals": 6
+   },
+   "modules": [
+    "ShellChrome",
+    "ShellControls"
+   ]
+  },
+  {
+   "name": "ButtonModel",
+   "kind": null,
+   "count": 6,
+   "ops": {
+    "RelationalNotEquals": 6
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "CallProgressAdapter",
+   "kind": null,
+   "count": 6,
+   "ops": {
+    "RelationalNotEquals": 5,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "CaptureResult",
+   "kind": "i32",
+   "count": 6,
+   "ops": {
+    "RelationalEquals": 5,
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "CellAction",
+   "kind": "i32",
+   "count": 6,
+   "ops": {
+    "RelationalEquals": 6
+   },
+   "modules": [
+    "ShellControls"
+   ]
+  },
+  {
+   "name": "CellSize",
+   "kind": null,
+   "count": 6,
+   "ops": {
+    "RelationalEquals": 6
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "DialogType",
+   "kind": "i32",
+   "count": 6,
+   "ops": {
+    "RelationalEquals": 6
+   },
+   "modules": [
+    "PhoneShellUI"
+   ]
+  },
+  {
+   "name": "GroupSelectorStyle",
+   "kind": "i32",
+   "count": 6,
+   "ops": {
+    "RelationalEquals": 5,
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "SpacerType",
+   "kind": "i32",
+   "count": 6,
+   "ops": {
+    "RelationalEquals": 6
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "TileImageButtonStyle",
+   "kind": null,
+   "count": 6,
+   "ops": {
+    "RelationalNotEquals": 6
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "VolumeUIDelgateCommand",
+   "kind": "i32",
+   "count": 6,
+   "ops": {
+    "RelationalEquals": 6
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "ActionCenterSheenClickBehavior",
+   "kind": "i32",
+   "count": 5,
+   "ops": {
+    "RelationalEquals": 5
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "ApplicationBarMode",
+   "kind": "i32",
+   "count": 5,
+   "ops": {
+    "RelationalEquals": 5
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "Blob",
+   "kind": null,
+   "count": 5,
+   "ops": {
+    "RelationalNotEquals": 5
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "DisplaceDirection",
+   "kind": "i32",
+   "count": 5,
+   "ops": {
+    "RelationalEquals": 5
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "FieldInputScope",
+   "kind": "i32",
+   "count": 5,
+   "ops": {
+    "RelationalEquals": 5
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "Guid",
+   "kind": null,
+   "count": 5,
+   "ops": {
+    "RelationalNotEquals": 5
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "InvokeResult",
+   "kind": "i32",
+   "count": 5,
+   "ops": {
+    "RelationalNotEquals": 3,
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "MessageToastHandlebarGestureInfo",
+   "kind": null,
+   "count": 5,
+   "ops": {
+    "RelationalNotEquals": 4,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "PageAnimationSet",
+   "kind": null,
+   "count": 5,
+   "ops": {
+    "RelationalNotEquals": 5
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PanoramaPaneState",
+   "kind": null,
+   "count": 5,
+   "ops": {
+    "RelationalNotEquals": 5
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PasswordFieldModel",
+   "kind": null,
+   "count": 5,
+   "ops": {
+    "RelationalEquals": 3,
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "PolicyAlertType",
+   "kind": "i32",
+   "count": 5,
+   "ops": {
+    "RelationalEquals": 5
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "ReaderboardTransition",
+   "kind": "i32",
+   "count": 5,
+   "ops": {
+    "RelationalEquals": 4,
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ReminderEventData",
+   "kind": null,
+   "count": 5,
+   "ops": {
+    "RelationalNotEquals": 5
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "Session",
+   "kind": null,
+   "count": 5,
+   "ops": {
+    "RelationalNotEquals": 4,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "SystemTrayAnimState",
+   "kind": "i32",
+   "count": 5,
+   "ops": {
+    "RelationalEquals": 4,
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "TaskSwitcherSessionType",
+   "kind": "i32",
+   "count": 5,
+   "ops": {
+    "RelationalEquals": 5
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "AnimationProperty",
+   "kind": "i32",
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 4
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "AppRestrictionState",
+   "kind": "i32",
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 4
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "ApplicationBarAnimation",
+   "kind": "i32",
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 4
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "ApplyProgrammaticCase",
+   "kind": "i32",
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 4
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ContextMenu",
+   "kind": null,
+   "count": 4,
+   "ops": {
+    "RelationalNotEquals": 4
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "DateTime",
+   "kind": null,
+   "count": 4,
+   "ops": {
+    "RelationalLessThanEquals": 1,
+    "RelationalNotEquals": 3
+   },
+   "modules": [
+    "ShellChrome",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Dialog_Importance",
+   "kind": "i32",
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 4
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "EscalatorMode",
+   "kind": null,
+   "count": 4,
+   "ops": {
+    "RelationalNotEquals": 4
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "GroupSelectorOption",
+   "kind": null,
+   "count": 4,
+   "ops": {
+    "RelationalNotEquals": 4
+   },
+   "modules": [
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "GroupSelectorOptionStyle",
+   "kind": "i32",
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 4
+   },
+   "modules": [
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "HostStatus",
+   "kind": "f32",
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 4
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "Int64",
+   "kind": "i32x2",
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 3,
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ListStyle",
+   "kind": null,
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 4
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "LockToEdgePolicy",
+   "kind": "i32",
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 4
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "MessageBoxOption",
+   "kind": null,
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 3,
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "MessageToastHandlebarGestureActiveSource",
+   "kind": "i32",
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 4
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "PickerFrameMode",
+   "kind": "i32",
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 4
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "Popup",
+   "kind": null,
+   "count": 4,
+   "ops": {
+    "RelationalNotEquals": 3,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "SimSecResult",
+   "kind": "i32",
+   "count": 4,
+   "ops": {
+    "RelationalNotEquals": 2,
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "PhoneShellUI"
+   ]
+  },
+  {
+   "name": "StripAlignment",
+   "kind": "i32",
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 2,
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "ShellControls"
+   ]
+  },
+  {
+   "name": "Vector2",
+   "kind": "f32x2",
+   "count": 4,
+   "ops": {
+    "MathMultiply": 3,
+    "MathSubtract": 1
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "VideoRotation",
+   "kind": "i32",
+   "count": 4,
+   "ops": {
+    "RelationalEquals": 4
+   },
+   "modules": [
+    "PhoneShellUI"
+   ]
+  },
+  {
+   "name": "AnimationHandle",
+   "kind": null,
+   "count": 3,
+   "ops": {
+    "RelationalNotEquals": 2,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellChrome",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "AppReaderboardState",
+   "kind": null,
+   "count": 3,
+   "ops": {
+    "RelationalNotEquals": 3
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "AsyncResult",
+   "kind": null,
+   "count": 3,
+   "ops": {
+    "RelationalNotEquals": 1,
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "CustomPageAnimations",
+   "kind": null,
+   "count": 3,
+   "ops": {
+    "RelationalNotEquals": 3
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "DateOrder",
+   "kind": "i32",
+   "count": 3,
+   "ops": {
+    "RelationalEquals": 3
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "FrameState",
+   "kind": null,
+   "count": 3,
+   "ops": {
+    "RelationalNotEquals": 3
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "GatherCredentialResultType",
+   "kind": "i32",
+   "count": 3,
+   "ops": {
+    "RelationalEquals": 3
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "PageAnimationContext",
+   "kind": null,
+   "count": 3,
+   "ops": {
+    "RelationalNotEquals": 2,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PivotPaneState",
+   "kind": null,
+   "count": 3,
+   "ops": {
+    "RelationalNotEquals": 3
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Point",
+   "kind": null,
+   "count": 3,
+   "ops": {
+    "MathNegate": 2,
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "PremierTileMotion",
+   "kind": null,
+   "count": 3,
+   "ops": {
+    "RelationalNotEquals": 3
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "ReaderboardType",
+   "kind": "i32",
+   "count": 3,
+   "ops": {
+    "RelationalNotEquals": 2,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "SharedAreaType",
+   "kind": "i32",
+   "count": 3,
+   "ops": {
+    "RelationalNotEquals": 1,
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "PhoneShellUI"
+   ]
+  },
+  {
+   "name": "ShellButton",
+   "kind": "i32",
+   "count": 3,
+   "ops": {
+    "RelationalEquals": 3
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "SteeringWheelSheenClickBehavior",
+   "kind": "i32",
+   "count": 3,
+   "ops": {
+    "RelationalEquals": 3
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "TokenCycleState",
+   "kind": "i32",
+   "count": 3,
+   "ops": {
+    "RelationalEquals": 2,
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "AggregateList",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "AnchorEdge",
+   "kind": "u32+f32x2",
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "AppItem",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "AutoSuggest",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "BadgeValueType",
+   "kind": "i32",
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "ShellControls"
+   ]
+  },
+  {
+   "name": "BioUnlockFeedback",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "CaptionControlsButtonType",
+   "kind": "i32",
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "Case",
+   "kind": "i32",
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "CortanaAnimationSet",
+   "kind": "i32",
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "PhoneShellUI"
+   ]
+  },
+  {
+   "name": "CredentialTextSize",
+   "kind": "f32",
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "CurrentDisplayType",
+   "kind": "i32",
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "DirectoryEntry",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 1,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "EditBoxHelper",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 1,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "EditBoxStyle",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "GraphicsDeviceType",
+   "kind": "i32",
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 1,
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "GridModel",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 1,
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "ItemAlignment",
+   "kind": "u8x2",
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "LockUIDelgateCommand",
+   "kind": "i32",
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "MessageBoxDismissedReason",
+   "kind": "i32",
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "MessageToastFate",
+   "kind": "i32",
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "PanoramaHeaderModel",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PanoramaVScrollPaneState",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PickerButtonStyle",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PopupHideReason",
+   "kind": "i32",
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "RelativeTo",
+   "kind": "u8",
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "RememberAppReminderKind",
+   "kind": "i32",
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 1,
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "ScrollModel",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "startmenu",
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ScrollerLayoutData",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 1,
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "SerializedListState",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalNotEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Timer",
+   "kind": null,
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 1,
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "WordWrapMode",
+   "kind": "i32",
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ZoomerState",
+   "kind": "i32",
+   "count": 2,
+   "ops": {
+    "RelationalEquals": 2
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "AnimatesWithSipState",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "AppListModel",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "AppListSortOrder",
+   "kind": "f32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "BadgeStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellControls"
+   ]
+  },
+  {
+   "name": "CExtensibleResource",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "CallProgressDialogType",
+   "kind": "i32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "PhoneShellUI"
+   ]
+  },
+  {
+   "name": "CameraLocation",
+   "kind": "f32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "PhoneShellUI"
+   ]
+  },
+  {
+   "name": "CaptionControlsButtonData",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "CellLocation",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "CellUpdateInfo",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellControls"
+   ]
+  },
+  {
+   "name": "CheckBoxStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ContextUIDelgateCommand",
+   "kind": "i32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "DeviceLockNotificationInfoMode",
+   "kind": "i32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "EditBuddyButtonStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "EditFieldModel",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "EditableTextStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ExternalNavigationRequest",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "FilterStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "FolderGridModel",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "FrameComponentInfo",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "IconClickableLabelStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "LineAlignment",
+   "kind": "i32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "LinkedTextStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ListItemStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ListItemTypeSelector",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ListPickerStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "MessageBoxBodyStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "MessageToasts",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "MinimizedDisplayType",
+   "kind": "i32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "PhoneShellUI"
+   ]
+  },
+  {
+   "name": "NavBackProcessor",
+   "kind": "i32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "NavigationTaskType",
+   "kind": "f32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "PageStateProperties",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "PageUIState",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PersonaHost",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "PickerBoxStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PivotStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "PositionTracker",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ProgressBarStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ProgressIndicatorMode",
+   "kind": "f32",
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "RadioButtonStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "Rect",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "Rectangle",
+   "kind": "f32x4",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "startmenu"
+   ]
+  },
+  {
+   "name": "ScreenSize",
+   "kind": "i32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "SearchBarContext",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "SliderStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "SqmViewModel",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellControls"
+   ]
+  },
+  {
+   "name": "StaticTextFieldModel",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "StretchingPolicy",
+   "kind": "i32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellControls"
+   ]
+  },
+  {
+   "name": "SystemTrayOptions",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalNotEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "SystemTrayView",
+   "kind": "i32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  },
+  {
+   "name": "TextBounds",
+   "kind": "i32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ToggleButtonStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "ToggleSwitchStyle",
+   "kind": null,
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "uixmobile"
+   ]
+  },
+  {
+   "name": "VisibilityChange",
+   "kind": "i32",
+   "count": 1,
+   "ops": {
+    "RelationalEquals": 1
+   },
+   "modules": [
+    "ShellChrome"
+   ]
+  }
+ ]
+}

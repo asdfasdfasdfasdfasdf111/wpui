@@ -55,6 +55,15 @@ def load_imports():
         u47, _ = parse_uib(os.path.join(HERE, "startmenu", "uib_47.bin"))
         ti = [r["name"] for r in u47["typeImports"]["records"]]
         ti_dep = [r.get("dependent") for r in u47["typeImports"]["records"]]
+        # dep==0xFFFE 的 478 条里那 150 条：第二字段是 UIXGlobal type id（不是 DataTable
+        # 下标）—— 用 uix_typeids.NAMES[id] 换真名（17=Boolean, 199=Single, 122=Int32 …）
+        try:
+            import uix_consts as _uc
+            _recs = _uc.default_table().type_imports()
+            if len(_recs) == len(ti):
+                ti = [r.get("name") for r in _recs]
+        except Exception:
+            pass
         mm = u47["sharedImports"]["members"]
         _IMPORTS = (ti, ti_dep, [m["name"] for m in mm],
                     [m["typeIndex"] for m in mm])

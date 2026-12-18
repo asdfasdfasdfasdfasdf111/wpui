@@ -25,7 +25,7 @@
 
 `uixn-iris-markup-strings.txt` 第 3 行是 uixn.dll 里一段连续的、按字母序的 type 名字符串
 （无分隔符，原始二进制是 null 结尾的一串）：`AccessiblePeerAccessiblePeerStateAggregateIndex…`
-共 **321** 个名字（= 下面 `NAMES`）。它就是这个 id 表：`NAMES[id]`。
+共 **322** 个名字（= 下面 `NAMES`）。它就是这个 id 表：`NAMES[id]`。
 
 用 5 个已知 id 做锚点，**次数全对**：
     17 -> Boolean   37 -> Color   122 -> Int32   199 -> Single   209 -> String
@@ -284,7 +284,8 @@ NAMES = [
     'TypeConstraint',
     'TypeSelector',
     'TypingHandler',
-    'UIUIPeerPlaceholder',
+    'UI',
+    'UIPeerPlaceholder',
     'UIState',
     'UnderlineStyle',
     'ValueRange',
@@ -402,14 +403,11 @@ def index_of(nm):
 # op32 (host, opKind) 判别表：host 用的是同一套 TypeImports 下标，名字同样能解
 #   （dep==0xFFFE -> NAMES[id]；否则 -> DataTable 里的真类型名）
 # --------------------------------------------------------------------------- #
-def _resolve_host_name(code, recs, dt):
-    dep, ni = recs[code]
-    if dep == 0xFFFE:
-        return name(ni) or ("uixglobal#%d" % ni)
-    try:
-        return dt.get(ni)
-    except Exception:
+def _resolve_host_name(code, recs):
+    """recs = uix_consts.ConstantsTable.type_imports()（已解析好名字）"""
+    if code is None or code >= len(recs):
         return None
+    return recs[code].get("name")
 
 
 def host_operation_table(verbose=False):
@@ -437,7 +435,7 @@ def host_operation_table(verbose=False):
         if not dtp:
             continue
         tbl = uc.table_for_datatable(dtp)
-        recs = uc.type_imports_of(tbl)
+        recs = tbl.type_imports()
         for fn in sorted(os.listdir(d)):
             p = os.path.join(d, fn)
             b = open(p, "rb").read()
@@ -453,7 +451,7 @@ def host_operation_table(verbose=False):
             for i in ins:
                 if i.op != 32:
                     continue
-                nm = _resolve_host_name(i.f["type"], recs, tbl.dt)
+                nm = _resolve_host_name(i.f["type"], recs)
                 op = OPERATION_NAMES.get(i.f["operation"], "op%d" % i.f["operation"])
                 agg[nm][op] += 1
                 who[nm].add(mod)
@@ -482,17 +480,19 @@ def selftest(verbose=True):
             bad += 1
             print("FAIL:", msg)
 
-    chk(len(NAMES) == 321, "321 names (got %d)" % len(NAMES))
+    chk(len(NAMES) == 322, "322 names (got %d)" % len(NAMES))
     for i, nm in ANCHORS.items():
         chk(NAMES[i] == nm, "anchor %d == %s (got %r)" % (i, nm, NAMES[i]))
     chk(name(127) == "Interpolation", "127 Interpolation")
     chk(name(62) == "DockLayoutInput", "62 DockLayoutInput")
     chk(name(131) == "ItemAlignment", "131 ItemAlignment")
-    chk(name(71) == "Rectangle" and name(121) == "Inset" and name(200) == "Size",
-        "71/121/200")
+    chk(name(172) == "Rectangle" and name(121) == "Inset" and name(200) == "Size",
+        "172/121/200")
+    chk(name(233) == "Vector2" and name(234) == "Vector3" and name(177) == "Rotation",
+        "233/234/177")
+    chk(name(len(NAMES) - 1) == "None", "tail None")
     chk(name(10 ** 6) is None and name(-1) is None, "out of range -> None")
-    chk(len(set(NAMES)) == len(NAMES) - 1, "names unique (one duplicate ok: %d)" % (
-        len(NAMES) - len(set(NAMES))))
+    chk(len(set(NAMES)) == len(NAMES), "names unique")
     print("uix_typeids selftest: %d ok, %d fail" % (ok, bad))
     return bad == 0
 

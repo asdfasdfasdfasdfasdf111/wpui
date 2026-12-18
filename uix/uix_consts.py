@@ -289,6 +289,49 @@ def decode_payload(kind, payload):
 # --------------------------------------------------------------------------- #
 # table object
 # --------------------------------------------------------------------------- #
+# --------------------------------------------------------------------------- #
+# datatable 的 TypeImports 表（startmenu 478 条） —— 给 typeIndex 起名的另一半
+#   布局（和 uix_sections.parse_datatable_file 对 uib_47 的那套一样，这里做通用版）:
+#       u16 depCount; depCount × u32 stringIdx          (依赖 uri)
+#       6 零字节 (3×u16)
+#       u16 count; count × (u16 dep | (u16 id | u32 nameIdx))
+#           dep == 0xFFFE -> 该记录是 UIXGlobal：后面的 u16 是 **UIXGlobal type id**，
+#                            名字在 uix_typeids.NAMES[id]（不是 DataTable 下标！）
+#           否则           -> u32 DataTable 字符串下标（真类型名）
+# --------------------------------------------------------------------------- #
+def parse_type_imports(data, dt):
+    """datatable 的 TypeImports -> [{'dep','raw','name'}]（dep: int 或 'UIXGlobal'）。"""
+    hdr, p = parse_header(data)
+    try:
+        import uix_typeids
+    except Exception:
+        uix_typeids = None
+    n = struct.unpack_from("<H", data, p)[0]
+    if n > 4096:
+        raise ValueError("bad depCount")
+    p += 2 + 4 * n
+    if data[p:p + 6] != b"\x00" * 6:
+        raise ValueError("typeImports: 6-zero prefix not found @%d" % p)
+    p += 6
+    m = struct.unpack_from("<H", data, p)[0]
+    p += 2
+    recs = []
+    for _ in range(m):
+        dep = struct.unpack_from("<H", data, p)[0]
+        p += 2
+        if dep == 0xFFFE:
+            v = struct.unpack_from("<H", data, p)[0]
+            p += 2
+            nm = uix_typeids.name(v) if uix_typeids else None
+            recs.append({"dep": "UIXGlobal", "raw": v, "name": nm})
+        else:
+            v = struct.unpack_from("<I", data, p)[0]
+            p += 4
+            nm = dt.get(v) if dt is not None else None
+            recs.append({"dep": dep, "raw": v, "name": nm})
+    return recs
+
+
 class ConstantsTable:
     """一个模块（= 一个共享 DataTable 文件）的常量表。"""
 
@@ -303,6 +346,7 @@ class ConstantsTable:
         self.dt = DataTable(self.data, hdr["binaryDataTableOffset"]) \
             if "binaryDataTableOffset" in hdr else None
         self.info = find_constants_table(self.data)
+        self._type_imports = None
         if self.info is None:
             self.count = 0
             self._payloads = {}
@@ -362,6 +406,34 @@ class ConstantsTable:
         self._build_kinds()
         return self._kinds.get(ty)
 
+    # -- typeIndex 的名字（TypeImports；UIXGlobal 走 uix_typeids.NAMES[id]） --
+    def type_imports(self):
+        if self._type_imports is None:
+            try:
+                self._type_imports = parse_type_imports(self.data, self.dt)
+            except Exception:
+                self._type_imports = []
+        return self._type_imports
+
+    def type_name(self, ty):
+        """typeIndex -> 'Boolean' / 'Single' / 'StartBackgroundMode' / None"""
+        recs = self.type_imports()
+        if ty is None or not (0 <= ty < len(recs)):
+            return None
+        return recs[ty].get("name")
+
+    def type_dep(self, ty):
+        recs = self.type_imports()
+        if ty is None or not (0 <= ty < len(recs)):
+            return None
+        return recs[ty].get("dep")
+
+    def type_uixglobal_id(self, ty):
+        recs = self.type_imports()
+        if ty is None or not (0 <= ty < len(recs)):
+            return None
+        return recs[ty]["raw"] if recs[ty]["dep"] == "UIXGlobal" else None
+
     def kind(self, i):
         ty, mode, pay = self.raw(i)
         if mode == MODE_FROMSTRING:
@@ -399,8 +471,10 @@ class ConstantsTable:
             ks = "FromString"
         else:
             ks = k
-        return "const#%d = %r  [%s; type#%d mode=%s paylen=%d]" % (
-            i, v, ks, ty, MODE_NAMES.get(mode, str(mode)), len(pay))
+        tn = self.type_name(ty)
+        tns = (" %r" % tn) if tn else ""
+        return "const#%d = %r  [%s; type#%d%s mode=%s paylen=%d]" % (
+            i, v, ks, ty, tns, MODE_NAMES.get(mode, str(mode)), len(pay))
 
     def summary(self):
         from collections import Counter

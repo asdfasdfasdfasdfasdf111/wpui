@@ -1499,3 +1499,76 @@ python3 uix_render.py trees/X.json
    没有 pc 信息（要 pc 看 `tree_view.py` 那套：它带每节点 pc + blobj constructs）。
 5. 还没有把 `uix_consts` 的真常量 / 静态属性求值补进来（`FontSize=?static.TileTemplateTileTitleFontSize`
    本可以查表变成 20 之类），也没有把动画 Keyframes 画成时间轴。
+
+## opcode 语义复核（本轮：把 SEM 里 low/medium 的证据补齐）
+
+依据：/tmp/uix_dec11.log 的 case 1..61 正文（= opcode 1..61），配合把被调用的 helper 反编译出来：
+
+| helper | 意思 |
+|---|---|
+| `FUN_10078f00(stack)` | **pop**（读栈顶、`*(iVar7+0x14)-1`） |
+| `FUN_10081f40(stack)` | **peek**（只读栈顶 `*(iVar7+0x14)*4+0x1c`，不改 count） |
+| `FUN_1005f0cc(stack, v)` | **push** |
+| `FUN_10071618(reader, v)` | **设游标 = v**（跳转；不是读操作数） |
+| `FUN_10077304(obj, ifaceId)` | QueryInterface（沿 `obj+4` 的接口链找） |
+| `FUN_10071590(reader, idx)` | 懒加载**字符串表**第 idx 条（游标挪走再读） |
+| `FUN_100121cc(tbl, kind)` | 状态位掩码测试（`(*p & mask)!=0`），返回 0/1 |
+| `FUN_100c9124(arrObj, idx)` | `*(byte*)(arr+idx) = 1`（打点/标志） |
+| `FUN_100c8d98(...)` | 报错（0x24d/0x24e 消息） |
+| `FUN_100169d0(inst, name)` | `SpAutomationFireEvent(inst, name)` |
+| `FUN_10080608(inst, typeSchema)` | 造 `{type, instance}` 的**方法对象** |
+| `FUN_10080554(loadResult, symref)` / `FUN_100805c4(type, sym, 0, u8)` / `FUN_1007d340(...)` | 解析符号引用 / 沿基类链找成员 / memo 进符号表 |
+| `FUN_100905ec(obj, member, v)` | 成员写（内含 `FUN_10078054`） |
+| `FUN_10078108(obj, member)` | 按成员描述取/解析值 |
+
+### 1) property 家族（12..22）不是两套，是「parent 来源 × value 来源」的正交展开
+关键：**vtable +0x6c = GetValue(type, member, parent)，+0x70 = SetValue(type, member, &parentRef, value)**。
+- +0x70 的证据：12/16/17 调它时参数是 `&parentRef, value` 且 **12 调完把 parent push 回去**（= Zune PropertyInitialize 的
+  `SetValue(ref parentObj, propertyValue); stack.Push(parentObj)`）；且 +0x70 的 devirt 内联路径里有一句
+  `FUN_10076b20(local_4e4 + 0xd, value)` = 往 parent 对象里**存字段** → 必是 set。
+- +0x6c 的证据：20/21/22 调完**把返回值 push**（`FUN_1005f0cc`），就是 Zune 的 propertySchema.GetValue(parentObj)。
+
+| op | parent | value | 栈 | 名字（更新后） |
+|---|---|---|---|---|
+| 12 | pop | pop | pop,pop → set → push parent | PropertyInitialize |
+| 13 | pop(+parentType) | pop | pop×3 → set | PropertyInitializeIndirect |
+| 14 | peek | pop | pop → list add | PropertyListAdd |
+| 15 | peek | pop | (prop,key) dict add | PropertyDictionaryAdd |
+| 16 | **pop** | **pop** | pop,pop → set，**不 push** | PropertyAssign |
+| 17 | pop | **peek** | pop → set | PropertyAssignPeekValue（= Zune PropertyAssign 形状） |
+| 18 | **null（盒初值 0）** | pop | pop → set | PropertyAssignStatic |
+| 19 | null | peek | 无 pop | PropertyAssignStaticPeek（全库 0 次） |
+| 20 | pop | — | pop → get → push | PropertyGet |
+| 21 | peek | — | peek → get → push | PropertyGetPeek |
+| 22 | **null（传 0）** | — | get → push | PropertyGetStatic |
+
+→ 之前 18/19 叫 `PropertyGetDiscard/PropertyGetPeekDiscard` 是**错的**（看 +0x70 是 set 才判得清）：
+18 = pop 一个值、parent 为空 → 就是「静态属性赋值」。19 同理 peek 版。
+op22（原 `PropertyXXX?`）不是 21 的重复：22 是 parent=0 的静态 get（+0x6c 的第三参直接传 0），21 是 peek 版，20 是 pop 版。
+
+### 2) 其余 low/med 的复核
+- **23 PushSymbolStorage**（case 0x17，3 个 u16：TypeImports 类型 / local_4c0 符号引用 / 字符串表下标）：取 TypeImports[type]
+  和 symref → per-type iface+0x14(instance,symref) 拿对象；按名字（FUN_1001fca0）取值、FUN_1006f8fc 做类型校验、
+  FUN_10077f24 写回。**push 1**。trace 里恒定紧接同一个 sym 的 `JumpIfDictionaryContains` → 该对象=「按符号名的字典/存储」（lazy 缓存骨架）。
+- **29 PushMethodObject**：u16 = local_4dc+0x24 方法对表下标 → `FUN_10080608` 造 `{type,instance}` 方法对象 → push（trace 后面紧接
+  `PropertyInitialize prop="ExpressionDelegate"` → 像 delegate 值）。
+- **30 VerifyTypeCast / 31 ConvertType / 33 IsCheck / 34 As / 35 TypeOf**：已逐条对上（30 peek 不动栈；33 pop→push bool；
+  34 peek、失败 pop+push 0；35 push TypeImports[i]）→ conf 全 high。
+- **49 ConstructListenerStorage**：u16 count → per-type iface（PTR_PTR_1019fab8[typeId]）+0x20(instance,count)（Zune 44 同形）→ high。
+- **51 ListenerGroup**（原 NEW51）：(u16 a, u16 b) → `FUN_100b6340` 的 iface+0x24(instance,a,b)。**trace 实测 a..b 正好等于后面那组
+  Listen/DestructiveListen 的 listenerIndex 范围（a=首、b=尾），组尾那条必是 Listen** → 51 的条数 == 50 的条数 (4921)。
+- **54 FireAutomationEvent**（原 LineNumber，改）：u16 = **字符串表下标**（FUN_10071590），开关 DAT_101cbb48 开了才
+  `SpAutomationFireEvent(instance,name)` → 不是行号。
+- **55 SetObjectName**：u16 = local_4c0 符号引用 → peek 栈顶对象 → 要求 iface &DAT_10145e50 → `*(short*)(obj+0x38)=(short)值`。
+- **56 JumpIfStateOff**：`FUN_100121cc(state, kind)==0` → 设游标 = u32 target（state = local_488 vtable+0x58 取的标志表）。
+- **57 MarkDebugFlag**：u32 → FUN_100c9124(arr, idx) 把 `*(byte*)(arr+idx)=1`。
+- **58 ThrowError**（原 VerifyBool）：pop 出字符串 → 转字符串接口 → FUN_100c8d98 报错；trace 前面是 `PushConstant`
+  的一条失败文案 → 是【消息 + Throw/Assert】，不是布尔校验。
+- **59 MemberGet / 60 MemberSet**：都是 (u16 type, u16 member)。59: 成员取（pop 对象 → push 值）；60: pop 值 + peek 对象 → FUN_100905ec 写入。
+- **61 SymbolMemberLookup**：(u16 类型, u16 符号引用, u8)；FUN_10080554 解析符号对象 → push；FUN_100805c4 沿基类链找成员；
+  FUN_1007d340 把结果 memo 进符号表（conf 仍 low，只有形状）。
+
+### 3) 改了什么文件
+- `uix_opcode_semantics.py`：只改 SEM 里上述条目的 name/conf/ev 字符串（条目数仍 61，未删任何其它内容）；
+  另 import 验证 + `uix_vm.py` 跑通（`startmenu/uib_05.bin` 正常）。
+- `opcode_layouts.json`：同步 name_guess/name_confidence，并**只补**一个 `evidence` 字段（= SEM 的 ev）。
