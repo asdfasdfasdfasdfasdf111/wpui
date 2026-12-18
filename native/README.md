@@ -113,3 +113,12 @@ fca55e1b… → （未找到）
 - 剩 10 块没图（AUMID 的 5 个：CommsPhone/Messaging/windowscommunicationsapps×2/Cortana 等）
 - 强调色 `PhoneAccentColor` 还没找到（现在统一 #0078D4）
 - 磁贴模板结构（badge/文字层）还没按 TILETEMPLATE 树画
+
+## 磁贴图补到 16/20（AUMID → 包 的三层解析）
+`scene_final.py` 现在把 20 块磁贴的包名都解出来了，链：
+1. GUID → 包：Provisioning provxml（14/15）
+2. AUMID → 包：`Application Id`（`<Application Id="x27e26f40…">`，对应 Messaging）→ appid_index（18 条）
+3. 还不行就**在 appx manifest 文本里搜 AUMID 前缀**（Microsoft.CommsPhone→Comms.Apps.Calls、microsoft.windowscommunicationsapps→Microsoft.Office.Outlook、Microsoft.WindowsCalculator→…Stub、systemsettings→systemsettings.phone）
+4. 最后按包名前缀兜底（…Stub / …phone）
+`tile_art.py` 从 appx 里取 `Square150x150Logo`（含 `.scale-*`）→ `native/tiles/<pkg>.png` → **16/20 有图**
+还差 4 块：CortanaMobileApp（在 SystemApps 目录，不是 appx）、889eb42f…（xap）、2x2（GUID 没解析出来）、OneDriveWPB（OneDriveWPB↔Microsoft.OneDrive 的别名没找到）

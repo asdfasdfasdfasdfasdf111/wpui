@@ -43,6 +43,47 @@ def guid_to_pkg(guids):
     return out
 
 
+def appid_index():
+    """Application Id -> (pkg, square150 basename)  (AUMID suffix is the Application Id)"""
+    idx = {}
+    for f in os.listdir(XAPS):
+        if not (f.endswith('.appx') or f.endswith('.appxbundle')):
+            continue
+        try:
+            z = zipfile.ZipFile(XAPS + f)
+            inner = [n for n in z.namelist() if n.endswith('.appx') and 'language' not in n and 'scale' not in n]
+            zz = zipfile.ZipFile(io.BytesIO(z.read(inner[0]))) if inner else z
+            m = zz.read('AppxManifest.xml').decode('utf-8', 'ignore')
+        except Exception:
+            continue
+        pkg = f.split('.appx')[0]
+        for am in re.finditer(r'<Application\b[^>]*Id="([^"]+)"[^>]*>(.{0,4000}?)</Application>', m, re.S):
+            aid, seg = am.group(1), am.group(2)
+            sq = re.search(r'Square150x150Logo="([^"]+)"', seg)
+            idx.setdefault(aid, (pkg, sq.group(1).replace('\\', '/').split('/')[-1] if sq else ''))
+    return idx
+
+
+def aumid_prefix_index(prefixes):
+    """AUMID package prefix (e.g. Microsoft.CommsPhone) -> pkg, by searching manifest text."""
+    out = {}
+    lows = [p.lower() for p in prefixes]
+    for f in os.listdir(XAPS):
+        if not (f.endswith('.appx') or f.endswith('.appxbundle')):
+            continue
+        try:
+            z = zipfile.ZipFile(XAPS + f)
+            inner = [n for n in z.namelist() if n.endswith('.appx') and 'language' not in n and 'scale' not in n]
+            zz = zipfile.ZipFile(io.BytesIO(z.read(inner[0]))) if inner else z
+            m = zz.read('AppxManifest.xml').decode('utf-8', 'ignore').lower()
+        except Exception:
+            continue
+        for p in lows:
+            if p in m:
+                out.setdefault(p, f.split('.appx')[0])
+    return out
+
+
 def manifest_meta():
     """package name -> (displayName, square150 basename)"""
     meta = {}
@@ -100,6 +141,8 @@ def main():
                                  guid=(t.attrib.get('ProductID', '') or '').strip('{}').lower()))
     gmap = guid_to_pkg([r['guid'] for r in rows if r['guid']])
     meta = manifest_meta()
+    aidx = appid_index()
+    pidx = aumid_prefix_index([r['aumid'].split('_')[0] for r in rows if r['aumid']])
     items = []
     for r in rows:
         w, h = (int(v) for v in r['size'].split('x'))
@@ -109,11 +152,22 @@ def main():
             pkg = fn.replace('mpap_', '').replace('MPAP_', '').replace('_001.provxml', '').replace('_003.provxml', '').replace('_041.provxml', '').replace('_006.provxml', '')
         elif r['aumid']:
             pkg = r['aumid'].split('_')[0]
+            if pkg not in meta and pkg.lower() in pidx:
+                pkg = pidx[pkg.lower()]
+            if pkg not in meta:
+                aid = r['aumid'].split('!')[-1]
+                if aid and aid != 'App' and aid in aidx:
+                    pkg = aidx[aid][0]
+        if pkg and pkg not in meta:
+            lp = pkg.lower()
+            for k in meta:
+                if k.lower().startswith(lp) or lp.startswith(k.lower()):
+                    pkg = k; break
         dn, sq = meta.get(pkg, ('', ''))
         items.append(dict(
             x=int(MARGIN + r['col'] * (CELL + GAP)), y=int(TOP + r['row'] * (CELL + GAP)),
             w=int(w * CELL + (w - 1) * GAP), h=int(h * CELL + (h - 1) * GAP),
-            color='#0078D4', label=(pkg.split('.')[-1] if pkg else r['size'])[:60], glyph='',
+            color='#0078D4', label=(re.sub(r'(\.Stub|\.phone|\.appx)$', '', pkg).split('.')[-1] if pkg else r['size'])[:60], glyph='',
             pkg=pkg, sq=sq, aumid=r['aumid'],
             img=find_tile_png(pkg, sq)))
     json.dump(dict(w=1080, h=1920, bg='#000000', items=items,
