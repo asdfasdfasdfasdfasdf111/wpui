@@ -1,0 +1,324 @@
+{
+ "schema": "uix-typeid-tail/1",
+ "note": "uix_typeids.NAMES 里 id>=300 的逐条核查（5 个模块的常量表+op32 host+Zune 枚举比对）",
+ "ids": {
+  "300": {
+   "name": "RelativeEdge",
+   "used": 1,
+   "modules": [
+    "uixmobile"
+   ],
+   "kinds": {
+    "i32": 1
+   },
+   "values": [
+    1
+   ],
+   "evidence": "Zune enum RelativeEdge {Near=0,Far=1}; obs {1} ⊂ ✓",
+   "verdict": "可信"
+  },
+  "301": {
+   "name": "RepeatPolicy",
+   "used": 2,
+   "modules": [
+    "uixmobile"
+   ],
+   "kinds": {
+    "i32": 2
+   },
+   "values": [
+    0,
+    3
+   ],
+   "evidence": "Zune enum RepeatPolicy {Never0,WhenTooBig1,WhenTooSmall2,Always3}; obs {0,3} ⊂ ✓",
+   "verdict": "可信"
+  },
+  "302": {
+   "name": "SetForegroundWindowMode",
+   "used": 2,
+   "modules": [
+    "ShellChrome"
+   ],
+   "kinds": {
+    "i32": 2
+   },
+   "values": [
+    0,
+    2
+   ],
+   "evidence": "无 Zune 同名枚举；i32 枚举形状 (obs {0,2})",
+   "verdict": "弱"
+  },
+  "303": {
+   "name": "SharedSizePolicy",
+   "used": 0,
+   "modules": [],
+   "kinds": {},
+   "values": [],
+   "evidence": "未用到（常量/op 里都没出现）→ 只有名字池，无旁证",
+   "verdict": "无证据"
+  },
+  "304": {
+   "name": "ShortcutHandlerCommand",
+   "used": 0,
+   "modules": [],
+   "kinds": {},
+   "values": [],
+   "evidence": "未用到（常量/op 里都没出现）→ 只有名字池，无旁证",
+   "verdict": "无证据"
+  },
+  "305": {
+   "name": "SizingPolicy",
+   "used": 5,
+   "modules": [
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ],
+   "kinds": {
+    "i32": 5
+   },
+   "values": [
+    1,
+    3
+   ],
+   "evidence": "Zune enum SizingPolicy 0..2；obs {1,3} → 3 超出（WP 多一项）；property 名直接命中 'SizingPolicy' x13",
+   "verdict": "可信"
+  },
+  "306": {
+   "name": "SnapshotPolicy",
+   "used": 0,
+   "modules": [],
+   "kinds": {},
+   "values": [],
+   "evidence": "未用到（常量/op 里都没出现）→ 只有名字池，无旁证",
+   "verdict": "无证据"
+  },
+  "307": {
+   "name": "StackPriority",
+   "used": 2,
+   "modules": [
+    "ShellChrome"
+   ],
+   "kinds": {
+    "i32": 2
+   },
+   "values": [
+    1,
+    2
+   ],
+   "evidence": "Zune enum StackPriority {Low0,Medium1,High2}; obs {1,2} ✓",
+   "verdict": "可信"
+  },
+  "308": {
+   "name": "StretchingPolicy",
+   "used": 15,
+   "modules": [
+    "PhoneShellUI",
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ],
+   "kinds": {
+    "i32": 15
+   },
+   "values": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "evidence": "Zune enum StretchingPolicy {None0,Fill1,Uniform2,UniformToFill3}; obs 0..3 ✓；property 名命中 'StretchingPolicy' x23",
+   "verdict": "很强"
+  },
+  "309": {
+   "name": "StripAlignment",
+   "used": 9,
+   "modules": [
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ],
+   "kinds": {
+    "i32": 9
+   },
+   "values": [
+    0,
+    1,
+    2
+   ],
+   "evidence": "Zune enum StripAlignment {Near0,Center1,Far2}; obs 0..2 ✓",
+   "verdict": "可信"
+  },
+  "310": {
+   "name": "SubmitPolicy",
+   "used": 0,
+   "modules": [],
+   "kinds": {},
+   "values": [],
+   "evidence": "仅 op1 ConstructObject(SubmitPolicy) 1 次（uixmobile）；无常量；名字像枚举",
+   "verdict": "弱"
+  },
+  "311": {
+   "name": "SurfaceType",
+   "used": 0,
+   "modules": [],
+   "kinds": {},
+   "values": [],
+   "evidence": "未用到（常量/op 里都没出现）→ 只有名字池，无旁证",
+   "verdict": "无证据"
+  },
+  "312": {
+   "name": "SystemSoundEvent",
+   "used": 0,
+   "modules": [],
+   "kinds": {},
+   "values": [],
+   "evidence": "未用到（常量/op 里都没出现）→ 只有名字池，无旁证",
+   "verdict": "无证据"
+  },
+  "313": {
+   "name": "TextBounds",
+   "used": 7,
+   "modules": [
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ],
+   "kinds": {
+    "i32": 7
+   },
+   "values": [
+    0,
+    4,
+    5,
+    7
+   ],
+   "evidence": "Zune enum TextBounds {Full0,AlignToAscender1,AlignToBaseline2,TrimLeftSideBearing4,Tight7}; obs {0,4,5,7} ✓ (5=1|4)",
+   "verdict": "可信"
+  },
+  "314": {
+   "name": "TextFlowDirection",
+   "used": 4,
+   "modules": [
+    "ShellChrome",
+    "startmenu",
+    "uixmobile"
+   ],
+   "kinds": {
+    "i32": 4
+   },
+   "values": [
+    0,
+    1
+   ],
+   "evidence": "无 Zune 同名枚举；property 名命中 'TextFlowDirection' x4；obs {0,1}",
+   "verdict": "中"
+  },
+  "315": {
+   "name": "TimeSourcePolicy",
+   "used": 2,
+   "modules": [
+    "startmenu",
+    "uixmobile"
+   ],
+   "kinds": {
+    "i32": 2
+   },
+   "values": [
+    1
+   ],
+   "evidence": "无 Zune 同名枚举；property 名命中 'TimeSourcePolicy' x3；obs {1}",
+   "verdict": "中"
+  },
+  "316": {
+   "name": "TransformAttribute",
+   "used": 10,
+   "modules": [
+    "PhoneShellUI",
+    "ShellChrome",
+    "ShellControls",
+    "startmenu",
+    "uixmobile"
+   ],
+   "kinds": {
+    "i32": 10
+   },
+   "values": [
+    0,
+    1,
+    3,
+    4,
+    6
+   ],
+   "evidence": "Zune enum TransformAttribute {Index0,Width1,Height2,X3,Y4}; obs {0,1,3,4,6}（6 超出）",
+   "verdict": "可信(有扩展)"
+  },
+  "317": {
+   "name": "UnderlinePattern",
+   "used": 0,
+   "modules": [],
+   "kinds": {},
+   "values": [],
+   "evidence": "未用到（常量/op 里都没出现）→ 只有名字池，无旁证",
+   "verdict": "无证据"
+  },
+  "318": {
+   "name": "WindowInteractionState",
+   "used": 6,
+   "modules": [
+    "PhoneShellUI",
+    "ShellChrome",
+    "uixmobile"
+   ],
+   "kinds": {
+    "i32": 5,
+    "f32": 1
+   },
+   "values": [
+    0,
+    1,
+    3
+   ],
+   "evidence": "无 Zune 同名枚举；obs {0,1,3}",
+   "verdict": "弱"
+  },
+  "319": {
+   "name": "WindowState",
+   "used": 0,
+   "modules": [],
+   "kinds": {},
+   "values": [],
+   "evidence": "未用到（常量/op 里都没出现）→ 只有名字池，无旁证",
+   "verdict": "无证据"
+  },
+  "320": {
+   "name": "ZoomPolicy",
+   "used": 1,
+   "modules": [
+    "PhoneShellUI"
+   ],
+   "kinds": {
+    "i32": 1
+   },
+   "values": [
+    1
+   ],
+   "evidence": "无 Zune 同名枚举；obs {1}",
+   "verdict": "弱"
+  },
+  "321": {
+   "name": "None",
+   "used": 0,
+   "modules": [],
+   "kinds": {},
+   "values": [],
+   "evidence": "未用到（常量/op 里都没出现）→ 只有名字池，无旁证",
+   "verdict": "无证据"
+  }
+ }
+}

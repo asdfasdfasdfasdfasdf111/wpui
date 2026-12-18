@@ -3,7 +3,7 @@
 > 生成：`uix/systemui_map.py`（只读 `sysui/inventory.json` + `uix_blob_names.json` + `trees/*.json`）。
 > 「屏幕 / 界面 ↔ blob ↔ 树 ↔ 节点数」。树的节点数来自 `uix_tree.py` 的**近似对象树**（块级覆盖扫描，不是运行时真树；见 `trees/*.json` 的 `meta.note`）。
 
-状态图例：**有树** = 有 `trees/<NAME>.json`（+ `tree_view/<NAME>.html`）；**无树** = blob 有对象区（`objectStart<objectEnd`）但还没生成树（树只铺了 startmenu / ShellChrome / uixmobile 三个 dll）；**空** = `objectStart==objectEnd`（tag=0 的常量/类型表，没有字节码 —— 其中 6 个仍生成了 1 个 `this` 节点的空树）。
+状态图例：**有树** = 有 `trees/<NAME>.json`（+ `tree_view/<NAME>.html`）；**无树** = blob 有对象区（`objectStart<objectEnd`）但还没生成树（树只铺了 startmenu / ShellChrome / uixmobile 三个 dll）；**空** = `objectStart==objectEnd`（tag=0 的常量/类型表，没有字节码 —— 其中 8 个仍生成了 1 个 `this` 节点的空树）。
 
 | 数字 | 值 |
 |---|---:|
@@ -14,7 +14,7 @@
 | 有树的 blob | **200**（192 个有对象区 + 8 个空） |
 | 有对象区但无树 | 331 |
 | 树按 dll | ShellChrome 104 · startmenu 47 · uixmobile 49 |
-| 树合计 | nodes 9265 · roots 5102 · classes 1350 |
+| 树合计 | nodes 9245 · roots 5082 · classes 1350 |
 
 ---
 
@@ -27,7 +27,7 @@
 | 名字 | dll | blob | 树 file | nodes | 状态 |
 |---|---|---|---|---:|---|
 | STARTPAGE | startmenu | uib_10 | [STARTPAGE.html](tree_view/STARTPAGE.html) | 104 | 有树 |
-| APPLICATIONSPAGE | startmenu | uib_00 | [APPLICATIONSPAGE.html](tree_view/APPLICATIONSPAGE.html) | 146 | 有树 |
+| APPLICATIONSPAGE | startmenu | uib_00 | [APPLICATIONSPAGE.html](tree_view/APPLICATIONSPAGE.html) | 145 | 有树 |
 
 ### 1.2 开始屏的骨架 — Grid / 卡片 / 数据 / 样式（startmenu.dll）
 
@@ -35,9 +35,9 @@
 
 | 名字 | dll | blob | 树 file | nodes | 状态 |
 |---|---|---|---|---:|---|
-| GRID | startmenu | uib_37 | [GRID.html](tree_view/GRID.html) | 96 | 有树 |
-| GRIDCELL | startmenu | uib_38 | [GRIDCELL.html](tree_view/GRIDCELL.html) | 129 | 有树 |
-| GRIDDRAG | startmenu | uib_39 | [GRIDDRAG.html](tree_view/GRIDDRAG.html) | 69 | 有树 |
+| GRID | startmenu | uib_37 | [GRID.html](tree_view/GRID.html) | 95 | 有树 |
+| GRIDCELL | startmenu | uib_38 | [GRIDCELL.html](tree_view/GRIDCELL.html) | 128 | 有树 |
+| GRIDDRAG | startmenu | uib_39 | [GRIDDRAG.html](tree_view/GRIDDRAG.html) | 68 | 有树 |
 | GRIDDRAGMODEL | startmenu | uib_40 | [GRIDDRAGMODEL.html](tree_view/GRIDDRAGMODEL.html) | 11 | 有树 |
 | GRIDDROP | startmenu | uib_41 | [GRIDDROP.html](tree_view/GRIDDROP.html) | 15 | 有树 |
 | GRIDMODEL | startmenu | uib_42 | [GRIDMODEL.html](tree_view/GRIDMODEL.html) | 9 | 有树 |
@@ -46,13 +46,13 @@
 | CELLADAPTER | startmenu | uib_36 | [CELLADAPTER.html](tree_view/CELLADAPTER.html) | 3 | 有树 |
 | CELLTYPES | startmenu | uib_01 | [CELLTYPES.html](tree_view/CELLTYPES.html) | 11 | 有树 |
 | FOLDERGRID | startmenu | uib_46 | [FOLDERGRID.html](tree_view/FOLDERGRID.html) | 47 | 有树 |
-| FOLDERGRIDCELL | startmenu | uib_45 | [FOLDERGRIDCELL.html](tree_view/FOLDERGRIDCELL.html) | 113 | 有树 |
+| FOLDERGRIDCELL | startmenu | uib_45 | [FOLDERGRIDCELL.html](tree_view/FOLDERGRIDCELL.html) | 112 | 有树 |
 | FOLDERGRIDMODEL | startmenu | uib_44 | [FOLDERGRIDMODEL.html](tree_view/FOLDERGRIDMODEL.html) | 26 | 有树 |
-| FLIPANDPAN | startmenu | uib_04 | [FLIPANDPAN.html](tree_view/FLIPANDPAN.html) | 92 | 有树 |
-| LISTHELPERS | startmenu | uib_06 | [LISTHELPERS.html](tree_view/LISTHELPERS.html) | 21 | 有树 |
+| FLIPANDPAN | startmenu | uib_04 | [FLIPANDPAN.html](tree_view/FLIPANDPAN.html) | 91 | 有树 |
+| LISTHELPERS | startmenu | uib_06 | [LISTHELPERS.html](tree_view/LISTHELPERS.html) | 20 | 有树 |
 | METROICONCOUNTINDICATOR | startmenu | uib_08 | [METROICONCOUNTINDICATOR.html](tree_view/METROICONCOUNTINDICATOR.html) | 23 | 有树 |
 | PERSONAHOST | startmenu | uib_11 | [PERSONAHOST.html](tree_view/PERSONAHOST.html) | 9 | 有树 |
-| READERBOARDTEXT | startmenu | uib_09 | [READERBOARDTEXT.html](tree_view/READERBOARDTEXT.html) | 13 | 有树 |
+| READERBOARDTEXT | startmenu | uib_09 | [READERBOARDTEXT.html](tree_view/READERBOARDTEXT.html) | 12 | 有树 |
 | TOKENTEMPLATE | startmenu | uib_13 | [TOKENTEMPLATE.html](tree_view/TOKENTEMPLATE.html) | 1 | 有树 |
 | TOKENTEMPLATES | startmenu | uib_32 | [TOKENTEMPLATES.html](tree_view/TOKENTEMPLATES.html) | 1 | 空 |
 | DATA | startmenu | uib_03 | [DATA.html](tree_view/DATA.html) | 36 | 有树 |
@@ -66,8 +66,8 @@
 
 | 名字 | dll | blob | 树 file | nodes | 状态 |
 |---|---|---|---|---:|---|
-| TILETEMPLATEADAPTIVE | startmenu | uib_35 | [TILETEMPLATEADAPTIVE.html](tree_view/TILETEMPLATEADAPTIVE.html) | 24 | 有树 |
-| TILETEMPLATEAGILESTORE | startmenu | uib_34 | [TILETEMPLATEAGILESTORE.html](tree_view/TILETEMPLATEAGILESTORE.html) | 12 | 有树 |
+| TILETEMPLATEADAPTIVE | startmenu | uib_35 | [TILETEMPLATEADAPTIVE.html](tree_view/TILETEMPLATEADAPTIVE.html) | 23 | 有树 |
+| TILETEMPLATEAGILESTORE | startmenu | uib_34 | [TILETEMPLATEAGILESTORE.html](tree_view/TILETEMPLATEAGILESTORE.html) | 11 | 有树 |
 | TILETEMPLATECALENDAR | startmenu | uib_23 | [TILETEMPLATECALENDAR.html](tree_view/TILETEMPLATECALENDAR.html) | 21 | 有树 |
 | TILETEMPLATECALENDARMODERN | startmenu | uib_24 | [TILETEMPLATECALENDARMODERN.html](tree_view/TILETEMPLATECALENDARMODERN.html) | 22 | 有树 |
 | TILETEMPLATECONTACTEX | startmenu | uib_29 | [TILETEMPLATECONTACTEX.html](tree_view/TILETEMPLATECONTACTEX.html) | 2 | 有树 |
@@ -75,17 +75,17 @@
 | TILETEMPLATEDEEPLINK | startmenu | uib_16 | [TILETEMPLATEDEEPLINK.html](tree_view/TILETEMPLATEDEEPLINK.html) | 17 | 有树 |
 | TILETEMPLATEDEEPLINKMODERN | startmenu | uib_17 | [TILETEMPLATEDEEPLINKMODERN.html](tree_view/TILETEMPLATEDEEPLINKMODERN.html) | 17 | 有树 |
 | TILETEMPLATEDEFAULT | startmenu | uib_31 | [TILETEMPLATEDEFAULT.html](tree_view/TILETEMPLATEDEFAULT.html) | 9 | 有树 |
-| TILETEMPLATEFLIP | startmenu | uib_14 | [TILETEMPLATEFLIP.html](tree_view/TILETEMPLATEFLIP.html) | 26 | 有树 |
-| TILETEMPLATEFLIPMODERN | startmenu | uib_15 | [TILETEMPLATEFLIPMODERN.html](tree_view/TILETEMPLATEFLIPMODERN.html) | 19 | 有树 |
+| TILETEMPLATEFLIP | startmenu | uib_14 | [TILETEMPLATEFLIP.html](tree_view/TILETEMPLATEFLIP.html) | 25 | 有树 |
+| TILETEMPLATEFLIPMODERN | startmenu | uib_15 | [TILETEMPLATEFLIPMODERN.html](tree_view/TILETEMPLATEFLIPMODERN.html) | 18 | 有树 |
 | TILETEMPLATEFOLDER | startmenu | uib_21 | [TILETEMPLATEFOLDER.html](tree_view/TILETEMPLATEFOLDER.html) | 18 | 有树 |
-| TILETEMPLATEGAMES | startmenu | uib_22 | [TILETEMPLATEGAMES.html](tree_view/TILETEMPLATEGAMES.html) | 239 | 有树 |
+| TILETEMPLATEGAMES | startmenu | uib_22 | [TILETEMPLATEGAMES.html](tree_view/TILETEMPLATEGAMES.html) | 238 | 有树 |
 | TILETEMPLATEGROUPEX | startmenu | uib_30 | [TILETEMPLATEGROUPEX.html](tree_view/TILETEMPLATEGROUPEX.html) | 3 | 有树 |
-| TILETEMPLATEMETROCOUNT | startmenu | uib_19 | [TILETEMPLATEMETROCOUNT.html](tree_view/TILETEMPLATEMETROCOUNT.html) | 52 | 有树 |
-| TILETEMPLATEMETROCOUNTMODERN | startmenu | uib_20 | [TILETEMPLATEMETROCOUNTMODERN.html](tree_view/TILETEMPLATEMETROCOUNTMODERN.html) | 49 | 有树 |
+| TILETEMPLATEMETROCOUNT | startmenu | uib_19 | [TILETEMPLATEMETROCOUNT.html](tree_view/TILETEMPLATEMETROCOUNT.html) | 51 | 有树 |
+| TILETEMPLATEMETROCOUNTMODERN | startmenu | uib_20 | [TILETEMPLATEMETROCOUNTMODERN.html](tree_view/TILETEMPLATEMETROCOUNTMODERN.html) | 48 | 有树 |
 | TILETEMPLATEMUSICVIDEO | startmenu | uib_25 | [TILETEMPLATEMUSICVIDEO.html](tree_view/TILETEMPLATEMUSICVIDEO.html) | 161 | 有树 |
 | TILETEMPLATEMUSICVIDEOMODERN | startmenu | uib_26 | [TILETEMPLATEMUSICVIDEOMODERN.html](tree_view/TILETEMPLATEMUSICVIDEOMODERN.html) | 165 | 有树 |
 | TILETEMPLATEPEOPLE | startmenu | uib_27 | [TILETEMPLATEPEOPLE.html](tree_view/TILETEMPLATEPEOPLE.html) | 6 | 有树 |
-| TILETEMPLATEPEOPLEMODERN | startmenu | uib_28 | [TILETEMPLATEPEOPLEMODERN.html](tree_view/TILETEMPLATEPEOPLEMODERN.html) | 16 | 有树 |
+| TILETEMPLATEPEOPLEMODERN | startmenu | uib_28 | [TILETEMPLATEPEOPLEMODERN.html](tree_view/TILETEMPLATEPEOPLEMODERN.html) | 15 | 有树 |
 | TILETEMPLATESEARCH | startmenu | uib_33 | [TILETEMPLATESEARCH.html](tree_view/TILETEMPLATESEARCH.html) | 9 | 有树 |
 | TILEPINNEDNOTIFICATION | ShellChrome | uib_84 | [TILEPINNEDNOTIFICATION.html](tree_view/TILEPINNEDNOTIFICATION.html) | 2 | 有树 |
 | FLIPTILE | ShellControls | uib_05 | — | — | 无树 |
@@ -141,10 +141,10 @@
 |---|---|---|---|---:|---|
 | DEVICELOCK | ShellChrome | uib_19 | [DEVICELOCK.html](tree_view/DEVICELOCK.html) | 83 | 有树 |
 | DEVICELOCKCONTENT | ShellChrome | uib_20 | [DEVICELOCKCONTENT.html](tree_view/DEVICELOCKCONTENT.html) | 106 | 有树 |
-| DEVICELOCKCREDENTIALS | ShellChrome | uib_21 | [DEVICELOCKCREDENTIALS.html](tree_view/DEVICELOCKCREDENTIALS.html) | 76 | 有树 |
+| DEVICELOCKCREDENTIALS | ShellChrome | uib_21 | [DEVICELOCKCREDENTIALS.html](tree_view/DEVICELOCKCREDENTIALS.html) | 75 | 有树 |
 | DEVICELOCKPOLICYUI | ShellChrome | uib_22 | [DEVICELOCKPOLICYUI.html](tree_view/DEVICELOCKPOLICYUI.html) | 87 | 有树 |
 | DEVICELOCKSCREEN | ShellChrome | uib_23 | [DEVICELOCKSCREEN.html](tree_view/DEVICELOCKSCREEN.html) | 39 | 有树 |
-| DEVICELOCKWALLPAPER | ShellChrome | uib_24 | [DEVICELOCKWALLPAPER.html](tree_view/DEVICELOCKWALLPAPER.html) | 26 | 有树 |
+| DEVICELOCKWALLPAPER | ShellChrome | uib_24 | [DEVICELOCKWALLPAPER.html](tree_view/DEVICELOCKWALLPAPER.html) | 25 | 有树 |
 | LOCKAPP | ShellChrome | uib_36 | [LOCKAPP.html](tree_view/LOCKAPP.html) | 18 | 有树 |
 | UNLOCK | ShellChrome | uib_87 | [UNLOCK.html](tree_view/UNLOCK.html) | 12 | 有树 |
 | BIOMETRICUNLOCKFEEDBACK | ShellChrome | uib_10 | [BIOMETRICUNLOCKFEEDBACK.html](tree_view/BIOMETRICUNLOCKFEEDBACK.html) | 14 | 有树 |
@@ -219,7 +219,7 @@ ShellChrome 的 `KEYPAD*`（有树）+ 电话的 keypad + FingerKB.dll 的 13 �
 
 | 名字 | dll | blob | 树 file | nodes | 状态 |
 |---|---|---|---|---:|---|
-| ANIMATIONS | uixmobile | uib_00 | [ANIMATIONS.html](tree_view/ANIMATIONS.html) | 728 | 有树 |
+| ANIMATIONS | uixmobile | uib_00 | [ANIMATIONS.html](tree_view/ANIMATIONS.html) | 727 | 有树 |
 | LIST | uixmobile | uib_17 | [LIST.html](tree_view/LIST.html) | 415 | 有树 |
 | STYLES__uixmobile | uixmobile | uib_38 | [STYLES__uixmobile.html](tree_view/STYLES__uixmobile.html) | 397 | 有树 |
 | PAGE | uixmobile | uib_22 | [PAGE.html](tree_view/PAGE.html) | 209 | 有树 |
@@ -231,7 +231,7 @@ ShellChrome 的 `KEYPAD*`（有树）+ 电话的 keypad + FingerKB.dll 的 13 �
 | MESSAGEBOXBASE | uixmobile | uib_20 | [MESSAGEBOXBASE.html](tree_view/MESSAGEBOXBASE.html) | 67 | 有树 |
 | POPUPCONTROL | uixmobile | uib_27 | [POPUPCONTROL.html](tree_view/POPUPCONTROL.html) | 63 | 有树 |
 | SLIDER | uixmobile | uib_36 | [SLIDER.html](tree_view/SLIDER.html) | 57 | 有树 |
-| DATEPICKER | uixmobile | uib_11 | [DATEPICKER.html](tree_view/DATEPICKER.html) | 56 | 有树 |
+| DATEPICKER | uixmobile | uib_11 | [DATEPICKER.html](tree_view/DATEPICKER.html) | 55 | 有树 |
 | LISTPICKER | uixmobile | uib_18 | [LISTPICKER.html](tree_view/LISTPICKER.html) | 54 | 有树 |
 | READERBOARD | uixmobile | uib_31 | [READERBOARD.html](tree_view/READERBOARD.html) | 53 | 有树 |
 | TOGGLESWITCH | uixmobile | uib_45 | [TOGGLESWITCH.html](tree_view/TOGGLESWITCH.html) | 53 | 有树 |
@@ -339,10 +339,10 @@ ShellChrome 里还没在上面出现的界面（附录 A 是 3 个 dll 的全量
 
 | # | 名字 | dll | blob | nodes | roots | classes | insns |
 |---:|---|---|---|---:|---:|---:|---:|
-| 1 | [ANIMATIONS](tree_view/ANIMATIONS.html) | uixmobile | uib_00 | 728 | 293 | 18 | 5621 |
+| 1 | [ANIMATIONS](tree_view/ANIMATIONS.html) | uixmobile | uib_00 | 727 | 292 | 18 | 5621 |
 | 2 | [LIST](tree_view/LIST.html) | uixmobile | uib_17 | 415 | 264 | 55 | 10516 |
 | 3 | [STYLES__uixmobile](tree_view/STYLES__uixmobile.html) | uixmobile | uib_38 | 397 | 394 | 198 | 6150 |
-| 4 | [TILETEMPLATEGAMES](tree_view/TILETEMPLATEGAMES.html) | startmenu | uib_22 | 239 | 30 | 4 | 2262 |
+| 4 | [TILETEMPLATEGAMES](tree_view/TILETEMPLATEGAMES.html) | startmenu | uib_22 | 238 | 29 | 4 | 2262 |
 | 5 | [PAGE](tree_view/PAGE.html) | uixmobile | uib_22 | 209 | 156 | 46 | 4310 |
 | 6 | [TASKSWITCHER](tree_view/TASKSWITCHER.html) | ShellChrome | uib_83 | 182 | 93 | 12 | 4815 |
 | 7 | [STYLES](tree_view/STYLES.html) | startmenu | uib_12 | 180 | 92 | 19 | 1720 |
@@ -351,7 +351,7 @@ ShellChrome 里还没在上面出现的界面（附录 A 是 3 个 dll 的全量
 | 10 | [SIP](tree_view/SIP.html) | ShellChrome | uib_63 | 164 | 63 | 5 | 4024 |
 | 11 | [TILETEMPLATEMUSICVIDEO](tree_view/TILETEMPLATEMUSICVIDEO.html) | startmenu | uib_25 | 161 | 35 | 3 | 1609 |
 | 12 | [APPLICATIONBAR__ShellChrome](tree_view/APPLICATIONBAR__ShellChrome.html) | ShellChrome | uib_05 | 159 | 89 | 17 | 4080 |
-| 13 | [APPLICATIONSPAGE](tree_view/APPLICATIONSPAGE.html) | startmenu | uib_00 | 146 | 62 | 22 | 3777 |
+| 13 | [APPLICATIONSPAGE](tree_view/APPLICATIONSPAGE.html) | startmenu | uib_00 | 145 | 61 | 22 | 3777 |
 | 14 | [REMINDERS](tree_view/REMINDERS.html) | ShellChrome | uib_58 | 142 | 51 | 26 | 3342 |
 | 15 | [EDITBOX](tree_view/EDITBOX.html) | uixmobile | uib_12 | 129 | 101 | 8 | 3526 |
 
@@ -360,7 +360,7 @@ ShellChrome 里还没在上面出现的界面（附录 A 是 3 个 dll 的全量
 | # | 名字 | dll | blob | roots | nodes | classes |
 |---:|---|---|---|---:|---:|---:|
 | 1 | [STYLES__uixmobile](tree_view/STYLES__uixmobile.html) | uixmobile | uib_38 | 394 | 397 | 198 |
-| 2 | [ANIMATIONS](tree_view/ANIMATIONS.html) | uixmobile | uib_00 | 293 | 728 | 18 |
+| 2 | [ANIMATIONS](tree_view/ANIMATIONS.html) | uixmobile | uib_00 | 292 | 727 | 18 |
 | 3 | [LIST](tree_view/LIST.html) | uixmobile | uib_17 | 264 | 415 | 55 |
 | 4 | [PAGE](tree_view/PAGE.html) | uixmobile | uib_22 | 156 | 209 | 46 |
 | 5 | [DATA__ShellChrome](tree_view/DATA__ShellChrome.html) | ShellChrome | uib_18 | 109 | 110 | 12 |
@@ -373,7 +373,7 @@ ShellChrome 里还没在上面出现的界面（附录 A 是 3 个 dll 的全量
 | 12 | [STEERINGWHEEL](tree_view/STEERINGWHEEL.html) | ShellChrome | uib_66 | 84 | 125 | 10 |
 | 13 | [FRAME__ShellChrome](tree_view/FRAME__ShellChrome.html) | ShellChrome | uib_29 | 78 | 101 | 5 |
 | 14 | [ZOOMER](tree_view/ZOOMER.html) | uixmobile | uib_47 | 78 | 115 | 11 |
-| 15 | [GRIDCELL](tree_view/GRIDCELL.html) | startmenu | uib_38 | 77 | 129 | 6 |
+| 15 | [GRIDCELL](tree_view/GRIDCELL.html) | startmenu | uib_38 | 76 | 128 | 6 |
 
 ---
 
@@ -398,7 +398,7 @@ ShellChrome 里还没在上面出现的界面（附录 A 是 3 个 dll 的全量
 | [APPLICATIONBARITEM](tree_view/APPLICATIONBARITEM.html) | ShellChrome | uib_06 | 95 | 42 | 9 | 2137 | 有树 |
 | [DEVICELOCKPOLICYUI](tree_view/DEVICELOCKPOLICYUI.html) | ShellChrome | uib_22 | 87 | 53 | 21 | 1657 | 有树 |
 | [DEVICELOCK](tree_view/DEVICELOCK.html) | ShellChrome | uib_19 | 83 | 41 | 9 | 2080 | 有树 |
-| [DEVICELOCKCREDENTIALS](tree_view/DEVICELOCKCREDENTIALS.html) | ShellChrome | uib_21 | 76 | 32 | 18 | 1818 | 有树 |
+| [DEVICELOCKCREDENTIALS](tree_view/DEVICELOCKCREDENTIALS.html) | ShellChrome | uib_21 | 75 | 31 | 18 | 1818 | 有树 |
 | [ACTIONCENTERSLIDEDOWNPANEL](tree_view/ACTIONCENTERSLIDEDOWNPANEL.html) | ShellChrome | uib_03 | 64 | 25 | 1 | 1617 | 有树 |
 | [MENU](tree_view/MENU.html) | ShellChrome | uib_38 | 63 | 44 | 7 | 1857 | 有树 |
 | [STARTUPSHUTDOWN](tree_view/STARTUPSHUTDOWN.html) | ShellChrome | uib_65 | 60 | 28 | 10 | 843 | 有树 |
@@ -425,9 +425,9 @@ ShellChrome 里还没在上面出现的界面（附录 A 是 3 个 dll 的全量
 | [POPUP](tree_view/POPUP.html) | ShellChrome | uib_54 | 28 | 25 | 6 | 633 | 有树 |
 | [SYSTEMTRAY](tree_view/SYSTEMTRAY.html) | ShellChrome | uib_72 | 28 | 11 | 2 | 966 | 有树 |
 | [CHANGEPIN](tree_view/CHANGEPIN.html) | ShellChrome | uib_12 | 27 | 11 | 9 | 670 | 有树 |
-| [DEVICELOCKWALLPAPER](tree_view/DEVICELOCKWALLPAPER.html) | ShellChrome | uib_24 | 26 | 17 | 8 | 623 | 有树 |
 | [WINDOWSHADOWS](tree_view/WINDOWSHADOWS.html) | ShellChrome | uib_86 | 26 | 10 | 11 | 409 | 有树 |
 | [ACTIONCENTERHOST](tree_view/ACTIONCENTERHOST.html) | ShellChrome | uib_02 | 25 | 19 | 4 | 771 | 有树 |
+| [DEVICELOCKWALLPAPER](tree_view/DEVICELOCKWALLPAPER.html) | ShellChrome | uib_24 | 25 | 16 | 8 | 623 | 有树 |
 | [LOADINGRESUMING](tree_view/LOADINGRESUMING.html) | ShellChrome | uib_35 | 25 | 12 | 1 | 827 | 有树 |
 | [POPUPLAYER](tree_view/POPUPLAYER.html) | ShellChrome | uib_55 | 24 | 11 | 4 | 283 | 有树 |
 | [TASKBAR](tree_view/TASKBAR.html) | ShellChrome | uib_82 | 24 | 15 | 3 | 416 | 有树 |
@@ -487,41 +487,41 @@ ShellChrome 里还没在上面出现的界面（附录 A 是 3 个 dll 的全量
 | [SPLASHSTRINGS](tree_view/SPLASHSTRINGS.html) | ShellChrome | uib_00 | 1 | 1 | 0 | 0 | 空 |
 | [SYSTEMTRAYCOMPONENT](tree_view/SYSTEMTRAYCOMPONENT.html) | ShellChrome | uib_70 | 1 | 1 | 1 | 9 | 有树 |
 | [WRITINGPANEL](tree_view/WRITINGPANEL.html) | ShellChrome | uib_102 | 1 | 1 | 0 | 0 | 空 |
-| [TILETEMPLATEGAMES](tree_view/TILETEMPLATEGAMES.html) | startmenu | uib_22 | 239 | 30 | 4 | 2262 | 有树 |
+| [TILETEMPLATEGAMES](tree_view/TILETEMPLATEGAMES.html) | startmenu | uib_22 | 238 | 29 | 4 | 2262 | 有树 |
 | [STYLES](tree_view/STYLES.html) | startmenu | uib_12 | 180 | 92 | 19 | 1720 | 有树 |
 | [TILETEMPLATEMUSICVIDEOMODERN](tree_view/TILETEMPLATEMUSICVIDEOMODERN.html) | startmenu | uib_26 | 165 | 37 | 3 | 1774 | 有树 |
 | [TILETEMPLATEMUSICVIDEO](tree_view/TILETEMPLATEMUSICVIDEO.html) | startmenu | uib_25 | 161 | 35 | 3 | 1609 | 有树 |
-| [APPLICATIONSPAGE](tree_view/APPLICATIONSPAGE.html) | startmenu | uib_00 | 146 | 62 | 22 | 3777 | 有树 |
-| [GRIDCELL](tree_view/GRIDCELL.html) | startmenu | uib_38 | 129 | 77 | 6 | 2835 | 有树 |
-| [FOLDERGRIDCELL](tree_view/FOLDERGRIDCELL.html) | startmenu | uib_45 | 113 | 57 | 3 | 1967 | 有树 |
+| [APPLICATIONSPAGE](tree_view/APPLICATIONSPAGE.html) | startmenu | uib_00 | 145 | 61 | 22 | 3777 | 有树 |
+| [GRIDCELL](tree_view/GRIDCELL.html) | startmenu | uib_38 | 128 | 76 | 6 | 2835 | 有树 |
+| [FOLDERGRIDCELL](tree_view/FOLDERGRIDCELL.html) | startmenu | uib_45 | 112 | 56 | 3 | 1967 | 有树 |
 | [GRIDADAPTER](tree_view/GRIDADAPTER.html) | startmenu | uib_05 | 106 | 70 | 17 | 3967 | 有树 |
 | [STARTPAGE](tree_view/STARTPAGE.html) | startmenu | uib_10 | 104 | 69 | 12 | 2779 | 有树 |
-| [GRID](tree_view/GRID.html) | startmenu | uib_37 | 96 | 55 | 7 | 2221 | 有树 |
-| [FLIPANDPAN](tree_view/FLIPANDPAN.html) | startmenu | uib_04 | 92 | 25 | 8 | 1862 | 有树 |
-| [GRIDDRAG](tree_view/GRIDDRAG.html) | startmenu | uib_39 | 69 | 47 | 13 | 1121 | 有树 |
+| [GRID](tree_view/GRID.html) | startmenu | uib_37 | 95 | 54 | 7 | 2221 | 有树 |
+| [FLIPANDPAN](tree_view/FLIPANDPAN.html) | startmenu | uib_04 | 91 | 24 | 8 | 1862 | 有树 |
+| [GRIDDRAG](tree_view/GRIDDRAG.html) | startmenu | uib_39 | 68 | 46 | 13 | 1121 | 有树 |
 | [MAIN](tree_view/MAIN.html) | startmenu | uib_07 | 57 | 28 | 5 | 1614 | 有树 |
-| [TILETEMPLATEMETROCOUNT](tree_view/TILETEMPLATEMETROCOUNT.html) | startmenu | uib_19 | 52 | 14 | 2 | 917 | 有树 |
-| [TILETEMPLATEMETROCOUNTMODERN](tree_view/TILETEMPLATEMETROCOUNTMODERN.html) | startmenu | uib_20 | 49 | 13 | 2 | 904 | 有树 |
+| [TILETEMPLATEMETROCOUNT](tree_view/TILETEMPLATEMETROCOUNT.html) | startmenu | uib_19 | 51 | 13 | 2 | 917 | 有树 |
+| [TILETEMPLATEMETROCOUNTMODERN](tree_view/TILETEMPLATEMETROCOUNTMODERN.html) | startmenu | uib_20 | 48 | 12 | 2 | 904 | 有树 |
 | [FOLDERGRID](tree_view/FOLDERGRID.html) | startmenu | uib_46 | 47 | 26 | 1 | 1267 | 有树 |
 | [DATA](tree_view/DATA.html) | startmenu | uib_03 | 36 | 36 | 4 | 573 | 有树 |
 | [FOLDERGRIDMODEL](tree_view/FOLDERGRIDMODEL.html) | startmenu | uib_44 | 26 | 26 | 4 | 685 | 有树 |
-| [TILETEMPLATEFLIP](tree_view/TILETEMPLATEFLIP.html) | startmenu | uib_14 | 26 | 8 | 3 | 818 | 有树 |
-| [TILETEMPLATEADAPTIVE](tree_view/TILETEMPLATEADAPTIVE.html) | startmenu | uib_35 | 24 | 8 | 2 | 405 | 有树 |
+| [TILETEMPLATEFLIP](tree_view/TILETEMPLATEFLIP.html) | startmenu | uib_14 | 25 | 7 | 3 | 818 | 有树 |
 | [METROICONCOUNTINDICATOR](tree_view/METROICONCOUNTINDICATOR.html) | startmenu | uib_08 | 23 | 19 | 1 | 413 | 有树 |
+| [TILETEMPLATEADAPTIVE](tree_view/TILETEMPLATEADAPTIVE.html) | startmenu | uib_35 | 23 | 7 | 2 | 405 | 有树 |
 | [TILETEMPLATECALENDARMODERN](tree_view/TILETEMPLATECALENDARMODERN.html) | startmenu | uib_24 | 22 | 9 | 1 | 718 | 有树 |
-| [LISTHELPERS](tree_view/LISTHELPERS.html) | startmenu | uib_06 | 21 | 21 | 6 | 1043 | 有树 |
 | [TILETEMPLATECALENDAR](tree_view/TILETEMPLATECALENDAR.html) | startmenu | uib_23 | 21 | 9 | 1 | 678 | 有树 |
-| [TILETEMPLATEFLIPMODERN](tree_view/TILETEMPLATEFLIPMODERN.html) | startmenu | uib_15 | 19 | 4 | 2 | 614 | 有树 |
+| [LISTHELPERS](tree_view/LISTHELPERS.html) | startmenu | uib_06 | 20 | 20 | 6 | 1043 | 有树 |
+| [TILETEMPLATEFLIPMODERN](tree_view/TILETEMPLATEFLIPMODERN.html) | startmenu | uib_15 | 18 | 3 | 2 | 614 | 有树 |
 | [TILETEMPLATEFOLDER](tree_view/TILETEMPLATEFOLDER.html) | startmenu | uib_21 | 18 | 14 | 5 | 415 | 有树 |
 | [TILETEMPLATEDEEPLINK](tree_view/TILETEMPLATEDEEPLINK.html) | startmenu | uib_16 | 17 | 4 | 1 | 471 | 有树 |
 | [TILETEMPLATEDEEPLINKMODERN](tree_view/TILETEMPLATEDEEPLINKMODERN.html) | startmenu | uib_17 | 17 | 3 | 1 | 701 | 有树 |
-| [TILETEMPLATEPEOPLEMODERN](tree_view/TILETEMPLATEPEOPLEMODERN.html) | startmenu | uib_28 | 16 | 5 | 2 | 696 | 有树 |
 | [GRIDDROP](tree_view/GRIDDROP.html) | startmenu | uib_41 | 15 | 14 | 1 | 782 | 有树 |
-| [READERBOARDTEXT](tree_view/READERBOARDTEXT.html) | startmenu | uib_09 | 13 | 7 | 2 | 125 | 有树 |
-| [TILETEMPLATEAGILESTORE](tree_view/TILETEMPLATEAGILESTORE.html) | startmenu | uib_34 | 12 | 8 | 4 | 582 | 有树 |
+| [TILETEMPLATEPEOPLEMODERN](tree_view/TILETEMPLATEPEOPLEMODERN.html) | startmenu | uib_28 | 15 | 4 | 2 | 696 | 有树 |
+| [READERBOARDTEXT](tree_view/READERBOARDTEXT.html) | startmenu | uib_09 | 12 | 6 | 2 | 125 | 有树 |
 | [CELLTYPES](tree_view/CELLTYPES.html) | startmenu | uib_01 | 11 | 11 | 3 | 35 | 有树 |
 | [GRIDDRAGMODEL](tree_view/GRIDDRAGMODEL.html) | startmenu | uib_40 | 11 | 11 | 1 | 272 | 有树 |
 | [GRIDSCROLL](tree_view/GRIDSCROLL.html) | startmenu | uib_43 | 11 | 5 | 3 | 220 | 有树 |
+| [TILETEMPLATEAGILESTORE](tree_view/TILETEMPLATEAGILESTORE.html) | startmenu | uib_34 | 11 | 7 | 4 | 582 | 有树 |
 | [CONTROLS](tree_view/CONTROLS.html) | startmenu | uib_02 | 9 | 7 | 4 | 59 | 有树 |
 | [GRIDMODEL](tree_view/GRIDMODEL.html) | startmenu | uib_42 | 9 | 9 | 3 | 371 | 有树 |
 | [PERSONAHOST](tree_view/PERSONAHOST.html) | startmenu | uib_11 | 9 | 7 | 2 | 149 | 有树 |
@@ -534,7 +534,7 @@ ShellChrome 里还没在上面出现的界面（附录 A 是 3 个 dll 的全量
 | [TILETEMPLATECYCLEEX](tree_view/TILETEMPLATECYCLEEX.html) | startmenu | uib_18 | 1 | 1 | 1 | 134 | 有树 |
 | [TOKENTEMPLATE](tree_view/TOKENTEMPLATE.html) | startmenu | uib_13 | 1 | 1 | 4 | 373 | 有树 |
 | [TOKENTEMPLATES](tree_view/TOKENTEMPLATES.html) | startmenu | uib_32 | 1 | 1 | 0 | 0 | 空 |
-| [ANIMATIONS](tree_view/ANIMATIONS.html) | uixmobile | uib_00 | 728 | 293 | 18 | 5621 | 有树 |
+| [ANIMATIONS](tree_view/ANIMATIONS.html) | uixmobile | uib_00 | 727 | 292 | 18 | 5621 | 有树 |
 | [LIST](tree_view/LIST.html) | uixmobile | uib_17 | 415 | 264 | 55 | 10516 | 有树 |
 | [STYLES__uixmobile](tree_view/STYLES__uixmobile.html) | uixmobile | uib_38 | 397 | 394 | 198 | 6150 | 有树 |
 | [PAGE](tree_view/PAGE.html) | uixmobile | uib_22 | 209 | 156 | 46 | 4310 | 有树 |
@@ -546,7 +546,7 @@ ShellChrome 里还没在上面出现的界面（附录 A 是 3 个 dll 的全量
 | [MESSAGEBOXBASE](tree_view/MESSAGEBOXBASE.html) | uixmobile | uib_20 | 67 | 34 | 12 | 1334 | 有树 |
 | [POPUPCONTROL](tree_view/POPUPCONTROL.html) | uixmobile | uib_27 | 63 | 42 | 11 | 1277 | 有树 |
 | [SLIDER](tree_view/SLIDER.html) | uixmobile | uib_36 | 57 | 25 | 3 | 1015 | 有树 |
-| [DATEPICKER](tree_view/DATEPICKER.html) | uixmobile | uib_11 | 56 | 34 | 20 | 1524 | 有树 |
+| [DATEPICKER](tree_view/DATEPICKER.html) | uixmobile | uib_11 | 55 | 33 | 20 | 1524 | 有树 |
 | [LISTPICKER](tree_view/LISTPICKER.html) | uixmobile | uib_18 | 54 | 40 | 9 | 1258 | 有树 |
 | [READERBOARD](tree_view/READERBOARD.html) | uixmobile | uib_31 | 53 | 30 | 6 | 1199 | 有树 |
 | [TOGGLESWITCH](tree_view/TOGGLESWITCH.html) | uixmobile | uib_45 | 53 | 35 | 5 | 833 | 有树 |

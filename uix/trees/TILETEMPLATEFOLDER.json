@@ -21,7 +21,7 @@
  "rootInfo": [
   {
    "id": "n1",
-   "type": "this:FolderTileUnscaledConstants",
+   "type": "this:TILETEMPLATEFOLDER",
    "name": null,
    "subtree": 4
   },
@@ -106,9 +106,9 @@
  ],
  "nodes": {
   "n1": {
-   "type": "this:FolderTileUnscaledConstants",
+   "type": "this:TILETEMPLATEFOLDER",
    "typeIndex": null,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Content": [
      "n9"
@@ -118,7 +118,7 @@
   "n2": {
    "type": "CellSize",
    "typeIndex": 67,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Width": 2,
     "Height": 2,
@@ -129,7 +129,7 @@
   "n3": {
    "type": "CellSize",
    "typeIndex": 67,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Width": 4,
     "Height": 2
@@ -138,7 +138,7 @@
   "n4": {
    "type": "CellSize",
    "typeIndex": 67,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Width": 2,
     "Height": 2
@@ -147,7 +147,7 @@
   "n5": {
    "type": "CellSize",
    "typeIndex": 67,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Width": 3,
     "Height": 3
@@ -156,7 +156,7 @@
   "n6": {
    "type": "CellSize",
    "typeIndex": 67,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Width": 3,
     "Height": 2
@@ -165,7 +165,7 @@
   "n7": {
    "type": "CellSize",
    "typeIndex": 67,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Width": 6,
     "Height": 3
@@ -174,7 +174,7 @@
   "n8": {
    "type": "CellSize",
    "typeIndex": 67,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Width": 6,
     "Height": 2,
@@ -184,7 +184,7 @@
   "n9": {
    "type": "downloadState",
    "typeIndex": 189,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Children": [
      "n10",
@@ -195,7 +195,7 @@
   "n10": {
    "type": "GroupHeader",
    "typeIndex": 51,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Name": "HighContrastBorder"
    }
@@ -203,7 +203,7 @@
   "n11": {
    "type": "GroupHeaderDivider",
    "typeIndex": 205,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Name": "Content"
    }
@@ -211,7 +211,7 @@
   "n12": {
    "type": "FolderGridModel",
    "typeIndex": 93,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Context": "?sym#7",
     "TileModel": "n2",
@@ -221,19 +221,19 @@
   "n13": {
    "type": "GetIndexForEntryPoint",
    "typeIndex": 46,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {}
   },
   "n14": {
    "type": "GetIndexForEntryPoint",
    "typeIndex": 46,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {}
   },
   "n15": {
    "type": "List",
    "typeIndex": 64,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Priority": 2
    }
@@ -241,7 +241,7 @@
   "n16": {
    "type": "List",
    "typeIndex": 64,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {
     "Priority": 2
    }
@@ -249,13 +249,13 @@
   "n17": {
    "type": "moving",
    "typeIndex": 54,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {}
   },
   "n18": {
    "type": "Token",
    "typeIndex": 50,
-   "class": "FolderTileUnscaledConstants",
+   "class": null,
    "props": {}
   }
  },
@@ -266,56 +266,14 @@
   "TemplatePendingFolder",
   "FolderTileConstants"
  ],
- "classGroups": {
-  "FolderTileUnscaledConstants": {
-   "nodes": [
-    "n1",
-    "n2",
-    "n3",
-    "n4",
-    "n5",
-    "n6",
-    "n7",
-    "n8",
-    "n9",
-    "n10",
-    "n11",
-    "n12",
-    "n13",
-    "n14",
-    "n15",
-    "n16",
-    "n17",
-    "n18"
-   ],
-   "roots": [
-    "n1",
-    "n3",
-    "n4",
-    "n5",
-    "n6",
-    "n7",
-    "n8",
-    "n12",
-    "n13",
-    "n14",
-    "n15",
-    "n16",
-    "n17",
-    "n18"
-   ],
-   "this": "n1",
-   "content": [
-    "n9"
-   ]
-  }
- },
+ "classGroups": null,
+ "classwise": false,
  "meta": {
   "insns": 415,
   "steps": 300,
   "nodes": 18,
   "roots": 14,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
+  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
  }
 }

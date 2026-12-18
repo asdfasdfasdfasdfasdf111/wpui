@@ -68,22 +68,18 @@ def class_starts(path):
         return [(0, classes[0])]
     mins = {}
     for r in e.get("export_records") or []:
+        if not r.get("class"):
+            continue
         offs = [o for o in (r.get("initProps"), r.get("initLocals"), r.get("initContent"))
                 if o is not None and o != 0xFFFFFFFF]
         offs += list(r.get("initialEval") or []) + list(r.get("finalEval") or [])
         offs += list(r.get("refresh") or []) + list(r.get("offs") or [])
         if offs:
             mins.setdefault(r["class"], []).extend(offs)
+    if not mins:
+        # 没有 class 名的 record（uib_00 那种）就不猜 —— segment 投票在那儿是错的
+        return None
     pts = sorted(((min(v), k) for k, v in mins.items()), key=lambda t: t[0])
-    # 记录不全的 blob：用 classwise 的 segment 投票补边界（record 锚点优先）
-    seen = {k for _, k in pts}
-    for sg in (e.get("segments") or []):
-        c = sg.get("class_name")
-        if c and c not in seen:
-            pts.append((sg["pc0"], c))
-            seen.add(c)
-    pts = [x for x in pts if x[1]]
-    pts.sort(key=lambda t: (t[0], t[1] or ""))
     return pts if pts else None
 
 
@@ -641,10 +637,11 @@ def build_tree(path, tmpl_name=None):
 
     # ---- 按 class 分组（classwise.json） ---------------------------------
     groups = {}
-    for n in tvm.nodes:
-        groups.setdefault(n.cls or "(unassigned)", []).append(nidmap[n.id])
-    class_groups = {}
-    for g, ids in groups.items():
+    if tvm.cstarts:
+        for n in tvm.nodes:
+            groups.setdefault(n.cls or "(unassigned)", []).append(nidmap[n.id])
+    class_groups = {} if tvm.cstarts else None
+    for g, ids in (groups or {}).items():
         class_groups[g] = {
             "nodes": ids,
             "roots": [nidmap[r.id] for r in roots if (r.cls or "(unassigned)") == g],
@@ -671,6 +668,7 @@ def build_tree(path, tmpl_name=None):
         "nodes": nodes,
         "classes": classes,
         "classGroups": class_groups,
+        "classwise": bool(tvm.cstarts),
         "meta": {
             "insns": len(tvm.ins),
             "steps": len(tvm.trace),

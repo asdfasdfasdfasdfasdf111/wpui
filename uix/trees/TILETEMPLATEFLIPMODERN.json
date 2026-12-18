@@ -5,30 +5,23 @@
  "roots": [
   "n1",
   "n2",
-  "n3",
-  "n19"
+  "n18"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:TILETEMPLATEFLIPMODERN",
    "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n2",
-   "type": "this:StaticResources",
-   "name": null,
    "subtree": 16
   },
   {
-   "id": "n3",
+   "id": "n2",
    "type": "moving",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n19",
+   "id": "n18",
    "type": "AsyncHelper",
    "name": null,
    "subtree": 1
@@ -39,72 +32,66 @@
    "type": "this:TILETEMPLATEFLIPMODERN",
    "typeIndex": null,
    "class": null,
-   "props": {}
-  },
-  "n2": {
-   "type": "this:StaticResources",
-   "typeIndex": null,
-   "class": "StaticResources",
    "props": {
     "Content": [
-     "n4"
+     "n3"
     ]
    }
   },
-  "n3": {
+  "n2": {
    "type": "moving",
    "typeIndex": 54,
-   "class": "StaticResources",
+   "class": null,
    "props": {}
   },
-  "n4": {
+  "n3": {
    "type": "downloadState",
    "typeIndex": 189,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "Children": [
+     "n4",
+     "n12"
+    ]
+   }
+  },
+  "n4": {
+   "type": "GroupHeader",
+   "typeIndex": 51,
+   "class": null,
+   "props": {
+    "Name": "FrontPanel",
+    "Children": [
      "n5",
-     "n13"
+     "n6",
+     "n11"
     ]
    }
   },
   "n5": {
    "type": "GroupHeader",
    "typeIndex": 51,
-   "class": "StaticResources",
-   "props": {
-    "Name": "FrontPanel",
-    "Children": [
-     "n6",
-     "n7",
-     "n12"
-    ]
-   }
-  },
-  "n6": {
-   "type": "GroupHeader",
-   "typeIndex": 51,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "Name": "HighContrastBorder"
    }
   },
-  "n7": {
+  "n6": {
    "type": "downloadState",
    "typeIndex": 189,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "Layout": "Dock",
     "Children": [
-     "n8",
-     "n9"
+     "n7",
+     "n8"
     ]
    }
   },
-  "n8": {
+  "n7": {
    "type": "BadgeCountOrGlyph",
    "typeIndex": 202,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "Name": "Badge",
     "Alignment": [
@@ -116,10 +103,10 @@
     "AutomationId": "NotificationIndicator"
    }
   },
-  "n9": {
+  "n8": {
    "type": "downloadState",
    "typeIndex": 189,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "Name": "ShortNameTextPanel",
     "Alignment": [
@@ -128,34 +115,34 @@
     ],
     "LayoutInput": "Client",
     "Children": [
-     "n10"
+     "n9"
     ]
    }
   },
-  "n10": {
+  "n9": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "Name": "ShortNameText",
     "BoundsType": 7,
     "FadeSize": 0.0,
-    "Style": "n11"
+    "Style": "n10"
    }
   },
-  "n11": {
+  "n10": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "FontFace": "?static.FontFaceNormal",
     "FontSize": "?static.TileTemplateTileTitleFontSize"
    }
   },
-  "n12": {
+  "n11": {
    "type": "GroupHeader",
    "typeIndex": 51,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "Name": "FrontImage",
     "SizingPolicy": 3,
@@ -164,42 +151,42 @@
     "ErrorImage": null
    }
   },
-  "n13": {
+  "n12": {
    "type": "GroupHeader",
    "typeIndex": 51,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "Name": "BackPanel",
     "Children": [
-     "n14",
-     "n15"
+     "n13",
+     "n14"
     ]
    }
   },
-  "n14": {
+  "n13": {
    "type": "GroupHeader",
    "typeIndex": 51,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "Name": "BackHighContrastBorder"
    }
   },
-  "n15": {
+  "n14": {
    "type": "downloadState",
    "typeIndex": 189,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "Name": "BackPanelContent",
     "Children": [
-     "n16",
-     "n18"
+     "n15",
+     "n17"
     ]
    }
   },
-  "n16": {
+  "n15": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "Name": "BackShortNameText",
     "Alignment": [
@@ -208,22 +195,22 @@
     ],
     "BoundsType": 7,
     "FadeSize": 0.0,
-    "Style": "n17"
+    "Style": "n16"
    }
   },
-  "n17": {
+  "n16": {
    "type": "RecentlyAlpha",
    "typeIndex": 63,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "FontFace": "?static.FontFaceNormal",
     "FontSize": "?static.TileTemplateTileTitleFontSize"
    }
   },
-  "n18": {
+  "n17": {
    "type": "MultiLineText",
    "typeIndex": 213,
-   "class": "StaticResources",
+   "class": null,
    "props": {
     "Name": "MultiLineText",
     "Alignment": [
@@ -232,10 +219,10 @@
     ]
    }
   },
-  "n19": {
+  "n18": {
    "type": "AsyncHelper",
    "typeIndex": 97,
-   "class": "StaticResources",
+   "class": null,
    "props": {}
   }
  },
@@ -243,55 +230,14 @@
   "TemplateFlipModern",
   "StaticResources"
  ],
- "classGroups": {
-  "(unassigned)": {
-   "nodes": [
-    "n1"
-   ],
-   "roots": [
-    "n1"
-   ],
-   "this": null,
-   "content": null
-  },
-  "StaticResources": {
-   "nodes": [
-    "n2",
-    "n3",
-    "n4",
-    "n5",
-    "n6",
-    "n7",
-    "n8",
-    "n9",
-    "n10",
-    "n11",
-    "n12",
-    "n13",
-    "n14",
-    "n15",
-    "n16",
-    "n17",
-    "n18",
-    "n19"
-   ],
-   "roots": [
-    "n2",
-    "n3",
-    "n19"
-   ],
-   "this": "n2",
-   "content": [
-    "n4"
-   ]
-  }
- },
+ "classGroups": null,
+ "classwise": false,
  "meta": {
   "insns": 614,
   "steps": 529,
-  "nodes": 19,
-  "roots": 4,
+  "nodes": 18,
+  "roots": 3,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
+  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
  }
 }

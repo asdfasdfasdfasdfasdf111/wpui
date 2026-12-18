@@ -150,7 +150,7 @@ def main():
     A("")
     A("状态图例：**有树** = 有 `trees/<NAME>.json`（+ `tree_view/<NAME>.html`）；"
       "**无树** = blob 有对象区（`objectStart<objectEnd`）但还没生成树（树只铺了 startmenu / ShellChrome / uixmobile 三个 dll）；"
-      "**空** = `objectStart==objectEnd`（tag=0 的常量/类型表，没有字节码 —— 其中 6 个仍生成了 1 个 `this` 节点的空树）。")
+      "**空** = `objectStart==objectEnd`（tag=0 的常量/类型表，没有字节码 —— 其中 %d 个仍生成了 1 个 `this` 节点的空树）。" % n_empty_tree)
     A("")
     A("| 数字 | 值 |")
     A("|---|---:|")

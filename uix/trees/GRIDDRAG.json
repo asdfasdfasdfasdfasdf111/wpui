@@ -8,15 +8,15 @@
   "n3",
   "n4",
   "n5",
-  "n6",
+  "n7",
   "n8",
-  "n9",
+  "n10",
   "n11",
-  "n12",
+  "n19",
   "n20",
   "n21",
   "n22",
-  "n23",
+  "n25",
   "n26",
   "n27",
   "n28",
@@ -27,9 +27,9 @@
   "n33",
   "n34",
   "n35",
-  "n36",
-  "n38",
-  "n41",
+  "n37",
+  "n40",
+  "n47",
   "n48",
   "n49",
   "n50",
@@ -48,21 +48,20 @@
   "n63",
   "n64",
   "n65",
-  "n66",
-  "n67"
+  "n66"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:GRIDDRAG",
    "name": null,
-   "subtree": 1
+   "subtree": 18
   },
   {
    "id": "n2",
-   "type": "this:Styles",
+   "type": "CellSize",
    "name": null,
-   "subtree": 18
+   "subtree": 1
   },
   {
    "id": "n3",
@@ -74,29 +73,29 @@
    "id": "n4",
    "type": "CellSize",
    "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n5",
-   "type": "CellSize",
-   "name": null,
    "subtree": 2
   },
   {
-   "id": "n6",
+   "id": "n5",
    "type": "AccessibleClearButton",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n8",
+   "id": "n7",
    "type": "List",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n9",
+   "id": "n8",
    "type": "CellSize",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n10",
+   "type": "ListNoIndicatorStyle",
    "name": null,
    "subtree": 1
   },
@@ -107,20 +106,20 @@
    "subtree": 1
   },
   {
-   "id": "n12",
-   "type": "ListNoIndicatorStyle",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n20",
+   "id": "n19",
    "type": "GridInteractivityHelper",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n21",
+   "id": "n20",
    "type": "List",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n21",
+   "type": "CellRectangle",
    "name": null,
    "subtree": 1
   },
@@ -131,8 +130,8 @@
    "subtree": 1
   },
   {
-   "id": "n23",
-   "type": "CellRectangle",
+   "id": "n25",
+   "type": "AppListModel",
    "name": null,
    "subtree": 1
   },
@@ -144,9 +143,9 @@
   },
   {
    "id": "n27",
-   "type": "AppListModel",
+   "type": "ListNoIndicatorStyle",
    "name": null,
-   "subtree": 1
+   "subtree": 2
   },
   {
    "id": "n28",
@@ -192,55 +191,55 @@
   },
   {
    "id": "n35",
-   "type": "ListNoIndicatorStyle",
-   "name": null,
-   "subtree": 2
-  },
-  {
-   "id": "n36",
    "type": "PopupManager",
    "name": "Clicker",
    "subtree": 1
   },
   {
-   "id": "n38",
+   "id": "n37",
    "type": "BorderlessButtonStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n41",
+   "id": "n40",
    "type": "Content",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n48",
+   "id": "n47",
    "type": "BorderlessButtonStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n49",
+   "id": "n48",
    "type": "UnpinTileImageButtonStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n50",
+   "id": "n49",
    "type": "LargeSizeTileImageButtonStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n51",
+   "id": "n50",
    "type": "MediumSizeTileImageButtonStyle",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n52",
+   "id": "n51",
    "type": "SmallSizeTileImageButtonStyle",
+   "name": null,
+   "subtree": 1
+  },
+  {
+   "id": "n52",
+   "type": "Styles",
    "name": null,
    "subtree": 1
   },
@@ -252,7 +251,7 @@
   },
   {
    "id": "n54",
-   "type": "Styles",
+   "type": "Content",
    "name": null,
    "subtree": 1
   },
@@ -324,12 +323,6 @@
   },
   {
    "id": "n66",
-   "type": "Content",
-   "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n67",
    "type": "ApplicationsListGroupHeader",
    "name": "ChangeSizeArrowRotate",
    "subtree": 3
@@ -340,131 +333,125 @@
    "type": "this:GRIDDRAG",
    "typeIndex": null,
    "class": null,
-   "props": {}
-  },
-  "n2": {
-   "type": "this:Styles",
-   "typeIndex": null,
-   "class": "Styles",
    "props": {
     "Content": [
-     "n13",
-     "n39",
-     "n42"
+     "n12",
+     "n38",
+     "n41"
     ],
     "Input": [
-     "n40"
+     "n39"
     ]
    }
+  },
+  "n2": {
+   "type": "CellSize",
+   "typeIndex": 67,
+   "class": null,
+   "props": {}
   },
   "n3": {
    "type": "CellSize",
    "typeIndex": 67,
-   "class": "Styles",
+   "class": null,
    "props": {}
   },
   "n4": {
    "type": "CellSize",
    "typeIndex": 67,
-   "class": "Styles",
-   "props": {}
+   "class": null,
+   "props": {
+    "NextSize": "n9"
+   }
   },
   "n5": {
-   "type": "CellSize",
-   "typeIndex": 67,
-   "class": "Styles",
+   "type": "AccessibleClearButton",
+   "typeIndex": 30,
+   "class": null,
    "props": {
-    "NextSize": "n10"
+    "Value": false
    }
   },
   "n6": {
    "type": "AccessibleClearButton",
    "typeIndex": 30,
-   "class": "Styles",
-   "props": {
-    "Value": false
-   }
-  },
-  "n7": {
-   "type": "AccessibleClearButton",
-   "typeIndex": 30,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Value": true
    }
   },
-  "n8": {
+  "n7": {
    "type": "List",
    "typeIndex": 64,
-   "class": "Styles",
+   "class": null,
    "props": {}
   },
-  "n9": {
+  "n8": {
    "type": "CellSize",
    "typeIndex": 67,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Width": "?sym#24",
     "Height": "?sym#25"
    }
   },
-  "n10": {
+  "n9": {
    "type": "CellSize",
    "typeIndex": 67,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Width": 4,
     "Height": 2
    }
   },
+  "n10": {
+   "type": "ListNoIndicatorStyle",
+   "typeIndex": 238,
+   "class": null,
+   "props": {}
+  },
   "n11": {
    "type": "ListNoIndicatorStyle",
    "typeIndex": 238,
-   "class": "Styles",
+   "class": null,
    "props": {}
   },
   "n12": {
-   "type": "ListNoIndicatorStyle",
-   "typeIndex": 238,
-   "class": "Styles",
-   "props": {}
-  },
-  "n13": {
    "type": "downloadState",
    "typeIndex": 189,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Layout": "Form",
     "Children": [
+     "n13",
      "n14",
      "n15",
-     "n16",
-     "n18"
+     "n17"
     ]
    }
   },
-  "n14": {
+  "n13": {
    "type": "AdornerTouchPanel",
    "typeIndex": 78,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Name": "UnpinButtonTouchPanel",
     "LayoutInput": "?sym#9"
    }
   },
-  "n15": {
+  "n14": {
    "type": "AdornerTouchPanel",
    "typeIndex": 78,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Name": "ChangeSizeButtonTouchPanel",
     "LayoutInput": "?sym#10"
    }
   },
-  "n16": {
+  "n15": {
    "type": "StyledImageButton",
    "typeIndex": 242,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Name": "UnpinButton",
     "Clicked": "?prop#308",
@@ -476,13 +463,13 @@
      1
     ],
     "AccessibleVisibility": 1,
-    "LayoutInput": "n17"
+    "LayoutInput": "n16"
    }
   },
-  "n17": {
+  "n16": {
    "type": "GroupHeaderContent",
    "typeIndex": 245,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Top": [
      3076,
@@ -496,13 +483,13 @@
     ]
    }
   },
-  "n18": {
+  "n17": {
    "type": "StyledImageButton",
    "typeIndex": 242,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Name": "ChangeSizeButton",
-    "Clicked": "n7",
+    "Clicked": "n6",
     "Style": "?static.BorderlessButtonStyle",
     "AutomationId": "ChangeSizeButton",
     "Alignment": [
@@ -510,16 +497,16 @@
      3
     ],
     "AccessibleVisibility": 1,
-    "LayoutInput": "n19",
+    "LayoutInput": "n18",
     "Animations": [
      "?static.ChangeSizeArrowRotate"
     ]
    }
   },
-  "n19": {
+  "n18": {
    "type": "GroupHeaderContent",
    "typeIndex": 245,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Bottom": [
      3076,
@@ -533,18 +520,18 @@
     ]
    }
   },
-  "n20": {
+  "n19": {
    "type": "GridInteractivityHelper",
    "typeIndex": 88,
-   "class": "Styles",
+   "class": null,
    "props": {
     "BackgroundImage": "?prop#348"
    }
   },
-  "n21": {
+  "n20": {
    "type": "List",
    "typeIndex": 64,
-   "class": "Styles",
+   "class": null,
    "props": {
     "MaximumSize": [
      30.0,
@@ -552,10 +539,10 @@
     ]
    }
   },
-  "n22": {
+  "n21": {
    "type": "CellRectangle",
    "typeIndex": 172,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Interval": 100,
     "AutoRepeat": false,
@@ -567,150 +554,150 @@
     ]
    }
   },
-  "n23": {
+  "n22": {
    "type": "CellRectangle",
    "typeIndex": 172,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Interval": 100,
     "AutoRepeat": false
    }
   },
+  "n23": {
+   "type": "AccessibleApplicationItem",
+   "typeIndex": 91,
+   "class": null,
+   "props": {}
+  },
   "n24": {
    "type": "AccessibleApplicationItem",
    "typeIndex": 91,
-   "class": "Styles",
+   "class": null,
    "props": {}
   },
   "n25": {
-   "type": "AccessibleApplicationItem",
-   "typeIndex": 91,
-   "class": "Styles",
-   "props": {}
+   "type": "AppListModel",
+   "typeIndex": 140,
+   "class": null,
+   "props": {
+    "ContributesToWidth": false,
+    "ContributesToHeight": false
+   }
   },
   "n26": {
    "type": "AppListModel",
    "typeIndex": 140,
-   "class": "Styles",
+   "class": null,
    "props": {
     "ContributesToWidth": false,
     "ContributesToHeight": false
    }
   },
   "n27": {
-   "type": "AppListModel",
-   "typeIndex": 140,
-   "class": "Styles",
+   "type": "ListNoIndicatorStyle",
+   "typeIndex": 238,
+   "class": null,
    "props": {
-    "ContributesToWidth": false,
-    "ContributesToHeight": false
+    "Id": "n23",
+    "Percent": 0.0,
+    "Offset": -16.0
    }
   },
   "n28": {
    "type": "ListNoIndicatorStyle",
    "typeIndex": 238,
-   "class": "Styles",
+   "class": null,
    "props": {
-    "Id": "n24",
-    "Percent": 0.0,
+    "Id": "n23",
+    "Percent": 1.0,
     "Offset": -16.0
    }
   },
   "n29": {
    "type": "ListNoIndicatorStyle",
    "typeIndex": 238,
-   "class": "Styles",
+   "class": null,
    "props": {
-    "Id": "n24",
-    "Percent": 1.0,
-    "Offset": -16.0
+    "Id": "n23",
+    "Percent": 0.0,
+    "Offset": 0.0
    }
   },
   "n30": {
    "type": "ListNoIndicatorStyle",
    "typeIndex": 238,
-   "class": "Styles",
+   "class": null,
    "props": {
-    "Id": "n24",
-    "Percent": 0.0,
+    "Id": "n23",
+    "Percent": 1.0,
     "Offset": 0.0
    }
   },
   "n31": {
    "type": "ListNoIndicatorStyle",
    "typeIndex": 238,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Id": "n24",
-    "Percent": 1.0,
+    "Percent": 0.0,
     "Offset": 0.0
    }
   },
   "n32": {
    "type": "ListNoIndicatorStyle",
    "typeIndex": 238,
-   "class": "Styles",
+   "class": null,
    "props": {
-    "Id": "n25",
-    "Percent": 0.0,
+    "Id": "n24",
+    "Percent": 1.0,
     "Offset": 0.0
    }
   },
   "n33": {
    "type": "ListNoIndicatorStyle",
    "typeIndex": 238,
-   "class": "Styles",
+   "class": null,
    "props": {
-    "Id": "n25",
-    "Percent": 1.0,
+    "Id": "n24",
+    "Percent": 0.0,
     "Offset": 0.0
    }
   },
   "n34": {
    "type": "ListNoIndicatorStyle",
    "typeIndex": 238,
-   "class": "Styles",
+   "class": null,
    "props": {
-    "Id": "n25",
-    "Percent": 0.0,
-    "Offset": 0.0
-   }
-  },
-  "n35": {
-   "type": "ListNoIndicatorStyle",
-   "typeIndex": 238,
-   "class": "Styles",
-   "props": {
-    "Id": "n25",
+    "Id": "n24",
     "Percent": 1.0,
     "Offset": 0.0
    }
   },
-  "n36": {
+  "n35": {
    "type": "PopupManager",
    "typeIndex": 239,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Name": "Clicker",
     "HandlerStage": 6
    }
   },
-  "n37": {
+  "n36": {
    "type": "List",
    "typeIndex": 64,
-   "class": "Styles",
+   "class": null,
+   "props": {}
+  },
+  "n37": {
+   "type": "BorderlessButtonStyle",
+   "typeIndex": 75,
+   "class": null,
    "props": {}
   },
   "n38": {
-   "type": "BorderlessButtonStyle",
-   "typeIndex": 75,
-   "class": "Styles",
-   "props": {}
-  },
-  "n39": {
    "type": "downloadState",
    "typeIndex": 189,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Name": "DragAlpha",
     "Alignment": [
@@ -719,30 +706,30 @@
     ]
    }
   },
-  "n40": {
+  "n39": {
    "type": "PopupManager",
    "typeIndex": 239,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Name": "Clicker",
     "HandlerStage": 3,
     "ClickType": 105,
-    "Command": "n37"
+    "Command": "n36"
    }
   },
-  "n41": {
+  "n40": {
    "type": "Content",
    "typeIndex": 17,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets,32px!EA3A",
     "TintColor": "?get"
    }
   },
-  "n42": {
+  "n41": {
    "type": "downloadState",
    "typeIndex": 189,
-   "class": "Styles",
+   "class": null,
    "props": {
     "ChildAlignment": [
      2,
@@ -753,17 +740,17 @@
      2
     ],
     "Children": [
+     "n42",
      "n43",
      "n44",
-     "n45",
-     "n46"
+     "n45"
     ]
    }
   },
-  "n43": {
+  "n42": {
    "type": "GroupHeader",
    "typeIndex": 51,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Name": "Unpin",
     "Margins": [
@@ -774,87 +761,96 @@
     ]
    }
   },
-  "n44": {
+  "n43": {
    "type": "Invoke_Invoke",
    "typeIndex": 191,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Name": "LargeSize"
    }
   },
-  "n45": {
+  "n44": {
    "type": "GroupHeader",
    "typeIndex": 51,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Name": "MediumSize"
    }
   },
-  "n46": {
+  "n45": {
    "type": "downloadState",
    "typeIndex": 189,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Name": "DragAlpha",
     "Children": [
-     "n47"
+     "n46"
     ]
    }
   },
-  "n47": {
+  "n46": {
    "type": "GroupHeader",
    "typeIndex": 51,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Name": "SmallSize"
    }
   },
-  "n48": {
+  "n47": {
    "type": "BorderlessButtonStyle",
    "typeIndex": 75,
-   "class": "Styles",
+   "class": null,
+   "props": {}
+  },
+  "n48": {
+   "type": "UnpinTileImageButtonStyle",
+   "typeIndex": 81,
+   "class": null,
    "props": {}
   },
   "n49": {
-   "type": "UnpinTileImageButtonStyle",
-   "typeIndex": 81,
-   "class": "Styles",
+   "type": "LargeSizeTileImageButtonStyle",
+   "typeIndex": 82,
+   "class": null,
    "props": {}
   },
   "n50": {
-   "type": "LargeSizeTileImageButtonStyle",
-   "typeIndex": 82,
-   "class": "Styles",
+   "type": "MediumSizeTileImageButtonStyle",
+   "typeIndex": 83,
+   "class": null,
    "props": {}
   },
   "n51": {
-   "type": "MediumSizeTileImageButtonStyle",
-   "typeIndex": 83,
-   "class": "Styles",
+   "type": "SmallSizeTileImageButtonStyle",
+   "typeIndex": 84,
+   "class": null,
    "props": {}
   },
   "n52": {
-   "type": "SmallSizeTileImageButtonStyle",
-   "typeIndex": 84,
-   "class": "Styles",
+   "type": "Styles",
+   "typeIndex": 7,
+   "class": null,
    "props": {}
   },
   "n53": {
    "type": "Styles",
    "typeIndex": 7,
-   "class": "Styles",
+   "class": null,
    "props": {}
   },
   "n54": {
-   "type": "Styles",
-   "typeIndex": 7,
-   "class": "Styles",
-   "props": {}
+   "type": "Content",
+   "typeIndex": 17,
+   "class": null,
+   "props": {
+    "Source": "glyphs://Segoe MDL2 Assets,32px!E91F",
+    "TintColor": "?get"
+   }
   },
   "n55": {
    "type": "Content",
    "typeIndex": 17,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets,32px!E91F",
     "TintColor": "?get"
@@ -863,16 +859,15 @@
   "n56": {
    "type": "Content",
    "typeIndex": 17,
-   "class": "Styles",
+   "class": null,
    "props": {
-    "Source": "glyphs://Segoe MDL2 Assets,32px!E91F",
-    "TintColor": "?get"
+    "FlowDirection": 0
    }
   },
   "n57": {
    "type": "Content",
    "typeIndex": 17,
-   "class": "Styles",
+   "class": null,
    "props": {
     "FlowDirection": 0
    }
@@ -880,15 +875,16 @@
   "n58": {
    "type": "Content",
    "typeIndex": 17,
-   "class": "Styles",
+   "class": null,
    "props": {
-    "FlowDirection": 0
+    "Source": "glyphs://Segoe MDL2 Assets,16px!E77A",
+    "TintColor": "?get"
    }
   },
   "n59": {
    "type": "Content",
    "typeIndex": 17,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets,16px!E77A",
     "TintColor": "?get"
@@ -897,16 +893,16 @@
   "n60": {
    "type": "Content",
    "typeIndex": 17,
-   "class": "Styles",
+   "class": null,
    "props": {
-    "Source": "glyphs://Segoe MDL2 Assets,16px!E77A",
+    "Source": "glyphs://Segoe MDL2 Assets,16px!E7EA",
     "TintColor": "?get"
    }
   },
   "n61": {
    "type": "Content",
    "typeIndex": 17,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets,16px!E7EA",
     "TintColor": "?get"
@@ -915,16 +911,16 @@
   "n62": {
    "type": "Content",
    "typeIndex": 17,
-   "class": "Styles",
+   "class": null,
    "props": {
-    "Source": "glyphs://Segoe MDL2 Assets,16px!E7EA",
+    "Source": "glyphs://Segoe MDL2 Assets,16px!E742",
     "TintColor": "?get"
    }
   },
   "n63": {
    "type": "Content",
    "typeIndex": 17,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets,16px!E742",
     "TintColor": "?get"
@@ -933,56 +929,47 @@
   "n64": {
    "type": "Content",
    "typeIndex": 17,
-   "class": "Styles",
+   "class": null,
    "props": {
-    "Source": "glyphs://Segoe MDL2 Assets,16px!E742",
+    "Source": "glyphs://Segoe MDL2 Assets,16px!E741",
     "TintColor": "?get"
    }
   },
   "n65": {
    "type": "Content",
    "typeIndex": 17,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Source": "glyphs://Segoe MDL2 Assets,16px!E741",
     "TintColor": "?get"
    }
   },
   "n66": {
-   "type": "Content",
-   "typeIndex": 17,
-   "class": "Styles",
-   "props": {
-    "Source": "glyphs://Segoe MDL2 Assets,16px!E741",
-    "TintColor": "?get"
-   }
-  },
-  "n67": {
    "type": "ApplicationsListGroupHeader",
    "typeIndex": 31,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Name": "ChangeSizeArrowRotate",
     "Type": 7,
     "Keyframes": [
-     "n68",
-     "n69"
+     "n67",
+     "n68"
     ]
    }
   },
-  "n68": {
+  "n67": {
    "type": "FocusScrollPosition",
    "typeIndex": 168,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Time": 0.0,
     "RelativeTo": 1
    }
   },
-  "n69": {
+  "n68": {
    "type": "FocusScrollPosition",
    "typeIndex": 168,
-   "class": "Styles",
+   "class": null,
    "props": {
     "Time": 0.20000000298023224,
     "RelativeTo": 3
@@ -1004,150 +991,14 @@
   "SmallSizeTileImageButtonStyle",
   "Animations"
  ],
- "classGroups": {
-  "(unassigned)": {
-   "nodes": [
-    "n1"
-   ],
-   "roots": [
-    "n1"
-   ],
-   "this": null,
-   "content": null
-  },
-  "Styles": {
-   "nodes": [
-    "n2",
-    "n3",
-    "n4",
-    "n5",
-    "n6",
-    "n7",
-    "n8",
-    "n9",
-    "n10",
-    "n11",
-    "n12",
-    "n13",
-    "n14",
-    "n15",
-    "n16",
-    "n17",
-    "n18",
-    "n19",
-    "n20",
-    "n21",
-    "n22",
-    "n23",
-    "n24",
-    "n25",
-    "n26",
-    "n27",
-    "n28",
-    "n29",
-    "n30",
-    "n31",
-    "n32",
-    "n33",
-    "n34",
-    "n35",
-    "n36",
-    "n37",
-    "n38",
-    "n39",
-    "n40",
-    "n41",
-    "n42",
-    "n43",
-    "n44",
-    "n45",
-    "n46",
-    "n47",
-    "n48",
-    "n49",
-    "n50",
-    "n51",
-    "n52",
-    "n53",
-    "n54",
-    "n55",
-    "n56",
-    "n57",
-    "n58",
-    "n59",
-    "n60",
-    "n61",
-    "n62",
-    "n63",
-    "n64",
-    "n65",
-    "n66",
-    "n67",
-    "n68",
-    "n69"
-   ],
-   "roots": [
-    "n2",
-    "n3",
-    "n4",
-    "n5",
-    "n6",
-    "n8",
-    "n9",
-    "n11",
-    "n12",
-    "n20",
-    "n21",
-    "n22",
-    "n23",
-    "n26",
-    "n27",
-    "n28",
-    "n29",
-    "n30",
-    "n31",
-    "n32",
-    "n33",
-    "n34",
-    "n35",
-    "n36",
-    "n38",
-    "n41",
-    "n48",
-    "n49",
-    "n50",
-    "n51",
-    "n52",
-    "n53",
-    "n54",
-    "n55",
-    "n56",
-    "n57",
-    "n58",
-    "n59",
-    "n60",
-    "n61",
-    "n62",
-    "n63",
-    "n64",
-    "n65",
-    "n66",
-    "n67"
-   ],
-   "this": "n2",
-   "content": [
-    "n13",
-    "n39",
-    "n42"
-   ]
-  }
- },
+ "classGroups": null,
+ "classwise": false,
  "meta": {
   "insns": 1121,
   "steps": 975,
-  "nodes": 69,
-  "roots": 47,
+  "nodes": 68,
+  "roots": 46,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
+  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
  }
 }

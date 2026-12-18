@@ -1800,3 +1800,25 @@ properties/methods 后按记录长度推进）；记录后半段=剩余 57% 段�
 
 结论：class 边界用 `export_records[i]`（== class i）的 initContent/initProps/initLocals 最直接；
 `initContent` 处那条 ConstructObject 的类型 = 该 class 的 content 根（不是类名）；每 class 的 symbol 槽从 0 起。
+
+## ★「相对 objectStart」口径回灌：depth-tagged script id 仍**不是** offset（uix-sections, 2026-12-18 夜）
+
+按 lead 的结论（export 记录里是**相对 objectStart** 的偏移）把手上所有 offset 类字段重测了一遍：
+
+- **先复验 lead 的口径（成立）**：
+  · uib_10 的 `0x660` 那张普通 u32 数组：`0 | 8 | 447,455,468,478,498,533,558,602` → 8/8 全是指令边界（相对）✓；
+  · uib_31 `0x58`: `ff ff ff ff | A=1032 | B=854 | 0 | 7 | 262,268,278,311,346,450,474` → A/B 与 7 个值相对全部落在边界 ✓
+  · 判据自检：uib_00 的 277 个跳转 target 在**相对**边界集上 277/277 命中（绝对集只 18）→ 边界集无误。
+- **depth-tagged (`v = off | depth<<27`) 重测：不成立**
+  · 等价性：`v ∈ 相对边界` ⇔ `v+objectStart ∈ 绝对边界`（同一条件，逐值验证 True）→ 我四轮报的 43/130 本来就是「相对」口径，不是没加 objectStart。
+  · 全 48 文件（uib_47 除外）：depth-tagged 值落在**相对**边界 = **42.5%**（3068 值中 1304），baseline（边界占 object 的比例）≈30% → 只有很弱的富集；
+    按 depth 拆：d1 33%（≈baseline）、d2 48%、d5 65%、d6 73%、d8 72%（小样本）；**没有任何连续 run 是 100% 命中**。
+  · 也试过用 lead 找到的 class 起点做基址（uib_10 的 1613/1985/5360…）：命中率没有提升（50/32/24…）。
+  · 结论：`off|depth<<27` 的 off **不是** 对象区字节偏移（两种口径都不行）→ 别拿它当入口。
+- **顺带纠一个我自己的坑**：四轮那个「uib_00 130 个 depth-tagged 值、-1 分 7 组」是**按 1 字节步长**扫出来的（含错位读，虚高）。
+  按 4 字节对齐重扫，uib_00 是 align0:116 / align1:48 / align2:23 / align3:25（各 alignment 都是大杂烩，混着 0 值和别的表），
+  所以「组数=class 数」从一开始就不成立。
+- **op50 的 handler 形参**（uib_00 131 个）同样是 `off|depth<<27`（depth 1:51 / 2:30 / 3:38 / 4:12）→ off 落边界只有 23/131（≈随机），
+  平移过 0..2000 也找不到基址（最好 34/131）→ 同一结论。
+- 下一步：走 op51 `(a,b)` 的 listenerIndex 区间 → 找 listener 记录表里那些 script id 的存储形态，
+  确认 WP 是否把「脚本地址」换成了另一种索引（比如 listener/script 表下标）。

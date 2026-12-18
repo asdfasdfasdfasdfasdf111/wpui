@@ -9,54 +9,47 @@
   "n4",
   "n5",
   "n6",
-  "n7",
-  "n8"
+  "n7"
  ],
  "rootInfo": [
   {
    "id": "n1",
    "type": "this:TILETEMPLATEAGILESTORE",
    "name": null,
-   "subtree": 1
-  },
-  {
-   "id": "n2",
-   "type": "this:AgileStoreMetroIconCountModel",
-   "name": null,
    "subtree": 5
   },
   {
-   "id": "n3",
+   "id": "n2",
    "type": "moving",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n4",
+   "id": "n3",
    "type": "AgileStoreMetroIconCountModel",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n5",
+   "id": "n4",
    "type": "GetIndexForEntryPoint",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n6",
+   "id": "n5",
    "type": "List",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n7",
+   "id": "n6",
    "type": "moving",
    "name": null,
    "subtree": 1
   },
   {
-   "id": "n8",
+   "id": "n7",
    "type": "ClearButton",
    "name": null,
    "subtree": 1
@@ -67,25 +60,19 @@
    "type": "this:TILETEMPLATEAGILESTORE",
    "typeIndex": null,
    "class": null,
-   "props": {}
-  },
-  "n2": {
-   "type": "this:AgileStoreMetroIconCountModel",
-   "typeIndex": null,
-   "class": "AgileStoreMetroIconCountModel",
    "props": {
     "Content": [
-     "n9"
+     "n8"
     ]
    }
   },
-  "n3": {
+  "n2": {
    "type": "moving",
    "typeIndex": 54,
    "class": null,
    "props": {}
   },
-  "n4": {
+  "n3": {
    "type": "AgileStoreMetroIconCountModel",
    "typeIndex": 110,
    "class": null,
@@ -97,7 +84,7 @@
     "TileSize": "?sym#3"
    }
   },
-  "n5": {
+  "n4": {
    "type": "GetIndexForEntryPoint",
    "typeIndex": 46,
    "class": null,
@@ -111,30 +98,42 @@
     }
    }
   },
-  "n6": {
+  "n5": {
    "type": "List",
    "typeIndex": 64,
    "class": null,
    "props": {}
   },
-  "n7": {
+  "n6": {
    "type": "moving",
    "typeIndex": 54,
    "class": null,
    "props": {}
   },
-  "n8": {
+  "n7": {
    "type": "ClearButton",
    "typeIndex": 4,
-   "class": "AgileStoreMetroIconCountModel",
+   "class": null,
    "props": {}
   },
-  "n9": {
+  "n8": {
    "type": "GroupHeader",
    "typeIndex": 51,
-   "class": "AgileStoreMetroIconCountModel",
+   "class": null,
    "props": {
     "Name": "PropertiesChanged",
+    "Children": [
+     "n9"
+    ]
+   }
+  },
+  "n9": {
+   "type": "ApplicationOrderRefreshPending",
+   "typeIndex": 225,
+   "class": null,
+   "props": {
+    "Orientation": 0,
+    "FadeSize": 0.0,
     "Children": [
      "n10"
     ]
@@ -143,9 +142,9 @@
   "n10": {
    "type": "ApplicationOrderRefreshPending",
    "typeIndex": 225,
-   "class": "AgileStoreMetroIconCountModel",
+   "class": null,
    "props": {
-    "Orientation": 0,
+    "Orientation": 1,
     "FadeSize": 0.0,
     "Children": [
      "n11"
@@ -153,21 +152,9 @@
    }
   },
   "n11": {
-   "type": "ApplicationOrderRefreshPending",
-   "typeIndex": 225,
-   "class": "AgileStoreMetroIconCountModel",
-   "props": {
-    "Orientation": 1,
-    "FadeSize": 0.0,
-    "Children": [
-     "n12"
-    ]
-   }
-  },
-  "n12": {
    "type": "MetroIconCountIndicator",
    "typeIndex": 96,
-   "class": "AgileStoreMetroIconCountModel",
+   "class": null,
    "props": {
     "Name": "Context",
     "AutomationId": "IconCountIndicator",
@@ -195,52 +182,14 @@
   "AgileStoreMetroIconCount",
   "Constants"
  ],
- "classGroups": {
-  "(unassigned)": {
-   "nodes": [
-    "n1",
-    "n3",
-    "n4",
-    "n5",
-    "n6",
-    "n7"
-   ],
-   "roots": [
-    "n1",
-    "n3",
-    "n4",
-    "n5",
-    "n6",
-    "n7"
-   ],
-   "this": null,
-   "content": null
-  },
-  "AgileStoreMetroIconCountModel": {
-   "nodes": [
-    "n2",
-    "n8",
-    "n9",
-    "n10",
-    "n11",
-    "n12"
-   ],
-   "roots": [
-    "n2",
-    "n8"
-   ],
-   "this": "n2",
-   "content": [
-    "n9"
-   ]
-  }
- },
+ "classGroups": null,
+ "classwise": false,
  "meta": {
   "insns": 582,
   "steps": 543,
-  "nodes": 12,
-  "roots": 8,
+  "nodes": 11,
+  "roots": 7,
   "warnCount": 0,
-  "note": "approx tree: block-sweep; class 归属 = uix/classwise.json (export_records 锚点当 class 边界)，每个 class 一个 this"
+  "note": "approx tree: block-sweep; 无 classwise 边界 -> 所有段共用 this"
  }
 }
