@@ -846,3 +846,141 @@ n × (u32 nameIdx | u16 0x0100)                 symbol 名（DataTable ReadStrin
 - 块后还有 length 前缀的子表没解：uib_01 0x204 `30 00 00 00`(48) → `04 00 00 00` + 4×11B
   `(nameIdx, 01, 15 00, k, 01 00)`；再 `04 00 00 00` + 4×u32 名（112,74,78,110 = Background/ClearAllButton/Border/GroupHeader）；
   `04 00`(u16) + 4×15B …。里面反复出现的 `15 00`(=21) 还不知含义（是 TypeImports[21]='GetBackgroundColor'？没想通）。
+
+---
+
+## 对象区 opcode → 语义映射 + 最小 VM（`uix_vm.py` / `uix_opcode_semantics.py`，2026-12-18）
+
+新增两个文件（同目录）：
+- **`uix_opcode_semantics.py`** —— 61 条 opcode 的「字段表 + 语义名 + 置信度 + 证据一句话」。
+- **`uix_vm.py`** —— 栈式 VM + 轨迹 tracer：`python3 uix_vm.py startmenu/uib_01.bin`（trace）、
+  `--summary`（48 个文件摘要）、`--selftest`（48/48 通过）。已接上 TypeImports / 1317 成员表 /
+  每文件 symbol 块（另一 agent 这轮刚解出来的三张表）。
+
+### 语义怎么定下来的（不是猜 opcode 编号）
+上一轮卡在「Ghidra 的 case 号 ≠ tbh 索引」；这轮改用 `/tmp/uix_dec11.log` 里 `case 1..61` 的**正文**：
+case 号就是 opcode 号（case 0x2e 读 u16+u32 = opcode 46 ✓）。逐 case 看三件事：
+① 读几个字节、什么宽度（与 `opcode_layouts.json` 一致）；② 从栈弹几个 / 压几个（`*(iVar7+0x14)` 是
+栈深，`FUN_10078f00`=pop，`FUN_10081f40`=peek，`FUN_1005f0cc`=push）；③ 调哪个 vtable 槽
+（`+0x70` set/get 属性、`+0x6c` 静态 get、`+0x78` 调方法）。
+再拿 Zune 的 `MarkupEncoder.cs` 发射语法做交叉验证（`EncodeStatement` / `EncodeExpression` /
+`EncodeInitializeProperty` / ForEach 骨架），凡是「形状+上下文」都能对上的才算 high。
+
+### 61 条映射（★ = 与 Zune 4.8 不同）
+
+| op | 操作数 | 语义（WP） | 栈 | conf |
+|---|---|---|---|---|
+| 1 | u16 type | ConstructObject | +1 | high |
+| 2 | u16 type | ConstructObjectIndirect | 0 | high |
+| 3 | u16 type,u16 ctor,u8 n | ConstructObjectParam（★n 在操作数里，不是靠 schema） | 1−n | high |
+| 4 | u16 type,u16 str | ConstructFromString | +1 | high |
+| 5 | u16 type + var blob | ConstructFromBinary（blob 长度由 typeSchema 决定，startmenu 0 次） | +1 | high |
+| 6 | u16 type | InitializeInstance | 0 | high |
+| 7 | — | InitializeInstanceIndirect | −1 | high |
+| 8 | u16 sym | LookupSymbol（`local_4c0[sym]` 是带 tag 的引用） | +1 | high |
+| 9 | u16 sym | WriteSymbol（先 pop 再读 index） | −1 | high |
+| 10 | u16 sym | WriteSymbolPeek | 0 | high |
+| 11 | u16 sym | ★WriteSymbol2（也 pop + 写；走 IDictionary 分支，和 9 的 tag 不同） | −1 | med |
+| 12 | u16 prop | PropertyInitialize（pop value,pop parent→set→push parent） | −1 | high |
+| 13 | u16 prop | PropertyInitializeIndirect（再 pop 一个 parentType） | −2 | high |
+| 14 | u16 prop | PropertyListAdd（prop 可为 0xffff=-1） | −1 | high |
+| 15 | u16 prop,u16 key | PropertyDictionaryAdd | −1 | high |
+| 16 | u16 prop | ★PropertyAssign：**pop parent + pop value**（Zune 只 pop parent，值留在栈上） | −2 | high |
+| 17 | u16 prop | PropertyAssignStatic | 0 | med |
+| 18 | u16 prop | ★PropertyGetDiscard（pop parent→get，**不 push**） | −1 | med |
+| 19 | u16 prop | ★PropertyGetPeekDiscard（peek，不 push；startmenu 0 次） | 0 | low |
+| 20 | u16 prop | PropertyGet（pop parent→get→push；case 0x14 巨长，带类型强转分支） | 0 | med |
+| 21 | u16 prop | PropertyGetPeek（peek parent→get→push）—— ForEach 骨架里恒为 0x74=116=`Current` | +1 | high |
+| 22 | u16 prop | PropertyGetStatic（parent=0） | +1 | high |
+| 23 | u16 type,u16 sym,u16 | ★SymbolThing（3 字段；总在 WriteSymbol 后、JumpIfDictionaryContains 前） | 0? | low |
+| 24 | u16 meth, u8 pb | MethodInvoke —— **pb: bit7=不收结果(回推最后实参)，低7位=实参个数** | −n | high |
+| 25 | u16 meth, u8 pb | MethodInvokePeek（目标 peek 不弹） | 1−n | high |
+| 26 | u16 meth, u8 pb | MethodInvokeStatic（parent 传 0） | 1−n | high |
+| 27 | u16 meth, u8 pb | MethodInvokePushLastParam（弹 parent+实参，回推最后一个实参） | −n | high |
+| 28 | u16 meth, u8 pb | MethodInvokeStaticPushLastParam | 1−n | high |
+| 29 | u16 meth | ★PushMethodObject（取 method 描述对象→push） | +1 | med |
+| 30 | u16 type | VerifyTypeCast（peek 检查，不动栈） | 0 | high |
+| 31 | u16 to,u16 from | ConvertType | 0 | high |
+| 32 | u16 opHost,u8 op | Operation（op = Zune OperationType **同编号**：1..13 二元，15 LogNot/16 Negate 单目） | 0 / −1 | high |
+| 33 | u16 type | IsCheck（pop→push bool） | 0 | high |
+| 34 | u16 type | As（peek；不匹配才 pop+push null） | 0 | high |
+| 35 | u16 type | TypeOf（push TypeSchema） | +1 | high |
+| 36 | — | PushNull | +1 | high |
+| 37 | u16 const | PushConstant（**const 表还没解**，见下） | +1 | high |
+| 38 | — | PushThis（push instance） | +1 | high |
+| 39 | — | DiscardValue | −1 | high |
+| 40 | — | ReturnValue（pop 当返回值） | −1 | high |
+| 41 | — | ReturnVoid（块尾） | 0 | high |
+| 42 | u32 tgt | JumpIfFalse（pop） | −1 | high |
+| 43 | u32 tgt | ★JumpIfTrue（pop）—— Zune 只有 peek 版 | −1 | high |
+| 44 | u32 tgt | JumpIfFalsePeek | 0 | high |
+| 45 | u32 tgt | JumpIfTruePeek | 0 | high |
+| 46 | u16 sym,u32 tgt | ★JumpIfDictionaryContains：**字典=栈顶 peek，key=该 symbol 的名字**（Zune 是 (prop,key,tgt) 三个字段） | 0 | high |
+| 47 | u32 tgt | JumpIfNullPeek | 0 | high |
+| 48 | u32 tgt | Jump | 0 | high |
+| 49 | u16 count | ConstructListenerStorage（instance vtable+0x20） | 0 | med |
+| 50 | u16 idx,u8 type,u16 watch,u32 handler [+u16 if type==3] | Listen（type 0/1/2 取三张不同的表，3 要再读一个 u16） | 0 | high |
+| 51 | u16 a,u16 b | ★NEW：`FUN_100b6340(instance,a,b)`，总紧跟 ReturnVoid 后（902/902 次），a==b 常见 | 0 | low |
+| 52 | 同 50 + u32 refresh | DestructiveListen | 0 | high |
+| 53 | u32 | EnterDebugState（读完丢） | 0 | high |
+| 54 | u16 | ★LineNumber（只在调试开关打开时有副作用） | 0 | med |
+| 55 | u16 sym | ★SetObjectName（把 symbol 名写进栈顶对象的 +0x38） | 0 | med |
+| 56 | u8 kind,u32 tgt | ★BranchOnState（FUN_100121cc(state,kind)==0 则跳） | 0 | low |
+| 57 | u32 | DebugHook（FUN_100c9124） | 0 | low |
+| 58 | — | VerifyBool（pop→转 bool→FUN_100c8d98，像断言） | −1 | low |
+| 59 | u16 type,u16 mem | MemberLookup（pop→push） | 0 | low |
+| 60 | u16 type,u16 mem | MemberOp（startmenu 0 次） | ? | low |
+| 61 | u16 type,u16 sym,u8 | ★ListenerThing（7 次） | ? | low |
+
+**一处必须记住的坑**：`16 PropertyAssign` 在 WP 弹 2 个（18/19 也是「取属性但不 push」的变体）。
+按 Zune 的栈效果去模拟会把栈算歪；本表是按 **case 正文里的 pop/push 次数**校准过的。
+
+### 已验证的硬事实（可以当回归测试）
+- **跳转 target 全是「相对 objectStart 的字节偏移」**：48 个文件的 3121 个 target **全部**落在
+  指令边界上（0 个越界/未对齐）。`uix_vm.py --selftest` 会顺带检。
+- `op32` 的 u8 直方图 = 1..13,15,16 → 和 Zune `OperationType` 编号完全一致（14/17/18 未用）。
+- 方法族 u8 的 bit7 用法：case 0x18/0x19/0x1a 里 `(bVar2 & 0x80)!=0` 时**不** push 返回值，
+  低 7 位是 `FUN_100303c4(n)` 的参数个数（pop n 次）。
+- `op21 = 116` 恒等于成员表 `Current`，只在 ForEach 骨架
+  `MethodInvoke(0x12 GetEnumerator) → MethodInvokePeek(0x13 MoveNext) → JumpIfFalse → op21 → VerifyTypeCast → WriteSymbol` 里出现。
+- **uib_01 跑出来就是 CASE 的高度/宽度计算**（本轮 tracer 输出）：
+  `sym#2 Right − sym#0 Left`（op32 op=2 MathSubtract）、`sym#3 Bottom − sym#1 Top`，
+  上面还有 3 段 `JumpIfDictionaryContains(sym) → ConstructObject(21 GetBackgroundColor) → WriteSymbol2` 的 guard。
+- uib_36 = `ConstructObject(65 CellRectangle) → PushConstant×4 → PropertyInitialize(282..285 = Left/Top/Right/Bottom)
+  → InitializeInstance(65)`（4 个常量值没解，见下）。
+
+### 名字解析（接上了 lead 刚给的三张表）
+- `type` 操作数 → `uib_47.typeImports[i]`（478 条，带 dependent uri）。
+- `property`/`method` 操作数 → `uib_47.sharedImports.members[i]`（1317 条，`{'typeIndex','nameIdx','name'}`）。
+- `symbol` 操作数 → 该 uib 自己的 `symbolBlocks`（块内下标 = op8/9/11/46 的 u16）。
+- 一致性抽查：拿 `members[i].typeIndex` 当「属主类型」对 `PropertyInitialize` 的父对象类型（op1 的 typeIndex），
+  6356 次 prop 赋值里 **65.4% 对得上**（`uix_vm` 的 `warnings` 记剩下 2197 次）。对不上的多半是
+  `Name`（members 96 属主写成 type 48 `StateNames`）这种，说明 **`members[i].typeIndex` 未必是属主类型**
+  （或 op1 的 type 不是对象真实类型），要么还有一层没解。
+- 符号块归属：没有 export↔块的映射表，`uix_vm` 用启发式（按 ReturnValue/ReturnVoid 切 chunk，
+  块的下标用满/超界就换下一块）。uib_01 的 3 块 = CellSize(Width,Height)、CellLocation(X,Y)、
+  CellRectangle(Left,Top,Right,Bottom)，和 lead 验证的顺序一致。
+
+### 还没解 / 坑
+- **常量表（op37 的 u16）没解**。试过当 DataTable 下标（≈ 名字但语义不对，`PushConstant(333)` 在 uib_36 当
+  数值用却是 `ScrollerCurrentScrollPosition`）和当 member 表下标（也不对）——都不像。**只能打 `const#N`**。
+- `op32` 的 u16（Zune 的 opHost = TypeImports 索引）读出来的名字**对不上 Zune 的直觉**：
+  LogicalNot 恒等于 4 `ClearButton`、MathNegate 恒等于 16 `EnterpriseManaged`、MathAdd 是
+  `EnterpriseManaged/GetBackgroundColor/private_Click` 混着。它确实「按操作类型固定」，
+  但名字不像 Boolean/Int32 这种宿主类型 → **疑似索引空间or 表内容还有一层**。
+- `op11` 与 `op9` 都是「pop→写符号」，tag 不同（case 8 的 tag switch 有 1/2/3/6/10）；两套符号槽的
+  具体含义（局部 / 属性 / 状态）没定。
+- 18/19/23/51/56/57/58/59/60/61 只到「形状 + 位置」级别，语义仍是 low。
+- **对象区的「入口偏移表」还没解**（Zune 的 TypeExport.Initialize*Offset/MethodOffset）。
+  `uix_vm` 只能「从偏移 0 起按控制流覆盖式扫一遍」——栈看是对的，但**不是真的按方法逐个调用**，
+  所以「哪个块是哪个 export 的哪个方法」还排不出来。
+
+### 跑法
+```
+python3 uix_vm.py startmenu/uib_01.bin     # trace（含名字）
+python3 uix_vm.py startmenu/uib_00.bin     # APPLICATIONSPAGE
+python3 uix_vm.py --summary               # 48 个文件：构造了什么 type、赋值几个 prop
+python3 uix_vm.py --selftest              # 48/48 通过
+```
+输出行格式：`pc  opcode名字  字段=#下标 "名字"  |sp 进入->退出`；带引号的名字是
+TypeImports / members / symbolBlocks 里查到的真名；`const=#N` 没有名字（常量表未解，见上）。

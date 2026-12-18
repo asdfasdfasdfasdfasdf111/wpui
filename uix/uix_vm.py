@@ -36,7 +36,35 @@ sys.path.insert(0, HERE)
 from uix_disasm import disasm, load_layouts                       # noqa: E402
 from uix_opcode_semantics import (FIELDS, SEM, UNARY_OPS, OPERATION_NAMES,  # noqa: E402
                                   is_terminator, is_jump)
-from uix_sections import load_datatable                          # noqa: E402
+from uix_sections import load_datatable, parse_uib              # noqa: E402
+
+# --------------------------------------------------------------------------- #
+# 名字解析（2026-12-18 另一 agent 刚解出的三张表）
+#   TypeImports : uib_47 的 478 条变长表  ->  typeIndex => 类型名（+ dependent）
+#   members     : uib_47 的 1317 条并行表 ->  memberIndex => 成员名（+ 属主 typeIndex）
+#   symbolBlocks: 每个 uib 自己的块       ->  块内下标 => 符号名（Width/Height ...）
+#   constants   : op37 的 u16 —— 还是猜：先当 DataTable 下标给候选
+# --------------------------------------------------------------------------- #
+_IMPORTS = None
+
+
+def load_imports():
+    """(typeNames[478], memberNames[1317], ownerTypeOfMember[1317])"""
+    global _IMPORTS
+    if _IMPORTS is None:
+        u47, _ = parse_uib(os.path.join(HERE, "startmenu", "uib_47.bin"))
+        ti = [r["name"] for r in u47["typeImports"]["records"]]
+        ti_dep = [r.get("dependent") for r in u47["typeImports"]["records"]]
+        mm = u47["sharedImports"]["members"]
+        _IMPORTS = (ti, ti_dep, [m["name"] for m in mm],
+                    [m["typeIndex"] for m in mm])
+    return _IMPORTS
+
+
+def symbol_blocks(path):
+    """该 uib 的 symbol 块 -> [ [name,...], ... ]（块内下标 = op8/9/11/46 的 u16）"""
+    out, _ = parse_uib(path)
+    return [[sy["name"] for sy in blk["symbols"]] for blk in out.get("symbolBlocks", [])]
 
 
 # --------------------------------------------------------------------------- #
@@ -141,7 +169,8 @@ NULL = Val("null")
 # --------------------------------------------------------------------------- #
 class VM:
     def __init__(self, data, obj_start, obj_end, dt=None, names=True,
-                 max_steps=60000):
+                 max_steps=60000, type_names=None, type_deps=None,
+                 member_names=None, member_owner=None, sym_blocks=None):
         self.ins = decode_object_section(data, obj_start, obj_end)
         self.by_pc = {i.pc: i for i in self.ins}
         self.pcs = [i.pc for i in self.ins]
@@ -155,9 +184,86 @@ class VM:
         self.stack = []
         self.syms = {}          # symbolIndex -> Val
         self.this = None
+        self.ti = type_names or []
+        self.ti_dep = type_deps or []
+        self.mm = member_names or []
+        self.mo = member_owner or []
+        self.sym_blocks = sym_blocks or []
+        self.warnings = []      # 表一致性警告（属主类型对不上等）
 
-    # -- 名字候选（DataTable 下标，未证实） ---------------------------------
+        # 符号块归属：把对象区按 ReturnValue/ReturnVoid 切成 chunk，再按顺序把
+        # symbol 块派给 chunk：该块的下标全用满了 -> 换下一块；下标超界 -> 也换。
+        # uib_01: chunk[0..26]->CellSize(Width,Height) -> [27..53]->CellLocation(X,Y)
+        #         -> [54..]->CellRectangle(Left,Top,Right,Bottom)  （与 lead 的验证一致）
+        self.chunk_of = {}
+        self.chunk_block = []
+        cid = -1
+        prev_term = True
+        for ins in self.ins:
+            if prev_term:
+                cid += 1
+            self.chunk_of[ins.pc] = cid
+            prev_term = is_terminator(ins.op)
+
+        maxsym = {}
+        for ins in self.ins:
+            v = ins.f.get("symbol")
+            if v is not None:
+                c = self.chunk_of[ins.pc]
+                maxsym[c] = max(maxsym.get(c, -1), v)
+
+        nb = len(self.sym_blocks)
+        blk = 0
+        used = set()
+        for c in range(cid + 1):
+            need = maxsym.get(c, -1)
+            # 超界就往后换块
+            while blk + 1 < nb and need >= len(self.sym_blocks[blk]):
+                blk += 1
+                used = set()
+            self.chunk_block.append(blk)
+            if need >= 0 and blk < nb:
+                used |= set(range(need + 1))
+                if len(used) >= len(self.sym_blocks[blk]) and blk + 1 < nb:
+                    blk += 1
+                    used = set()
+        self._prev_term = False
+
+    # -- 名字解析 ----------------------------------------------------------
+    def tname(self, i):
+        if not self.names or i is None or i >= len(self.ti):
+            return ""
+        dep = self.ti_dep[i] if i < len(self.ti_dep) else None
+        d = "" if not dep or dep == "UIXGlobal" else (" @%s" % dep.split("!")[-1].replace(".uix", ""))
+        return ' "%s"%s' % (self.ti[i], d)
+
+    def mname(self, i, expect_type=None):
+        """成员名（成员表 1317 条）。expect_type: 若给，检查属主类型并记 warning。"""
+        if not self.names or i is None or i >= len(self.mm):
+            return ""
+        owner = self.mo[i] if i < len(self.mo) else None
+        if expect_type is not None and owner is not None and owner != expect_type:
+            self.warnings.append("member#%d(%s) owner=%d != object type %d"
+                                 % (i, self.mm[i], owner, expect_type))
+        return ' "%s"' % self.mm[i] if self.mm[i] else ""
+
+    def sname(self, i, pc=None):
+        """符号名：uib 自己的 symbol 块（块内下标）。
+        pc 给了就按 chunk 归属选块；否则给全部候选。"""
+        if not self.names or i is None or not self.sym_blocks:
+            return ""
+        if pc is not None and pc in self.chunk_of:
+            c = self.chunk_of[pc]
+            b = self.chunk_block[c] if c < len(self.chunk_block) else 0
+            if b < len(self.sym_blocks) and i < len(self.sym_blocks[b]):
+                return ' "%s"' % self.sym_blocks[b][i]
+        hits = [b[i] for b in self.sym_blocks if i < len(b)]
+        if not hits:
+            return ""
+        return ' "%s"' % "/".join(sorted(set(hits)))
+
     def nm(self, i):
+        """DataTable 直查（常量/未知空间的候选）。"""
         if not self.names or self.dt is None or i is None:
             return ""
         try:
@@ -175,25 +281,24 @@ class VM:
         parts = []
         for k, _ in FIELDS.get(op, []):
             v = f.get(k)
-            if v is None:
+            if v is None or k == "paramByte":
                 continue
             if k in ("type", "toType", "fromType"):
-                parts.append("%s=#%d%s" % (k, v, self.nm(v)))
+                parts.append("%s=#%d%s" % (k, v, self.tname(v)))
             elif k == "property":
-                parts.append("prop=#%d%s" % (v, self.nm(v)))
+                parts.append("prop=#%d%s" % (v, self.mname(v)))
             elif k == "method":
-                pc = v
                 pbyte = f.get("paramByte")
                 if pbyte is None:
-                    parts.append("meth=#%d%s" % (v, self.nm(v)))
+                    parts.append("meth=#%d%s" % (v, self.mname(v)))
                 else:
                     parts.append("meth=#%d%s(args=%d%s)" % (
-                        v, self.nm(v), pbyte & 0x7F,
+                        v, self.mname(v), pbyte & 0x7F,
                         ",pushLast" if pbyte & 0x80 else ""))
             elif k == "symbol":
-                parts.append("sym=#%d%s" % (v, self.nm(v)))
+                parts.append("sym=#%d%s" % (v, self.sname(v, ins.pc)))
             elif k == "constant":
-                parts.append("const=#%d%s" % (v, self.nm(v)))
+                parts.append("const=#%d" % v)
             elif k == "key":
                 parts.append("key=#%d%s" % (v, self.nm(v)))
             elif k == "operation":
@@ -231,7 +336,7 @@ class VM:
 
         if op == 1:                                   # ConstructObject
             o = Obj(f["type"]); self.push(Val("obj", o))
-            self.facts["construct"].append((ins.pc, f["type"], self.nm(f["type"])))
+            self.facts["construct"].append((ins.pc, f["type"], self.tname(f["type"])))
             return "next"
         if op == 2:                                   # ConstructObjectIndirect
             self.pop()
@@ -253,7 +358,7 @@ class VM:
             self.push(self.syms.get(f["symbol"], Val("unk", "sym#%d" % f["symbol"]))); return "next"
         if op in (9, 11):                             # WriteSymbol / WriteSymbol2
             v = self.pop(); self.syms[f["symbol"]] = v
-            self.facts["writes"].append((ins.pc, f["symbol"], self.nm(f["symbol"])))
+            self.facts["writes"].append((ins.pc, f["symbol"], self.sname(f["symbol"], ins.pc)))
             return "next"
         if op == 10:                                  # WriteSymbolPeek
             self.syms[f["symbol"]] = self.peek(); return "next"
@@ -307,7 +412,7 @@ class VM:
             peek_parent = (op == 25)
             if not is_static and not peek_parent:
                 self.pop()
-            self.facts["calls"].append((ins.pc, op, f["method"], n, self.nm(f["method"])))
+            self.facts["calls"].append((ins.pc, op, f["method"], n, self.mname(f["method"])))
             if push_last:
                 self.push(args[-1] if args else Val("unk", "pushlast"))
             else:
@@ -373,7 +478,7 @@ class VM:
         if op in (50, 52):
             self.facts["listen"].append((ins.pc, "listen" if op == 50 else "destructive",
                                          f["listenerIndex"], f["listenerType"],
-                                         f["watchIndex"], self.nm(f["watchIndex"])))
+                                         f["watchIndex"], self.mname(f["watchIndex"])))
             return "next"
         if op == 51:
             return "next"
@@ -384,7 +489,7 @@ class VM:
         if op == 55:                                  # SetObjectName
             v = self.peek()
             if v.kind == "obj":
-                v.v.name = self.nm(f["symbol"]).strip(' "?') or ("sym#%d" % f["symbol"])
+                v.v.name = self.sname(f["symbol"], ins.pc).strip(' "') or ("sym#%d" % f["symbol"])
             return "next"
         if op == 56:
             self.facts["forks"] += 1
@@ -407,14 +512,20 @@ class VM:
         return None
 
     def _setprop(self, ins, parent, prop, v):
-        if parent.kind == "obj":
+        if parent is not None and parent.kind == "obj":
             parent.v.props[prop] = v
+            if prop < len(self.mo) and self.mo[prop] != parent.v.t:
+                self.warnings.append(
+                    "pc=%d: prop#%d(%s) owner type=%d %r != object type=%d %r"
+                    % (ins.pc, prop, self.mm[prop] if prop < len(self.mm) else "?",
+                       self.mo[prop], self.ti[self.mo[prop]] if self.mo[prop] < len(self.ti) else "?",
+                       parent.v.t, self.ti[parent.v.t] if parent.v.t < len(self.ti) else "?"))
         self._record_prop(ins, parent, prop, v, "set")
 
     def _record_prop(self, ins, parent, prop, v, how):
         pobj = parent.v if (parent is not None and parent.kind == "obj") else None
         self.facts["prop_set"].append(
-            (ins.pc, pobj, prop, v, how, self.nm(prop)))
+            (ins.pc, pobj, prop, v, how, self.mname(prop)))
 
     # -- 运行（覆盖式扫描：从 0 起、按控制流跳，块尾不重置） ---------------
     def run(self):
@@ -477,7 +588,18 @@ def load(path, dt=None, names=True):
             dt, _ = load_datatable(HERE)
         except Exception:
             dt = None
-    vm = VM(data, obj_start, obj_end, dt=dt, names=names)
+    ti = td = mm = mo = sb = None
+    try:
+        ti, td, mm, mo = load_imports()
+    except Exception:
+        pass
+    try:
+        sb = symbol_blocks(path)
+    except Exception:
+        sb = []
+    vm = VM(data, obj_start, obj_end, dt=dt, names=names,
+            type_names=ti, type_deps=td, member_names=mm, member_owner=mo,
+            sym_blocks=sb)
     return vm
 
 
