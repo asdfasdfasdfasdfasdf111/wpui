@@ -127,6 +127,27 @@ def find_tile_png(pkg, basename):
     return ('tiles/' + sorted(cands)[0]) if cands else ''
 
 
+def tpl_anchors(tpl):
+    """read Alignment from the reversed tile-template tree -> anchor codes"""
+    try:
+        d = json.load(open(os.path.join(ROOT, 'uix', 'trees', tpl + '.json'), encoding='utf-8'))
+    except Exception:
+        return 'lb', 'rb'
+    al = {'1': 'l', '2': 'c', '3': 'r', '4': 'f'}
+    def code(v):
+        if not isinstance(v, list) or len(v) != 2:
+            return None
+        return ('l' if v[0] == 1 else 'r' if v[0] == 3 else 'c') + ('t' if v[1] == 1 else 'b' if v[1] == 3 else 'c')
+    ta = ba = None
+    for nid, n in d.get('nodes', {}).items():
+        p = n.get('props') or {}
+        if n.get('type') == 'BadgeCountOrGlyph':
+            ba = ba or code(p.get('Alignment'))
+        if p.get('Name') in ('ShortNameTextPanel', 'TitleTextPanel'):
+            ta = ta or code(p.get('Alignment'))
+    return ta or 'lb', ba or 'rb'
+
+
 def main():
     x = open(os.path.join(ROOT, 'shell', 'LayoutModification.xml'), encoding='utf-8-sig').read()
     x = x[x.index('<LayoutModificationTemplate'):]
@@ -164,11 +185,14 @@ def main():
                 if k.lower().startswith(lp) or lp.startswith(k.lower()):
                     pkg = k; break
         dn, sq = meta.get(pkg, ('', ''))
+        tpl = TPL.get((w, h), 'TILETEMPLATEDEFAULT')
+        ta, ba = tpl_anchors(tpl)
         items.append(dict(
             x=int(MARGIN + r['col'] * (CELL + GAP)), y=int(TOP + r['row'] * (CELL + GAP)),
             w=int(w * CELL + (w - 1) * GAP), h=int(h * CELL + (h - 1) * GAP),
             color='#0078D4', label=(re.sub(r'(\.Stub|\.phone|\.appx)$', '', pkg).split('.')[-1] if pkg else r['size'])[:60], glyph='',
-            pkg=pkg, sq=sq, aumid=r['aumid'],
+            pkg=pkg, sq=sq, aumid=r['aumid'], tpl=tpl,
+            text_anchor=ta, badge_anchor=ba,
             img=find_tile_png(pkg, sq)))
     json.dump(dict(w=1080, h=1920, bg='#000000', items=items,
                    source='LayoutModification.xml + Provisioning provxml GUID map + appx manifest tile art'),

@@ -17,6 +17,7 @@ typedef struct {
     char label[64];
     char glyph[8];
     char img[256];
+    char text_anchor[8];
 } Item;
 
 static int W = 1080, H = 1920;
@@ -66,6 +67,7 @@ static void load_scene(const char *path) {
         jstr(p, "color", it->color, sizeof it->color);
         jstr(p, "label", it->label, sizeof it->label);
         jstr(p, "img", it->img, sizeof it->img);
+        jstr(p, "text_anchor", it->text_anchor, sizeof it->text_anchor);
         nitems++;
         p = strchr(p, '}'); if (p) p++;
     }
@@ -142,6 +144,19 @@ static int draw_text(SDL_Renderer *ren, FT_Face face, const char *txt, int x, in
     return draw_text_max(ren, face, txt, x, y, px, r, g, b, 0);
 }
 
+static int draw_text_measure(FT_Face face, const char *txt, int px, int maxw) {
+    if (!face) return 0;
+    FT_Set_Pixel_Sizes(face, 0, px);
+    int w = 0;
+    while (*txt) {
+        unsigned cp = utf8_next(&txt);
+        if (FT_Load_Char(face, cp, FT_LOAD_DEFAULT)) continue;
+        w += face->glyph->advance.x >> 6;
+        if (maxw > 0 && w > maxw) break;
+    }
+    return w;
+}
+
 /* ---------- PNG via libpng ---------- */
 static SDL_Surface *load_png(const char *path) {
     FILE *fp = fopen(path, "rb"); if (!fp) return NULL;
@@ -190,7 +205,13 @@ static void draw_start(SDL_Renderer *ren) {
         Item *it = &items[i];
         if (!it->label[0]) continue;
         int fs = it->w < 200 ? 16 : 22;
-        draw_text_max(ren, g_face, it->label, it->x + 8, it->y + it->h - 6 - fs, fs, 255, 255, 255, it->w - 16);
+        int ty = (it->text_anchor[1] == 't') ? it->y + 6 : it->y + it->h - 6 - fs;
+        if (it->text_anchor[0] == 'r') {
+            int tw = draw_text_measure(g_face, it->label, fs, it->w - 16);
+            draw_text_max(ren, g_face, it->label, it->x + it->w - 8 - tw, ty, fs, 255, 255, 255, it->w - 16);
+        } else {
+            draw_text_max(ren, g_face, it->label, it->x + 8, ty, fs, 255, 255, 255, it->w - 16);
+        }
     }
     draw_text(ren, g_face, "14:26", 24, 58, 28, 255, 255, 255);
     /* status bar: signal bars + battery (top-right) */
