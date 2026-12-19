@@ -1,0 +1,124 @@
+{
+  "_readme": "本地化显示名（zh-CN）。每个条目都是镜像里 appx/appxbundle 的 zh-hans resources.pri 中与 base PRI 同一条目对齐得到的字符串；不是手写翻译。",
+  "_method": "uix/pri.py: 解析 PRI（mrm_pri2）的 [mrm_dataitem] 段 -> (count, pairs=(offset,len), 数据区) -> 字符串。对每个包：base PRI 的 dataitem 块与 zh-hans PRI 的 dataitem 块按「块内字符串数相同」对齐，再按索引一一对应（同一份字符串表，只换语言）。中文名 = base 里 app 名（Phone/Messaging/People/Camera/Alarms/Maps/Store/Get Started/Calculator…）所在索引的 zh 字符串。",
+  "Comms.Apps.Calls": {
+    "zh": "电话",
+    "en": "Phone",
+    "key": "AppListName",
+    "src": "uix/pri/zh/Comms.Apps.Calls.pri dataitem#0 idx80 对齐 base idx80 'Phone'; base=Comms.Apps.Calls.pri"
+  },
+  "Microsoft.Getstarted": {
+    "zh": "入门",
+    "en": "Get Started",
+    "key": "AppStoreName",
+    "src": "uix/pri/zh/Microsoft.Getstarted.pri dataitem#0 idx15 对齐 base idx15 'Get Started'"
+  },
+  "Comms.Apps.Messaging": {
+    "zh": "消息",
+    "en": "Messaging",
+    "key": "AppListName",
+    "src": "uix/pri/zh/Comms.Apps.Messaging.pri dataitem#0 idx510 对齐 base idx510 'Messaging'"
+  },
+  "Comms.Apps.YellowPage": {
+    "zh": "114 查号",
+    "en": "YellowPage",
+    "key": "YPapp_name",
+    "src": "uix/pri/zh/Comms.Apps.YellowPage.pri block1 idx27/36/52/69 '114 查号'；同 PRI block1 idx26 '114 查号是一款黄页应用'"
+  },
+  "CortanaMobileApp": {
+    "zh": "小娜",
+    "en": "Cortana",
+    "key": "DisplayName",
+    "src": "uix/pri/Cortana.pri 0x5cf44 '小娜' (独立字符串) + AppxManifest DisplayName=ms-resource:DisplayName"
+  },
+  "Comms.Apps.People": {
+    "zh": "人脉",
+    "en": "People",
+    "key": "AppListName",
+    "src": "uix/pri/zh/Comms.Apps.People.pri dataitem#0 idx25/26 对齐 base idx25/26 'People'"
+  },
+  "Microsoft.Office.Outlook#mail": {
+    "zh": "邮件",
+    "en": "Mail",
+    "key": "AppManifest_MailMobile_DisplayName",
+    "src": "uix/pri/zh/Microsoft.Office.Outlook.pri block0 idx2/3 UTF-16 '邮件'；manifest DisplayName=ms-resource://microsoft.windowscommunicationsapps/hxcommintl/AppManifest_MailMobile_DisplayName"
+  },
+  "Microsoft.Office.Outlook#calendar": {
+    "zh": "日历",
+    "en": "Calendar",
+    "key": "AppManifest_CalendarMobile_DisplayName",
+    "src": "uix/pri/zh/Microsoft.Office.Outlook.pri block0 idx6/7 UTF-16 '日历'；manifest DisplayName=...AppManifest_CalendarMobile_DisplayName"
+  },
+  "MicrosoftEdge": {
+    "zh": "Microsoft Edge",
+    "en": "Microsoft Edge",
+    "key": "AppName",
+    "src": "uix/pri/zh/MicrosoftEdge.pri 与 base 对齐 idx203/238/397/963 'Microsoft Edge'"
+  },
+  "889eb42f5eca4481ac89e91ad9827a9a": {
+    "zh": "QQ",
+    "en": "QQ",
+    "key": "WMAppManifest Title",
+    "src": "xap WMAppManifest.xml <App Title=\"QQ\" ProductID=\"{b45f0a5f-13d8-422b-9be5-c750af531762}\" Author=\"深圳市腾讯计算机系统有限公司\">"
+  },
+  "Microsoft.WindowsStore": {
+    "zh": "应用商店",
+    "en": "Store",
+    "key": "StoreTitle",
+    "src": "uix/pri/zh/Microsoft.WindowsStore.pri dataitem#0 idx378/395 对齐 base idx378/395 'Store'"
+  },
+  "Microsoft.Music": {
+    "zh": "音乐",
+    "en": "Music",
+    "key": "IDS_MANIFEST_MUSIC_APP_NAME",
+    "src": "uix/pri/zh/Microsoft.Music.pri 0x7e48 独立字符串 '音乐'（'短片\\0电视节目\\0音乐\\0' 表内）；manifest DisplayName=ms-resource:IDS_MANIFEST_MUSIC_APP_NAME"
+  },
+  "Microsoft.Video": {
+    "zh": "视频",
+    "en": "Video",
+    "key": "IDS_MANIFEST_VIDEO_APP_NAME",
+    "src": "uix/pri/zh/Microsoft.Video.pri 0x6148 独立字符串 '视频'；manifest DisplayName=ms-resource:IDS_MANIFEST_VIDEO_APP_NAME"
+  },
+  "Microsoft.Windows.Photos": {
+    "zh": "照片",
+    "en": "Photos",
+    "key": "AppFriendlyName",
+    "src": "uix/pri/zh/Microsoft.Windows.Photos.pri 0xd2f0 UTF-16 '照片' / 0xd2fc 'Microsoft 照片'"
+  },
+  "Microsoft.WindowsMaps": {
+    "zh": "地图",
+    "en": "Maps",
+    "key": "AppDisplayName",
+    "src": "uix/pri/zh/Microsoft.WindowsMaps.pri dataitem#0 idx480 对齐 base idx480 'Maps'"
+  },
+  "OneDriveWPB": {
+    "zh": "OneDrive",
+    "en": "OneDrive",
+    "key": "DisplayName",
+    "src": "uix/pri/zh/Microsoft.OneDrive.pri 0xa7d4 独立字符串 'OneDrive'"
+  },
+  "Microsoft.WindowsCamera": {
+    "zh": "相机",
+    "en": "Camera",
+    "key": "DisplayName",
+    "src": "uix/pri/zh/Microsoft.WindowsCamera.pri dataitem#0 idx235 对齐 base idx235 'Camera'"
+  },
+  "Microsoft.WindowsAlarms": {
+    "zh": "闹钟",
+    "en": "Alarms",
+    "key": "AppName",
+    "src": "uix/pri/zh/Microsoft.WindowsAlarms.pri dataitem#0 idx1871 对齐 base idx1871 'Alarms'"
+  },
+  "Microsoft.WindowsCalculator.Stub": {
+    "zh": "计算器",
+    "en": "Calculator",
+    "key": "AppName",
+    "src": "uix/pri/zh/Microsoft.WindowsCalculator.Stub.pri dataitem#0 idx5/6 对齐 base idx5/6 'Calculator'"
+  },
+  "systemsettings.phone": {
+    "zh": "设置",
+    "en": "Settings",
+    "key": "SettingsExternalAppTitle/Text",
+    "src": "uix/pri/zh/systemsettings.phone.pri 含 '设置'（XBF 资源字符串）；manifest DisplayName=ms-resource:SettingsExternalAppTitle/Text。注：该 PRI 的 dataitem 是 XBF 资源包，未按 string-table 对齐到具体 key，此条为 derived（zh 字符串存在 + manifest key 语义一致）"
+  }
+}

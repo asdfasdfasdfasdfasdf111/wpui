@@ -1994,3 +1994,57 @@ nodes 合计 9,239 / roots 5,076 / classes 1,350（200 棵树）。
 `uix_tree.build_tree()` 重跑的对不上 = 那几棵树是旧版，等 `uix_tree.py --batch` 再刷）；其余 180 页 pc 有。
 顺带把 `tree_view.node_pcs` 的比较放宽成「只比 type/typeIndex/props，`this:` 节点名归一」以适配新版 uix_tree
 （新版节点多了 `class` 键、`this:` 改叫 class 名）。
+
+---
+
+## 状态栏 / 系统托盘布局（`statusbar.md`，2026-12-19）
+
+- 新文件 **`uix/statusbar.md`**（只读 15 棵 ShellChrome 状态栏树 + SYSTEMUI-MAP §1.4）。
+- **SYSTEMTRAY(uib_72)** classGroups = `(unassigned)/SystemTray/AccessibleSystemTray`：
+  Root（Alignment [4,1]）→ SystemTrayFull(VerticalFlow) → SystemTrayBody(Dock) = `SystemTrayStacks`
+  {`LeftStackIconRepeater`(Left) · `RightStackIconRepeater`(Right)} + **`ClockPanel`** + `SystemTrayExtended`(Dock)；
+  **4 个 `SystemTrayIcon` 节点 (n27–n30) = 4 个图标槽**；输入 n25 TouchHandler(ClickType 8)/n26 LeftClicker(1)。
+- **时钟**：SYSTEMTRAYCLOCK (Root HorizontalFlow Alignment [3,1] → RotateRoot → `SystemTrayClockText`) +
+  SYSTEMTRAYCLOCKTEXT（`Text` 节点 Font=`?static.ClockFont`、BoundsType 7、CenterPointPercent [.5,.5,0]）+ CLOCK(2 节点)。
+- **图标盒**：SYSTEMTRAYICON Root CenterPointPercent [.5,.5,0]；Graphic/Overlay/Underlay 的
+  Min/MaxSize = `?static.SystemTray_IconSize`；Text Alignment [2,2]、BoundsType 7。
+- **STATUSTRAY** = 另一套：Padding [4,0,4,0]、ChildAlignment [2,4]；STATUSTRAYITEM Background
+  **Min/MaxSize=[32,0]**、Icon Alignment [2,2]、ClickType 105 → 32px 宽小状态项。
+- **能读到的数**：Alignment [4,1]/[3,1]/[2,2]、Padding [4,0,4,0]、32×0、CenterPointPercent、
+  Alpha 0.5、BoundsType 7、FontSize 9.75/7.5/9.0（SYSTEMTRAYSTATICRESOURCES n2–n4）。
+- **unknown**：`SystemTray_IconSize / _IconRepeaterSpacing / …LeftStack…Margins / RATMinimumSize /
+  IconRightExtendedMinMaxSize / ClockFont / FontFaceNormal` 全是 `?static.*`；**绝对坐标和 24,58/28px 在 UIB 里没有**
+  （树只给布局/对齐），「4 条信号、电池 W-90,40,44,22」仍算 lead 拍的 —— 骨架（4 个 SystemTrayIcon + ClockPanel + 左右栈）对得上。
+
+---
+
+## 本地化显示名（zh-CN resources.pri）2026-12-19
+
+问题：`native/scene_final.json` 的 tile label 一直是包名段（Calls/Messaging/Outlook…），
+因为 appx manifest 的 `DisplayName="ms-resource:AppListName"` 等要 resources.pri 才能解。
+
+做法（全逆向，不手写翻译）：
+- `uix/pri.py`：`mrm_pri2` 文件格式的最小解析器（头 + 32 字节 section 表 + `[mrm_dataitem]`
+  段：u16 count、count 个 (u16 off, u16 len) 对、数据区；字符串 UTF-8 / UTF-16LE 混用；
+  Music/Video 的 item 是 (u32 off, u32 len) 指针）。实测于 Calculator/Calls/Music/Settings。
+- 抽取：`uix/pri/` = 16 个 appx 的基础 PRI；`uix/pri/zh/` = 各 appxbundle 里
+  `*_language-zh-hans.appx` 的 resources.pri；`uix/pri/Cortana.pri` = SystemApps Cortana。
+- 对齐：base PRI 与 zh-hans PRI 的 dataitem 块按「块内字符串数相同」配对，块内按索引一一对应
+  （同一张字符串表只换语言）。中文名 = base 里 app 名（Phone/Messaging/People/Camera/Alarms/
+  Maps/Store/Get Started/Calculator…）所在索引的 zh 字符串。
+- 结果：`uix/appnames.json`（每个包：zh/en/key/src）。
+  例：Calls Phone@80→电话；Messaging@510→消息；People@25→人脉；Alarms@1871→闹钟；
+  Camera@235→相机；Maps@480→地图；Store@378→应用商店；Get Started@15→入门；Calculator@5→计算器。
+- 特例（非对齐，按各自证据）：
+  - YellowPage：PRI 内 `114 查号`（+ `114 查号是一款黄页应用`）
+  - Cortana：Cortana.pri 0x5cf44 独立字符串 `小娜`
+  - Outlook mail/calendar：zh PRI block0 idx2/3 `邮件`、idx6/7 `日历`（manifest 的
+    `AppManifest_MailMobile_DisplayName` / `AppManifest_CalendarMobile_DisplayName`）
+  - QQ（889eb42f…xap）：WMAppManifest `<App Title="QQ" ProductID="{b45f0a5f-…}">`
+  - 照片（2x2 的 `{FCA55E1B-…}`）：provxml `mpap_Microsoft.Windows.Photos_003.provxml`；
+    zh PRI `照片`；同时修了 scene_final.py 的 GUID 搜索大小写问题
+  - OneDrive：zh PRI 独立 `OneDrive`；Music `音乐` / Video `视频` 独立字符串
+  - Settings：zh PRI 含 `设置`（XBF 资源包，未对齐到具体 key）→ 标 derived
+- `native/scene_final.py` 现在从 `uix/appnames.json` 取 label（Outlook 按 AUMID 分 mail/calendar）；
+  重新生成后 tile art 17/20（Cortana / QQ / OneDrive 无图）。
+- 自检：`python3 native/check_evidence.py` 通过。

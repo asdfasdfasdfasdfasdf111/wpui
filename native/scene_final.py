@@ -33,9 +33,11 @@ def guid_to_pkg(guids):
     files = prov_files()
     out = {}
     for g in guids:
+        needle = g.lower().encode()
         for p in files:
             try:
-                if g.lower().encode() in open(p, 'rb').read():
+                data = open(p, 'rb').read().lower()
+                if needle in data:
                     out[g.lower()] = os.path.basename(p)
                     break
             except Exception:
@@ -148,7 +150,24 @@ def tpl_anchors(tpl):
     return ta or 'lb', ba or 'rb'
 
 
+def load_appnames():
+    """uix/appnames.json: zh-CN display names read from each package's zh-hans resources.pri."""
+    try:
+        return json.load(open(os.path.join(ROOT, 'uix', 'appnames.json'), encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def zh_label(names, pkg, aumid):
+    """pick the localized display name; Outlook mail/calendar share a package."""
+    if pkg == 'Microsoft.Office.Outlook':
+        key = 'Microsoft.Office.Outlook#calendar' if 'Calendar' in (aumid or '') else 'Microsoft.Office.Outlook#mail'
+        return (names.get(key) or {}).get('zh', '')
+    return (names.get(pkg) or {}).get('zh', '')
+
+
 def main():
+    names = load_appnames()
     x = open(os.path.join(ROOT, 'shell', 'LayoutModification.xml'), encoding='utf-8-sig').read()
     x = x[x.index('<LayoutModificationTemplate'):]
     root = ET.fromstring(x)
@@ -190,12 +209,13 @@ def main():
         items.append(dict(
             x=int(MARGIN + r['col'] * (CELL + GAP)), y=int(TOP + r['row'] * (CELL + GAP)),
             w=int(w * CELL + (w - 1) * GAP), h=int(h * CELL + (h - 1) * GAP),
-            color='#0078D4', label=(re.sub(r'(\.Stub|\.phone|\.appx)$', '', pkg).split('.')[-1] if pkg else r['size'])[:60], glyph='',
+            color='#0078D4',
+            label=(zh_label(names, pkg, r['aumid']) or (re.sub(r'(\.Stub|\.phone|\.appx)$', '', pkg).split('.')[-1] if pkg else r['size']))[:60], glyph='',
             pkg=pkg, sq=sq, aumid=r['aumid'], tpl=tpl,
             text_anchor=ta, badge_anchor=ba,
             img=find_tile_png(pkg, sq)))
     json.dump(dict(w=1080, h=1920, bg='#000000', items=items,
-                   source='LayoutModification.xml + Provisioning provxml GUID map + appx manifest tile art'),
+                   source='LayoutModification.xml + Provisioning provxml GUID map + appx manifest tile art + zh-hans resources.pri display names'),
               open(os.path.join(HERE, 'scene_final.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     n_img = sum(1 for i in items if i['img'])
     print('scene_final.json', len(items), 'tiles; with image:', n_img)
