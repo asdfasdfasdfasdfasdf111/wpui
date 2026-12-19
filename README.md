@@ -1,12 +1,22 @@
 # WPUI — Windows Phone (W10M 10586) UI 解包
 
 仓库: https://github.com/asdfasdfasdfasdfasdf111/wpui
-入口页: hub.html
 
-# WPUI — Windows Phone (W10M 10586) UI 解包
+目标：重构一个**以 Linux 为内核的独立手机系统**——WP 的后端整套换掉（Linux 内核 + 我们自己的服务），
+**只还原前端 UI**。UI 是原生系统壳（`native/`，SDL2），不是网页、不兼容浏览器、不用 HTML 协议；
+之前那些 HTML 只是开发期预览，不是交付物。
 
-目标：做一个 **Linux 内核 + 驱动**（来自该机型的安卓刷机包）的底座，上面只保留 **WP 的 UI 层**，
-UI 以 HTML 形态引用（后端协议随意，网页即可）。
+## 许可
+
+- **系统后端**（`linux/`、`backend/`、`scripts/`）：GPL-2.0 —— 完全开源，署名不是强制要求。见 `LICENSE-BACKEND`。
+- **UI 层**（`native/`、`uix/`、逆向数据、scene、XBF/XAML 反解结果）：**WPUI Reference License v1.0** ——
+  开源、可供思路参考，但 (1) 必须保留作者署名；(2) 不能直接拿走任何代码或数据，只能借鉴思路。见 `LICENSE-UI`。
+- 目录 ↔ 许可对照：`LICENSES.md`；参考项目（只借鉴思路、未复制代码）：`NOTICE` / `THIRD-PARTY.md`。
+
+## 规则（reverse-only）
+
+界面上每个数字 / 字符串 / 颜色 / 位置都必须能追到逆向来源（UIB blob / 树节点 / 镜像文件 / manifest 字段），
+不许手编、不许拍数。证据账在 `native/EVIDENCE.json`，自检 `python3 native/check_evidence.py`（已装 pre-commit）。
 
 ## 已解包（本目录）
 
