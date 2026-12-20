@@ -386,11 +386,40 @@ static void draw_ops(SDL_Renderer *ren) {
         } else if (!strcmp(o->t, "text") && o->text[0]) {
             Uint8 r, g, b; hexcolor(o->color[0] ? o->color : "#FFFFFFFF", &r, &g, &b);
             int px = (int)(o->size > 1 ? o->size : 16);
-            int tw = draw_text_measure(g_face, o->text, px, (int)o->w);
-            int tx = (int)o->x;
-            if (!strcmp(o->align, "center")) tx += ((int)o->w - tw) / 2;
-            else if (!strcmp(o->align, "right")) tx += (int)o->w - tw;
-            draw_text_max(ren, g_face, o->text, tx, (int)o->y, px, r, g, b, (int)o->w);
+            /* wrap the text to o->w, one line per pass */
+            int maxw = (int)o->w > 0 ? (int)o->w : W;
+            const char *tp = o->text;
+            int line = 0;
+            while (*tp) {
+                /* find the longest prefix that fits maxw */
+                const char *scan = tp, *last = tp;
+                int wsum = 0;
+                while (*scan) {
+                    const char *nxt = scan;
+                    unsigned cp = utf8_next(&nxt);
+                    char ch[8] = {0}; int cl = 0;
+                    if (cp < 0x80) ch[cl++] = (char)cp;
+                    else if (cp < 0x800) { ch[cl++] = (char)(0xC0|(cp>>6)); ch[cl++] = (char)(0x80|(cp&63)); }
+                    else { ch[cl++] = (char)(0xE0|(cp>>12)); ch[cl++] = (char)(0x80|((cp>>6)&63)); ch[cl++] = (char)(0x80|(cp&63)); }
+                    int cw = draw_text_measure(g_face, ch, px, 0);
+                    if (wsum + cw > maxw && scan > tp) break;
+                    wsum += cw; scan = nxt; last = nxt;
+                }
+                if (last == tp) { last = scan; }  /* at least one char */
+                char buf[1024];
+                int n = (int)(last - tp);
+                if (n > (int)sizeof buf - 1) n = sizeof buf - 1;
+                memcpy(buf, tp, n); buf[n] = 0;
+                int tw = draw_text_measure(g_face, buf, px, maxw);
+                int tx = (int)o->x;
+                if (!strcmp(o->align, "center")) tx += (maxw - tw) / 2;
+                else if (!strcmp(o->align, "right")) tx += maxw - tw;
+                int ty = (int)o->y + (int)(px * 0.8f) + line * (int)(px * 1.32f);
+                draw_text_max(ren, g_face, buf, tx, ty, px, r, g, b, maxw);
+                line++;
+                tp = last;
+                while (*tp == ' ' || *tp == '\n') tp++;
+            }
         } else if (!strcmp(o->t, "img") && o->src[0]) {
             SDL_Surface *s = load_png(o->src);
             if (s) {

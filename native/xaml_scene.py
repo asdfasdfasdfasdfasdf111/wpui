@@ -342,7 +342,9 @@ def build(el, ctx, depth=0):
                 elif ct == 'Run':
                     parts.append(attr(c, 'Text') or '')
             t = ''.join(parts)
-        n.text = t or ''
+        n.text = (t or '')
+    if n.text.startswith('$'):
+        n.text = n.text[1:]
     n.props = {
         'Width': prop(el, 'Width', ctx), 'Height': prop(el, 'Height', ctx),
         'MinWidth': prop(el, 'MinWidth', ctx), 'MinHeight': prop(el, 'MinHeight', ctx),
@@ -421,53 +423,167 @@ def star_w(s):
         return 1.0
 
 
-def layout(n, x, y, w, h):
-    n.x, n.y, n.w, n.h = x, y, w, h
+def _font_px(p):
+    return f(p.get('FontSize'), 15)
+
+
+def _lines(text, px, maxw):
+    """wrap text into lines for measurement (CJK + latin)."""
+    if not text:
+        return 1
+    if maxw <= 0:
+        return text.count('\n') + 1
+    lines = 0
+    for para in text.split('\n'):
+        w = 0.0
+        n = 1
+        for ch in para:
+            cw = text_width(ch, px)
+            if w + cw > maxw and w > 0:
+                n += 1
+                w = 0.0
+            w += cw
+        lines += n
+    return max(1, lines)
+
+
+def measure(n, avail_w, avail_h):
+    """intrinsic size of a node."""
+    if n is None:
+        return 0.0, 0.0
     p = n.props
     ml, mt, mr, mb = inset(p.get('Margin'))
-    bx, by = x + ml, y + mt
-    bw, bh = max(0.0, w - ml - mr), max(0.0, h - mt - mb)
-    if p.get('Width') is not None:
-        bw = min(bw, f(p['Width']))
-    if p.get('Height') is not None:
-        bh = min(bh, f(p['Height']))
+    aw = max(0.0, avail_w - ml - mr)
+    ah = max(0.0, avail_h - mt - mb)
     pl, pt, pr, pb = inset(p.get('Padding')) if p.get('Padding') else inset(p.get('BorderThickness'))
-    cx, cy, cw, ch = bx + pl, by + pt, max(0.0, bw - pl - pr), max(0.0, bh - pt - pb)
-
-    if n.tag == 'Grid':
+    tag = n.tag
+    if p.get('Width') is not None:
+        w = f(p['Width'])
+    elif tag == 'TextBlock':
+        w = min(aw, max(text_width(line, _font_px(p)) for line in (n.text or '').split('\n')))
+    elif tag in ('Rectangle', 'Image'):
+        w = aw if p.get('Stretch') in (None, 'Stretch') else 0.0
+    else:
+        w = aw
+    if p.get('Height') is not None:
+        h = f(p['Height'])
+    elif tag == 'TextBlock':
+        h = _lines(n.text or '', _font_px(p), aw) * _font_px(p) * 1.32
+    elif tag in ('StackPanel',):
+        horiz = (p.get('Orientation') or 'Vertical') == 'Horizontal'
+        sp = f(p.get('Spacing'), 0)
+        ws, hs = 0.0, 0.0
+        for k in n.kids:
+            if k is None:
+                continue
+            kw, kh = measure(k, aw, ah)
+            if horiz:
+                ws += kw + sp
+                hs = max(hs, kh)
+            else:
+                hs += kh + sp
+                ws = max(ws, kw)
+        w, h = (ws - sp if n.kids else 0.0), (hs - sp if n.kids else 0.0)
+        if p.get('Width') is not None:
+            w = f(p['Width'])
+        if p.get('Height') is not None:
+            h = f(p['Height'])
+    elif tag == 'Grid':
         cols = p.get('ColumnDefinitions') or [{'size': '1*'}]
         rows = p.get('RowDefinitions') or [{'size': 'Auto'}]
-        cw_, rh_ = grid_sizes(cols, rows, cw, ch, n, 0), None
-        colw = grid_sizes_cols(cols, cw, n)
-        rowh = grid_sizes_rows(rows, ch, n)
+        colw = [0.0 if is_star(str(d['size'])) else f(d['size']) for d in cols]
+        rowh = [0.0 if is_star(str(d['size'])) else f(d['size']) for d in rows]
         for k in n.kids:
             if k is None:
                 continue
             r = int(f(k.props.get('Grid.Row'), 0))
             c = int(f(k.props.get('Grid.Column'), 0))
-            rs = int(f(k.props.get('Grid.RowSpan'), 1))
-            cs = int(f(k.props.get('Grid.ColumnSpan'), 1))
+            kw, kh = measure(k, aw, ah)
+            if 0 <= c < len(colw):
+                colw[c] = max(colw[c], kw)
+            if 0 <= r < len(rowh):
+                rowh[r] = max(rowh[r], kh)
+        w = sum(colw) + pl + pr
+        h = sum(rowh) + pt + pb
+    elif tag in ('Border', 'ScrollViewer', 'ContentControl', 'ContentPresenter'):
+        ws, hs = 0.0, 0.0
+        for k in n.kids:
+            kw, kh = measure(k, max(0.0, aw - pl - pr), max(0.0, ah - pt - pb))
+            ws = max(ws, kw)
+            hs = max(hs, kh)
+        w, h = ws + pl + pr, hs + pt + pb
+    else:
+        w, h = aw, 0.0
+    # min/max
+    if p.get('MinWidth') is not None:
+        w = max(w, f(p['MinWidth']))
+    if p.get('MinHeight') is not None:
+        h = max(h, f(p['MinHeight']))
+    if p.get('MaxWidth') is not None:
+        w = min(w, f(p['MaxWidth']))
+    if p.get('MaxHeight') is not None:
+        h = min(h, f(p['MaxHeight']))
+    return w + ml + mr, h + mt + mb
+
+
+def layout(n, x, y, w, h):
+    """arrange: assign x/y/w/h to each node."""
+    if n is None:
+        return
+    n.x, n.y, n.w, n.h = x, y, w, h
+    p = n.props
+    ml, mt, mr, mb = inset(p.get('Margin'))
+    bx, by = x + ml, y + mt
+    bw, bh = max(0.0, w - ml - mr), max(0.0, h - mt - mb)
+    pl, pt, pr, pb = inset(p.get('Padding')) if p.get('Padding') else inset(p.get('BorderThickness'))
+    cx, cy, cw, ch = bx + pl, by + pt, max(0.0, bw - pl - pr), max(0.0, bh - pt - pb)
+    tag = n.tag
+
+    if tag == 'Grid':
+        cols = p.get('ColumnDefinitions') or [{'size': '1*'}]
+        rows = p.get('RowDefinitions') or [{'size': 'Auto'}]
+        colw = _track(cols, cw, n, 'c', cw)
+        rowh = _track(rows, ch, n, 'r', ch)
+        for k in n.kids:
+            if k is None:
+                continue
+            r = int(f(k.props.get('Grid.Row'), 0))
+            c = int(f(k.props.get('Grid.Column'), 0))
+            rs = int(f(k.props.get('Grid.RowSpan'), 1)) or 1
+            cs = int(f(k.props.get('Grid.ColumnSpan'), 1)) or 1
             kx = cx + sum(colw[:c])
             ky = cy + sum(rowh[:r])
-            kw = sum(colw[c:c + cs]) if cs else (colw[c] if c < len(colw) else cw)
-            kh = sum(rowh[r:r + rs]) if rs else (rowh[r] if r < len(rowh) else ch)
+            kw = sum(colw[c:c + cs]) if c < len(colw) else cw
+            kh = sum(rowh[r:r + rs]) if r < len(rowh) else ch
             layout(k, kx, ky, kw, kh)
-    elif n.tag == 'StackPanel':
+    elif tag == 'StackPanel':
         horiz = (p.get('Orientation') or 'Vertical') == 'Horizontal'
         sp = f(p.get('Spacing'), 0)
-        pos = cx
+        pos = cx if horiz else cy
         for k in n.kids:
             if k is None:
                 continue
             if horiz:
-                kw = measure_w(k, cw)
+                kw, kh = measure(k, cw, ch)
                 layout(k, pos, cy, kw, ch)
                 pos += kw + sp
             else:
-                kh = measure_h(k, ch)
+                kw, kh = measure(k, cw, ch)
                 layout(k, cx, pos, cw, kh)
                 pos += kh + sp
-    elif n.tag == 'Border':
+    elif tag == 'ScrollViewer':
+        yy = cy
+        for k in n.kids:
+            if k is None:
+                continue
+            kw, kh = measure(k, cw, 1e9)
+            layout(k, cx, yy, cw, kh)
+            yy += kh
+    elif tag == 'Border':
+        for k in n.kids:
+            if k is not None:
+                layout(k, cx, cy, cw, ch)
+    elif tag in ('ContentControl', 'ContentPresenter', 'UserControl', 'Page'):
         for k in n.kids:
             if k is not None:
                 layout(k, cx, cy, cw, ch)
@@ -477,50 +593,40 @@ def layout(n, x, y, w, h):
                 layout(k, cx, cy, cw, ch)
 
 
-def grid_sizes_cols(cols, total, n):
-    out = []
+def _track(defs, total, n, kind, avail):
+    """resolve Auto / star / fixed tracks."""
+    sizes = []
     fixed = 0.0
     stars = 0.0
-    for d in cols:
+    for d in defs:
         s = str(d.get('size'))
         if is_star(s):
             stars += star_w(s)
-            out.append(None)
+            sizes.append(None)
         else:
             w = f(s, 0.0)
-            out.append(w)
+            sizes.append(w)
             fixed += w
-    rem = max(0.0, total - fixed)
-    for i, v in enumerate(out):
+    # Auto = max measured child in that row/col
+    auto = [0.0] * len(sizes)
+    for k in n.kids:
+        if k is None:
+            continue
+        idx = int(f(k.props.get('Grid.Row' if kind == 'r' else 'Grid.Column'), 0))
+        if 0 <= idx < len(sizes) and sizes[idx] is not None:
+            kw, kh = measure(k, avail, 1e9 if kind == 'c' else avail)
+            auto[idx] = max(auto[idx], kh if kind == 'r' else kw)
+    for i, v in enumerate(sizes):
         if v is None:
-            out[i] = rem * star_w(cols[i]['size']) / stars if stars else rem
-    return out
-
-
-def grid_sizes_rows(rows, total, n):
-    return grid_sizes_cols(rows, total, n)
-
-
-def grid_sizes(cols, rows, cw, ch, n, _):
-    return None
-
-
-def measure_w(k, avail):
-    p = k.props
-    if p.get('Width') is not None:
-        return f(p['Width']) + sum(inset(p.get('Margin'))[0::2])
-    if k.tag == 'TextBlock':
-        return text_width(k.text, f(p.get('FontSize'), 15)) + sum(inset(p.get('Margin'))[0::2])
-    return avail
-
-
-def measure_h(k, avail):
-    p = k.props
-    if p.get('Height') is not None:
-        return f(p['Height']) + sum(inset(p.get('Margin'))[1::2])
-    if k.tag == 'TextBlock':
-        return f(p.get('FontSize'), 15) * 1.4 + sum(inset(p.get('Margin'))[1::2])
-    return avail
+            continue
+        if v == 0.0 and str(defs[i].get('size')) in ('Auto', 'auto'):
+            sizes[i] = auto[i]
+            fixed += auto[i]
+    rem = max(0.0, total - fixed)
+    for i, v in enumerate(sizes):
+        if v is None:
+            sizes[i] = rem * star_w(defs[i]['size']) / stars if stars else rem
+    return sizes
 
 
 def text_width(s, px):
