@@ -142,6 +142,10 @@ def collect_resources(rd, ctx, seen=None):
         k = attr(c, 'Key')
         if k:
             ctx['res'][k] = _res_value(c, ctx)
+        elif strip(c.tag) == 'Style':
+            tt = attr(c, 'TargetType')
+            if tt:
+                ctx.setdefault('implicit', {})[tt] = c
     return ctx
 
 
@@ -219,6 +223,14 @@ def style_of(el, ctx):
                 st = v
                 break
     if st is None:
+        st = ctx.get('implicit', {}).get(tag)
+    if st is None:
+        # TargetType may be 'local:Chrome' while the element tag is just 'Chrome'
+        for tt, sv in (ctx.get('implicit') or {}).items():
+            if tt.split(':')[-1] == tag:
+                st = sv
+                break
+    if st is None:
         _, sys_styles = load_system_theme()
         s = sys_styles.get(tname)
         if s:
@@ -231,12 +243,26 @@ def style_of(el, ctx):
             if m and m.group(1).strip() in ctx['res']:
                 base = ctx['res'][m.group(1).strip()]
                 if isinstance(base, ET.Element):
-                    for s in base:
-                        if strip(s.tag) == 'Setter':
-                            out.append([attr(s, 'Property'), attr(s, 'Value')])
-        for s in st:
-            if strip(s.tag) == 'Setter':
-                out.append([attr(s, 'Property'), attr(s, 'Value')])
+                    out.extend(_setters(base))
+        out.extend(_setters(st))
+    return out
+
+
+def _setters(style_el):
+    out = []
+    for s in style_el:
+        if strip(s.tag) != 'Setter':
+            continue
+        pn = attr(s, 'Property')
+        v = attr(s, 'Value')
+        if v is None:
+            for c in s:
+                if strip(c.tag).endswith('Setter.Value'):
+                    for cc in c:
+                        v = cc
+                        break
+                    break
+        out.append([pn, v])
     return out
 
 
@@ -249,7 +275,7 @@ def prop(el, name, ctx):
                 v = sv
                 break
     if isinstance(v, ET.Element):
-        v = _res_value(v, ctx)
+        return v
     return resolve_str(v, ctx)
 
 
@@ -279,9 +305,12 @@ def build(el, ctx, depth=0):
     if tpl is None:
         for p, sv in style_of(el, ctx):
             if p == 'Template':
-                m = re.match(r'^\{(?:StaticResource|ThemeResource)\s+([^}]+)\}', sv or '')
-                if m:
-                    tpl = ctx['res'].get(m.group(1).strip())
+                if isinstance(sv, ET.Element):
+                    tpl = sv
+                else:
+                    m = re.match(r'^\{(?:StaticResource|ThemeResource)\s+([^}]+)\}', sv or '')
+                    if m:
+                        tpl = ctx['res'].get(m.group(1).strip())
                 break
     if isinstance(tpl, ET.Element):
         tctx = dict(ctx)

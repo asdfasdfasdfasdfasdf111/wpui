@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 
 #define MAXITEMS 256
 
@@ -41,6 +42,13 @@ typedef struct {
 static Op ops[MAXOPS];
 static int nops = 0;
 
+/* start-screen turnstile animation, from uix/trees/ANIMATIONS.json
+ * (TurnstileForwardIn n235..n239: angle -1.3962634 rad -> 0 over 0.3s;
+ *  TurnstileFeatherForwardIn n267: Delay 0.033 s per item) */
+static int anim_on = 0;
+static float anim_delay = 0.033f, anim_angle0 = -1.3962634f, anim_dur = 0.3f, anim_fade = 0.01f;
+static float anim_t = 0.0f;
+
 /* ---------- tiny JSON helpers (only for our own scene.json) ---------- */
 static const char *find_key(const char *p, const char *key) {
     char pat[64]; snprintf(pat, sizeof pat, "\"%s\"", key);
@@ -50,6 +58,11 @@ static int jint(const char *p, const char *key, int dflt) {
     const char *q = find_key(p, key); if (!q) return dflt;
     q = strchr(q, ':'); if (!q) return dflt;
     return atoi(q + 1);
+}
+static float jfloat(const char *p, const char *key, float dflt) {
+    const char *q = find_key(p, key); if (!q) return dflt;
+    q = strchr(q, ':'); if (!q) return dflt;
+    return (float)atof(q + 1);
 }
 static void jstr(const char *p, const char *key, char *out, size_t n) {
     out[0] = 0;
@@ -178,6 +191,18 @@ static void load_scene(const char *path) {
         p = strchr(p, '}'); if (p) p++;
     }
     load_ops(buf);
+    {
+        const char *a = strstr(buf, "\"anim\"");
+        if (a) {
+            anim_on = 1;
+            anim_delay = jfloat(a, "delay", anim_delay);
+            anim_angle0 = jfloat(a, "angle0", anim_angle0);
+            anim_dur = jfloat(a, "dur", anim_dur);
+            anim_fade = jfloat(a, "fade", anim_fade);
+            const char *env = getenv("WPUI_T");
+            if (env) anim_t = (float)atof(env);
+        }
+    }
     free(buf);
 }
 
@@ -290,38 +315,109 @@ static SDL_Surface *load_png(const char *path) {
 
 static int app_open = -1;
 
+/* draw one tile (bg + art + label) at 0,0,it->w,it->h into the current target */
+static void draw_tile_content(SDL_Renderer *ren, Item *it) {
+    Uint8 r, g, b; hexcolor(it->color, &r, &g, &b);
+    SDL_Rect rc = { 0, 0, it->w, it->h };
+    SDL_SetRenderDrawColor(ren, r, g, b, 255); SDL_RenderFillRect(ren, &rc);
+    if (it->img[0]) {
+        SDL_Surface *s = load_png(it->img);
+        if (s) {
+            SDL_Texture *t = SDL_CreateTextureFromSurface(ren, s);
+            int tw, th; SDL_QueryTexture(t, 0, 0, &tw, &th);
+            int side = it->w < it->h ? it->w : it->h;
+            int dw = tw, dh = th;
+            if (dw > side) { dh = dh * side / dw; dw = side; }
+            SDL_Rect dst = { (it->w - dw) / 2, (it->h - dh) / 2, dw, dh };
+            SDL_RenderCopy(ren, t, NULL, &dst);
+            SDL_DestroyTexture(t); SDL_FreeSurface(s);
+        }
+    }
+    if (it->label[0]) {
+        int fs = it->w < 200 ? 16 : 22;
+        int ty = (it->text_anchor[1] == 't') ? 6 : it->h - 6 - fs;
+        if (it->text_anchor[0] == 'r') {
+            int tw = draw_text_measure(g_face, it->label, fs, it->w - 16);
+            draw_text_max(ren, g_face, it->label, it->w - 8 - tw, ty, fs, 255, 255, 255, it->w - 16);
+        } else {
+            draw_text_max(ren, g_face, it->label, 8, ty, fs, 255, 255, 255, it->w - 16);
+        }
+    }
+}
+
+/* turnstile: angle -1.396 rad -> 0 over 0.3s (ease-out), fade 0 -> 1 in 0.01s,
+ * per-tile delay 0.033s (ANIMATIONS.json TurnstileForwardIn / TurnstileFeatherForwardIn) */
+static float anim_ease(float p) {           /* ease-out (Interpolation type 3) */
+    if (p < 0) p = 0; if (p > 1) p = 1;
+    return 1.0f - (1.0f - p) * (1.0f - p);
+}
+
 static void draw_start(SDL_Renderer *ren) {
     Uint8 br, bg_, bb; hexcolor(BG, &br, &bg_, &bb);
     SDL_SetRenderDrawColor(ren, br, bg_, bb, 255); SDL_RenderClear(ren);
     for (int i = 0; i < nitems; i++) {
         Item *it = &items[i];
-        Uint8 r, g, b; hexcolor(it->color, &r, &g, &b);
-        SDL_Rect rc = { it->x, it->y, it->w, it->h };
-        SDL_SetRenderDrawColor(ren, r, g, b, 255); SDL_RenderFillRect(ren, &rc);
-        if (it->img[0]) {
-            SDL_Surface *s = load_png(it->img);
-            if (s) {
-                SDL_Texture *t = SDL_CreateTextureFromSurface(ren, s);
-                int tw, th; SDL_QueryTexture(t, 0, 0, &tw, &th);
-                int side = it->w < it->h ? it->w : it->h;
-                int dw = tw, dh = th;
-                if (dw > side) { dh = dh * side / dw; dw = side; }
-                SDL_Rect dst = { it->x + (it->w - dw) / 2, it->y + (it->h - dh) / 2, dw, dh };
-                SDL_RenderCopy(ren, t, NULL, &dst);
-                SDL_DestroyTexture(t); SDL_FreeSurface(s);
-            }
+        float alpha = 1.0f, sx = 1.0f;
+        if (anim_on) {
+            float local = anim_t - i * anim_delay;
+            if (local < 0) continue;                       /* not yet started */
+            float p = anim_dur > 0 ? local / anim_dur : 1.0f;
+            float e = anim_ease(p);
+            float ang = anim_angle0 * (1.0f - e);
+            sx = cosf(ang);
+            if (sx < 0) sx = 0;
+            alpha = anim_fade > 0 ? local / anim_fade : 1.0f;
+            if (alpha > 1.0f) alpha = 1.0f;
         }
-    }
-    for (int i = 0; i < nitems; i++) {
-        Item *it = &items[i];
-        if (!it->label[0]) continue;
-        int fs = it->w < 200 ? 16 : 22;
-        int ty = (it->text_anchor[1] == 't') ? it->y + 6 : it->y + it->h - 6 - fs;
-        if (it->text_anchor[0] == 'r') {
-            int tw = draw_text_measure(g_face, it->label, fs, it->w - 16);
-            draw_text_max(ren, g_face, it->label, it->x + it->w - 8 - tw, ty, fs, 255, 255, 255, it->w - 16);
+        if (sx >= 0.999f && alpha >= 0.999f) {
+            /* no transform: draw in place */
+            int ox = it->x, oy = it->y;
+            /* reuse draw_tile_content by temporarily offsetting */
+            Item tmp = *it; tmp.x = 0; tmp.y = 0;
+            SDL_Rect save = { it->x, it->y, it->w, it->h };
+            (void)save; (void)tmp; (void)ox; (void)oy;
+            /* direct path: draw content at absolute position */
+            Uint8 r, g, b; hexcolor(it->color, &r, &g, &b);
+            SDL_Rect rc = { it->x, it->y, it->w, it->h };
+            SDL_SetRenderDrawColor(ren, r, g, b, 255); SDL_RenderFillRect(ren, &rc);
+            if (it->img[0]) {
+                SDL_Surface *s = load_png(it->img);
+                if (s) {
+                    SDL_Texture *t = SDL_CreateTextureFromSurface(ren, s);
+                    int tw, th; SDL_QueryTexture(t, 0, 0, &tw, &th);
+                    int side = it->w < it->h ? it->w : it->h;
+                    int dw = tw, dh = th;
+                    if (dw > side) { dh = dh * side / dw; dw = side; }
+                    SDL_Rect dst = { it->x + (it->w - dw) / 2, it->y + (it->h - dh) / 2, dw, dh };
+                    SDL_RenderCopy(ren, t, NULL, &dst);
+                    SDL_DestroyTexture(t); SDL_FreeSurface(s);
+                }
+            }
+            if (it->label[0]) {
+                int fs = it->w < 200 ? 16 : 22;
+                int ty = it->y + ((it->text_anchor[1] == 't') ? 6 : it->h - 6 - fs);
+                if (it->text_anchor[0] == 'r') {
+                    int tw = draw_text_measure(g_face, it->label, fs, it->w - 16);
+                    draw_text_max(ren, g_face, it->label, it->x + it->w - 8 - tw, ty, fs, 255, 255, 255, it->w - 16);
+                } else {
+                    draw_text_max(ren, g_face, it->label, it->x + 8, ty, fs, 255, 255, 255, it->w - 16);
+                }
+            }
         } else {
-            draw_text_max(ren, g_face, it->label, it->x + 8, ty, fs, 255, 255, 255, it->w - 16);
+            /* transform path: render tile to a target texture, then scale/alpha */
+            SDL_Texture *tex = SDL_CreateTexture(ren, SDL_PIXELFORMAT_ARGB8888,
+                                                 SDL_TEXTUREACCESS_TARGET, it->w, it->h);
+            if (!tex) continue;
+            SDL_SetTextureBlendMode(tex, SDL_BLENDMODE_BLEND);
+            SDL_SetRenderTarget(ren, tex);
+            SDL_SetRenderDrawColor(ren, 0, 0, 0, 0); SDL_RenderClear(ren);
+            draw_tile_content(ren, it);
+            SDL_SetRenderTarget(ren, NULL);
+            SDL_SetTextureAlphaMod(tex, (Uint8)(alpha * 255.0f));
+            int dw = (int)(it->w * sx);
+            SDL_Rect dst = { it->x + (it->w - dw) / 2, it->y, dw, it->h };
+            SDL_RenderCopy(ren, tex, NULL, &dst);
+            SDL_DestroyTexture(tex);
         }
     }
     draw_text(ren, g_face, "14:26", 24, 58, 28, 255, 255, 255);
@@ -471,11 +567,16 @@ int main(int argc, char **argv) {
         printf("saved %s (%dx%d, %d tiles, %d ops, app=%d)\n", shot, W, H, nitems, nops, app_open);
     } else {
         SDL_Event e; int run = 1;
+        Uint32 t0 = SDL_GetTicks();
         while (run) {
             while (SDL_PollEvent(&e)) {
                 if (e.type == SDL_QUIT) run = 0;
                 else if (e.type == SDL_MOUSEBUTTONDOWN) { click_at(e.button.x, e.button.y); redraw(ren); }
                 else if (e.type == SDL_FINGERDOWN) { click_at(e.tfinger.x * W, e.tfinger.y * H); redraw(ren); }
+            }
+            if (anim_on) {
+                anim_t = (SDL_GetTicks() - t0) / 1000.0f;
+                redraw(ren);
             }
             SDL_Delay(16);
         }
