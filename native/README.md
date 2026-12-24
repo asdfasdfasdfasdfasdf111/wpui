@@ -172,3 +172,15 @@ fca55e1b… → （未找到）
 UI 层不允许自有内容。现在 app 页只画逆向数据：app 的 zh-hans 显示名（`uix/appnames.json`）+ 该 app 的
 `Square150x150Logo` 磁贴图（appx manifest）。真实页面内容（原版 XAML/UIX 树）还没接进来，所以页面其余为空。
 返回操作仍是点击顶部区域（y<160）回到开始屏（无自造文字）。
+
+## XAML 页面 -> 截图（`native/xaml_shot.py`）
+
+```bash
+python3 native/xaml_shot.py \
+  xaml-all/Windows/SystemApps/Microsoft.Windows.Cortana_cw5n1h2txyewy/Views/QuietHoursPage.xaml \
+  out.png [--state CommonStates=PointerOver] [--t 0.3]
+```
+原版 XAML → `xaml_scene.py`（Style/ControlTemplate/TemplateBinding/Grid/VisualState/`$` 文本→中文 ops）
+→ `native/wpui`（SDL2 ops 渲染）→ PNG。
+
+示例图：`native/wpui_shot_quiet_hours_zh.png`（QuietHoursPage，45 ops，18 条文本 16 条中文）

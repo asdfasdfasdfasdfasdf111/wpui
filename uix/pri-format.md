@@ -108,3 +108,15 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   → 规则改为：UTF-8 合法且无控制字符 → UTF-8；否则偶数长 → UTF-16LE；再否则 best effort
 - 现在 QuietHoursPage 45 ops 里 16/18 条文本是中文；剩 `Callers on the list break through`、`AutoReplyHeader`
   （en 块里没有对应条目，保持英文）
+
+## 22:40 追加：name_idx = 该语言块里的 item index
+
+- 339 个 dataitem section = 113 种语言 × 3 块（大表 + `[lang, name, name]` 3 项块 ×2）
+- 对 section 7（zh-CN 大表，615 项）：entries 里 `data_idx == 7` 的共 615 条、615 个不同 name_idx；
+  前 478 条 name_idx = 0..477 顺序，然后 595..614，末尾 478..594 —— 一个 0..614 的置换 ⇒ **name_idx 就是该语言块内的 item 序号**
+  （section 4 zh-TW: 498 条，name_idx 正好 0..497 顺序 ✓；section 10: 同样 0..497 ✓）
+- 所以条目表 = (name_id → 各语言 section)：给了 name_id 就能拿任意语言字符串。
+- **仍未解**：name_id ↔ hschema 里的名字串。名字池（0x97fa 起 NUL 串，约 932 条）**不是** name_idx 顺序
+  （池里第 5 条是 `QuietHoursPage_RightNow`，而它的 item 是 8）；
+  名字池前面紧挨着一个 931 长的 u16 数组（值 0..1282，像名字偏移表，非递增）。
+- 影响：Cortana XAML 里 **71 个 x:Uid-only 元素**（没有 `$English` 文本）目前还是空文本（97 个 x:Uid 里 26 个有 `$` 文本）。
