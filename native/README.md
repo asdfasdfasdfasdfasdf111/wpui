@@ -146,3 +146,22 @@ fca55e1b… → （未找到）
 - 已按规则**删掉** `scene_export.py` + `scene.json`（那张手写 META 的开始屏）——现在只用数据来的：
   `scene_final.py`（LayoutModification + provxml GUID 映射 + appx manifest 图 + 模板树 Alignment）
 - 每个 unknown（格像素 / 字号 / 强调色 / 状态栏布局 / 写死的时钟）在 EVIDENCE.json 里显式标 unknown，交付时说明
+
+## 动画（2026-12-22 / 2026-12-24）
+
+### 开始屏 turnstile 入场（已实现，UIX 数据驱动）
+- 数据：`uix/trees/ANIMATIONS.json` n235 `TurnstileForwardIn`（角度 `-1.3962634 rad → 0`，0.3s；透明度 0→1，0.01s）、
+  n267 `TurnstileFeatherForwardIn`（逐项 `Delay 0.033s`）；`MAIN.json` n12 "Start" 引用 TurnstileLayerIn/Out
+- 实现：`main.c` `draw_start()` 按索引错峰 0.033s，`scaleX = cos(angle)` + alpha；离屏 texture 合成
+- 离线逐帧：`WPUI_T=0.30 ./native/wpui native/scene_anim.json out.bmp fonts/msyh.ttc fonts/segmdl2.ttf`
+- 产物：`native/wpui_anim_turnstile.gif`、`native/wpui_anim_turnstile_strip.png`；证据账 `native/ANIM-EVIDENCE.md`
+- 标注 inferred：开始屏入场=TurnstileForwardIn + 0.033s 错峰（StartPage 具体用哪个没直接数据）、`cos(angle)` 近似、ease-out
+
+### XAML 动画运行时（解析 + 求值已实现，见 ANIM-EVIDENCE.md）
+- `xaml_scene.py`：`collect_states` / `parse_anim` / `eval_track` / `apply_state`；ops 带 `name`（最近 x:Name 祖先）；
+  `--state Group=State --t 秒` 把状态动画求值写回 ops（alpha / 位移 / 颜色 / hidden）
+- `main.c`：ops 支持 `alpha`（rect 混合 / img `SDL_SetTextureAlphaMod` / 文本逐字形 `g_alpha`）与 `hidden`
+- 覆盖：119/388 页含 `VisualState`（1192 个）、`Storyboard` 653、`DoubleAnimation` 408、`*UsingKeyFrames` 1255
+- 阻塞：系统控件模板（Button/ListViewItem/ToggleSwitch…）还没展开 → 大多数动画目标匹配不到可见 op；
+  文本多为 Binding（空）；VisualTransition / 主题过渡未实现；初始状态选择未实现
+- 下一步：从 `Windows.UI.Xaml.Resources.dll` 的 221 个 XBF 反出 generic.xaml 控件模板
