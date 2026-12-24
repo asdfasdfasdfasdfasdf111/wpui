@@ -48,6 +48,42 @@ def load_system_theme():
     return _theme, _styles
 
 
+# ---- x:Uid -> resources.pri strings (Cortana PRI: en-US block index == zh-CN block index) ----
+_PRI_TEXT = None
+
+
+def pri_text_map():
+    """English text -> zh-CN text, aligned by dataitem item index (same string table,
+    different language; verified: en-US block 153 and zh-CN block 3 both have 615 items,
+    'Right now'@8 -> '立即', 'Monday'@223 -> '星期一', ...)."""
+    global _PRI_TEXT
+    if _PRI_TEXT is not None:
+        return _PRI_TEXT
+    _PRI_TEXT = {}
+    try:
+        import sys as _sys
+        _sys.path.insert(0, os.path.join(ROOT, 'uix'))
+        import pri
+        d = open(os.path.join(ROOT, 'uix', 'pri', 'Cortana.pri'), 'rb').read()
+        blocks = pri.strings(d)
+        en = zh = None
+        for i, b in enumerate(blocks):
+            if len(b) == 3 and b and i > 0 and len(blocks[i - 1]) > 10:
+                if b[0] == 'en-US':
+                    en = blocks[i - 1]
+                elif b[0] == 'zh-CN':
+                    zh = blocks[i - 1]
+        if en and zh and len(en) == len(zh):
+            for a, b in zip(en, zh):
+                a = (a or '').strip()
+                b = (b or '').strip()
+                if a and b and a != b and '\ufffd' not in b:
+                    _PRI_TEXT.setdefault(a, b)
+    except Exception:
+        pass
+    return _PRI_TEXT
+
+
 # ---- reversed control templates from Windows.UI.Xaml.Resources.dll (uix/xamlres) ----
 _theme_idx = None
 _theme_cache = {}
@@ -490,6 +526,9 @@ def build(el, ctx, depth=0):
         n.text = (t or '')
     if n.text.startswith('$'):
         n.text = n.text[1:]
+        t = pri_text_map().get(n.text.strip())
+        if t:
+            n.text = t
     n.props = {
         '_name': attr(el, 'Name') or attr(el, 'x:Name') or '',
         'Width': prop(el, 'Width', ctx), 'Height': prop(el, 'Height', ctx),

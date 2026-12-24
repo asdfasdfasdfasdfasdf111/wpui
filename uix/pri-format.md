@@ -76,3 +76,21 @@ item 可以是 UTF-8 或 UTF-16LE（同一 dataitem 里混着）。
   - zh-TW 与 zh-CN 的 **item 顺序一致**：item 8 = 'Right now' / '立即'；item 10 = 'Help' / '帮助'；item 4 = 'Cortana 可為您提供…' / 'Cortana 可以提供…'
 - hschema 名字池是 **hash 顺序**（不是字母序）：`resources`, `JpnNamePronunciation_…`, `QuietHoursPage_RepeatThursdayCheckBox`, `QuietHoursPage_RightNow`, …
 - **未解**：name_idx ↔ 名字池位置、以及 name 的条目顺序 ↔ dataitem 块内 item 序号（试过 item 序号 = name_idx 不成立；待继续）
+
+## 19:00 打通：x:Uid 的 `$English` → zh-CN 文案
+
+**关键发现**：`$` 前缀的值就是 **en-US 文案**（不是资源键）。所以不需要 name→item 的映射：
+```
+XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet hours, Cortana handles your calls and texts and turns off other notifications."
+  → en-US dataitem 块（block 153，615 项）里找 "During quiet hours…" → item 42
+  → zh-CN dataitem 块（block 3，615 项）同一 item 42 → "在免打扰时间内，Cortana 会替你处理来电和短信，并关闭其他通知。"
+```
+- Cortana PRI 的 dataitem 块按语言成组（每语言 3 块：大表 + 3 项 [语言标签, 名字, 名字]）：
+  block0-2 = zh-TW(498)、block3-5 = zh-CN(615)、block6-8 = vi-VN(498) … block153-155 = en-US(615)
+- zh-CN 与 en-US 项数相同（615）且**item 序号一一对应**（已验证：Right now@8→立即、Monday@223→星期一、Texts@267→短信、
+  Calls@147→呼叫、Breakthrough rules@116→特许规则、Repeats@336→重复率、Help@10→帮助、Automatic rules@90→乱码(该条在 zh 块里编码异常)）
+- 实现：`native/xaml_scene.py` 加 `pri_text_map()`（en-US→zh-CN 按 item index 对齐）+ `emit` 里 `$` 文本走映射
+- 结果：QuietHoursPage 的 8 个 TextBlock 全部变成中文（`native/wpui_shot_*` 可重渲染验证）
+
+**仍未解**（优先级降低）：res_map2 的 name_idx ↔ item index 映射（现在不需要它了）；
+`AutoReplyHeader` 等少数 `$Key` 文本在 en 块里找不到（可能值就是键名）。
