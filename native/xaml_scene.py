@@ -669,7 +669,7 @@ def measure(n, avail_w, avail_h):
             h = f(p['Height'])
     elif tag == 'Grid':
         cols = p.get('ColumnDefinitions') or [{'size': '1*'}]
-        rows = p.get('RowDefinitions') or [{'size': 'Auto'}]
+        rows = p.get('RowDefinitions') or [{'size': '1*'}]
         colw = [0.0 if is_star(str(d['size'])) else f(d['size']) for d in cols]
         rowh = [0.0 if is_star(str(d['size'])) else f(d['size']) for d in rows]
         for k in n.kids:
@@ -740,7 +740,7 @@ def layout(n, x, y, w, h):
 
     if tag == 'Grid':
         cols = p.get('ColumnDefinitions') or [{'size': '1*'}]
-        rows = p.get('RowDefinitions') or [{'size': 'Auto'}]
+        rows = p.get('RowDefinitions') or [{'size': '1*'}]
         colw = _track(cols, cw, n, 'c', cw)
         rowh = _track(rows, ch, n, 'r', ch)
         for k in n.kids:

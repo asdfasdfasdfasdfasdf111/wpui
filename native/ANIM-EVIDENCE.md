@@ -172,3 +172,17 @@
 - **仍未对**：ToggleSwitch 的 `SwitchKnobBounds` Grid（Height=36，只有 Auto 行）——Auto 行按内容量得 10 而不是 36，
   所以开关轨道高度偏小（WPF/UWP 的 Grid 在无 star 行、固定高时 Auto 行如何分配待确认）；
   `SwitchCurtain`（Rectangle，Width 64 无 Height）量得高 0
+
+---
+
+## Grid 隐式行修正（2026-12-24 17:30）
+
+- **问题**：`measure()` / `layout()` 里 `rows = p.get('RowDefinitions') or [{'size': 'Auto'}]` —— 把「没有 RowDefinitions 的 Grid」
+  当成单个 Auto 行；WPF 语义是**单个 `*` 行**（填满 Grid 的可用高度）
+  - 例：ToggleSwitch 模板 `SwitchKnobBounds` Grid（`Height=36`，无 RowDefinitions）→ Auto 行按内容量得 10 → 轨道高度 10
+- **改法**：默认行 `[{'size': '1*'}]`（列原本就是 `[{'size': '1*'}]`）
+- **实测**（QuietHoursPage）：
+  - `OuterBorder` 160x61（36*2.25=81，减 Margin 3,4.5 的 20 → 61 ✓）
+  - `InnerBorder` 148x50、`SwitchCurtain` 144x38（之前高 0）、`SwitchKnob` 46x81
+  - 渲染出来是正常的开关（紫色轨道 + 白色圆角滑块），位置在右上 ✓
+  - 页 ops 数不变：QuietHoursPage 35、SettingsPage 123、CortanaWindow 15
