@@ -28,3 +28,17 @@
 - Badge 的内容（数字/图标）来自运行时数据（tile 数据），我们只有模板
 - 像素几何：CellPixelSize / CellPixelSpacing / CellsPerRow / NumberOfRows —— 由 native StartUI 赋值，UIB 里没有（startgrid.md）
 - 强调色 PhoneAccentColor（不在 29 个 Phone*Color 里）
+
+## 缺的 3 张磁贴图（2026-12-24 20:00，20/20 补齐）
+
+`native/tile_art_missing.py`（读镜像 / xaps，非手绘）：
+
+| tile | provxml pkg | 真实来源 | 文件 |
+|---|---|---|---|
+| 小娜 | `CortanaMobileApp` | `Windows/SystemApps/Microsoft.Windows.Cortana_cw5n1h2txyewy/AppxManifest.xml` 的 `Square150x150Logo="Assets\Icons\MediumTile.png"` → `Assets/Icons/MediumTile.scale-400.png` (600×600) | `native/tiles/CortanaMobileApp.png` |
+| QQ | `889eb42f5eca4481ac89e91ad9827a9a` | WP8.1 XAP `889eb42f5eca4481ac89e91ad9827a9a.xap` 的 `WMAppManifest.xml` `<TemplateIconic><IconImageURI>Assets\Tiles\IconicTileMediumLarge.png` (160×202) | `native/tiles/889eb42f5eca4481ac89e91ad9827a9a.png` |
+| OneDrive | `OneDriveWPB` | `Microsoft.OneDrive.appxbundle` → inner `Microsoft.OneDrive.App_17.3.2.0_ARM.appx` 的 `Square150x150Logo="Assets\Tiles\OneDriveMedTile.png"` → `Assets/Tiles/OneDriveMedTile.scale-200.png` (300×300) | `native/tiles/OneDriveWPB.png` |
+
+- `scene_final.py` 加 `extra_sq(pkg)`：xaps/ 里没有的包，按名字 token 去 SystemApps 目录 / xaps bundle 找 `Square150x150Logo`；
+  XAP 包读 `WMAppManifest.xml` 的 `IconicTile`/`IconPath`
+- 现在 20/20 都有图（`scene_final.json` 的 `img`/`sq`/`img_src`）

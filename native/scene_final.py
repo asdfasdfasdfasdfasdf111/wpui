@@ -110,6 +110,55 @@ def _norm(x):
     return re.sub(r'[^a-z0-9]', '', x.lower())
 
 
+def extra_sq(pkg):
+    """provxml package name -> Square150x150Logo basename for packages not in xaps/:
+    system apps (Windows/SystemApps/<pkg>_<hash>/AppxManifest.xml) and WP8.1 XAPs
+    (WMAppManifest IconicTile IconImageURI). Matches by name token (e.g.
+    CortanaMobileApp -> Microsoft.Windows.Cortana, OneDriveWPB -> Microsoft.OneDrive)."""
+    if not pkg:
+        return ''
+    sysdir = '/Volumes/MainOS/Windows/SystemApps/'
+    try:
+        for d in os.listdir(sysdir):
+            base = d.split('_')[0]
+            if pkg.lower() in base.lower() or base.lower().split('.')[-1] in pkg.lower():
+                m = open(os.path.join(sysdir, d, 'AppxManifest.xml'), encoding='utf-8', errors='ignore').read()
+                sq = re.search(r'Square150x150Logo="([^"]+)"', m)
+                if sq:
+                    return sq.group(1).replace('\\', '/').split('/')[-1]
+    except Exception:
+        pass
+    try:
+        for f in os.listdir(XAPS):
+            if not (f.endswith('.appx') or f.endswith('.appxbundle')):
+                continue
+            base = f.split('.appx')[0]
+            if pkg.lower() in base.lower() or base.lower().split('.')[-1] in pkg.lower():
+                z = zipfile.ZipFile(XAPS + f)
+                inner = [n for n in z.namelist() if n.endswith('.appx') and 'language' not in n and 'scale' not in n]
+                zz = zipfile.ZipFile(io.BytesIO(z.read(inner[0]))) if inner else z
+                m = zz.read('AppxManifest.xml').decode('utf-8', 'ignore')
+                sq = re.search(r'Square150x150Logo="([^"]+)"', m)
+                if sq:
+                    return sq.group(1).replace('\\', '/').split('/')[-1]
+    except Exception:
+        pass
+    xp = XAPS + pkg + '.xap'
+    if os.path.isfile(xp):
+        try:
+            z = zipfile.ZipFile(xp)
+            m = z.read('WMAppManifest.xml').decode('utf-8', 'ignore')
+            s = re.search(r'<IconImageURI[^>]*>([^<]+)</IconImageURI>', m)
+            if s:
+                return s.group(1).replace('\\', '/').split('/')[-1]
+            s = re.search(r'<IconPath[^>]*>([^<]+)</IconPath>', m)
+            if s:
+                return s.group(1).replace('\\', '/').split('/')[-1]
+        except Exception:
+            pass
+    return ''
+
+
 def find_tile_png(pkg, basename):
     """match tiles/<prefix>__<basename> by package-derived prefix (dots removed)"""
     if not basename:
@@ -204,6 +253,8 @@ def main():
                 if k.lower().startswith(lp) or lp.startswith(k.lower()):
                     pkg = k; break
         dn, sq = meta.get(pkg, ('', ''))
+        if not sq:
+            sq = extra_sq(pkg)
         tpl = TPL.get((w, h), 'TILETEMPLATEDEFAULT')
         ta, ba = tpl_anchors(tpl)
         items.append(dict(
