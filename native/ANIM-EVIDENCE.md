@@ -153,3 +153,22 @@
 - 模板里 Grid 列宽/对齐/边距还不准（ToggleSwitch 位置偏右上、尺寸偏大）
 - 同名 `CommonStates` 组在多个模板里重复，`--state` 会命中多个
 - Chrome 模板里的 `SpeechTextInputControl` 等仍是空壳（未展开或内容为空）
+
+---
+
+## 布局修正：显式尺寸 / Margin / 对齐（2026-12-24 17:00）
+
+- **问题**：`layout()` 之前直接 `n.x,n.y,n.w,n.h = x,y,w,h`（父给的 slot），
+  忽略节点自己的 `Width`/`Height`、`Margin` 和 `Horizontal/VerticalAlignment`；
+  例：ToggleSwitch 模板里 `SwitchKnob Width=20.5` 被排成 173（=77*2.25），`OuterBorder Margin=3,4.5` 没缩进
+- **改法**（WPF arrange 语义，`layout()` 顶部）：slot → 减 Margin 得 (sx,sy,sw,sh) →
+  显式 Width/Height 覆盖 slot 尺寸 → 按 Horizontal/VerticalAlignment（Center/Right/Bottom）在 slot 内定位 →
+  之后 `bx,by,bw,bh = n.x,n.y,n.w,n.h`，Padding/BorderThickness 照旧
+- **实测**（QuietHoursPage）：
+  - `SwitchKnob`：173x43 → **46x43**（20.5*2.25=46 ✓）
+  - `OuterBorder`：880,0 173x43 → **886,10 160x22**（Margin 3,4.5 生效）
+  - `InnerBorder`：892,16 148x11（不变 ✓）
+  - 页 ops 数不变：QuietHoursPage 35、SettingsPage 123、CortanaWindow 15
+- **仍未对**：ToggleSwitch 的 `SwitchKnobBounds` Grid（Height=36，只有 Auto 行）——Auto 行按内容量得 10 而不是 36，
+  所以开关轨道高度偏小（WPF/UWP 的 Grid 在无 star 行、固定高时 Auto 行如何分配待确认）；
+  `SwitchCurtain`（Rectangle，Width 64 无 Height）量得高 0

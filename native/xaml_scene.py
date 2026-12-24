@@ -706,14 +706,34 @@ def measure(n, avail_w, avail_h):
 
 
 def layout(n, x, y, w, h):
-    """arrange: assign x/y/w/h to each node."""
+    """arrange: assign x/y/w/h to each node.
+
+    slot = the rect the parent gives us; Margin insets the slot; an explicit
+    Width/Height overrides the slot size; Horizontal/VerticalAlignment then
+    positions the node inside the (margin-inset) slot -- WPF arrange semantics.
+    """
     if n is None:
         return
-    n.x, n.y, n.w, n.h = x, y, w, h
     p = n.props
     ml, mt, mr, mb = inset(p.get('Margin'))
-    bx, by = x + ml, y + mt
-    bw, bh = max(0.0, w - ml - mr), max(0.0, h - mt - mb)
+    sx, sy = x + ml, y + mt
+    sw, sh = max(0.0, w - ml - mr), max(0.0, h - mt - mb)
+    nw = f(p['Width']) if p.get('Width') is not None else sw
+    nh = f(p['Height']) if p.get('Height') is not None else sh
+    ha = p.get('HorizontalAlignment') or 'Stretch'
+    va = p.get('VerticalAlignment') or 'Stretch'
+    if ha == 'Center':
+        sx += (sw - nw) / 2.0
+    elif ha == 'Right':
+        sx += sw - nw
+    if va == 'Center':
+        sy += (sh - nh) / 2.0
+    elif va == 'Bottom':
+        sy += sh - nh
+    n.x, n.y, n.w, n.h = sx, sy, nw, nh
+    x, y, w, h = sx, sy, nw, nh
+    bx, by = x, y
+    bw, bh = w, h
     pl, pt, pr, pb = inset(p.get('Padding')) if p.get('Padding') else inset(p.get('BorderThickness'))
     cx, cy, cw, ch = bx + pl, by + pt, max(0.0, bw - pl - pr), max(0.0, bh - pt - pb)
     tag = n.tag
