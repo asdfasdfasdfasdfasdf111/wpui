@@ -64,3 +64,15 @@ item 可以是 UTF-8 或 UTF-16LE（同一 dataitem 里混着）。
 - Cortana PRI 里名字池（hschema 区）有 `QuietHoursPage_RightNow` 等 932 个名字；值在 dataitem 区
   （如 `Right now` @0x581f4、`During quiet hours…` @0x58730、`Automatic rules` @0x58da4）
 - 还差：把 res_map2 的 data_idx 解到具体 dataitem 项 → 就能给每个 x:Uid 拿到真字符串
+
+## 18:30 追加：entries 与 dataitem 的关系
+
+- 条目 `(u16 name_idx, u16 data_idx, u32 flags)`：
+  - `data_idx` ∈ [4, 342] = **dataitem section 索引**（Cortana 共 343 个 section：0 decn / 1 pridescex / 2 hschema / 3 res_map2 / 4..342 = 339 个 dataitem）✓
+  - `name_idx` ∈ [0, 614]（615 个不同值）；每个 name 的条目数不同（name 0 = 339 条、name 1 = 249 条…）
+  - name 0 的 data_idx 是 4..342 的一个**排列**（4,7,10,… 后面 201,200,338,337,…）；name 1 是 249 个值的子集
+- dataitem 块按语言分组：每语言 3 个 section（大字符串表 + 3 项的 [语言标签, 名字, 名字]）
+  - block0 = zh-TW（498 项）、block3 = zh-CN（615 项）、block1/2 = 3 项（'zh-TW','Cortana','Cortana'）
+  - zh-TW 与 zh-CN 的 **item 顺序一致**：item 8 = 'Right now' / '立即'；item 10 = 'Help' / '帮助'；item 4 = 'Cortana 可為您提供…' / 'Cortana 可以提供…'
+- hschema 名字池是 **hash 顺序**（不是字母序）：`resources`, `JpnNamePronunciation_…`, `QuietHoursPage_RepeatThursdayCheckBox`, `QuietHoursPage_RightNow`, …
+- **未解**：name_idx ↔ 名字池位置、以及 name 的条目顺序 ↔ dataitem 块内 item 序号（试过 item 序号 = name_idx 不成立；待继续）
