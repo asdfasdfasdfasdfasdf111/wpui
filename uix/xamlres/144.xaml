@@ -1,0 +1,392 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="Pivot">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <ItemsPanelTemplate.Template>
+                        <Grid />
+                    </ItemsPanelTemplate.Template>
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Pivot">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="RootElement" HorizontalAlignment="{TemplateBinding HorizontalAlignment}" VerticalAlignment="{TemplateBinding VerticalAlignment}" Background="{TemplateBinding Background}">
+                            <Grid.Resources>
+                                <Style x:Key="BaseContentControlStyle" TargetType="ContentControl">
+                                    <Setter Property="FontFamily" Value="XamlAutoFontFamily" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                    <Setter Property="FontSize" Value="15" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ContentControl">
+                                                <ControlTemplate.Template>
+                                                    <ContentPresenter
+                                                        Content="{TemplateBinding Content}"
+                                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                        Margin="{TemplateBinding Padding}"
+                                                        ContentTransitions="{TemplateBinding ContentTransitions}"
+                                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                        OpticalMarginAlignment="TrimSideBearings" />
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                                <Style x:Key="TitleContentControlStyle" TargetType="ContentControl" BasedOn="{StaticResource BaseContentControlStyle}">
+                                    <Setter Property="FontFamily" Value="{ThemeResource PivotTitleFontFamily}" />
+                                    <Setter Property="FontWeight" Value="{ThemeResource PivotTitleThemeFontWeight}" />
+                                    <Setter Property="FontSize" Value="{ThemeResource PivotTitleFontSize}" />
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="Orientation">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Portrait">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="TitleContentControl" TargetProperty="Margin">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource PivotPortraitThemePadding}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Landscape">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="TitleContentControl" TargetProperty="Margin">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource PivotLandscapeThemePadding}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="NavigationButtonsVisibility">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="NavigationButtonsHidden" />
+                                        <VisualState x:Name="NavigationButtonsVisible">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="NextButton" TargetProperty="Opacity">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="1" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="NextButton" TargetProperty="IsEnabled">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="True" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="PreviousButton" TargetProperty="Opacity">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="1" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="PreviousButton" TargetProperty="IsEnabled">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="True" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="HeaderStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="HeaderDynamic" />
+                                        <VisualState x:Name="HeaderStatic">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="Header" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="StaticHeader" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <ContentControl x:Name="TitleContentControl" IsTabStop="False" Margin="{StaticResource PivotPortraitThemePadding}" Style="{StaticResource TitleContentControlStyle}" Visibility="Collapsed">
+                                    <ContentControl.Content>
+                                        <TemplateBinding Property="Title" />
+                                    </ContentControl.Content>
+                                    <ContentControl.ContentTemplate>
+                                        <TemplateBinding Property="TitleTemplate" />
+                                    </ContentControl.ContentTemplate>
+                                </ContentControl>
+                                <Grid Row="1">
+                                    <Grid.Resources>
+                                        <ControlTemplate x:Key="NextTemplate" TargetType="Button">
+                                            <ControlTemplate.Template>
+                                                <Border x:Name="Root" Background="{ThemeResource SystemControlBackgroundBaseMediumLowBrush}" BorderThickness="{ThemeResource PivotNavButtonBorderThemeThickness}" BorderBrush="{ThemeResource SystemControlForegroundTransparentBrush}">
+                                                    <Border.VisualStateGroups>
+                                                        <VisualStateGroup x:Name="CommonStates">
+                                                            <VisualStateGroup.States>
+                                                                <VisualState x:Name="Normal" />
+                                                                <VisualState x:Name="PointerOver">
+                                                                    <VisualState.Storyboard>
+                                                                        <Storyboard>
+                                                                            <Storyboard.Children>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltMediumHighBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                            </Storyboard.Children>
+                                                                        </Storyboard>
+                                                                    </VisualState.Storyboard>
+                                                                </VisualState>
+                                                                <VisualState x:Name="Pressed">
+                                                                    <VisualState.Storyboard>
+                                                                        <Storyboard>
+                                                                            <Storyboard.Children>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumHighBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltMediumHighBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                            </Storyboard.Children>
+                                                                        </Storyboard>
+                                                                    </VisualState.Storyboard>
+                                                                </VisualState>
+                                                            </VisualStateGroup.States>
+                                                        </VisualStateGroup>
+                                                    </Border.VisualStateGroups>
+                                                    <Border.Child>
+                                                        <FontIcon x:Name="Arrow"
+                                                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                            FontSize="12"
+                                                            Foreground="{ThemeResource SystemControlForegroundAltMediumHighBrush}"
+                                                            Glyph=""
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"
+                                                            MirroredWhenRightToLeft="True"
+                                                            UseLayoutRounding="False" />
+                                                    </Border.Child>
+                                                </Border>
+                                            </ControlTemplate.Template>
+                                        </ControlTemplate>
+                                        <ControlTemplate x:Key="PreviousTemplate" TargetType="Button">
+                                            <ControlTemplate.Template>
+                                                <Border x:Name="Root" Background="{ThemeResource SystemControlBackgroundBaseMediumLowBrush}" BorderThickness="{ThemeResource PivotNavButtonBorderThemeThickness}" BorderBrush="{ThemeResource SystemControlForegroundTransparentBrush}">
+                                                    <Border.VisualStateGroups>
+                                                        <VisualStateGroup x:Name="CommonStates">
+                                                            <VisualStateGroup.States>
+                                                                <VisualState x:Name="Normal" />
+                                                                <VisualState x:Name="PointerOver">
+                                                                    <VisualState.Storyboard>
+                                                                        <Storyboard>
+                                                                            <Storyboard.Children>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltMediumHighBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                            </Storyboard.Children>
+                                                                        </Storyboard>
+                                                                    </VisualState.Storyboard>
+                                                                </VisualState>
+                                                                <VisualState x:Name="Pressed">
+                                                                    <VisualState.Storyboard>
+                                                                        <Storyboard>
+                                                                            <Storyboard.Children>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumHighBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltMediumHighBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                            </Storyboard.Children>
+                                                                        </Storyboard>
+                                                                    </VisualState.Storyboard>
+                                                                </VisualState>
+                                                            </VisualStateGroup.States>
+                                                        </VisualStateGroup>
+                                                    </Border.VisualStateGroups>
+                                                    <Border.Child>
+                                                        <FontIcon x:Name="Arrow"
+                                                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                            FontSize="12"
+                                                            Foreground="{ThemeResource SystemControlForegroundAltMediumHighBrush}"
+                                                            Glyph=""
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"
+                                                            MirroredWhenRightToLeft="True"
+                                                            UseLayoutRounding="False" />
+                                                    </Border.Child>
+                                                </Border>
+                                            </ControlTemplate.Template>
+                                        </ControlTemplate>
+                                    </Grid.Resources>
+                                    <Grid.Children>
+                                        <ScrollViewer x:Name="ScrollViewer"
+                                            Margin="{TemplateBinding Padding}"
+                                            HorizontalSnapPointsType="MandatorySingle"
+                                            HorizontalSnapPointsAlignment="Center"
+                                            HorizontalScrollBarVisibility="Hidden"
+                                            VerticalScrollMode="Disabled"
+                                            VerticalScrollBarVisibility="Disabled"
+                                            VerticalSnapPointsType="None"
+                                            VerticalContentAlignment="Stretch"
+                                            ZoomMode="Disabled"
+                                            Template="{StaticResource ScrollViewerScrollBarlessTemplate}"
+                                            BringIntoViewOnFocusChange="False">
+                                            <ScrollViewer.Content>
+                                                <PivotPanel x:Name="Panel" VerticalAlignment="Stretch">
+                                                    <PivotPanel.Children>
+                                                        <Grid x:Name="PivotLayoutElement">
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="Auto" />
+                                                                <RowDefinition Height="*" />
+                                                            </Grid.RowDefinitions>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.RenderTransform>
+                                                                <CompositeTransform x:Name="PivotLayoutElementTranslateTransform" />
+                                                            </Grid.RenderTransform>
+                                                            <Grid.Children>
+                                                                <ContentPresenter x:Name="LeftHeaderPresenter" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                                                    <ContentPresenter.Content>
+                                                                        <TemplateBinding Property="LeftHeader" />
+                                                                    </ContentPresenter.Content>
+                                                                    <ContentPresenter.ContentTemplate>
+                                                                        <TemplateBinding Property="LeftHeaderTemplate" />
+                                                                    </ContentPresenter.ContentTemplate>
+                                                                </ContentPresenter>
+                                                                <ContentControl x:Name="HeaderClipper" Column="1" UseSystemFocusVisuals="True" HorizontalContentAlignment="Stretch">
+                                                                    <ContentControl.Clip>
+                                                                        <RectangleGeometry x:Name="HeaderClipperGeometry" />
+                                                                    </ContentControl.Clip>
+                                                                    <ContentControl.Content>
+                                                                        <Grid Background="#00FFFFFF">
+                                                                            <Grid.Children>
+                                                                                <PivotHeaderPanel x:Name="StaticHeader" Visibility="Collapsed" />
+                                                                                <PivotHeaderPanel x:Name="Header">
+                                                                                    <PivotHeaderPanel.RenderTransform>
+                                                                                        <TransformGroup>
+                                                                                            <TransformGroup.Children>
+                                                                                                <CompositeTransform x:Name="HeaderTranslateTransform" />
+                                                                                                <CompositeTransform x:Name="HeaderOffsetTranslateTransform" />
+                                                                                            </TransformGroup.Children>
+                                                                                        </TransformGroup>
+                                                                                    </PivotHeaderPanel.RenderTransform>
+                                                                                </PivotHeaderPanel>
+                                                                            </Grid.Children>
+                                                                        </Grid>
+                                                                    </ContentControl.Content>
+                                                                </ContentControl>
+                                                                <Button x:Name="PreviousButton"
+                                                                    Column="1"
+                                                                    Template="{StaticResource PreviousTemplate}"
+                                                                    Width="20"
+                                                                    Height="36"
+                                                                    UseSystemFocusVisuals="False"
+                                                                    Margin="{ThemeResource PivotNavButtonMargin}"
+                                                                    IsTabStop="False"
+                                                                    IsEnabled="False"
+                                                                    HorizontalAlignment="Left"
+                                                                    VerticalAlignment="Top"
+                                                                    Opacity="0"
+                                                                    Background="#00FFFFFF" />
+                                                                <Button x:Name="NextButton"
+                                                                    Column="1"
+                                                                    Template="{StaticResource NextTemplate}"
+                                                                    Width="20"
+                                                                    Height="36"
+                                                                    UseSystemFocusVisuals="False"
+                                                                    Margin="{ThemeResource PivotNavButtonMargin}"
+                                                                    IsTabStop="False"
+                                                                    IsEnabled="False"
+                                                                    HorizontalAlignment="Right"
+                                                                    VerticalAlignment="Top"
+                                                                    Opacity="0"
+                                                                    Background="#00FFFFFF" />
+                                                                <ContentPresenter x:Name="RightHeaderPresenter" Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                                                    <ContentPresenter.Content>
+                                                                        <TemplateBinding Property="RightHeader" />
+                                                                    </ContentPresenter.Content>
+                                                                    <ContentPresenter.ContentTemplate>
+                                                                        <TemplateBinding Property="RightHeaderTemplate" />
+                                                                    </ContentPresenter.ContentTemplate>
+                                                                </ContentPresenter>
+                                                                <ItemsPresenter x:Name="PivotItemPresenter" Row="1" ColumnSpan="3">
+                                                                    <ItemsPresenter.RenderTransform>
+                                                                        <TransformGroup>
+                                                                            <TransformGroup.Children>
+                                                                                <TranslateTransform x:Name="ItemsPresenterTranslateTransform" />
+                                                                                <CompositeTransform x:Name="ItemsPresenterCompositeTransform" />
+                                                                            </TransformGroup.Children>
+                                                                        </TransformGroup>
+                                                                    </ItemsPresenter.RenderTransform>
+                                                                </ItemsPresenter>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                    </PivotPanel.Children>
+                                                </PivotPanel>
+                                            </ScrollViewer.Content>
+                                        </ScrollViewer>
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

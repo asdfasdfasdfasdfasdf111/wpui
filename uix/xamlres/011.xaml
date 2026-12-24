@@ -1,0 +1,102 @@
+<ResourceDictionary
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Windows.UI.Xaml.Controls"
+    xmlns:primitives="using:Windows.UI.Xaml.Controls.Primitives"
+    xmlns:animation="using:Windows.UI.Xaml.Media.Animation"
+    xmlns:maps="using:Windows.UI.Xaml.Controls.Maps"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="AutoSuggestBox">
+        <Setter Property="Margin" Value="{ThemeResource TextControlMarginThemeThickness}" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Margin" Value="{ThemeResource AutoSuggestListViewItemMargin}" />
+                    <Setter Property="FontSize" Value="{ThemeResource ContentControlFontSize}" />
+                    <Setter Property="Foreground" Value="{ThemeResource TextBoxForegroundThemeBrush}" />
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="AutoSuggestBox">
+                    <ControlTemplate.Template>
+                        <Grid>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="Orientation">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Landscape" />
+                                        <VisualState x:Name="Portrait" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <TextBox x:Name="TextBox" Width="{TemplateBinding Width}" BringIntoViewOnFocusChange="False" ZIndex="0" Margin="0">
+                                    <TextBox.PlaceholderText>
+                                        <Binding Path="PlaceholderText">
+                                            <Binding.RelativeSource>
+                                                <RelativeSource Mode="TemplatedParent" />
+                                            </Binding.RelativeSource>
+                                        </Binding>
+                                    </TextBox.PlaceholderText>
+                                    <TextBox.Header>
+                                        <Binding Path="Header">
+                                            <Binding.RelativeSource>
+                                                <RelativeSource Mode="TemplatedParent" />
+                                            </Binding.RelativeSource>
+                                        </Binding>
+                                    </TextBox.Header>
+                                </TextBox>
+                                <Popup x:Name="SuggestionsPopup">
+                                    <Popup.Child>
+                                        <Border x:Name="SuggestionsContainer" Background="{ThemeResource AutoSuggestBackgroundThemeBrush}" BorderBrush="{ThemeResource PhoneAccentBrush}" BorderThickness="{ThemeResource TextControlBorderThemeThickness}">
+                                            <Border.RenderTransform>
+                                                <TranslateTransform x:Name="UpwardTransform" />
+                                            </Border.RenderTransform>
+                                            <Border.Child>
+                                                <ListView x:Name="SuggestionsList" RenderTransformOrigin=".5,.5">
+                                                    <ListView.ItemsSource>
+                                                        <Binding Path="ItemsSource">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </ListView.ItemsSource>
+                                                    <ListView.ItemTemplate>
+                                                        <Binding Path="ItemTemplate">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </ListView.ItemTemplate>
+                                                    <ListView.ItemTemplateSelector>
+                                                        <Binding Path="ItemTemplateSelector">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </ListView.ItemTemplateSelector>
+                                                    <ListView.ItemContainerStyle>
+                                                        <Binding Path="ItemContainerStyle">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </ListView.ItemContainerStyle>
+                                                    <ListView.RenderTransform>
+                                                        <ScaleTransform x:Name="ListItemOrderTransform" />
+                                                    </ListView.RenderTransform>
+                                                </ListView>
+                                            </Border.Child>
+                                        </Border>
+                                    </Popup.Child>
+                                </Popup>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

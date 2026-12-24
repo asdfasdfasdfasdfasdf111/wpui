@@ -1,0 +1,29 @@
+<ResourceDictionary
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Windows.UI.Xaml.Controls"
+    xmlns:primitives="using:Windows.UI.Xaml.Controls.Primitives"
+    xmlns:animation="using:Windows.UI.Xaml.Media.Animation"
+    xmlns:maps="using:Windows.UI.Xaml.Controls.Maps"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="maps:MapControl">
+        <Setter Property="Background" Value="{ThemeResource ApplicationPageBackgroundThemeBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="maps:MapControl">
+                    <ControlTemplate.Template>
+                        <Border x:Name="MapBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0" Background="{TemplateBinding Background}">
+                            <Border.Child>
+                                <Grid x:Name="RootGrid">
+                                    <Grid.Children>
+                                        <Grid x:Name="MapGrid" />
+                                        <Grid x:Name="LayerGrid" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,42 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="GroupItem">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GroupItem">
+                    <ControlTemplate.Template>
+                        <Grid Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <ContentControl x:Name="HeaderContent"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTransitions="{TemplateBinding ContentTransitions}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}"
+                                    Margin="{TemplateBinding Padding}"
+                                    TabIndex="0"
+                                    IsTabStop="False" />
+                                <ItemsControl x:Name="ItemsControl" Row="1" IsTabStop="False" TabNavigation="Once" TabIndex="1">
+                                    <ItemsControl.ItemsSource>
+                                        <Binding Path="GroupItems" />
+                                    </ItemsControl.ItemsSource>
+                                    <ItemsControl.ItemContainerTransitions>
+                                        <TransitionCollection>
+                                            <AddDeleteThemeTransition />
+                                            <ContentThemeTransition />
+                                            <ReorderThemeTransition />
+                                            <EntranceThemeTransition IsStaggeringEnabled="False" />
+                                        </TransitionCollection>
+                                    </ItemsControl.ItemContainerTransitions>
+                                </ItemsControl>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

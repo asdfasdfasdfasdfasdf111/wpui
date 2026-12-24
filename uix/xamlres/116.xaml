@@ -1,0 +1,53 @@
+<ResourceDictionary
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Windows.UI.Xaml.Controls"
+    xmlns:primitives="using:Windows.UI.Xaml.Controls.Primitives"
+    xmlns:animation="using:Windows.UI.Xaml.Media.Animation"
+    xmlns:maps="using:Windows.UI.Xaml.Controls.Maps"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="primitives:LoopingSelector">
+        <Setter Property="ShouldLoop" Value="True" />
+        <Setter Property="ItemTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <DataTemplate.Template>
+                        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="5,5,0,5">
+                            <StackPanel.Children>
+                                <TextBlock
+                                    FontFamily="{ThemeResource PhoneFontFamilyNormal}"
+                                    FontSize="45"
+                                    FontWeight="SemiBold"
+                                    CharacterSpacing="-24"
+                                    Margin="0.8,-6.5">
+                                    <TextBlock.Text>
+                                        <Binding Path="PrimaryText" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock FontFamily="{ThemeResource PhoneFontFamilyNormal}" FontSize="17" FontWeight="SemiBold" Margin="0.8,-0.8">
+                                    <TextBlock.Text>
+                                        <Binding Path="SecondaryText" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </DataTemplate.Template>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+                    <ControlTemplate.Template>
+                        <ScrollViewer x:Name="ScrollViewer"
+                            VerticalSnapPointsType="Mandatory"
+                            VerticalSnapPointsAlignment="Near"
+                            VerticalScrollBarVisibility="Hidden"
+                            HorizontalScrollMode="Disabled"
+                            ZoomMode="Disabled"
+                            Template="{StaticResource ScrollViewerScrollBarlessTemplate}" />
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,65 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="GridView">
+        <Setter Property="Padding" Value="0,0,0,10" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="TabNavigation" Value="Once" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="HorizontalScrollMode" Value="Enabled" />
+        <Setter Property="IsHorizontalRailEnabled" Value="False" />
+        <Setter Property="VerticalScrollMode" Value="Disabled" />
+        <Setter Property="IsVerticalRailEnabled" Value="False" />
+        <Setter Property="ZoomMode" Value="Disabled" />
+        <Setter Property="IsDeferredScrollingEnabled" Value="False" />
+        <Setter Property="BringIntoViewOnFocusChange" Value="True" />
+        <Setter Property="IsSwipeEnabled" Value="True" />
+        <Setter Property="ItemContainerTransitions">
+            <Setter.Value>
+                <TransitionCollection>
+                    <AddDeleteThemeTransition />
+                    <ContentThemeTransition />
+                    <ReorderThemeTransition />
+                    <EntranceThemeTransition IsStaggeringEnabled="False" />
+                </TransitionCollection>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <ItemsPanelTemplate.Template>
+                        <WrapGrid Orientation="Vertical" />
+                    </ItemsPanelTemplate.Template>
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GridView">
+                    <ControlTemplate.Template>
+                        <Border BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <Border.Child>
+                                <ScrollViewer x:Name="ScrollViewer"
+                                    TabNavigation="{TemplateBinding TabNavigation}"
+                                    HorizontalScrollMode="{TemplateBinding HorizontalScrollMode}"
+                                    HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                    IsHorizontalScrollChainingEnabled="{TemplateBinding IsHorizontalScrollChainingEnabled}"
+                                    VerticalScrollMode="{TemplateBinding VerticalScrollMode}"
+                                    VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"
+                                    IsVerticalScrollChainingEnabled="{TemplateBinding IsVerticalScrollChainingEnabled}"
+                                    IsHorizontalRailEnabled="{TemplateBinding IsHorizontalRailEnabled}"
+                                    IsVerticalRailEnabled="{TemplateBinding IsVerticalRailEnabled}"
+                                    ZoomMode="{TemplateBinding ZoomMode}"
+                                    IsDeferredScrollingEnabled="{TemplateBinding IsDeferredScrollingEnabled}"
+                                    BringIntoViewOnFocusChange="{TemplateBinding BringIntoViewOnFocusChange}">
+                                    <ScrollViewer.Content>
+                                        <ItemsPresenter Header="{TemplateBinding Header}" HeaderTemplate="{TemplateBinding HeaderTemplate}" HeaderTransitions="{TemplateBinding HeaderTransitions}" Padding="{TemplateBinding Padding}" />
+                                    </ScrollViewer.Content>
+                                </ScrollViewer>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

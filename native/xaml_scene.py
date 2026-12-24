@@ -48,6 +48,75 @@ def load_system_theme():
     return _theme, _styles
 
 
+# ---- reversed control templates from Windows.UI.Xaml.Resources.dll (uix/xamlres) ----
+_theme_idx = None
+_theme_cache = {}
+
+
+def _theme_index():
+    """control type name -> xamlres file (prefer the Win10 ThemeResource variant)."""
+    global _theme_idx
+    if _theme_idx is not None:
+        return _theme_idx
+    idx = {}
+    d = os.path.join(ROOT, 'uix', 'xamlres')
+    if os.path.isdir(d):
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith('.xaml'):
+                continue
+            try:
+                txt = open(os.path.join(d, fn), encoding='utf-8', errors='ignore').read()
+            except Exception:
+                continue
+            for m in re.finditer(r'<Style\s+TargetType="([^"]+)"', txt):
+                t = m.group(1).split(':')[-1]
+                # rank: ThemeResource variant (2) > StaticResource variant (1) > Phone (0)
+                if 'ThemeResource' in txt:
+                    rank = 2
+                elif 'StaticResource' in txt:
+                    rank = 1
+                else:
+                    rank = 0
+                cur = idx.get(t)
+                if cur is None or rank > cur[1]:
+                    idx[t] = (fn, rank)
+    _theme_idx = idx
+    return idx
+
+
+# only real controls get the theme template; Page/UserControl/Grid/... keep the page's own tree
+_THEME_TEMPLATE_TAGS = {
+    'Button', 'ToggleSwitch', 'CheckBox', 'RadioButton', 'Slider', 'TextBox', 'ComboBox',
+    'ListViewItem', 'GridViewItem', 'TimePicker', 'DatePicker',
+    'AutoSuggestBox', 'HyperlinkButton', 'RepeatButton', 'ToggleButton',
+    'MenuFlyoutItem', 'AppBarButton',
+}
+
+
+def theme_style_for(tag):
+    """the implicit Style element for a control type from the reversed theme resources."""
+    if tag not in _THEME_TEMPLATE_TAGS:
+        return None
+    idx = _theme_index()
+    ent = idx.get(tag)
+    if not ent:
+        return None
+    fn, _rank = ent
+    if fn not in _theme_cache:
+        try:
+            root = ET.parse(os.path.join(ROOT, 'uix', 'xamlres', fn)).getroot()
+            _theme_cache[fn] = root
+        except Exception:
+            _theme_cache[fn] = None
+    root = _theme_cache[fn]
+    if root is None:
+        return None
+    for c in root:
+        if strip(c.tag) == 'Style' and (attr(c, 'TargetType') or '').split(':')[-1] == tag and not attr(c, 'Key'):
+            return c
+    return None
+
+
 def strip(tag):
     return tag.split('}')[-1]
 
@@ -187,12 +256,14 @@ def _res_value(e, ctx):
     return attr(e, 'Value') or (e.text or '').strip()
 
 
-def resolve_str(v, ctx):
+def resolve_str(v, ctx, _depth=0):
     """resolve {StaticResource}/{ThemeResource}/{TemplateBinding} to a string."""
     if v is None:
         return None
     if not isinstance(v, str):
         return v
+    if _depth > 8:
+        return None
     v = v.strip()
     m = re.match(r'^\{(?:StaticResource|ThemeResource)\s+([^}]+)\}', v)
     if m:
@@ -213,7 +284,7 @@ def resolve_str(v, ctx):
         if ctx.get('tpl_el') is not None:
             tv = _val(ctx['tpl_el'], prop)
             if tv is not None:
-                return resolve_str(tv, ctx)
+                return resolve_str(tv, ctx, _depth + 1)
         return None
     if v.startswith('{'):
         return None
@@ -243,6 +314,10 @@ def style_of(el, ctx):
             if tt.split(':')[-1] == tag:
                 st = sv
                 break
+    if st is None:
+        ts = theme_style_for(tname)
+        if isinstance(ts, ET.Element):
+            st = ts
     if st is None:
         _, sys_styles = load_system_theme()
         s = sys_styles.get(tname)
@@ -325,9 +400,13 @@ def build(el, ctx, depth=0):
                     if m:
                         tpl = ctx['res'].get(m.group(1).strip())
                 break
+    tstack = ctx.get('_tpl_stack') or []
+    if tag in tstack or depth > 14:
+        tpl = None
     if isinstance(tpl, ET.Element):
         tctx = dict(ctx)
         tctx['tpl_el'] = el
+        tctx['_tpl_stack'] = tstack + [tag]
         body = None
         for c in tpl:
             t = strip(c.tag)
@@ -358,6 +437,8 @@ def build(el, ctx, depth=0):
                 break
         if content is None:
             content = children_of(el)
+        if not content and ctx.get('tpl_el') is not None:
+            content = children_of(ctx['tpl_el'])
         if content:
             n.kids = [build(content[0], ctx, depth + 1)]
         n.props['_content'] = True

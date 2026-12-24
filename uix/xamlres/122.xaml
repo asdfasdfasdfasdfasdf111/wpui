@@ -1,0 +1,1831 @@
+<ResourceDictionary
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Windows.UI.Xaml.Controls"
+    xmlns:primitives="using:Windows.UI.Xaml.Controls.Primitives"
+    xmlns:animation="using:Windows.UI.Xaml.Media.Animation"
+    xmlns:maps="using:Windows.UI.Xaml.Controls.Maps"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="MediaTransportControls">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="FlowDirection" Value="LeftToRight" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MediaTransportControls">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="RootGrid" Background="#00FFFFFF" FlowDirection="LeftToRight">
+                            <Grid.Resources>
+                                <Style x:Key="MediaSliderStyle" TargetType="Slider">
+                                    <Setter Property="Background" Value="{StaticResource MediaButtonBackgroundThemeBrush}" />
+                                    <Setter Property="BorderBrush" Value="{StaticResource MediaButtonBackgroundThemeBrush}" />
+                                    <Setter Property="BorderThickness" Value="0" />
+                                    <Setter Property="Foreground" Value="{StaticResource MediaElementColorBrush}" />
+                                    <Setter Property="ManipulationMode" Value="None" />
+                                    <Setter Property="Margin" Value="24,0" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Slider">
+                                                <ControlTemplate.Template>
+                                                    <Grid>
+                                                        <Grid.Resources>
+                                                            <Style x:Key="SliderThumbStyle" TargetType="Thumb">
+                                                                <Setter Property="BorderThickness" Value="0" />
+                                                                <Setter Property="BorderBrush" Value="{StaticResource MediaElementColorBrush}" />
+                                                                <Setter Property="Background" Value="{StaticResource MediaButtonBackgroundThemeBrush}" />
+                                                                <Setter Property="Width" Value="{StaticResource GrabberDonutSize}" />
+                                                                <Setter Property="Height" Value="{StaticResource GrabberDonutSize}" />
+                                                                <Setter Property="Template">
+                                                                    <Setter.Value>
+                                                                        <ControlTemplate TargetType="Thumb">
+                                                                            <ControlTemplate.Template>
+                                                                                <Ellipse x:Name="ellipse" Stroke="{StaticResource MediaElementColorBrush}" StrokeThickness="{StaticResource GrabberLineWidth}" />
+                                                                            </ControlTemplate.Template>
+                                                                        </ControlTemplate>
+                                                                    </Setter.Value>
+                                                                </Setter>
+                                                            </Style>
+                                                        </Grid.Resources>
+                                                        <Grid.VisualStateGroups>
+                                                            <VisualStateGroup x:Name="CommonStates">
+                                                                <VisualStateGroup.States>
+                                                                    <VisualState x:Name="Normal" />
+                                                                    <VisualState x:Name="Pressed">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetProperty="Width" TargetName="HorizontalThumb">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GrabberPressedDonutSize}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetProperty="Height" TargetName="HorizontalThumb">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GrabberPressedDonutSize}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetProperty="Width" TargetName="HorizontalHalfThumb">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GrabberPressedHalfDonutSize}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetProperty="Width" TargetName="HorizontalHalfThumb2">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GrabberPressedHalfDonutSize}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Disabled">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="HorizontalDecreaseRect" TargetProperty="Opacity" To="{StaticResource GrabberDisabledOpacity}" Duration="0" />
+                                                                                    <DoubleAnimation TargetName="HorizontalThumb" TargetProperty="Opacity" To="{StaticResource GrabberDisabledOpacity}" Duration="0" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                </VisualStateGroup.States>
+                                                            </VisualStateGroup>
+                                                            <VisualStateGroup x:Name="BufferngVisibilityStates">
+                                                                <VisualStateGroup.States>
+                                                                    <VisualState x:Name="ShowBuffering">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="BufferingProgressBar">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="HideBuffering" />
+                                                                </VisualStateGroup.States>
+                                                            </VisualStateGroup>
+                                                        </Grid.VisualStateGroups>
+                                                        <Grid.Children>
+                                                            <Grid x:Name="HorizontalTemplate">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <Grid.Children>
+                                                                    <Rectangle x:Name="HitTestingRect" Fill="{TemplateBinding Background}" ColumnSpan="4" Height="{TemplateBinding Height}" VerticalAlignment="Center" />
+                                                                    <Border Column="2" ColumnSpan="2" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                                                                        <Border.Clip>
+                                                                            <RectangleGeometry Rect="0, 0, 2000, 10">
+                                                                                <RectangleGeometry.Transform>
+                                                                                    <TranslateTransform>
+                                                                                        <TranslateTransform.X>
+                                                                                            <Binding Path="Width" ElementName="HorizontalHalfThumb" />
+                                                                                        </TranslateTransform.X>
+                                                                                    </TranslateTransform>
+                                                                                </RectangleGeometry.Transform>
+                                                                            </RectangleGeometry>
+                                                                        </Border.Clip>
+                                                                        <Border.Child>
+                                                                            <ProgressBar x:Name="DownloadProgressIndicator" Style="{StaticResource GrabberProgressBarStyle}" Foreground="{StaticResource DownloadProgressIndicatorForegroundColor}" Background="{StaticResource DownloadProgressIndicatorBackgroundColor}" Minimum="{TemplateBinding Value}" />
+                                                                        </Border.Child>
+                                                                    </Border>
+                                                                    <ProgressBar x:Name="BufferingProgressBar"
+                                                                        Style="{StaticResource GrabberProgressBarStyle}"
+                                                                        Column="2"
+                                                                        ColumnSpan="2"
+                                                                        IsIndeterminate="True"
+                                                                        VerticalAlignment="Center"
+                                                                        IsHitTestVisible="False"
+                                                                        Visibility="Collapsed" />
+                                                                    <Rectangle x:Name="HorizontalDecreaseRect" Height="{StaticResource GrabberLineWidth}" VerticalAlignment="Center" Fill="{TemplateBinding Foreground}" />
+                                                                    <Thumb x:Name="HorizontalThumb" Style="{StaticResource SliderThumbStyle}" DataContext="{TemplateBinding Value}" Column="1" ColumnSpan="2" />
+                                                                    <Rectangle x:Name="HorizontalHalfThumb" Opacity="0" Width="{StaticResource GrabberHalfDonutSize}" Column="1" />
+                                                                    <Rectangle x:Name="HorizontalHalfThumb2" Opacity="0" Width="{StaticResource GrabberHalfDonutSize}" Column="2" />
+                                                                </Grid.Children>
+                                                            </Grid>
+                                                        </Grid.Children>
+                                                    </Grid>
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                                <Style x:Key="PlayPauseButtonStyle" TargetType="ToggleButton">
+                                    <Setter Property="Background" Value="{StaticResource MediaControlPanelVideoThemeBrush}" />
+                                    <Setter Property="MinWidth" Value="{StaticResource PlayButtonMinWidth}" />
+                                    <Setter Property="MinHeight" Value="{StaticResource PlayButtonMinHeight}" />
+                                    <Setter Property="MaxWidth" Value="{StaticResource PlayButtonFullWidth}" />
+                                    <Setter Property="MaxHeight" Value="{StaticResource PlayButtonFullHeight}" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ToggleButton">
+                                                <ControlTemplate.Template>
+                                                    <Grid x:Name="grid">
+                                                        <Grid.VisualStateGroups>
+                                                            <VisualStateGroup x:Name="CommonStates">
+                                                                <VisualStateGroup.States>
+                                                                    <VisualState x:Name="Normal" />
+                                                                    <VisualState x:Name="PointerOver" />
+                                                                    <VisualState x:Name="Pressed">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="PlayGlyph" TargetProperty="Opacity" To="0" Duration="0" />
+                                                                                    <DoubleAnimation TargetName="PlayPressedGlyph" TargetProperty="Opacity" To="1" Duration="0" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Disabled">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="grid" TargetProperty="Opacity" To="{StaticResource DisabledControlsOpacity}" Duration="0" />
+                                                                                    <ObjectAnimationUsingKeyFrames TargetProperty="IsHitTestVisible" TargetName="grid">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Checked">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="PlayGlyph" TargetProperty="Opacity" To="0" Duration="0" />
+                                                                                    <DoubleAnimation TargetName="PauseGlyph" TargetProperty="Opacity" To="1" Duration="0" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="CheckedPointerOver">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="PlayGlyph" TargetProperty="Opacity" To="0" Duration="0" />
+                                                                                    <DoubleAnimation TargetName="PauseGlyph" TargetProperty="Opacity" To="1" Duration="0" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="CheckedPressed">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="PlayGlyph" TargetProperty="Opacity" To="0" Duration="0" />
+                                                                                    <DoubleAnimation TargetName="PausePressedGlyph" TargetProperty="Opacity" To="1" Duration="0" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="CheckedDisabled">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="PlayGlyph" TargetProperty="Opacity" To="0" Duration="0" />
+                                                                                    <DoubleAnimation TargetName="PauseGlyph" TargetProperty="Opacity" To="1" Duration="0" />
+                                                                                    <DoubleAnimation TargetName="grid" TargetProperty="Opacity" To="{StaticResource DisabledControlsOpacity}" Duration="0" />
+                                                                                    <ObjectAnimationUsingKeyFrames TargetProperty="IsHitTestVisible" TargetName="grid">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                </VisualStateGroup.States>
+                                                            </VisualStateGroup>
+                                                        </Grid.VisualStateGroups>
+                                                        <Grid.Children>
+                                                            <Path x:Name="BackgroundFillGlyph"
+                                                                Fill="{TemplateBinding Background}"
+                                                                Margin="4"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center"
+                                                                Stretch="Uniform">
+                                                                <Path.Data>
+                                                                    <GeometryGroup FillRule="EvenOdd">
+                                                                        <GeometryGroup.Children>
+                                                                            <EllipseGeometry Center="65, 65" RadiusX="65" RadiusY="65" />
+                                                                        </GeometryGroup.Children>
+                                                                    </GeometryGroup>
+                                                                </Path.Data>
+                                                            </Path>
+                                                            <Path x:Name="PlayGlyph" Fill="{StaticResource MediaElementColorBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform">
+                                                                <Path.Data>
+                                                                    <GeometryGroup FillRule="EvenOdd">
+                                                                        <GeometryGroup.Children>
+                                                                            <EllipseGeometry Center="65, 65" RadiusX="65" RadiusY="65" />
+                                                                            <EllipseGeometry Center="65, 65" RadiusX="57" RadiusY="57" />
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="49, 39" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="49, 91" />
+                                                                                            <LineSegment Point="95, 65" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                        </GeometryGroup.Children>
+                                                                    </GeometryGroup>
+                                                                </Path.Data>
+                                                            </Path>
+                                                            <Path x:Name="PlayPressedGlyph"
+                                                                Fill="{StaticResource MediaElementColorBrush}"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center"
+                                                                Stretch="Uniform"
+                                                                Opacity="0">
+                                                                <Path.Data>
+                                                                    <GeometryGroup FillRule="EvenOdd">
+                                                                        <GeometryGroup.Children>
+                                                                            <EllipseGeometry Center="65, 65" RadiusX="65" RadiusY="65" />
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="49, 39" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="49, 91" />
+                                                                                            <LineSegment Point="95, 65" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                        </GeometryGroup.Children>
+                                                                    </GeometryGroup>
+                                                                </Path.Data>
+                                                            </Path>
+                                                            <Path x:Name="PauseGlyph"
+                                                                Fill="{StaticResource MediaElementColorBrush}"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center"
+                                                                Stretch="Uniform"
+                                                                Opacity="0">
+                                                                <Path.Data>
+                                                                    <GeometryGroup FillRule="EvenOdd">
+                                                                        <GeometryGroup.Children>
+                                                                            <EllipseGeometry Center="65, 65" RadiusX="65" RadiusY="65" />
+                                                                            <EllipseGeometry Center="65, 65" RadiusX="57" RadiusY="57" />
+                                                                            <RectangleGeometry Rect="47, 39, 10, 52" />
+                                                                            <RectangleGeometry Rect="73, 39, 10, 52" />
+                                                                        </GeometryGroup.Children>
+                                                                    </GeometryGroup>
+                                                                </Path.Data>
+                                                            </Path>
+                                                            <Path x:Name="PausePressedGlyph"
+                                                                Fill="{StaticResource MediaElementColorBrush}"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center"
+                                                                Stretch="Uniform"
+                                                                Opacity="0">
+                                                                <Path.Data>
+                                                                    <GeometryGroup FillRule="EvenOdd">
+                                                                        <GeometryGroup.Children>
+                                                                            <EllipseGeometry Center="65, 65" RadiusX="65" RadiusY="65" />
+                                                                            <RectangleGeometry Rect="47, 39, 10, 52" />
+                                                                            <RectangleGeometry Rect="73, 39, 10, 52" />
+                                                                        </GeometryGroup.Children>
+                                                                    </GeometryGroup>
+                                                                </Path.Data>
+                                                            </Path>
+                                                        </Grid.Children>
+                                                    </Grid>
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                                <Style x:Key="TimeTextStyle" TargetType="TextBlock">
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                    <Setter Property="HorizontalAlignment" Value="Left" />
+                                    <Setter Property="Foreground" Value="{StaticResource MediaElementColorBrush}" />
+                                    <Setter Property="FontFamily" Value="{StaticResource MediaFontFamily}" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                    <Setter Property="FontSize" Value="{StaticResource MediaFontSize}" />
+                                </Style>
+                                <Style x:Key="FullWindowButtonStyle" TargetType="Button">
+                                    <Setter Property="MinWidth" Value="{StaticResource MediaButtonSize}" />
+                                    <Setter Property="MinHeight" Value="{StaticResource MediaButtonSize}" />
+                                    <Setter Property="Width" Value="{StaticResource MediaButtonSize}" />
+                                    <Setter Property="Height" Value="{StaticResource MediaButtonSize}" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <ControlTemplate.Template>
+                                                    <Grid x:Name="grid">
+                                                        <Grid.VisualStateGroups>
+                                                            <VisualStateGroup x:Name="CommonStates">
+                                                                <VisualStateGroup.States>
+                                                                    <VisualState x:Name="Normal" />
+                                                                    <VisualState x:Name="Pressed" />
+                                                                    <VisualState x:Name="PointerOver" />
+                                                                    <VisualState x:Name="Disabled">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="grid" TargetProperty="Opacity" To="{StaticResource DisabledControlsOpacity}" Duration="0" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                </VisualStateGroup.States>
+                                                            </VisualStateGroup>
+                                                        </Grid.VisualStateGroups>
+                                                        <Grid.Children>
+                                                            <Path x:Name="HitTestingGlyph" Fill="{StaticResource MediaButtonBackgroundThemeBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform">
+                                                                <Path.Data>
+                                                                    <EllipseGeometry Center="22, 22" RadiusX="22" RadiusY="22" />
+                                                                </Path.Data>
+                                                            </Path>
+                                                            <Path x:Name="ToFullWindowGlyph" Fill="{StaticResource MediaElementColorBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform">
+                                                                <Path.Data>
+                                                                    <GeometryGroup FillRule="EvenOdd">
+                                                                        <GeometryGroup.Children>
+                                                                            <EllipseGeometry Center="22, 22" RadiusX="22" RadiusY="22" />
+                                                                            <EllipseGeometry Center="22, 22" RadiusX="19" RadiusY="19" />
+                                                                            <RectangleGeometry Rect="17, 17, 10, 10" />
+                                                                            <RectangleGeometry Rect="19, 19, 6, 6" />
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="10, 10" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="10, 15" />
+                                                                                            <LineSegment Point="11, 15" />
+                                                                                            <LineSegment Point="11, 12" />
+                                                                                            <LineSegment Point="14, 15" />
+                                                                                            <LineSegment Point="15, 15" />
+                                                                                            <LineSegment Point="15, 14" />
+                                                                                            <LineSegment Point="12, 11" />
+                                                                                            <LineSegment Point="15, 11" />
+                                                                                            <LineSegment Point="15, 10" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="34, 10" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="34, 15" />
+                                                                                            <LineSegment Point="33, 15" />
+                                                                                            <LineSegment Point="33, 12" />
+                                                                                            <LineSegment Point="30, 15" />
+                                                                                            <LineSegment Point="29, 15" />
+                                                                                            <LineSegment Point="29, 14" />
+                                                                                            <LineSegment Point="32, 11" />
+                                                                                            <LineSegment Point="29, 11" />
+                                                                                            <LineSegment Point="29, 10" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="10, 34" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="10, 29" />
+                                                                                            <LineSegment Point="11, 29" />
+                                                                                            <LineSegment Point="11, 32" />
+                                                                                            <LineSegment Point="14, 29" />
+                                                                                            <LineSegment Point="15, 29" />
+                                                                                            <LineSegment Point="15, 30" />
+                                                                                            <LineSegment Point="12, 33" />
+                                                                                            <LineSegment Point="15, 33" />
+                                                                                            <LineSegment Point="15, 34" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="34, 34" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="34, 29" />
+                                                                                            <LineSegment Point="33, 29" />
+                                                                                            <LineSegment Point="33, 32" />
+                                                                                            <LineSegment Point="30, 29" />
+                                                                                            <LineSegment Point="29, 29" />
+                                                                                            <LineSegment Point="29, 30" />
+                                                                                            <LineSegment Point="32, 33" />
+                                                                                            <LineSegment Point="29, 33" />
+                                                                                            <LineSegment Point="29, 34" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                        </GeometryGroup.Children>
+                                                                    </GeometryGroup>
+                                                                </Path.Data>
+                                                            </Path>
+                                                        </Grid.Children>
+                                                    </Grid>
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                                <Style x:Key="ZoomButtonStyle" TargetType="ToggleButton">
+                                    <Setter Property="MinWidth" Value="{StaticResource MediaButtonSize}" />
+                                    <Setter Property="MinHeight" Value="{StaticResource MediaButtonSize}" />
+                                    <Setter Property="Width" Value="{StaticResource MediaButtonSize}" />
+                                    <Setter Property="Height" Value="{StaticResource MediaButtonSize}" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ToggleButton">
+                                                <ControlTemplate.Template>
+                                                    <Grid x:Name="grid">
+                                                        <Grid.VisualStateGroups>
+                                                            <VisualStateGroup x:Name="CommonStates">
+                                                                <VisualStateGroup.States>
+                                                                    <VisualState x:Name="Normal" />
+                                                                    <VisualState x:Name="PointerOver" />
+                                                                    <VisualState x:Name="Pressed">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="ZoomInGlyph" TargetProperty="Opacity" To="0" Duration="0" />
+                                                                                    <DoubleAnimation TargetName="ZoomInPressedGlyph" TargetProperty="Opacity" To="1" Duration="0" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Disabled">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="grid" TargetProperty="Opacity" To="{StaticResource DisabledControlsOpacity}" Duration="0" />
+                                                                                    <ObjectAnimationUsingKeyFrames TargetProperty="IsHitTestVisible" TargetName="grid">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Checked">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="ZoomInGlyph" TargetProperty="Opacity" To="0" Duration="0" />
+                                                                                    <DoubleAnimation TargetName="ZoomOutGlyph" TargetProperty="Opacity" To="1" Duration="0" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="CheckedPointerOver">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="ZoomInGlyph" TargetProperty="Opacity" To="0" Duration="0" />
+                                                                                    <DoubleAnimation TargetName="ZoomOutGlyph" TargetProperty="Opacity" To="1" Duration="0" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="CheckedPressed">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="ZoomInGlyph" TargetProperty="Opacity" To="0" Duration="0" />
+                                                                                    <DoubleAnimation TargetName="ZoomOutPressedGlyph" TargetProperty="Opacity" To="1" Duration="0" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="CheckedDisabled">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="ZoomInGlyph" TargetProperty="Opacity" To="0" Duration="0" />
+                                                                                    <DoubleAnimation TargetName="ZoomOutGlyph" TargetProperty="Opacity" To="1" Duration="0" />
+                                                                                    <DoubleAnimation TargetName="grid" TargetProperty="Opacity" To="{StaticResource DisabledControlsOpacity}" Duration="0" />
+                                                                                    <ObjectAnimationUsingKeyFrames TargetProperty="IsHitTestVisible" TargetName="grid">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                </VisualStateGroup.States>
+                                                            </VisualStateGroup>
+                                                        </Grid.VisualStateGroups>
+                                                        <Grid.Children>
+                                                            <Path x:Name="ZoomInGlyph" Fill="{StaticResource MediaElementColorBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform">
+                                                                <Path.Data>
+                                                                    <GeometryGroup FillRule="EvenOdd">
+                                                                        <GeometryGroup.Children>
+                                                                            <EllipseGeometry Center="22, 22" RadiusX="22" RadiusY="22" />
+                                                                            <EllipseGeometry Center="22, 22" RadiusX="19" RadiusY="19" />
+                                                                            <RectangleGeometry Rect="15, 15, 14, 14" />
+                                                                            <RectangleGeometry Rect="17, 17, 10, 10" />
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="10, 10" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="10, 16" />
+                                                                                            <LineSegment Point="11, 16" />
+                                                                                            <LineSegment Point="11, 11" />
+                                                                                            <LineSegment Point="16, 11" />
+                                                                                            <LineSegment Point="16, 10" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="34, 10" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="34, 16" />
+                                                                                            <LineSegment Point="33, 16" />
+                                                                                            <LineSegment Point="33, 11" />
+                                                                                            <LineSegment Point="28, 11" />
+                                                                                            <LineSegment Point="28, 10" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="10, 34" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="10, 28" />
+                                                                                            <LineSegment Point="11, 28" />
+                                                                                            <LineSegment Point="11, 33" />
+                                                                                            <LineSegment Point="16, 33" />
+                                                                                            <LineSegment Point="16, 34" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="34, 34" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="34, 28" />
+                                                                                            <LineSegment Point="33, 28" />
+                                                                                            <LineSegment Point="33, 33" />
+                                                                                            <LineSegment Point="28, 33" />
+                                                                                            <LineSegment Point="28, 34" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                        </GeometryGroup.Children>
+                                                                    </GeometryGroup>
+                                                                </Path.Data>
+                                                            </Path>
+                                                            <Path x:Name="ZoomInPressedGlyph"
+                                                                Fill="{StaticResource MediaElementColorBrush}"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center"
+                                                                Stretch="Uniform"
+                                                                Opacity="0">
+                                                                <Path.Data>
+                                                                    <GeometryGroup FillRule="EvenOdd">
+                                                                        <GeometryGroup.Children>
+                                                                            <EllipseGeometry Center="22, 22" RadiusX="22" RadiusY="22" />
+                                                                            <RectangleGeometry Rect="15, 15, 14, 14" />
+                                                                            <RectangleGeometry Rect="17, 17, 10, 10" />
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="10, 10" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="10, 16" />
+                                                                                            <LineSegment Point="11, 16" />
+                                                                                            <LineSegment Point="11, 11" />
+                                                                                            <LineSegment Point="16, 11" />
+                                                                                            <LineSegment Point="16, 10" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="34, 10" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="34, 16" />
+                                                                                            <LineSegment Point="33, 16" />
+                                                                                            <LineSegment Point="33, 11" />
+                                                                                            <LineSegment Point="28, 11" />
+                                                                                            <LineSegment Point="28, 10" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="10, 34" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="10, 28" />
+                                                                                            <LineSegment Point="11, 28" />
+                                                                                            <LineSegment Point="11, 33" />
+                                                                                            <LineSegment Point="16, 33" />
+                                                                                            <LineSegment Point="16, 34" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                            <PathGeometry>
+                                                                                <PathGeometry.Figures>
+                                                                                    <PathFigure StartPoint="34, 34" IsClosed="True">
+                                                                                        <PathFigure.Segments>
+                                                                                            <LineSegment Point="34, 28" />
+                                                                                            <LineSegment Point="33, 28" />
+                                                                                            <LineSegment Point="33, 33" />
+                                                                                            <LineSegment Point="28, 33" />
+                                                                                            <LineSegment Point="28, 34" />
+                                                                                        </PathFigure.Segments>
+                                                                                    </PathFigure>
+                                                                                </PathGeometry.Figures>
+                                                                            </PathGeometry>
+                                                                        </GeometryGroup.Children>
+                                                                    </GeometryGroup>
+                                                                </Path.Data>
+                                                            </Path>
+                                                            <Path x:Name="ZoomOutGlyph"
+                                                                Fill="{StaticResource MediaElementColorBrush}"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center"
+                                                                Stretch="Uniform"
+                                                                Opacity="0">
+                                                                <Path.Data>
+                                                                    <GeometryGroup FillRule="EvenOdd">
+                                                                        <GeometryGroup.Children>
+                                                                            <EllipseGeometry Center="22, 22" RadiusX="22" RadiusY="22" />
+                                                                            <EllipseGeometry Center="22, 22" RadiusX="19" RadiusY="19" />
+                                                                            <RectangleGeometry Rect="8, 13, 28, 18" />
+                                                                            <RectangleGeometry Rect="9, 14, 26, 16" />
+                                                                            <RectangleGeometry Rect="11, 18, 22, 8" />
+                                                                        </GeometryGroup.Children>
+                                                                    </GeometryGroup>
+                                                                </Path.Data>
+                                                            </Path>
+                                                            <Path x:Name="ZoomOutPressedGlyph"
+                                                                Fill="{StaticResource MediaElementColorBrush}"
+                                                                HorizontalAlignment="Center"
+                                                                VerticalAlignment="Center"
+                                                                Stretch="Uniform"
+                                                                Opacity="0">
+                                                                <Path.Data>
+                                                                    <GeometryGroup FillRule="EvenOdd">
+                                                                        <GeometryGroup.Children>
+                                                                            <EllipseGeometry Center="22, 22" RadiusX="22" RadiusY="22" />
+                                                                            <RectangleGeometry Rect="8, 13, 28, 18" />
+                                                                            <RectangleGeometry Rect="9, 14, 26, 16" />
+                                                                            <RectangleGeometry Rect="11, 18, 22, 8" />
+                                                                        </GeometryGroup.Children>
+                                                                    </GeometryGroup>
+                                                                </Path.Data>
+                                                            </Path>
+                                                        </Grid.Children>
+                                                    </Grid>
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                                <Style x:Key="GrabberProgressBarStyle" TargetType="ProgressBar">
+                                    <Setter Property="Foreground" Value="{StaticResource MediaElementColorBrush}" />
+                                    <Setter Property="Background" Value="{StaticResource MediaButtonBackgroundThemeBrush}" />
+                                    <Setter Property="BorderBrush" Value="{StaticResource MediaButtonBackgroundThemeBrush}" />
+                                    <Setter Property="BorderThickness" Value="0" />
+                                    <Setter Property="Maximum" Value="100" />
+                                    <Setter Property="Height" Value="{StaticResource GrabberLineWidth}" />
+                                    <Setter Property="MinHeight" Value="{StaticResource GrabberLineWidth}" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ProgressBar">
+                                                <ControlTemplate.Template>
+                                                    <Grid>
+                                                        <Grid.VisualStateGroups>
+                                                            <VisualStateGroup x:Name="CommonStates">
+                                                                <VisualStateGroup.Transitions>
+                                                                    <VisualTransition From="Updating" To="Determinate">
+                                                                        <VisualTransition.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <RepositionThemeAnimation TargetName="ProgressBarIndicator">
+                                                                                        <RepositionThemeAnimation.FromHorizontalOffset>
+                                                                                            <Binding Path="TemplateSettings.IndicatorLengthDelta">
+                                                                                                <Binding.RelativeSource>
+                                                                                                    <RelativeSource Mode="TemplatedParent" />
+                                                                                                </Binding.RelativeSource>
+                                                                                            </Binding>
+                                                                                        </RepositionThemeAnimation.FromHorizontalOffset>
+                                                                                    </RepositionThemeAnimation>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualTransition.Storyboard>
+                                                                    </VisualTransition>
+                                                                    <VisualTransition From="Paused" To="Determinate">
+                                                                        <VisualTransition.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="ProgressBarIndicator" TargetProperty="Opacity" To="1" Duration="0:0:0.25" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualTransition.Storyboard>
+                                                                    </VisualTransition>
+                                                                    <VisualTransition From="Indeterminate">
+                                                                        <VisualTransition.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <FadeInThemeAnimation TargetName="RectangleGrid" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualTransition.Storyboard>
+                                                                    </VisualTransition>
+                                                                </VisualStateGroup.Transitions>
+                                                                <VisualStateGroup.States>
+                                                                    <VisualState x:Name="Determinate" />
+                                                                    <VisualState x:Name="Updating" />
+                                                                    <VisualState x:Name="Indeterminate">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard RepeatBehavior="Forever">
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="RectangleGrid" Duration="0:0:3.917" TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)">
+                                                                                        <DoubleAnimation.From>
+                                                                                            <Binding Path="TemplateSettings.ContainerAnimationStartPosition">
+                                                                                                <Binding.RelativeSource>
+                                                                                                    <RelativeSource Mode="TemplatedParent" />
+                                                                                                </Binding.RelativeSource>
+                                                                                            </Binding>
+                                                                                        </DoubleAnimation.From>
+                                                                                        <DoubleAnimation.To>
+                                                                                            <Binding Path="TemplateSettings.ContainerAnimationEndPosition">
+                                                                                                <Binding.RelativeSource>
+                                                                                                    <RelativeSource Mode="TemplatedParent" />
+                                                                                                </Binding.RelativeSource>
+                                                                                            </Binding>
+                                                                                        </DoubleAnimation.To>
+                                                                                    </DoubleAnimation>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="R1">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                                            <SplineDoubleKeyFrame KeyTime="1" KeySpline="0.4,0,0.6,1">
+                                                                                                <SplineDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </SplineDoubleKeyFrame.Value>
+                                                                                            </SplineDoubleKeyFrame>
+                                                                                            <EasingDoubleKeyFrame KeyTime="2">
+                                                                                                <EasingDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </EasingDoubleKeyFrame.Value>
+                                                                                            </EasingDoubleKeyFrame>
+                                                                                            <SplineDoubleKeyFrame KeyTime="3" KeySpline="0.4,0,0.6,1">
+                                                                                                <SplineDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationEndPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </SplineDoubleKeyFrame.Value>
+                                                                                            </SplineDoubleKeyFrame>
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="R2">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.167" Value="0" />
+                                                                                            <SplineDoubleKeyFrame KeyTime="1.167" KeySpline="0.4,0,0.6,1">
+                                                                                                <SplineDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </SplineDoubleKeyFrame.Value>
+                                                                                            </SplineDoubleKeyFrame>
+                                                                                            <EasingDoubleKeyFrame KeyTime="2.167">
+                                                                                                <EasingDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </EasingDoubleKeyFrame.Value>
+                                                                                            </EasingDoubleKeyFrame>
+                                                                                            <SplineDoubleKeyFrame KeyTime="3.167" KeySpline="0.4,0,0.6,1">
+                                                                                                <SplineDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationEndPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </SplineDoubleKeyFrame.Value>
+                                                                                            </SplineDoubleKeyFrame>
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="R3">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.333" Value="0" />
+                                                                                            <SplineDoubleKeyFrame KeyTime="1.333" KeySpline="0.4,0,0.6,1">
+                                                                                                <SplineDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </SplineDoubleKeyFrame.Value>
+                                                                                            </SplineDoubleKeyFrame>
+                                                                                            <EasingDoubleKeyFrame KeyTime="2.333">
+                                                                                                <EasingDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </EasingDoubleKeyFrame.Value>
+                                                                                            </EasingDoubleKeyFrame>
+                                                                                            <SplineDoubleKeyFrame KeyTime="3.333" KeySpline="0.4,0,0.6,1">
+                                                                                                <SplineDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationEndPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </SplineDoubleKeyFrame.Value>
+                                                                                            </SplineDoubleKeyFrame>
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="R4">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.5" Value="0" />
+                                                                                            <SplineDoubleKeyFrame KeyTime="1.5" KeySpline="0.4,0,0.6,1">
+                                                                                                <SplineDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </SplineDoubleKeyFrame.Value>
+                                                                                            </SplineDoubleKeyFrame>
+                                                                                            <EasingDoubleKeyFrame KeyTime="2.5">
+                                                                                                <EasingDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </EasingDoubleKeyFrame.Value>
+                                                                                            </EasingDoubleKeyFrame>
+                                                                                            <SplineDoubleKeyFrame KeyTime="3.5" KeySpline="0.4,0,0.6,1">
+                                                                                                <SplineDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationEndPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </SplineDoubleKeyFrame.Value>
+                                                                                            </SplineDoubleKeyFrame>
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="R5">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.667" Value="0" />
+                                                                                            <SplineDoubleKeyFrame KeyTime="1.667" KeySpline="0.4,0,0.6,1">
+                                                                                                <SplineDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </SplineDoubleKeyFrame.Value>
+                                                                                            </SplineDoubleKeyFrame>
+                                                                                            <EasingDoubleKeyFrame KeyTime="2.667">
+                                                                                                <EasingDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </EasingDoubleKeyFrame.Value>
+                                                                                            </EasingDoubleKeyFrame>
+                                                                                            <SplineDoubleKeyFrame KeyTime="3.667" KeySpline="0.4,0,0.6,1">
+                                                                                                <SplineDoubleKeyFrame.Value>
+                                                                                                    <Binding Path="TemplateSettings.EllipseAnimationEndPosition">
+                                                                                                        <Binding.RelativeSource>
+                                                                                                            <RelativeSource Mode="TemplatedParent" />
+                                                                                                        </Binding.RelativeSource>
+                                                                                                    </Binding>
+                                                                                                </SplineDoubleKeyFrame.Value>
+                                                                                            </SplineDoubleKeyFrame>
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="B1">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="-50" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.5" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="2" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3" Value="100" />
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="B2">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="-50" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.667" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="2.167" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3.167" Value="100" />
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="B3">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="-50" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.833" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="2.333" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3.333" Value="100" />
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="B4">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="-50" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="1" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="2.5" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3.5" Value="100" />
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="B5">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="-50" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="1.167" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="2.667" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3.667" Value="100" />
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimation TargetName="RectangleGrid" TargetProperty="Opacity" To="1" Duration="0" />
+                                                                                    <FadeOutThemeAnimation TargetName="DeterminateRoot" />
+                                                                                    <DoubleAnimation TargetName="DeterminateRoot" TargetProperty="Opacity" To="0" Duration="0" />
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="R1">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="1" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3" Value="1" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3" Value="0" />
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="R2">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.167" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.167" Value="1" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3.167" Value="1" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3.167" Value="0" />
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="R3">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.333" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.333" Value="1" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3.333" Value="1" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3.333" Value="0" />
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="R4">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.5" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.5" Value="1" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3.5" Value="1" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3.5" Value="0" />
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                    <DoubleAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="R5">
+                                                                                        <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.667" Value="0" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="0.667" Value="1" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3.667" Value="1" />
+                                                                                            <EasingDoubleKeyFrame KeyTime="3.667" Value="0" />
+                                                                                        </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </DoubleAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Error">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="ProgressBarIndicator">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="0" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Paused">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="ProgressBarIndicator" TargetProperty="Opacity" To="0.5" Duration="0:0:0.25" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                </VisualStateGroup.States>
+                                                            </VisualStateGroup>
+                                                        </Grid.VisualStateGroups>
+                                                        <Grid.Children>
+                                                            <Grid x:Name="RectangleGrid" Opacity="0">
+                                                                <Grid.RenderTransform>
+                                                                    <TranslateTransform />
+                                                                </Grid.RenderTransform>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <Grid.Children>
+                                                                    <Border x:Name="B1" Column="8" RenderTransformOrigin="0.5,0.5">
+                                                                        <Border.RenderTransform>
+                                                                            <TranslateTransform />
+                                                                        </Border.RenderTransform>
+                                                                        <Border.Child>
+                                                                            <Rectangle x:Name="R1" Fill="{TemplateBinding Foreground}" Width="{TemplateBinding Height}" Height="{TemplateBinding Height}" RenderTransformOrigin="0.5,0.5">
+                                                                                <Rectangle.RenderTransform>
+                                                                                    <TranslateTransform />
+                                                                                </Rectangle.RenderTransform>
+                                                                            </Rectangle>
+                                                                        </Border.Child>
+                                                                    </Border>
+                                                                    <Rectangle Column="7" Width="{StaticResource GrabberIndeterminateRectangleSpace}" />
+                                                                    <Border x:Name="B2" Column="6" RenderTransformOrigin="0.5,0.5">
+                                                                        <Border.RenderTransform>
+                                                                            <TranslateTransform />
+                                                                        </Border.RenderTransform>
+                                                                        <Border.Child>
+                                                                            <Rectangle x:Name="R2" Fill="{TemplateBinding Foreground}" Width="{TemplateBinding Height}" Height="{TemplateBinding Height}" RenderTransformOrigin="0.5,0.5">
+                                                                                <Rectangle.RenderTransform>
+                                                                                    <TranslateTransform />
+                                                                                </Rectangle.RenderTransform>
+                                                                            </Rectangle>
+                                                                        </Border.Child>
+                                                                    </Border>
+                                                                    <Rectangle Column="5" Width="{StaticResource GrabberIndeterminateRectangleSpace}" />
+                                                                    <Border x:Name="B3" Column="4" RenderTransformOrigin="0.5,0.5">
+                                                                        <Border.RenderTransform>
+                                                                            <TranslateTransform />
+                                                                        </Border.RenderTransform>
+                                                                        <Border.Child>
+                                                                            <Rectangle x:Name="R3" Fill="{TemplateBinding Foreground}" Width="{TemplateBinding Height}" Height="{TemplateBinding Height}" RenderTransformOrigin="0.5,0.5">
+                                                                                <Rectangle.RenderTransform>
+                                                                                    <TranslateTransform />
+                                                                                </Rectangle.RenderTransform>
+                                                                            </Rectangle>
+                                                                        </Border.Child>
+                                                                    </Border>
+                                                                    <Rectangle Column="3" Width="{StaticResource GrabberIndeterminateRectangleSpace}" />
+                                                                    <Border x:Name="B4" Column="2" RenderTransformOrigin="0.5,0.5">
+                                                                        <Border.RenderTransform>
+                                                                            <TranslateTransform />
+                                                                        </Border.RenderTransform>
+                                                                        <Border.Child>
+                                                                            <Rectangle x:Name="R4" Fill="{TemplateBinding Foreground}" Width="{TemplateBinding Height}" Height="{TemplateBinding Height}" RenderTransformOrigin="0.5,0.5">
+                                                                                <Rectangle.RenderTransform>
+                                                                                    <TranslateTransform />
+                                                                                </Rectangle.RenderTransform>
+                                                                            </Rectangle>
+                                                                        </Border.Child>
+                                                                    </Border>
+                                                                    <Rectangle Column="1" Width="{StaticResource GrabberIndeterminateRectangleSpace}" />
+                                                                    <Border x:Name="B5" Column="0" RenderTransformOrigin="0.5,0.5">
+                                                                        <Border.RenderTransform>
+                                                                            <TranslateTransform />
+                                                                        </Border.RenderTransform>
+                                                                        <Border.Child>
+                                                                            <Rectangle x:Name="R5" Fill="{TemplateBinding Foreground}" Width="{TemplateBinding Height}" Height="{TemplateBinding Height}" RenderTransformOrigin="0.5,0.5">
+                                                                                <Rectangle.RenderTransform>
+                                                                                    <TranslateTransform />
+                                                                                </Rectangle.RenderTransform>
+                                                                            </Rectangle>
+                                                                        </Border.Child>
+                                                                    </Border>
+                                                                </Grid.Children>
+                                                            </Grid>
+                                                            <Border x:Name="DeterminateRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                                                <Border.Child>
+                                                                    <Rectangle x:Name="ProgressBarIndicator" Fill="{TemplateBinding Foreground}" HorizontalAlignment="Left" />
+                                                                </Border.Child>
+                                                            </Border>
+                                                        </Grid.Children>
+                                                    </Grid>
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="ControlPanelVisibilityStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="ControlPanelFadeIn">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="ControlPanelGrid">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.3" Value="1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="ControlPanelFadeOut">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="ControlPanelGrid">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="1" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.3" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="IsHitTestVisible" TargetName="ControlPanelGrid">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="MediaStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ErrorTextBlock">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Buffering">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ErrorTextBlock">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Loading">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="IsHitTestVisible" TargetName="ControlPanelGrid">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimation TargetName="TimeElapsedElement" TargetProperty="Opacity" To="0" Duration="0" />
+                                                        <DoubleAnimation TargetName="ProgressSlider" TargetProperty="Opacity" To="0" Duration="0" />
+                                                        <DoubleAnimation TargetName="TimeRemainingElement" TargetProperty="Opacity" To="0" Duration="0" />
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ErrorTextBlock">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Error">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="TimeElapsedElement" TargetProperty="Opacity" To="{StaticResource DisabledControlsOpacity}" Duration="0" />
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="IsEnabled" TargetName="ProgressSlider">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="TimeRemainingElement">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="IsEnabled" TargetName="FullWindowButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="IsEnabled" TargetName="ZoomButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ErrorTextBlock">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ErrorTextBlock">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="MediaTypes">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="MinimalVideo">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Width" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource PlayButtonMinWidth}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Height" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource PlayButtonMinHeight}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.Column)" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.ColumnSpan)" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="3" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ZoomButton_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Margin" TargetName="TimeElapsedElement">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource MinimalWindowMargin}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Margin" TargetName="RightItemsPanel">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource MinimalWindowMargin}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="VerticalAlignment" TargetName="TimeElapsedElement">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Bottom" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="TimeRemainingElement_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ProgressSlider_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Height" TargetName="TopElement">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource TopElemenHeightMinimal}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ErrorTextBlock_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="NormalVideo">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ZoomButton_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="TimeRemainingElement_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="WideVideo">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ZoomButton_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimation TargetName="ErrorTextBlock" TargetProperty="FontSize" To="{StaticResource LargeWindowMediaFontSize}" Duration="0" />
+                                                        <DoubleAnimation TargetName="TimeElapsedElement" TargetProperty="FontSize" To="{StaticResource LargeWindowMediaFontSize}" Duration="0" />
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Height" TargetName="ProgressSlider">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GrabberZoneHeightWide}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Height" TargetName="TopElement">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource TopElemenHeightWide}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Margin" TargetName="TimeElapsedElement">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource LeftFullWindowMargin}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimation TargetName="TimeRemainingElement" TargetProperty="FontSize" To="{StaticResource LargeWindowMediaFontSize}" Duration="0" />
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Margin" TargetName="RightItemsPanel">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource RightFullWindowMargin}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="FullWindowNormalVideo">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="FullWindowButton_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="TimeRemainingElement_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="FullWindowVideo">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="FullWindowButton_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimation TargetName="ErrorTextBlock" TargetProperty="FontSize" To="{StaticResource LargeWindowMediaFontSize}" Duration="0" />
+                                                        <DoubleAnimation TargetName="TimeElapsedElement" TargetProperty="FontSize" To="{StaticResource LargeWindowMediaFontSize}" Duration="0" />
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Height" TargetName="ProgressSlider">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GrabberZoneHeightWide}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Height" TargetName="TopElement">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource TopElemenHeightWide}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Margin" TargetName="TimeElapsedElement">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource LeftFullWindowMargin}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimation TargetName="TimeRemainingElement" TargetProperty="FontSize" To="{StaticResource LargeWindowMediaFontSize}" Duration="0" />
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Margin" TargetName="RightItemsPanel">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource RightFullWindowMargin}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="FullWindowAudio">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ZoomButton_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="FullWindowButton_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimation TargetName="TimeElapsedElement" TargetProperty="FontSize" To="{StaticResource LargeWindowMediaFontSize}" Duration="0" />
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Height" TargetName="ProgressSlider">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource GrabberZoneHeightWide}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Height" TargetName="TopElement">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource TopElemenHeightWide}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Margin" TargetName="TimeElapsedElement">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource LeftFullWindowMargin}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimation TargetName="TimeRemainingElement" TargetProperty="FontSize" To="{StaticResource LargeWindowMediaFontSize}" Duration="0" />
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Margin" TargetName="RightItemsPanel">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="NormalAudio">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="RightItemsPanel">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="MinimalAudio">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="TimeElapsedElement_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ProgressSlider_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="RightItemsPanel">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="InlineStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="NoInline" />
+                                        <VisualState x:Name="Inline">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="TopElement">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.Column)" TargetName="PlayPauseButton_MediaTypes_Grid">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.ColumnSpan)" TargetName="PlayPauseButton_MediaTypes_Grid">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="1" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.Row)" TargetName="PlayPauseButton_MediaTypes_Grid">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="4" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.Column)" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.ColumnSpan)" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="3" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="MinWidth" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource MediaButtonSize}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="MinHeight" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource MediaButtonSize}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Width" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource MediaButtonSize}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Height" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource MediaButtonSize}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Margin" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource InlineWindowPlayPauseMargin}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Background" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="InlineError">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="TopElement">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.Column)" TargetName="PlayPauseButton_MediaTypes_Grid">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.ColumnSpan)" TargetName="PlayPauseButton_MediaTypes_Grid">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="1" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.Row)" TargetName="PlayPauseButton_MediaTypes_Grid">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="4" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.Column)" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.ColumnSpan)" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="3" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="MinWidth" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource MediaButtonSize}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="MinHeight" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource MediaButtonSize}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Width" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource MediaButtonSize}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Height" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource MediaButtonSize}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Margin" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource InlineWindowPlayPauseMargin}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Background" TargetName="PlayPauseButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Visibility" TargetName="ProgressSlider_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Collapsed" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.Row)" TargetName="ErrorTextBlock_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="4" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.Column)" TargetName="ErrorTextBlock_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="2" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.ColumnSpan)" TargetName="ErrorTextBlock_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="1" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="(Grid.RowSpan)" TargetName="ErrorTextBlock_MediaTypes_Border">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="2" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Grid x:Name="ControlPanelGrid" UseLayoutRounding="False" Background="{StaticResource MediaControlPanelPhoneVideoThemeBrush}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <Border x:Name="TransportControlRow" Background="{StaticResource MediaControlTimeRowThemeBrush}" ColumnSpan="4" Row="4" RowSpan="2" />
+                                        <Grid x:Name="PlayPauseButton_MediaTypes_Grid" Row="2" ColumnSpan="4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="2*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <ToggleButton x:Name="PlayPauseButton" Column="1" Style="{StaticResource PlayPauseButtonStyle}" />
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Rectangle x:Name="TopElement" ColumnSpan="4" Width="1" Opacity="0" Height="{StaticResource TopElemenHeightNormal}" />
+                                        <Border x:Name="ErrorTextBlock_MediaTypes_Border" Row="3" ColumnSpan="4">
+                                            <Border.Child>
+                                                <TextBlock x:Name="ErrorTextBlock"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Foreground="{StaticResource MediaElementColorBrush}"
+                                                    FontFamily="{StaticResource MediaFontFamily}"
+                                                    FontWeight="SemiBold"
+                                                    FontSize="{StaticResource MediaFontSize}"
+                                                    Visibility="Collapsed" />
+                                            </Border.Child>
+                                        </Border>
+                                        <Border x:Name="TimeElapsedElement_MediaTypes_Border" Column="1" Row="4" RowSpan="2">
+                                            <Border.Child>
+                                                <TextBlock x:Name="TimeElapsedElement" Margin="{StaticResource LeftMargin}" MinWidth="{StaticResource TimeElapsedElementMinWidth}" Text="0:00" Style="{StaticResource TimeTextStyle}" />
+                                            </Border.Child>
+                                        </Border>
+                                        <Border x:Name="ProgressSlider_MediaTypes_Border" VerticalAlignment="Center" Row="4" RowSpan="2" Column="2">
+                                            <Border.Child>
+                                                <Slider x:Name="ProgressSlider" Height="{StaticResource GrabberZoneHeightNormal}" Style="{StaticResource MediaSliderStyle}" IsThumbToolTipEnabled="False" />
+                                            </Border.Child>
+                                        </Border>
+                                        <StackPanel x:Name="RightItemsPanel"
+                                            Margin="{StaticResource RightMargin}"
+                                            Row="4"
+                                            RowSpan="2"
+                                            Column="3"
+                                            Orientation="Horizontal">
+                                            <StackPanel.Children>
+                                                <Border x:Name="TimeRemainingElement_MediaTypes_Border">
+                                                    <Border.Child>
+                                                        <TextBlock x:Name="TimeRemainingElement" Margin="{StaticResource TimeRemainingElementMargin}" MinWidth="{StaticResource TimeRemainingElementMinWidth}" Text="0:00" Style="{StaticResource TimeTextStyle}" />
+                                                    </Border.Child>
+                                                </Border>
+                                                <Border x:Name="ZoomButton_MediaTypes_Border">
+                                                    <Border.Child>
+                                                        <ToggleButton x:Name="ZoomButton" Style="{StaticResource ZoomButtonStyle}" />
+                                                    </Border.Child>
+                                                </Border>
+                                                <Border x:Name="FullWindowButton_MediaTypes_Border">
+                                                    <Border.Child>
+                                                        <Button x:Name="FullWindowButton" Style="{StaticResource FullWindowButtonStyle}" />
+                                                    </Border.Child>
+                                                </Border>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

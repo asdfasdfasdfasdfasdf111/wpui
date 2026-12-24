@@ -1,0 +1,392 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="ProgressRing">
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="{ThemeResource SystemControlHighlightAccentBrush}" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="MinHeight" Value="20" />
+        <Setter Property="MinWidth" Value="20" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressRing">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="Ring"
+                            Background="{TemplateBinding Background}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            Padding="{TemplateBinding Padding}"
+                            Visibility="Collapsed"
+                            RenderTransformOrigin=".5,.5"
+                            FlowDirection="LeftToRight">
+                            <Grid.MaxWidth>
+                                <Binding Path="TemplateSettings.MaxSideLength">
+                                    <Binding.RelativeSource>
+                                        <RelativeSource Mode="TemplatedParent" />
+                                    </Binding.RelativeSource>
+                                </Binding>
+                            </Grid.MaxWidth>
+                            <Grid.MaxHeight>
+                                <Binding Path="TemplateSettings.MaxSideLength">
+                                    <Binding.RelativeSource>
+                                        <RelativeSource Mode="TemplatedParent" />
+                                    </Binding.RelativeSource>
+                                </Binding>
+                            </Grid.MaxHeight>
+                            <Grid.Resources>
+                                <Style x:Key="ProgressRingEllipseStyle" TargetType="Ellipse">
+                                    <Setter Property="Opacity" Value="0" />
+                                    <Setter Property="HorizontalAlignment" Value="Left" />
+                                    <Setter Property="VerticalAlignment" Value="Top" />
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="SizeStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Large">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0" TargetName="SixthCircle" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Visibility Value="Visible" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Small" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ActiveStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Inactive" />
+                                        <VisualState x:Name="Active">
+                                            <VisualState.Storyboard>
+                                                <Storyboard RepeatBehavior="Forever">
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames Duration="0" TargetName="Ring" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Visibility Value="Visible" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="E1" TargetProperty="Opacity" BeginTime="0">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.21" Value="1" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.22" Value="0" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.47" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="E2" TargetProperty="Opacity" BeginTime="00:00:00.167">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.21" Value="1" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.22" Value="0" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.47" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="E3" TargetProperty="Opacity" BeginTime="00:00:00.334">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.21" Value="1" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.22" Value="0" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.47" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="E4" TargetProperty="Opacity" BeginTime="00:00:00.501">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.21" Value="1" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.22" Value="0" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.47" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="E5" TargetProperty="Opacity" BeginTime="00:00:00.668">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.21" Value="1" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.22" Value="0" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.47" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="E6" TargetProperty="Opacity" BeginTime="00:00:00.835">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.21" Value="1" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.22" Value="0" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="3.47" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="E1R" BeginTime="0" TargetProperty="Angle">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0" Value="-110" KeySpline="0.13,0.21,0.1,0.7" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.433" Value="10" KeySpline="0.02,0.33,0.38,0.77" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.2" Value="93" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.617" Value="205" KeySpline="0.57,0.17,0.95,0.75" />
+                                                                <SplineDoubleKeyFrame KeyTime="2.017" Value="357" KeySpline="0,0.19,0.07,0.72" />
+                                                                <SplineDoubleKeyFrame KeyTime="2.783" Value="439" />
+                                                                <SplineDoubleKeyFrame KeyTime="3.217" Value="585" KeySpline="0,0,0.95,0.37" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="E2R" BeginTime="00:00:00.167" TargetProperty="Angle">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0" Value="-116" KeySpline="0.13,0.21,0.1,0.7" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.433" Value="4" KeySpline="0.02,0.33,0.38,0.77" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.2" Value="87" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.617" Value="199" KeySpline="0.57,0.17,0.95,0.75" />
+                                                                <SplineDoubleKeyFrame KeyTime="2.017" Value="351" KeySpline="0,0.19,0.07,0.72" />
+                                                                <SplineDoubleKeyFrame KeyTime="2.783" Value="433" />
+                                                                <SplineDoubleKeyFrame KeyTime="3.217" Value="579" KeySpline="0,0,0.95,0.37" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="E3R" BeginTime="00:00:00.334" TargetProperty="Angle">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0" Value="-122" KeySpline="0.13,0.21,0.1,0.7" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.433" Value="-2" KeySpline="0.02,0.33,0.38,0.77" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.2" Value="81" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.617" Value="193" KeySpline="0.57,0.17,0.95,0.75" />
+                                                                <SplineDoubleKeyFrame KeyTime="2.017" Value="345" KeySpline="0,0.19,0.07,0.72" />
+                                                                <SplineDoubleKeyFrame KeyTime="2.783" Value="427" />
+                                                                <SplineDoubleKeyFrame KeyTime="3.217" Value="573" KeySpline="0,0,0.95,0.37" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="E4R" BeginTime="00:00:00.501" TargetProperty="Angle">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0" Value="-128" KeySpline="0.13,0.21,0.1,0.7" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.433" Value="-8" KeySpline="0.02,0.33,0.38,0.77" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.2" Value="75" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.617" Value="187" KeySpline="0.57,0.17,0.95,0.75" />
+                                                                <SplineDoubleKeyFrame KeyTime="2.017" Value="339" KeySpline="0,0.19,0.07,0.72" />
+                                                                <SplineDoubleKeyFrame KeyTime="2.783" Value="421" />
+                                                                <SplineDoubleKeyFrame KeyTime="3.217" Value="567" KeySpline="0,0,0.95,0.37" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="E5R" BeginTime="00:00:00.668" TargetProperty="Angle">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0" Value="-134" KeySpline="0.13,0.21,0.1,0.7" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.433" Value="-14" KeySpline="0.02,0.33,0.38,0.77" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.2" Value="69" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.617" Value="181" KeySpline="0.57,0.17,0.95,0.75" />
+                                                                <SplineDoubleKeyFrame KeyTime="2.017" Value="331" KeySpline="0,0.19,0.07,0.72" />
+                                                                <SplineDoubleKeyFrame KeyTime="2.783" Value="415" />
+                                                                <SplineDoubleKeyFrame KeyTime="3.217" Value="561" KeySpline="0,0,0.95,0.37" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="E6R" BeginTime="00:00:00.835" TargetProperty="Angle">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0" Value="-140" KeySpline="0.13,0.21,0.1,0.7" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.433" Value="-20" KeySpline="0.02,0.33,0.38,0.77" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.2" Value="63" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.617" Value="175" KeySpline="0.57,0.17,0.95,0.75" />
+                                                                <SplineDoubleKeyFrame KeyTime="2.017" Value="325" KeySpline="0,0.19,0.07,0.72" />
+                                                                <SplineDoubleKeyFrame KeyTime="2.783" Value="409" />
+                                                                <SplineDoubleKeyFrame KeyTime="3.217" Value="555" KeySpline="0,0,0.95,0.37" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Canvas RenderTransformOrigin=".5,.5">
+                                    <Canvas.RenderTransform>
+                                        <RotateTransform x:Name="E1R" />
+                                    </Canvas.RenderTransform>
+                                    <Canvas.Children>
+                                        <Ellipse x:Name="E1" Style="{StaticResource ProgressRingEllipseStyle}" Fill="{TemplateBinding Foreground}">
+                                            <Ellipse.Width>
+                                                <Binding Path="TemplateSettings.EllipseDiameter">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Width>
+                                            <Ellipse.Height>
+                                                <Binding Path="TemplateSettings.EllipseDiameter">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Height>
+                                            <Ellipse.Margin>
+                                                <Binding Path="TemplateSettings.EllipseOffset">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Margin>
+                                        </Ellipse>
+                                    </Canvas.Children>
+                                </Canvas>
+                                <Canvas RenderTransformOrigin=".5,.5">
+                                    <Canvas.RenderTransform>
+                                        <RotateTransform x:Name="E2R" />
+                                    </Canvas.RenderTransform>
+                                    <Canvas.Children>
+                                        <Ellipse x:Name="E2" Style="{StaticResource ProgressRingEllipseStyle}" Fill="{TemplateBinding Foreground}">
+                                            <Ellipse.Width>
+                                                <Binding Path="TemplateSettings.EllipseDiameter">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Width>
+                                            <Ellipse.Height>
+                                                <Binding Path="TemplateSettings.EllipseDiameter">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Height>
+                                            <Ellipse.Margin>
+                                                <Binding Path="TemplateSettings.EllipseOffset">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Margin>
+                                        </Ellipse>
+                                    </Canvas.Children>
+                                </Canvas>
+                                <Canvas RenderTransformOrigin=".5,.5">
+                                    <Canvas.RenderTransform>
+                                        <RotateTransform x:Name="E3R" />
+                                    </Canvas.RenderTransform>
+                                    <Canvas.Children>
+                                        <Ellipse x:Name="E3" Style="{StaticResource ProgressRingEllipseStyle}" Fill="{TemplateBinding Foreground}">
+                                            <Ellipse.Width>
+                                                <Binding Path="TemplateSettings.EllipseDiameter">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Width>
+                                            <Ellipse.Height>
+                                                <Binding Path="TemplateSettings.EllipseDiameter">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Height>
+                                            <Ellipse.Margin>
+                                                <Binding Path="TemplateSettings.EllipseOffset">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Margin>
+                                        </Ellipse>
+                                    </Canvas.Children>
+                                </Canvas>
+                                <Canvas RenderTransformOrigin=".5,.5">
+                                    <Canvas.RenderTransform>
+                                        <RotateTransform x:Name="E4R" />
+                                    </Canvas.RenderTransform>
+                                    <Canvas.Children>
+                                        <Ellipse x:Name="E4" Style="{StaticResource ProgressRingEllipseStyle}" Fill="{TemplateBinding Foreground}">
+                                            <Ellipse.Width>
+                                                <Binding Path="TemplateSettings.EllipseDiameter">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Width>
+                                            <Ellipse.Height>
+                                                <Binding Path="TemplateSettings.EllipseDiameter">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Height>
+                                            <Ellipse.Margin>
+                                                <Binding Path="TemplateSettings.EllipseOffset">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Margin>
+                                        </Ellipse>
+                                    </Canvas.Children>
+                                </Canvas>
+                                <Canvas RenderTransformOrigin=".5,.5">
+                                    <Canvas.RenderTransform>
+                                        <RotateTransform x:Name="E5R" />
+                                    </Canvas.RenderTransform>
+                                    <Canvas.Children>
+                                        <Ellipse x:Name="E5" Style="{StaticResource ProgressRingEllipseStyle}" Fill="{TemplateBinding Foreground}">
+                                            <Ellipse.Width>
+                                                <Binding Path="TemplateSettings.EllipseDiameter">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Width>
+                                            <Ellipse.Height>
+                                                <Binding Path="TemplateSettings.EllipseDiameter">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Height>
+                                            <Ellipse.Margin>
+                                                <Binding Path="TemplateSettings.EllipseOffset">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Margin>
+                                        </Ellipse>
+                                    </Canvas.Children>
+                                </Canvas>
+                                <Canvas x:Name="SixthCircle" RenderTransformOrigin=".5,.5" Visibility="Collapsed">
+                                    <Canvas.RenderTransform>
+                                        <RotateTransform x:Name="E6R" />
+                                    </Canvas.RenderTransform>
+                                    <Canvas.Children>
+                                        <Ellipse x:Name="E6" Style="{StaticResource ProgressRingEllipseStyle}" Fill="{TemplateBinding Foreground}">
+                                            <Ellipse.Width>
+                                                <Binding Path="TemplateSettings.EllipseDiameter">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Width>
+                                            <Ellipse.Height>
+                                                <Binding Path="TemplateSettings.EllipseDiameter">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Height>
+                                            <Ellipse.Margin>
+                                                <Binding Path="TemplateSettings.EllipseOffset">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Ellipse.Margin>
+                                        </Ellipse>
+                                    </Canvas.Children>
+                                </Canvas>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

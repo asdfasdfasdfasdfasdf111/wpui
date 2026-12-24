@@ -1,0 +1,57 @@
+<ResourceDictionary
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Windows.UI.Xaml.Controls"
+    xmlns:primitives="using:Windows.UI.Xaml.Controls.Primitives"
+    xmlns:animation="using:Windows.UI.Xaml.Media.Animation"
+    xmlns:maps="using:Windows.UI.Xaml.Controls.Maps"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="controls:ListPickerFlyoutPresenter">
+        <Setter Property="Background" Value="{ThemeResource FlyoutBackgroundThemeBrush}" />
+        <Setter Property="AutomationId" Value="ListPickerFlyoutPresenter" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:ListPickerFlyoutPresenter">
+                    <ControlTemplate.Template>
+                        <Border x:Name="Background" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" FlowDirection="LeftToRight">
+                            <Border.VisualStateGroups>
+                                <VisualStateGroup x:Name="OrientationStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Portrait" />
+                                        <VisualState x:Name="Landscape">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPanel" TargetProperty="Margin">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource PickerFlyoutContentPanelLandscapeThemeMargin}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Border.VisualStateGroups>
+                            <Border.Child>
+                                <Grid x:Name="ContentPanel" Margin="{ThemeResource PickerFlyoutContentPanelPortraitThemeMargin}" FlowDirection="{TemplateBinding FlowDirection}">
+                                    <Grid.RenderTransform>
+                                        <TranslateTransform x:Name="ContentPanelTransform" />
+                                    </Grid.RenderTransform>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="TitlePresenter" Row="0" Margin="{ThemeResource PickerFlyoutTitleThemeMargin}" Style="{StaticResource FlyoutPickerTitleTextBlockStyle}" AccessibilityView="Raw" />
+                                        <Grid x:Name="ItemsHostPanel" Row="1" Margin="{ThemeResource FlyoutContentThemeMargin}" HorizontalAlignment="Stretch" VerticalAlignment="Top" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

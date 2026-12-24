@@ -1,0 +1,66 @@
+<ResourceDictionary
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Windows.UI.Xaml.Controls"
+    xmlns:primitives="using:Windows.UI.Xaml.Controls.Primitives"
+    xmlns:animation="using:Windows.UI.Xaml.Media.Animation"
+    xmlns:maps="using:Windows.UI.Xaml.Controls.Maps"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="controls:DatePickerFlyoutPresenter">
+        <Setter Property="FontFamily" Value="{ThemeResource PhoneFontFamilyNormal}" />
+        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Background" Value="{ThemeResource FlyoutBackgroundThemeBrush}" />
+        <Setter Property="AutomationId" Value="DatePickerFlyoutPresenter" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:DatePickerFlyoutPresenter">
+                    <ControlTemplate.Template>
+                        <Border x:Name="Background" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" FlowDirection="LeftToRight">
+                            <Border.VisualStateGroups>
+                                <VisualStateGroup x:Name="OrientationStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Portrait" />
+                                        <VisualState x:Name="Landscape">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPanel" TargetProperty="Margin">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource DateTimeFlyoutContentPanelLandscapeThemeMargin}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Border.VisualStateGroups>
+                            <Border.Child>
+                                <Grid x:Name="ContentPanel" Margin="{ThemeResource DateTimeFlyoutContentPanelPortraitThemeMargin}" FlowDirection="{TemplateBinding FlowDirection}">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <TextBlock x:Name="TitlePresenter" Margin="{ThemeResource DateTimeFlyoutTitleThemeMargin}" ColumnSpan="5" Style="{StaticResource TitleTextBlockStyle}" />
+                                        <Border x:Name="FirstPickerHost" Row="1" Column="1" />
+                                        <Border x:Name="SecondPickerHost" Row="1" Column="2" />
+                                        <Border x:Name="ThirdPickerHost" Row="1" Column="3" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

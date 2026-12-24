@@ -1,0 +1,652 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="ScrollBar">
+        <Setter Property="MinWidth" Value="17" />
+        <Setter Property="MinHeight" Value="17" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="Root">
+                            <Grid.Resources>
+                                <ControlTemplate x:Key="RepeatButtonTemplate" TargetType="RepeatButton">
+                                    <ControlTemplate.Template>
+                                        <Grid x:Name="Root" Background="#00FFFFFF">
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="HorizontalThumbTemplate" TargetType="Thumb">
+                                    <ControlTemplate.Template>
+                                        <Grid>
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0:0:0" To="1" TargetProperty="Opacity" TargetName="BackgroundPointerOver" />
+                                                                        <DoubleAnimation Duration="0:0:0" To="0" TargetProperty="Opacity" TargetName="Background" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0:0:0" To="1" TargetProperty="Opacity" TargetName="BackgroundPressed" />
+                                                                        <DoubleAnimation Duration="0:0:0" To="0" TargetProperty="Opacity" TargetName="Background" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Disabled">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0:0:0" To="0" TargetProperty="Opacity" TargetName="ThumbVisual" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                            <Grid.Children>
+                                                <Grid x:Name="ThumbVisual" Margin="0">
+                                                    <Grid.Children>
+                                                        <Border x:Name="Background" Background="{ThemeResource ScrollBarThumbBackgroundThemeBrush}" BorderBrush="{ThemeResource ScrollBarThumbBorderThemeBrush}" BorderThickness="1" />
+                                                        <Border x:Name="BackgroundPointerOver" Background="{ThemeResource ScrollBarThumbPointerOverBackgroundThemeBrush}" BorderBrush="{ThemeResource ScrollBarThumbPointerOverBorderThemeBrush}" BorderThickness="1" Opacity="0" />
+                                                        <Border x:Name="BackgroundPressed" Background="{ThemeResource ScrollBarThumbPressedBackgroundThemeBrush}" BorderBrush="{ThemeResource ScrollBarThumbPressedBorderThemeBrush}" BorderThickness="1" Opacity="0" />
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="HorizontalIncrementTemplate" TargetType="RepeatButton">
+                                    <ControlTemplate.Template>
+                                        <Grid x:Name="Root">
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="BackgroundPointerOver" />
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="ArrowPointerOver" TargetProperty="Fill">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ScrollBarButtonPointerOverForegroundThemeBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="BackgroundPressed" />
+                                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="ArrowPressed" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Disabled" />
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                            <Grid.Children>
+                                                <Rectangle x:Name="BackgroundPointerOver" Fill="{ThemeResource ScrollBarButtonPointerOverBackgroundThemeBrush}" Stroke="{ThemeResource ScrollBarButtonPointerOverBorderThemeBrush}" StrokeThickness="1" Opacity="0" />
+                                                <Path x:Name="ArrowPointerOver"
+                                                    Data="M4.1183305,0 L9.6730003,5.4663525 L4.1183305,10.944 L0,10.881266 L5.5553346,5.4719901 L0,0.062734604 z"
+                                                    Fill="{ThemeResource ScrollBarButtonForegroundThemeBrush}"
+                                                    StrokeThickness="0"
+                                                    Height="10.944"
+                                                    Width="9.673"
+                                                    Stretch="Fill"
+                                                    Margin="7,0,0,0"
+                                                    HorizontalAlignment="Left"
+                                                    UseLayoutRounding="False"
+                                                    VerticalAlignment="Center" />
+                                                <Rectangle x:Name="BackgroundPressed" Fill="{ThemeResource ScrollBarButtonPressedBackgroundThemeBrush}" Stroke="{ThemeResource ScrollBarButtonPressedBorderThemeBrush}" StrokeThickness="1" Opacity="0" />
+                                                <Path x:Name="ArrowPressed"
+                                                    Data="M4.1183305,0 L9.6730003,5.4663525 L4.1183305,10.944 L0,10.881266 L5.5553346,5.4719901 L0,0.062734604 z"
+                                                    Fill="{ThemeResource ScrollBarButtonPressedForegroundThemeBrush}"
+                                                    StrokeThickness="0"
+                                                    Height="10.944"
+                                                    Width="9.673"
+                                                    Stretch="Fill"
+                                                    Margin="7,0,0,0"
+                                                    HorizontalAlignment="Left"
+                                                    UseLayoutRounding="False"
+                                                    VerticalAlignment="Center"
+                                                    Opacity="0" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="HorizontalDecrementTemplate" TargetType="RepeatButton">
+                                    <ControlTemplate.Template>
+                                        <Grid x:Name="Root">
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0:0:0" To="1" TargetProperty="Opacity" TargetName="BackgroundPointerOver" />
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="ArrowPointerOver" TargetProperty="Fill">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ScrollBarButtonPointerOverForegroundThemeBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0:0:0" To="1" TargetProperty="Opacity" TargetName="BackgroundPressed" />
+                                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="ArrowPressed" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Disabled" />
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                            <Grid.Children>
+                                                <Rectangle x:Name="BackgroundPointerOver" Fill="{ThemeResource ScrollBarButtonPointerOverBackgroundThemeBrush}" Stroke="{ThemeResource ScrollBarButtonPointerOverBorderThemeBrush}" StrokeThickness="1" Opacity="0" />
+                                                <Path x:Name="ArrowPointerOver"
+                                                    Data="M5.5546699,0 L9.6730003,0.062734604 L4.1176658,5.4720101 L9.6730003,10.881266 L5.5546699,10.944 L0,5.4776478 z"
+                                                    Fill="{ThemeResource ScrollBarButtonForegroundThemeBrush}"
+                                                    StrokeThickness="0"
+                                                    Height="10.944"
+                                                    Width="9.673"
+                                                    Stretch="Fill"
+                                                    Margin="0,0,7,0"
+                                                    HorizontalAlignment="Right"
+                                                    UseLayoutRounding="False"
+                                                    VerticalAlignment="Center" />
+                                                <Rectangle x:Name="BackgroundPressed" Fill="{ThemeResource ScrollBarButtonPressedBackgroundThemeBrush}" Stroke="{ThemeResource ScrollBarButtonPressedBorderThemeBrush}" StrokeThickness="1" Opacity="0" />
+                                                <Path x:Name="ArrowPressed"
+                                                    Data="M5.5546699,0 L9.6730003,0.062734604 L4.1176658,5.4720101 L9.6730003,10.881266 L5.5546699,10.944 L0,5.4776478 z"
+                                                    Fill="{ThemeResource ScrollBarButtonPressedForegroundThemeBrush}"
+                                                    StrokeThickness="0"
+                                                    Height="10.944"
+                                                    Width="9.673"
+                                                    Stretch="Fill"
+                                                    Margin="0,0,7,0"
+                                                    HorizontalAlignment="Right"
+                                                    UseLayoutRounding="False"
+                                                    VerticalAlignment="Center"
+                                                    Opacity="0" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="VerticalIncrementTemplate" TargetType="RepeatButton">
+                                    <ControlTemplate.Template>
+                                        <Grid x:Name="Root">
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0:0:0" To="1" TargetProperty="Opacity" TargetName="BackgroundPointerOver" />
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="ArrowPointerOver" TargetProperty="Fill">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ScrollBarButtonPointerOverForegroundThemeBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0:0:0" To="1" TargetProperty="Opacity" TargetName="BackgroundPressed" />
+                                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="ArrowPressed" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Disabled" />
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                            <Grid.Children>
+                                                <Rectangle x:Name="BackgroundPointerOver" Fill="{ThemeResource ScrollBarButtonPointerOverBackgroundThemeBrush}" Stroke="{ThemeResource ScrollBarButtonPointerOverBorderThemeBrush}" StrokeThickness="1" Opacity="0" />
+                                                <Path x:Name="ArrowPointerOver"
+                                                    Data="M0.062734604,0 L5.4720101,5.5553346 L10.881266,0 L10.944,4.1183305 L5.4776478,9.6730003 L0,4.1183305 z"
+                                                    Fill="{ThemeResource ScrollBarButtonForegroundThemeBrush}"
+                                                    StrokeThickness="0"
+                                                    Height="9.673"
+                                                    Width="10.944"
+                                                    Stretch="Fill"
+                                                    UseLayoutRounding="False"
+                                                    VerticalAlignment="Top"
+                                                    Margin="0,7,0,0"
+                                                    HorizontalAlignment="Center" />
+                                                <Rectangle x:Name="BackgroundPressed" Fill="{ThemeResource ScrollBarButtonPressedBackgroundThemeBrush}" Stroke="{ThemeResource ScrollBarButtonPressedBorderThemeBrush}" StrokeThickness="1" Opacity="0" />
+                                                <Path x:Name="ArrowPressed"
+                                                    Data="M0.062734604,0 L5.4720101,5.5553346 L10.881266,0 L10.944,4.1183305 L5.4776478,9.6730003 L0,4.1183305 z"
+                                                    Fill="{ThemeResource ScrollBarButtonPressedForegroundThemeBrush}"
+                                                    StrokeThickness="0"
+                                                    Height="9.673"
+                                                    Width="10.944"
+                                                    Stretch="Fill"
+                                                    UseLayoutRounding="False"
+                                                    VerticalAlignment="Top"
+                                                    Margin="0,7,0,0"
+                                                    Opacity="0"
+                                                    HorizontalAlignment="Center" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="VerticalDecrementTemplate" TargetType="RepeatButton">
+                                    <ControlTemplate.Template>
+                                        <Grid x:Name="Root">
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0:0:0" To="1" TargetProperty="Opacity" TargetName="BackgroundPointerOver" />
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="ArrowPointerOver" TargetProperty="Fill">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource ScrollBarButtonPointerOverForegroundThemeBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0:0:0" To="1" TargetProperty="Opacity" TargetName="BackgroundPressed" />
+                                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="ArrowPressed" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Disabled" />
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                            <Grid.Children>
+                                                <Rectangle x:Name="BackgroundPointerOver" Fill="{ThemeResource ScrollBarButtonPointerOverBackgroundThemeBrush}" Stroke="{ThemeResource ScrollBarButtonPointerOverBorderThemeBrush}" StrokeThickness="1" Opacity="0" />
+                                                <Path x:Name="ArrowPointerOver"
+                                                    Data="M5.6343679,0 L11.113339,5.5538998 L11.05059,9.6716595 L5.640007,4.117095 L0.22944409,9.6716595 L0.1666943,5.5538998 z"
+                                                    Fill="{ThemeResource ScrollBarButtonForegroundThemeBrush}"
+                                                    StrokeThickness="0"
+                                                    Height="9.673"
+                                                    Width="10.944"
+                                                    Stretch="Fill"
+                                                    UseLayoutRounding="False"
+                                                    Margin="0,0,0,7"
+                                                    VerticalAlignment="Bottom"
+                                                    HorizontalAlignment="Center" />
+                                                <Rectangle x:Name="BackgroundPressed" Fill="{ThemeResource ScrollBarButtonPressedBackgroundThemeBrush}" Stroke="{ThemeResource ScrollBarButtonPressedBorderThemeBrush}" StrokeThickness="1" Opacity="0" />
+                                                <Path x:Name="ArrowPressed"
+                                                    Data="M5.6343679,0 L11.113339,5.5538998 L11.05059,9.6716595 L5.640007,4.117095 L0.22944409,9.6716595 L0.1666943,5.5538998 z"
+                                                    Fill="{ThemeResource ScrollBarButtonPressedForegroundThemeBrush}"
+                                                    StrokeThickness="0"
+                                                    Height="9.673"
+                                                    Width="10.944"
+                                                    Stretch="Fill"
+                                                    UseLayoutRounding="False"
+                                                    Margin="0,0,0,7"
+                                                    VerticalAlignment="Bottom"
+                                                    HorizontalAlignment="Center"
+                                                    Opacity="0" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="VerticalThumbTemplate" TargetType="Thumb">
+                                    <ControlTemplate.Template>
+                                        <Grid>
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="BackgroundPointerOver" />
+                                                                        <DoubleAnimation Duration="0" To="0" TargetProperty="Opacity" TargetName="Background" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="BackgroundPressed" />
+                                                                        <DoubleAnimation Duration="0" To="0" TargetProperty="Opacity" TargetName="Background" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Disabled">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <DoubleAnimation Duration="0" To="0" TargetProperty="Opacity" TargetName="ThumbVisual" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                                <VisualStateGroup x:Name="FocusStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Unfocused" />
+                                                        <VisualState x:Name="Focused" />
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                            <Grid.Children>
+                                                <Grid x:Name="ThumbVisual" Margin="0">
+                                                    <Grid.Children>
+                                                        <Border x:Name="Background" Background="{ThemeResource ScrollBarThumbBackgroundThemeBrush}" BorderBrush="{ThemeResource ScrollBarThumbBorderThemeBrush}" BorderThickness="1" />
+                                                        <Border x:Name="BackgroundPointerOver" Background="{ThemeResource ScrollBarThumbPointerOverBackgroundThemeBrush}" BorderBrush="{ThemeResource ScrollBarThumbPointerOverBorderThemeBrush}" BorderThickness="1" Opacity="0" />
+                                                        <Border x:Name="BackgroundPressed" Background="{ThemeResource ScrollBarThumbPressedBackgroundThemeBrush}" BorderBrush="{ThemeResource ScrollBarThumbPressedBorderThemeBrush}" BorderThickness="1" Opacity="0" />
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                            </Grid.Resources>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver" />
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation Duration="0" To="0.5" TargetProperty="Opacity" TargetName="Root" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ScrollingIndicatorStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="TouchIndicator">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeInThemeAnimation TargetName="HorizontalPanningRoot" />
+                                                        <FadeInThemeAnimation TargetName="VerticalPanningRoot" />
+                                                        <FadeOutThemeAnimation TargetName="HorizontalRoot" />
+                                                        <FadeOutThemeAnimation TargetName="VerticalRoot" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="HorizontalRoot" TargetProperty="Visibility" Duration="0">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Visibility Value="Collapsed" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="VerticalRoot" TargetProperty="Visibility" Duration="0">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Visibility Value="Collapsed" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="MouseIndicator">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeInThemeAnimation TargetName="HorizontalRoot" />
+                                                        <FadeInThemeAnimation TargetName="VerticalRoot" />
+                                                        <FadeOutThemeAnimation TargetName="HorizontalPanningRoot" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="HorizontalPanningRoot" TargetProperty="Visibility" Duration="0">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Visibility Value="Collapsed" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <FadeOutThemeAnimation TargetName="VerticalPanningRoot" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="VerticalPanningRoot" TargetProperty="Visibility" Duration="0">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Visibility Value="Collapsed" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="IsHitTestVisible" TargetName="HorizontalRoot">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Boolean Value="True" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="IsHitTestVisible" TargetName="VerticalRoot">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Boolean Value="True" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="NoIndicator">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeOutThemeAnimation BeginTime="0" TargetName="HorizontalPanningRoot" />
+                                                        <FadeOutThemeAnimation BeginTime="0" TargetName="VerticalPanningRoot" />
+                                                        <FadeOutThemeAnimation BeginTime="0" TargetName="HorizontalRoot" />
+                                                        <FadeOutThemeAnimation BeginTime="0" TargetName="VerticalRoot" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Grid x:Name="HorizontalRoot" IsHitTestVisible="False">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <Rectangle
+                                            ColumnSpan="5"
+                                            Margin="0"
+                                            StrokeThickness="{ThemeResource ScrollBarTrackBorderThemeThickness}"
+                                            Fill="{ThemeResource ScrollBarTrackBackgroundThemeBrush}"
+                                            Stroke="{ThemeResource ScrollBarTrackBorderThemeBrush}" />
+                                        <RepeatButton x:Name="HorizontalSmallDecrease"
+                                            Column="0"
+                                            MinHeight="17"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Margin="0"
+                                            Template="{StaticResource HorizontalDecrementTemplate}"
+                                            Width="33"
+                                            VerticalAlignment="Center" />
+                                        <RepeatButton x:Name="HorizontalLargeDecrease"
+                                            Column="1"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Template="{StaticResource RepeatButtonTemplate}"
+                                            Width="0" />
+                                        <Thumb x:Name="HorizontalThumb"
+                                            Column="2"
+                                            Background="{TemplateBinding Background}"
+                                            Template="{StaticResource HorizontalThumbTemplate}"
+                                            Height="17"
+                                            MinWidth="48"
+                                            AccessibilityView="Raw" />
+                                        <RepeatButton x:Name="HorizontalLargeIncrease"
+                                            Column="3"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Template="{StaticResource RepeatButtonTemplate}" />
+                                        <RepeatButton x:Name="HorizontalSmallIncrease"
+                                            Column="4"
+                                            MinHeight="17"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Margin="0"
+                                            Template="{StaticResource HorizontalIncrementTemplate}"
+                                            Width="33"
+                                            VerticalAlignment="Center" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Grid x:Name="HorizontalPanningRoot" MinWidth="66">
+                                    <Grid.Children>
+                                        <Border x:Name="HorizontalPanningThumb"
+                                            HorizontalAlignment="Left"
+                                            Background="{ThemeResource ScrollBarPanningBackgroundThemeBrush}"
+                                            BorderBrush="{ThemeResource ScrollBarPanningBorderThemeBrush}"
+                                            BorderThickness="{ThemeResource ScrollBarPanningBorderThemeThickness}"
+                                            Height="4"
+                                            MinWidth="17" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Grid x:Name="VerticalRoot" IsHitTestVisible="False">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <Rectangle
+                                            Margin="0"
+                                            StrokeThickness="{ThemeResource ScrollBarTrackBorderThemeThickness}"
+                                            RowSpan="5"
+                                            Fill="{ThemeResource ScrollBarTrackBackgroundThemeBrush}"
+                                            Stroke="{ThemeResource ScrollBarTrackBorderThemeBrush}" />
+                                        <RepeatButton x:Name="VerticalSmallDecrease"
+                                            Height="33"
+                                            MinWidth="17"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Margin="0"
+                                            Row="0"
+                                            Template="{StaticResource VerticalDecrementTemplate}"
+                                            HorizontalAlignment="Center" />
+                                        <RepeatButton x:Name="VerticalLargeDecrease"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            Height="0"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Row="1"
+                                            Template="{StaticResource RepeatButtonTemplate}" />
+                                        <Thumb x:Name="VerticalThumb"
+                                            Row="2"
+                                            Background="{TemplateBinding Background}"
+                                            Template="{StaticResource VerticalThumbTemplate}"
+                                            Width="17"
+                                            MinHeight="48"
+                                            AccessibilityView="Raw" />
+                                        <RepeatButton x:Name="VerticalLargeIncrease"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Row="3"
+                                            Template="{StaticResource RepeatButtonTemplate}" />
+                                        <RepeatButton x:Name="VerticalSmallIncrease"
+                                            Height="33"
+                                            MinWidth="17"
+                                            IsTabStop="False"
+                                            Interval="50"
+                                            Margin="0"
+                                            Row="4"
+                                            Template="{StaticResource VerticalIncrementTemplate}"
+                                            HorizontalAlignment="Center" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Grid x:Name="VerticalPanningRoot" MinHeight="66">
+                                    <Grid.Children>
+                                        <Border x:Name="VerticalPanningThumb"
+                                            VerticalAlignment="Top"
+                                            Background="{ThemeResource ScrollBarPanningBackgroundThemeBrush}"
+                                            BorderBrush="{ThemeResource ScrollBarPanningBorderThemeBrush}"
+                                            BorderThickness="{ThemeResource ScrollBarPanningBorderThemeThickness}"
+                                            Width="4"
+                                            MinHeight="17" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

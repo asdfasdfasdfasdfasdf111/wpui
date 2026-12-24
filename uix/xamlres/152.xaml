@@ -1,0 +1,558 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="ProgressBar">
+        <Setter Property="Foreground" Value="{ThemeResource SystemControlHighlightAccentBrush}" />
+        <Setter Property="Background" Value="{ThemeResource SystemControlBackgroundBaseLowBrush}" />
+        <Setter Property="BorderThickness" Value="{ThemeResource ProgressBarBorderThemeThickness}" />
+        <Setter Property="Maximum" Value="100" />
+        <Setter Property="MinHeight" Value="{ThemeResource ProgressBarThemeMinHeight}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <ControlTemplate.Template>
+                        <Grid>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition From="Updating" To="Determinate">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <RepositionThemeAnimation TargetName="ProgressBarIndicator">
+                                                            <RepositionThemeAnimation.FromHorizontalOffset>
+                                                                <Binding Path="TemplateSettings.IndicatorLengthDelta">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </RepositionThemeAnimation.FromHorizontalOffset>
+                                                        </RepositionThemeAnimation>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                        <VisualTransition From="Paused" To="Determinate">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="ProgressBarIndicator" TargetProperty="Opacity" To="1" Duration="0:0:0.25" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                        <VisualTransition From="Indeterminate" To="Determinate">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeInThemeAnimation TargetName="EllipseGrid" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                    </VisualStateGroup.Transitions>
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Determinate" />
+                                        <VisualState x:Name="Updating" />
+                                        <VisualState x:Name="Indeterminate">
+                                            <VisualState.Storyboard>
+                                                <Storyboard RepeatBehavior="Forever">
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="EllipseGrid" Duration="0:0:3.917" TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)">
+                                                            <DoubleAnimation.From>
+                                                                <Binding Path="TemplateSettings.ContainerAnimationStartPosition">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </DoubleAnimation.From>
+                                                            <DoubleAnimation.To>
+                                                                <Binding Path="TemplateSettings.ContainerAnimationEndPosition">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </DoubleAnimation.To>
+                                                        </DoubleAnimation>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="E1">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="1" KeySpline="0.4,0,0.6,1">
+                                                                    <SplineDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </SplineDoubleKeyFrame.Value>
+                                                                </SplineDoubleKeyFrame>
+                                                                <EasingDoubleKeyFrame KeyTime="2">
+                                                                    <EasingDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </EasingDoubleKeyFrame.Value>
+                                                                </EasingDoubleKeyFrame>
+                                                                <SplineDoubleKeyFrame KeyTime="3" KeySpline="0.4,0,0.6,1">
+                                                                    <SplineDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationEndPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </SplineDoubleKeyFrame.Value>
+                                                                </SplineDoubleKeyFrame>
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="E2">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.167" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.167" KeySpline="0.4,0,0.6,1">
+                                                                    <SplineDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </SplineDoubleKeyFrame.Value>
+                                                                </SplineDoubleKeyFrame>
+                                                                <EasingDoubleKeyFrame KeyTime="2.167">
+                                                                    <EasingDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </EasingDoubleKeyFrame.Value>
+                                                                </EasingDoubleKeyFrame>
+                                                                <SplineDoubleKeyFrame KeyTime="3.167" KeySpline="0.4,0,0.6,1">
+                                                                    <SplineDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationEndPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </SplineDoubleKeyFrame.Value>
+                                                                </SplineDoubleKeyFrame>
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="E3">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.333" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.333" KeySpline="0.4,0,0.6,1">
+                                                                    <SplineDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </SplineDoubleKeyFrame.Value>
+                                                                </SplineDoubleKeyFrame>
+                                                                <EasingDoubleKeyFrame KeyTime="2.333">
+                                                                    <EasingDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </EasingDoubleKeyFrame.Value>
+                                                                </EasingDoubleKeyFrame>
+                                                                <SplineDoubleKeyFrame KeyTime="3.333" KeySpline="0.4,0,0.6,1">
+                                                                    <SplineDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationEndPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </SplineDoubleKeyFrame.Value>
+                                                                </SplineDoubleKeyFrame>
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="E4">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.5" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.5" KeySpline="0.4,0,0.6,1">
+                                                                    <SplineDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </SplineDoubleKeyFrame.Value>
+                                                                </SplineDoubleKeyFrame>
+                                                                <EasingDoubleKeyFrame KeyTime="2.5">
+                                                                    <EasingDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </EasingDoubleKeyFrame.Value>
+                                                                </EasingDoubleKeyFrame>
+                                                                <SplineDoubleKeyFrame KeyTime="3.5" KeySpline="0.4,0,0.6,1">
+                                                                    <SplineDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationEndPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </SplineDoubleKeyFrame.Value>
+                                                                </SplineDoubleKeyFrame>
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="E5">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.667" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="1.667" KeySpline="0.4,0,0.6,1">
+                                                                    <SplineDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </SplineDoubleKeyFrame.Value>
+                                                                </SplineDoubleKeyFrame>
+                                                                <EasingDoubleKeyFrame KeyTime="2.667">
+                                                                    <EasingDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationWellPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </EasingDoubleKeyFrame.Value>
+                                                                </EasingDoubleKeyFrame>
+                                                                <SplineDoubleKeyFrame KeyTime="3.667" KeySpline="0.4,0,0.6,1">
+                                                                    <SplineDoubleKeyFrame.Value>
+                                                                        <Binding Path="TemplateSettings.EllipseAnimationEndPosition">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </SplineDoubleKeyFrame.Value>
+                                                                </SplineDoubleKeyFrame>
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="B1">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="-50" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.5" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="2" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="3" Value="100" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="B2">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="-50" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.667" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="2.167" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="3.167" Value="100" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="B3">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="-50" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.833" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="2.333" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="3.333" Value="100" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="B4">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="-50" />
+                                                                <EasingDoubleKeyFrame KeyTime="1" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="2.5" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="3.5" Value="100" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" TargetName="B5">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="-50" />
+                                                                <EasingDoubleKeyFrame KeyTime="1.167" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="2.667" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="3.667" Value="100" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimation TargetName="EllipseGrid" TargetProperty="Opacity" To="1" Duration="0" />
+                                                        <FadeOutThemeAnimation TargetName="DeterminateRoot" />
+                                                        <DoubleAnimation TargetName="DeterminateRoot" TargetProperty="Opacity" To="0" Duration="0" />
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="E1">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="1" />
+                                                                <EasingDoubleKeyFrame KeyTime="3" Value="1" />
+                                                                <EasingDoubleKeyFrame KeyTime="3" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="E2">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.167" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.167" Value="1" />
+                                                                <EasingDoubleKeyFrame KeyTime="3.167" Value="1" />
+                                                                <EasingDoubleKeyFrame KeyTime="3.167" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="E3">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.333" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.333" Value="1" />
+                                                                <EasingDoubleKeyFrame KeyTime="3.333" Value="1" />
+                                                                <EasingDoubleKeyFrame KeyTime="3.333" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="E4">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.5" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.5" Value="1" />
+                                                                <EasingDoubleKeyFrame KeyTime="3.5" Value="1" />
+                                                                <EasingDoubleKeyFrame KeyTime="3.5" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="E5">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <EasingDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.667" Value="0" />
+                                                                <EasingDoubleKeyFrame KeyTime="0.667" Value="1" />
+                                                                <EasingDoubleKeyFrame KeyTime="3.667" Value="1" />
+                                                                <EasingDoubleKeyFrame KeyTime="3.667" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Error">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="Opacity" TargetName="ProgressBarIndicator">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Paused">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="ProgressBarIndicator" TargetProperty="Fill">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlForegroundAccentBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimation TargetName="ProgressBarIndicator" TargetProperty="Opacity" To="{ThemeResource ProgressBarIndicatorPauseOpacity}" Duration="0:0:0.25" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Grid x:Name="EllipseGrid" Opacity="0">
+                                    <Grid.RenderTransform>
+                                        <TranslateTransform />
+                                    </Grid.RenderTransform>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <Border x:Name="B1" Column="8" RenderTransformOrigin="0.5,0.5">
+                                            <Border.RenderTransform>
+                                                <TranslateTransform />
+                                            </Border.RenderTransform>
+                                            <Border.Child>
+                                                <Ellipse x:Name="E1" Fill="{TemplateBinding Foreground}" RenderTransformOrigin="0.5,0.5">
+                                                    <Ellipse.Width>
+                                                        <Binding Path="TemplateSettings.EllipseDiameter">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Ellipse.Width>
+                                                    <Ellipse.Height>
+                                                        <Binding Path="TemplateSettings.EllipseDiameter">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Ellipse.Height>
+                                                    <Ellipse.RenderTransform>
+                                                        <TranslateTransform />
+                                                    </Ellipse.RenderTransform>
+                                                </Ellipse>
+                                            </Border.Child>
+                                        </Border>
+                                        <Rectangle Column="7">
+                                            <Rectangle.Width>
+                                                <Binding Path="TemplateSettings.EllipseOffset">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Rectangle.Width>
+                                        </Rectangle>
+                                        <Border x:Name="B2" Column="6" RenderTransformOrigin="0.5,0.5">
+                                            <Border.RenderTransform>
+                                                <TranslateTransform />
+                                            </Border.RenderTransform>
+                                            <Border.Child>
+                                                <Ellipse x:Name="E2" Fill="{TemplateBinding Foreground}" RenderTransformOrigin="0.5,0.5">
+                                                    <Ellipse.Width>
+                                                        <Binding Path="TemplateSettings.EllipseDiameter">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Ellipse.Width>
+                                                    <Ellipse.Height>
+                                                        <Binding Path="TemplateSettings.EllipseDiameter">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Ellipse.Height>
+                                                    <Ellipse.RenderTransform>
+                                                        <TranslateTransform />
+                                                    </Ellipse.RenderTransform>
+                                                </Ellipse>
+                                            </Border.Child>
+                                        </Border>
+                                        <Rectangle Column="5">
+                                            <Rectangle.Width>
+                                                <Binding Path="TemplateSettings.EllipseOffset">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Rectangle.Width>
+                                        </Rectangle>
+                                        <Border x:Name="B3" Column="4" RenderTransformOrigin="0.5,0.5">
+                                            <Border.RenderTransform>
+                                                <TranslateTransform />
+                                            </Border.RenderTransform>
+                                            <Border.Child>
+                                                <Ellipse x:Name="E3" Fill="{TemplateBinding Foreground}" RenderTransformOrigin="0.5,0.5">
+                                                    <Ellipse.Width>
+                                                        <Binding Path="TemplateSettings.EllipseDiameter">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Ellipse.Width>
+                                                    <Ellipse.Height>
+                                                        <Binding Path="TemplateSettings.EllipseDiameter">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Ellipse.Height>
+                                                    <Ellipse.RenderTransform>
+                                                        <TranslateTransform />
+                                                    </Ellipse.RenderTransform>
+                                                </Ellipse>
+                                            </Border.Child>
+                                        </Border>
+                                        <Rectangle Column="3">
+                                            <Rectangle.Width>
+                                                <Binding Path="TemplateSettings.EllipseOffset">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Rectangle.Width>
+                                        </Rectangle>
+                                        <Border x:Name="B4" Column="2" RenderTransformOrigin="0.5,0.5">
+                                            <Border.RenderTransform>
+                                                <TranslateTransform />
+                                            </Border.RenderTransform>
+                                            <Border.Child>
+                                                <Ellipse x:Name="E4" Fill="{TemplateBinding Foreground}" RenderTransformOrigin="0.5,0.5">
+                                                    <Ellipse.Width>
+                                                        <Binding Path="TemplateSettings.EllipseDiameter">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Ellipse.Width>
+                                                    <Ellipse.Height>
+                                                        <Binding Path="TemplateSettings.EllipseDiameter">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Ellipse.Height>
+                                                    <Ellipse.RenderTransform>
+                                                        <TranslateTransform />
+                                                    </Ellipse.RenderTransform>
+                                                </Ellipse>
+                                            </Border.Child>
+                                        </Border>
+                                        <Rectangle Column="1">
+                                            <Rectangle.Width>
+                                                <Binding Path="TemplateSettings.EllipseOffset">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Rectangle.Width>
+                                        </Rectangle>
+                                        <Border x:Name="B5" Column="0" RenderTransformOrigin="0.5,0.5">
+                                            <Border.RenderTransform>
+                                                <TranslateTransform />
+                                            </Border.RenderTransform>
+                                            <Border.Child>
+                                                <Ellipse x:Name="E5" Fill="{TemplateBinding Foreground}" RenderTransformOrigin="0.5,0.5">
+                                                    <Ellipse.Width>
+                                                        <Binding Path="TemplateSettings.EllipseDiameter">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Ellipse.Width>
+                                                    <Ellipse.Height>
+                                                        <Binding Path="TemplateSettings.EllipseDiameter">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Ellipse.Height>
+                                                    <Ellipse.RenderTransform>
+                                                        <TranslateTransform />
+                                                    </Ellipse.RenderTransform>
+                                                </Ellipse>
+                                            </Border.Child>
+                                        </Border>
+                                    </Grid.Children>
+                                </Grid>
+                                <Border x:Name="DeterminateRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                    <Border.Child>
+                                        <Rectangle x:Name="ProgressBarIndicator" Margin="{TemplateBinding Padding}" Fill="{TemplateBinding Foreground}" HorizontalAlignment="Left" />
+                                    </Border.Child>
+                                </Border>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,661 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="SearchBox">
+        <Setter Property="Background" Value="{ThemeResource SearchBoxBackgroundThemeBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource SearchBoxBorderThemeBrush}" />
+        <Setter Property="BorderThickness" Value="{ThemeResource SearchBoxBorderThemeThickness}" />
+        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontSize" Value="{ThemeResource SearchBoxContentThemeFontSize}" />
+        <Setter Property="FontWeight" Value="{ThemeResource SearchBoxContentThemeFontWeight}" />
+        <Setter Property="Foreground" Value="{ThemeResource SearchBoxForegroundThemeBrush}" />
+        <Setter Property="Padding" Value="{ThemeResource SearchBoxThemePadding}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="StylisticSet20" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="SearchBox">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="SearchBoxGrid">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchBoxGrid" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Binding Path="Background">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchBoxBorder" TargetProperty="BorderBrush">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Binding Path="BorderBrush">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchButton" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Binding Path="Foreground">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchBoxGrid" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxPointerOverBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchBoxBorder" TargetProperty="BorderBrush">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxPointerOverBorderThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchButton" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxPointerOverTextThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchBoxGrid" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxDisabledBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchBoxBorder" TargetProperty="BorderBrush">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxDisabledBorderThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchButton" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxDisabledTextThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchTextBox" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Focused">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchBoxGrid" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxFocusedBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchBoxBorder" TargetProperty="BorderBrush">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxFocusedBorderThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchButton" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxButtonForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchButton" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxButtonBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchSuggestionsPopupBorder" TargetProperty="BorderBrush">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxFocusedBorderThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="FocusedDropDown">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchBoxGrid" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxFocusedBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchBoxBorder" TargetProperty="BorderBrush">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxFocusedBorderThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchButton" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxFocusedTextThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SearchSuggestionsPopupBorder" TargetProperty="BorderBrush">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxFocusedBorderThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Resources>
+                                <Style x:Key="SearchButtonStyle" TargetType="Button">
+                                    <Setter Property="IsTabStop" Value="False" />
+                                    <Setter Property="VerticalAlignment" Value="Stretch" />
+                                    <Setter Property="UseSystemFocusVisuals" Value="True" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <ControlTemplate.Template>
+                                                    <Grid Background="#00FFFFFF">
+                                                        <Grid.VisualStateGroups>
+                                                            <VisualStateGroup x:Name="CommonStates">
+                                                                <VisualStateGroup.States>
+                                                                    <VisualState x:Name="Normal" />
+                                                                    <VisualState x:Name="PointerOver">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="SearchGlyph" TargetProperty="Foreground">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxButtonPointerOverForegroundThemeBrush}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="SearchButtonBackground" TargetProperty="Background">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxButtonPointerOverBackgroundThemeBrush}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Pressed">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="SearchGlyph" TargetProperty="Foreground">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxFocusedTextThemeBrush}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="SearchButtonBackground" TargetProperty="Background">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxFocusedBackgroundThemeBrush}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Disabled" />
+                                                                </VisualStateGroup.States>
+                                                            </VisualStateGroup>
+                                                        </Grid.VisualStateGroups>
+                                                        <Grid.Children>
+                                                            <Grid x:Name="SearchButtonBackground" Background="{TemplateBinding Background}">
+                                                                <Grid.Children>
+                                                                    <TextBlock x:Name="SearchGlyph"
+                                                                        AccessibilityView="Raw"
+                                                                        FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                                        Foreground="{TemplateBinding Foreground}"
+                                                                        HorizontalAlignment="Center"
+                                                                        FontStyle="Normal"
+                                                                        Text=""
+                                                                        FontSize="12"
+                                                                        VerticalAlignment="Center" />
+                                                                </Grid.Children>
+                                                            </Grid>
+                                                        </Grid.Children>
+                                                    </Grid>
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                                <Style x:Key="SearchTextBoxStyle" TargetType="TextBox">
+                                    <Setter Property="MinWidth" Value="{ThemeResource TextControlThemeMinWidth}" />
+                                    <Setter Property="MinHeight" Value="{ThemeResource TextControlThemeMinHeight}" />
+                                    <Setter Property="Foreground" Value="{ThemeResource TextBoxForegroundThemeBrush}" />
+                                    <Setter Property="Background" Value="{ThemeResource TextBoxBackgroundThemeBrush}" />
+                                    <Setter Property="BorderBrush" Value="{ThemeResource TextBoxBorderThemeBrush}" />
+                                    <Setter Property="SelectionHighlightColor" Value="{ThemeResource TextSelectionHighlightColorThemeBrush}" />
+                                    <Setter Property="BorderThickness" Value="{ThemeResource TextControlBorderThemeThickness}" />
+                                    <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+                                    <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+                                    <Setter Property="HorizontalScrollBarVisibility" Value="Hidden" />
+                                    <Setter Property="VerticalScrollBarVisibility" Value="Hidden" />
+                                    <Setter Property="IsDeferredScrollingEnabled" Value="False" />
+                                    <Setter Property="Padding" Value="{ThemeResource TextControlThemePadding}" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="TextBox">
+                                                <ControlTemplate.Template>
+                                                    <Grid>
+                                                        <Grid.VisualStateGroups>
+                                                            <VisualStateGroup x:Name="CommonStates">
+                                                                <VisualStateGroup.States>
+                                                                    <VisualState x:Name="Disabled">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="BorderElement" TargetProperty="Background">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource TextBoxDisabledBackgroundThemeBrush}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="BorderElement" TargetProperty="BorderBrush">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource TextBoxDisabledBorderThemeBrush}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="ContentElement" TargetProperty="Foreground">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource TextBoxDisabledForegroundThemeBrush}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="PlaceholderTextContentPresenter" TargetProperty="Foreground">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource TextBoxDisabledForegroundThemeBrush}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Normal">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="BorderElement" TargetProperty="Opacity" Duration="0" To="{ThemeResource TextControlBackgroundThemeOpacity}" />
+                                                                                    <DoubleAnimation TargetName="BorderElement" TargetProperty="(Border.BorderBrush).Opacity" Duration="0" To="{ThemeResource TextControlBorderThemeBrushOpacity}" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="PointerOver">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <DoubleAnimation TargetName="BorderElement" TargetProperty="Opacity" Duration="0" To="{ThemeResource TextControlPointerOverBackgroundThemeOpacity}" />
+                                                                                    <DoubleAnimation TargetName="BorderElement" TargetProperty="(Border.BorderBrush).Opacity" Duration="0" To="{ThemeResource TextControlPointerOverBorderThemeBrushOpacity}" />
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                </VisualStateGroup.States>
+                                                            </VisualStateGroup>
+                                                            <VisualStateGroup x:Name="ButtonStates" />
+                                                        </Grid.VisualStateGroups>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto" />
+                                                            <RowDefinition Height="*" />
+                                                        </Grid.RowDefinitions>
+                                                        <Grid.Children>
+                                                            <Border x:Name="BorderElement"
+                                                                Row="1"
+                                                                Background="{TemplateBinding Background}"
+                                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                                RowSpan="1" />
+                                                            <DeferredElement>
+                                                                <ContentPresenter x:Name="HeaderContentPresenter"
+                                                                    Visibility="Collapsed"
+                                                                    Row="0"
+                                                                    Foreground="{ThemeResource TextBoxForegroundHeaderThemeBrush}"
+                                                                    Margin="0,4"
+                                                                    Content="{TemplateBinding Header}"
+                                                                    ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                                                    FontWeight="Semilight" />
+                                                            </DeferredElement>
+                                                            <ScrollViewer x:Name="ContentElement"
+                                                                Row="1"
+                                                                HorizontalScrollMode="{TemplateBinding HorizontalScrollMode}"
+                                                                HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                                                VerticalScrollMode="{TemplateBinding VerticalScrollMode}"
+                                                                VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"
+                                                                IsHorizontalRailEnabled="{TemplateBinding IsHorizontalRailEnabled}"
+                                                                IsVerticalRailEnabled="{TemplateBinding IsVerticalRailEnabled}"
+                                                                IsDeferredScrollingEnabled="{TemplateBinding IsDeferredScrollingEnabled}"
+                                                                Margin="{TemplateBinding BorderThickness}"
+                                                                Padding="{TemplateBinding Padding}"
+                                                                IsTabStop="False"
+                                                                AccessibilityView="Raw"
+                                                                ZoomMode="Disabled" />
+                                                            <ContentControl x:Name="PlaceholderTextContentPresenter"
+                                                                Row="1"
+                                                                Foreground="{ThemeResource TextBoxPlaceholderTextThemeBrush}"
+                                                                Margin="{TemplateBinding BorderThickness}"
+                                                                Padding="{TemplateBinding Padding}"
+                                                                IsTabStop="False"
+                                                                ColumnSpan="2"
+                                                                Content="{TemplateBinding PlaceholderText}"
+                                                                IsHitTestVisible="False" />
+                                                        </Grid.Children>
+                                                    </Grid>
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.Children>
+                                <Border x:Name="SearchBoxBorder" Background="#00FFFFFF" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                    <Border.Child>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <TextBox x:Name="SearchTextBox"
+                                                    BorderThickness="0"
+                                                    Background="#00FFFFFF"
+                                                    FontFamily="{TemplateBinding FontFamily}"
+                                                    FontSize="{TemplateBinding FontSize}"
+                                                    FontWeight="{TemplateBinding FontWeight}"
+                                                    Foreground="{TemplateBinding Foreground}"
+                                                    InputScope="Search"
+                                                    MaxLength="2048"
+                                                    MinHeight="{ThemeResource SearchBoxTextBoxThemeMinHeight}"
+                                                    Padding="{TemplateBinding Padding}"
+                                                    PlaceholderText="{TemplateBinding PlaceholderText}"
+                                                    Style="{StaticResource SearchTextBoxStyle}"
+                                                    TextWrapping="NoWrap"
+                                                    VerticalAlignment="Stretch" />
+                                                <Button x:Name="SearchButton"
+                                                    AccessibilityView="Raw"
+                                                    Background="#00FFFFFF"
+                                                    FontWeight="{ThemeResource SearchBoxButtonThemeFontWeight}"
+                                                    Column="1"
+                                                    Style="{StaticResource SearchButtonStyle}" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Border.Child>
+                                </Border>
+                                <Popup x:Name="SearchSuggestionsPopup" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                                    <Popup.Child>
+                                        <Border x:Name="SearchSuggestionsPopupBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" MinWidth="{ThemeResource SearchBoxSuggestionPopupThemeMinWidth}">
+                                            <Border.Resources>
+                                                <Style x:Key="SearchSuggestionListViewItemStyle" TargetType="ListViewItem">
+                                                    <Setter Property="Background" Value="#00FFFFFF" />
+                                                    <Setter Property="TabNavigation" Value="Local" />
+                                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                                    <Setter Property="Margin" Value="0" />
+                                                    <Setter Property="UseSystemFocusVisuals" Value="True" />
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="ListViewItem">
+                                                                <ControlTemplate.Template>
+                                                                    <Border x:Name="OuterContainer">
+                                                                        <Border.VisualStateGroups>
+                                                                            <VisualStateGroup x:Name="CommonStates">
+                                                                                <VisualStateGroup.States>
+                                                                                    <VisualState x:Name="Normal">
+                                                                                        <VisualState.Storyboard>
+                                                                                            <Storyboard>
+                                                                                                <Storyboard.Children>
+                                                                                                    <PointerUpThemeAnimation TargetName="ContentContainer" />
+                                                                                                </Storyboard.Children>
+                                                                                            </Storyboard>
+                                                                                        </VisualState.Storyboard>
+                                                                                    </VisualState>
+                                                                                    <VisualState x:Name="PointerOver">
+                                                                                        <VisualState.Storyboard>
+                                                                                            <Storyboard>
+                                                                                                <Storyboard.Children>
+                                                                                                    <DoubleAnimation TargetName="PointerOverBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                                                                    <ObjectAnimationUsingKeyFrames TargetName="ListViewItemContentPresenter" TargetProperty="Foreground">
+                                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxButtonForegroundThemeBrush}" />
+                                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                                    <PointerUpThemeAnimation TargetName="ContentContainer" />
+                                                                                                </Storyboard.Children>
+                                                                                            </Storyboard>
+                                                                                        </VisualState.Storyboard>
+                                                                                    </VisualState>
+                                                                                    <VisualState x:Name="Pressed">
+                                                                                        <VisualState.Storyboard>
+                                                                                            <Storyboard>
+                                                                                                <Storyboard.Children>
+                                                                                                    <PointerDownThemeAnimation TargetName="ContentContainer" />
+                                                                                                    <DoubleAnimation TargetName="PointerOverBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                                                                    <ObjectAnimationUsingKeyFrames TargetName="ListViewItemContentPresenter" TargetProperty="Foreground">
+                                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxButtonForegroundThemeBrush}" />
+                                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                                </Storyboard.Children>
+                                                                                            </Storyboard>
+                                                                                        </VisualState.Storyboard>
+                                                                                    </VisualState>
+                                                                                    <VisualState x:Name="Selected">
+                                                                                        <VisualState.Storyboard>
+                                                                                            <Storyboard>
+                                                                                                <Storyboard.Children>
+                                                                                                    <DoubleAnimation TargetName="SelectionBackground" TargetProperty="Opacity" Duration="0" To="1" />
+                                                                                                    <ObjectAnimationUsingKeyFrames TargetName="ListViewItemContentPresenter" TargetProperty="Foreground">
+                                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxButtonForegroundThemeBrush}" />
+                                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                                    <PointerUpThemeAnimation TargetName="ContentContainer" />
+                                                                                                </Storyboard.Children>
+                                                                                            </Storyboard>
+                                                                                        </VisualState.Storyboard>
+                                                                                    </VisualState>
+                                                                                    <VisualState x:Name="PointerOverSelected">
+                                                                                        <VisualState.Storyboard>
+                                                                                            <Storyboard>
+                                                                                                <Storyboard.Children>
+                                                                                                    <DoubleAnimation TargetName="PointerOverBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                                                                    <DoubleAnimation TargetName="SelectionBackground" TargetProperty="Opacity" Duration="0" To="1" />
+                                                                                                    <ObjectAnimationUsingKeyFrames TargetName="ListViewItemContentPresenter" TargetProperty="Foreground">
+                                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxButtonForegroundThemeBrush}" />
+                                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                                    <PointerUpThemeAnimation TargetName="ContentContainer" />
+                                                                                                </Storyboard.Children>
+                                                                                            </Storyboard>
+                                                                                        </VisualState.Storyboard>
+                                                                                    </VisualState>
+                                                                                    <VisualState x:Name="PressedSelected">
+                                                                                        <VisualState.Storyboard>
+                                                                                            <Storyboard>
+                                                                                                <Storyboard.Children>
+                                                                                                    <PointerDownThemeAnimation TargetName="ContentContainer" />
+                                                                                                    <DoubleAnimation TargetName="PointerOverBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                                                                    <DoubleAnimation TargetName="SelectionBackground" TargetProperty="Opacity" Duration="0" To="1" />
+                                                                                                    <ObjectAnimationUsingKeyFrames TargetName="ListViewItemContentPresenter" TargetProperty="Foreground">
+                                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SearchBoxButtonForegroundThemeBrush}" />
+                                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                                </Storyboard.Children>
+                                                                                            </Storyboard>
+                                                                                        </VisualState.Storyboard>
+                                                                                    </VisualState>
+                                                                                </VisualStateGroup.States>
+                                                                            </VisualStateGroup>
+                                                                            <VisualStateGroup x:Name="DisabledStates">
+                                                                                <VisualStateGroup.States>
+                                                                                    <VisualState x:Name="Enabled" />
+                                                                                    <VisualState x:Name="Disabled">
+                                                                                        <VisualState.Storyboard>
+                                                                                            <Storyboard>
+                                                                                                <Storyboard.Children>
+                                                                                                    <DoubleAnimation TargetName="ListViewItemContentPresenter" TargetProperty="Opacity" Duration="0" To="{ThemeResource ListViewItemDisabledThemeOpacity}" />
+                                                                                                </Storyboard.Children>
+                                                                                            </Storyboard>
+                                                                                        </VisualState.Storyboard>
+                                                                                    </VisualState>
+                                                                                </VisualStateGroup.States>
+                                                                            </VisualStateGroup>
+                                                                        </Border.VisualStateGroups>
+                                                                        <Border.Child>
+                                                                            <Grid x:Name="ContentContainer">
+                                                                                <Grid.Children>
+                                                                                    <Rectangle x:Name="PointerOverBorder" IsHitTestVisible="False" Opacity="0" Fill="{ThemeResource SearchBoxButtonBackgroundThemeBrush}" IsTemplateFocusTarget="True" />
+                                                                                    <Rectangle x:Name="SelectionBackground" Fill="{ThemeResource SearchBoxButtonBackgroundThemeBrush}" Opacity="0" />
+                                                                                    <ContentPresenter x:Name="ListViewItemContentPresenter"
+                                                                                        ContentTransitions="{TemplateBinding ContentTransitions}"
+                                                                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                                                        Content="{TemplateBinding Content}"
+                                                                                        Foreground="{TemplateBinding Foreground}"
+                                                                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                                                                        <ContentPresenter.FontFamily>
+                                                                                            <Binding ElementName="SearchTextBox" Path="FontFamily" />
+                                                                                        </ContentPresenter.FontFamily>
+                                                                                        <ContentPresenter.FontSize>
+                                                                                            <Binding ElementName="SearchTextBox" Path="FontSize" />
+                                                                                        </ContentPresenter.FontSize>
+                                                                                        <ContentPresenter.FontWeight>
+                                                                                            <Binding ElementName="SearchTextBox" Path="FontWeight" />
+                                                                                        </ContentPresenter.FontWeight>
+                                                                                    </ContentPresenter>
+                                                                                </Grid.Children>
+                                                                            </Grid>
+                                                                        </Border.Child>
+                                                                    </Border>
+                                                                </ControlTemplate.Template>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </Border.Resources>
+                                            <Border.Child>
+                                                <Grid MaxHeight="{ThemeResource SearchBoxSuggestionPopupThemeMaxHeight}">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition />
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.Children>
+                                                        <Border x:Name="IMECandidateListContainer" />
+                                                        <Border x:Name="IMECandidateListSeparator" Row="1" Visibility="Collapsed" BorderThickness="{ThemeResource SearchBoxIMECandidateListSeparatorThemeThickness}" BorderBrush="{ThemeResource SearchBoxIMECandidateListSeparatorThemeBrush}" />
+                                                        <ListView x:Name="SearchSuggestionsList"
+                                                            Background="{ThemeResource TextBoxBackgroundThemeBrush}"
+                                                            Row="2"
+                                                            IsTabStop="False"
+                                                            IsItemClickEnabled="True"
+                                                            ItemContainerStyle="{StaticResource SearchSuggestionListViewItemStyle}">
+                                                            <ListView.Resources>
+                                                                <DataTemplate x:Name="HitHighlightedTextBlock" x:Key="HitHighlightedTextBlock">
+                                                                    <DataTemplate.Template>
+                                                                        <RichTextBlock x:Name="TextBlock" TextWrapping="Wrap" TextTrimming="WordEllipsis" SelectionHighlightColor="{ThemeResource SearchBoxHitHighlightForegroundThemeBrush}" AccessibilityView="Raw">
+                                                                            <RichTextBlock.Resources>
+                                                                                <DataTemplate x:Name="SelectedHitHighlightedRun" x:Key="SelectedHitHighlightedRun">
+                                                                                    <DataTemplate.Template>
+                                                                                        <Run Foreground="{ThemeResource SearchBoxHitHighlightSelectedForegroundThemeBrush}" />
+                                                                                    </DataTemplate.Template>
+                                                                                </DataTemplate>
+                                                                            </RichTextBlock.Resources>
+                                                                        </RichTextBlock>
+                                                                    </DataTemplate.Template>
+                                                                </DataTemplate>
+                                                            </ListView.Resources>
+                                                            <ListView.ItemContainerTransitions>
+                                                                <TransitionCollection />
+                                                            </ListView.ItemContainerTransitions>
+                                                            <ListView.ItemTemplate>
+                                                                <DataTemplate>
+                                                                    <DataTemplate.Template>
+                                                                        <Grid>
+                                                                            <Grid.Children>
+                                                                                <ContentControl x:Name="QuerySuggestionTemplate" Margin="{ThemeResource SearchBoxQuerySuggestionThemeMargin}" DiscretionaryLigatures="False" VerticalAlignment="Center" Visibility="Collapsed" />
+                                                                                <Grid x:Name="ResultSuggestionTemplate" Margin="{ThemeResource SearchBoxResultSuggestionThemeMargin}" DiscretionaryLigatures="False" Visibility="Collapsed">
+                                                                                    <Grid.ColumnDefinitions>
+                                                                                        <ColumnDefinition Width="Auto" />
+                                                                                        <ColumnDefinition />
+                                                                                    </Grid.ColumnDefinitions>
+                                                                                    <Grid.RowDefinitions>
+                                                                                        <RowDefinition />
+                                                                                        <RowDefinition />
+                                                                                    </Grid.RowDefinitions>
+                                                                                    <Grid.Children>
+                                                                                        <Image x:Name="ResultSuggestionImage" RowSpan="2" Width="{ThemeResource SearchBoxResultSuggestionImageThemeWidth}" Height="{ThemeResource SearchBoxResultSuggestionImageThemeHeight}" Margin="{ThemeResource SearchBoxSuggestionSubcomponentThemeMargin}" />
+                                                                                        <ContentControl x:Name="ResultSuggestionText" Column="1" VerticalAlignment="Center" />
+                                                                                        <ContentControl x:Name="ResultSuggestionDetailText" Column="1" Row="1" VerticalAlignment="Center" />
+                                                                                    </Grid.Children>
+                                                                                </Grid>
+                                                                                <Grid x:Name="SeparatorSuggestionTemplate" Margin="{ThemeResource SearchBoxSeparatorSuggestionThemeMargin}" DiscretionaryLigatures="False" Visibility="Collapsed">
+                                                                                    <Grid.ColumnDefinitions>
+                                                                                        <ColumnDefinition Width="Auto" />
+                                                                                        <ColumnDefinition />
+                                                                                    </Grid.ColumnDefinitions>
+                                                                                    <Grid.Children>
+                                                                                        <TextBlock x:Name="SeparatorSuggestionText"
+                                                                                            FontFamily="{ThemeResource ContentControlThemeFontFamily}"
+                                                                                            FontSize="{ThemeResource SearchBoxContentThemeFontSize}"
+                                                                                            FontWeight="{ThemeResource SearchBoxContentThemeFontWeight}"
+                                                                                            Margin="{ThemeResource SearchBoxSuggestionSubcomponentThemeMargin}"
+                                                                                            TextTrimming="WordEllipsis"
+                                                                                            VerticalAlignment="Center" />
+                                                                                        <Border Column="1" BorderBrush="{ThemeResource SearchBoxSeparatorSuggestionForegroundThemeBrush}" BorderThickness="0,1,0,0" VerticalAlignment="Center" />
+                                                                                    </Grid.Children>
+                                                                                </Grid>
+                                                                            </Grid.Children>
+                                                                        </Grid>
+                                                                    </DataTemplate.Template>
+                                                                </DataTemplate>
+                                                            </ListView.ItemTemplate>
+                                                        </ListView>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Border.Child>
+                                        </Border>
+                                    </Popup.Child>
+                                </Popup>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

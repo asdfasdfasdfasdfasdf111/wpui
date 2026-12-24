@@ -1,0 +1,52 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="MenuFlyoutPresenter">
+        <Setter Property="Background" Value="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource SystemControlForegroundChromeHighBrush}" />
+        <Setter Property="BorderThickness" Value="{ThemeResource FlyoutBorderThemeThickness}" />
+        <Setter Property="Padding" Value="{ThemeResource MenuFlyoutPresenterThemePadding}" />
+        <Setter Property="HorizontalScrollMode" Value="Disabled" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="VerticalScrollMode" Value="Auto" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="IsHorizontalRailEnabled" Value="False" />
+        <Setter Property="IsVerticalRailEnabled" Value="False" />
+        <Setter Property="ZoomMode" Value="Disabled" />
+        <Setter Property="MaxWidth" Value="{ThemeResource FlyoutThemeMaxWidth}" />
+        <Setter Property="MinHeight" Value="{ThemeResource MenuFlyoutThemeMinHeight}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuFlyoutPresenter">
+                    <ControlTemplate.Template>
+                        <Grid Background="{TemplateBinding Background}">
+                            <Grid.Children>
+                                <ScrollViewer x:Name="MenuFlyoutPresenterScrollViewer"
+                                    Padding="{TemplateBinding Padding}"
+                                    Margin="{TemplateBinding BorderThickness}"
+                                    HorizontalScrollMode="{TemplateBinding HorizontalScrollMode}"
+                                    HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                    VerticalScrollMode="{TemplateBinding VerticalScrollMode}"
+                                    VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"
+                                    IsHorizontalRailEnabled="{TemplateBinding IsHorizontalRailEnabled}"
+                                    IsVerticalRailEnabled="{TemplateBinding IsVerticalRailEnabled}"
+                                    ZoomMode="{TemplateBinding ZoomMode}"
+                                    AccessibilityView="Raw">
+                                    <ScrollViewer.MinWidth>
+                                        <Binding Path="TemplateSettings.FlyoutContentMinWidth">
+                                            <Binding.RelativeSource>
+                                                <RelativeSource Mode="TemplatedParent" />
+                                            </Binding.RelativeSource>
+                                        </Binding>
+                                    </ScrollViewer.MinWidth>
+                                    <ScrollViewer.Content>
+                                        <ItemsPresenter Margin="0,8" />
+                                    </ScrollViewer.Content>
+                                </ScrollViewer>
+                                <Border x:Name="MenuFlyoutPresenterBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

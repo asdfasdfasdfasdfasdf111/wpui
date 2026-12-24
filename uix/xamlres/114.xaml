@@ -1,0 +1,510 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="ListViewItem">
+        <Setter Property="FontFamily" Value="{StaticResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontSize" Value="{StaticResource ControlContentThemeFontSize}" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="TabNavigation" Value="Local" />
+        <Setter Property="IsHoldingEnabled" Value="True" />
+        <Setter Property="Margin" Value="0,0,18,2" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListViewItem">
+                    <ControlTemplate.Template>
+                        <Border x:Name="OuterContainer">
+                            <Border.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="PointerOverBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SelectionBackground" TargetProperty="Fill">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ListViewItemSelectedPointerOverBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SelectedBorder" TargetProperty="Stroke">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ListViewItemSelectedPointerOverBorderThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SelectedEarmark" TargetProperty="Fill">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ListViewItemSelectedPointerOverBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <PointerDownThemeAnimation TargetName="ContentContainer" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="PointerOverPressed">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <PointerDownThemeAnimation TargetName="ContentContainer" />
+                                                        <DoubleAnimation TargetName="PointerOverBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SelectionBackground" TargetProperty="Fill">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ListViewItemSelectedPointerOverBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SelectedBorder" TargetProperty="Stroke">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ListViewItemSelectedPointerOverBorderThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SelectedEarmark" TargetProperty="Fill">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ListViewItemSelectedPointerOverBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="contentPresenter" TargetProperty="Opacity" Duration="0" To="{StaticResource ListViewItemDisabledThemeOpacity}" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Focused">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation Duration="0" To="1" TargetProperty="Opacity" TargetName="FocusVisual" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Unfocused" />
+                                        <VisualState x:Name="PointerFocused" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionHintStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="VerticalSelectionHint">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <SwipeHintThemeAnimation TargetName="SelectionBackground" ToVerticalOffset="15" ToHorizontalOffset="0" />
+                                                        <SwipeHintThemeAnimation TargetName="ContentBorder" ToVerticalOffset="15" ToHorizontalOffset="0" />
+                                                        <SwipeHintThemeAnimation TargetName="SelectedBorder" ToVerticalOffset="15" ToHorizontalOffset="0" />
+                                                        <SwipeHintThemeAnimation TargetName="SelectedCheckMark" ToVerticalOffset="15" ToHorizontalOffset="0" />
+                                                        <DoubleAnimationUsingKeyFrames TargetName="HintGlyph" TargetProperty="Opacity" Duration="0:0:0.500">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame Value="0.5" KeyTime="0" />
+                                                                <DiscreteDoubleKeyFrame Value="0" KeyTime="0.5" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="HorizontalSelectionHint">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <SwipeHintThemeAnimation TargetName="SelectionBackground" ToHorizontalOffset="-23" ToVerticalOffset="0" />
+                                                        <SwipeHintThemeAnimation TargetName="ContentBorder" ToHorizontalOffset="-23" ToVerticalOffset="0" />
+                                                        <SwipeHintThemeAnimation TargetName="SelectedBorder" ToHorizontalOffset="-23" ToVerticalOffset="0" />
+                                                        <SwipeHintThemeAnimation TargetName="SelectedCheckMark" ToHorizontalOffset="-23" ToVerticalOffset="0" />
+                                                        <DoubleAnimationUsingKeyFrames TargetName="HintGlyph" TargetProperty="Opacity" Duration="0:0:0.500">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame Value="0.5" KeyTime="0" />
+                                                                <DiscreteDoubleKeyFrame Value="0" KeyTime="0.5" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="NoSelectionHint" />
+                                    </VisualStateGroup.States>
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition To="NoSelectionHint" GeneratedDuration="0:0:0.65" />
+                                    </VisualStateGroup.Transitions>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="SelectionStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Unselecting">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="HintGlyphBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Unselected">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="HintGlyphBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="UnselectedPointerOver">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="HintGlyphBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="contentPresenter" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ListViewItemSelectedForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="UnselectedSwiping">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="SelectingGlyph" TargetProperty="Opacity" Duration="0" To="0.5" />
+                                                        <DoubleAnimation TargetName="HintGlyphBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Selecting">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="SelectionBackground" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <DoubleAnimation TargetName="SelectedBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <DoubleAnimation TargetName="SelectingGlyph" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <DoubleAnimation TargetName="HintGlyphBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="contentPresenter" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ListViewItemSelectedForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Selected">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="SelectionBackground" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <DoubleAnimation TargetName="SelectedBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <DoubleAnimation TargetName="SelectedCheckMark" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="contentPresenter" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ListViewItemSelectedForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="SelectedSwiping">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="SelectionBackground" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <DoubleAnimation TargetName="SelectedBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <DoubleAnimation TargetName="SelectedCheckMark" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="contentPresenter" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ListViewItemSelectedForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="SelectedUnfocused">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="SelectionBackground" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <DoubleAnimation TargetName="SelectedBorder" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <DoubleAnimation TargetName="SelectedCheckMark" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="contentPresenter" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ListViewItemSelectedForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="DragStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="NotDragging" />
+                                        <VisualState x:Name="Dragging">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="InnerDragContent" TargetProperty="Opacity" Duration="0" To="{StaticResource ListViewItemDragThemeOpacity}" />
+                                                        <DragItemThemeAnimation TargetName="InnerDragContent" />
+                                                        <FadeOutThemeAnimation TargetName="SelectedCheckMarkOuter" />
+                                                        <FadeOutThemeAnimation TargetName="SelectedBorder" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="DraggingTarget">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DropTargetItemThemeAnimation TargetName="OuterContainer" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="MultipleDraggingPrimary">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="MultiArrangeOverlayBackground" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <DoubleAnimation TargetName="MultiArrangeOverlayText" TargetProperty="Opacity" Duration="0" To="1" />
+                                                        <DoubleAnimation TargetName="ContentBorder" TargetProperty="Opacity" Duration="0" To="{StaticResource ListViewItemDragThemeOpacity}" />
+                                                        <FadeInThemeAnimation TargetName="MultiArrangeOverlayBackground" />
+                                                        <FadeInThemeAnimation TargetName="MultiArrangeOverlayText" />
+                                                        <DragItemThemeAnimation TargetName="ContentBorder" />
+                                                        <FadeOutThemeAnimation TargetName="SelectionBackground" />
+                                                        <FadeOutThemeAnimation TargetName="SelectedCheckMarkOuter" />
+                                                        <FadeOutThemeAnimation TargetName="SelectedBorder" />
+                                                        <FadeOutThemeAnimation TargetName="PointerOverBorder" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="MultipleDraggingSecondary">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeOutThemeAnimation TargetName="ContentContainer" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition To="NotDragging" GeneratedDuration="0:0:0.2" />
+                                    </VisualStateGroup.Transitions>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ReorderHintStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="NoReorderHint" />
+                                        <VisualState x:Name="BottomReorderHint">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DragOverThemeAnimation TargetName="ReorderHintContent" ToOffset="{StaticResource ListViewItemReorderHintThemeOffset}" Direction="Bottom" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="TopReorderHint">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DragOverThemeAnimation TargetName="ReorderHintContent" ToOffset="{StaticResource ListViewItemReorderHintThemeOffset}" Direction="Top" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="RightReorderHint">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DragOverThemeAnimation TargetName="ReorderHintContent" ToOffset="{StaticResource ListViewItemReorderHintThemeOffset}" Direction="Right" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="LeftReorderHint">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DragOverThemeAnimation TargetName="ReorderHintContent" ToOffset="{StaticResource ListViewItemReorderHintThemeOffset}" Direction="Left" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition To="NoReorderHint" GeneratedDuration="0:0:0.2" />
+                                    </VisualStateGroup.Transitions>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="DataVirtualizationStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="DataAvailable" />
+                                        <VisualState x:Name="DataPlaceholder">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="PlaceholderTextBlock" TargetProperty="Visibility" Duration="0">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Visibility Value="Visible" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="PlaceholderRect" TargetProperty="Visibility" Duration="0">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Visibility Value="Visible" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Border.VisualStateGroups>
+                            <Border.Child>
+                                <Grid x:Name="ReorderHintContent" Background="#00FFFFFF">
+                                    <Grid.Children>
+                                        <Path x:Name="SelectingGlyph"
+                                            Opacity="0"
+                                            Data="F1 M133.1,17.9 L137.2,13.2 L144.6,19.6 L156.4,5.8 L161.2,9.9 L145.6,28.4 z"
+                                            Fill="{StaticResource ListViewItemCheckSelectingThemeBrush}"
+                                            Height="13"
+                                            Stretch="Fill"
+                                            Width="15"
+                                            HorizontalAlignment="Right"
+                                            Margin="0,9.5,9.5,0"
+                                            VerticalAlignment="Top"
+                                            FlowDirection="LeftToRight" />
+                                        <Border x:Name="HintGlyphBorder"
+                                            Height="40"
+                                            Width="40"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Top"
+                                            Opacity="0"
+                                            Margin="4">
+                                            <Border.Child>
+                                                <Path x:Name="HintGlyph"
+                                                    Opacity="0"
+                                                    Data="F1 M133.1,17.9 L137.2,13.2 L144.6,19.6 L156.4,5.8 L161.2,9.9 L145.6,28.4 z"
+                                                    Fill="{StaticResource ListViewItemCheckHintThemeBrush}"
+                                                    Height="13"
+                                                    Stretch="Fill"
+                                                    Width="15"
+                                                    HorizontalAlignment="Right"
+                                                    Margin="0,5.5,5.5,0"
+                                                    VerticalAlignment="Top"
+                                                    FlowDirection="LeftToRight" />
+                                            </Border.Child>
+                                        </Border>
+                                        <Border x:Name="ContentContainer">
+                                            <Border.Child>
+                                                <Grid x:Name="InnerDragContent">
+                                                    <Grid.Children>
+                                                        <Rectangle x:Name="PointerOverBorder" IsHitTestVisible="False" Opacity="0" Fill="{StaticResource ListViewItemPointerOverBackgroundThemeBrush}" Margin="1" />
+                                                        <Rectangle x:Name="FocusVisual" IsHitTestVisible="False" Opacity="0" StrokeThickness="2" Stroke="{StaticResource ListViewItemFocusBorderThemeBrush}" />
+                                                        <Rectangle x:Name="SelectionBackground" Margin="4" Fill="{StaticResource ListViewItemSelectedBackgroundThemeBrush}" Opacity="0" />
+                                                        <Border x:Name="ContentBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Margin="4">
+                                                            <Border.Child>
+                                                                <Grid>
+                                                                    <Grid.Children>
+                                                                        <ContentPresenter x:Name="contentPresenter"
+                                                                            ContentTransitions="{TemplateBinding ContentTransitions}"
+                                                                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                                            Content="{TemplateBinding Content}"
+                                                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                                            Margin="{TemplateBinding Padding}" />
+                                                                        <TextBlock x:Name="PlaceholderTextBlock" Opacity="0" Text="Xg" Margin="{TemplateBinding Padding}" IsHitTestVisible="False">
+                                                                            <TextBlock.Foreground>
+                                                                                <NullExtension />
+                                                                            </TextBlock.Foreground>
+                                                                        </TextBlock>
+                                                                        <Rectangle x:Name="PlaceholderRect" Visibility="Collapsed" Fill="{StaticResource ListViewItemPlaceholderBackgroundThemeBrush}" IsHitTestVisible="False" />
+                                                                        <Rectangle x:Name="MultiArrangeOverlayBackground" IsHitTestVisible="False" Opacity="0" Fill="{StaticResource ListViewItemDragBackgroundThemeBrush}" />
+                                                                    </Grid.Children>
+                                                                </Grid>
+                                                            </Border.Child>
+                                                        </Border>
+                                                        <Rectangle x:Name="SelectedBorder"
+                                                            IsHitTestVisible="False"
+                                                            Opacity="0"
+                                                            Stroke="{StaticResource ListViewItemSelectedBackgroundThemeBrush}"
+                                                            StrokeThickness="{StaticResource ListViewItemSelectedBorderThemeThickness}"
+                                                            Margin="4" />
+                                                        <Border x:Name="SelectedCheckMarkOuter" IsHitTestVisible="False" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="4">
+                                                            <Border.Child>
+                                                                <Grid x:Name="SelectedCheckMark" Opacity="0" Height="40" Width="40">
+                                                                    <Grid.Children>
+                                                                        <Path x:Name="SelectedEarmark" Data="M0,0 L40,0 L40,40 z" Fill="{StaticResource ListViewItemSelectedBackgroundThemeBrush}" Stretch="Fill" />
+                                                                        <Path
+                                                                            Data="F1 M133.1,17.9 L137.2,13.2 L144.6,19.6 L156.4,5.8 L161.2,9.9 L145.6,28.4 z"
+                                                                            Fill="{StaticResource ListViewItemCheckThemeBrush}"
+                                                                            Height="13"
+                                                                            Stretch="Fill"
+                                                                            Width="15"
+                                                                            HorizontalAlignment="Right"
+                                                                            Margin="0,5.5,5.5,0"
+                                                                            VerticalAlignment="Top"
+                                                                            FlowDirection="LeftToRight" />
+                                                                    </Grid.Children>
+                                                                </Grid>
+                                                            </Border.Child>
+                                                        </Border>
+                                                        <TextBlock x:Name="MultiArrangeOverlayText"
+                                                            Foreground="{StaticResource ListViewItemDragForegroundThemeBrush}"
+                                                            FontFamily="{StaticResource ContentControlThemeFontFamily}"
+                                                            FontSize="26.667"
+                                                            IsHitTestVisible="False"
+                                                            Opacity="0"
+                                                            TextWrapping="Wrap"
+                                                            TextTrimming="WordEllipsis"
+                                                            Margin="18,9,0,0">
+                                                            <TextBlock.Text>
+                                                                <Binding Path="TemplateSettings.DragItemsCount">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </TextBlock.Text>
+                                                        </TextBlock>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Border.Child>
+                                        </Border>
+                                    </Grid.Children>
+                                </Grid>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

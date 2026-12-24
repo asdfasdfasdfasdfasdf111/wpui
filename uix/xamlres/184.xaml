@@ -1,0 +1,213 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="SettingsFlyout">
+        <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+        <Setter Property="Background" Value="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" />
+        <Setter Property="Padding" Value="12,0,12,12" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="HorizontalScrollMode" Value="Disabled" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="VerticalScrollMode" Value="Auto" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="ZoomMode" Value="Disabled" />
+        <Setter Property="MaxWidth" Value="646" />
+        <Setter Property="MinWidth" Value="320" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="SettingsFlyout">
+                    <ControlTemplate.Template>
+                        <Grid Background="{TemplateBinding Background}" BorderBrush="{ThemeResource SystemControlForegroundChromeHighBrush}" BorderThickness="{ThemeResource FlyoutBorderThemeThickness}">
+                            <Grid.Resources>
+                                <Style x:Key="BaseContentPresenterStyle" TargetType="ContentPresenter">
+                                    <Setter Property="FontFamily" Value="XamlAutoFontFamily" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                    <Setter Property="FontSize" Value="15" />
+                                    <Setter Property="TextWrapping" Value="Wrap" />
+                                    <Setter Property="LineStackingStrategy" Value="MaxHeight" />
+                                    <Setter Property="TextLineBounds" Value="Full" />
+                                    <Setter Property="OpticalMarginAlignment" Value="TrimSideBearings" />
+                                </Style>
+                                <Style x:Key="BackButtonStyle" TargetType="Button">
+                                    <Setter Property="FontFamily" Value="{ThemeResource SymbolThemeFontFamily}" />
+                                    <Setter Property="FontSize" Value="20" />
+                                    <Setter Property="UseSystemFocusVisuals" Value="True" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <ControlTemplate.Template>
+                                                    <Grid x:Name="RootGrid" Height="32" Width="32">
+                                                        <Grid.Children>
+                                                            <TextBlock x:Name="NormalGlyph"
+                                                                FontWeight="SemiLight"
+                                                                FontFamily="{TemplateBinding FontFamily}"
+                                                                FontSize="{TemplateBinding FontSize}"
+                                                                Text=""
+                                                                Margin="6"
+                                                                Foreground="{TemplateBinding Foreground}"
+                                                                AccessibilityView="Raw" />
+                                                        </Grid.Children>
+                                                        <Grid.VisualStateGroups>
+                                                            <VisualStateGroup x:Name="CommonStates">
+                                                                <VisualStateGroup.States>
+                                                                    <VisualState x:Name="Normal" />
+                                                                    <VisualState x:Name="PointerOver">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame Value="{ThemeResource SystemControlHighlightListLowBrush}" KeyTime="0" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="NormalGlyph" TargetProperty="Foreground">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" KeyTime="0" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Pressed">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="RootGrid" TargetProperty="Background">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame Value="{ThemeResource SystemControlHighlightListMediumBrush}" KeyTime="0" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="NormalGlyph" TargetProperty="Foreground">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame Value="{ThemeResource SystemControlHighlightAltBaseHighBrush}" KeyTime="0" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Disabled">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="NormalGlyph" TargetProperty="Foreground">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame Value="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" KeyTime="0" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                </VisualStateGroup.States>
+                                                            </VisualStateGroup>
+                                                            <VisualStateGroup x:Name="SettingsEdgeLocationStates">
+                                                                <VisualStateGroup.States>
+                                                                    <VisualState x:Name="Right" />
+                                                                    <VisualState x:Name="Left">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="NormalGlyph" TargetProperty="Text">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame Value="" KeyTime="0" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                </VisualStateGroup.States>
+                                                            </VisualStateGroup>
+                                                        </Grid.VisualStateGroups>
+                                                    </Grid>
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                                <Style x:Key="BodyContentPresenterStyle" TargetType="ContentPresenter" BasedOn="{StaticResource BaseContentPresenterStyle}">
+                                    <Setter Property="FontWeight" Value="Normal" />
+                                    <Setter Property="FontSize" Value="15" />
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Grid x:Name="Header">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <Button x:Name="BackButton"
+                                            Margin="12,8,8,8"
+                                            Height="32"
+                                            Width="32"
+                                            Style="{StaticResource BackButtonStyle}"
+                                            VerticalAlignment="Top" />
+                                        <TextBlock
+                                            Text="{TemplateBinding Title}"
+                                            Foreground="{TemplateBinding Foreground}"
+                                            Style="{StaticResource TitleTextBlockStyle}"
+                                            TextWrapping="NoWrap"
+                                            Column="1"
+                                            VerticalAlignment="Top"
+                                            Margin="0,6,0,10" />
+                                        <Image
+                                            Height="24"
+                                            Width="24"
+                                            Column="2"
+                                            Margin="0,12,12,12"
+                                            VerticalAlignment="Top">
+                                            <Image.Source>
+                                                <Binding Path="TemplateSettings.IconSource">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </Image.Source>
+                                        </Image>
+                                    </Grid.Children>
+                                </Grid>
+                                <ScrollViewer x:Name="ScrollViewer"
+                                    Row="1"
+                                    HorizontalScrollMode="{TemplateBinding HorizontalScrollMode}"
+                                    HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                    VerticalScrollMode="{TemplateBinding VerticalScrollMode}"
+                                    VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"
+                                    ZoomMode="{TemplateBinding ZoomMode}"
+                                    AccessibilityView="Raw">
+                                    <ScrollViewer.Content>
+                                        <ContentPresenter x:Name="ContentPresenter"
+                                            Content="{TemplateBinding Content}"
+                                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                                            Style="{StaticResource BodyContentPresenterStyle}"
+                                            Margin="{TemplateBinding Padding}"
+                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                            TextWrapping="Wrap">
+                                            <ContentPresenter.ContentTransitions>
+                                                <Binding Path="TemplateSettings.ContentTransitions">
+                                                    <Binding.RelativeSource>
+                                                        <RelativeSource Mode="TemplatedParent" />
+                                                    </Binding.RelativeSource>
+                                                </Binding>
+                                            </ContentPresenter.ContentTransitions>
+                                        </ContentPresenter>
+                                    </ScrollViewer.Content>
+                                </ScrollViewer>
+                                <Rectangle x:Name="InputPanePlaceholder" Row="2" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

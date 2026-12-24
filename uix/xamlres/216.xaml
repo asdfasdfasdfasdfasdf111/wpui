@@ -1,0 +1,426 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="ToggleSwitch">
+        <Setter Property="Foreground" Value="{StaticResource ToggleSwitchForegroundThemeBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="FontFamily" Value="{StaticResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="{StaticResource ControlContentThemeFontSize}" />
+        <Setter Property="ManipulationMode" Value="None" />
+        <Setter Property="MinWidth" Value="154" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleSwitch">
+                    <ControlTemplate.Template>
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <Border.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SwitchCurtain" TargetProperty="Fill">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchCurtainPointerOverBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="InnerBorder" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchTrackPointerOverBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SwitchKnob" TargetProperty="Fill">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchThumbPointerOverBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SwitchKnob" TargetProperty="Stroke">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchThumbPointerOverBorderThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SwitchCurtain" TargetProperty="Fill">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchCurtainPressedBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="InnerBorder" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchTrackPressedBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SwitchKnob" TargetProperty="Fill">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchThumbPressedBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SwitchKnob" TargetProperty="Stroke">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchThumbPressedForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="HeaderContentPresenter" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchHeaderDisabledForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="OffContentPresenter" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchDisabledForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="OnContentPresenter" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchDisabledForegroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="OuterBorder" TargetProperty="BorderBrush">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchOuterBorderDisabledBorderThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="InnerBorder" TargetProperty="Background">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchTrackDisabledBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SwitchKnob" TargetProperty="Fill">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchThumbDisabledBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SwitchKnob" TargetProperty="Stroke">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchThumbDisabledBorderThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="SwitchCurtain" TargetProperty="Fill">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource ToggleSwitchCurtainDisabledBackgroundThemeBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ToggleStates">
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition x:Name="DraggingToOnTransition" From="Dragging" To="On" GeneratedDuration="0">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <RepositionThemeAnimation TargetName="SwitchKnob">
+                                                            <RepositionThemeAnimation.FromHorizontalOffset>
+                                                                <Binding Path="TemplateSettings.KnobCurrentToOnOffset">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </RepositionThemeAnimation.FromHorizontalOffset>
+                                                        </RepositionThemeAnimation>
+                                                        <RepositionThemeAnimation TargetName="SwitchCurtain">
+                                                            <RepositionThemeAnimation.FromHorizontalOffset>
+                                                                <Binding Path="TemplateSettings.CurtainCurrentToOnOffset">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </RepositionThemeAnimation.FromHorizontalOffset>
+                                                        </RepositionThemeAnimation>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                        <VisualTransition x:Name="DraggingToOffTransition" From="Dragging" To="Off" GeneratedDuration="0">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <RepositionThemeAnimation TargetName="SwitchKnob">
+                                                            <RepositionThemeAnimation.FromHorizontalOffset>
+                                                                <Binding Path="TemplateSettings.KnobCurrentToOffOffset">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </RepositionThemeAnimation.FromHorizontalOffset>
+                                                        </RepositionThemeAnimation>
+                                                        <RepositionThemeAnimation TargetName="SwitchCurtain">
+                                                            <RepositionThemeAnimation.FromHorizontalOffset>
+                                                                <Binding Path="TemplateSettings.CurtainCurrentToOffOffset">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </RepositionThemeAnimation.FromHorizontalOffset>
+                                                        </RepositionThemeAnimation>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                        <VisualTransition x:Name="OnToOffTransition" From="On" To="Off" GeneratedDuration="0">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <RepositionThemeAnimation TargetName="SwitchKnob">
+                                                            <RepositionThemeAnimation.FromHorizontalOffset>
+                                                                <Binding Path="TemplateSettings.KnobOnToOffOffset">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </RepositionThemeAnimation.FromHorizontalOffset>
+                                                        </RepositionThemeAnimation>
+                                                        <RepositionThemeAnimation TargetName="SwitchCurtain">
+                                                            <RepositionThemeAnimation.FromHorizontalOffset>
+                                                                <Binding Path="TemplateSettings.CurtainOnToOffOffset">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </RepositionThemeAnimation.FromHorizontalOffset>
+                                                        </RepositionThemeAnimation>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                        <VisualTransition x:Name="OffToOnTransition" From="Off" To="On" GeneratedDuration="0">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <RepositionThemeAnimation TargetName="SwitchKnob">
+                                                            <RepositionThemeAnimation.FromHorizontalOffset>
+                                                                <Binding Path="TemplateSettings.KnobOffToOnOffset">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </RepositionThemeAnimation.FromHorizontalOffset>
+                                                        </RepositionThemeAnimation>
+                                                        <RepositionThemeAnimation TargetName="SwitchCurtain">
+                                                            <RepositionThemeAnimation.FromHorizontalOffset>
+                                                                <Binding Path="TemplateSettings.CurtainOffToOnOffset">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </RepositionThemeAnimation.FromHorizontalOffset>
+                                                        </RepositionThemeAnimation>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                    </VisualStateGroup.Transitions>
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Dragging" />
+                                        <VisualState x:Name="Off">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="CurtainTranslateTransform" TargetProperty="X" To="-44" Duration="0" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="On">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="CurtainTranslateTransform" TargetProperty="X" To="0" Duration="0" />
+                                                        <DoubleAnimation TargetName="KnobTranslateTransform" TargetProperty="X" To="38" Duration="0" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ContentStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="OffContent">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="OffContentPresenter" TargetProperty="Opacity" To="1" Duration="0" />
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="IsHitTestVisible" TargetName="OffContentPresenter">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Boolean Value="True" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="OnContent">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="OnContentPresenter" TargetProperty="Opacity" To="1" Duration="0" />
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="IsHitTestVisible" TargetName="OnContentPresenter">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Boolean Value="True" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="FocusStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Focused">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation TargetName="FocusVisualWhite" TargetProperty="Opacity" To="1" Duration="0" />
+                                                        <DoubleAnimation TargetName="FocusVisualBlack" TargetProperty="Opacity" To="1" Duration="0" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Unfocused" />
+                                        <VisualState x:Name="PointerFocused" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Border.VisualStateGroups>
+                            <Border.Child>
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <ContentPresenter x:Name="HeaderContentPresenter"
+                                            Foreground="{StaticResource ToggleSwitchHeaderForegroundThemeBrush}"
+                                            Margin="6"
+                                            ColumnSpan="2"
+                                            Content="{TemplateBinding Header}"
+                                            ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                            FontWeight="Semilight" />
+                                        <Grid Row="1" Margin="{TemplateBinding Padding}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="7" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <ContentPresenter x:Name="OffContentPresenter"
+                                                    MinWidth="65"
+                                                    Margin="6,5,0,16"
+                                                    Opacity="0"
+                                                    IsHitTestVisible="False"
+                                                    Content="{TemplateBinding OffContent}"
+                                                    ContentTemplate="{TemplateBinding OffContentTemplate}"
+                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                                <ContentPresenter x:Name="OnContentPresenter"
+                                                    MinWidth="65"
+                                                    Margin="6,5,0,16"
+                                                    Opacity="0"
+                                                    IsHitTestVisible="False"
+                                                    Content="{TemplateBinding OnContent}"
+                                                    ContentTemplate="{TemplateBinding OnContentTemplate}"
+                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                                <Grid Column="2" Background="#00FFFFFF">
+                                                    <Grid.Children>
+                                                        <Grid x:Name="SwitchKnobBounds" Height="19" Margin="13,5,13,16">
+                                                            <Grid.Children>
+                                                                <Border x:Name="OuterBorder" BorderBrush="{StaticResource ToggleSwitchOuterBorderBorderThemeBrush}" BorderThickness="2">
+                                                                    <Border.Child>
+                                                                        <Border x:Name="InnerBorder" Background="{StaticResource ToggleSwitchTrackBackgroundThemeBrush}" BorderBrush="{StaticResource ToggleSwitchTrackBorderThemeBrush}" BorderThickness="1">
+                                                                            <Border.Child>
+                                                                                <ContentPresenter x:Name="SwitchCurtainBounds">
+                                                                                    <ContentPresenter.Content>
+                                                                                        <ContentPresenter x:Name="SwitchCurtainClip">
+                                                                                            <ContentPresenter.Content>
+                                                                                                <Rectangle x:Name="SwitchCurtain" Fill="{StaticResource ToggleSwitchCurtainBackgroundThemeBrush}" Width="44">
+                                                                                                    <Rectangle.RenderTransform>
+                                                                                                        <TranslateTransform x:Name="CurtainTranslateTransform" X="-44" />
+                                                                                                    </Rectangle.RenderTransform>
+                                                                                                </Rectangle>
+                                                                                            </ContentPresenter.Content>
+                                                                                        </ContentPresenter>
+                                                                                    </ContentPresenter.Content>
+                                                                                </ContentPresenter>
+                                                                            </Border.Child>
+                                                                        </Border>
+                                                                    </Border.Child>
+                                                                </Border>
+                                                                <Rectangle x:Name="SwitchKnob"
+                                                                    Fill="{StaticResource ToggleSwitchThumbBackgroundThemeBrush}"
+                                                                    Stroke="{StaticResource ToggleSwitchThumbBorderThemeBrush}"
+                                                                    StrokeThickness="1"
+                                                                    HorizontalAlignment="Left"
+                                                                    Width="12">
+                                                                    <Rectangle.RenderTransform>
+                                                                        <TranslateTransform x:Name="KnobTranslateTransform" />
+                                                                    </Rectangle.RenderTransform>
+                                                                </Rectangle>
+                                                                <Rectangle x:Name="FocusVisualWhite"
+                                                                    Stroke="{StaticResource FocusVisualWhiteStrokeThemeBrush}"
+                                                                    StrokeEndLineCap="Square"
+                                                                    StrokeDashArray="1,1"
+                                                                    Opacity="0"
+                                                                    Margin="-3"
+                                                                    StrokeDashOffset="1.5" />
+                                                                <Rectangle x:Name="FocusVisualBlack"
+                                                                    Stroke="{StaticResource FocusVisualBlackStrokeThemeBrush}"
+                                                                    StrokeEndLineCap="Square"
+                                                                    StrokeDashArray="1,1"
+                                                                    Opacity="0"
+                                                                    Margin="-3"
+                                                                    StrokeDashOffset="0.5" />
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                        <Thumb x:Name="SwitchThumb">
+                                                            <Thumb.Template>
+                                                                <ControlTemplate TargetType="Thumb">
+                                                                    <ControlTemplate.Template>
+                                                                        <Rectangle Fill="#00FFFFFF" />
+                                                                    </ControlTemplate.Template>
+                                                                </ControlTemplate>
+                                                            </Thumb.Template>
+                                                        </Thumb>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Grid.Children>
+                                </Grid>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,91 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="LoopingSelector">
+        <Setter Property="ShouldLoop" Value="True" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="ItemTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <DataTemplate.Template>
+                        <StackPanel VerticalAlignment="Center">
+                            <StackPanel.Children>
+                                <TextBlock FontFamily="{ThemeResource ContentControlThemeFontFamily}" FontSize="15">
+                                    <TextBlock.Text>
+                                        <Binding Path="PrimaryText" />
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel.Children>
+                        </StackPanel>
+                    </DataTemplate.Template>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+                    <ControlTemplate.Template>
+                        <Grid>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="UpButton" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="DownButton" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <ScrollViewer x:Name="ScrollViewer"
+                                    VerticalSnapPointsType="Mandatory"
+                                    VerticalSnapPointsAlignment="Near"
+                                    VerticalScrollBarVisibility="Hidden"
+                                    HorizontalScrollMode="Disabled"
+                                    ZoomMode="Disabled"
+                                    Template="{StaticResource ScrollViewerScrollBarlessTemplate}" />
+                                <RepeatButton x:Name="UpButton"
+                                    Content=""
+                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                    FontSize="8"
+                                    Height="16"
+                                    Padding="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Top"
+                                    Visibility="Collapsed"
+                                    Style="{StaticResource DateTimePickerFlyoutButtonStyle}"
+                                    Background="{ThemeResource SystemControlBackgroundChromeMediumBrush}"
+                                    IsTabStop="False" />
+                                <RepeatButton x:Name="DownButton"
+                                    Content=""
+                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                    FontSize="8"
+                                    Height="16"
+                                    Padding="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Bottom"
+                                    Visibility="Collapsed"
+                                    Style="{StaticResource DateTimePickerFlyoutButtonStyle}"
+                                    Background="{ThemeResource SystemControlBackgroundChromeMediumBrush}"
+                                    IsTabStop="False" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

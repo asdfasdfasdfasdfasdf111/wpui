@@ -1,0 +1,208 @@
+<ResourceDictionary
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Windows.UI.Xaml.Controls"
+    xmlns:primitives="using:Windows.UI.Xaml.Controls.Primitives"
+    xmlns:animation="using:Windows.UI.Xaml.Media.Animation"
+    xmlns:maps="using:Windows.UI.Xaml.Controls.Maps"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="MenuFlyoutPresenter">
+        <Setter Property="Background" Value="{ThemeResource MenuFlyoutBackgroundThemeBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource MenuFlyoutBorderThemeBrush}" />
+        <Setter Property="BorderThickness" Value="{ThemeResource MenuFlyoutPortraitBorderThemeThickness}" />
+        <Setter Property="Padding" Value="{ThemeResource MenuFlyoutPortraitThemePadding}" />
+        <Setter Property="MinHeight" Value="{ThemeResource FlyoutThemeMinHeight}" />
+        <Setter Property="FontSize" Value="{ThemeResource TextStyleExtraLargeFontSize}" />
+        <Setter Property="FontFamily" Value="{ThemeResource PhoneFontFamilySemiLight}" />
+        <Setter Property="CharacterSpacing" Value="-15" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuFlyoutPresenter">
+                    <ControlTemplate.Template>
+                        <Border x:Name="OuterBorder" FlowDirection="LeftToRight" BorderBrush="{TemplateBinding BorderBrush}">
+                            <Border.VisualStateGroups>
+                                <VisualStateGroup x:Name="PlacementStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="None" />
+                                        <VisualState x:Name="TopPortrait">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <PointAnimation TargetName="InnerBorder" TargetProperty="RenderTransformOrigin" Duration="0:0:0" To="0,1" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="OuterBorder" TargetProperty="BorderThickness">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0,0,0,1.5" />
+                                                                <DiscreteObjectKeyFrame KeyTime="0.5" Value="{ThemeResource MenuFlyoutPortraitBorderThemeThickness}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="CenterBorder" TargetProperty="BorderThickness">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0,0,0,1.5" />
+                                                                <DiscreteObjectKeyFrame KeyTime="0.5" Value="{ThemeResource MenuFlyoutPortraitBorderThemeThickness}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="ItemsPresenter" TargetProperty="Margin">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource MenuFlyoutPortraitThemePadding}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimation
+                                                            TargetName="OuterScaleTransform"
+                                                            TargetProperty="ScaleX"
+                                                            Duration="0:0:0.38"
+                                                            From="0"
+                                                            To="1" />
+                                                        <DoubleAnimationUsingKeyFrames TargetName="InnerScaleTransform" TargetProperty="ScaleY">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <LinearDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <LinearDoubleKeyFrame KeyTime="0.38" Value="0" />
+                                                                <LinearDoubleKeyFrame KeyTime="0.5" Value="1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="BottomPortrait">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <PointAnimation TargetName="InnerBorder" TargetProperty="RenderTransformOrigin" Duration="0:0:0" To="0,0" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="OuterBorder" TargetProperty="BorderThickness">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0,1.5,0,0" />
+                                                                <DiscreteObjectKeyFrame KeyTime="0.5" Value="{ThemeResource MenuFlyoutPortraitBorderThemeThickness}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="CenterBorder" TargetProperty="BorderThickness">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0,1.5,0,0" />
+                                                                <DiscreteObjectKeyFrame KeyTime="0.5" Value="{ThemeResource MenuFlyoutPortraitBorderThemeThickness}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="ItemsPresenter" TargetProperty="Margin">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource MenuFlyoutPortraitThemePadding}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimation
+                                                            TargetName="OuterScaleTransform"
+                                                            TargetProperty="ScaleX"
+                                                            Duration="0:0:0.38"
+                                                            From="0"
+                                                            To="1" />
+                                                        <DoubleAnimationUsingKeyFrames TargetName="InnerScaleTransform" TargetProperty="ScaleY">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <LinearDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <LinearDoubleKeyFrame KeyTime="0.38" Value="0" />
+                                                                <LinearDoubleKeyFrame KeyTime="0.5" Value="1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="LeftLandscape">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <PointAnimation TargetName="InnerBorder" TargetProperty="RenderTransformOrigin" Duration="0:0:0" To="1,0" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="OuterBorder" TargetProperty="BorderThickness">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0,0,1.5,0" />
+                                                                <DiscreteObjectKeyFrame KeyTime="0.5" Value="{ThemeResource MenuFlyoutLeftLandscapeBorderThemeThickness}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="CenterBorder" TargetProperty="BorderThickness">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0,0,1.5,0" />
+                                                                <DiscreteObjectKeyFrame KeyTime="0.5" Value="{ThemeResource MenuFlyoutLeftLandscapeBorderThemeThickness}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="ItemsPresenter" TargetProperty="Margin">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource MenuFlyoutLandscapeThemePadding}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimation
+                                                            TargetName="OuterScaleTransform"
+                                                            TargetProperty="ScaleY"
+                                                            Duration="0:0:0.38"
+                                                            From="0"
+                                                            To="1" />
+                                                        <DoubleAnimationUsingKeyFrames TargetName="InnerScaleTransform" TargetProperty="ScaleX">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <LinearDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <LinearDoubleKeyFrame KeyTime="0.38" Value="0" />
+                                                                <LinearDoubleKeyFrame KeyTime="0.5" Value="1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="RightLandscape">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <PointAnimation TargetName="InnerBorder" TargetProperty="RenderTransformOrigin" Duration="0:0:0" To="0,0" />
+                                                        <ObjectAnimationUsingKeyFrames TargetName="OuterBorder" TargetProperty="BorderThickness">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="1.5,0,0,0" />
+                                                                <DiscreteObjectKeyFrame KeyTime="0.5" Value="{ThemeResource MenuFlyoutRightLandscapeBorderThemeThickness}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="CenterBorder" TargetProperty="BorderThickness">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="1.5,0,0,0" />
+                                                                <DiscreteObjectKeyFrame KeyTime="0.5" Value="{ThemeResource MenuFlyoutRightLandscapeBorderThemeThickness}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="ItemsPresenter" TargetProperty="Margin">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource MenuFlyoutLandscapeThemePadding}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimation
+                                                            TargetName="OuterScaleTransform"
+                                                            TargetProperty="ScaleY"
+                                                            Duration="0:0:0.38"
+                                                            From="0"
+                                                            To="1" />
+                                                        <DoubleAnimationUsingKeyFrames TargetName="InnerScaleTransform" TargetProperty="ScaleX">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <LinearDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <LinearDoubleKeyFrame KeyTime="0.38" Value="0" />
+                                                                <LinearDoubleKeyFrame KeyTime="0.5" Value="1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Border.VisualStateGroups>
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="OuterScaleTransform" />
+                            </Border.RenderTransform>
+                            <Border.Child>
+                                <Border x:Name="CenterBorder" FlowDirection="LeftToRight" BorderBrush="{TemplateBinding Background}">
+                                    <Border.Child>
+                                        <StackPanel x:Name="InnerBorder" FlowDirection="{TemplateBinding FlowDirection}" Background="{TemplateBinding Background}">
+                                            <StackPanel.RenderTransform>
+                                                <ScaleTransform x:Name="InnerScaleTransform" />
+                                            </StackPanel.RenderTransform>
+                                            <StackPanel.Children>
+                                                <ItemsPresenter x:Name="ItemsPresenter" Margin="{TemplateBinding Padding}" FlowDirection="{TemplateBinding FlowDirection}" />
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </Border.Child>
+                                </Border>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

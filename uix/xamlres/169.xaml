@@ -1,0 +1,90 @@
+<ResourceDictionary
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Windows.UI.Xaml.Controls"
+    xmlns:primitives="using:Windows.UI.Xaml.Controls.Primitives"
+    xmlns:animation="using:Windows.UI.Xaml.Media.Animation"
+    xmlns:maps="using:Windows.UI.Xaml.Controls.Maps"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="ScrollBar">
+        <Setter Property="MinWidth" Value="{ThemeResource ScrollBarMinThemeWidth}" />
+        <Setter Property="MinHeight" Value="{ThemeResource ScrollBarMinThemeHeight}" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="Foreground" Value="#00FFFFFF" />
+        <Setter Property="BorderBrush" Value="#00FFFFFF" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="Root">
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver" />
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation Duration="0" To="0.5" TargetProperty="Opacity" TargetName="Root" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ScrollingIndicatorStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="TouchIndicator">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeInThemeAnimation TargetName="HorizontalPanningRoot" />
+                                                        <FadeInThemeAnimation TargetName="VerticalPanningRoot" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="MouseIndicator" />
+                                        <VisualState x:Name="NoIndicator">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeOutThemeAnimation BeginTime="0" TargetName="HorizontalPanningRoot" />
+                                                        <FadeOutThemeAnimation BeginTime="0" TargetName="VerticalPanningRoot" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <Grid x:Name="HorizontalPanningRoot" MinWidth="53">
+                                    <Grid.Children>
+                                        <Rectangle x:Name="HorizontalPanningThumb"
+                                            HorizontalAlignment="Left"
+                                            Fill="{ThemeResource ScrollBarPanningBackgroundThemeBrush}"
+                                            Height="{ThemeResource ScrollBarPanningThumbThemeHeight}"
+                                            MinWidth="{ThemeResource ScrollBarMinThemeWidth}"
+                                            AccessibilityView="Raw" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Grid x:Name="VerticalPanningRoot" MinHeight="53">
+                                    <Grid.Children>
+                                        <Rectangle x:Name="VerticalPanningThumb"
+                                            VerticalAlignment="Top"
+                                            Fill="{ThemeResource ScrollBarPanningBackgroundThemeBrush}"
+                                            Width="{ThemeResource ScrollBarPanningThumbThemeWidth}"
+                                            MinHeight="{ThemeResource ScrollBarMinThemeHeight}"
+                                            AccessibilityView="Raw" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

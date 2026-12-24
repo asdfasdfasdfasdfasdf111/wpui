@@ -1,0 +1,149 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="HubSection">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="Padding" Value="12,10,12,0" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="HubSection">
+                    <ControlTemplate.Template>
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <Border.Resources>
+                                <ControlTemplate x:Key="HeaderButtonTemplate" TargetType="Button">
+                                    <ControlTemplate.Template>
+                                        <Grid x:Name="ButtonRoot" Background="#00FFFFFF">
+                                            <Grid.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <PointerUpThemeAnimation TargetName="ButtonRoot" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHyperlinkBaseMediumBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <PointerUpThemeAnimation TargetName="ButtonRoot" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumLowBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <PointerDownThemeAnimation TargetName="ButtonRoot" />
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Disabled">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="ImitatedTextBlock">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="ContentPresenter" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlPageTextBaseHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Grid.VisualStateGroups>
+                                            <Grid.Children>
+                                                <ContentPresenter x:Name="ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" VerticalAlignment="Center" OpticalMarginAlignment="TrimSideBearings" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                            </Border.Resources>
+                            <Border.Child>
+                                <Grid Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <Rectangle x:Name="HubHeaderPlaceholder" Row="0" />
+                                        <Grid Row="1">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <Button x:Name="HeaderButton"
+                                                    Row="1"
+                                                    Column="0"
+                                                    UseSystemFocusVisuals="True"
+                                                    Content="{TemplateBinding Header}"
+                                                    ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                                    Foreground="{ThemeResource SystemControlHyperlinkTextBrush}"
+                                                    Margin="{ThemeResource HubSectionHeaderThemeMargin}"
+                                                    Template="{StaticResource HeaderButtonTemplate}"
+                                                    FontSize="{ThemeResource HubSectionHeaderThemeFontSize}"
+                                                    FontWeight="{ThemeResource HubSectionHeaderThemeFontWeight}"
+                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                    VerticalAlignment="Bottom"
+                                                    IsHitTestVisible="False"
+                                                    IsTabStop="False" />
+                                                <Button x:Name="SeeMoreButton"
+                                                    Row="1"
+                                                    Column="1"
+                                                    UseSystemFocusVisuals="True"
+                                                    Visibility="Collapsed"
+                                                    HorizontalAlignment="Right"
+                                                    VerticalAlignment="Bottom"
+                                                    Foreground="{ThemeResource SystemControlHyperlinkTextBrush}"
+                                                    Margin="{ThemeResource HubSectionHeaderSeeMoreThemeMargin}"
+                                                    Template="{StaticResource HeaderButtonTemplate}"
+                                                    FontSize="{ThemeResource HubSectionHeaderSeeMoreThemeFontSize}"
+                                                    FontWeight="{ThemeResource HubSectionHeaderThemeFontWeight}" />
+                                            </Grid.Children>
+                                        </Grid>
+                                        <ContentPresenter x:Name="ContentPresenter" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Row="2" />
+                                    </Grid.Children>
+                                </Grid>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

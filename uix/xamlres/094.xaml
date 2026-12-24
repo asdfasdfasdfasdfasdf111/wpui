@@ -1,0 +1,59 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="ListBox">
+        <Setter Property="Foreground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+        <Setter Property="Background" Value="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+        <Setter Property="BorderThickness" Value="{ThemeResource ListBoxBorderThemeThickness}" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="HorizontalScrollMode" Value="Disabled" />
+        <Setter Property="IsHorizontalRailEnabled" Value="True" />
+        <Setter Property="VerticalScrollMode" Value="Enabled" />
+        <Setter Property="IsVerticalRailEnabled" Value="True" />
+        <Setter Property="ZoomMode" Value="Disabled" />
+        <Setter Property="IsDeferredScrollingEnabled" Value="False" />
+        <Setter Property="BringIntoViewOnFocusChange" Value="True" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="TabNavigation" Value="Once" />
+        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <ItemsPanelTemplate.Template>
+                        <VirtualizingStackPanel />
+                    </ItemsPanelTemplate.Template>
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBox">
+                    <ControlTemplate.Template>
+                        <Border x:Name="LayoutRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <Border.Child>
+                                <ScrollViewer x:Name="ScrollViewer"
+                                    Padding="{TemplateBinding Padding}"
+                                    TabNavigation="{TemplateBinding TabNavigation}"
+                                    HorizontalScrollMode="{TemplateBinding HorizontalScrollMode}"
+                                    HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                    VerticalScrollMode="{TemplateBinding VerticalScrollMode}"
+                                    VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"
+                                    IsHorizontalRailEnabled="{TemplateBinding IsHorizontalRailEnabled}"
+                                    IsVerticalRailEnabled="{TemplateBinding IsVerticalRailEnabled}"
+                                    ZoomMode="{TemplateBinding ZoomMode}"
+                                    IsDeferredScrollingEnabled="{TemplateBinding IsDeferredScrollingEnabled}"
+                                    BringIntoViewOnFocusChange="{TemplateBinding BringIntoViewOnFocusChange}"
+                                    AccessibilityView="Raw">
+                                    <ScrollViewer.Content>
+                                        <ItemsPresenter />
+                                    </ScrollViewer.Content>
+                                </ScrollViewer>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

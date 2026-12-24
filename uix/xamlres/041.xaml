@@ -1,0 +1,131 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="ContentDialog">
+        <Setter Property="Foreground" Value="{ThemeResource SystemControlPageTextBaseHighBrush}" />
+        <Setter Property="Background" Value="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="MaxHeight" Value="{ThemeResource ContentDialogMaxHeight}" />
+        <Setter Property="MinHeight" Value="{ThemeResource ContentDialogMinHeight}" />
+        <Setter Property="MaxWidth" Value="{ThemeResource ContentDialogMaxWidth}" />
+        <Setter Property="MinWidth" Value="{ThemeResource ContentDialogMinWidth}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentDialog">
+                    <ControlTemplate.Template>
+                        <Border x:Name="Container">
+                            <Border.Child>
+                                <Grid x:Name="LayoutRoot">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.Children>
+                                        <Border x:Name="BackgroundElement"
+                                            Background="{TemplateBinding Background}"
+                                            FlowDirection="{TemplateBinding FlowDirection}"
+                                            BorderThickness="{ThemeResource ContentDialogBorderWidth}"
+                                            BorderBrush="{ThemeResource SystemControlForegroundAccentBrush}"
+                                            MaxWidth="{TemplateBinding MaxWidth}"
+                                            MaxHeight="{TemplateBinding MaxHeight}"
+                                            MinWidth="{TemplateBinding MinWidth}"
+                                            MinHeight="{TemplateBinding MinHeight}">
+                                            <Border.Child>
+                                                <Grid x:Name="DialogSpace" VerticalAlignment="Stretch">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="*" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.Children>
+                                                        <ScrollViewer x:Name="ContentScrollViewer"
+                                                            HorizontalScrollBarVisibility="Disabled"
+                                                            VerticalScrollBarVisibility="Disabled"
+                                                            ZoomMode="Disabled"
+                                                            Margin="{ThemeResource ContentDialogContentScrollViewerMargin}"
+                                                            IsTabStop="False">
+                                                            <ScrollViewer.Content>
+                                                                <Grid>
+                                                                    <Grid.RowDefinitions>
+                                                                        <RowDefinition Height="Auto" />
+                                                                        <RowDefinition Height="Auto" />
+                                                                    </Grid.RowDefinitions>
+                                                                    <Grid.Children>
+                                                                        <ContentControl x:Name="Title"
+                                                                            Margin="{ThemeResource ContentDialogTitleMargin}"
+                                                                            Content="{TemplateBinding Title}"
+                                                                            ContentTemplate="{TemplateBinding TitleTemplate}"
+                                                                            FontSize="20"
+                                                                            FontFamily="XamlAutoFontFamily"
+                                                                            FontWeight="Normal"
+                                                                            Foreground="{TemplateBinding Foreground}"
+                                                                            HorizontalAlignment="Left"
+                                                                            VerticalAlignment="Top"
+                                                                            IsTabStop="False"
+                                                                            MaxHeight="{ThemeResource ContentDialogTitleMaxHeight}">
+                                                                            <ContentControl.Template>
+                                                                                <ControlTemplate TargetType="ContentControl">
+                                                                                    <ControlTemplate.Template>
+                                                                                        <ContentPresenter
+                                                                                            Content="{TemplateBinding Content}"
+                                                                                            MaxLines="2"
+                                                                                            TextWrapping="Wrap"
+                                                                                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                                                            Margin="{TemplateBinding Padding}"
+                                                                                            ContentTransitions="{TemplateBinding ContentTransitions}"
+                                                                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                                                                    </ControlTemplate.Template>
+                                                                                </ControlTemplate>
+                                                                            </ContentControl.Template>
+                                                                        </ContentControl>
+                                                                        <ContentPresenter x:Name="Content"
+                                                                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                                            Content="{TemplateBinding Content}"
+                                                                            FontSize="{ThemeResource ControlContentThemeFontSize}"
+                                                                            FontFamily="{ThemeResource ContentControlThemeFontFamily}"
+                                                                            Margin="{ThemeResource ContentDialogContentMargin}"
+                                                                            Foreground="{TemplateBinding Foreground}"
+                                                                            Row="1"
+                                                                            TextWrapping="Wrap" />
+                                                                    </Grid.Children>
+                                                                </Grid>
+                                                            </ScrollViewer.Content>
+                                                        </ScrollViewer>
+                                                        <Grid x:Name="CommandSpace" Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Bottom">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition />
+                                                                <ColumnDefinition />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.Children>
+                                                                <Border x:Name="Button1Host"
+                                                                    Margin="{ThemeResource ContentDialogButton1HostMargin}"
+                                                                    MinWidth="{ThemeResource ContentDialogButtonMinWidth}"
+                                                                    MaxWidth="{ThemeResource ContentDialogButtonMaxWidth}"
+                                                                    Height="{ThemeResource ContentDialogButtonHeight}"
+                                                                    HorizontalAlignment="Stretch" />
+                                                                <Border x:Name="Button2Host"
+                                                                    Margin="{ThemeResource ContentDialogButton2HostMargin}"
+                                                                    MinWidth="{ThemeResource ContentDialogButtonMinWidth}"
+                                                                    MaxWidth="{ThemeResource ContentDialogButtonMaxWidth}"
+                                                                    Height="{ThemeResource ContentDialogButtonHeight}"
+                                                                    Column="1"
+                                                                    HorizontalAlignment="Stretch" />
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Border.Child>
+                                        </Border>
+                                    </Grid.Children>
+                                </Grid>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

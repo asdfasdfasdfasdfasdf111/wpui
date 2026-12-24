@@ -97,3 +97,39 @@
    → 接进 `xaml_scene.py` 的模板展开 → 动画目标才能匹配到可见元素
 2. 取 `{Binding}` 的 ViewModel 值（至少把能静态确定的值接上）
 3. `VisualTransition` + 主题过渡
+
+---
+
+## 系统控件模板（2026-12-24 第二轮）
+
+### observed
+- `Windows.UI.Xaml.Resources.dll` 的 221 个 PE 资源 XBF → 219 个可转 XAML，落在 `uix/xamlres/`（`index.json` 记 rva/size）
+- 其中 **72 个控件类型**带 implicit `Style` + `ControlTemplate`：Button、ListViewItem、GridViewItem、ToggleSwitch、
+  CheckBox、RadioButton、Slider、TimePicker、DatePicker、ComboBox、TextBox、AutoSuggestBox、
+  HyperlinkButton、RepeatButton、ToggleButton、AppBarButton、ContentPresenter、SplitView、ScrollViewer…
+- 同一控件有 3 套变体（`Phone*` 资源 / `ThemeResource` / `StaticResource`）→ 选 **ThemeResource** 那套（Win10 主题）；
+  `uix/theme_resources.json`（197.xaml 的 Default 主题）里已有 700 条 brush/double/thickness 能对上
+- 例：`014.xaml` Button：Background=`ButtonBackgroundThemeBrush`(#00FFFFFF)、Foreground=`ButtonForegroundThemeBrush`(#FFFFFFFF)、
+  BorderThickness=`ButtonBorderThemeThickness`(2)、FontSize=`ControlContentThemeFontSize`(15)…
+- `214.xaml` ToggleSwitch 模板里有 `OuterBorder` / `InnerBorder` / `SwitchCurtain` / `SwitchKnob` 等命名元素
+
+### 实现（`native/xaml_scene.py`）
+- `_theme_index()`：扫 `uix/xamlres/*.xaml` → 控件类型 → 文件（按 ThemeResource > StaticResource > Phone 排序）
+- `theme_style_for(tag)`：取 implicit Style；`_THEME_TEMPLATE_TAGS` 白名单（只给真正的控件套模板，
+  Page/UserControl/Grid/StackPanel/ScrollViewer/TextBlock/Image 不套，避免把页面根容器替换掉）
+- `style_of()` 里在页面资源之后、系统样式之前接主题 Style → TemplateBinding 能解析到主题 Setter
+- `ContentPresenter`：自身没内容时取 `tpl_el`（被模板化的元素）的内容
+- 模板递归保护：`_tpl_stack` 防同类型模板自引用；`resolve_str` 防 TemplateBinding 递归
+
+### 实测
+- `QuietHoursPage`：9 → **35 ops**（ToggleSwitch 模板出来：OuterBorder/InnerBorder/SwitchCurtain/SwitchKnob + 文案）
+- `SettingsPage`：41 → **123 ops**；`--state CommonStates=PointerOver` 从 applied 0 → **applied 2**
+- `COOBEPage`：7 → 8 ops
+- `CortanaWindow`：仍 **2 ops**（Chrome 的 ControlTemplate 在 `Chrome.xaml` 的 Style 里，没展开成功）
+
+### unknown / 限制
+- 模板里的 Grid 列宽/对齐/边距还没完全对（ToggleSwitch 的开关位置偏到右上、尺寸偏大）
+- `CortanaWindow → local:Chrome` 的模板没展开（Chrome.xaml 是 ResourceDictionary，Style TargetType=local:Chrome）
+- 模板里的 `VisualState` 动画（PointerOver/Pressed）现在能解析，但还没和 `--state` 的组名对上（SettingsPage 的
+  PointerOver 是 ListViewItem 模板里的 CommonStates，同名组在不同模板里重复）
+- 文本 Binding 仍未取值

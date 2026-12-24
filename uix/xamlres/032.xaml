@@ -1,0 +1,31 @@
+<ResourceDictionary
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Windows.UI.Xaml.Controls"
+    xmlns:primitives="using:Windows.UI.Xaml.Controls.Primitives"
+    xmlns:animation="using:Windows.UI.Xaml.Media.Animation"
+    xmlns:maps="using:Windows.UI.Xaml.Controls.Maps"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="CommandBar">
+        <Setter Property="Foreground" Value="{ThemeResource CommandBarForegroundThemeBrush}" />
+        <Setter Property="Background" Value="{ThemeResource CommandBarBackgroundThemeBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource AppBarBorderThemeBrush}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="MaxHeight" Value="57.5" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CommandBar">
+                    <ControlTemplate.Template>
+                        <Grid x:Name="LayoutRoot" Background="{TemplateBinding Background}">
+                            <Grid.Children>
+                                <ItemsControl x:Name="SecondaryItemsControl" HorizontalAlignment="Left" IsTabStop="False" />
+                                <ItemsControl x:Name="PrimaryItemsControl" HorizontalAlignment="Right" IsTabStop="False" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

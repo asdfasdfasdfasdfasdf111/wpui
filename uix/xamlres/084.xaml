@@ -1,0 +1,53 @@
+<ResourceDictionary
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Windows.UI.Xaml.Controls"
+    xmlns:primitives="using:Windows.UI.Xaml.Controls.Primitives"
+    xmlns:animation="using:Windows.UI.Xaml.Media.Animation"
+    xmlns:maps="using:Windows.UI.Xaml.Controls.Maps"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="HubSection">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="HubSection">
+                    <ControlTemplate.Template>
+                        <Grid Margin="{StaticResource HubSectionMarginThickness}" Background="{TemplateBinding Background}">
+                            <Grid.RenderTransform>
+                                <CompositeTransform x:Name="WrappingTransform" />
+                            </Grid.RenderTransform>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.Children>
+                                <Rectangle x:Name="HubHeaderPlaceholder" Row="0" />
+                                <ContentControl x:Name="Header"
+                                    Row="1"
+                                    Margin="{StaticResource HubSectionHeaderMarginThickness}"
+                                    FontFamily="{StaticResource PhoneFontFamilyNormal}"
+                                    FontSize="{StaticResource HubSectionHeaderFontSize}"
+                                    FontWeight="SemiBold"
+                                    CharacterSpacing="{StaticResource HubSectionHeaderCharacterSpacing}"
+                                    Content="{TemplateBinding Header}"
+                                    ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                    HorizontalAlignment="Left">
+                                    <ContentControl.RenderTransform>
+                                        <CompositeTransform x:Name="StickyHeaderTransform" />
+                                    </ContentControl.RenderTransform>
+                                </ContentControl>
+                                <ContentPresenter x:Name="ContentPresenter"
+                                    Row="2"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

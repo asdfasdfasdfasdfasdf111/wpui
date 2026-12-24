@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:maps="using:Windows.UI.Xaml.Controls.Maps" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style xmlns:maps="using:Windows.UI.Xaml.Controls.Maps" TargetType="maps:MapControl">
+        <Setter Property="Background" Value="#FF000000" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="maps:MapControl">
+                    <ControlTemplate.Template>
+                        <Grid Background="{TemplateBinding Background}">
+                            <Grid.Children>
+                                <Grid x:Name="RootGrid" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                    <Grid.Children>
+                                        <Grid x:Name="MapGrid" />
+                                        <Grid x:Name="LayerGrid" />
+                                    </Grid.Children>
+                                </Grid>
+                                <Grid x:Name="UiGrid" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,332 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="FlipView">
+        <Setter Property="Background" Value="{ThemeResource SystemControlPageBackgroundListLowBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="TabNavigation" Value="Once" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Hidden" />
+        <Setter Property="IsHorizontalRailEnabled" Value="False" />
+        <Setter Property="IsVerticalRailEnabled" Value="False" />
+        <Setter Property="IsHorizontalScrollChainingEnabled" Value="True" />
+        <Setter Property="IsVerticalScrollChainingEnabled" Value="True" />
+        <Setter Property="IsDeferredScrollingEnabled" Value="False" />
+        <Setter Property="BringIntoViewOnFocusChange" Value="True" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <ItemsPanelTemplate.Template>
+                        <VirtualizingStackPanel AreScrollSnapPointsRegular="True" Orientation="Horizontal" />
+                    </ItemsPanelTemplate.Template>
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="FlipView">
+                    <ControlTemplate.Template>
+                        <Grid Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <Grid.Resources>
+                                <ControlTemplate x:Key="HorizontalNextTemplate" TargetType="Button">
+                                    <ControlTemplate.Template>
+                                        <Border x:Name="Root" Background="{ThemeResource SystemControlBackgroundBaseMediumLowBrush}" BorderThickness="{ThemeResource FlipViewButtonBorderThemeThickness}" BorderBrush="{ThemeResource SystemControlForegroundTransparentBrush}">
+                                            <Border.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltMediumHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltMediumHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Border.VisualStateGroups>
+                                            <Border.Child>
+                                                <FontIcon x:Name="Arrow"
+                                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                    FontSize="12"
+                                                    Foreground="{ThemeResource SystemControlForegroundAltMediumHighBrush}"
+                                                    Glyph=""
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    MirroredWhenRightToLeft="True"
+                                                    UseLayoutRounding="False" />
+                                            </Border.Child>
+                                        </Border>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="VerticalNextTemplate" TargetType="Button">
+                                    <ControlTemplate.Template>
+                                        <Border x:Name="Root" Background="{ThemeResource SystemControlBackgroundBaseMediumLowBrush}" BorderThickness="{ThemeResource FlipViewButtonBorderThemeThickness}" BorderBrush="{ThemeResource SystemControlForegroundTransparentBrush}">
+                                            <Border.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltMediumHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltMediumHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Border.VisualStateGroups>
+                                            <Border.Child>
+                                                <FontIcon x:Name="Arrow"
+                                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                    FontSize="12"
+                                                    Foreground="{ThemeResource SystemControlForegroundAltMediumHighBrush}"
+                                                    Glyph=""
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    UseLayoutRounding="False" />
+                                            </Border.Child>
+                                        </Border>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="HorizontalPreviousTemplate" TargetType="Button">
+                                    <ControlTemplate.Template>
+                                        <Border x:Name="Root" Background="{ThemeResource SystemControlBackgroundBaseMediumLowBrush}" BorderThickness="{ThemeResource FlipViewButtonBorderThemeThickness}" BorderBrush="{ThemeResource SystemControlForegroundTransparentBrush}">
+                                            <Border.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltMediumHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltMediumHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Border.VisualStateGroups>
+                                            <Border.Child>
+                                                <FontIcon x:Name="Arrow"
+                                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                    FontSize="12"
+                                                    Foreground="{ThemeResource SystemControlForegroundAltMediumHighBrush}"
+                                                    Glyph=""
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    MirroredWhenRightToLeft="True"
+                                                    UseLayoutRounding="False" />
+                                            </Border.Child>
+                                        </Border>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                                <ControlTemplate x:Key="VerticalPreviousTemplate" TargetType="Button">
+                                    <ControlTemplate.Template>
+                                        <Border x:Name="Root" Background="{ThemeResource SystemControlBackgroundBaseMediumLowBrush}" BorderThickness="{ThemeResource FlipViewButtonBorderThemeThickness}" BorderBrush="{ThemeResource SystemControlForegroundTransparentBrush}">
+                                            <Border.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualStateGroup.States>
+                                                        <VisualState x:Name="Normal" />
+                                                        <VisualState x:Name="PointerOver">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltMediumHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Pressed">
+                                                            <VisualState.Storyboard>
+                                                                <Storyboard>
+                                                                    <Storyboard.Children>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightBaseMediumHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                        <ObjectAnimationUsingKeyFrames TargetName="Arrow" TargetProperty="Foreground">
+                                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlHighlightAltAltMediumHighBrush}" />
+                                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                        </ObjectAnimationUsingKeyFrames>
+                                                                    </Storyboard.Children>
+                                                                </Storyboard>
+                                                            </VisualState.Storyboard>
+                                                        </VisualState>
+                                                    </VisualStateGroup.States>
+                                                </VisualStateGroup>
+                                            </Border.VisualStateGroups>
+                                            <Border.Child>
+                                                <FontIcon x:Name="Arrow"
+                                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                    FontSize="12"
+                                                    Foreground="{ThemeResource SystemControlForegroundAltMediumHighBrush}"
+                                                    Glyph=""
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    UseLayoutRounding="False" />
+                                            </Border.Child>
+                                        </Border>
+                                    </ControlTemplate.Template>
+                                </ControlTemplate>
+                            </Grid.Resources>
+                            <Grid.Children>
+                                <ScrollViewer x:Name="ScrollingHost"
+                                    VerticalSnapPointsType="MandatorySingle"
+                                    HorizontalSnapPointsType="MandatorySingle"
+                                    HorizontalScrollMode="{TemplateBinding HorizontalScrollMode}"
+                                    HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                    VerticalScrollMode="{TemplateBinding VerticalScrollMode}"
+                                    VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"
+                                    IsHorizontalRailEnabled="{TemplateBinding IsHorizontalRailEnabled}"
+                                    IsVerticalRailEnabled="{TemplateBinding IsVerticalRailEnabled}"
+                                    IsHorizontalScrollChainingEnabled="{TemplateBinding IsHorizontalScrollChainingEnabled}"
+                                    IsVerticalScrollChainingEnabled="{TemplateBinding IsVerticalScrollChainingEnabled}"
+                                    IsDeferredScrollingEnabled="{TemplateBinding IsDeferredScrollingEnabled}"
+                                    BringIntoViewOnFocusChange="{TemplateBinding BringIntoViewOnFocusChange}"
+                                    Padding="{TemplateBinding Padding}"
+                                    ZoomMode="Disabled"
+                                    TabNavigation="{TemplateBinding TabNavigation}"
+                                    IsTabStop="False"
+                                    AccessibilityView="Raw">
+                                    <ScrollViewer.Content>
+                                        <ItemsPresenter />
+                                    </ScrollViewer.Content>
+                                </ScrollViewer>
+                                <Button x:Name="PreviousButtonHorizontal"
+                                    Template="{StaticResource HorizontalPreviousTemplate}"
+                                    Width="20"
+                                    Height="36"
+                                    IsTabStop="False"
+                                    UseSystemFocusVisuals="False"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center" />
+                                <Button x:Name="NextButtonHorizontal"
+                                    Template="{StaticResource HorizontalNextTemplate}"
+                                    Width="20"
+                                    Height="36"
+                                    IsTabStop="False"
+                                    UseSystemFocusVisuals="False"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center" />
+                                <Button x:Name="PreviousButtonVertical"
+                                    Template="{StaticResource VerticalPreviousTemplate}"
+                                    Width="36"
+                                    Height="20"
+                                    IsTabStop="False"
+                                    UseSystemFocusVisuals="False"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Top" />
+                                <Button x:Name="NextButtonVertical"
+                                    Template="{StaticResource VerticalNextTemplate}"
+                                    Width="36"
+                                    Height="20"
+                                    IsTabStop="False"
+                                    UseSystemFocusVisuals="False"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Bottom" />
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,230 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="SemanticZoom">
+        <Setter Property="Padding" Value="3" />
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="TabNavigation" Value="Once" />
+        <Setter Property="HorizontalScrollMode" Value="Enabled" />
+        <Setter Property="IsHorizontalRailEnabled" Value="False" />
+        <Setter Property="VerticalScrollMode" Value="Disabled" />
+        <Setter Property="IsVerticalRailEnabled" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="SemanticZoom">
+                    <ControlTemplate.Template>
+                        <Grid>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="SemanticZoomStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="ZoomInView">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeOutThemeAnimation TargetName="ZoomedOutPresenter" />
+                                                        <FadeInThemeAnimation TargetName="ZoomedInPresenter" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="ZoomOutView">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeOutThemeAnimation TargetName="ZoomedInPresenter" />
+                                                        <FadeInThemeAnimation TargetName="ZoomedOutPresenter" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="ZoomOutButtonStates">
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition From="ZoomOutButtonVisible" To="ZoomOutButtonHidden">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard BeginTime="0:0:3">
+                                                    <Storyboard.Children>
+                                                        <FadeOutThemeAnimation TargetName="ZoomOutButton" />
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="IsHitTestVisible" TargetName="ZoomOutButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Boolean Value="False" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                    </VisualStateGroup.Transitions>
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="ZoomOutButtonVisible">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeInThemeAnimation TargetName="ZoomOutButton" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="ZoomOutButtonHidden">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <FadeOutThemeAnimation TargetName="ZoomOutButton" />
+                                                        <ObjectAnimationUsingKeyFrames TargetProperty="IsHitTestVisible" TargetName="ZoomOutButton">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0">
+                                                                    <DiscreteObjectKeyFrame.Value>
+                                                                        <Boolean Value="False" />
+                                                                    </DiscreteObjectKeyFrame.Value>
+                                                                </DiscreteObjectKeyFrame>
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <ScrollViewer x:Name="ScrollViewer"
+                                    HorizontalScrollMode="{TemplateBinding HorizontalScrollMode}"
+                                    HorizontalScrollBarVisibility="Hidden"
+                                    VerticalScrollMode="{TemplateBinding VerticalScrollMode}"
+                                    VerticalScrollBarVisibility="Hidden"
+                                    IsHorizontalRailEnabled="{TemplateBinding IsHorizontalRailEnabled}"
+                                    IsVerticalRailEnabled="{TemplateBinding IsVerticalRailEnabled}"
+                                    ZoomMode="Enabled"
+                                    IsZoomChainingEnabled="True"
+                                    IsZoomInertiaEnabled="False"
+                                    IsScrollInertiaEnabled="True"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    MinZoomFactor="0.5"
+                                    MaxZoomFactor="1"
+                                    AccessibilityView="Raw">
+                                    <ScrollViewer.Template>
+                                        <ControlTemplate TargetType="ScrollViewer">
+                                            <ControlTemplate.Template>
+                                                <ScrollContentPresenter x:Name="ScrollContentPresenter" ContentTemplate="{TemplateBinding ContentTemplate}" Margin="{TemplateBinding Padding}" />
+                                            </ControlTemplate.Template>
+                                        </ControlTemplate>
+                                    </ScrollViewer.Template>
+                                    <ScrollViewer.Content>
+                                        <Border RenderTransformOrigin="0, 0" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                            <Border.RenderTransform>
+                                                <CompositeTransform x:Name="ManipulatedElementTransform" />
+                                            </Border.RenderTransform>
+                                            <Border.Child>
+                                                <Grid Margin="{TemplateBinding Padding}">
+                                                    <Grid.Children>
+                                                        <ContentPresenter x:Name="ZoomedInPresenter" RenderTransformOrigin="0.5, 0.5" Visibility="Collapsed" IsHitTestVisible="False" Content="{TemplateBinding ZoomedInView}">
+                                                            <ContentPresenter.RenderTransform>
+                                                                <CompositeTransform x:Name="ZoomedInTransform" />
+                                                            </ContentPresenter.RenderTransform>
+                                                        </ContentPresenter>
+                                                        <ContentPresenter x:Name="ZoomedOutPresenter" RenderTransformOrigin="0.5, 0.5" Content="{TemplateBinding ZoomedOutView}" IsHitTestVisible="False" Visibility="Collapsed">
+                                                            <ContentPresenter.RenderTransform>
+                                                                <CompositeTransform x:Name="ZoomedOutTransform" />
+                                                            </ContentPresenter.RenderTransform>
+                                                        </ContentPresenter>
+                                                    </Grid.Children>
+                                                </Grid>
+                                            </Border.Child>
+                                        </Border>
+                                    </ScrollViewer.Content>
+                                </ScrollViewer>
+                                <Button x:Name="ZoomOutButton" IsTabStop="False" Margin="0,0,7,24" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <ControlTemplate.Template>
+                                                <Border x:Name="Root"
+                                                    Height="21"
+                                                    Width="21"
+                                                    Background="{ThemeResource SemanticZoomButtonBackgroundThemeBrush}"
+                                                    BorderBrush="{ThemeResource SemanticZoomButtonBorderThemeBrush}"
+                                                    BorderThickness="1">
+                                                    <Border.VisualStateGroups>
+                                                        <VisualStateGroup x:Name="NormalStates">
+                                                            <VisualStateGroup.States>
+                                                                <VisualState x:Name="Normal" />
+                                                                <VisualState x:Name="PointerOver">
+                                                                    <VisualState.Storyboard>
+                                                                        <Storyboard>
+                                                                            <Storyboard.Children>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SemanticZoomButtonPointerOverBackgroundThemeBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="BorderBrush">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SemanticZoomButtonPointerOverBorderThemeBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Glyph" TargetProperty="Foreground">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SemanticZoomButtonPointerOverForegroundThemeBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                            </Storyboard.Children>
+                                                                        </Storyboard>
+                                                                    </VisualState.Storyboard>
+                                                                </VisualState>
+                                                                <VisualState x:Name="Pressed">
+                                                                    <VisualState.Storyboard>
+                                                                        <Storyboard>
+                                                                            <Storyboard.Children>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="Background">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SemanticZoomButtonPressedBackgroundThemeBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Root" TargetProperty="BorderBrush">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SemanticZoomButtonPressedBorderThemeBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                                <ObjectAnimationUsingKeyFrames TargetName="Glyph" TargetProperty="Foreground">
+                                                                                    <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                        <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SemanticZoomButtonPressedForegroundThemeBrush}" />
+                                                                                    </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                            </Storyboard.Children>
+                                                                        </Storyboard>
+                                                                    </VisualState.Storyboard>
+                                                                </VisualState>
+                                                            </VisualStateGroup.States>
+                                                        </VisualStateGroup>
+                                                    </Border.VisualStateGroups>
+                                                    <Border.Child>
+                                                        <TextBlock x:Name="Glyph"
+                                                            Text=""
+                                                            UseLayoutRounding="False"
+                                                            Margin="0,0,0,1"
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"
+                                                            Foreground="{ThemeResource SemanticZoomButtonForegroundThemeBrush}"
+                                                            FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                            FontSize="{ThemeResource SemanticZoomButtonFontSize}"
+                                                            IsHitTestVisible="False"
+                                                            AccessibilityView="Raw" />
+                                                    </Border.Child>
+                                                </Border>
+                                            </ControlTemplate.Template>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

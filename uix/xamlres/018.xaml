@@ -1,0 +1,779 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="CalendarView">
+        <Setter Property="FocusBorderBrush" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+        <Setter Property="SelectedHoverBorderBrush" Value="{ThemeResource SystemControlHighlightListAccentMediumBrush}" />
+        <Setter Property="SelectedPressedBorderBrush" Value="{ThemeResource SystemControlHighlightListAccentHighBrush}" />
+        <Setter Property="SelectedBorderBrush" Value="{ThemeResource SystemControlHighlightAccentBrush}" />
+        <Setter Property="HoverBorderBrush" Value="{ThemeResource SystemControlHighlightBaseMediumLowBrush}" />
+        <Setter Property="PressedBorderBrush" Value="{ThemeResource SystemControlHighlightBaseMediumBrush}" />
+        <Setter Property="TodayForeground" Value="{ThemeResource SystemControlHighlightAltChromeWhiteBrush}" />
+        <Setter Property="BlackoutForeground" Value="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" />
+        <Setter Property="SelectedForeground" Value="{ThemeResource SystemControlHighlightBaseHighBrush}" />
+        <Setter Property="PressedForeground" Value="{ThemeResource SystemControlHighlightBaseHighBrush}" />
+        <Setter Property="OutOfScopeForeground" Value="{ThemeResource SystemControlHyperlinkBaseHighBrush}" />
+        <Setter Property="CalendarItemForeground" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+        <Setter Property="OutOfScopeBackground" Value="{ThemeResource SystemControlDisabledChromeMediumLowBrush}" />
+        <Setter Property="CalendarItemBackground" Value="{ThemeResource SystemControlBackgroundAltHighBrush}" />
+        <Setter Property="Foreground" Value="{ThemeResource SystemControlHyperlinkBaseMediumHighBrush}" />
+        <Setter Property="Background" Value="{ThemeResource SystemControlBackgroundAltHighBrush}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource SystemControlForegroundChromeMediumBrush}" />
+        <Setter Property="DayItemFontFamily" Value="XamlAutoFontFamily" />
+        <Setter Property="FirstOfMonthLabelFontFamily" Value="XamlAutoFontFamily" />
+        <Setter Property="MonthYearItemFontFamily" Value="XamlAutoFontFamily" />
+        <Setter Property="FirstOfYearDecadeLabelFontFamily" Value="XamlAutoFontFamily" />
+        <Setter Property="CalendarItemBorderThickness" Value="2" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CalendarView">
+                    <ControlTemplate.Template>
+                        <Border BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+                            <Border.Resources>
+                                <Style x:Key="WeekDayNameStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+                                    <Setter Property="HorizontalAlignment" Value="Center" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                </Style>
+                                <Style x:Key="NavigationButtonStyle" TargetType="Button">
+                                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                                    <Setter Property="VerticalAlignment" Value="Stretch" />
+                                    <Setter Property="UseSystemFocusVisuals" Value="True" />
+                                    <Setter Property="FontSize" Value="20" />
+                                    <Setter Property="Background" Value="#00FFFFFF" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <ControlTemplate.Template>
+                                                    <Grid Margin="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                                                        <Grid.Children>
+                                                            <ContentPresenter x:Name="Text" Content="{TemplateBinding Content}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                                        </Grid.Children>
+                                                        <Grid.VisualStateGroups>
+                                                            <VisualStateGroup x:Name="CommonStates">
+                                                                <VisualStateGroup.States>
+                                                                    <VisualState x:Name="Normal" />
+                                                                    <VisualState x:Name="PointerOver">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="Text" TargetProperty="Foreground">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlForegroundBaseHighBrush}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Pressed">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="Text" TargetProperty="Foreground">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                    <VisualState x:Name="Disabled">
+                                                                        <VisualState.Storyboard>
+                                                                            <Storyboard>
+                                                                                <Storyboard.Children>
+                                                                                    <ObjectAnimationUsingKeyFrames TargetName="Text" TargetProperty="Foreground">
+                                                                                        <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" />
+                                                                                        </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                                    </ObjectAnimationUsingKeyFrames>
+                                                                                </Storyboard.Children>
+                                                                            </Storyboard>
+                                                                        </VisualState.Storyboard>
+                                                                    </VisualState>
+                                                                </VisualStateGroup.States>
+                                                            </VisualStateGroup>
+                                                        </Grid.VisualStateGroups>
+                                                    </Grid>
+                                                </ControlTemplate.Template>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                                <Style x:Key="ScrollViewerStyle" TargetType="ScrollViewer">
+                                    <Setter Property="HorizontalScrollMode" Value="Disabled" />
+                                    <Setter Property="VerticalScrollMode" Value="Enabled" />
+                                    <Setter Property="VerticalSnapPointsType" Value="Optional" />
+                                    <Setter Property="ZoomMode" Value="Disabled" />
+                                    <Setter Property="TabNavigation" Value="Once" />
+                                    <Setter Property="BringIntoViewOnFocusChange" Value="False" />
+                                    <Setter Property="Template" Value="{StaticResource ScrollViewerScrollBarlessTemplate}" />
+                                </Style>
+                            </Border.Resources>
+                            <Border.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="WeekDay1" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="WeekDay2" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="WeekDay3" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="WeekDay4" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="WeekDay5" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="WeekDay6" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="WeekDay7" TargetProperty="Foreground">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SystemControlDisabledBaseMediumLowBrush}" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="HeaderButtonStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="ViewChanged" />
+                                        <VisualState x:Name="ViewChanging">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimation
+                                                            TargetName="HeaderButton"
+                                                            TargetProperty="Opacity"
+                                                            From="0"
+                                                            To="1"
+                                                            Duration="0:0:0.167" />
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="DisplayModeStates">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Month" />
+                                        <VisualState x:Name="Year">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="MonthViewScrollViewer" TargetProperty="IsEnabled">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="MonthView" TargetProperty="Opacity">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="YearViewScrollViewer" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Decade">
+                                            <VisualState.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="MonthViewScrollViewer" TargetProperty="IsEnabled">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="MonthView" TargetProperty="Opacity">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="0" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="DecadeViewScrollViewer" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualState.Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup.States>
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition From="Month" To="Year">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="YearViewScrollViewer" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="MonthView" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0.233" Value="0" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="YearViewScrollViewer" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="MonthViewTransform" TargetProperty="ScaleX">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0.233" Value="0.84" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="MonthViewTransform" TargetProperty="ScaleY">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0.233" Value="0.84" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="YearViewTransform" TargetProperty="ScaleX">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="1.29" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="YearViewTransform" TargetProperty="ScaleY">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="1.29" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="BackgroundLayer" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <LinearDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <LinearDoubleKeyFrame KeyTime="0.25" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.15,0.64,0.25,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                        <VisualTransition From="Year" To="Month">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="YearViewScrollViewer" TargetProperty="IsHitTestVisible">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="YearViewScrollViewer" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="YearViewScrollViewer" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0.233" Value="0" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="MonthView" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="YearViewTransform" TargetProperty="ScaleX">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0.233" Value="1.29" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="YearViewTransform" TargetProperty="ScaleY">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0.233" Value="1.29" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="MonthViewTransform" TargetProperty="ScaleX">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="0.84" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="MonthViewTransform" TargetProperty="ScaleY">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="0.84" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="BackgroundTransform" TargetProperty="ScaleX">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="0.84" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="BackgroundTransform" TargetProperty="ScaleY">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="0.84" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="BackgroundLayer" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <LinearDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <LinearDoubleKeyFrame KeyTime="0.25" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.15,0.64,0.25,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                        <VisualTransition From="Year" To="Decade">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="MonthView" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="YearViewScrollViewer" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="DecadeViewScrollViewer" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="YearViewScrollViewer" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0.233" Value="0" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="DecadeViewScrollViewer" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="YearViewTransform" TargetProperty="ScaleX">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0.233" Value="0.84" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="YearViewTransform" TargetProperty="ScaleY">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0.233" Value="0.84" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="DecadeViewTransform" TargetProperty="ScaleX">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="1.29" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="DecadeViewTransform" TargetProperty="ScaleY">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="1.29" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="BackgroundLayer" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <LinearDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <LinearDoubleKeyFrame KeyTime="0.25" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.15,0.64,0.25,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                        <VisualTransition From="Decade" To="Year">
+                                            <VisualTransition.Storyboard>
+                                                <Storyboard>
+                                                    <Storyboard.Children>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="MonthView" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="YearViewScrollViewer" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="DecadeViewScrollViewer" TargetProperty="Visibility">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="Visible" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <ObjectAnimationUsingKeyFrames TargetName="DecadeViewScrollViewer" TargetProperty="IsHitTestVisible">
+                                                            <ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteObjectKeyFrame KeyTime="0" Value="False" />
+                                                            </ObjectAnimationUsingKeyFrames.KeyFrames>
+                                                        </ObjectAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="DecadeViewScrollViewer" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0.233" Value="0" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="YearViewScrollViewer" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="DecadeViewTransform" TargetProperty="ScaleX">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0.233" Value="1.29" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="DecadeViewTransform" TargetProperty="ScaleY">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <SplineDoubleKeyFrame KeyTime="0.233" Value="1.29" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="YearViewTransform" TargetProperty="ScaleX">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="0.84" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="YearViewTransform" TargetProperty="ScaleY">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="0.84" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="BackgroundTransform" TargetProperty="ScaleX">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="0.84" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="BackgroundTransform" TargetProperty="ScaleY">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <DiscreteDoubleKeyFrame KeyTime="0.233" Value="0.84" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.1,0.9,0.2,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                        <DoubleAnimationUsingKeyFrames TargetName="BackgroundLayer" TargetProperty="Opacity">
+                                                            <DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                                <LinearDoubleKeyFrame KeyTime="0" Value="0" />
+                                                                <LinearDoubleKeyFrame KeyTime="0.25" Value="0" />
+                                                                <SplineDoubleKeyFrame KeyTime="0.733" Value="1" KeySpline="0.15,0.64,0.25,1" />
+                                                            </DoubleAnimationUsingKeyFrames.KeyFrames>
+                                                        </DoubleAnimationUsingKeyFrames>
+                                                    </Storyboard.Children>
+                                                </Storyboard>
+                                            </VisualTransition.Storyboard>
+                                        </VisualTransition>
+                                    </VisualStateGroup.Transitions>
+                                </VisualStateGroup>
+                            </Border.VisualStateGroups>
+                            <Border.Child>
+                                <Grid VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}">
+                                    <Grid.MinWidth>
+                                        <Binding Path="TemplateSettings.MinViewWidth">
+                                            <Binding.RelativeSource>
+                                                <RelativeSource Mode="TemplatedParent" />
+                                            </Binding.RelativeSource>
+                                        </Binding>
+                                    </Grid.MinWidth>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="40" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="5*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <Button x:Name="HeaderButton" Style="{StaticResource NavigationButtonStyle}" Foreground="{TemplateBinding Foreground}" Padding="12,0,0,0" HorizontalContentAlignment="Left">
+                                                    <Button.Content>
+                                                        <Binding Path="TemplateSettings.HeaderText">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Button.Content>
+                                                    <Button.IsEnabled>
+                                                        <Binding Path="TemplateSettings.HasMoreViews">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Button.IsEnabled>
+                                                </Button>
+                                                <Button x:Name="PreviousButton"
+                                                    Column="1"
+                                                    Content=""
+                                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                    IsTabStop="False"
+                                                    Padding="1"
+                                                    Foreground="{TemplateBinding Foreground}"
+                                                    HorizontalContentAlignment="Center"
+                                                    Style="{StaticResource NavigationButtonStyle}">
+                                                    <Button.IsEnabled>
+                                                        <Binding Path="TemplateSettings.HasMoreContentBefore">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Button.IsEnabled>
+                                                </Button>
+                                                <Button x:Name="NextButton"
+                                                    Column="2"
+                                                    Content=""
+                                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                    IsTabStop="False"
+                                                    Padding="1"
+                                                    Foreground="{TemplateBinding Foreground}"
+                                                    HorizontalContentAlignment="Center"
+                                                    Style="{StaticResource NavigationButtonStyle}">
+                                                    <Button.IsEnabled>
+                                                        <Binding Path="TemplateSettings.HasMoreContentAfter">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </Button.IsEnabled>
+                                                </Button>
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Grid x:Name="Views" Row="1">
+                                            <Grid.Clip>
+                                                <RectangleGeometry>
+                                                    <RectangleGeometry.Rect>
+                                                        <Binding Path="TemplateSettings.ClipRect">
+                                                            <Binding.RelativeSource>
+                                                                <RelativeSource Mode="TemplatedParent" />
+                                                            </Binding.RelativeSource>
+                                                        </Binding>
+                                                    </RectangleGeometry.Rect>
+                                                </RectangleGeometry>
+                                            </Grid.Clip>
+                                            <Grid.Children>
+                                                <Border x:Name="BackgroundLayer" Background="{TemplateBinding BorderBrush}">
+                                                    <Border.RenderTransform>
+                                                        <ScaleTransform x:Name="BackgroundTransform">
+                                                            <ScaleTransform.CenterX>
+                                                                <Binding Path="TemplateSettings.CenterX">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </ScaleTransform.CenterX>
+                                                            <ScaleTransform.CenterY>
+                                                                <Binding Path="TemplateSettings.CenterY">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </ScaleTransform.CenterY>
+                                                        </ScaleTransform>
+                                                    </Border.RenderTransform>
+                                                </Border>
+                                                <Grid x:Name="MonthView">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="38" />
+                                                        <RowDefinition Height="*" />
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.RenderTransform>
+                                                        <ScaleTransform x:Name="MonthViewTransform">
+                                                            <ScaleTransform.CenterX>
+                                                                <Binding Path="TemplateSettings.CenterX">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </ScaleTransform.CenterX>
+                                                            <ScaleTransform.CenterY>
+                                                                <Binding Path="TemplateSettings.CenterY">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </ScaleTransform.CenterY>
+                                                        </ScaleTransform>
+                                                    </Grid.RenderTransform>
+                                                    <Grid.Children>
+                                                        <Grid x:Name="WeekDayNames" Background="{TemplateBinding Background}">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.Children>
+                                                                <TextBlock x:Name="WeekDay1" Foreground="{TemplateBinding CalendarItemForeground}" Style="{StaticResource WeekDayNameStyle}">
+                                                                    <TextBlock.Text>
+                                                                        <Binding Path="TemplateSettings.WeekDay1">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </TextBlock.Text>
+                                                                </TextBlock>
+                                                                <TextBlock x:Name="WeekDay2" Column="1" Foreground="{TemplateBinding CalendarItemForeground}" Style="{StaticResource WeekDayNameStyle}">
+                                                                    <TextBlock.Text>
+                                                                        <Binding Path="TemplateSettings.WeekDay2">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </TextBlock.Text>
+                                                                </TextBlock>
+                                                                <TextBlock x:Name="WeekDay3" Column="2" Foreground="{TemplateBinding CalendarItemForeground}" Style="{StaticResource WeekDayNameStyle}">
+                                                                    <TextBlock.Text>
+                                                                        <Binding Path="TemplateSettings.WeekDay3">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </TextBlock.Text>
+                                                                </TextBlock>
+                                                                <TextBlock x:Name="WeekDay4" Column="3" Foreground="{TemplateBinding CalendarItemForeground}" Style="{StaticResource WeekDayNameStyle}">
+                                                                    <TextBlock.Text>
+                                                                        <Binding Path="TemplateSettings.WeekDay4">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </TextBlock.Text>
+                                                                </TextBlock>
+                                                                <TextBlock x:Name="WeekDay5" Column="4" Foreground="{TemplateBinding CalendarItemForeground}" Style="{StaticResource WeekDayNameStyle}">
+                                                                    <TextBlock.Text>
+                                                                        <Binding Path="TemplateSettings.WeekDay5">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </TextBlock.Text>
+                                                                </TextBlock>
+                                                                <TextBlock x:Name="WeekDay6" Column="5" Foreground="{TemplateBinding CalendarItemForeground}" Style="{StaticResource WeekDayNameStyle}">
+                                                                    <TextBlock.Text>
+                                                                        <Binding Path="TemplateSettings.WeekDay6">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </TextBlock.Text>
+                                                                </TextBlock>
+                                                                <TextBlock x:Name="WeekDay7" Column="6" Foreground="{TemplateBinding CalendarItemForeground}" Style="{StaticResource WeekDayNameStyle}">
+                                                                    <TextBlock.Text>
+                                                                        <Binding Path="TemplateSettings.WeekDay7">
+                                                                            <Binding.RelativeSource>
+                                                                                <RelativeSource Mode="TemplatedParent" />
+                                                                            </Binding.RelativeSource>
+                                                                        </Binding>
+                                                                    </TextBlock.Text>
+                                                                </TextBlock>
+                                                            </Grid.Children>
+                                                        </Grid>
+                                                        <ScrollViewer x:Name="MonthViewScrollViewer" Row="1" Style="{StaticResource ScrollViewerStyle}">
+                                                            <ScrollViewer.Content>
+                                                                <CalendarPanel x:Name="MonthViewPanel" />
+                                                            </ScrollViewer.Content>
+                                                        </ScrollViewer>
+                                                    </Grid.Children>
+                                                </Grid>
+                                                <ScrollViewer x:Name="YearViewScrollViewer" UseLayoutRounding="False" Visibility="Collapsed" Style="{StaticResource ScrollViewerStyle}">
+                                                    <ScrollViewer.RenderTransform>
+                                                        <ScaleTransform x:Name="YearViewTransform">
+                                                            <ScaleTransform.CenterX>
+                                                                <Binding Path="TemplateSettings.CenterX">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </ScaleTransform.CenterX>
+                                                            <ScaleTransform.CenterY>
+                                                                <Binding Path="TemplateSettings.CenterY">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </ScaleTransform.CenterY>
+                                                        </ScaleTransform>
+                                                    </ScrollViewer.RenderTransform>
+                                                    <ScrollViewer.Content>
+                                                        <CalendarPanel x:Name="YearViewPanel" />
+                                                    </ScrollViewer.Content>
+                                                </ScrollViewer>
+                                                <ScrollViewer x:Name="DecadeViewScrollViewer" UseLayoutRounding="False" Visibility="Collapsed" Style="{StaticResource ScrollViewerStyle}">
+                                                    <ScrollViewer.RenderTransform>
+                                                        <ScaleTransform x:Name="DecadeViewTransform">
+                                                            <ScaleTransform.CenterX>
+                                                                <Binding Path="TemplateSettings.CenterX">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </ScaleTransform.CenterX>
+                                                            <ScaleTransform.CenterY>
+                                                                <Binding Path="TemplateSettings.CenterY">
+                                                                    <Binding.RelativeSource>
+                                                                        <RelativeSource Mode="TemplatedParent" />
+                                                                    </Binding.RelativeSource>
+                                                                </Binding>
+                                                            </ScaleTransform.CenterY>
+                                                        </ScaleTransform>
+                                                    </ScrollViewer.RenderTransform>
+                                                    <ScrollViewer.Content>
+                                                        <CalendarPanel x:Name="DecadeViewPanel" />
+                                                    </ScrollViewer.Content>
+                                                </ScrollViewer>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Grid.Children>
+                                </Grid>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

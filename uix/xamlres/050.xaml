@@ -1,0 +1,81 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="DatePickerFlyoutPresenter">
+        <Setter Property="Width" Value="296" />
+        <Setter Property="MinWidth" Value="296" />
+        <Setter Property="MaxHeight" Value="398" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+        <Setter Property="Background" Value="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}" />
+        <Setter Property="AutomationId" Value="DatePickerFlyoutPresenter" />
+        <Setter Property="BorderBrush" Value="{ThemeResource SystemControlForegroundChromeHighBrush}" />
+        <Setter Property="BorderThickness" Value="{ThemeResource DateTimeFlyoutBorderThickness}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DatePickerFlyoutPresenter">
+                    <ControlTemplate.Template>
+                        <Border x:Name="Background" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" MaxHeight="398">
+                            <Border.Child>
+                                <Grid x:Name="ContentPanel">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="45" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <Grid x:Name="PickerHostGrid">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition x:Name="DayColumn" Width="78*" />
+                                                <ColumnDefinition x:Name="FirstSpacerColumn" Width="Auto" />
+                                                <ColumnDefinition x:Name="MonthColumn" Width="132*" />
+                                                <ColumnDefinition x:Name="SecondSpacerColumn" Width="Auto" />
+                                                <ColumnDefinition x:Name="YearColumn" Width="78*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <Rectangle x:Name="HighlightRect"
+                                                    Fill="{ThemeResource SystemControlHighlightListAccentLowBrush}"
+                                                    Column="0"
+                                                    ColumnSpan="5"
+                                                    VerticalAlignment="Center"
+                                                    Height="44" />
+                                                <Rectangle x:Name="FirstPickerSpacing" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" HorizontalAlignment="Center" Width="2" Column="1" />
+                                                <Rectangle x:Name="SecondPickerSpacing" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" HorizontalAlignment="Center" Width="2" Column="3" />
+                                            </Grid.Children>
+                                        </Grid>
+                                        <Grid Row="1">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.Children>
+                                                <Rectangle Height="2" VerticalAlignment="Top" Fill="{ThemeResource SystemControlForegroundBaseLowBrush}" ColumnSpan="2" />
+                                                <Button x:Name="AcceptButton"
+                                                    Column="0"
+                                                    Content=""
+                                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                    FontSize="16"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Stretch"
+                                                    Style="{StaticResource DateTimePickerFlyoutButtonStyle}"
+                                                    Margin="0,2,0,0" />
+                                                <Button x:Name="DismissButton"
+                                                    Column="1"
+                                                    Content=""
+                                                    FontFamily="{ThemeResource SymbolThemeFontFamily}"
+                                                    FontSize="16"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Stretch"
+                                                    Style="{StaticResource DateTimePickerFlyoutButtonStyle}"
+                                                    Margin="0,2,0,0" />
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Grid.Children>
+                                </Grid>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

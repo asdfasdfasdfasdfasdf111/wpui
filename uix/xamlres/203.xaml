@@ -1,0 +1,71 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="TimePicker">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+        <Setter Property="Foreground" Value="{ThemeResource TimePickerForegroundThemeBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TimePicker">
+                    <ControlTemplate.Template>
+                        <Border x:Name="LayoutRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <Border.Child>
+                                <Grid Margin="{TemplateBinding Padding}">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <ContentPresenter x:Name="HeaderContentPresenter"
+                                            Foreground="{ThemeResource TimePickerHeaderForegroundThemeBrush}"
+                                            Margin="{ThemeResource TimePickerHeaderThemeMargin}"
+                                            FlowDirection="{TemplateBinding FlowDirection}"
+                                            Content="{TemplateBinding Header}"
+                                            ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                            FontWeight="{ThemeResource TimePickerHeaderThemeFontWeight}" />
+                                        <StackPanel Row="1" Orientation="Horizontal">
+                                            <StackPanel.Children>
+                                                <Border x:Name="FirstPickerHost" Margin="{ThemeResource TimePickerFirstHostThemeMargin}">
+                                                    <Border.Child>
+                                                        <ComboBox x:Name="HourPicker"
+                                                            MinWidth="{ThemeResource TimePickerSelectorThemeMinWidth}"
+                                                            FontWeight="{TemplateBinding FontWeight}"
+                                                            FontSize="{TemplateBinding FontSize}"
+                                                            FontFamily="{TemplateBinding FontFamily}"
+                                                            Foreground="{TemplateBinding Foreground}" />
+                                                    </Border.Child>
+                                                </Border>
+                                                <Border x:Name="SecondPickerHost">
+                                                    <Border.Child>
+                                                        <ComboBox x:Name="MinutePicker"
+                                                            MinWidth="{ThemeResource TimePickerSelectorThemeMinWidth}"
+                                                            FontWeight="{TemplateBinding FontWeight}"
+                                                            FontSize="{TemplateBinding FontSize}"
+                                                            FontFamily="{TemplateBinding FontFamily}"
+                                                            Foreground="{TemplateBinding Foreground}" />
+                                                    </Border.Child>
+                                                </Border>
+                                                <Border x:Name="ThirdPickerHost" Margin="{ThemeResource TimePickerThirdHostThemeMargin}">
+                                                    <Border.Child>
+                                                        <ComboBox x:Name="PeriodPicker"
+                                                            MinWidth="{ThemeResource TimePickerSelectorThemeMinWidth}"
+                                                            FontWeight="{TemplateBinding FontWeight}"
+                                                            FontSize="{TemplateBinding FontSize}"
+                                                            FontFamily="{TemplateBinding FontFamily}"
+                                                            Foreground="{TemplateBinding Foreground}" />
+                                                    </Border.Child>
+                                                </Border>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </Grid.Children>
+                                </Grid>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

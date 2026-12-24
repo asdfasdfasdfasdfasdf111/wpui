@@ -1,0 +1,74 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="DatePicker">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+        <Setter Property="Foreground" Value="{ThemeResource DatePickerForegroundThemeBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DatePicker">
+                    <ControlTemplate.Template>
+                        <Border x:Name="LayoutRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <Border.Child>
+                                <Grid Margin="{TemplateBinding Padding}">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.Children>
+                                        <ContentPresenter x:Name="HeaderContentPresenter"
+                                            Foreground="{ThemeResource DatePickerHeaderForegroundThemeBrush}"
+                                            Margin="{ThemeResource DatePickerHeaderThemeMargin}"
+                                            FlowDirection="{TemplateBinding FlowDirection}"
+                                            Content="{TemplateBinding Header}"
+                                            ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                            FontWeight="{ThemeResource DatePickerHeaderThemeFontWeight}" />
+                                        <StackPanel Row="1" Orientation="{TemplateBinding Orientation}">
+                                            <StackPanel.Children>
+                                                <Border x:Name="FirstPickerHost">
+                                                    <Border.Child>
+                                                        <ComboBox x:Name="DayPicker"
+                                                            MinWidth="{ThemeResource DatePickerSelectorThemeMinWidth}"
+                                                            FontWeight="{TemplateBinding FontWeight}"
+                                                            FontSize="{TemplateBinding FontSize}"
+                                                            FontFamily="{TemplateBinding FontFamily}"
+                                                            Foreground="{TemplateBinding Foreground}" />
+                                                    </Border.Child>
+                                                </Border>
+                                                <Rectangle x:Name="FirstPickerSpacing" Width="{ThemeResource DatePickerSpacingThemeWidth}" Height="{ThemeResource DatePickerSpacingThemeHeight}" />
+                                                <Border x:Name="SecondPickerHost">
+                                                    <Border.Child>
+                                                        <ComboBox x:Name="MonthPicker"
+                                                            MinWidth="{ThemeResource DatePickerSelectorThemeMinWidth}"
+                                                            FontWeight="{TemplateBinding FontWeight}"
+                                                            FontSize="{TemplateBinding FontSize}"
+                                                            FontFamily="{TemplateBinding FontFamily}"
+                                                            Foreground="{TemplateBinding Foreground}" />
+                                                    </Border.Child>
+                                                </Border>
+                                                <Rectangle x:Name="SecondPickerSpacing" Width="{ThemeResource DatePickerSpacingThemeWidth}" Height="{ThemeResource DatePickerSpacingThemeHeight}" />
+                                                <Border x:Name="ThirdPickerHost">
+                                                    <Border.Child>
+                                                        <ComboBox x:Name="YearPicker"
+                                                            MinWidth="{ThemeResource DatePickerSelectorThemeMinWidth}"
+                                                            FontWeight="{TemplateBinding FontWeight}"
+                                                            FontSize="{TemplateBinding FontSize}"
+                                                            FontFamily="{TemplateBinding FontFamily}"
+                                                            Foreground="{TemplateBinding Foreground}" />
+                                                    </Border.Child>
+                                                </Border>
+                                            </StackPanel.Children>
+                                        </StackPanel>
+                                    </Grid.Children>
+                                </Grid>
+                            </Border.Child>
+                        </Border>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

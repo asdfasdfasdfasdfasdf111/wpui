@@ -1,0 +1,73 @@
+<ResourceDictionary
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Windows.UI.Xaml.Controls"
+    xmlns:primitives="using:Windows.UI.Xaml.Controls.Primitives"
+    xmlns:animation="using:Windows.UI.Xaml.Media.Animation"
+    xmlns:maps="using:Windows.UI.Xaml.Controls.Maps"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="FlipView">
+        <Setter Property="Background" Value="#00FFFFFF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="TabNavigation" Value="Once" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Hidden" />
+        <Setter Property="IsHorizontalRailEnabled" Value="False" />
+        <Setter Property="IsVerticalRailEnabled" Value="False" />
+        <Setter Property="IsHorizontalScrollChainingEnabled" Value="True" />
+        <Setter Property="IsVerticalScrollChainingEnabled" Value="True" />
+        <Setter Property="IsDeferredScrollingEnabled" Value="False" />
+        <Setter Property="BringIntoViewOnFocusChange" Value="True" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <ItemsPanelTemplate.Template>
+                        <VirtualizingStackPanel AreScrollSnapPointsRegular="True" Orientation="Horizontal" />
+                    </ItemsPanelTemplate.Template>
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="FlipView">
+                    <ControlTemplate.Template>
+                        <Grid>
+                            <Grid.Children>
+                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Margin="2.5">
+                                    <Border.Child>
+                                        <Grid>
+                                            <Grid.Children>
+                                                <ScrollViewer x:Name="ScrollingHost"
+                                                    VerticalSnapPointsType="MandatorySingle"
+                                                    HorizontalSnapPointsType="MandatorySingle"
+                                                    HorizontalScrollMode="{TemplateBinding HorizontalScrollMode}"
+                                                    HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                                    VerticalScrollMode="{TemplateBinding VerticalScrollMode}"
+                                                    VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"
+                                                    IsHorizontalRailEnabled="{TemplateBinding IsHorizontalRailEnabled}"
+                                                    IsVerticalRailEnabled="{TemplateBinding IsVerticalRailEnabled}"
+                                                    IsHorizontalScrollChainingEnabled="{TemplateBinding IsHorizontalScrollChainingEnabled}"
+                                                    IsVerticalScrollChainingEnabled="{TemplateBinding IsVerticalScrollChainingEnabled}"
+                                                    IsDeferredScrollingEnabled="{TemplateBinding IsDeferredScrollingEnabled}"
+                                                    BringIntoViewOnFocusChange="{TemplateBinding BringIntoViewOnFocusChange}"
+                                                    Padding="{TemplateBinding Padding}"
+                                                    ZoomMode="Disabled"
+                                                    TabNavigation="{TemplateBinding TabNavigation}"
+                                                    IsTabStop="False"
+                                                    AccessibilityView="Raw">
+                                                    <ScrollViewer.Content>
+                                                        <ItemsPresenter />
+                                                    </ScrollViewer.Content>
+                                                </ScrollViewer>
+                                            </Grid.Children>
+                                        </Grid>
+                                    </Border.Child>
+                                </Border>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

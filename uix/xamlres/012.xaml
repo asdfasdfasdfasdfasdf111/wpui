@@ -1,0 +1,63 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    <Style TargetType="AutoSuggestBox">
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="TextBoxStyle" Value="{StaticResource AutoSuggestBoxTextBoxStyle}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="AutoSuggestBox">
+                    <ControlTemplate.Template>
+                        <Grid>
+                            <Grid.VisualStateGroups>
+                                <VisualStateGroup x:Name="Orientation">
+                                    <VisualStateGroup.States>
+                                        <VisualState x:Name="Landscape" />
+                                        <VisualState x:Name="Portrait" />
+                                    </VisualStateGroup.States>
+                                </VisualStateGroup>
+                            </Grid.VisualStateGroups>
+                            <Grid.Children>
+                                <TextBox x:Name="TextBox"
+                                    Style="{TemplateBinding TextBoxStyle}"
+                                    PlaceholderText="{TemplateBinding PlaceholderText}"
+                                    Header="{TemplateBinding Header}"
+                                    Width="{TemplateBinding Width}"
+                                    BringIntoViewOnFocusChange="False"
+                                    ZIndex="0"
+                                    Margin="0"
+                                    DesiredCandidateWindowAlignment="BottomEdge" />
+                                <Popup x:Name="SuggestionsPopup">
+                                    <Popup.Child>
+                                        <Border x:Name="SuggestionsContainer">
+                                            <Border.RenderTransform>
+                                                <TranslateTransform x:Name="UpwardTransform" />
+                                            </Border.RenderTransform>
+                                            <Border.Child>
+                                                <ListView x:Name="SuggestionsList"
+                                                    Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush}"
+                                                    BorderThickness="{ThemeResource AutoSuggestListBorderThemeThickness}"
+                                                    BorderBrush="{ThemeResource SystemControlForegroundChromeHighBrush}"
+                                                    DisplayMemberPath="{TemplateBinding DisplayMemberPath}"
+                                                    IsItemClickEnabled="True"
+                                                    ItemTemplate="{TemplateBinding ItemTemplate}"
+                                                    ItemTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                                    ItemContainerStyle="{TemplateBinding ItemContainerStyle}"
+                                                    MaxHeight="{ThemeResource AutoSuggestListMaxHeight}"
+                                                    Margin="{ThemeResource AutoSuggestListMargin}"
+                                                    Padding="{ThemeResource AutoSuggestListPadding}">
+                                                    <ListView.ItemContainerTransitions>
+                                                        <TransitionCollection />
+                                                    </ListView.ItemContainerTransitions>
+                                                </ListView>
+                                            </Border.Child>
+                                        </Border>
+                                    </Popup.Child>
+                                </Popup>
+                            </Grid.Children>
+                        </Grid>
+                    </ControlTemplate.Template>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
