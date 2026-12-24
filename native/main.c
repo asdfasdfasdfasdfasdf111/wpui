@@ -38,6 +38,8 @@ typedef struct {
     char color[16];
     char align[16];
     char src[256];
+    float alpha;
+    int hidden;
 } Op;
 static Op ops[MAXOPS];
 static int nops = 0;
@@ -132,7 +134,7 @@ static void load_ops(const char *buf) {
         p++;
         Op *o = &ops[nops];
         memset(o, 0, sizeof *o);
-        o->sw = 1; o->size = 16;
+        o->sw = 1; o->size = 16; o->alpha = 1.0f;
         while (*p) {
             p = jskipws(p);
             if (*p == '}') { p++; break; }
@@ -161,6 +163,8 @@ static void load_ops(const char *buf) {
                     else if (!strcmp(key, "h")) o->h = (float)v;
                     else if (!strcmp(key, "sw")) o->sw = (float)v;
                     else if (!strcmp(key, "size")) o->size = (float)v;
+                    else if (!strcmp(key, "alpha")) o->alpha = (float)v;
+                    else if (!strcmp(key, "hidden")) o->hidden = (int)v;
                 }
             } else p++;
         }
@@ -221,6 +225,7 @@ static void hexcolor(const char *s, Uint8 *r, Uint8 *g, Uint8 *b) {
 static FT_Library g_ft;
 static FT_Face g_face;      /* UI text (segoeui / msyh) */
 static FT_Face g_icons;     /* Segoe MDL2 Assets (glyphs) */
+static float g_alpha = 1.0f; /* current op alpha for glyph blending */
 
 static int ft_init(const char *text_font, const char *icon_font) {
     if (FT_Init_FreeType(&g_ft)) return 0;
@@ -258,7 +263,7 @@ static int draw_text_max(SDL_Renderer *ren, FT_Face face, const char *txt, int x
                 unsigned char *src = gl->bitmap.buffer + yy * gl->bitmap.pitch;
                 Uint32 *dst = (Uint32 *)((unsigned char *)s->pixels + yy * s->pitch);
                 for (int xx = 0; xx < bw; xx++) {
-                    Uint8 a = src[xx];
+                    Uint8 a = (Uint8)(src[xx] * g_alpha);
                     dst[xx] = ((Uint32)a << 24) | ((Uint32)r << 16) | ((Uint32)g << 8) | b;
                 }
             }
@@ -464,15 +469,19 @@ static void draw_ops(SDL_Renderer *ren) {
     SDL_SetRenderDrawColor(ren, br, bg_, bb, 255); SDL_RenderClear(ren);
     for (int i = 0; i < nops; i++) {
         Op *o = &ops[i];
+        if (o->hidden) continue;
+        g_alpha = o->alpha;
         if (!strcmp(o->t, "rect")) {
             Uint8 r, g, b; hexcolor(o->fill, &r, &g, &b);
             SDL_Rect rc = { (int)o->x, (int)o->y, (int)o->w, (int)o->h };
             if (o->fill[0] && strcmp(o->fill, "#00000000") && strcmp(o->fill, "#00FFFFFF")) {
-                SDL_SetRenderDrawColor(ren, r, g, b, 255); SDL_RenderFillRect(ren, &rc);
+                SDL_SetRenderDrawBlendMode(ren, SDL_BLENDMODE_BLEND);
+                SDL_SetRenderDrawColor(ren, r, g, b, (Uint8)(255 * o->alpha)); SDL_RenderFillRect(ren, &rc);
             }
             if (o->stroke[0]) {
                 hexcolor(o->stroke, &r, &g, &b);
-                SDL_SetRenderDrawColor(ren, r, g, b, 255);
+                SDL_SetRenderDrawBlendMode(ren, SDL_BLENDMODE_BLEND);
+                SDL_SetRenderDrawColor(ren, r, g, b, (Uint8)(255 * o->alpha));
                 int n = (int)o->sw; if (n < 1) n = 1;
                 for (int k = 0; k < n; k++) {
                     SDL_Rect rr = { rc.x + k, rc.y + k, rc.w - 2 * k, rc.h - 2 * k };
@@ -520,6 +529,7 @@ static void draw_ops(SDL_Renderer *ren) {
             SDL_Surface *s = load_png(o->src);
             if (s) {
                 SDL_Texture *t = SDL_CreateTextureFromSurface(ren, s);
+                SDL_SetTextureAlphaMod(t, (Uint8)(255 * o->alpha));
                 SDL_Rect dst = { (int)o->x, (int)o->y, (int)o->w, (int)o->h };
                 SDL_RenderCopy(ren, t, NULL, &dst);
                 SDL_DestroyTexture(t); SDL_FreeSurface(s);

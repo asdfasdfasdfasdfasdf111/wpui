@@ -44,3 +44,56 @@
   时间由 `WPUI_T` 环境变量给定（离线逐帧渲染）；`scene_anim.json` 带 `anim` 参数。
 - 产物：`native/wpui_anim_turnstile.gif`（16 帧）、`native/wpui_anim_turnstile_strip.png`（6 关键帧）
 - 未接：SDL 实时时钟循环（当前 `WPUI_T` 由外部给；交互模式还没跑时间轴）
+
+---
+
+## XAML 动画运行时（2026-12-24）
+
+### observed
+- 388 个 XAML 里 **119 个文件含 `VisualState`**（共 1192 个 `VisualState`）；
+  `Storyboard` 653、`DoubleAnimation` 408、`DoubleAnimationUsingKeyFrames` 148、
+  `ObjectAnimationUsingKeyFrames` 1107、`DiscreteObjectKeyFrame` 1113、`SplineDoubleKeyFrame` 252、
+  `QuadraticEase` 133、`VisualTransition` 79、主题过渡（Entrance/AddDelete/Reorder/Content/FadeIn/Out/PointerDown/Up）
+- `SearchBoxAnimationControl.xaml` `PageStates`：
+  - `Enabled`：`SearchBoxGrid` opacity 1→0（0.2s）、`AnimationGrid` opacity 0→1（0.2s）、
+    `MarqueeTextBlock` opacity 0→1（0.3s）、`MarqueeTextTransform` X、`TextRevealTransform` X
+  - `Marquee` / `Reset`：同组另一套
+- `SettingsPage.xaml` `CommonStates`：`PointerOver`（PointerOverBorder opacity 0→0.5 等）
+- `HeroCarouselControl.xaml` `CommonStates`：`PointerOver`/`Pressed` → `Root` fill 换 ThemeResource 刷子
+- `WelcomeView.xaml`：`Begin` → `WelcomeBackSplash` opacity →0；`End` → `HeresHowYouLookContainer` opacity →1
+
+### 实现（`native/xaml_scene.py` + `native/main.c`）
+- `xaml_scene.py`：
+  - 每个 op 带 `name`（最近的 `x:Name` 祖先）
+  - `collect_states()` 抓 `VisualStateGroup`（含 `VisualStateGroup.States` 属性元素）→ `VisualState` → `Storyboard`
+  - `parse_anim()`：`DoubleAnimation`（From/To/Duration/EasingFunction）、
+    `DoubleAnimationUsingKeyFrames` / `ObjectAnimationUsingKeyFrames`（KeyTime/Value/KeySpline）、`ColorAnimation`
+    → `{target, prop, keys:[[t,v]], ease, easeMode}`
+  - `TargetProperty` → 归一化：`opacity / dx / dy / sx / sy / w / h / color / fill / stroke / vis / margin`
+  - `--state Group=State --t 秒`：`apply_state()` 求值并写回 ops（`alpha` / 位移 / 颜色 / `hidden`）
+  - `_anim_color()`：动画里的 `{ThemeResource X}` 用 `uix/theme_resources.json` 解析
+  - `_ease_apply()`：Quadratic/Cubic/Sine EaseIn/EaseOut/EaseInOut
+- `native/main.c`：ops 支持 `alpha`（rect 混合、img `SDL_SetTextureAlphaMod`、文本 `g_alpha` 逐字形）与 `hidden`
+
+### 实测
+- `SearchBoxAnimationControl --state PageStates=Enabled`：
+  t=0 → `SearchBoxGrid alpha 1.0`、`MarqueeTextBlock alpha 0.0`；
+  t=0.1 → `SearchBoxGrid 0.0`、`AnimationGrid 1.0`、`MarqueeTextBlock 0.333`；
+  t=0.3 → `MarqueeTextBlock 1.0`。轨道求值正确。
+- `SettingsPage --state CommonStates=PointerOver`：**applied 0** —— 目标名（PointerOverBorder 等）
+  在 ListViewItem 控件模板里，我们的布局引擎还没展开系统控件模板 → ops 里没有这些名字。
+
+### unknown / 限制
+- **系统控件模板没展开**：`Button`/`ListViewItem`/`ToggleSwitch`/`CheckBox`/`RadioButton`/`Slider`/`TimePicker`/
+  `SplitView`/`ContentPresenter` 等的模板在 `Windows.UI.Xaml.Resources.dll` 的 221 个 XBF 里（含 generic.xaml），
+  还没接进 `xaml_scene.py` → 大多数动画目标匹配不到可见 op
+- 文本多为 `{Binding}`（ViewModel 值），我们还没取 → 很多页渲染出来是空文本
+- `VisualTransition`（状态间过渡）、主题过渡（`EntranceThemeTransition` 等）未实现
+- 初始 `VisualState` 选择（Normal）未实现：现在只能 `--state` 手动指定
+- 动画 `From` 省略时按当前值处理（已做）；`SplineDoubleKeyFrame` 的 KeySpline 未用（用默认 ease）
+
+### 下一步
+1. 从 `Windows.UI.Xaml.Resources.dll` 的 221 个 XBF 反出 **generic.xaml 控件模板**（Button/ListViewItem/ToggleSwitch…）
+   → 接进 `xaml_scene.py` 的模板展开 → 动画目标才能匹配到可见元素
+2. 取 `{Binding}` 的 ViewModel 值（至少把能静态确定的值接上）
+3. `VisualTransition` + 主题过渡

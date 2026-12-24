@@ -68,7 +68,20 @@ def color_of(v, ctx):
     """resolve a brush/color value to #AARRGGBB (or None)."""
     if v is None:
         return None
-    v = v.strip()
+    if isinstance(v, ET.Element):
+        tag = strip(v.tag)
+        if tag == 'SolidColorBrush':
+            return color_of(attr(v, 'Color'), ctx)
+        if tag == 'Color':
+            return (v.text or '').strip()
+        if tag == 'LinearGradientBrush':
+            stops = []
+            for st in v.iter():
+                if strip(st.tag) == 'GradientStop':
+                    stops.append((attr(st, 'Offset') or '0', attr(st, 'Color') or '#FFFFFFFF'))
+            return 'gradient:' + ';'.join('%s=%s' % (o, c) for o, c in stops)
+        return None
+    v = str(v).strip()
     m = re.match(r'^\{(?:StaticResource|ThemeResource)\s+([^}]+)\}', v)
     if m:
         key = m.group(1).strip()
@@ -375,6 +388,7 @@ def build(el, ctx, depth=0):
     if n.text.startswith('$'):
         n.text = n.text[1:]
     n.props = {
+        '_name': attr(el, 'Name') or attr(el, 'x:Name') or '',
         'Width': prop(el, 'Width', ctx), 'Height': prop(el, 'Height', ctx),
         'MinWidth': prop(el, 'MinWidth', ctx), 'MinHeight': prop(el, 'MinHeight', ctx),
         'MaxWidth': prop(el, 'MaxWidth', ctx), 'MaxHeight': prop(el, 'MaxHeight', ctx),
@@ -670,49 +684,340 @@ def text_width(s, px):
 
 # ----------------------------- draw ops -----------------------------
 
-def emit(n, ops):
+def emit(n, ops, cur_name=''):
     if n is None:
         return
     p = n.props
     tag = n.tag
+    nm = p.get('_name') or cur_name
+    def op(o):
+        o['name'] = nm
+        ops.append(o)
     # background / border
     bg = color_of(p.get('Background'), {'res': {}, 'dir': ''})
     br = color_of(p.get('BorderBrush'), {'res': {}, 'dir': ''})
     if bg and bg != '#00000000':
-        ops.append({'t': 'rect', 'x': n.x * SCALE, 'y': n.y * SCALE, 'w': n.w * SCALE, 'h': n.h * SCALE, 'fill': bg})
+        op({'t': 'rect', 'x': n.x * SCALE, 'y': n.y * SCALE, 'w': n.w * SCALE, 'h': n.h * SCALE, 'fill': bg})
     if br and br != '#00000000':
         bt = inset(p.get('BorderThickness'), (1, 1, 1, 1))
-        ops.append({'t': 'rect', 'x': n.x * SCALE, 'y': n.y * SCALE, 'w': n.w * SCALE, 'h': n.h * SCALE,
+        op({'t': 'rect', 'x': n.x * SCALE, 'y': n.y * SCALE, 'w': n.w * SCALE, 'h': n.h * SCALE,
                     'stroke': br, 'sw': max(bt) * SCALE})
     if tag == 'TextBlock':
         col = color_of(p.get('Foreground'), {'res': {}, 'dir': ''}) or '#FFFFFFFF'
-        ops.append({'t': 'text', 'x': n.x * SCALE, 'y': n.y * SCALE, 'w': n.w * SCALE, 'h': n.h * SCALE,
+        op({'t': 'text', 'x': n.x * SCALE, 'y': n.y * SCALE, 'w': n.w * SCALE, 'h': n.h * SCALE,
                     'text': n.text, 'size': f(p.get('FontSize'), 15) * SCALE, 'color': col,
                     'align': (p.get('TextAlignment') or 'Left').lower()})
     elif tag == 'Image':
         src = p.get('Source')
         if src and not str(src).startswith('{'):
-            ops.append({'t': 'img', 'x': n.x * SCALE, 'y': n.y * SCALE, 'w': n.w * SCALE, 'h': n.h * SCALE,
+            op({'t': 'img', 'x': n.x * SCALE, 'y': n.y * SCALE, 'w': n.w * SCALE, 'h': n.h * SCALE,
                         'src': str(src)})
     elif tag == 'Rectangle':
         fill = color_of(p.get('Fill'), {'res': {}, 'dir': ''})
         if fill:
-            ops.append({'t': 'rect', 'x': n.x * SCALE, 'y': n.y * SCALE, 'w': n.w * SCALE, 'h': n.h * SCALE,
+            op({'t': 'rect', 'x': n.x * SCALE, 'y': n.y * SCALE, 'w': n.w * SCALE, 'h': n.h * SCALE,
                         'fill': fill})
     elif tag == 'FontIcon':
         g = p.get('Glyph') or ''
         if g:
-            ops.append({'t': 'text', 'x': n.x * SCALE, 'y': n.y * SCALE, 'w': n.w * SCALE, 'h': n.h * SCALE,
+            op({'t': 'text', 'x': n.x * SCALE, 'y': n.y * SCALE, 'w': n.w * SCALE, 'h': n.h * SCALE,
                         'text': g, 'size': f(p.get('FontSize'), 16) * SCALE,
                         'color': color_of(p.get('Foreground'), {'res': {}, 'dir': ''}) or '#FFFFFFFF',
                         'align': 'center'})
     for k in n.kids:
-        emit(k, ops)
+        emit(k, ops, nm)
+
+
+
+# ----------------------------- XAML animations -----------------------------
+
+def _duration(v):
+    """'0:0:0.5' / '0:0:0.5' -> seconds"""
+    if v is None:
+        return None
+    v = str(v).strip()
+    if v in ('Automatic', 'Forever'):
+        return None
+    if ':' not in v:
+        try: return float(v)
+        except Exception: return None
+    parts = v.split(':')
+    try:
+        nums = [float(x) for x in parts]
+    except Exception:
+        return None
+    while len(nums) < 3:
+        nums.insert(0, 0.0)
+    return nums[0] * 3600 + nums[1] * 60 + nums[2]
+
+
+def _norm_prop(tp):
+    if not tp:
+        return None
+    t = str(tp)
+    if 'Opacity' in t: return 'opacity'
+    if 'TranslateTransform.Y' in t or t == 'Y': return 'dy'
+    if 'TranslateTransform.X' in t or t == 'X': return 'dx'
+    if 'ScaleX' in t: return 'sx'
+    if 'ScaleY' in t: return 'sy'
+    if 'Width' in t: return 'w'
+    if 'Height' in t: return 'h'
+    if 'Foreground' in t: return 'color'
+    if 'Background' in t or 'Fill' in t: return 'fill'
+    if 'BorderBrush' in t or 'Stroke' in t: return 'stroke'
+    if 'Visibility' in t: return 'vis'
+    if 'Margin' in t: return 'margin'
+    return None
+
+
+def _ease_of(anim):
+    """EasingFunction child -> (kind, mode)"""
+    for c in anim:
+        t = strip(c.tag)
+        if t.endswith('EasingFunction'):
+            for e in c:
+                et = strip(e.tag)
+                if 'Ease' in et:
+                    return et, (attr(e, 'EasingMode') or 'EaseOut')
+    return None, None
+
+
+def _num(v):
+    try:
+        return float(str(v).strip())
+    except Exception:
+        return None
+
+
+def _val_of(v):
+    """animation value -> number / color string"""
+    if v is None:
+        return None
+    s = str(v).strip()
+    n = _num(s)
+    if n is not None:
+        return n
+    if s.startswith('#') or s in ('Transparent', 'Black', 'White'):
+        return s
+    m = re.match(r'^\{(?:StaticResource|ThemeResource)\s+([^}]+)\}', s)
+    if m:
+        return s
+    return s
+
+
+def parse_anim(anim, out):
+    """parse one animation element into a track dict."""
+    tn = attr(anim, 'TargetName')
+    tp = attr(anim, 'TargetProperty')
+    if not tn or not tp:
+        return
+    prop = _norm_prop(tp)
+    if prop is None:
+        return
+    tag = strip(anim.tag)
+    keys = []
+    ease_kind = ease_mode = None
+    if tag in ('DoubleAnimation', 'ColorAnimation'):
+        dur = _duration(attr(anim, 'Duration')) or 0.0
+        frm = _num(attr(anim, 'From'))
+        to = _num(attr(anim, 'To'))
+        if tag == 'ColorAnimation':
+            frm = _val_of(attr(anim, 'From')); to = _val_of(attr(anim, 'To'))
+        if to is not None:
+            keys.append([0.0, frm if frm is not None else None])
+            keys.append([dur, to])
+        ease_kind, ease_mode = _ease_of(anim)
+    elif tag in ('DoubleAnimationUsingKeyFrames', 'ColorAnimationUsingKeyFrames',
+                 'ObjectAnimationUsingKeyFrames', 'PointAnimationUsingKeyFrames'):
+        for kf in anim.iter():
+            kt = strip(kf.tag)
+            if not kt.endswith('KeyFrame'):
+                continue
+            t = _duration(attr(kf, 'KeyTime'))
+            if t is None:
+                t = 0.0
+            v = attr(kf, 'Value')
+            if v is None:
+                for c in kf:
+                    if strip(c.tag).endswith('Value'):
+                        for cc in c:
+                            v = attr(cc, 'Color') or attr(cc, 'Value') or (cc.text or '')
+                            break
+                        break
+            keys.append([t, _val_of(v)])
+    else:
+        return
+    if keys:
+        out.append({'target': tn, 'prop': prop, 'keys': keys,
+                    'ease': ease_kind, 'easeMode': ease_mode})
+
+
+def collect_states(el, out):
+    """find VisualStateGroup elements anywhere -> [{group, states:[{name,tracks}]}]"""
+    for c in el:
+        tag = strip(c.tag)
+        if is_prop(tag) and tag.endswith('VisualStateGroups'):
+            for g in c:
+                if strip(g.tag) != 'VisualStateGroup':
+                    continue
+                gname = attr(g, 'Name') or attr(g, 'x:Name') or ''
+                states = []
+                st_list = []
+                for st in g:
+                    t = strip(st.tag)
+                    if t.endswith('.States') or t == 'States':
+                        st_list.extend([x for x in st if strip(x.tag) == 'VisualState'])
+                    elif t == 'VisualState':
+                        st_list.append(st)
+                for st in st_list:
+                    sname = attr(st, 'Name') or attr(st, 'x:Name') or ''
+                    tracks = []
+                    for sb in st:
+                        if strip(sb.tag) == 'VisualState.Storyboard':
+                            for sbx in sb:
+                                if strip(sbx.tag) == 'Storyboard':
+                                    for a in sbx.iter():
+                                        at = strip(a.tag)
+                                        if at in ('DoubleAnimation', 'DoubleAnimationUsingKeyFrames',
+                                                  'ObjectAnimationUsingKeyFrames', 'ColorAnimation',
+                                                  'ColorAnimationUsingKeyFrames'):
+                                            parse_anim(a, tracks)
+                    states.append({'name': sname, 'tracks': tracks})
+                if states:
+                    out.append({'group': gname, 'states': states})
+        else:
+            collect_states(c, out)
+
+
+
+# ----------------------------- animation evaluation -----------------------------
+
+def _ease_apply(p, kind, mode):
+    """apply an XAML easing function (EaseOut default)."""
+    if p <= 0: return 0.0
+    if p >= 1: return 1.0
+    if not kind:
+        return p
+    if 'Quadratic' in kind:
+        if mode == 'EaseIn': return p * p
+        if mode == 'EaseInOut':
+            return 2 * p * p if p < 0.5 else 1 - 2 * (1 - p) * (1 - p)
+        return 1 - (1 - p) * (1 - p)
+    if 'Cubic' in kind:
+        if mode == 'EaseIn': return p * p * p
+        if mode == 'EaseInOut':
+            return 4 * p * p * p if p < 0.5 else 1 - 4 * (1 - p) ** 3
+        return 1 - (1 - p) ** 3
+    if 'Sine' in kind:
+        import math
+        if mode == 'EaseIn': return 1 - math.cos(p * math.pi / 2)
+        if mode == 'EaseInOut': return 0.5 - 0.5 * math.cos(p * math.pi)
+        return math.sin(p * math.pi / 2)
+    return p
+
+
+def eval_track(track, t, cur=None):
+    """evaluate one track at time t -> value or None."""
+    keys = track.get('keys') or []
+    if not keys:
+        return None
+    if len(keys) == 1:
+        return keys[0][1] if t >= keys[0][0] else None
+    # sort by time; a None "from" means "start from the current value"
+    ks = sorted(keys, key=lambda k: k[0])
+    if ks[0][1] is None:
+        ks[0][1] = cur
+    first = ks[0]
+    if t <= first[0]:
+        return first[1]
+    for i in range(1, len(ks)):
+        a, b = ks[i - 1], ks[i]
+        if t <= b[0]:
+            if a[1] is None or b[1] is None:
+                return b[1] if b[1] is not None else a[1]
+            if not isinstance(a[1], (int, float)) or not isinstance(b[1], (int, float)):
+                return b[1]
+            span = b[0] - a[0]
+            p = 0.0 if span <= 0 else (t - a[0]) / span
+            e = _ease_apply(p, track.get('ease'), track.get('easeMode'))
+            return a[1] + (b[1] - a[1]) * e
+    return ks[-1][1]
+
+
+
+
+def _anim_color(v):
+    """resolve a ThemeResource/StaticResource color in an animation value."""
+    if not isinstance(v, str):
+        return v
+    m = re.match(r'^\{(?:ThemeResource|StaticResource)\s+([^}]+)\}', v.strip())
+    if not m:
+        return v
+    key = m.group(1).strip()
+    th, _ = load_system_theme()
+    e = th.get(key)
+    if isinstance(e, dict):
+        val = e.get('v')
+        if isinstance(val, str) and val.startswith('#'):
+            return val
+    return v
+
+def apply_state(scene, group, state, t):
+    """apply the tracks of one VisualState at time t to the scene ops."""
+    ops = scene.get('ops') or []
+    byname = {}
+    for i, o in enumerate(ops):
+        n = o.get('name') or ''
+        if n:
+            byname.setdefault(n, []).append(i)
+    applied = 0
+    for g in scene.get('states') or []:
+        if group and g.get('group') != group:
+            continue
+        for st in g.get('states') or []:
+            if state and st.get('name') != state:
+                continue
+            for tr in st.get('tracks') or []:
+                for idx in byname.get(tr['target'], []):
+                    o = ops[idx]
+                    prop = tr['prop']
+                    cur = 1.0 if prop == 'opacity' else (o.get('x', 0) if prop == 'dx' else
+                          o.get('y', 0) if prop == 'dy' else None)
+                    v = eval_track(tr, t, cur)
+                    if v is None:
+                        continue
+                    if prop == 'opacity':
+                        o['alpha'] = float(v)
+                    elif prop == 'dx':
+                        o['x'] = o.get('x', 0) + float(v)
+                    elif prop == 'dy':
+                        o['y'] = o.get('y', 0) + float(v)
+                    elif prop == 'w':
+                        o['w'] = float(v)
+                    elif prop == 'h':
+                        o['h'] = float(v)
+                    elif prop == 'fill' and isinstance(v, str):
+                        o['fill'] = _anim_color(v)
+                    elif prop == 'color' and isinstance(v, str):
+                        o['color'] = _anim_color(v)
+                    elif prop == 'stroke' and isinstance(v, str):
+                        o['stroke'] = _anim_color(v)
+                    elif prop == 'vis':
+                        o['hidden'] = 1 if str(v).lower() in ('collapsed', '0', 'false') else 0
+                    applied += 1
+    return applied
 
 
 def main():
-    src = sys.argv[1]
-    out = sys.argv[2] if len(sys.argv) > 2 else src.rsplit('.', 1)[0] + '.scene.json'
+    args = [a for a in sys.argv[1:]]
+    state_arg = None
+    t_arg = 0.0
+    if '--state' in args:
+        i = args.index('--state'); state_arg = args[i + 1]; del args[i:i + 2]
+    if '--t' in args:
+        i = args.index('--t'); t_arg = float(args[i + 1]); del args[i:i + 2]
+    src = args[0]
+    out = args[1] if len(args) > 1 else src.rsplit('.', 1)[0] + '.scene.json'
     el = ET.parse(src).getroot()
     ctx = {'res': {}, 'dir': os.path.dirname(os.path.abspath(src)), 'tpl_el': None}
     for c in el:
@@ -727,8 +1032,15 @@ def main():
     layout(root, 0, 0, LOGICAL_W, LOGICAL_H)
     ops = []
     emit(root, ops)
+    states = []
+    collect_states(el, states)
     scene = {'w': 1080, 'h': 1920, 'bg': DEFAULT_BG, 'ops': ops,
+             'states': states,
              'source': 'XAML: %s' % os.path.relpath(src, ROOT)}
+    if state_arg:
+        grp, _, st = state_arg.partition('=')
+        n = apply_state(scene, grp or None, st or None, t_arg)
+        scene['anim_applied'] = {'group': grp, 'state': st, 't': t_arg, 'n': n}
     json.dump(scene, open(out, 'w', encoding='utf-8'), ensure_ascii=False)
     print(out, 'ops', len(ops))
 
