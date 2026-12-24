@@ -133,3 +133,23 @@
 - 模板里的 `VisualState` 动画（PointerOver/Pressed）现在能解析，但还没和 `--state` 的组名对上（SettingsPage 的
   PointerOver 是 ListViewItem 模板里的 CommonStates，同名组在不同模板里重复）
 - 文本 Binding 仍未取值
+
+---
+
+## 自定义 UserControl 展开（2026-12-24 第三轮）
+
+- `CortanaWindow.xaml` → `local:Chrome` 的 `Style TargetType="local:Chrome"` 模板其实**已经**展开了
+  （Page → Grid → ChromeRoot → ChromeParentGrid → SplitViewControl / SticHost），之前只有 2 ops 是因为
+  模板里的子控件（`GreetingsControl`、`SearchBoxControl`、`HomeburgerMenuControl`、`SpeechTextInputControl`…）
+  是自定义 `UserControl`，没有展开
+- 实现：`_custom_control_file(tag, ctx)` 按类型名找同目录 / `Views` / `Controls` / `UserControls` / `View`
+  下的 `<Tag>.xaml`，用该文件的 root 展开（保留实例的 Width/Height/Margin/Alignment/Grid.*/Opacity）
+- 实测：`CortanaWindow` 2 → **15 ops**（GreetingLine1/2、HeaderTextBlock、ContentDimmer、SearchTextBox、
+  SpeechButton、STICGrid、SearchBoxGrid、AnimationGrid…）
+- 渲染出来仍偏黑：文案全是 `{Binding}`（空），背景 `#FF000000`；`GreetingLine` 等文本还没值
+
+## 仍未解决
+- 文本 `{Binding}` 未取值（Cortana 页面大面积空文本）
+- 模板里 Grid 列宽/对齐/边距还不准（ToggleSwitch 位置偏右上、尺寸偏大）
+- 同名 `CommonStates` 组在多个模板里重复，`--state` 会命中多个
+- Chrome 模板里的 `SpeechTextInputControl` 等仍是空壳（未展开或内容为空）

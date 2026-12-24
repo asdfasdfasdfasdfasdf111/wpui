@@ -428,6 +428,28 @@ def build(el, ctx, depth=0):
                 built.props['_templated'] = True
                 return built
 
+    # custom UserControl (e.g. local:Chrome / GreetingsControl / SearchBoxControl) -> its XAML file
+    if tpl is None and tag not in _KNOWN_TAGS:
+        cf = _custom_control_file(tag, ctx)
+        if cf:
+            try:
+                cel = ET.parse(cf).getroot()
+                cctx = dict(ctx)
+                cctx['dir'] = os.path.dirname(cf)
+                cctx['tpl_el'] = el
+                cctx['_tpl_stack'] = tstack + [tag]
+                built = build(cel, cctx, depth + 1)
+                if built is not None:
+                    for k in ('Width', 'Height', 'Margin', 'HorizontalAlignment', 'VerticalAlignment',
+                              'Grid.Row', 'Grid.Column', 'Grid.RowSpan', 'Grid.ColumnSpan', 'Opacity'):
+                        v = prop(el, k, ctx)
+                        if v is not None:
+                            built.props[k] = v
+                    built.props['_custom'] = True
+                    return built
+            except Exception:
+                pass
+
     # known container/leaf types
     if tag in ('UserControl', 'Page', 'ContentControl', 'ContentPresenter'):
         content = None
@@ -497,6 +519,39 @@ def build(el, ctx, depth=0):
     if tag == 'TextBlock' and n.props.get('Foreground') is None:
         n.props['Foreground'] = '#FFFFFFFF'
     return n
+
+
+_KNOWN_TAGS = {
+    'Grid', 'StackPanel', 'Border', 'TextBlock', 'Image', 'Rectangle', 'FontIcon', 'Button',
+    'ContentPresenter', 'ContentControl', 'UserControl', 'Page', 'ScrollViewer', 'Canvas',
+    'Ellipse', 'Line', 'Path', 'Run', 'Binding', 'VisualStateManager', 'ItemsControl',
+    'ListView', 'GridView', 'ListViewItem', 'GridViewItem', 'ToggleSwitch', 'CheckBox',
+    'RadioButton', 'Slider', 'TextBox', 'ComboBox', 'TimePicker', 'DatePicker', 'Pivot',
+    'AutoSuggestBox', 'HyperlinkButton', 'RepeatButton', 'ToggleButton', 'AppBarButton',
+    'MenuFlyoutItem', 'Flyout', 'FlyoutPresenter', 'ContentDialog', 'Storyboard',
+    'VisualState', 'VisualStateGroup', 'VisualTransition', 'DoubleAnimation',
+    'ObjectAnimationUsingKeyFrames', 'DoubleAnimationUsingKeyFrames', 'DiscreteObjectKeyFrame',
+    'DiscreteDoubleKeyFrame', 'SplineDoubleKeyFrame', 'LinearDoubleKeyFrame', 'SolidColorBrush',
+    'LinearGradientBrush', 'GradientStop', 'Color', 'Double', 'Thickness', 'Style', 'Setter',
+    'ControlTemplate', 'DataTemplate', 'ResourceDictionary', 'TranslateTransform',
+    'CompositeTransform', 'ScaleTransform', 'RotateTransform', 'RenderTransform',
+    'RectangleGeometry', 'EasingFunction', 'QuadraticEase', 'CubicEase', 'SineEase',
+    'ThemeTransition', 'EntranceThemeTransition', 'AddDeleteThemeTransition',
+    'ReorderThemeTransition', 'ContentThemeTransition', 'FadeInThemeAnimation',
+    'FadeOutThemeAnimation', 'PointerDownThemeAnimation', 'PointerUpThemeAnimation',
+}
+
+
+def _custom_control_file(tag, ctx):
+    """custom UserControl type -> its own XAML file (e.g. Views/GreetingsControl.xaml)."""
+    d = ctx.get('dir') or ''
+    cands = [d, os.path.join(d, 'Views'), os.path.join(d, 'Controls'), os.path.join(d, 'UserControls'),
+             os.path.join(d, 'View')]
+    for base in cands:
+        p = os.path.join(base, tag + '.xaml')
+        if os.path.isfile(p):
+            return p
+    return None
 
 
 def _grid_defs(el, kind):
