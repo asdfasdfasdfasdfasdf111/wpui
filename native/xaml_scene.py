@@ -84,6 +84,49 @@ def pri_text_map():
     return _PRI_TEXT
 
 
+_PRI_FUZZY = None
+
+
+def pri_lookup(text):
+    """x:Uid $English text -> zh-CN. Exact match first; if the XAML snapshot wording
+    drifted from the PRI (e.g. 'break through' vs 'ring through'), accept a very close
+    match (difflib ratio >= 0.85) -- marked inferred in uix/pri-format.md."""
+    global _PRI_FUZZY
+    t = (text or '').strip()
+    m = pri_text_map()
+    if t in m:
+        return m[t]
+    if _PRI_FUZZY is None:
+        try:
+            import sys as _sys
+            _sys.path.insert(0, os.path.join(ROOT, 'uix'))
+            import pri
+            d = open(os.path.join(ROOT, 'uix', 'pri', 'Cortana.pri'), 'rb').read()
+            blocks = pri.strings(d)
+            en = zh = None
+            for i, b in enumerate(blocks):
+                if len(b) == 3 and b and i > 0 and len(blocks[i - 1]) > 10:
+                    if b[0] == 'en-US':
+                        en = blocks[i - 1]
+                    elif b[0] == 'zh-CN':
+                        zh = blocks[i - 1]
+            _PRI_FUZZY = list(zip(en, zh)) if en and zh else []
+        except Exception:
+            _PRI_FUZZY = []
+    try:
+        import difflib
+        best = None
+        for a, b in _PRI_FUZZY:
+            r = difflib.SequenceMatcher(None, t, (a or '').strip()).ratio()
+            if best is None or r > best[0]:
+                best = (r, b)
+        if best and best[0] >= 0.85 and best[1]:
+            return best[1].strip()
+    except Exception:
+        pass
+    return None
+
+
 # ---- reversed control templates from Windows.UI.Xaml.Resources.dll (uix/xamlres) ----
 _theme_idx = None
 _theme_cache = {}
@@ -495,9 +538,45 @@ def build(el, ctx, depth=0):
                 break
         if content is None:
             content = children_of(el)
-        if not content and ctx.get('tpl_el') is not None:
+        textnode = None
+        if not content:
+            # Content="{TemplateBinding Header}" / Content="text" -> a text block
+            cv = prop(el, 'Content', ctx)
+            if isinstance(cv, ET.Element):
+                content = [cv]
+            elif isinstance(cv, str) and cv.strip():
+                t = cv.strip()
+                if t.startswith('$'):
+                    t = t[1:]
+                    m = pri_lookup(t)
+                    if m:
+                        t = m
+                textnode = Node('TextBlock', el)
+                textnode.text = t
+                textnode.props = {
+                    '_name': '', 'Width': prop(el, 'Width', ctx), 'Height': prop(el, 'Height', ctx),
+                    'MinWidth': None, 'MinHeight': None, 'MaxWidth': None, 'MaxHeight': None,
+                    'Margin': prop(el, 'Margin', ctx), 'Padding': None,
+                    'HorizontalAlignment': prop(el, 'HorizontalAlignment', ctx),
+                    'VerticalAlignment': prop(el, 'VerticalAlignment', ctx),
+                    'Background': None, 'Foreground': prop(el, 'Foreground', ctx),
+                    'BorderBrush': None, 'BorderThickness': None, 'CornerRadius': None, 'Opacity': None,
+                    'FontSize': prop(el, 'FontSize', ctx), 'FontWeight': prop(el, 'FontWeight', ctx),
+                    'TextAlignment': None, 'TextWrapping': prop(el, 'TextWrapping', ctx),
+                    'Grid.Row': None, 'Grid.Column': None, 'Grid.RowSpan': None, 'Grid.ColumnSpan': None,
+                    'Orientation': None, 'Spacing': None, 'Source': None, 'Glyph': None,
+                    'Fill': None, 'Stroke': None, 'RadiusX': None, 'Stretch': None,
+                    'RowDefinitions': [], 'ColumnDefinitions': [],
+                }
+                if textnode.props['FontSize'] is None:
+                    textnode.props['FontSize'] = '15'
+                if textnode.props['Foreground'] is None:
+                    textnode.props['Foreground'] = '#FFFFFFFF'
+        if textnode is None and not content and ctx.get('tpl_el') is not None:
             content = children_of(ctx['tpl_el'])
-        if content:
+        if textnode is not None:
+            n.kids = [textnode]
+        elif content:
             n.kids = [build(content[0], ctx, depth + 1)]
         n.props['_content'] = True
     else:
@@ -526,7 +605,7 @@ def build(el, ctx, depth=0):
         n.text = (t or '')
     if n.text.startswith('$'):
         n.text = n.text[1:]
-        t = pri_text_map().get(n.text.strip())
+        t = pri_lookup(n.text)
         if t:
             n.text = t
     n.props = {

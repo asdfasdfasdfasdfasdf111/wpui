@@ -94,3 +94,17 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 
 **仍未解**（优先级降低）：res_map2 的 name_idx ↔ item index 映射（现在不需要它了）；
 `AutoReplyHeader` 等少数 `$Key` 文本在 en 块里找不到（可能值就是键名）。
+
+## 19:30 补：`Content="{TemplateBinding Header}"` 文本 + PRI 解码修正
+
+- **模板里的 Header/Content 文本**：ToggleSwitch 模板里 `HeaderContentPresenter` 有 `Content="{TemplateBinding Header}"`
+  → 以前 ContentPresenter 只取子元素，Header 属性不显示；现在 `build()` 对 ContentPresenter 读 `Content`：
+  字符串 → 造一个 TextBlock 子节点（继承 FontSize/Foreground/Margin/对齐），元素 → build；
+  然后 `$` 文本走 PRI 映射。QuietHoursPage 35 → **45 ops**（立即 / 自动规则 / 开始时间 / 结束时间 / 特许名单 / 呼叫 / 短信…）
+- **`$` 文本与 PRI 英文块不完全一致**（XAML 快照旧措辞）：`People on the list break through` vs PRI `…ring through`、
+  `Anyone breaks through if they call 2 times in 3 minutes` vs `Anyone rings through if they call twice in 3 minutes`
+  → `pri_lookup()` 加 difflib 兜底（ratio ≥ 0.85，标 inferred）
+- **PRI 解码修正**（`uix/pri.py::_decode`）：之前把 UTF-16LE 中文（如 `ea 81 a8 52 c4 89 19 52` = 自动规则）误判成 UTF-8
+  → 规则改为：UTF-8 合法且无控制字符 → UTF-8；否则偶数长 → UTF-16LE；再否则 best effort
+- 现在 QuietHoursPage 45 ops 里 16/18 条文本是中文；剩 `Callers on the list break through`、`AutoReplyHeader`
+  （en 块里没有对应条目，保持英文）

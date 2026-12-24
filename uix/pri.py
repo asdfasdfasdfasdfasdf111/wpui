@@ -74,20 +74,31 @@ def dataitems(d):
     return res
 
 
+def _bad(s):
+    return ('\ufffd' in s) or any(ord(c) < 0x20 and c not in '\t\n\r' for c in s)
+
+
 def _decode(b):
-    """Decode one item: UTF-8 if valid and has no NUL; else UTF-16LE when even."""
+    """Decode one item: UTF-8 if valid and control-char-free; else UTF-16LE (even length);
+    else best effort. (UTF-16LE CJK like '自动规则' = ea 81 a8 52 c4 89 19 52 is valid UTF-8
+    but contains control chars, so the control check catches it.)"""
     b = b.rstrip(b'\0')
     if not b:
         return ''
-    if len(b) % 2 == 0 and (b'\x00' in b):
-        return b.decode('utf-16le', 'ignore')
+    u = None
     try:
-        s = b.decode('utf-8')
-        if '\ufffd' not in s:
-            return s
+        u = b.decode('utf-8')
+        if not _bad(u):
+            return u
     except Exception:
-        pass
-    return b.decode('utf-16le', 'ignore') if len(b) % 2 == 0 else b.decode('utf-8', 'replace')
+        u = None
+    if len(b) % 2 == 0:
+        w = b.decode('utf-16le', 'ignore')
+        if not _bad(w):
+            return w
+    if u is not None:
+        return u
+    return b.decode('utf-8', 'replace')
 
 
 def strings(d):
