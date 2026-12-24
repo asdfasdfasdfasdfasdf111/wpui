@@ -446,9 +446,12 @@ static void draw_start(SDL_Renderer *ren) {
 
 static void draw_app(SDL_Renderer *ren) {
     SDL_SetRenderDrawColor(ren, 0, 0, 0, 255); SDL_RenderClear(ren);
+    /* app page: only reversed data is drawn here -- the app's zh-hans display name
+       (uix/appnames.json) and its Square150x150Logo tile art (appx manifest).
+       No self-authored placeholder text: the real page content is the original
+       XAML/UIX tree, which is not wired into this view yet. */
     Item *it = &items[app_open];
-    draw_text(ren, g_face, "<", 24, 84, 44, 255, 255, 255);
-    draw_text(ren, g_face, it->label, 110, 84, 44, 255, 255, 255);
+    draw_text(ren, g_face, it->label, 60, 84, 44, 255, 255, 255);
     if (it->img[0]) {
         SDL_Surface *s = load_png(it->img);
         if (s) {
@@ -460,8 +463,6 @@ static void draw_app(SDL_Renderer *ren) {
             SDL_DestroyTexture(t); SDL_FreeSurface(s);
         }
     }
-    draw_text(ren, g_face, "app page (UIX tree)", 60, 860, 30, 160, 160, 160);
-    draw_text(ren, g_face, "tap < to go back", 60, 910, 26, 120, 120, 120);
 }
 
 static void draw_ops(SDL_Renderer *ren) {

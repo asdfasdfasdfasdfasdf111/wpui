@@ -165,3 +165,10 @@ fca55e1b… → （未找到）
 - 阻塞：系统控件模板（Button/ListViewItem/ToggleSwitch…）还没展开 → 大多数动画目标匹配不到可见 op；
   文本多为 Binding（空）；VisualTransition / 主题过渡未实现；初始状态选择未实现
 - 下一步：从 `Windows.UI.Xaml.Resources.dll` 的 221 个 XBF 反出 generic.xaml 控件模板
+
+## app 页占位清理（2026-12-24）
+
+`draw_app()` 里原来的自造占位文案（`app page (UIX tree)` / `tap < to go back` / `<`）已删除 —— 按铁律
+UI 层不允许自有内容。现在 app 页只画逆向数据：app 的 zh-hans 显示名（`uix/appnames.json`）+ 该 app 的
+`Square150x150Logo` 磁贴图（appx manifest）。真实页面内容（原版 XAML/UIX 树）还没接进来，所以页面其余为空。
+返回操作仍是点击顶部区域（y<160）回到开始屏（无自造文字）。
