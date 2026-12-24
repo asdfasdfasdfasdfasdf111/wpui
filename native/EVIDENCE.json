@@ -2,27 +2,82 @@
   "schema": "wpui-evidence/1",
   "note": "每一个出现在渲染器/场景里的数字或字符串，都必须在这里登记来源。kind: observed / inferred / unknown。unknown 只允许作为占位，交付时要显式说明。",
   "entries": [
-    {"id": "tile_logo_scale", "value": "整格铺满 (scale = tile size)", "where": "main.c draw_start()",
-     "kind": "inferred", "source": "appx AppxManifest.xml Square150x150Logo（150/300px 资产对应 150×150 磁贴）；WP 用整格"},
-    {"id": "tile_text_anchor", "value": "lb（左下）", "where": "scene_final.json text_anchor",
-     "kind": "observed", "source": "uix/trees/TILETEMPLATEDEFAULT.json n7 ShortNameTextPanel Alignment=[1,3]；n8 ShortNameText"},
-    {"id": "tile_badge_anchor", "value": "rb（右下）", "where": "scene_final.json badge_anchor",
-     "kind": "observed", "source": "uix/trees/TILETEMPLATEDEFAULT.json n6 BadgeCountOrGlyph Alignment=[3,3]"},
-    {"id": "alignment_enum", "value": "Near=1 Center=2 Far=3 Fill=4", "where": "tpl_anchors() 解码",
-     "kind": "inferred", "source": "Zune 4.8 Microsoft.Iris.Layout.Alignment 枚举（WP 1289 未单独验）"},
-    {"id": "tile_positions", "value": "20 块 Column/Row/Size", "where": "scene_final.json x/y/w/h",
-     "kind": "observed", "source": "shell/LayoutModification.xml（镜像 ProgramData 的 StartLayout 包）"},
-    {"id": "tile_span", "value": "1x1=CellSize{1,1}; 2x2/4x2/6x2 由 TILETEMPLATEFOLDER CellSize 常量", "where": "scene_final.py TPL",
-     "kind": "observed", "source": "uix/startgrid.md + trees/GRIDCELL.json / TILETEMPLATEFOLDER"},
-    {"id": "grid_cell_px", "value": "171px @1080（CELL 76@480 × 2.25）", "where": "scene_final.py CELL",
-     "kind": "unknown", "source": "uix_layout 的 480×800 画布是假设；真值 CellPixelSize/CellsPerRow 由 native StartUI 赋值（UIB 里没有，startgrid.md）"},
-    {"id": "tile_label_fontsize", "value": "16/22 px（占位）", "where": "main.c draw_start() fs",
-     "kind": "unknown", "source": "模板树写 FontSize=?static.TileTemplateTileTitleFontSize（未解）"},
-    {"id": "accent_color", "value": "#0078D4（占位）", "where": "scene_final.py color",
-     "kind": "unknown", "source": "PhoneAccentColor 不在 theme.json 的 29 个 Phone*Color 里（未找到）"},
-    {"id": "statusbar_layout", "value": "时钟 24,58/28px；信号 4 条；电池 W-90,40,44,22", "where": "main.c draw_start()",
-     "kind": "unknown", "source": "还没从 SYSTEMTRAY/STATUSTRAY 树里推（trees/SYSTEMTRAY.json 有 28 节点）"},
-    {"id": "clock_text", "value": "\"14:26\" 写死", "where": "main.c draw_start()",
-     "kind": "unknown", "source": "应该用系统时间（尚未接）"}
+    {
+      "id": "tile_logo_scale",
+      "value": "整格铺满 (scale = tile size)",
+      "where": "main.c draw_start()",
+      "kind": "inferred",
+      "source": "appx AppxManifest.xml Square150x150Logo（150/300px 资产对应 150×150 磁贴）；WP 用整格"
+    },
+    {
+      "id": "tile_text_anchor",
+      "value": "lb（左下）",
+      "where": "scene_final.json text_anchor",
+      "kind": "observed",
+      "source": "uix/trees/TILETEMPLATEDEFAULT.json n7 ShortNameTextPanel Alignment=[1,3]；n8 ShortNameText"
+    },
+    {
+      "id": "tile_badge_anchor",
+      "value": "rb（右下）",
+      "where": "scene_final.json badge_anchor",
+      "kind": "observed",
+      "source": "uix/trees/TILETEMPLATEDEFAULT.json n6 BadgeCountOrGlyph Alignment=[3,3]"
+    },
+    {
+      "id": "alignment_enum",
+      "value": "Near=1 Center=2 Far=3 Fill=4",
+      "where": "tpl_anchors() 解码",
+      "kind": "inferred",
+      "source": "Zune 4.8 Microsoft.Iris.Layout.Alignment 枚举（WP 1289 未单独验）"
+    },
+    {
+      "id": "tile_positions",
+      "value": "20 块 Column/Row/Size",
+      "where": "scene_final.json x/y/w/h",
+      "kind": "observed",
+      "source": "shell/LayoutModification.xml（镜像 ProgramData 的 StartLayout 包）"
+    },
+    {
+      "id": "tile_span",
+      "value": "1x1=CellSize{1,1}; 2x2/4x2/6x2 由 TILETEMPLATEFOLDER CellSize 常量",
+      "where": "scene_final.py TPL",
+      "kind": "observed",
+      "source": "uix/startgrid.md + trees/GRIDCELL.json / TILETEMPLATEFOLDER"
+    },
+    {
+      "id": "grid_cell_px",
+      "value": "171px @1080（CELL 76@480 × 2.25）",
+      "where": "scene_final.py CELL",
+      "kind": "unknown",
+      "source": "uix_layout 的 480×800 画布是假设；真值 CellPixelSize/CellsPerRow 由 native StartUI 赋值（UIB 里没有，startgrid.md）"
+    },
+    {
+      "id": "tile_label_fontsize",
+      "value": "16/22 px（占位）",
+      "where": "main.c draw_start() fs",
+      "kind": "unknown",
+      "source": "模板树写 FontSize=?static.TileTemplateTileTitleFontSize（未解）"
+    },
+    {
+      "id": "accent_color",
+      "value": "#0078D4（占位）",
+      "where": "scene_final.py color",
+      "kind": "unknown",
+      "source": "PhoneAccentColor 不在 theme.json 的 29 个 Phone*Color 里（未找到）"
+    },
+    {
+      "id": "statusbar_layout",
+      "value": "时钟 24,58/28px；信号 4 条；电池 W-90,40,44,22",
+      "where": "main.c draw_start()",
+      "kind": "unknown",
+      "source": "还没从 SYSTEMTRAY/STATUSTRAY 树里推（trees/SYSTEMTRAY.json 有 28 节点）"
+    },
+    {
+      "id": "clock_text",
+      "value": "系统本地时间 strftime(\"%H:%M\")",
+      "where": "main.c draw_start()",
+      "kind": "observed",
+      "source": "系统时钟（原占位 \"14:26\" 已删；WP 状态栏时钟即系统时间）"
+    }
   ]
 }

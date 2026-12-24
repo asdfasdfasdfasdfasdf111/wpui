@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#include <time.h>
 
 #define MAXITEMS 256
 
@@ -425,7 +426,13 @@ static void draw_start(SDL_Renderer *ren) {
             SDL_DestroyTexture(tex);
         }
     }
-    draw_text(ren, g_face, "14:26", 24, 58, 28, 255, 255, 255);
+    {   /* status-bar clock = system local time (was a hardcoded placeholder) */
+        time_t now = time(NULL);
+        struct tm *tm = localtime(&now);
+        char hhmm[16] = "14:26";
+        if (tm) strftime(hhmm, sizeof hhmm, "%H:%M", tm);
+        draw_text(ren, g_face, hhmm, 24, 58, 28, 255, 255, 255);
+    }
     /* status bar: signal bars + battery (top-right) */
     for (int i = 0; i < 4; i++) {
         int bh = 8 + i * 5;
