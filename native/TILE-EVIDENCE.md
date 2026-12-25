@@ -57,3 +57,21 @@
 - **未解**：数值。表前面是一大块 float 常量池（从 0x1ad8 往回 400+ 个 float：9.0/18.0/23.0/11.0/0.0/-36.0…），
   但**不是**和 35 个名字 1:1 对齐（Margins 类常量应至少 4 个 float），所以还不能认一个值给 `TileTemplateTileTitleFontSize`
   → `tile_label_fontsize` 仍是 unknown（渲染器里 16/22px 的占位要留着并说明）
+
+## 2026-12-26 01:15：`?static.TileTemplate*` 常量表所在的 blob 定性了
+
+- `uix/sysui/blobs/ShellControlsAssets1080x1920/uib_00.bin` 的 header：`UIB\x1a`, version 0x509,
+  `objectStart = objectEnd = 8259`，`uri = res://ShellControlsAssets1080x1920!_DataTable.uib` → **它是个纯 DataTable**
+  （没有对象代码，只有数据），不是代码 blob
+- 数据从 0x48 起，**35 个静态属性名在 0x1ad8..0x2039**（2 字节头 `len|0x8000` + 名字；
+  从 `BadgeGlyphImageSize` 到 `QuickLaunchGridCellSize`，含 `TileTemplateTileTitleFontSize`）；
+  名字表后面全是 0
+- 名字表前面（0x1000..0x1ad8）是一大段 float（694 个）：0x1a00 之后能看到像 Margins 的 4 连组
+  （`[0,23,23,0]`, `[0,18,23,0]`, `[0,23,23,-36]` …）与单值（23 / 18 / 9 / 25.875 / 27.9 / 37.8 / 16 …）
+- 现有的 `uix_sections.parse_datatable()`（= uib_47.bin 那种 PushConstant 常量表的布局）**套不上**：
+  它按 `u16 count + u32 offsets[count+1]` 读，读出来 offsets 越界（8270 > 8259）
+  → 这是**另一种 DataTable 口味**（编译后的 markup DataTable：头部有
+  `01 00 03 00 00 00 …`、字节码样数据 `0a 01 42 03 26 48 01 00 00 00 09 01 …` + u16 表）
+- **所以 `TileTemplateTileTitleFontSize` 的数值仍未拿到**（EVIDENCE unknown 继续留着）。
+  下一步：解这种 markup DataTable 的布局（和 uib_47 的 PushConstant 表不是一套），
+  或者按 float 池的形状对齐（哪些名字是 4 float 的 Margins、哪些是 Size 的 2 float）——但必须先有「形状表」证明，不能猜。
