@@ -172,3 +172,18 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 - 试了「长度+首字符」去池里对名字：只有 4 条能对上（`ContextMenu_TabletMode_OpenNewWindow`、
   `ContactReminder_Error_ContactHandleNotResolved` ×3…）→ **对不齐，字段解释可能不对**（或长度不是名字长）
 - 仍未解：hnames 记录格式 & name_id ↔ 池 index。x:Uid-only 文本继续空着
+
+## 26 日 07:25：Calculator 的 hnames 记录对上了（`(u16 长度, u16 首字符, …)`）
+
+在最小的 `Microsoft.WindowsCalculator.Stub.pri`（4016 字节、7 个名字）上把 `[def_hnamesx]` 的
+记录形状读出来了：**`u16 长度, u16 首字符, u16 ?, u16 ?, u16 ?, u16 flag`** 12 字节一条：
+- (5,'F') → `Files` ✓ · (9,'R') → `Resources` ✓ · (12,'A') → `AppStoreName` ✓ ·
+  (18,'D') → `DataConnectionPrompt` ✓  → **长度+首字符能对上名字**
+- 用它回看 Cortana：从 0x49a6 起 12 字节步长的 24 条记录全都对得上（(36,'C') →
+  `ContextMenu_TabletMode_OpenNewWindow`、(46,'C') → `ContactReminder_Error_ContactHandleNotResolved`…），
+  第 5 个 u16 像 **name 编号**（这批是 479..498）
+- 但也发现：`res_map2` 里 `name_count=932`、`entry_count=34865`，**不是**之前记的 615；
+  且 `name_idx=490` 那条 entry 指向 dataitem section 7 的 item 490 —— 那是个 **13612 字节的「块」**
+  （里面一堆 UTF-16 串：`Cortana `、`%1`、`（有找到任何结果…）` 这类整页文案），**不是单条字符串**
+  ⇒ `name_idx` 是「块号」而不是「字符串号」；块内第几条要用 hnames 记录里剩下的字段/另一个索引表
+- 下一步：块内索引（records 里两个 0x00f3 / 0x20b8 之类字段，或 dataitem 块头的子表）
