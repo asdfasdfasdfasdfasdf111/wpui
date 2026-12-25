@@ -399,26 +399,37 @@ static float anim_ease(float p) {           /* ease-out (Interpolation type 3) *
     return 1.0f - (1.0f - p) * (1.0f - p);
 }
 
-/* turnstile 的 3D 翻转：绕磁贴竖直中轴转 ang 弧度，再做透视投影。
- * 依据：ANIMATIONS.json n236 Value=[0,1,0,-1.3962634,0]（轴 Y，角度）→ n237 Value=[0,1,0,0,0] @0.3s；
- *       n235 CenterPointPercent=[-0.1, 0.0, 100.0] → 透视深度取 100% 的磁贴宽（z=100，inferred）。
- * 用 24 条竖条把磁贴纹理按投影后的 x 摆上去（投影是逐列非线性的，不能用一次 RenderCopy）。 */
-static void blit_tile_rot(SDL_Renderer *ren, SDL_Texture *t, const Item *it, float ang) {
-    float c = cosf(ang), sn = sinf(ang);
-    if (c < 0.03f) c = 0.03f;
-    const int N = 24;
-    float D = (float)it->w;                       /* CenterPointPercent z = 100% of tile width */
-    float cx = it->x + it->w * 0.5f, hw = it->w * 0.5f;
-    /* 条带首尾相接：x(k+1) 的左边界直接沿用 x(k) 的右边界，避免每条的透视系数不同造成缝 */
-    float a = cx + (-hw) * c * (D / (D + (-hw) * sn));
-    for (int k = 0; k < N; k++) {
-        float u1 = -hw + (float)(k + 1) * it->w / (float)N;
-        float b = cx + u1 * c * (D / (D + u1 * sn));
-        SDL_Rect src = { it->w * k / N, 0, it->w / N, it->h };
-        SDL_FRect dst = { a, (float)it->y, (b - a) + 1.0f, (float)it->h };
-        SDL_RenderCopyF(ren, t, &src, &dst);
-        a = b;
+/* ---- 壳页面 "layer in/out"：整层切片翻转（不是逐磁贴旋转）---------------------------------
+ * observed：uix/trees/MAIN.json n12 `Start` 的 Animations = [?static.TurnstileLayerIn, ?static.TurnstileLayerOut]
+ *   → ANIMATIONS.json n251 TurnstileLayerIn (Type 1, n253 Time 0.35) / n254 TurnstileLayerOut (Type 2, n256 Time 0.128)
+ *   切片翻转的参数（同库的 ReaderboardTransitionIn n273..n277）：
+ *     Value=[1,0,0,-0.7853982,0] → [1,0,0,0,0]  = 绕 **X 轴** 转 -45° → 0，duration 0.35 s
+ *     alpha 0 → 1（0.01 s, n276/n277），CenterPointPercent=[0,0.5,0] = 绕条带水平中线
+ *   逐片错峰：TurnstileFeatherForwardIn n267 Delay = 0.033 s
+ *   切片数：LayoutModification 的行数（Row 0..10 + 2 = 12 行）→ 12 片（inferred）
+ * 这条链路是「从上面到下面一片一片翻出来」，不是逐磁贴 Y 轴旋转。 */
+#define LAYER_SLICES 12
+static float anim_total(void) { return anim_delay * (LAYER_SLICES - 1) + anim_dur; }
+
+static void layer_flip(SDL_Renderer *ren, SDL_Texture *frame) {
+    int sh = H / LAYER_SLICES;
+    for (int k = 0; k < LAYER_SLICES; k++) {
+        float local = anim_t - (float)k * anim_delay;
+        if (local < 0) continue;
+        float p = anim_dur > 0 ? local / anim_dur : 1.0f;
+        if (p > 1.0f) p = 1.0f;
+        float e = anim_ease(p);
+        float ang = anim_angle0 * (1.0f - e);          /* -45° → 0（绕 X 轴） */
+        float sy = cosf(ang); if (sy < 0.02f) sy = 0.02f;
+        float al = anim_fade > 0 ? local / anim_fade : 1.0f;
+        if (al > 1.0f) al = 1.0f;
+        SDL_Rect src = { 0, k * sh, W, (k == LAYER_SLICES - 1) ? (H - k * sh) : sh };
+        float dh = src.h * sy;
+        SDL_FRect dst = { 0.0f, (float)src.y + (src.h - dh) * 0.5f, (float)W, dh };
+        SDL_SetTextureAlphaMod(frame, (Uint8)(al * 255.0f + 0.5f));
+        SDL_RenderCopyF(ren, frame, &src, &dst);
     }
+    SDL_SetTextureAlphaMod(frame, 255);
 }
 
 static void draw_start(SDL_Renderer *ren) {
@@ -426,26 +437,10 @@ static void draw_start(SDL_Renderer *ren) {
     SDL_SetRenderDrawColor(ren, br, bg_, bb, 255); SDL_RenderClear(ren);
     for (int i = 0; i < nitems; i++) {
         Item *it = &items[i];
-        float alpha = 1.0f, ang = 0.0f;
-        if (anim_on) {
-            float local = anim_t - i * anim_delay;
-            if (local < 0) continue;                       /* not yet started */
-            float p = anim_dur > 0 ? local / anim_dur : 1.0f;
-            float e = anim_ease(p);
-            ang = anim_angle0 * (1.0f - e);                /* n236 -> n237: -80° -> 0 */
-            alpha = anim_fade > 0 ? local / anim_fade : 1.0f;
-            if (alpha > 1.0f) alpha = 1.0f;
-        }
         SDL_Texture *t = tile_tex[i];
         if (!t) continue;
-        SDL_SetTextureAlphaMod(t, (Uint8)(alpha * 255.0f + 0.5f));
-        if (ang != 0.0f && fabsf(ang) > 0.002f) {
-            blit_tile_rot(ren, t, it, ang);
-        } else {
-            SDL_Rect dst = { it->x, it->y, it->w, it->h };
-            blit_tex(ren, t, &dst);
-        }
-        SDL_SetTextureAlphaMod(t, 255);
+        SDL_Rect dst = { it->x, it->y, it->w, it->h };
+        blit_tex(ren, t, &dst);
     }
     {   /* status-bar clock = system local time (was a hardcoded placeholder) */
         time_t now = time(NULL);
@@ -577,8 +572,13 @@ static void redraw(SDL_Renderer *ren) {
         if (nops > 0) draw_ops(ren);
         else if (app_open < 0) draw_start(ren); else draw_app(ren);
         SDL_SetRenderTarget(ren, NULL);
+        SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);   /* clear colour must be fixed: last colour may be white */
         SDL_RenderClear(ren);
-        SDL_RenderCopy(ren, frame_tex, NULL, NULL);      /* scaled to the window */
+        if (anim_on && nops == 0 && app_open < 0 && anim_t < anim_total()) {
+            layer_flip(ren, frame_tex);                  /* layer in：12 片从上面到下面翻出来 */
+        } else {
+            SDL_RenderCopy(ren, frame_tex, NULL, NULL);   /* scaled to the window */
+        }
         SDL_RenderPresent(ren);
     } else {
         if (nops > 0) draw_ops(ren);
@@ -633,12 +633,10 @@ int main(int argc, char **argv) {
         SDL_RendererInfo ri;
         if (!SDL_GetRendererInfo(ren, &ri)) fprintf(stderr, "renderer=%s\n", ri.name);
     }
-    if (!shot) {
-        frame_tex = SDL_CreateTexture(ren, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_TARGET, W, H);
-        if (frame_tex) {
-            SDL_SetTextureScaleMode(frame_tex, SDL_ScaleModeLinear);   /* downscale filter */
-            SDL_SetTextureBlendMode(frame_tex, SDL_BLENDMODE_NONE);
-        }
+    frame_tex = SDL_CreateTexture(ren, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_TARGET, W, H);
+    if (frame_tex) {
+        SDL_SetTextureScaleMode(frame_tex, SDL_ScaleModeLinear);   /* downscale filter */
+        SDL_SetTextureBlendMode(frame_tex, SDL_BLENDMODE_NONE);
     }
     build_tile_textures(ren);
     /* optional simulated tap for headless shots:  wpui scene.json out.bmp font icon 340,200 */

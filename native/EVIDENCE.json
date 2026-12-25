@@ -82,14 +82,14 @@
     {
       "id": "anim_turnstile_axis",
       "kind": "observed",
-      "value": "轴 (0,1,0)，角度 -1.3962634 rad → 0，0.3s；alpha 0→1 @0.01s；Delay 0.033s",
-      "source": "uix/trees/ANIMATIONS.json n235..n239 TurnstileForwardIn + n267 TurnstileFeatherForwardIn"
+      "value": "开始屏用 TurnstileLayerIn（MAIN n12 Start）；参数取同库 ReaderboardTransitionIn n274：Value=[1,0,0,-0.7853982,0]→[1,0,0,0,0] = 绕 X 轴 -45°→0，0.35s；alpha 0→1 @0.01s（n276/277）；CenterPointPercent=[0,0.5,0]",
+      "source": "uix/trees/MAIN.json n12 Animations=[?static.TurnstileLayerIn,?static.TurnstileLayerOut]；ANIMATIONS.json n251/n253 0.35s、n254/n256 0.128s、n273..n277"
     },
     {
-      "id": "anim_turnstile_perspective",
+      "id": "anim_layer_slices",
       "kind": "inferred",
-      "value": "透视深度 D = 100% 磁贴宽 (CenterPointPercent[2]=100)",
-      "source": "uix/trees/ANIMATIONS.json n235 CenterPointPercent=[-0.1,0.0,100.0]；z=100 解释为深度（inferred，未证）"
+      "value": "壳 layer 翻转按 12 条横切片错峰 0.033s（从上到下）",
+      "source": "切片数 = LayoutModification 行数（Row 0..10 + Size 2 = 12，shell/LayoutModification.xml）；Delay 0.033 = ANIMATIONS.json n267 TurnstileFeatherForwardIn Delay（inferred）"
     }
   ]
 }

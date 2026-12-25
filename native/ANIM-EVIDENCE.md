@@ -223,3 +223,31 @@
 
 **实现**（`native/main.c blit_tile_rot`）：把预先渲染好的磁贴纹理沿竖直中轴按 θ 旋转，
 用 24 条竖带（首尾相接 + SDL_RenderCopyF 浮点矩形）贴出透视后的四边形；带 1px 重叠消缝。
+
+---
+
+## 2026-12-25 22:50：**更正** —— 开始屏不是逐磁贴转，是整层切片翻转
+
+用户指出：真实 Windows 的退场/入场是「从上面到下面慢慢地出来」。重新查数据：
+
+- **observed** `uix/trees/MAIN.json` n12：`Name="Start"`（Default 页面）的
+  `Animations: ["?static.TurnstileLayerIn", "?static.TurnstileLayerOut"]`
+  → **开始屏用的是 Turnstile*Layer*In/Out**（layer 级），不是我之前用的 `TurnstileForwardIn`（磁贴级旋转）。
+- **observed** `ANIMATIONS.json` n251 `TurnstileLayerIn` `Type=1, LayerScope=n51, Keyframes=[n252,n253]`
+  （n252 Time 0 → 1.0；n253 Time 0.35 → 1.0）→ 时长 **0.35 s**；
+  n254 `TurnstileLayerOut` `Type=2`，n256 Time **0.128 s**。
+  （关键帧 Value 恒为 1.0，没有可用数值——所以参数要看同库的切片翻转定义）
+- **observed** `ANIMATIONS.json` n273..n277 `ReaderboardTransitionIn`（同一套 slice 机制，`uixmobile.dll`
+  有符号 `Slice/SliceCount/SliceHeight/TwistInTimeSingleSlice/TurnstileLayerIn`）：
+  - n274 `Value=[1,0,0,-0.7853982,0]` → n275 `[1,0,0,0,0]` @0.35s ⇒ **绕 X 轴（1,0,0）−45° → 0**
+  - n276/n277 `0 → 0.01 s`，`Value 0 → 1` ⇒ alpha 0→1 @10ms
+  - n273 `CenterPointPercent=[0.0, 0.5, 0.0]` ⇒ 绕**条带的水平中线**转
+- **inferred**
+  - 切片数 = `shell/LayoutModification.xml` 的行数（Row 0..10 + 2 格高 = **12 行**）→ 12 条横切片
+  - 逐片错峰 `0.033 s` 取 `n267 TurnstileFeatherForwardIn Delay`（同一个数）
+  - 缓动仍是二次 ease-out（`Interpolation [3,150]` = Logarithmic，见上文）
+
+**改法**（`native/main.c`）：`draw_start()` 恢复成「静态整帧」；动画挪到呈现阶段
+`layer_flip()`：把 `frame_tex`（1080x1920 整帧）切成 12 条横带，逐带 `squash y = cos(angle)` +
+"该带绕自己的水平中线"，带延迟 0.033s，alpha 0→1；`anim_t < 0.033*11+0.35 = 0.713 s` 期间走翻转，
+之后整帧直出。之前的 `blit_tile_rot`（逐磁贴 Y 轴 3D 旋转 + 透视）删除。
