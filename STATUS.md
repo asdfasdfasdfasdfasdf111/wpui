@@ -1,61 +1,102 @@
-# WPUI — 状态总结
+# WPUI — 状态总结（2026-12-25 22:00 重写）
 
-目标：把 W10M 10586（Mi 4 镜像）的 **UI 层全量解包出来，能直接用 HTML 引用**；
-底座是 Linux 内核+驱动（来自安卓包），UI 主导是 WP；初次启动（OOBE）也要有。
+目标：把 W10M 10586（Mi 4 镜像）的 **UI 层全部逆向出来，重建一个以 Linux 为内核的独立手机系统的原生 UI 壳**。
+后端整套换掉（Linux 内核 + 我们自己的服务），只还原前端 UI。交付物是 `native/` 的**原生壳（SDL2）**，不是网页。
 
 仓库：https://github.com/asdfasdfasdfasdfasdf111/wpui
-入口：`hub.html`
+铁律（skill `wpui-reverse-only`）：UI 层不许有自有内容；每个显示出来的数字/字符串/颜色/位置都要能追到逆向来源；
+先写证据账（`*-EVIDENCE.md` / `EVIDENCE.json`）再写代码；`python3 native/check_evidence.py` 不过就提交不上去。
 
 ## ✅ 已完成
 
+### 开始屏（native 原生壳，逆向数据驱动）
 | 块 | 内容 | 在哪 |
 |---|---|---|
-| 388 个 XAML | 12 个包（Music 89 / Video 69 / Messaging 47 / Edge 44 / Outlook 28 / Feedback 25 / Photos 7 / Cortana 53 / XboxIdP 16 / ContactSupport 6 / AssignedAccessLockApp 2 / BrokerPlugin 2）；248 个 XBF→XAML，63 个原文本 XAML，77 个 SystemApps | `xaml-all/`（`manifest.json`）|
-| HTML 引用 | 浏览器端渲染器 `render/wpui.js`：`WPUI.render(el, xaml)` / `<wp-page src>`；`viewer.html` 下拉 388 页；`xaml-index.json` | `render/` `viewer.html` |
-| VisualState | `WPUI.collectStates / applyState`：Setters、ObjectAnimationUsingKeyFrames、DoubleAnimation；viewer 里有状态按钮 | `render/wpui.js` |
-| OOBE | 原版 CloudExperienceHost（16 个 HTML + css/js）**在浏览器里能跑**：6/6 视图 RENDERED（localAccount/cortana/helloEnrollment/OEMRegistration/localNgc/roamingSettings） | `oobe/` `oobe-demo-*.png` |
-| OOBE 字符串 | `resources.pri` →（GitHub Actions windows-latest 跑 `makepri dump`）→ 180 条 zh-CN / 181 en-US | `oobe/strings.*.json` `parse_pri.py` |
-| splash | 42 张 app splash | `splash/` |
-| 壳 · Start | **原装** `LayoutModification.xml`（20 磁贴，6 列×12 行）+ 17/20 真 tile logo + `theme.json` 主题色 + segmdl2 字体；深/浅两版 | `shell/start*.html` `build_start.py` |
-| 壳 · 锁屏 | 原装壁纸 `lockscreen/img5.jpg`（6 张 1080×1920 都在） | `shell/lockscreen.html` |
-| 壳 · 操作中心 | 手绘 mock | `shell/actioncenter.html` |
-| 主题色 | 29 个 Phone*Color → `theme.json`（注意 XAML ARGB vs CSS hex） | `theme.json` |
-| UIX 取样 | startmenu.dll 的 48 个 UIB blob + 模板名表（TILETEMPLATEADAPTIVE/GRIDCELL/…） | `uix/` |
+| 磁贴位置 | `LayoutModification.xml` 20 块（6 列×12 行，Column/Row/Size）+ provxml GUID→包 | `native/scene_final.py` → `native/scene_final.json` |
+| 中文名 | 各包 zh-hans `resources.pri` 对齐（`uix/pri.py`） | `uix/appnames.json` |
+| 磁贴图 | **20/20**：appx `Square150x150Logo`（17）+ Cortana（SystemApps MediumTile.scale-400）+ QQ（WP8.1 XAP IconicTile）+ OneDrive（appxbundle OneDriveMedTile） | `native/tile_art.py`、`native/tile_art_missing.py`、`native/tiles/` |
+| 模板锚点 | `TILETEMPLATEDEFAULT` 等树的 Alignment（ShortNameText 左下 / Badge 右下） | `native/scene_final.py tpl_anchors` |
+| 入场动画 | turnstile：`ANIMATIONS.json` TurnstileForwardIn 关键帧（−1.396 rad→0，0.3s；opacity 0→1，0.01s；逐项 0.033s 错峰） | `native/main.c draw_start`、`native/scene_anim.json`、`native/wpui_anim_turnstile.gif` |
+| 状态栏 | 时钟 = 系统时间；信号/电池（**几何仍是占位** → EVIDENCE unknown） | `native/main.c` |
+| 截图 | `native/wpui_shot_zh.png`（20/20） | |
 
-## ⬜ 没做 / 卡住
+### Linux VM demo（真的在 Linux 内核上跑）
+`bash linux-vm/build_vm.sh`：Alpine aarch64 内核（`vmlinuz-virt`）+ initramfs（musl + SDL2 + freetype + libpng + zlib +
+`wpui` 交叉编译成 aarch64-linux-musl）+ QEMU `virt`/cortex-a72 → 在 VM 里 `SDL_VIDEODRIVER=dummy` 渲染开始屏 →
+BMP base64 走串口 → 主机解出 PNG。截图 `native/wpui_shot_linux_vm.png`（与主机渲染 sha256 相同）。
+（交叉编译用 Android NDK 的 clang+ld.lld 当通用 ELF 编译器；见 `linux-vm/README.md`）
 
-1. **UIX 字节码解码**（真·原装 壳：Start 的模板、Action Center、锁屏布局）
-   - UIX = 布局模板字节码 + D2D 效果图 + 常量 + 字体（`UIB\x1a` 头，`09 05 00 00` 版本）
-   - 不是自描述格式（没有属性名），需要逆向 `uixn.dll`/`uixrender.dll` 的 markup reader
-   - `uix/README.md` 有全部观察；`uix/startmenu/uib_00..47.bin` 是样本
-2. 真·开机画面（Microsoft logo/转圈）：`bootres.dll` 没图，大概在 UEFI 分区（未挖）
-3. 操作中心 / 锁屏的**结构**原件（现为手绘）
-4. 消息磁贴的 logo（Messaging 包里只有 Skype 的 tile）
+### XAML 运行时（从原版 XAML → ops → 像素）
+| 块 | 内容 | 在哪 |
+|---|---|---|
+| XAML → ops | ResourceDictionary / Style / ControlTemplate / TemplateBinding / Grid / StackPanel / Border / TextBlock / Image / FontIcon / 主题控件模板 / 自定义 UserControl 展开 / 动画求值 | `native/xaml_scene.py` |
+| 主题控件模板 | `Windows.UI.Xaml.Resources.dll` 的 221 个 XBF → 219 XAML（72 控件类型 implicit Style+Template） | `uix/xamlres/`（`index.json` 记 rva/size） |
+| 系统主题 | `theme_resources.json`：700 条 Default 主题资源 + 22 Style | `uix/theme_resources.json` |
+| 布局 | WPF 语义：显式 W/H、Margin、H/V Alignment、隐式 Grid 行 = `*`、Auto/Star 轨道 | `xaml_scene.py layout()/measure()` |
+| 动画 | VisualState/Storyboard 解析（DoubleAnimation/KeyFrames/ObjectAnimation/ColorAnimation/QuadraticEase…）；`--state Group=State --t 秒` 求值 → alpha/位移/颜色/hidden；`main.c` 支持 alpha | `native/xaml_scene.py collect_states/apply_state`、`native/main.c` |
+| 文本 | `$English` → zh-CN（Cortana PRI en-US block 153 ↔ zh-CN block 3 同 item index；difflib≥0.85 兜底）；`Content="{TemplateBinding Header}"` → TextBlock | `pri_text_map()/pri_lookup()`、`uix/pri.py` |
+| 工具 | `xaml_shot.py`（XAML→PNG 一条命令）、`xaml_frames.py`（状态动画→GIF）、`xaml_coverage.py`（覆盖率） | `native/` |
+| 覆盖率 | 388 页 → 387 页 25s 内解析、0 报错、1 超时（SkypeApp/Themes/CallState.xaml）；247 页出 op、78 页出文本；2300 ops / 433 文本 | `native/XAML-COVERAGE.md` |
+| 实测 | QuietHoursPage 45 ops（16/18 中文，`native/wpui_shot_quiet_hours_zh.png`）、SettingsPage 123 ops、CortanaWindow 15 ops | |
+
+### UIX 逆向（壳的 DirectUI 字节码）
+- 200 棵树（`uix/trees/`）+ `blobj` 反汇编（`uix/blobj/*.UIX.json`）+ classwise/opcode 表
+- 动画库：`ANIMATIONS.json` 118 条 Animations 定义；`uix/anim-types.md` 把 `Type` 枚举按 353 个节点归纳
+  （1 Show/2 Hide/3 Move/4 Size/5 Move+Size/6 Scale/7 Rotate/8 Alpha/11-12 ModeChange/13-14 Added/Removed/15 Idle）
+- 状态栏/操作中心/锁屏树骨架：`uix/statusbar.md`、`uix/SYSTEMUI-MAP.md`
+
+### 许可证
+后端 GPL-2.0（`LICENSE-BACKEND`）；UI 层 WPUI Reference License v1.0（`LICENSE-UI`）；
+参考项目只借鉴思路（`NOTICE` / `THIRD-PARTY.md`）。
+
+## ⬜ 没做 / 卡住（都是显式 unknown，不许拿占位当正式值）
+
+### 渲染器里的 4 个 unknown（`native/EVIDENCE.json`）
+| 键 | 现状 | 缺什么 |
+|---|---|---|
+| `accent_color` | 占位 `#0078D4` | PhoneAccentColor 没在 theme.json（29 个 Phone*Color）/SOFTWARE.hive 里找到（只有 KidZoneAccentColorId） |
+| `grid_cell_px` | 占位 CELL 76@480 ×2.25 | 真值 CellPixelSize/CellsPerRow 由 native StartUI 赋值，UIB 里没有 |
+| `tile_label_fontsize` | 占位 16/22px | 模板写 `?static.TileTemplateTileTitleFontSize`；常量名表已找到（`ShellControlsAssets1080x1920/uib_00.bin` @0x1ad8 35 条），但前面 float 池不是 1:1 对齐，值还没认出 |
+| `statusbar_layout` | 占位 24,58/28px 等 | `uix/statusbar.md`：时钟/图标布局树有，字号 `?static.ClockFont` 未解 |
+
+（`clock_text` 已解：改成系统时间。）
+
+### XAML 侧
+1. **x:Uid-only 文本**（Cortana XAML 97 个 x:Uid 里 71 个没有 `$` 文本）→ 空。卡在 PRI `res_map2` 的
+   name_id ↔ 名字串（已证 name_idx = 语言块内 item 序号；`uix/pri-format.md` 有全部笔记）
+2. **`{Binding}`**：ViewModel 值不在镜像里 → 只能空（不造值）
+3. 模板布局细节：`Rectangle`/`Image` 无显式高度时 measure 0；同名 `CommonStates` 组重复；
+   `VisualTransition`/主题过渡（EntranceThemeTransition）未实现；初始 VisualState 选择未实现
+4. MicrosoftEdge 的文本是 `Text="_Theme"` 这类**键名**（不是 `$English` 文案）→ 走不了 en↔zh 对齐
+5. 小娜 53 XBF 的 XBF→XAML 往返验证（要 Windows 的 XamlBinaryWriter；cortana-xbf-recon 现状 31/53 出 XBF、尺寸不同）
+
+### UIX 侧
+6. UIX 动画 `Interpolation`（[3,150] 之类）的精确曲线 / 单位未证；`?static.*` 常量多数未解
+7. 开始屏按压缩放（TiltDown/TiltUp）、页面转场（PageContentNavigateAway→STYLES 里的嵌套动画）未接
+8. 操作中心 / 锁屏 / OOBE 尚未接到原生壳（OOBE 原版是网页 → `oobe/`）
+9. 性能：个别页解析慢（模板/样式递归面大）
 
 ## 跑法
 
 ```bash
-cd WPUI && python3 -m http.server 8791
-# http://127.0.0.1:8791/hub.html
+# 原生壳（macOS 上构建）
+cc -O2 native/main.c -o native/wpui -I/opt/homebrew/include -I/opt/homebrew/include/freetype2 \
+   -L/opt/homebrew/lib -lSDL2 -lpng -lz -lfreetype
+./native/wpui native/scene_final.json out.bmp fonts/msyh.ttc fonts/segmdl2.ttf
+# 逐帧（动画）
+WPUI_T=0.30 SDL_VIDEODRIVER=dummy ./native/wpui native/scene_anim.json out.bmp fonts/msyh.ttc fonts/segmdl2.ttf
 
-cd WPUI/oobe/CloudExperienceHost && python3 -m http.server 8792
-# http://127.0.0.1:8792/host.html?view=cortana
+# Linux VM demo
+bash linux-vm/build_vm.sh            # -> /tmp/wpui-vm/vm_out.png
 
-# 重新生成
-python3 extract_ui.py       # 解 xaps → xaml-all（需要 /Volumes/MainOS 挂着）
-python3 build_catalog.py    # index.html
-python3 parse_pri.py        # oobe/strings.*.json（输入是 makepri dump 的 XML）
-python3 shell/build_start.py
+# XAML 页面 → PNG / GIF
+python3 native/xaml_shot.py xaml-all/.../QuietHoursPage.xaml out.png
+python3 native/xaml_frames.py xaml-all/.../SearchBoxAnimationControl.xaml PageStates=Enabled out.gif
+python3 native/xaml_coverage.py      # -> /tmp/cov.json
+
+# 自检
+python3 native/check_evidence.py
 ```
 
-## 数据来源速查
-
-| 东西 | 镜像里位置 |
-|---|---|
-| app 的 XAML/XBF | `PROGRAMS/CommonFiles/xaps/*.appx|appxbundle`、`Windows/SystemApps/*` |
-| OOBE | `PROGRAMS/CommonFiles/xaps/CloudExperienceHost.appx`（+ `resources.pri`）|
-| Start 布局 | `ProgramData/Microsoft/Provisioning/StartLayout.ppkg`（WIM，wimlib 解）|
-| 主题色 | `Windows/System32/0000_ThemeResources.xaml` |
-| 锁屏壁纸 | `Windows/System32/lockscreen/1080x1920/*.jpg` |
-| 字体 | `Windows/Fonts/segmdl2.ttf`、`segoeui.ttf` |
-| 壳 UIX | `Windows/System32/{startmenu,ShellChrome,uixmobile,PhoneShellUI}.dll` |
+镜像：`hdiutil attach -readonly -nobrowse artifacts/mi4_w10m_disk.img` → `/Volumes/MainOS`
+（空闲后可能被弹出，要重新挂）。
