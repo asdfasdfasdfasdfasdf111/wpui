@@ -1,0 +1,43 @@
+# XAML → ops 覆盖率（2026-12-25）
+
+`python3 native/xaml_coverage.py` → `/tmp/cov.json`。全部 388 个 `xaml-all/**/*.xaml`：
+
+| 项 | 数 |
+|---|---|
+| XAML 总数 | 388 |
+| 25s 内解析完 | 387 |
+| 报错 | 0 |
+| 超时 | 1（CallState.xaml） |
+| 产出 ≥1 op 的页 | 247 |
+| 产出 ≥1 条文本 op 的页 | 78 |
+| ops 合计 | 2300 |
+| 文本 op 合计 | 433 |
+
+说明：这些 op 是「从原版 XAML 展开」的结果 —— Style/ControlTemplate/TemplateBinding/Grid/主题控件模板/自定义 UserControl/`$English`→中文 都走了一遍；没有 op 的页大多是纯模板/资源字典，或内容全靠 `{Binding}`（ViewModel 值不在镜像里）。
+
+## ops 最多的 15 页
+
+| ops | 文本 | 页 |
+|---:|---:|---|
+| 250 | 70 | `MicrosoftEdge/Settings.xaml` |
+| 250 | 70 | `MicrosoftEdge/MobileSettings.xaml` |
+| 123 | 2 | `Windows/SystemApps/Microsoft.Windows.Cortana_cw5n1h2txyewy/Views/SettingsPage.xaml` |
+| 92 | 35 | `MicrosoftEdge/LargeScreenPage.xaml` |
+| 69 | 20 | `Exp.Apps.Feedback/UIF/Views/ExistingIssuePage.xaml` |
+| 61 | 18 | `MicrosoftEdge/DeleteHistoryPanel.xaml` |
+| 46 | 12 | `Exp.Apps.Feedback/UIF/Views/NewIssuePage.xaml` |
+| 45 | 18 | `Windows/SystemApps/Microsoft.Windows.Cortana_cw5n1h2txyewy/Views/QuietHoursPage.xaml` |
+| 45 | 13 | `Windows/SystemApps/Microsoft.XboxIdentityProvider_cw5n1h2txyewy/Pages/MainView.xaml` |
+| 40 | 26 | `Exp.Apps.Feedback/UIF/Views/StartUpPage.xaml` |
+| 40 | 3 | `Exp.Apps.Feedback/UIF/Views/FilterSelectionPage.xaml` |
+| 30 | 0 | `Windows/SystemApps/Microsoft.XboxIdentityProvider_cw5n1h2txyewy/Pages/IntroducingView.xaml` |
+| 28 | 11 | `Windows/SystemApps/ContactSupport_cw5n1h2txyewy/Views/RemoteAssistanceTestPage.xaml` |
+| 26 | 0 | `MicrosoftEdge/JournalPage.xaml` |
+| 25 | 0 | `MicrosoftEdge/HubPanel.xaml` |
+
+## 已知空白原因
+
+- `{Binding}` 的 ViewModel 文本（不在镜像数据里）
+- x:Uid-only 元素（没有 `$English` 文本）→ 需要 PRI res_map2 的 name_id ↔ 名字串（未解，见 `uix/pri-format.md`）
+- 个别页超时（`SkypeApp/Themes/CallState.xaml`）：模板/样式递归面大
+- `Chrome.xaml` 等纯资源字典页本就不产生 op
