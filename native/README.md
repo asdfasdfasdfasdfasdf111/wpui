@@ -206,4 +206,9 @@ SearchBoxGrid opacity 1→0 同时 AnimationGrid 0→1、MarqueeText 0→1）。
 - 点顶部（逻辑 y<160）→ 回开始屏
 - `ESC` / `q` 关窗口
 - 鼠标坐标由 SDL 转成逻辑坐标（实测：屏幕 (790,210) → 逻辑 (115,200)；窗口内容原点 (744,130)，×2.5）
-- 动画（turnstile）随窗口实时跑（`anim_t` = SDL_GetTicks）
+- 动画（turnstile）随窗口实时跑（`anim_t` = SDL_GetTicks）；`r` 键重播入场动画
+- **输出链路（2026-12-25 22:30 修）**：整帧先按原尺寸 1080x1920 画进 `frame_tex`（与 headless 截图同一份像素，
+  坐标/字号一格不改），再用 `SDL_ScaleModeLinear` 缩到窗口；窗口按屏幕可用高度取 9:16 最大尺寸（本机 528x967）
+  → `g_s` 恒为 1。GPU renderer（metal）+ `SDL_Delay(1)` 循环节流 → 实测 56 fps
+  （macOS 上 `SDL_Delay(16)` 实际睡 ~55 ms，fps 只有 15 → 动画卡顿的根因）
+- `WPUI_VERBOSE=1` 会打印 renderer 名与 fps
