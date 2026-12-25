@@ -120,3 +120,12 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   （池里第 5 条是 `QuietHoursPage_RightNow`，而它的 item 是 8）；
   名字池前面紧挨着一个 931 长的 u16 数组（值 0..1282，像名字偏移表，非递增）。
 - 影响：Cortana XAML 里 **71 个 x:Uid-only 元素**（没有 `$English` 文本）目前还是空文本（97 个 x:Uid 里 26 个有 `$` 文本）。
+
+## 25 日 20:40：另一种占位写法（MicrosoftEdge 用 `_Key`，不是 `$English`）
+
+- Cortana XAML: `Text="$Right now"` —— `$` 后是 **en-US 文案**（所以能 en↔zh 对 index）
+- MicrosoftEdge XAML: `Header="_Theme"` / `Content="_Light"` —— `_` 后是 **资源键**（不是文案）
+  → 这种页的 `$`/`_` 文本走不了 en↔zh 对齐（Edge PRI 也没有 en-US 块：`uix/pri/MicrosoftEdge.pri` 166 个
+  dataitem 块全是本地化后的，没有 3 项语言标签块）
+- Edge 的 PRI 有 539KB 的 `[mrm_res_map2_]`（比 Cortana 的 282KB 还大），说明它有 name→值的完整映射，
+  只是我们还缺「name_id ↔ 名字串」那一环（见上） → x:Uid-only / `_Key` 文本的通用解仍卡在这一点
