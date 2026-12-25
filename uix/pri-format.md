@@ -129,3 +129,16 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   dataitem 块全是本地化后的，没有 3 项语言标签块）
 - Edge 的 PRI 有 539KB 的 `[mrm_res_map2_]`（比 Cortana 的 282KB 还大），说明它有 name→值的完整映射，
   只是我们还缺「name_id ↔ 名字串」那一环（见上） → x:Uid-only / `_Key` 文本的通用解仍卡在这一点
+
+## 26 日 05:20：hschema 里的名字池与那张 u16 表（又摸清一点）
+
+- `Cortana.pri` 的 `[mrm_hschemaex]` 里**名字池从 0x97fa 起，到 0x12810 止**：**1283 条** NUL 结尾字符串
+  （index 0..1282）；含 `%`、`resources`、`JpnNamePronunciation_CallMeWithSanSwitch`、
+  `[using:Windows.UI.Xaml.Automation]AutomationProperties`、各 `*Page_*` / `*Control_*` 名
+  - `QuietHoursPage_RightNow` 是池里 **index 6**（0 基；= 第 7 个非空串）
+- 池前面紧挨着 `0x85ba..0x97fa`：**2336 个 u16**（全部 ≤1282，去重后 1282 个不同值 → 不是单射）
+  形状：开头像 `(u16 flag 0/1, u16 value)` 对（`(0,1057)(1,1259)(0,817)…`），中间有一大段纯 index 升序（`…425,426,…434`），
+  后面又是乱序 index → 像是**几种表拼在一起**（不是一张 name_id→pool 索引表）
+- 做了个判定性测试：若「name_id = zh 块 item 序号」，那 item 8（QuietHoursPage_RightNow）应能在这张表里
+  查到 pool index 6 → 表里 6 只出现在 indices 2 / 5 / 1366，**没有 8→6** ⇒ 这个假设不成立
+- 仍缺：name_id(0..614) ↔ 池 index(0..1282) 的对应表；`x:Uid-only` 文本（Cortana 71/97）还空着
