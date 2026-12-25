@@ -45,3 +45,13 @@ REA 的二进制 provider 都没装（Ghidra 未配置 / Hopper 不存在 / IDA 
 3. 验证手段：capstone 反汇编对应函数，看公式（如 log/exp/bezier/elastic 的系数）。
 
 在没解出之前：渲染器里的缓动函数**保持标 unknown**（现在是二次 ease-out，不是数据来的）。
+
+## 补充（22:55）
+
+- uixn.dll 的导入表里有 `msvcrt.dll` 的数学函数：`acos asin atan atan2 ceil cos cosh exp floor fmod log log10 pow sin sinh tan tanh`
+  → IAT：log 0x10136564、log10 0x10136568、exp 0x10136554、pow 0x1013657c、sin 0x10136580、cos 0x1013654c、ceil 0x10136548、floor 0x10136558
+- 但**没找到**对它们的直接引用：文件里没有指向这些 IAT 槽的字面量，也不符合 Thumb-2 `movw` 立即数编码；
+  线性 capstone 反汇编 .text（0x400 起）只解出 607 条就断了（Thumb 里混着数据）
+  → 下一步要先按 `.pdata`（RVA 0x1cc000，ARM unwind）恢复函数边界，再逐函数反汇编找 `log/exp` 的调用点，
+  才能定位插值求值函数。
+- 工具：`capstone 5.0.7`（python）、NDK 的 `llvm-objdump` 都在本机；样本 `/tmp/wpui-re/uix*.dll`（每次从镜像重拷）。
