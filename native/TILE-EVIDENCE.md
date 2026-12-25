@@ -88,3 +88,18 @@
 - **下一步**（下轮）：解 `uib_01` 里这几张表的 entry 布局（`Constants`→字面值、`*ConstantsRules`→规则），
   看 `TileTemplateTileTitleFontSize` 是否出现在这里（若在，就能把 EVIDENCE unknown 的那个字号换成真值）
 - 本轮没拿到数值，`tile_label_fontsize` 仍是 unknown 占位。
+
+## 2026-12-26 02:15：`uib_01.bin` 的 8 个名字只是**目录**（没有数据）
+
+- 解出来了：`uib_01` @118 起 `u32 size=0xef`, `u32 count=8`,
+  然后 `u32 offsets[count+1]`（**相对 126 = 0x7e**）：0x24,0x2f,0x48,0x57,0x69,0x7f,0xa3,0xd5,0xef
+- 8 条记录全是「`len|0x8000` 前缀的 ASCII 名字」，**没有 payload**；
+  第 8 条之后（0x16d 到文件尾 2968）**全是 0**（2603 字节），
+  header 之后到 118 也只有 91 字节的小头（`02 00 05 00 00 00 06 00 00 00 …`）
+- 结论：`uib_01.bin` 只是一张**名字目录**（Constants / StartTileConstantsRules / TileConstants /
+  ScreenResolution / StartTileScaleFactor / 两个 res://…Constants.uix uri / ScreenSizeConstantsRules），
+  数值要靠 `ConstantsRules` 的规则在加载时算出来
+- 对照：`uix/trees/CONSTANTS.json` / `CONSTANTSRULES.json` 目前是**空树**（uixmobile/uib_09、uib_10，
+  `insns 0`，只有 class 名）→ **规则表还没解**
+- `tile_label_fontsize` 仍 unknown。下一步：解 uixmobile/uib_09(CONSTANTS)、uib_10(CONSTANTSRULES) 的
+  对象区（现在 classwise 是空的 = 之前的扫描没覆盖到）
