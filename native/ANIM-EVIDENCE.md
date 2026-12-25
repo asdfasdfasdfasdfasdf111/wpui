@@ -251,3 +251,14 @@
 `layer_flip()`：把 `frame_tex`（1080x1920 整帧）切成 12 条横带，逐带 `squash y = cos(angle)` +
 "该带绕自己的水平中线"，带延迟 0.033s，alpha 0→1；`anim_t < 0.033*11+0.35 = 0.713 s` 期间走翻转，
 之后整帧直出。之前的 `blit_tile_rot`（逐磁贴 Y 轴 3D 旋转 + 透视）删除。
+
+---
+
+## 2026-12-25 23:35：`TurnstileLayerOut`（退场）也接上了
+
+- **observed** `ANIMATIONS.json` n254 `TurnstileLayerOut` (Type 2)、n256 `Time 0.128`；
+  `ReaderboardTransitionOut` n279 `Value=[1,0,0,0,0]` → n280 `[1,0,0,1.5707964,0]`（**0 → +90°**，绕 X 轴）、
+  n281..n283 alpha 1 → 0；逐片错峰沿用 n267 `Delay 0.033`（inferred）
+- 行为：点磁贴时先播退场（`layer_flip_out`：12 条横带逐带 `cos(角)` 绕自身水平中线翻到 +90°、alpha→0，
+  `0.033*11+0.128 = 0.49 s`），播完才切到 app 页（`leave_to` → `app_open`）。
+- 验证：`WPUI_OUT=<秒>` 环境变量可直接给 headless 帧（`WPUI_OUT=0.02/0.06/0.12/0.20/0.40` 条带：从上往下逐片翻走）

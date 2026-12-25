@@ -212,3 +212,10 @@ SearchBoxGrid opacity 1→0 同时 AnimationGrid 0→1、MarqueeText 0→1）。
   → `g_s` 恒为 1。GPU renderer（metal）+ `SDL_Delay(1)` 循环节流 → 实测 56 fps
   （macOS 上 `SDL_Delay(16)` 实际睡 ~55 ms，fps 只有 15 → 动画卡顿的根因）
 - `WPUI_VERBOSE=1` 会打印 renderer 名与 fps
+
+## 退场动画（TurnstileLayerOut）测试钩子
+
+```bash
+WPUI_OUT=0.12 SDL_VIDEODRIVER=dummy ./native/wpui native/scene_anim.json out.bmp fonts/msyh.ttc fonts/segmdl2.ttf
+```
+`WPUI_OUT=<秒>` 让 headless 直接出 layer-out 的第 N 秒帧（交互模式里点磁贴会自动播这段 0.49s 退场再进 app 页）。

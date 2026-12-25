@@ -432,6 +432,35 @@ static void layer_flip(SDL_Renderer *ren, SDL_Texture *frame) {
     SDL_SetTextureAlphaMod(frame, 255);
 }
 
+/* ---- TurnstileLayerOut（退场）：点磁贴时开始屏整层翻出去，再进 app 页 -------------------------
+ * observed：ANIMATIONS.json n254 TurnstileLayerOut (Type 2)、n256 Time 0.128 s；
+ *   ReaderboardTransitionOut n279 Value=[1,0,0,0,0] → n280 [1,0,0,1.5707964,0]（0 → +90°，绕 X 轴）、
+ *   n281..n283 alpha 1 → 0；逐片错峰沿用 0.033 s（n267） */
+static float anim_out_dur = 0.128f, anim_out_angle = 1.5707963705062866f;
+static float anim_out_t = 0.0f;
+static int leave_to = -1;
+static Uint32 leave_t0 = 0;
+static float anim_out_total(void) { return anim_delay * (LAYER_SLICES - 1) + anim_out_dur; }
+
+static void layer_flip_out(SDL_Renderer *ren, SDL_Texture *frame) {
+    int sh = H / LAYER_SLICES;
+    for (int k = 0; k < LAYER_SLICES; k++) {
+        float local = anim_out_t - (float)k * anim_delay;
+        float p = local < 0 ? 0.0f : (anim_out_dur > 0 ? local / anim_out_dur : 1.0f);
+        if (p > 1.0f) p = 1.0f;
+        float e = 1.0f - (1.0f - p) * (1.0f - p);
+        float ang = anim_out_angle * e;                  /* 0 → +90° */
+        float sy = cosf(ang); if (sy < 0.02f) sy = 0.02f;
+        float al = 1.0f - e;
+        SDL_Rect src = { 0, k * sh, W, (k == LAYER_SLICES - 1) ? (H - k * sh) : sh };
+        float dh = src.h * sy;
+        SDL_FRect dst = { 0.0f, (float)src.y + (src.h - dh) * 0.5f, (float)W, dh };
+        SDL_SetTextureAlphaMod(frame, (Uint8)(al * 255.0f + 0.5f));
+        SDL_RenderCopyF(ren, frame, &src, &dst);
+    }
+    SDL_SetTextureAlphaMod(frame, 255);
+}
+
 static void draw_start(SDL_Renderer *ren) {
     Uint8 br, bg_, bb; hexcolor(BG, &br, &bg_, &bb);
     SDL_SetRenderDrawColor(ren, br, bg_, bb, 255); SDL_RenderClear(ren);
@@ -574,7 +603,9 @@ static void redraw(SDL_Renderer *ren) {
         SDL_SetRenderTarget(ren, NULL);
         SDL_SetRenderDrawColor(ren, 0, 0, 0, 255);   /* clear colour must be fixed: last colour may be white */
         SDL_RenderClear(ren);
-        if (anim_on && nops == 0 && app_open < 0 && anim_t < anim_total()) {
+        if (leave_to >= 0) {
+            layer_flip_out(ren, frame_tex);              /* layer out：点磁贴后整层翻出去 */
+        } else if (anim_on && nops == 0 && app_open < 0 && anim_t < anim_total()) {
             layer_flip(ren, frame_tex);                  /* layer in：12 片从上面到下面翻出来 */
         } else {
             SDL_RenderCopy(ren, frame_tex, NULL, NULL);   /* scaled to the window */
@@ -592,6 +623,7 @@ static void click_at(int x, int y) {
     if (app_open < 0) {
         for (int i = 0; i < nitems; i++)
             if (x >= items[i].x && x < items[i].x + items[i].w && y >= items[i].y && y < items[i].y + items[i].h) {
+                if (anim_on) { leave_to = i; leave_t0 = SDL_GetTicks(); anim_out_t = 0.0f; return; }
                 app_open = i; return;
             }
     } else if (y < 160) {
@@ -639,6 +671,8 @@ int main(int argc, char **argv) {
         SDL_SetTextureBlendMode(frame_tex, SDL_BLENDMODE_NONE);
     }
     build_tile_textures(ren);
+    { const char *ot = getenv("WPUI_OUT");      /* 测试用：headless 给定 layer-out 时间 */
+      if (ot) { leave_to = 0; anim_out_t = (float)atof(ot); } }
     /* optional simulated tap for headless shots:  wpui scene.json out.bmp font icon 340,200 */
     if (argc > 5) { int cx = 0, cy = 0; if (sscanf(argv[5], "%d,%d", &cx, &cy) == 2) click_at(cx, cy); }
     redraw(ren);
@@ -682,6 +716,11 @@ int main(int argc, char **argv) {
                 Uint32 d0 = SDL_GetTicks();
                 redraw(ren);
                 draw_ms += (SDL_GetTicks() - d0);
+            }
+            if (leave_to >= 0) {
+                anim_out_t = (SDL_GetTicks() - leave_t0) / 1000.0f;
+                if (anim_out_t >= anim_out_total()) { app_open = leave_to; leave_to = -1; }
+                redraw(ren);
             }
             fps_n++;
             if (SDL_GetTicks() - fps_t0 >= 1000) {
