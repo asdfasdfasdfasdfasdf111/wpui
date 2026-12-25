@@ -69,3 +69,15 @@ REA 的二进制 provider 都没装（Ghidra 未配置 / Hopper 不存在 / IDA 
   - `.rdata` 里 66 段长度≥10 的函数指针数组（候选 vtable）
 - 下一步：找引用 `0x3007f` 的代码（keyframe 解析，会调 `Interpolation` 的 setter）→ setter 存哪 → 求值处。
   或者用 `0x3007f` 反查「属性 id → 处理函数」那张表。
+
+## 00:40：又试了两条，也不通
+
+- **vtable 表扫描**（.rdata 里 12–20 项的指针表 → 目标函数小且成簇）：21 张里只有 3 张成簇
+  （0x171960 / 0x171ce0 / 0x171ea0），逐条反汇编看都是**属性访问器 thunk vtable**
+  （`ldr r1,[pc,#..] / bl 0x10078450` 取属性、`vstr s0,[r5,#0x48]` 写字段），不是插值公式
+- **拿属性 id 低 16 位当索引试**（`Interpolation` id 0x3007f → 假设 idx=0x7f）：扫 Thumb `cmp rN,#0x7f`
+  的编码（0x287F..0x2F7F 共 8 种 halfword）→ 13 处命中，逐处还原函数上下文：12 处是数据/别的比较
+  （`ldrb r7,[r7,#0x1e]` 之类），1 处是真的 `cmp r6,#0x7f` 但上下文是 `tst.w r5,#0x1c0` 的位标志判断，无关
+  ⇒ **0x3007f 应该是个 hash/id，不是 (kind<<16|index)**
+- 还未试的方向：从「关键帧时间线求值」那头找（`Time` id 0x300c7 / `RelativeTo` id 0x300ad / `Value`）；
+  或把 `.text` 里真正调用 math IAT 的间接调用点找出来（现在还没找到它们怎么被调用的）
