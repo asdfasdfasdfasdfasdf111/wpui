@@ -553,6 +553,7 @@ static void redraw(SDL_Renderer *ren) {
 }
 
 static void click_at(int x, int y) {
+    fprintf(stderr, "click %d,%d (app_open=%d)\n", x, y, app_open);
     if (app_open < 0) {
         for (int i = 0; i < nitems; i++)
             if (x >= items[i].x && x < items[i].x + items[i].w && y >= items[i].y && y < items[i].y + items[i].h) {
@@ -567,11 +568,21 @@ int main(int argc, char **argv) {
     const char *scene = argc > 1 ? argv[1] : "scene.json";
     const char *shot  = argc > 2 ? argv[2] : NULL;
     load_scene(scene);
-    ft_init(argc > 3 ? argv[3] : "../fonts/msyh.ttc",
-            argc > 4 ? argv[4] : "../fonts/segmdl2.ttf");
+    ft_init(argc > 3 && argv[3][0] ? argv[3] : "fonts/msyh.ttc",
+            argc > 4 && argv[4][0] ? argv[4] : "fonts/segmdl2.ttf");
     if (SDL_Init(SDL_INIT_VIDEO) != 0) { fprintf(stderr, "SDL: %s\n", SDL_GetError()); return 1; }
-    SDL_Window *win = SDL_CreateWindow("WPUI", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
-                                       W, H, SDL_WINDOW_HIDDEN);
+    /* interactive (no shot arg): show a real window ~40% of 1080x1920 so it fits a laptop screen;
+       logical size stays 1080x1920 so all coordinates stay in device px */
+    int ww = W, wh = H;
+    if (!shot) {
+        ww = (int)(W * 0.40f);
+        wh = (int)(H * 0.40f);
+    }
+    SDL_Window *win = SDL_CreateWindow("WPUI",
+                                       shot ? SDL_WINDOWPOS_UNDEFINED : SDL_WINDOWPOS_CENTERED,
+                                       shot ? SDL_WINDOWPOS_UNDEFINED : SDL_WINDOWPOS_CENTERED,
+                                       ww, wh,
+                                       shot ? SDL_WINDOW_HIDDEN : (SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE));
     SDL_Renderer *ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_SOFTWARE);
     SDL_RenderSetLogicalSize(ren, W, H);
     /* optional simulated tap for headless shots:  wpui scene.json out.bmp font icon 340,200 */
@@ -589,6 +600,7 @@ int main(int argc, char **argv) {
         while (run) {
             while (SDL_PollEvent(&e)) {
                 if (e.type == SDL_QUIT) run = 0;
+                else if (e.type == SDL_KEYDOWN && (e.key.keysym.sym == SDLK_ESCAPE || e.key.keysym.sym == SDLK_q)) run = 0;
                 else if (e.type == SDL_MOUSEBUTTONDOWN) { click_at(e.button.x, e.button.y); redraw(ren); }
                 else if (e.type == SDL_FINGERDOWN) { click_at(e.tfinger.x * W, e.tfinger.y * H); redraw(ren); }
             }

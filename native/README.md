@@ -194,3 +194,16 @@ python3 native/xaml_frames.py <page.xaml> <Group=State> out.gif [--frames 16] [-
 示例：`native/wpui_anim_searchbox.gif`（Cortana SearchBoxAnimationControl `PageStates=Enabled`：
 SearchBoxGrid opacity 1→0 同时 AnimationGrid 0→1、MarqueeText 0→1）。
 注：该页文案是 `{Binding}`，所以画面上只有搜索框 glyph 在淡出（透明动画本身生效）。
+
+## 交互运行（前台窗口，给人玩）
+
+```bash
+./native/wpui native/scene_anim.json
+```
+（**不传 out.bmp** 就是交互模式：SDL 窗口 432x768 = 1080x1920 的 0.40 倍，`SDL_RenderSetLogicalSize` 保持逻辑坐标 1080x1920）
+
+- 点磁贴 → 进 app 页（只画 app 名 + Square150x150Logo）
+- 点顶部（逻辑 y<160）→ 回开始屏
+- `ESC` / `q` 关窗口
+- 鼠标坐标由 SDL 转成逻辑坐标（实测：屏幕 (790,210) → 逻辑 (115,200)；窗口内容原点 (744,130)，×2.5）
+- 动画（turnstile）随窗口实时跑（`anim_t` = SDL_GetTicks）
