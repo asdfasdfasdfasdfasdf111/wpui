@@ -1,5 +1,19 @@
 # WPUI — 状态总结（2026-12-25 22:00 重写）
 
+## 2026-12-26 00:10 更新（22:00 之后的改动）
+
+- **开始屏入场动画换成 layer 级**：`MAIN.json` n12 `Start` → `?static.TurnstileLayerIn/Out`，
+  参数取 `ReaderboardTransitionIn/Out`（绕 X 轴 −45°→0 / 0→+90°、0.35 s / 0.128 s、alpha 0↔1 @0.01 s、
+  CenterPointPercent [0,0.5,0]）+ `TurnstileFeatherForwardIn` n267 `Delay 0.033` 逐片错峰；切片数 12 = LayoutModification 行数。
+  实现：`layer_flip()` / `layer_flip_out()`（frame_tex 切 12 条横带、逐带 `cos(角)` 绕自身水平中线），
+  点磁贴先播 0.49 s 退场再进 app 页。旧的逐磁贴 Y 轴 3D `blit_tile_rot` 已删。
+- **交互窗口的显示链路修好**：整帧 1080x1920 → frame_tex → `SDL_ScaleModeLinear` → 窗口（≈528x967）；metal；
+  `SDL_Delay(1)` 节流（原来 15fps → 56fps）。
+- **缓动 `Interpolation=[3,150]` 还没解**：`uix/anim-runtime-re.md` 记了 uixn.dll 的 RE 进度
+  （15 个 `*Interpolation` 名字、元数据记录、`Interpolation` 属性 id 0x3007f、.pdata 14236 函数边界、
+  math IAT、排除过的 switch 与 vtable 候选）→ 当前渲染器仍用二次 ease-out，标 unknown。
+
+
 目标：把 W10M 10586（Mi 4 镜像）的 **UI 层全部逆向出来，重建一个以 Linux 为内核的独立手机系统的原生 UI 壳**。
 后端整套换掉（Linux 内核 + 我们自己的服务），只还原前端 UI。交付物是 `native/` 的**原生壳（SDL2）**，不是网页。
 
