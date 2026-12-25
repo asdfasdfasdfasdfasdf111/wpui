@@ -149,13 +149,16 @@ fca55e1b… → （未找到）
 
 ## 动画（2026-12-22 / 2026-12-24）
 
-### 开始屏 turnstile 入场（已实现，UIX 数据驱动）
-- 数据：`uix/trees/ANIMATIONS.json` n235 `TurnstileForwardIn`（角度 `-1.3962634 rad → 0`，0.3s；透明度 0→1，0.01s）、
-  n267 `TurnstileFeatherForwardIn`（逐项 `Delay 0.033s`）；`MAIN.json` n12 "Start" 引用 TurnstileLayerIn/Out
-- 实现：`main.c` `draw_start()` 按索引错峰 0.033s，`scaleX = cos(angle)` + alpha；离屏 texture 合成
-- 离线逐帧：`WPUI_T=0.30 ./native/wpui native/scene_anim.json out.bmp fonts/msyh.ttc fonts/segmdl2.ttf`
-- 产物：`native/wpui_anim_turnstile.gif`、`native/wpui_anim_turnstile_strip.png`；证据账 `native/ANIM-EVIDENCE.md`
-- 标注 inferred：开始屏入场=TurnstileForwardIn + 0.033s 错峰（StartPage 具体用哪个没直接数据）、`cos(angle)` 近似、ease-out
+### 开始屏入场 / 退场（layer 级切片翻转，UIX 数据驱动）
+- 数据：`MAIN.json` n12 `Start` → `?static.TurnstileLayerIn/Out`（**layer 级**，不是逐磁贴旋转）
+  + `ANIMATIONS.json` `ReaderboardTransitionIn/Out` n273..n283：绕 **X 轴** −45°→0 / 0→+90°，
+  0.35s / 0.128s，alpha 0↔1 @0.01s，CenterPointPercent [0,0.5,0]；逐片错峰 n267 `Delay 0.033s`
+- 实现：`main.c` `layer_flip()` / `layer_flip_out()` —— frame_tex 切 12 条横带（=LayoutModification 行数），
+  逐带 `cos(角)` 绕自身水平中线翻；点磁贴先播 0.49s 退场再进 app 页
+- 离线逐帧：`WPUI_T=0.30 …`（入场）、`WPUI_OUT=0.12 …`（退场）
+- 产物：`native/wpui_anim_turnstile.gif|_strip.png`、`native/wpui_anim_layerout.gif|_strip.png`
+  （`python3 native/anim_artifacts.py` 重新生成）；证据账 `native/ANIM-EVIDENCE.md`
+- 标 unknown：`Interpolation=[3,150]` 的曲线（现在用二次 ease-out）；切片数 12 与 0.033s 逐片是 inferred
 
 ### XAML 动画运行时（解析 + 求值已实现，见 ANIM-EVIDENCE.md）
 - `xaml_scene.py`：`collect_states` / `parse_anim` / `eval_track` / `apply_state`；ops 带 `name`（最近 x:Name 祖先）；

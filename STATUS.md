@@ -37,7 +37,7 @@
 | 中文名 | 各包 zh-hans `resources.pri` 对齐（`uix/pri.py`） | `uix/appnames.json` |
 | 磁贴图 | **20/20**：appx `Square150x150Logo`（17）+ Cortana（SystemApps MediumTile.scale-400）+ QQ（WP8.1 XAP IconicTile）+ OneDrive（appxbundle OneDriveMedTile） | `native/tile_art.py`、`native/tile_art_missing.py`、`native/tiles/` |
 | 模板锚点 | `TILETEMPLATEDEFAULT` 等树的 Alignment（ShortNameText 左下 / Badge 右下） | `native/scene_final.py tpl_anchors` |
-| 入场动画 | turnstile：`ANIMATIONS.json` TurnstileForwardIn 关键帧（−1.396 rad→0，0.3s；opacity 0→1，0.01s；逐项 0.033s 错峰） | `native/main.c draw_start`、`native/scene_anim.json`、`native/wpui_anim_turnstile.gif` |
+| 入场动画 | **layer 级** `TurnstileLayerIn/Out`（MAIN n12 Start）：参数取 `ReaderboardTransitionIn/Out`（绕 X 轴 −45°→0 / 0→+90°，0.35s / 0.128s，alpha 0↔1@0.01s，CenterPointPercent [0,0.5,0]）+ n267 0.033s 逐片，12 条横切片 | `native/main.c layer_flip/layer_flip_out`、`native/scene_anim.json`、`native/wpui_anim_turnstile.gif`、`native/wpui_anim_layerout.gif` |
 | 状态栏 | 时钟 = 系统时间；信号/电池（**几何仍是占位** → EVIDENCE unknown） | `native/main.c` |
 | 截图 | `native/wpui_shot_zh.png`（20/20） | |
 
