@@ -150,3 +150,15 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   - 假设「hschema 里有 615/1283 长的单调 offset 表」→ 扫了整段 hschema（0x48b0..0x12818）：无 ≥100 的 u32 递增run，无 ≥200 的 u16 递增run → **没有**
   - 该 2336 表里值重复多（去重 1282）→ 像「引用序列」而不是映射表
 - 结论：`name_id(0..614) ↔ 池 index(0..1282)` 还没找到表；x:Uid-only 文本仍空
+
+## 26 日 06:20：hschema 里还有 `[def_hnamesx]` 子块（名字表本体）
+
+- hschema（0x48b0 起）开头：`[mrm_hschemaex] ` 头 → 紧跟 **`[def_hnamesx]`**（0x48d8）：
+  `5f 01 00 00`(351) · `a4 03 00 00`(932) · 两个 UTF-16 scope 串
+  (`ms-appx://Microsoft.Windows.Cortana/`、`Microsoft.Windows.Cortana`) →
+  之后 `03 05 00 00` = **1283**（= 名字池条数！）、又一个 351、932、`90 de 00 00`(56976)、`0b 90 00 00`
+- 说明名字表本体就在 hnames 里，`1283` 就是它的条目数（对应池里的 1283 个名字）
+- 但 hnames 段里**没有单调递增的 offset 表**（u16/u32 都扫过，>=200 长的 run 一个都没有）
+  → 条目不是简单的「index → 池偏移」；可能是 hash 表 / 变长记录（0x48d8 之后能看到
+  `… 00 43 00 13 30 b8 20 …` 这种 2 字节 + 2 字节 的模式，未解）
+- 仍未解：name_id(0..614) ↔ 池 index；`x:Uid-only` 文本继续空着
