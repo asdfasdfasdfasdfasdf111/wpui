@@ -262,3 +262,18 @@
 - 行为：点磁贴时先播退场（`layer_flip_out`：12 条横带逐带 `cos(角)` 绕自身水平中线翻到 +90°、alpha→0，
   `0.033*11+0.128 = 0.49 s`），播完才切到 app 页（`leave_to` → `app_open`）。
 - 验证：`WPUI_OUT=<秒>` 环境变量可直接给 headless 帧（`WPUI_OUT=0.02/0.06/0.12/0.20/0.40` 条带：从上往下逐片翻走）
+
+---
+
+## 2026-12-26 04:50：按压反馈 `TiltDown/TiltUp` 的原始数据（未实现）
+
+- **observed** `ANIMATIONS.json` n631 `TiltDownAnimation` (Type 7)，关键帧 6 个（3 对）：
+  `Time 0 → 0.05 → 0.051`（RelativeTo 1/1/3），最后一帧 `n637 Value=[0.0, 0.0, 25.0]`
+- **observed** n638 `TiltUpAnimation` (Type 7)：`Time 0 → 0.30 → 0.5`，中间帧 `Interpolation: [3, 10.0]`，无 Value（回默认）
+- `TILTHELPER.json` n3 `TurnstileFeatherMaximumDelay` 的 `Source` 指到 `?static.TiltDownAnimation`
+  → 这套 tilt 就是开始屏按压/抬起时用的那对
+- **unknown**：`Value=[0,0,25]` 的语义（Vector3 是 Rotation3D 的 x/y/z 角度？还是位移/缩放轴？）、
+  Type 7 的 `RelativeTo` 语义（1 / 3 = 相对开头/结尾？）→ 没实现，避免拿「看着像」的角度
+- 顺带：`CellPixelSize` 的实现（startgrid.md §5 说 UIB 里只有读、没写）
+  只在 `ShellControls.dll` / `startmenu.dll` 里出现为字符串；`startmenu.dll`（1.75MB）
+  里**没有它的指针引用**（名字是哈希/表查找）→ 像素格尺寸仍未解
