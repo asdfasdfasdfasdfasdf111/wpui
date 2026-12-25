@@ -187,3 +187,15 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   （里面一堆 UTF-16 串：`Cortana `、`%1`、`（有找到任何结果…）` 这类整页文案），**不是单条字符串**
   ⇒ `name_idx` 是「块号」而不是「字符串号」；块内第几条要用 hnames 记录里剩下的字段/另一个索引表
 - 下一步：块内索引（records 里两个 0x00f3 / 0x20b8 之类字段，或 dataitem 块头的子表）
+
+## 26 日 08:20：把「data_idx=7 → dataitems[3]」这条链走通了一半
+
+- 数据表编号澄清：`data_idx` = **文件 section 号**（0 decn / 1 pridescex / 2 hschema / 3 res_map2 / 4.. dataitem）→
+  `data_idx=7` = sections[7] = `dataitems[3]` = 615 项的 zh-CN 大表（19024 字节）
+- 条目表 `(name_idx, data_idx, flags)` 里 data_idx==7 的 615 条，其 name_idx 是 0..614 的**置换**：
+  **位置 j 的条目 → zh 第 j 项字符串** ✓
+- 用它找到真串：zh 块里 `在新窗口中打开`（`ContextMenu_TabletMode_OpenNewWindow` 的译文）在 **item 597 / 603**，
+  对应的 **name_idx = 577 / 583**
+- 但我们从 hnames 记录（(36,'C',…)）读到的第 5 个 u16 是 **490** → **不是 name_idx**
+  ⇒ hnames 记录的字段含义还没定（490 那个可能是别的编号）；`name_idx(577) ↔ 名字串` 这一环还是没通
+- 下一步：在 hnames 里找「577 / 583 → 名字」的记录（也许 record 的 hash 字段(key)才对应 name_idx）
