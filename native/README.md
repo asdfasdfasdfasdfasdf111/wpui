@@ -184,3 +184,13 @@ python3 native/xaml_shot.py \
 → `native/wpui`（SDL2 ops 渲染）→ PNG。
 
 示例图：`native/wpui_shot_quiet_hours_zh.png`（QuietHoursPage，45 ops，18 条文本 16 条中文）
+
+## XAML 状态动画 -> GIF（`native/xaml_frames.py`）
+
+```bash
+python3 native/xaml_frames.py <page.xaml> <Group=State> out.gif [--frames 16] [--dur 0.4]
+```
+按 `--state/--t` 取样 N 帧（`xaml_scene.py` 求值 VisualState 的 Storyboard 轨道）→ `native/wpui` 渲染 → GIF。
+示例：`native/wpui_anim_searchbox.gif`（Cortana SearchBoxAnimationControl `PageStates=Enabled`：
+SearchBoxGrid opacity 1→0 同时 AnimationGrid 0→1、MarqueeText 0→1）。
+注：该页文案是 `{Binding}`，所以画面上只有搜索框 glyph 在淡出（透明动画本身生效）。
