@@ -195,3 +195,31 @@
 1=Show/Enter、2=Hide/Exit、3=Move、4=Size、5=Move+Size、6=Scale、7=Rotate、8=Alpha、
 11/12=ModeChange Show/Hide、13=Item Added、14=Item Removed、15=Idle/Loop。
 （语义按名字推，官方 enum 名未在 `uixmobile.dll` 里找到 → inferred）
+
+---
+
+## 2026-12-25 22:40：turnstile 的 3D 翻转（把 2D 压扁换成数据里的旋转）
+
+**observed**（`uix/trees/ANIMATIONS.json`）
+- `n235 TurnstileForwardIn`：`Type=1`、`CenterPointPercent=[-0.1, 0.0, 100.0]`、`Keyframes=[n236..n239]`
+- `n236`：`Time=0.0`，`Value=[0, 1, 0, -1.3962634801864624, 0]`，`Interpolation=[3, 150.0]`
+  → **轴 = (0,1,0) 绕 Y 轴**，角度 -1.3962634 rad（-80°）
+- `n237`：`Time=0.3`，`Value=[0, 1, 0, 0, 0]` → 0°
+- `n238/n239`：`Time 0 → 0.01`，`Value 0 → 1` → 透明度 0→1，10ms
+- `n267 TurnstileFeatherForwardIn`：`Delay=0.033` → 磁贴逐块错峰 33ms
+
+**inferred**
+- `CenterPointPercent[2] = 100` 当作**透视深度 = 100% 磁贴宽**（`D = it->w`）：
+  `persp = D / (D + u·sinθ)`，`x = cx + u·cosθ·persp`（u = 距中轴的水平偏移）
+  → 这就是为什么不只是 `scaleX=cosθ`：靠近的边会被放大、远的边缩小（透视）。
+- `Interpolation=[3, 150.0]` 的 `3` 是缓动枚举。`uixn.dll` @0x1840e0..0x184248 有这组类型名：
+  `AnimationInterpolation, WeightedInterpolation, LinearInterpolation, LogarithmicInterpolation,
+   ExponentialInterpolation, SineInterpolation, SCurveInterpolation, BezierInterpolation,
+   CosineInterpolation, EaseInterpolation, CubicBezierInterpolation, EaseOutInterpolation,
+   EaseInInterpolation, ElasticInterpolation, BounceInterpolation`
+  验证：**枚举 7 带 4 个参数 = Bezier**（`[7, 0.1, 0.9, 0.2, 1.0]`）→ 名字表顺序≈枚举顺序；
+  于是 `3 = LogarithmicInterpolation`（inferred）。第二个数字（150/10/100/50/300）是这级缓动的作用时长（ms）。
+  渲染器目前仍用二次 ease-out（数值不同、形状接近，**缓动函数记 unknown**）。
+
+**实现**（`native/main.c blit_tile_rot`）：把预先渲染好的磁贴纹理沿竖直中轴按 θ 旋转，
+用 24 条竖带（首尾相接 + SDL_RenderCopyF 浮点矩形）贴出透视后的四边形；带 1px 重叠消缝。

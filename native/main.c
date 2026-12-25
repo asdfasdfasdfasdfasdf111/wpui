@@ -399,32 +399,52 @@ static float anim_ease(float p) {           /* ease-out (Interpolation type 3) *
     return 1.0f - (1.0f - p) * (1.0f - p);
 }
 
+/* turnstile 的 3D 翻转：绕磁贴竖直中轴转 ang 弧度，再做透视投影。
+ * 依据：ANIMATIONS.json n236 Value=[0,1,0,-1.3962634,0]（轴 Y，角度）→ n237 Value=[0,1,0,0,0] @0.3s；
+ *       n235 CenterPointPercent=[-0.1, 0.0, 100.0] → 透视深度取 100% 的磁贴宽（z=100，inferred）。
+ * 用 24 条竖条把磁贴纹理按投影后的 x 摆上去（投影是逐列非线性的，不能用一次 RenderCopy）。 */
+static void blit_tile_rot(SDL_Renderer *ren, SDL_Texture *t, const Item *it, float ang) {
+    float c = cosf(ang), sn = sinf(ang);
+    if (c < 0.03f) c = 0.03f;
+    const int N = 24;
+    float D = (float)it->w;                       /* CenterPointPercent z = 100% of tile width */
+    float cx = it->x + it->w * 0.5f, hw = it->w * 0.5f;
+    /* 条带首尾相接：x(k+1) 的左边界直接沿用 x(k) 的右边界，避免每条的透视系数不同造成缝 */
+    float a = cx + (-hw) * c * (D / (D + (-hw) * sn));
+    for (int k = 0; k < N; k++) {
+        float u1 = -hw + (float)(k + 1) * it->w / (float)N;
+        float b = cx + u1 * c * (D / (D + u1 * sn));
+        SDL_Rect src = { it->w * k / N, 0, it->w / N, it->h };
+        SDL_FRect dst = { a, (float)it->y, (b - a) + 1.0f, (float)it->h };
+        SDL_RenderCopyF(ren, t, &src, &dst);
+        a = b;
+    }
+}
+
 static void draw_start(SDL_Renderer *ren) {
     Uint8 br, bg_, bb; hexcolor(BG, &br, &bg_, &bb);
     SDL_SetRenderDrawColor(ren, br, bg_, bb, 255); SDL_RenderClear(ren);
     for (int i = 0; i < nitems; i++) {
         Item *it = &items[i];
-        float alpha = 1.0f, sx = 1.0f;
+        float alpha = 1.0f, ang = 0.0f;
         if (anim_on) {
             float local = anim_t - i * anim_delay;
             if (local < 0) continue;                       /* not yet started */
             float p = anim_dur > 0 ? local / anim_dur : 1.0f;
             float e = anim_ease(p);
-            float ang = anim_angle0 * (1.0f - e);
-            sx = cosf(ang);
-            if (sx < 0) sx = 0;
+            ang = anim_angle0 * (1.0f - e);                /* n236 -> n237: -80° -> 0 */
             alpha = anim_fade > 0 ? local / anim_fade : 1.0f;
             if (alpha > 1.0f) alpha = 1.0f;
         }
         SDL_Texture *t = tile_tex[i];
         if (!t) continue;
-        SDL_Rect dst = { it->x, it->y, it->w, it->h };
-        if (sx < 0.999f) {
-            int dw = (int)(it->w * sx);
-            dst.x = it->x + (it->w - dw) / 2; dst.w = dw;
-        }
         SDL_SetTextureAlphaMod(t, (Uint8)(alpha * 255.0f + 0.5f));
-        blit_tex(ren, t, &dst);
+        if (ang != 0.0f && fabsf(ang) > 0.002f) {
+            blit_tile_rot(ren, t, it, ang);
+        } else {
+            SDL_Rect dst = { it->x, it->y, it->w, it->h };
+            blit_tex(ren, t, &dst);
+        }
         SDL_SetTextureAlphaMod(t, 255);
     }
     {   /* status-bar clock = system local time (was a hardcoded placeholder) */
