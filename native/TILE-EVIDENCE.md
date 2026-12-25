@@ -125,3 +125,13 @@
 - 这就是 `?static.ScreenResolution` / `StartTileScaleFactor` 的数据源；**1080x1920 → 2.25** 与我们渲染器里
   一直在用的 2.25 一致（之前是从「480 逻辑 × 2.25」的换算推的，现在有直接数据）
 - `TileTemplateTileTitleFontSize` 不在这个表里（uib_10 无该名，uib_00 里只有名字）→ 字号仍未解
+
+## 2026-12-26 03:15：uib_00 DataTable 里还有一张「11 条记录」的索引表（未解完）
+
+- `0x206`：`u16 count=11`，接着 11 个 `(u32 small, u32 offset)`（`offset = 0xa8 + 0x20*i`，每次 +0x20）：
+  small = 1, 24, 33, 42, 54, 64, 77, 90, 100, 111, 125（差 23,9,9,12,10,13,13,10,11,14 → 像长度/序号，未定）
+- 每条 32 字节记录 = **14 个 u16 + `0x4a4a` 结尾**，u16 形如 0x8b,0x9b,0xab,…（大多 +0x10）、
+  有的重复（0x16b、0x127 反复出现）→ 像「属性/字段 id 列表」，不是数值表
+- 说明这个 DataTable 是「名字池（0x1ad8..0x2039）+ 索引表 + 记录表 + 一大片 float 池（0x1000..0x1ad8）」
+  的组合；**float 池与 35 个 `?static.TileTemplate*` 名字的对应关系还是没定**
+- 仍未拿到 `TileTemplateTileTitleFontSize` 的真值；`tile_label_fontsize` 继续 unknown
