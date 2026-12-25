@@ -186,3 +186,12 @@
   - `InnerBorder` 148x50、`SwitchCurtain` 144x38（之前高 0）、`SwitchKnob` 46x81
   - 渲染出来是正常的开关（紫色轨道 + 白色圆角滑块），位置在右上 ✓
   - 页 ops 数不变：QuietHoursPage 35、SettingsPage 123、CortanaWindow 15
+
+---
+
+## UIX `Animations` Type 枚举（2026-12-25，inferred）
+
+按 `uix/trees/*.json` 里 353 个带 `Type`+`Keyframes` 的动画节点分组归纳（详见 `uix/anim-types.md`）：
+1=Show/Enter、2=Hide/Exit、3=Move、4=Size、5=Move+Size、6=Scale、7=Rotate、8=Alpha、
+11/12=ModeChange Show/Hide、13=Item Added、14=Item Removed、15=Idle/Loop。
+（语义按名字推，官方 enum 名未在 `uixmobile.dll` 里找到 → inferred）
