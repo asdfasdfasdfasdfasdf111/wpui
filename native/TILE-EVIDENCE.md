@@ -42,3 +42,18 @@
 - `scene_final.py` 加 `extra_sq(pkg)`：xaps/ 里没有的包，按名字 token 去 SystemApps 目录 / xaps bundle 找 `Square150x150Logo`；
   XAP 包读 `WMAppManifest.xml` 的 `IconicTile`/`IconPath`
 - 现在 20/20 都有图（`scene_final.json` 的 `img`/`sq`/`img_src`）
+
+## 2026-12-25 21:30：`TileTemplateTileTitleFontSize` 在哪（还没拿到数值）
+
+- **observed**：这些 `?static.TileTemplate*` 常量在 UIX blob 里是「长度前缀 + 0x80 + 名字」的字符串表：
+  - `uix/sysui/blobs/ShellControlsAssets1080x1920/uib_00.bin` @0x1ad8 起 35 条：
+    `BadgeGlyphImageSize · BadgeGlyphImageSmallSize · BadgeGlyphLargeImageSize · TileTemplateNormalFontSize ·
+     TileTemplateTileTitleFontSize · TileTemplateNormalLineSpacing · TileTemplateLargeFontSize ·
+     TileTemplateLargeLineSpacing · ±Margins/Margins… · QuickLaunchGridCellSize`
+    （每条 1 字节长度 + `0x80` + ASCII，如 `13 80 "BadgeGlyphImageSize"`）
+  - `uix/startmenu/uib_47.bin` @0x1bedf、`uix/sysui/blobs/ShellControls/uib_20.bin` @0x7bbe 也有同名字符串表
+  - `uix/blobj/TILTHELPER.UIX.json` 的 methods：`FontSize`(pc 92)、`TileTemplateTileTitleFontSize`(pc 116,135)、
+    `TileTemplateNormalFontSize`(188,202)、`TileTemplateLargeFontSize`(288)、`TileTemplateLargeLineSpacing`(19,29) —— 都是取值调用
+- **未解**：数值。表前面是一大块 float 常量池（从 0x1ad8 往回 400+ 个 float：9.0/18.0/23.0/11.0/0.0/-36.0…），
+  但**不是**和 35 个名字 1:1 对齐（Margins 类常量应至少 4 个 float），所以还不能认一个值给 `TileTemplateTileTitleFontSize`
+  → `tile_label_fontsize` 仍是 unknown（渲染器里 16/22px 的占位要留着并说明）
