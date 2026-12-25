@@ -75,3 +75,16 @@
 - **所以 `TileTemplateTileTitleFontSize` 的数值仍未拿到**（EVIDENCE unknown 继续留着）。
   下一步：解这种 markup DataTable 的布局（和 uib_47 的 PushConstant 表不是一套），
   或者按 float 池的形状对齐（哪些名字是 4 float 的 Margins、哪些是 Size 的 2 float）——但必须先有「形状表」证明，不能猜。
+
+## 2026-12-26 01:45：ShellControlsAssets 的 `uib_01.bin` = 常量规则表（Lead）
+
+- `uib_01.bin`：flags=1（DataTable 文件），`binaryDataTableOffset = 118`，里面是一张
+  **具名表目录**，8 个名字（len|0x8000 前缀）：
+  `Constants` · `StartTileConstantsRules` · `TileConstants` · `ScreenResolution` ·
+  `StartTileScaleFactor` · `res://UIXMobile!ConstantsRules.uix` ·
+  `res://ShellControlsAssets1080x1920!Constants.uix` · `ScreenSizeConstantsRules`
+- 对照 `uix/trees/CONSTANTSRULES.json` / `CONSTANTS.json`（同名 UIX 树）→ 这些就是
+  `?static.<Name>` 的计算来源之一（例如 `ScreenResolution` 决定 `StartTileScaleFactor`）
+- **下一步**（下轮）：解 `uib_01` 里这几张表的 entry 布局（`Constants`→字面值、`*ConstantsRules`→规则），
+  看 `TileTemplateTileTitleFontSize` 是否出现在这里（若在，就能把 EVIDENCE unknown 的那个字号换成真值）
+- 本轮没拿到数值，`tile_label_fontsize` 仍是 unknown 占位。
