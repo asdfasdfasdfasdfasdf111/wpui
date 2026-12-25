@@ -55,3 +55,17 @@ REA 的二进制 provider 都没装（Ghidra 未配置 / Hopper 不存在 / IDA 
   → 下一步要先按 `.pdata`（RVA 0x1cc000，ARM unwind）恢复函数边界，再逐函数反汇编找 `log/exp` 的调用点，
   才能定位插值求值函数。
 - 工具：`capstone 5.0.7`（python）、NDK 的 `llvm-objdump` 都在本机；样本 `/tmp/wpui-re/uix*.dll`（每次从镜像重拷）。
+
+## 23:05：函数边界（.pdata）已能用，但还没找到插值求值函数
+
+- `.pdata`（file 0x1c5200，14 236 条 8 字节 `{BeginAddress, UnwindData}`）→ 函数表（BeginAddress 低位 = Thumb 位）
+- 扫描：对每个 ≤4KB 的函数用 capstone 逐条反汇编（`skipdata=True` 抗数据），找「switch 到 0xe 且有浮点」的函数
+  → **只有 1 个候选** `0x10100730`，反汇编一看是**属性 getter 派发**（cmp r3,#0x3f/#0x79/#0x7a/#0x8e/#0x98/#0xa0/#0xc7/#0xc8/#0xe9/#0xea），
+  不是插值。⇒ 插值枚举很可能不是 if/switch 链，而是**函数指针表**或虚函数（vtable）
+- 已知可用的抓手：
+  - `Interpolation` 属性 id = **0x3007f**（name→id 表 0x16ff00 起）
+  - 15 个 `*Interpolation` 名字各有一条元数据记录（`+4` 字段：0x133 / 0x360 / 0x228 / 0x35c / 0x230463 / 0x2504a2 /
+    0x5a2 / 0x24049f / 0x230457 / 0x8605a8 / 0x337 / 0x23045e / 0x23045b / 0x503d7 / 0x347）——不是 0..14
+  - `.rdata` 里 66 段长度≥10 的函数指针数组（候选 vtable）
+- 下一步：找引用 `0x3007f` 的代码（keyframe 解析，会调 `Interpolation` 的 setter）→ setter 存哪 → 求值处。
+  或者用 `0x3007f` 反查「属性 id → 处理函数」那张表。
