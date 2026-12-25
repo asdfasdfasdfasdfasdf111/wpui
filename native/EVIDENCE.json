@@ -78,6 +78,18 @@
       "where": "main.c draw_start()",
       "kind": "observed",
       "source": "系统时钟（原占位 \"14:26\" 已删；WP 状态栏时钟即系统时间）"
+    },
+    {
+      "id": "anim_turnstile_axis",
+      "kind": "observed",
+      "value": "轴 (0,1,0)，角度 -1.3962634 rad → 0，0.3s；alpha 0→1 @0.01s；Delay 0.033s",
+      "source": "uix/trees/ANIMATIONS.json n235..n239 TurnstileForwardIn + n267 TurnstileFeatherForwardIn"
+    },
+    {
+      "id": "anim_turnstile_perspective",
+      "kind": "inferred",
+      "value": "透视深度 D = 100% 磁贴宽 (CenterPointPercent[2]=100)",
+      "source": "uix/trees/ANIMATIONS.json n235 CenterPointPercent=[-0.1,0.0,100.0]；z=100 解释为深度（inferred，未证）"
     }
   ]
 }
