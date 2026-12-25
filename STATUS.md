@@ -2,6 +2,13 @@
 
 ## 2026-12-26 00:10 更新（22:00 之后的改动）
 
+- **CONSTANTSRULES 数据表解出来了**（`uixmobile/uib_10.bin`）：`(名字, u8 标志, f64)`，分辨率 → 缩放：
+  480x640=1.0 / 540x960=0.75 / 720x1280=1.5 / 768x1280=1.6 / **1080x1920=2.25** / 1440x2560=2.0
+  （还有 s20/s30 后缀档）→ 已登记 `screen_scale`(observed)。`ShellControlsAssets/uib_00.bin` 是纯
+  `_DataTable.uib`（35 个 `?static.TileTemplate*` 名字 @0x1ad8 + 前面的 float 池），`uib_01.bin` 只是 8 个名字的目录（无 payload）。
+  `tile_label_fontsize` 仍未解。
+
+
 - **开始屏入场动画换成 layer 级**：`MAIN.json` n12 `Start` → `?static.TurnstileLayerIn/Out`，
   参数取 `ReaderboardTransitionIn/Out`（绕 X 轴 −45°→0 / 0→+90°、0.35 s / 0.128 s、alpha 0↔1 @0.01 s、
   CenterPointPercent [0,0.5,0]）+ `TurnstileFeatherForwardIn` n267 `Delay 0.033` 逐片错峰；切片数 12 = LayoutModification 行数。
