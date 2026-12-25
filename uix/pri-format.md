@@ -162,3 +162,13 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   → 条目不是简单的「index → 池偏移」；可能是 hash 表 / 变长记录（0x48d8 之后能看到
   `… 00 43 00 13 30 b8 20 …` 这种 2 字节 + 2 字节 的模式，未解）
 - 仍未解：name_id(0..614) ↔ 池 index；`x:Uid-only` 文本继续空着
+
+## 26 日 07:00：`[def_hnamesx]` 里的记录形状（只解了 20 条，未定）
+
+- 从 0x49a4 起能看到**重复的 12 字节记录**：`01 00 | LEN 00 | 43 00 | h1 | h2 | ID`
+  （u16 field=1, u16 长度, u16 首字符, u16+u16 像 32 位 hash, u16 编号）
+- 全段（0x48b0..0x97fa）扫描这种形状，**只有 20 条**：编号 479..498（连号）、首字符全 'C'、
+  长度 36~56 —— 像是「一组名字」（按首字母分块，但其他块不是这个形状）
+- 试了「长度+首字符」去池里对名字：只有 4 条能对上（`ContextMenu_TabletMode_OpenNewWindow`、
+  `ContactReminder_Error_ContactHandleNotResolved` ×3…）→ **对不齐，字段解释可能不对**（或长度不是名字长）
+- 仍未解：hnames 记录格式 & name_id ↔ 池 index。x:Uid-only 文本继续空着
