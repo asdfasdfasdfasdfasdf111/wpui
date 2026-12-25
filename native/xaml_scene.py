@@ -946,11 +946,18 @@ def _track(defs, total, n, kind, avail):
     return sizes
 
 
+_FONT_CACHE = {}
+
+
 def text_width(s, px):
     try:
         from PIL import ImageFont
-        fp = os.path.join(ROOT, 'fonts', 'msyh.ttc')
-        fnt = ImageFont.truetype(fp, max(1, int(round(px))))
+        k = max(1, int(round(px)))
+        fnt = _FONT_CACHE.get(k)
+        if fnt is None:
+            fp = os.path.join(ROOT, 'fonts', 'msyh.ttc')
+            fnt = ImageFont.truetype(fp, k)
+            _FONT_CACHE[k] = fnt
         return float(fnt.getlength(s or ''))
     except Exception:
         return len(s or '') * px * 0.6
