@@ -103,3 +103,25 @@
   `insns 0`，只有 class 名）→ **规则表还没解**
 - `tile_label_fontsize` 仍 unknown。下一步：解 uixmobile/uib_09(CONSTANTS)、uib_10(CONSTANTSRULES) 的
   对象区（现在 classwise 是空的 = 之前的扫描没覆盖到）
+
+## 2026-12-26 02:30：**解出 CONSTANTSRULES 的 DataTable**（分辨率 → 缩放）
+
+`uix/sysui/blobs/uixmobile/uib_10.bin`（979 字节，`res://UIXMobile!_DataTable.uib`）是一条条
+`(名字, u8 标志, f64)` 的记录（double 前有 1 字节标志；名字是 `len|0x8000` 串）：
+
+| 分辨率 | 值 (f64) |
+|---|---:|
+| 480x640 | 1.0 |
+| 540x960 | 0.75 |
+| 720x1280 | 1.5 |
+| 768x1280 | 1.6 |
+| **1080x1920** | **2.25** |
+| 1440x2560 | 2.0 |
+| 480x800 | 0.0（后跟 0xffff —— 未设置） |
+
+还有 `540x960s20` / `720x1280s20` / `720x1280s30` / `1080x1920s20` / `1080x1920s30` / `1440x2560s20|s30` 这些
+带后缀（s20/s30）的键，各自另带 f64（≈0.93 / 1.4…）→ 另一档缩放规则（待确认为哪条规则）。
+
+- 这就是 `?static.ScreenResolution` / `StartTileScaleFactor` 的数据源；**1080x1920 → 2.25** 与我们渲染器里
+  一直在用的 2.25 一致（之前是从「480 逻辑 × 2.25」的换算推的，现在有直接数据）
+- `TileTemplateTileTitleFontSize` 不在这个表里（uib_10 无该名，uib_00 里只有名字）→ 字号仍未解
