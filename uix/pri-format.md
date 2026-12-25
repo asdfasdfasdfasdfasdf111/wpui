@@ -142,3 +142,11 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 - 做了个判定性测试：若「name_id = zh 块 item 序号」，那 item 8（QuietHoursPage_RightNow）应能在这张表里
   查到 pool index 6 → 表里 6 只出现在 indices 2 / 5 / 1366，**没有 8→6** ⇒ 这个假设不成立
 - 仍缺：name_id(0..614) ↔ 池 index(0..1282) 的对应表；`x:Uid-only` 文本（Cortana 71/97）还空着
+
+## 26 日 05:40：继续否掉两个假设（name_id ↔ 池 index）
+
+- 池 1283 条 + 那张 2336-u16 表（值 = 池 index）：
+  - 假设「表 = 按名字字典序排的索引」→ **不成立**（前 200 项对应字符串 `SpeechHelpPage_HowCanIHelpLabel, %, ProactiveControl_CortanaErrorTextBlock, resources, %, …`，不是有序）
+  - 假设「hschema 里有 615/1283 长的单调 offset 表」→ 扫了整段 hschema（0x48b0..0x12818）：无 ≥100 的 u32 递增run，无 ≥200 的 u16 递增run → **没有**
+  - 该 2336 表里值重复多（去重 1282）→ 像「引用序列」而不是映射表
+- 结论：`name_id(0..614) ↔ 池 index(0..1282)` 还没找到表；x:Uid-only 文本仍空
