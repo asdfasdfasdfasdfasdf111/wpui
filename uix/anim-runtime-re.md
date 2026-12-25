@@ -1,0 +1,47 @@
+# UIX 动画运行时：uixn.dll 里的 `Interpolation` 枚举（2026-12-25 22:50）
+
+目标：`ANIMATIONS.json` 里 `Interpolation=[3,150.0]` 的 `3` 到底是什么曲线（别再猜 ease-out）。
+REA 的二进制 provider 都没装（Ghidra 未配置 / Hopper 不存在 / IDA 未配），所以走**原始 PE 解析 + capstone**
+（本机有 `capstone 5.0.7`、NDK 的 `llvm-objdump`）。
+样本：`/tmp/wpui-re/uixn.dll`（从 `/Volumes/MainOS/Windows/System32/` 拷出；PE32 ARMv7 Thumb，imagebase 0x10000000）。
+
+## 已定位（observed）
+
+- `.text` RVA 0x1000..0x135206，`.rdata` 0x136000，`.data` 0x1c7000，`.pdata` 0x1cc000（ARM unwind）
+- **枚举成员名表**在 `.rdata` file 0x1840e0（VA 0x101858e0）起，顺序：
+  `AnimationInterpolation, WeightedInterpolation, LinearInterpolation, LogarithmicInterpolation,
+   ExponentialInterpolation, SineInterpolation, SCurveInterpolation, BezierInterpolation, CosineInterpolation,
+   EaseInterpolation, CubicBezierInterpolation, EaseOutInterpolation, EaseInInterpolation,
+   ElasticInterpolation, BounceInterpolation`
+  （中间夹着 `BinaryOperation`/`QuaternaryOperation` 之类别的类型名）
+- **每个成员名在文件里只有 1 处指针引用** → 15 条元数据记录：
+  | 成员 | 记录 file offset | 记录的 +4 字段 |
+  |---|---|---:|
+  | AnimationInterpolation | 0x144480 | 0x133 |
+  | WeightedInterpolation | 0x142ef0 | 0x360 |
+  | LinearInterpolation | 0x143754 | 0x228 |
+  | LogarithmicInterpolation | 0x143718 | 0x35c |
+  | ExponentialInterpolation | 0x1439f4 | 0x230463 |
+  | SineInterpolation | 0x143294 | 0x2504a2 |
+  | SCurveInterpolation | 0x14342c | 0x5a2 |
+  | BezierInterpolation | 0x144194 | 0x24049f |
+  | CosineInterpolation | 0x143ed0 | 0x230457 |
+  | EaseInterpolation | 0x143c4c | 0x8605a8 |
+  | CubicBezierInterpolation | 0x143eb4 | 0x337 |
+  | EaseOutInterpolation | 0x143cc8 | 0x23045e |
+  | EaseInInterpolation | 0x143d04 | 0x23045b |
+  | ElasticInterpolation | 0x143ad0 | 0x503d7 |
+  | BounceInterpolation | 0x144118 | 0x347 |
+  → 记录**不按名字顺序排**，`+4` 字段也不是 0..14 的小整数 ⇒ **还不能从元数据直接读枚举数值**。
+- **属性名字表**（markup 名 → 属性 id）：`Interpolation` 的 id 是 **0x3007f**、`RelativeTo` = 0x300ad、`Time` = 0x300c7
+  （条目在 file 0x16ff00 起：`(name_ptr, id)` 对；`Interpolation` 还有第二处指针 0x180ba4，是另一个表）
+
+## 还没解（下一步）
+
+1. 15 个 `*Interpolation` 的**枚举数值 ↔ 名字**：需要找到求值那一侧（多半是 .text 里
+   「按枚举 switch / 函数指针表」的地方）。候选：`.rdata` 里有 66 段长度 ≥10 的函数指针数组
+   （0x134e58 162 项、0x13510c 413 项、0x1471a4 3137 项…）——还没认出哪个是插值表。
+2. `[3,150.0]` 的第二个数（150）是「缓动作用时长(ms)」还是「曲线参数」——同样要看求值函数。
+3. 验证手段：capstone 反汇编对应函数，看公式（如 log/exp/bezier/elastic 的系数）。
+
+在没解出之前：渲染器里的缓动函数**保持标 unknown**（现在是二次 ease-out，不是数据来的）。
