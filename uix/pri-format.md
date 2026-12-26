@@ -289,3 +289,14 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   zh 段（615 项）的 `name_idx` 只有 0..614，跟 0..930 的 id 不是一个编号空间
   → final 结论：**res_map2 的 name_idx 是「本地化子集里的序号(0..614)」，而 hnames 的 id 是全局名号(0..931)；
   子集 → 全局 的对照表还没找到**
+
+## 26 日 13:45：Calculator 上名字顺序 = **串池出现顺序的反序**
+
+- 7 个资源名按 `str_off` 升序：AppDescription(0xbe) → AppName(0xcd) → AppStoreName(0xd5) →
+  AutoUpdateHelp(0xe2) → DataConnectionPrompt(0xf1) → FeatureDisclaimer(0x106) → GoToStoreButton(0x118)
+- 它们的 `name_idx` 是 6,5,4,3,2,1,0 → **正好是反序**（str_off 最大 = name_idx 0）
+- 也就是：`name_idx = (本地化名字数−1) − 在串池里的名次`；对 Calculator = 6 − rank（等于前面的 15−id）
+- 还没验证到 Cortana：它的 zh 子集是 615 项（name_idx 0..614），但 hnames 全局名号 0..930；
+  要套这条规则得先知道「本地化子集」是哪些名字（即子集↔hnames 的对照），还是缺这一环
+- 下一步可以拿另一个小 PRI（如 `uix/pri/Microsoft.Getstarted.pri` 84KB）验这条规则：它的 name_count 小，
+  能把 res_map2 的 name_idx 和 hnames 的串池顺序直接比
