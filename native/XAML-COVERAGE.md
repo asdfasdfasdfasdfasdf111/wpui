@@ -55,3 +55,13 @@ Microsoft.Music/Controls/HeroCarouselControl.xaml  ['CommonStates','CommonStates
 影响：`--state Group=State` 现在按名字匹配时可能命中多个组（该用哪个没定）。
 （XAML 的 VisualStateGroup 是挂在各自元素上的；要区分就得记「组属于哪个 x:Name 元素」——
 现在的 collect_states 没记 element 归属。）这是待做项，没改行为。
+
+### 已改（10:40）：`collect_states` 记 owner，`--state` 支持 `Owner:Group=State`
+
+- `collect_states()` 现在给每个组记 `owner`（VisualStateGroups 挂着的那个元素的 x:Name/Name，没有就用 tag）
+- `apply_state(scene, group, state, t, owner=None)` 多一个 owner 过滤；
+  CLI `--state` 从 `Group=State` 扩展为 `Owner:Group=State`（没冒号时和以前一样）
+- 实测 `Microsoft.Music/PrimaryPivots.xaml`：
+  `DownloadManagerStates | DownloadCountControl`、`SearchPivotStates/NavigationMenuStates/ViewportStates | MainGrid`、
+  `HighlightStates ×3 | Grid`（这几个 owner 是 tag 不是名字 → **仍然重名**）
+  ⇒ owner 能区分「不同名字的元素」，但同 tag 的元素还会撞；要再细分得记元素在树里的路径（待做）

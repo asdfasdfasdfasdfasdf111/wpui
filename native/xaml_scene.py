@@ -1165,7 +1165,9 @@ def collect_states(el, out):
                                             parse_anim(a, tracks)
                     states.append({'name': sname, 'tracks': tracks})
                 if states:
-                    out.append({'group': gname, 'states': states})
+                    # 记「这个 VisualStateGroup 挂在哪个元素上」（同名组很多：29/119 页有重名）
+                    owner = attr(el, 'x:Name') or attr(el, 'Name') or strip(el.tag)
+                    out.append({'group': gname, 'owner': owner, 'states': states})
         else:
             collect_states(c, out)
 
@@ -1243,7 +1245,7 @@ def _anim_color(v):
             return val
     return v
 
-def apply_state(scene, group, state, t):
+def apply_state(scene, group, state, t, owner=None):
     """apply the tracks of one VisualState at time t to the scene ops."""
     ops = scene.get('ops') or []
     byname = {}
@@ -1254,6 +1256,8 @@ def apply_state(scene, group, state, t):
     applied = 0
     for g in scene.get('states') or []:
         if group and g.get('group') != group:
+            continue
+        if owner and g.get('owner') != owner:
             continue
         for st in g.get('states') or []:
             if state and st.get('name') != state:
@@ -1319,9 +1323,11 @@ def main():
              'states': states,
              'source': 'XAML: %s' % os.path.relpath(src, ROOT)}
     if state_arg:
-        grp, _, st = state_arg.partition('=')
-        n = apply_state(scene, grp or None, st or None, t_arg)
-        scene['anim_applied'] = {'group': grp, 'state': st, 't': t_arg, 'n': n}
+        # 支持 `Group=State` 或 `Owner:Group=State`（重名组要指 owner，见 XAML-COVERAGE 的统计）
+        lhs, _, st = state_arg.partition('=')
+        owner, _, grp = lhs.rpartition(':')
+        n = apply_state(scene, grp or None, st or None, t_arg, owner or None)
+        scene['anim_applied'] = {'owner': owner or None, 'group': grp, 'state': st, 't': t_arg, 'n': n}
     json.dump(scene, open(out, 'w', encoding='utf-8'), ensure_ascii=False)
     print(out, 'ops', len(ops))
 
