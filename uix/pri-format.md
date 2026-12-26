@@ -485,3 +485,17 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   OneDrive(508/590, nc 607) · WindowsAlarms(118/160, nc 1976) · WindowsMaps(720/719, nc 665) · MicrosoftEdge(59/910, nc 1008)
   + systemsettings.phone **FAIL**（找不出名字串池基址）
 - 疑点：这些文件的 `0x30` 未必是 name_count（Outlook/Maps 的 max 已超 nc），或 kind 还有别的标志位含义
+
+## 26 日 22:25：Getstarted 拿到 10 个硬锚点（文件路径类 item ↔ id），但和文本类 item 冲突
+
+- Getstarted en-US 表 items 106..115 是路径串（`Content\surfaceHub\en-US\toc.xml`、`doc_offline_accessibility.xml`、
+  `windows-main-…png` …）→ 在 hnames 里按名字对出 id：
+  id 7=doc_offline_accessibility ↔ item 115 · id 8 ↔ 114 · 9 ↔ 113 · 10 ↔ 112 · 11 ↔ 111（toc.xml）·
+  12 ↔ 110（windows-main png）· 13 ↔ 109 · 14 ↔ 108 · 15 ↔ 107 · 16 ↔ 106
+  → 这 10 条完全自洽：**j = 122 − id**（等价 name_idx = 115 − j = id − 7）
+- 但同一公式套到文本类 item 就崩：item 8 `Show menu` → id 114 `AppDescription` ✗；
+  item 5 `The video failed to play.` → id 117 `AppStoreName` ✗
+- 另外 ids 38..113 是 `EventSource_*` / `ArgumentOutOfRange_*`（.NET 内部串，和 en 表里 100..105 那些
+  `Abstract event source must not declare {0} nested type.` 一类对得上）→ en-US 表里**混着** 事件源串 + UI 串
+- ⇒ 说明「entries 文件顺序 = item 顺序」在文本段不成立（或者在路径段是巧合）。
+  仍需：res_map2 里 name_idx 到 item 的**真正**对应（或 entries 的排序规则）
