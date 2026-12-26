@@ -596,3 +596,32 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   → 条目顺序 = item 顺序在这个文件也成立；zh[42] = 「在免打扰时间内，Cortana 会替你处理来电和短信…」✓
     与 en[42] 一致（zh/en 按 index 对齐确认）
 - 结论：name_idx 的排序键还没找到（不是 id、不是 scope 内 id、不是文本字母序…）
+
+## 27 日 01:45：Cortana 锚点扩到 21 个（XAML 任意属性的 `$文本` 也能查 en 表）
+
+XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) 表里查；一下多了 12 个锚点：
+
+| name_idx | id | name |
+|---:|---:|---|
+| 5 | 4 | QuietHoursPage_RepeatThursdayCheckBox |
+| 8 | 5 | QuietHoursPage_RightNow |
+| 42 | 23 | QuietHoursPage_RightNowDescription |
+| 105 | 48 | QuietHoursPage_RepeatWednesdayCheckBox |
+| 108 | 50 | QuietHoursPage_RightNowWithAutomaticRulesDescription |
+| 147 | 64 | QuietHoursPage_CallsGroupHeader |
+| 159 | 71 | QuietHoursPage_EndTimePicker |
+| 206 | 94 | QuietHoursPage_AutomaticRulesDescription |
+| 214 | 99 | QuietHoursPage_TextAutoReplyCheckBox |
+| 223 | 103 | QuietHoursPage_RepeatMondayCheckBox |
+| 228 | 105 | QuietHoursPage_RepeatSaturdayCheckBox |
+| **231** | **49** | QuietHoursPage_EditBreakthroughListButton |
+| 256 | 120 | QuietHoursPage_RepeatFridayCheckBox |
+| 278 | 127 | QuietHoursPage_TextBreakthroughNoOneRadioButton |
+| 336 | 154 | QuietHoursPage_RepeatsButtonHeader |
+| 90 | ? | QuietHoursPage_AutomaticRules（未取 id） |
+| 116 / 220 / 251 | | BreakthroughRulesHeader / StartTimePicker / RepeatTuesdayCheckBox |
+
+- 按 id 排 → name_idx **大体单调递增**（≈2.19 槽/id），**但 id 49 → 231 破坏单调**
+  （id 48→105、50→108、49→231）⇒ 不是「按 id 的累计计数」
+- 试过 flag 子集累计（最多 3 个 flag 组合全搜）→ 无匹配
+- 下一步：找出「每 id 2~3 槽」是什么（可能每名字带 2~3 个变体），或者 name_idx 其实是另一张 615 长度表的索引
