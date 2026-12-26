@@ -344,3 +344,10 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 （不像 section 数 / dataitem 数 / 记录数 21-144-932）。
 - 结构上还有一个观察：Calculator 的 hnames 记录是**连续 21 条** 12 字节（0x3d6→0x4c6，步长正好 12）
   → hnames 的条目数（21）≠ name_count（16）；hnames 里混着 asset/文件名字，name_count 只是「有值」的名字数
+
+## 26 日 17:10：hnames 头的第 1 个数（6/43/351）不是 dataitem 数
+
+- 三个文件的 distinct data_idx（= 被引用的 dataitem 节数）= **6 / 84 / 339**（= 各自的 dataitem 节数，全等）
+- hnames 头的第 1 个数 = 6 / 43 / 351 → 只有 Calculator 撞上（6），另两个对不上（84≠43、339≠351）
+  → **不是** dataitem 数，也不是 name_count、记录数、section 数
+- 仍然待解：`[def_hnamesx]` 头第 1 个数
