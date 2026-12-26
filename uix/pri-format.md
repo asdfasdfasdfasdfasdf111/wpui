@@ -625,3 +625,13 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
   （id 48→105、50→108、49→231）⇒ 不是「按 id 的累计计数」
 - 试过 flag 子集累计（最多 3 个 flag 组合全搜）→ 无匹配
 - 下一步：找出「每 id 2~3 槽」是什么（可能每名字带 2~3 个变体），或者 name_idx 其实是另一张 615 长度表的索引
+
+## 27 日 02:30：试了「x:Uid 名字 tokens ↔ en 文本 tokens」的启发式匹配（想绕开 name_idx）
+
+- 21 个锚点全是同一 scope（pl=9 Resources）→ id 49→231 不是 scope 造成的
+- 启发式：把 x:Uid 名字拆词（去掉 Page/Button/Text/Title/Description/CheckBox/Group…），
+  和 en[0..614] 文本的单词求交集打分 → 找 top1：
+  **20 个锚点 top1 全错**（分数最高只有 2~3，且多数名字打到同几个通用词上）
+  → 名字语义和文案用词不一致，**这条路走不通**（不是可用的替代，别用）
+- 备注：en[231]='Breakthrough list'，en[107]='Edit breakthrough list' —— 那条 out-of-order 锚点
+  (id49→231) 也可能配错了（XAML 里那个按钮的 $text 到底等于哪句还要看），先挂起
