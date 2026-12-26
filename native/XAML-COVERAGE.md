@@ -65,3 +65,8 @@ Microsoft.Music/Controls/HeroCarouselControl.xaml  ['CommonStates','CommonStates
   `DownloadManagerStates | DownloadCountControl`、`SearchPivotStates/NavigationMenuStates/ViewportStates | MainGrid`、
   `HighlightStates ×3 | Grid`（这几个 owner 是 tag 不是名字 → **仍然重名**）
   ⇒ owner 能区分「不同名字的元素」，但同 tag 的元素还会撞；要再细分得记元素在树里的路径（待做）
+
+### 11:10 回归：owner 改动后重跑 `xaml_coverage.py`
+
+`parsed 387 errs 0 slow 1 of 388`；有 op 的页 **247**、有文本的页 **78**、ops 合计 **2300**、文本 **433**
+—— 和改之前一字不差（`xaml_frames.py` 传的仍是 `Group=State` 形式，没受影响）。
