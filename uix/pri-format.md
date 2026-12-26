@@ -312,3 +312,11 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   `GetSMDL2.ttf`、`doc_offline_accessibility.xml`、`toc.xml`、`GetStartedWideTile.png` …
 - 待验证：`name_idx = (localized_count−1) − rank`（按 str_off 排名的反序）——
   得先知道 **116 个本地化名字是哪些 id**；144→116 的筛选条件还没找到
+
+## 26 日 14:45：Getstarted 上「按 id 解名」解出来是乱码 —— 扫描不可靠
+
+- 用 base 0x12d2 逐记录取 `d[base+str_off : +full_len]`：id 143 对（`WhatsNew.Store.x…`），
+  但 id 0..19 解出来都是二进制垃圾 → 说明我对这份 hschema 的**记录扫描**（step-2 猜边界）抓到了假记录
+- 也就是说：hnames 的**记录边界/步长**还没可靠确定（Calculator 上能对齐是因为文件小、结构刚好）
+- 结论：`name_idx ↔ 名字串` 还卡在 hnames 的解析上（先是格式、现在是边界）。下一步要么找到 hnames 的
+  表头（条目数/步长）来规范解析，要么拿 .NET 的 PRI 库思路（mrm 表结构）对照
