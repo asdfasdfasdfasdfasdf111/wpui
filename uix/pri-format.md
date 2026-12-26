@@ -499,3 +499,34 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   `Abstract event source must not declare {0} nested type.` 一类对得上）→ en-US 表里**混着** 事件源串 + UI 串
 - ⇒ 说明「entries 文件顺序 = item 顺序」在文本段不成立（或者在路径段是巧合）。
   仍需：res_map2 里 name_idx 到 item 的**真正**对应（或 entries 的排序规则）
+
+## 26 日 23:10：**Getstarted 的 name_idx ↔ id 解开了**（分两段倒序）
+
+用 20 多个语义/路径锚点核对（item 文本 ↔ 名字）：
+
+| name_idx | zh/en 文本 | id | 名字 |
+|---:|---|---:|---|
+| 1 | (URL) | 142 | ContentSourceUrl ✓ |
+| 2 | `en` | 141 | ContentLanguage ✓ |
+| 8 | `Show menu` | 135 | ShowMenuText ✓ |
+| 9 | `LeftToRight` | 134 | FlowDirection ✓ |
+| 17 | `Privacy policy` | 126 | PrivacyPolicyLinkText ✓ |
+| 18 | `Navigation failed.` | 125 | NavigationFailedExceptionMessage ✓ |
+| 110 | `Content\images\en-US\windows-main-…png` | 12 | windows-main-…png ✓ |
+| 112 | `…doc_offline_speechrecognition.xml` | 10 | ✓ |
+| 113 | `…doc_offline_narrator.xml` | 9 | ✓ |
+| 115 | `…doc_offline_accessibility.xml` | 7 | ✓ |
+
+→ **name_idx = 143 − id（name_idx 0..105）**；**name_idx = 122 − id（name_idx 106..115）**
+即本地化子集 = **ids 38..143（106 个）+ ids 7..16（10 个）= 116 个**（= distinct name_idx 116 ✓）
+（id 0..6 和 17..37 不参与；后者是 shell/asset 名）
+
+- entries 的 flags 也分组：**0x501 ×10 = 那 10 条路径**，0x401 ×5，0x301 ×100，0x1 ×1（≈值类型）
+
+## Cortana 还是不对（同一套不成立）
+
+- zh 表里 id 0 `ToggleSwitch_On` ↔ zh 0 `开` 是巧合；真正的对照错位：
+  id 4 `QuietHoursPage_RepeatThursdayCheckBox` ↔ zh 5 `星期四`；id 5 `QuietHoursPage_RightNow` ↔ zh 8 `立即`
+- 不是字母序（id4 rank 325 / id5 329 / id0 497）
+- 且 Cortana 的 zh 表里混着乱码（item 1 = "Search the Web and Windows"、item 3 = "Call me with the …" 被当 UTF-16 读）
+  → 说明 dataitem 里不全是 zh 文本
