@@ -435,3 +435,30 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 - 需要更可靠的锚点：Getstarted 里 ids 38..113 大多是 EventSource_* / ArgumentOutOfRange_*（不像是 UI 文案），
   114..143 是 AppDescription/AppStoreName/ContentUnavailable/HideMenuText/ShowMenuText/PrivacyPolicyLinkText/
   SettingsPageTitle/ContentLanguage/ContentSourceUrl/WolMarket…（~30 个 UI 名）→ 这些才是本地化名
+
+## 26 日 20:50：`pri_names.py` 扫全部 17 个 PRI（覆盖率）
+
+（判据：解出的 hnames 记录里最大 id 是否 == res_map2 的 name_count−1）
+
+| 文件 | 记录 | 唯一id | name_count | 结果 |
+|---|---:|---:|---:|---|
+| Comms.Apps.Calls | 418 | 309 | 309 | ok |
+| Comms.Apps.People | 837 | 686 | 686 | ok |
+| Comms.Apps.YellowPage | 283 | 212 | 212 | ok |
+| Cortana | 1282 | 932 | 932 | ok |
+| Microsoft.Getstarted | 186 | 144 | 144 | ok |
+| Microsoft.Video | 1497 | 1487 | 1487 | ok |
+| Calculator | 21 | 16 | 16 | ok |
+| WindowsCamera | 401 | 389 | 389 | ok |
+| WindowsStore | 1385 | 981 | 981 | ok |
+| Messaging | 65 | 65 | 6983 | ✗ |
+| Music | 170 | 170 | 1951 | ✗ |
+| Outlook | 915 | 817 | 774 | ✗ |
+| OneDrive | 611 | 508 | 607 | ✗ |
+| WindowsAlarms | 147 | 118 | 1976 | ✗ |
+| WindowsMaps | 774 | 720 | 665 | ✗ |
+| MicrosoftEdge | 60 | 59 | 1008 | ✗ |
+| systemsettings.phone | 101 | 101 | 1123 | ✗ |
+
+- **9/17 ok**（最大 id = name_count−1）。8 个对不上：不是记录读少了（Messaging 65 条 vs name_count 6983 差太多），
+  更像那些文件的 `0x30` 字段不是 name_count（或 name_count 语义不同）→ 待查
