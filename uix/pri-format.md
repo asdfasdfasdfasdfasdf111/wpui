@@ -300,3 +300,15 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   要套这条规则得先知道「本地化子集」是哪些名字（即子集↔hnames 的对照），还是缺这一环
 - 下一步可以拿另一个小 PRI（如 `uix/pri/Microsoft.Getstarted.pri` 84KB）验这条规则：它的 name_count 小，
   能把 res_map2 的 name_idx 和 hnames 的串池顺序直接比
+
+## 26 日 14:20：`Microsoft.Getstarted.pri` 的对照数据（第二个样本）
+
+- 头：`0x28=(0,7)`、`0x2c=(1,1)`、`0x30=144`、`0x34=272`（272 条条目，data_idx 4..23）
+- 条目 name_idx：**0..115，共 116 个不同值** ← 正好等于 `dataitems[1]`（en-US 表）的 **116 项**
+  → 「本地化子集」= 116 个名字（144 个 hnames 名号里的 116 个）
+- hnames 扫到 135 条记录（id 0..143，119 个不同 id）→ id 上界 143 = `0x30−1` ✓（再次印证 id 是全局名号 0..143）
+- str_off 基址在这份文件是 **0x12d2**（`0x12d2+4286` → `WhatsNew.Store.x…`）
+- 名字还是文件/资源混排：`WhatsNew.Store.xr.xml`、`VideoControl.xbf`、`ColumnGridView.xbf`、`core.css`、`core_rtl.css`、
+  `GetSMDL2.ttf`、`doc_offline_accessibility.xml`、`toc.xml`、`GetStartedWideTile.png` …
+- 待验证：`name_idx = (localized_count−1) − rank`（按 str_off 排名的反序）——
+  得先知道 **116 个本地化名字是哪些 id**；144→116 的筛选条件还没找到
