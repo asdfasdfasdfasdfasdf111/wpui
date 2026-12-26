@@ -403,3 +403,20 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 - ⇒ name_idx 不是「某个 flag/scope 组内的序号」（至少不是按 flag 分的组）
 - 目前 name_idx ↔ id 只有 2 个锚点（5→8、481→577/583），所有试过的排序（字母/str_off/首现/full_len/seg_len/flag）
   都对不上 → 这个置换还缺一条线索（得看 res_map2 结构或别的表）
+
+## 26 日 20:15：`uix/pri_names.py`（hnames 解析器）+ 两处修正
+
+新脚本 `uix/pri_names.py`：读 `[def_hnamesx]` 的表头、连续 12 字节记录、自动求串池基址、解名字、
+与 res_map2 的 name_count/entries 对齐。三个文件实测：
+
+| 文件 | hnames 记录 | 唯一 id | 基址 | name_count | distinct name_idx |
+|---|---:|---|---:|---:|---:|
+| Cortana | 1282 | 932 (0..931) | 0x97fc | 932 | 615 |
+| Getstarted | **186** | 144 (0..143) | **0x1df8** | 144 | 116 |
+| Calculator | 21 | 16 (0..15) | 0x520 | 16 | 7 |
+
+两处修正：
+- **`str_off` 指向的是「最后一段（自己）」的串，长度 = seg_len** —— 不是 full_len
+  （Cortana 的 `ContextMenu_Copy`(seg16) 那些 full_len>seg_len 的记录，读 full_len 字节会带进后面的串 → 之前 base 求错）
+- 之前记的 Getstarted 基址 0x12d2 是按 full_len 猜的 → **错**；正解 **0x1df8**（且 Getstarted 记录数 186 不是 135）
+- 名字的「父路径」不是存在串里（full_len 只给长度度量；父路径要靠 full−seg 推断）
