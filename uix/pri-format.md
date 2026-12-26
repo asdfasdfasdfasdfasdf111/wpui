@@ -216,3 +216,14 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   → res_map2 的 `name_idx 577/583`（zh「在新窗口中打开」）应该 = 某个 block 的基准 + 该 block 内 id
 - 下一步：找 block 的基准表（hnames 头 / 各 block 的起始 name_idx 基数）——
   可能就在 0x48e8 附近的那些计数字段（351/932/1283/56976/36875）里
+
+## 26 日 09:20：**修正** —— Calculator 全量对不上，(len, 首字符) 的读法不可靠
+
+把最小 PRI（Calculator）的 hschema 里所有 `(len, 首字符, kind, hash16, id, flag)` 形状的记录都扫出来了：
+**20 条**（id 出现 0..15，flag 有 0/1/2/3/5/7）。拿 `(len, 首字符)` 去对照它的 21 个池串：
+- 只对上 3 条：`(5,'F')→Files`、`(9,'R')→Resources`、`(12,'A')→AppStoreName`
+- 其余 17 条对不上（如 (24,'C')、(18,'D')、(34,'C')、(21,'D')… 池里没有对应 (长度,首字符) 的串）
+⇒ 之前「Calculator 上验证过 (len,首字符)」的结论**站不住**；这个 12 字节记录形状的字段解释是错的（或同一张表里混着几种记录）
+  — 也解释了 Cortana 里 5 条 (36,'C') 记录为什么同名不同 id
+
+回到原点：hnames 记录格式还没定；name_idx ↔ 名字串 仍未解；`x:Uid-only` 文本继续空着。
