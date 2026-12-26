@@ -462,3 +462,14 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 
 - **9/17 ok**（最大 id = name_count−1）。8 个对不上：不是记录读少了（Messaging 65 条 vs name_count 6983 差太多），
   更像那些文件的 `0x30` 字段不是 name_count（或 name_count 语义不同）→ 待查
+
+## 26 日 21:20：Messaging 的 hnames 停在 65 条 —— 下一条 `kind` 不是 0x2000|seg_len
+
+- Messaging：`[def_hnamesx]` 在 0xca8，头里 `291` / `6983`（=name_count ✓）；记录数组从 0xd5e 起
+  前 65 条合形状；第 66 条（0x106a）= `(22, 'A', 0x2310, 12058, 6946, 1)`
+  —— **kind=0x2310**（不是 0x2xxx|seg_len 的小值；0x310=784 > full_len=22）→ 自定校验失败 → 数组停了
+- 它后面的记录（0x1076 起）又都合形状了 → **不是数组结束，是这条记录特殊**
+- 用 str_off 解串：`0x1a1ee+12058` 得 `ppBar_SelectRecipientsButtonLabel…`（前面缺 1 字节，真串应是
+  `AppBar_SelectRecipientsButtonLabel`，33 字符）→ 说明这条的 `str_off` 大概差了 1，或这条记录字段语义不同
+- 结论：`kind&0xfff == seg_len` 不是对所有记录都成立（可能 kind 是 bitfield：0x2000 标志 + 别的位），
+  要重新看 kind 的编码；先按「失败就跳过继续扫」的方式能拿更多（未做）
