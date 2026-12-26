@@ -263,3 +263,15 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 - `0x84` 起的 16 条 `(u16 a, u16 b)` 表：`(2,3)(2,6)(2,9)(1,12)(1,13)…(1,16)(3,17)(3,19)…(3,29)(1281,0)`
   —— b 分成 3 的倍数段（3,6,9,12）再奇数步进（17,19,…29），a 只有 1/2/3 三种；**对不上 name_idx 分组**
 - 结论：`0x30=16` / 这张 16 条的表 含义仍不明（不能当 name_count 用）；`name_idx ↔ hnames id` 还没通
+
+## 26 日 12:45：hnames 第 4 个字段 = **名字串池偏移**（验过）
+
+- Calculator：`0xbd`… 不对，是 4 号 u16（我前面记成 hash16）：0xbe→`AppDescription`、0xcd→`AppName`、
+  0xd5→`AppStoreName`、0xe2→`AutoUpdateHelp`、0xf1→`DataConnectionPrompt`、0x106→`FeatureDisclaimer`、
+  0x118→`GoToStoreButton` —— 按 `0x520 + off` 取字节，**全部逐字节对上** ✓
+- 相邻差值 = 上一串长度+1（0xbe+14+1=0xcd …）→ 就是池内偏移
+- 所以 hnames 记录最终形状：
+  `u16 full_len, u16 seg_first_char, u16 (0x2000|seg_len), u16 str_off, u16 id, u16 flag`
+  （`str_off` = 名字串池内偏移；名字池在 Calculator 是 0x520、Cortana 是 0x97fa）
+- **`id` 仍未解**（Calculator 21 条是 0..15 有重复；Cortana 同名叶子 5 条记录 id 490/106/165/168/203
+  → 像「父作用域内编号」）；res_map2 的 `name_idx`(0..6) 与它还对不上
