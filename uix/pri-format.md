@@ -385,3 +385,13 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 
 还差的：0..614 的置换表（或者名字 table 的另一份索引）。
 可能藏处：0x85ba 起 2336 个 u16 的表（试过 `arr[8]`=0 ≠ 5）、hnames 头里 351/932/56976/36875 那些数。
+
+## 26 日 18:50：找不到「置换表」；又测了 4 种排序都不对
+
+- 在整份 Cortana.pri 里搜「615 项的 u16 置换表」（值都 <615、min 0、去重 615）：**0 个命中**
+  → name_idx ↔ id 不是文件里存的一张表，而是**算出来的**（或来自某个结构的遍历顺序）
+- 又试了四种排序（看 id5 → 8、id481 → 577/583）：
+  full_len 62 ✗ · seg_len 321 ✗ · flag 209/8（481→8 但 5→209 ✗）· str_off 3 ✗ · 记录首现序 565 ✗
+  （id 自己 5 → 显然不对）
+- 结论：name_idx 的排列还没有头绪；下一步得看 res_map2 里 name_idx 会不会其实是
+  「按语言子集外另一个次序」（例如按 value 的首次出现顺序、或按「scope 树」的遍历顺序）
