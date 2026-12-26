@@ -87,12 +87,14 @@ BMP base64 走串口 → 主机解出 PNG。截图 `native/wpui_shot_linux_vm.pn
    - 已证：`data_idx` = section 号（7 → `dataitems[3]`，615 项 zh 大表）；条目在文件里的顺序 ↔ dataitem 的 item 顺序
      （Getstarted 用 20+ 个语义/路径锚点验证过：item 8 `Show menu` ↔ name_idx 8 等）
    - 已证：hnames 记录 = `u16 full_len, u16 首字符, u16 (标志 | seg_len 低 8 位), u16 str_off, u16 id, u16 flag`；
-     `id` = 0..name_count−1；`str_off` 指向「自己那一段」的串（长度 = seg_len）；`uix/pri_names.py` 解析，
-     17 个 PRI 里 11 个自洽（其余 6 + systemsettings.phone 待查）
+     `id` = str_off 排序名次（名字串池按 id 排）；`str_off` 指向「自己那一段」的串（长度 = seg_len）；
+     `uix/pri_names.py` 解析，17 个 PRI 里 **13 个自洽**（Outlook/OneDrive/Maps/Edge/Alarms 仍对不上 + systemsettings.phone 基址求不出）
    - **已解（Getstarted / Calculator）**：`name_idx` = 「本地化 id 列表**降序**排列的下标」
      （Getstarted：0..105 → id 143−i；106..115 → 122−i；本地化子集 = ids 7..16 ∪ 38..143）
-   - **未解（Cortana）**：615 个本地化 id 的 name_idx 顺序不是排序（锚点 name_idx 5↔id 4、8↔id 5 非单调）
-     → `uix/pri-format.md`
+   - **Cortana**：21 个锚点（XAML x:Uid + 任意属性 `$文本` 查 en-US 615 表）：`0→0 · 4→5 · 5→8 · 23→42 · 48→105 ·
+     50→108 · 64→147 · 71→159 · 94→206 · 99→214 · 103→223 · 105→228 · 120→256 · 127→278 · 154→336`
+     → 按 id 排 **name_idx 单调递增** ⇒ 像「按 id 的累计槽位」（≤154 平均 2.19 槽/id，之后 0.36 槽/id）
+     ，但具体槽数来源还没找到 → `uix/pri-format.md`
 2. **`{Binding}`**：ViewModel 值不在镜像里 → 只能空（不造值）
 3. 模板布局细节：`Rectangle`/`Image` 无显式高度时 measure 0；同名 `CommonStates` 组重复；
    `VisualTransition`/主题过渡（EntranceThemeTransition）未实现；初始 VisualState 选择未实现
