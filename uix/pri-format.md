@@ -329,3 +329,18 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 - 0x497c 一带的头部数字：`0x74=116`、`0x503=1283`、`0x15f=351`、`0x3a4=932`、`0xde90=56976`、`0x900b=36875`
   —— 116 和 85 对不上（也许 116 = 这一块应有的条数，只有 85 条能按这个形状读出来）
 - 结论：hnames 是**分块**的（每块有自己的头/大小），块边界还没定；`name_idx ↔ 名字串` 仍未通
+
+## 26 日 16:40：`[def_hnamesx]` 头里第二个数 == name_count（三个文件都对）
+
+`[def_hnamesx]  ` 头 16 字节后：`u32 hash`，然后两个 u32：
+
+| 文件 | hash | 第 1 个数 | 第 2 个数 | res_map2 的 0x30 |
+|---|---|---:|---:|---:|
+| Calculator | 0xf714607c | 6 | **16** | 16 |
+| Getstarted | 0xfe79181b | 43 | **144** | 144 |
+| Cortana | 0x9ecdfd0d | 351 | **932** | 932 |
+
+→ **第 2 个数就是 name_count**（三个文件全对）✓；第 1 个数（6 / 43 / 351）还没解
+（不像 section 数 / dataitem 数 / 记录数 21-144-932）。
+- 结构上还有一个观察：Calculator 的 hnames 记录是**连续 21 条** 12 字节（0x3d6→0x4c6，步长正好 12）
+  → hnames 的条目数（21）≠ name_count（16）；hnames 里混着 asset/文件名字，name_count 只是「有值」的名字数
