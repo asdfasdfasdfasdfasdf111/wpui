@@ -227,3 +227,29 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   — 也解释了 Cortana 里 5 条 (36,'C') 记录为什么同名不同 id
 
 回到原点：hnames 记录格式还没定；name_idx ↔ 名字串 仍未解；`x:Uid-only` 文本继续空着。
+
+## 26 日 11:50：hnames 记录 = 层次名（full-len / seg-len）—— Calculator 上 21/21 全对
+
+上次说「(len, 首字符) 只能对上 3/20」是**因为没看出它是路径**。修正后的字段：
+
+`u16 full_len, u16 seg_first_char, u16 (0x2000|seg_len), u16 hash16, u16 id, u16 flag`
+
+- `full_len` = **完整路径长**（含 `\`），`seg_len` = **最后一段（自己）长**，`full_len − seg_len` = 父路径长
+- Calculator 的 21 条记录全部能拼出真名（`\` 分隔，父路径长 = full−seg）：
+  `Files`(5/5) · `Files\Assets`(12/6) · `Files\configuration.json`(24/18) ·
+  `Files\css`(9/3) · `Files\default.html`(18/12) · `Files\js`(8/2) ·
+  `Files\Assets\CalculatorAppList.png`(34/21) · `…MedTile.png`(34/21) · `…SmallTile.png`(36/23) ·
+  `…WideTile.png`(35/22) · `Files\css\default.css`(21/11) · `Files\js\default.js`(19/10) ·
+  `Files\js\Utilities.js`(21/12) ·
+  `…\AppDescription`(24/14) · `AppName`(17/7) · `AppStoreName`(22/12) · `AutoUpdateHelp`(24/14) ·
+  `DataConnectionPrompt`(30/20) · `FeatureDisclaimer`(27/17) · `GoToStoreButton`(25/15)
+  （`Files\Assets` 那条原文里 "Assets" 是 6 → 12 = 6 段 + "Files\" 6 ✓）
+- 所以 **hnames = 层级名表**（asset 路径 + 资源名都在里面），`flag` 区分种类（0/1/2/3/5/7 都见到）；
+  `id` 是编号，但和 res_map2 的 name_idx 对不上：
+  - Calculator `name_count` 其实是 **16**（不是 7；之前笔记记错）
+  - `dataitem[0]`（en-US）= 7 条：`Go to Store` / `Note:…` / `This requires a data connection.` /
+    `If this app won't download…` / `Windows Calculator` / `Calculator` / `Calculator`
+    ↔ name_idx 0..6 对应 GoToStoreButton / FeatureDisclaimer / DataConnectionPrompt / AutoUpdateHelp /
+    AppDescription / AppName / AppStoreName
+  - 这 7 个名字的 hnames `id` 依次是 15,14,13,12,9,10,11 → **name_idx 不是 id 的简单函数**
+    （0..3 对 15..12 递减，4..6 对 9..11 递增）⇒ 还差最后一环
