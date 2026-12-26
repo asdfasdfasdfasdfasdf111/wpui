@@ -199,3 +199,20 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 - 但我们从 hnames 记录（(36,'C',…)）读到的第 5 个 u16 是 **490** → **不是 name_idx**
   ⇒ hnames 记录的字段含义还没定（490 那个可能是别的编号）；`name_idx(577) ↔ 名字串` 这一环还是没通
 - 下一步：在 hnames 里找「577 / 583 → 名字」的记录（也许 record 的 hash 字段(key)才对应 name_idx）
+
+## 26 日 08:20：同一个名字在 hnames 里有 **5 条记录**（id 是「块内编号」）
+
+- 搜 `(len=36, ch='C')` 的 hnames 记录：池里这个 (长度,首字符) 只有 1 个名字
+  → `ContextMenu_TabletMode_OpenNewWindow`，但 hnames 里**有 5 条**同形状记录（不同 block）：
+  | 位置 | kind | hash16 | id | flag |
+  |---|---|---:|---:|---:|
+  | 0x49fa | 0x2010 | 0x4b5c | 490 | 1 |
+  | 0x711e | 0x1a20 | 0x2bb5 | 106 | 6 |
+  | 0x71ba | 0x1a20 | 0x322c | 165 | 6 |
+  | 0x71de | 0x1a20 | 0x3254 | 168 | 6 |
+  | 0x71ea | 0x1a20 | 0x3524 | 203 | 6 |
+  （记录形状 = `u16 len, u16 首字符, u16 kind, u16 hash16, u16 id, u16 flag`，12 字节）
+- ⇒ hnames 的 `id` 是**按 block（kind/flag 区分）内的编号**，不是全局 name_idx
+  → res_map2 的 `name_idx 577/583`（zh「在新窗口中打开」）应该 = 某个 block 的基准 + 该 block 内 id
+- 下一步：找 block 的基准表（hnames 头 / 各 block 的起始 name_idx 基数）——
+  可能就在 0x48e8 附近的那些计数字段（351/932/1283/56976/36875）里
