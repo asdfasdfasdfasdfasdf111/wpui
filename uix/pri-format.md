@@ -530,3 +530,14 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 - 不是字母序（id4 rank 325 / id5 329 / id0 497）
 - 且 Cortana 的 zh 表里混着乱码（item 1 = "Search the Web and Windows"、item 3 = "Call me with the …" 被当 UTF-16 读）
   → 说明 dataitem 里不全是 zh 文本
+
+## 26 日 23:20：Getstarted 的规则其实是「本地化 id 列表的**降序**下标」
+
+- Getstarted 本地化子集 = ids 38..143 ∪ 7..16；按**降序**排： 143,142,…,38,16,…,7
+  → 下标 0..105 对应 id 143−i；下标 106..115 → 16,15,…,7 = 122−i ✓ 与实测一致
+- 也就是说：**name_idx = 「本地化 id 列表降序排列后的下标」**
+  （不是 id 的线性映射，而是「排序后的位置」）
+- 套到 Cortana：实测 zh item 5 = 星期四 ↔ id 4 (`QuietHoursPage_RepeatThursdayCheckBox`)；
+  zh item 8 = 立即 ↔ id 5 (`QuietHoursPage_RightNow`) → **不是降序也不是升序**（5→4, 8→5 距离不一致）
+  ⇒ Cortana 的本地化子集（615 个）不是 0..614 的简单排序；得先定出哪 615 个 id 被本地化
+- Cortana 的 932 个 id 里 615 个有值 → 若也是「排序后下标」，需要找到排序键（不是 id 大小）
