@@ -36,7 +36,7 @@ def sections(d):
 def _valid(d, off):
     """一条 hnames 记录是否成立"""
     a, ch, kind, so, ident, flag = struct.unpack_from('<HHHHHH', d, off)
-    seg = kind & 0xfff
+    seg = kind & 0xff          # 低 8 位 = seg_len；高位 0x2000/0x3000 与 0x300 是标志位
     return (0x2000 <= kind <= 0x3fff and 2 <= seg <= a <= 200
             and 33 <= ch <= 126 and so < 40000)
 
@@ -80,7 +80,7 @@ def base_of(d, start, count):
         ok = 0
         for k in range(min(count, 30)):
             aa, cc, kk, ss, ii, ff = struct.unpack_from('<HHHHHH', d, start + 12 * k)
-            sg = kk & 0xfff
+            sg = kk & 0xff
             pos = b + ss
             if 0 <= pos and pos + sg <= len(d) and all(33 <= c <= 126 for c in d[pos:pos + sg]):
                 ok += 1
@@ -97,7 +97,7 @@ def hnames(path):
     recs = []
     for k in range(count):
         a, ch, kind, so, ident, flag = struct.unpack_from('<HHHHHH', d, start + 12 * k)
-        seg = kind & 0xfff
+        seg = kind & 0xff
         s = d[base + so:base + so + seg]
         name = s.split(b'\0')[0].decode('latin1')
         recs.append((ident, a, seg, so, flag, name))

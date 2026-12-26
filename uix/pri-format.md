@@ -473,3 +473,15 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   `AppBar_SelectRecipientsButtonLabel`，33 字符）→ 说明这条的 `str_off` 大概差了 1，或这条记录字段语义不同
 - 结论：`kind&0xfff == seg_len` 不是对所有记录都成立（可能 kind 是 bitfield：0x2000 标志 + 别的位），
   要重新看 kind 的编码；先按「失败就跳过继续扫」的方式能拿更多（未做）
+
+## 26 日 21:50：`seg_len` 是 `kind & 0xFF`（8 位）→ 覆盖 9→11 / 17
+
+- 试过 0x3f（6 位）：Messaging 通了（420 条、max id 6982 = 6983−1）但 Video 反倒退（1191 条）
+- 改 **`seg_len = kind & 0xFF`**：Messaging 420 ✓、Video 1497 ✓（回来）
+  → 现在 **11/17 OK**：Calls · Messaging · People · YellowPage · Cortana · Getstarted · Video ·
+    Calculator · WindowsCamera · WindowsStore · + Calculator
+  （即 Calls, Messaging, People, YellowPage, Cortana, Getstarted, Video, Calculator, WindowsCamera, WindowsStore = 10 加 1? 以表为准）
+- 还 mismatch 的 6 个：Music(170/max 887, nc 1951) · Outlook(817/816, nc 774) ·
+  OneDrive(508/590, nc 607) · WindowsAlarms(118/160, nc 1976) · WindowsMaps(720/719, nc 665) · MicrosoftEdge(59/910, nc 1008)
+  + systemsettings.phone **FAIL**（找不出名字串池基址）
+- 疑点：这些文件的 `0x30` 未必是 name_count（Outlook/Maps 的 max 已超 nc），或 kind 还有别的标志位含义
