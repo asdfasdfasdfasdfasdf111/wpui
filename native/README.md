@@ -222,3 +222,9 @@ SearchBoxGrid opacity 1→0 同时 AnimationGrid 0→1、MarqueeText 0→1）。
 WPUI_OUT=0.12 SDL_VIDEODRIVER=dummy ./native/wpui native/scene_anim.json out.bmp fonts/msyh.ttc fonts/segmdl2.ttf
 ```
 `WPUI_OUT=<秒>` 让 headless 直接出 layer-out 的第 N 秒帧（交互模式里点磁贴会自动播这段 0.49s 退场再进 app 页）。
+
+## 回归（2026-12-26 16:00）
+
+- headless 渲 `native/scene_final.json` → 与仓库的 `native/wpui_shot_zh.png` 做像素差：
+  **bbox = (41,36)-(96,58)** —— 只有状态栏时钟那块（= 渲染时的系统时间不同），其余一致
+- 同轮：`xaml_coverage.py` 重跑 387 解析 / 0 错 / 247 页 / 2300 ops / 433 文本，与改动前一致（见 XAML-COVERAGE.md）
