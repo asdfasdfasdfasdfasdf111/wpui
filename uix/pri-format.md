@@ -351,3 +351,19 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 - hnames 头的第 1 个数 = 6 / 43 / 351 → 只有 Calculator 撞上（6），另两个对不上（84≠43、339≠351）
   → **不是** dataitem 数，也不是 name_count、记录数、section 数
 - 仍然待解：`[def_hnamesx]` 头第 1 个数
+
+## 26 日 17:50：**Cortana hnames 整表读出来了（1282 条）**，id→名字 通了
+
+- 放宽「首字符必须是字母」（名字可以数字开头，如 `1…`）后，从 0x49a6 起 12 字节步长**连读 1282 条**到 0x85be，
+  再往后就不是记录了（那之后是 0x85ba 起那张 2336 个 u16 表）
+- **id 去重 = 932 个，0..931**（= name_count ✓），有重复 id（同名字在不同 scope 出现两次）
+- id → 名字（str_off + 0x97fc 解出）：
+  - **id 0..614 = 资源名**（如 id 5 `QuietHoursPage_RightNow`、id 4 `QuietHoursPage_RepeatThursdayCheckBox`、
+    id 8 `SettingsPage_TrackingLabel`、id 0 `ToggleSwitch_On`、id 1 `resources`…）
+  - **id 615..931 = 资产/文件名**（`badge.png`、`BroMDL2.ttf`、`ReverseGeocodingRequestTemplate.xml`、
+    `WifiHotspotsTemplate.json`、`BootstrapRules.xml`、`WindowsPhoneReservedAppInfo.xml` …）
+  ⇒ 资源名正好 615 个 ↔ zh 表的 615 项 ✓
+- zh 表（data_idx=7）的条目按文件顺序的 name_idx 序列 = **0,1,2,…,614（恒等）** → **name_idx j ↔ zh 第 j 项**（再次确认）
+- **但 name_idx ≠ id**：name_idx 8 = zh「立即」 = `QuietHoursPage_RightNow` = **id 5**。
+  name_idx 是 0..614 上的另一个置换（不是字母序：id5 的字母 rank=329）
+- 下一步：找这个置换（0..614 的 name_idx ↔ id 对照）。拿到了就能把 x:Uid 文本全解出来。
