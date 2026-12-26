@@ -649,3 +649,13 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - 另：全局 entries 的 name_idx 只有 615 个值（0..614），但表有 932 行、且 0..931 都 count>0
   → 行号 j 应该就是「name_idx 空间」（0..931），只是 entries 的 name_idx 字段只用到 0..614？
     这两者对不上，还得再看（可能是 tab 行号 j 的值域 0..614 + 后面 615..931 是另一些种类）
+
+## 27 日 03:25：`[mrm_pridescex]` 解出来了（= dataitem 的「候选顺序」表）
+
+- section 744 B：`u16 count = 339`，然后 339 个 u16 = **section 号顺序**：
+  `3, 199, 4, 5, …, 198, 200, 201, …, 342`
+  （section 3 = res_map2；4..342 = 339 个 dataitem 节）
+  → 就是「语言候选优先级」：把 **section 199**（dataitem idx 195，309 项 = `Assets\badge.png` 那批）
+    提到最前，其余按原序
+- 与 name 映射无关（这条线到此为止）。附带确认：dataitems 索引 ↔ section 号 = +4
+  （dataitems[3] = section 7 = zh 615 表 ✓）
