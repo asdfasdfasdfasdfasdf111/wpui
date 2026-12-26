@@ -1133,9 +1133,12 @@ def parse_anim(anim, out):
                     'ease': ease_kind, 'easeMode': ease_mode})
 
 
-def collect_states(el, out):
-    """find VisualStateGroup elements anywhere -> [{group, states:[{name,tracks}]}]"""
-    for c in el:
+def collect_states(el, out, path=()):
+    """find VisualStateGroup elements anywhere -> [{group, states:[{name,tracks}]}]
+
+    path = 从根到该元素的子元素下标链（'0/2/1'）；同名 owner（同 tag/同名 x:Name）时用它区分。
+    """
+    for i, c in enumerate(el):
         tag = strip(c.tag)
         if is_prop(tag) and tag.endswith('VisualStateGroups'):
             for g in c:
@@ -1167,9 +1170,11 @@ def collect_states(el, out):
                 if states:
                     # 记「这个 VisualStateGroup 挂在哪个元素上」（同名组很多：29/119 页有重名）
                     owner = attr(el, 'x:Name') or attr(el, 'Name') or strip(el.tag)
-                    out.append({'group': gname, 'owner': owner, 'states': states})
+                    out.append({'group': gname, 'owner': owner,
+                                'path': '/'.join(str(x) for x in path + (i,)),
+                                'states': states})
         else:
-            collect_states(c, out)
+            collect_states(c, out, path + (i,))
 
 
 
@@ -1257,7 +1262,7 @@ def apply_state(scene, group, state, t, owner=None):
     for g in scene.get('states') or []:
         if group and g.get('group') != group:
             continue
-        if owner and g.get('owner') != owner:
+        if owner and g.get('owner') != owner and g.get('path') != owner:
             continue
         for st in g.get('states') or []:
             if state and st.get('name') != state:

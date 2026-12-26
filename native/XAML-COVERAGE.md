@@ -70,3 +70,13 @@ Microsoft.Music/Controls/HeroCarouselControl.xaml  ['CommonStates','CommonStates
 
 `parsed 387 errs 0 slow 1 of 388`；有 op 的页 **247**、有文本的页 **78**、ops 合计 **2300**、文本 **433**
 —— 和改之前一字不差（`xaml_frames.py` 传的仍是 `Group=State` 形式，没受影响）。
+
+## 27 日 03:45：VisualStateGroup 的 owner 加了「元素路径」
+
+- `collect_states(el, out, path=())` 现在给每个 group 记 **`path`**（从根到该元素的子元素下标链，如 `1/0/3/1/0/0/0`）
+- `apply_state(...)` 的 owner 参数既能匹配 `owner`（x:Name / tag），也能匹配 `path`
+  → 同名 owner（同 tag 或同名）时可用 `--state '1/0/3/1/0/0/0:HighlightStates=Highlighted'`
+- 例：`xaml-all/Microsoft.Music/PrimaryPivots.xaml` 的 6 个 HighlightStates 组：
+  owner 全是 `Grid`，path 分别为 `1/0/3/0/0/0/0`、`1/0/3/1/0/0/0`、`1/0/3/2/0/0/0`… 现在能精确选
+- 单测：合成 scene 上 `apply_state(..., owner='1/2')` 返回 1，错误 path 返回 0
+- 回归：`xaml_coverage.py` → parsed 387 / errs 0 / slow 1 of 388（不变）
