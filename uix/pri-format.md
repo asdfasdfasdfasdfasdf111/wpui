@@ -685,3 +685,13 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - 观察：`[def_hnamesx]` 头第 2 个数在 Outlook/Edge/Maps 上 == **unique ids**（817/1097/720），
   而 nc（res_map2 0x30）比它小 → 这些文件的 0x30 可能不是 name_count（或我读错字段）
 - Alarms 记录下一条是 `(27,'A',0x0011, 1, 161, 2)` → kind 不是 0x2xxx，说明那个文件的记录编码另有规则
+
+## 27 日 05:25：Outlook 的 mismatch 不是解析错（id 是连续的 0..816）
+
+- Outlook：hnames 解出 ids **0..816 连续无缺**（817 个；>773 的 43 个名字是 `FlightingSettings.xbf` 这种 xbf 名）
+- 同文件 res_map2 头：`07 00 02 00 02 00 | 06 03 = 774 | 41 04 = 1089`（774 就是 0x30 那个字段，位置与 Cortana 相同）
+- 该文件 entries 的 name_idx：distinct 726、max 725 → **也不等于 774**
+- Cortana 对照：nc 932（= ids 全部），但 name_idx 只到 614（615 个）
+  ⇒ `0x30` 既不是「max name_idx+1」，也不总是 = ids 数；它的语义还是没定
+  （Cortana：932=ids=name_count；Outlook：774，ids 817，name_idx max 725）
+- 结论：**先不追 res_map2 的 0x30**；其余 13 个文件按 ids 判定已自洽
