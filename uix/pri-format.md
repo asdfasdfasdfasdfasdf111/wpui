@@ -541,3 +541,31 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   zh item 8 = 立即 ↔ id 5 (`QuietHoursPage_RightNow`) → **不是降序也不是升序**（5→4, 8→5 距离不一致）
   ⇒ Cortana 的本地化子集（615 个）不是 0..614 的简单排序；得先定出哪 615 个 id 被本地化
 - Cortana 的 932 个 id 里 615 个有值 → 若也是「排序后下标」，需要找到排序键（不是 id 大小）
+
+## 27 日 00:40：Cortana 有 ~20 张 615 项语言表（en-US 在 dataitems[153]）+ XAML 给了 8 个新锚点
+
+- Cortana 的 dataitem 列表里有多张 **615 项**表（zh-CN=dataitems[3]、ja-JP=96、it-IT=99、pt-BR=54、
+  fr-FR=126、fr-CA=129、es-MX=147、es-ES=150、de-DE=162、af-ZA=192、en-US=**153**、en-GB=156(595 项)…）
+  → 各语言按 **name_idx** 对齐（同一 index 同一名字），en-US 表可以当「name_idx → 英文文本」用
+- 抽查 en-US（153）：0 `On` · 1 `Search the web and Windows` · 4 `Cortana can give you suggestions…` ·
+  5 `Thursday` · 8 `Right now` · 10 `Help` · 13 `I can't find songs right now…` ·
+  16 `Are you sure you don't want me to help out?…`
+- **XAML x:Uid + `$English` 文本** 去 en-US 表里查，得到 8 个新锚点（name → name_idx）：
+
+| name | id | name_idx |
+|---|---:|---:|
+| ToggleSwitch_On | 0 | 0 |
+| SettingsPage_CortanaDescription | 4 | 4 |
+| QuietHoursPage_RightNowDescription | 23 | 42 |
+| QuietHoursPage_RightNowWithAutomaticRulesDescription | 50 | 108 |
+| QuietHoursPage_BreakthroughRulesHeader | 53 | 116 |
+| QuietHoursPage_CallsGroupHeader | 64 | 147 |
+| QuietHoursPage_AutomaticRulesDescription | 94 | 206 |
+| QuietHoursPage_TextsGroupHeader | 122 | 267 |
+| QuietHoursPage_RepeatsButtonHeader | 154 | 336 |
+| RemindersHistory_Title | 168 | 355 |
+
+- 顺带发现：**id 就是「按 str_off 排序的名次」**（1282 条全排序里 rank = id−1）→ 名字串池本来就是按 id 排的
+- 锚点说明 name_idx ≈ **2.19 × id**（不是排序下标）：0→0、4→4 之后一路 ~2.19×
+  → 名字表不是「本地化子集的下标」，更像**每条本地化名占 2~3 个槽**（615 个槽里有洞）
+- 下一步：用这 10 个锚点去拟合 name_idx 的生成规则（例如 name_idx 表里有空槽/每名 2 槽，或另一个数组长度 615 的索引）
