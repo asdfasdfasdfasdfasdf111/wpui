@@ -367,3 +367,21 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
 - **但 name_idx ≠ id**：name_idx 8 = zh「立即」 = `QuietHoursPage_RightNow` = **id 5**。
   name_idx 是 0..614 上的另一个置换（不是字母序：id5 的字母 rank=329）
 - 下一步：找这个置换（0..614 的 name_idx ↔ id 对照）。拿到了就能把 x:Uid 文本全解出来。
+
+## 26 日 18:15：name_idx ↔ id 的两个锚点 + 三个否掉的排序假设
+
+（hnames 全表 1282 条、id 0..931 已解；资源名 = id 0..614）
+
+| 名字 | id | name_idx |
+|---|---:|---:|
+| `QuietHoursPage_RightNow` | 5 | 8（zh item 8 = 立即） |
+| `ContextMenu_TabletMode_OpenNewWindow` | 481 | 577 或 583（zh item 597/603 都是「在新窗口中打开」） |
+
+否掉的排序假设（拿 id 5 → 8 检验）：
+- 首现顺序 rank：565 ✗
+- 字母序 rank：329 ✗
+- str_off 升序 rank：3 ✗（id 481 的 str_off rank = 481）
+- desc rank：611 ✗
+
+还差的：0..614 的置换表（或者名字 table 的另一份索引）。
+可能藏处：0x85ba 起 2336 个 u16 的表（试过 `arr[8]`=0 ≠ 5）、hnames 头里 351/932/56976/36875 那些数。
