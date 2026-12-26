@@ -76,15 +76,18 @@ BMP base64 走串口 → 主机解出 PNG。截图 `native/wpui_shot_linux_vm.pn
 | 键 | 现状 | 缺什么 |
 |---|---|---|
 | `accent_color` | 占位 `#0078D4` | PhoneAccentColor 没在 theme.json（29 个 Phone*Color）/SOFTWARE.hive 里找到（只有 KidZoneAccentColorId） |
-| `grid_cell_px` | 占位 CELL 76@480 ×2.25 | 真值 CellPixelSize/CellsPerRow 由 native StartUI 赋值，UIB 里没有 |
-| `tile_label_fontsize` | 占位 16/22px | 模板写 `?static.TileTemplateTileTitleFontSize`；常量名表已找到（`ShellControlsAssets1080x1920/uib_00.bin` @0x1ad8 35 条），但前面 float 池不是 1:1 对齐，值还没认出 |
+| `grid_cell_px` | 占位 CELL 76@480 ×2.25 | 真值 CellPixelSize/CellsPerRow 由 native 赋值，UIB 里没有（`startmenu.dll`/`ShellControls.dll` 有这名字但没有字符串指针引用） |
+| `tile_label_fontsize` | 占位 16/22px | 模板写 `?static.TileTemplateTileTitleFontSize`；`ShellControlsAssets1080x1920/uib_00.bin` = 纯 _DataTable（35 个名字 @0x1ad8 + 前面 694 个 float + @0x206 的 11 条索引表），`uib_01.bin` 只是 8 个名字的目录 → 值还没认出；分辨率→缩放表已解（`uixmobile/uib_10.bin`，1080x1920=2.25，EVIDENCE `screen_scale`）|
 | `statusbar_layout` | 占位 24,58/28px 等 | `uix/statusbar.md`：时钟/图标布局树有，字号 `?static.ClockFont` 未解 |
 
 （`clock_text` 已解：改成系统时间。）
 
 ### XAML 侧
-1. **x:Uid-only 文本**（Cortana XAML 97 个 x:Uid 里 71 个没有 `$` 文本）→ 空。卡在 PRI `res_map2` 的
-   name_id ↔ 名字串（已证 name_idx = 语言块内 item 序号；`uix/pri-format.md` 有全部笔记）
+1. **x:Uid-only 文本**（Cortana XAML 97 个 x:Uid 里 71 个没有 `$` 文本）→ 空。卡在 PRI 的 name_idx ↔ 名字串：
+   - 已证：`data_idx` = section 号（7 → `dataitems[3]`，615 项 zh 大表）；条目位置 j ↔ zh 第 j 项（置换关系）
+   - 已证：hnames（`[def_hnamesx]` @0x48d8，名字池 1283 条 @0x97fa）记录 = `u16 len, u16 首字符, u16 kind, u16 hash16, u16 id, u16 flag`（Calculator 上验证过）
+   - 未解：同一个名字有 5 条 hnames 记录（kind 0x2010/0x1a20，id 490/106/165/168/203）→ id 是**块内编号**，
+     block 基准表还没找到（`uix/pri-format.md` 有全部笔记）
 2. **`{Binding}`**：ViewModel 值不在镜像里 → 只能空（不造值）
 3. 模板布局细节：`Rectangle`/`Image` 无显式高度时 measure 0；同名 `CommonStates` 组重复；
    `VisualTransition`/主题过渡（EntranceThemeTransition）未实现；初始 VisualState 选择未实现
