@@ -84,10 +84,15 @@ BMP base64 走串口 → 主机解出 PNG。截图 `native/wpui_shot_linux_vm.pn
 
 ### XAML 侧
 1. **x:Uid-only 文本**（Cortana XAML 97 个 x:Uid 里 71 个没有 `$` 文本）→ 空。卡在 PRI 的 name_idx ↔ 名字串：
-   - 已证：`data_idx` = section 号（7 → `dataitems[3]`，615 项 zh 大表）；条目位置 j ↔ zh 第 j 项（置换关系）
-   - 已证：hnames（`[def_hnamesx]` @0x48d8，名字池 1283 条 @0x97fa）记录 = `u16 len, u16 首字符, u16 kind, u16 hash16, u16 id, u16 flag`（Calculator 上验证过）
-   - 未解：同一个名字有 5 条 hnames 记录（kind 0x2010/0x1a20，id 490/106/165/168/203）→ id 是**块内编号**，
-     block 基准表还没找到（`uix/pri-format.md` 有全部笔记）
+   - 已证：`data_idx` = section 号（7 → `dataitems[3]`，615 项 zh 大表）；条目在文件里的顺序 ↔ dataitem 的 item 顺序
+     （Getstarted 用 20+ 个语义/路径锚点验证过：item 8 `Show menu` ↔ name_idx 8 等）
+   - 已证：hnames 记录 = `u16 full_len, u16 首字符, u16 (标志 | seg_len 低 8 位), u16 str_off, u16 id, u16 flag`；
+     `id` = 0..name_count−1；`str_off` 指向「自己那一段」的串（长度 = seg_len）；`uix/pri_names.py` 解析，
+     17 个 PRI 里 11 个自洽（其余 6 + systemsettings.phone 待查）
+   - **已解（Getstarted / Calculator）**：`name_idx` = 「本地化 id 列表**降序**排列的下标」
+     （Getstarted：0..105 → id 143−i；106..115 → 122−i；本地化子集 = ids 7..16 ∪ 38..143）
+   - **未解（Cortana）**：615 个本地化 id 的 name_idx 顺序不是排序（锚点 name_idx 5↔id 4、8↔id 5 非单调）
+     → `uix/pri-format.md`
 2. **`{Binding}`**：ViewModel 值不在镜像里 → 只能空（不造值）
 3. 模板布局细节：`Rectangle`/`Image` 无显式高度时 measure 0；同名 `CommonStates` 组重复；
    `VisualTransition`/主题过渡（EntranceThemeTransition）未实现；初始 VisualState 选择未实现
