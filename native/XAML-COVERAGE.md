@@ -41,3 +41,17 @@
 - x:Uid-only 元素（没有 `$English` 文本）→ 需要 PRI res_map2 的 name_id ↔ 名字串（未解，见 `uix/pri-format.md`）
 - 个别页超时（`SkypeApp/Themes/CallState.xaml`）：模板/样式递归面大
 - `Chrome.xaml` 等纯资源字典页本就不产生 op
+
+## 2026-12-26 10:20：VisualState 组重名统计（数据）
+
+`collect_states()`（`native/xaml_scene.py:1136`）在 388 页里找到 119 页有 VisualStateGroup。
+其中 **29 页的组名有重复**（同一页里出现两个同名组，来自模板/子控件各带的 VisualStateGroups）：
+```
+Microsoft.Music/PrimaryPivots.xaml   ['DownloadManagerStates','SearchPivotStates','NavigationMenuStates',
+                                      'ViewportStates','HighlightStates','HighlightStates',…]
+Microsoft.Music/OfflineDemoModePage.xaml  ['CommonStates','SelectionStates','ViewportStates','CommonStates','FocusStates']
+Microsoft.Music/Controls/HeroCarouselControl.xaml  ['CommonStates','CommonStates','SelectionStates',…]
+```
+影响：`--state Group=State` 现在按名字匹配时可能命中多个组（该用哪个没定）。
+（XAML 的 VisualStateGroup 是挂在各自元素上的；要区分就得记「组属于哪个 x:Name 元素」——
+现在的 collect_states 没记 element 归属。）这是待做项，没改行为。
