@@ -81,3 +81,12 @@ REA 的二进制 provider 都没装（Ghidra 未配置 / Hopper 不存在 / IDA 
   ⇒ **0x3007f 应该是个 hash/id，不是 (kind<<16|index)**
 - 还未试的方向：从「关键帧时间线求值」那头找（`Time` id 0x300c7 / `RelativeTo` id 0x300ad / `Value`）；
   或把 `.text` 里真正调用 math IAT 的间接调用点找出来（现在还没找到它们怎么被调用的）
+
+## 26 日 15:40：复核 math IAT 的引用方式（仍是死路）
+
+- 重新解析 uixn.dll 的 import 表：msvcrt.dll 57 个导入里确认
+  `acos 0x10136538 asin … atan2 0x10136544 ceil 0x10136548 cos 0x1013654c cosh … exp 0x10136554
+   floor 0x10136558 log 0x10136564 log10 0x10136568 pow 0x1013657c sin 0x10136580 sinh 0x10136584`
+- 把**整个** uixn.dll 里这些地址的 4 字节字面量搜了一遍：**每个都是 0 次**
+  → 代码不是把 IAT 槽地址当字面量来用的（也许通过重定位/运行时算，或调的是别的封装）
+- 结论：按 IAT 找 `sin/cos/…` 的调用点这条路又断了；uixn.dll 的插值求值器还没定位到
