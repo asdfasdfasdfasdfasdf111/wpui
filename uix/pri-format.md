@@ -275,3 +275,17 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   （`str_off` = 名字串池内偏移；名字池在 Calculator 是 0x520、Cortana 是 0x97fa）
 - **`id` 仍未解**（Calculator 21 条是 0..15 有重复；Cortana 同名叶子 5 条记录 id 490/106/165/168/203
   → 像「父作用域内编号」）；res_map2 的 `name_idx`(0..6) 与它还对不上
+
+## 26 日 13:20：用 str_off 把名字解出来 —— 两处旧结论要改
+
+- Cortana 的 `str_off` 基址 = **0x97fc**（不是 0x97fa；`0x97fc+9599` → `Microsoft.Bing.Client.Graph` ✓）
+- **更正**：之前说的「同名（ContextMenu_TabletMode_OpenNewWindow）5 条记录」是错的 —— 用 str_off 解出来是
+  `ContextMenu_Copy`(seg16) / `COOBE_LocationConfirmation` / `COOBE_PersonalizationTitle` /
+  `COOBE_SmileAnimationTitle1` / `COOBE_SmileAnimationTitle2`（只是 full_len 都是 36，首字符都是 C）
+- **id 的取值范围**：Cortana hnames 里扫到的 id 从 0 到 **930**（≈ name_count−1 = 931）→
+  `id` 很可能就是**全局名字编号 0..931**（hnames 有 932 个名字）
+- Calculator 上试着拟合：`name_idx = (name_count−1) − id`（15−id）和 7 条资源的英文串**全对**
+  （GoToStoreButton=15→0 'Go to Store' … AppDescription=9→6）；但拿到 Cortana 上就不成立：
+  zh 段（615 项）的 `name_idx` 只有 0..614，跟 0..930 的 id 不是一个编号空间
+  → final 结论：**res_map2 的 name_idx 是「本地化子集里的序号(0..614)」，而 hnames 的 id 是全局名号(0..931)；
+  子集 → 全局 的对照表还没找到**
