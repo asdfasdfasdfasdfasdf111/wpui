@@ -635,3 +635,17 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
   → 名字语义和文案用词不一致，**这条路走不通**（不是可用的替代，别用）
 - 备注：en[231]='Breakthrough list'，en[107]='Edit breakthrough list' —— 那条 out-of-order 锚点
   (id49→231) 也可能配错了（XAML 里那个按钮的 $text 到底等于哪句还要看），先挂起
+
+## 27 日 02:55：res_map2 头里的 932 行表解出来了（= name_idx → entries 的索引）
+
+`res_map2 + 0x84` 起有 **name_count 行 × 4 字节** 的表（Cortana 932 行），每行 `(u16 count, u16 offset)`：
+
+- `offset` 指向 entry 数组里的位置（0..34864），`count` = 该名字的 entry 条数
+- 这一行的 entries 的 name_idx = **行号 + 1**（如 tab[41] → entries `(42, data 4)` / `(42, data 7)`）
+  ⇒ **表按 name_idx 排（j = name_idx−1），不是按 id 排**
+- `sum(count)` = 2144 ≠ 34865（所以这表只索引了一部分 entries——大概是「默认/无 qualifier」那批）
+- 用它去查「id → entries」会错位（id 23 → 得 name_idx 24，而 XAML 锚点是 42），
+  **说明这个表的行号不是 hnames 的 id**，它只是 name_idx 顺序的另一张索引表
+- 另：全局 entries 的 name_idx 只有 615 个值（0..614），但表有 932 行、且 0..931 都 count>0
+  → 行号 j 应该就是「name_idx 空间」（0..931），只是 entries 的 name_idx 字段只用到 0..614？
+    这两者对不上，还得再看（可能是 tab 行号 j 的值域 0..614 + 后面 615..931 是另一些种类）
