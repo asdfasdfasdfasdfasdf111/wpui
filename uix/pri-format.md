@@ -395,3 +395,11 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   （id 自己 5 → 显然不对）
 - 结论：name_idx 的排列还没有头绪；下一步得看 res_map2 里 name_idx 会不会其实是
   「按语言子集外另一个次序」（例如按 value 的首次出现顺序、或按「scope 树」的遍历顺序）
+
+## 26 日 19:10：hnames 的 flag 分布（排除了「按 scope 分组编号」）
+
+- flag 计数 top: **6:342** · 5:104 · 155:58 · 3:46 · 35:44 · 80:29 · 81:29 · 4:23 · 1:20 · 27:20 · 28:12 · 2:11
+  （没有 615 的组；id5 的 flag=6，id481 的 flag=1，两者不同组）
+- ⇒ name_idx 不是「某个 flag/scope 组内的序号」（至少不是按 flag 分的组）
+- 目前 name_idx ↔ id 只有 2 个锚点（5→8、481→577/583），所有试过的排序（字母/str_off/首现/full_len/seg_len/flag）
+  都对不上 → 这个置换还缺一条线索（得看 res_map2 结构或别的表）
