@@ -135,3 +135,15 @@
 - 说明这个 DataTable 是「名字池（0x1ad8..0x2039）+ 索引表 + 记录表 + 一大片 float 池（0x1000..0x1ad8）」
   的组合；**float 池与 35 个 `?static.TileTemplate*` 名字的对应关系还是没定**
 - 仍未拿到 `TileTemplateTileTitleFontSize` 的真值；`tile_label_fontsize` 继续 unknown
+
+## 2026-12-26 09:40：按「形状模板」对齐 float 池 —— **失败**
+
+- 按 35 个名字的类别猜形状（`*Margins`/`*Padding` = 4 float，`*Size` = 2，`*FontSize`/`*Spacing` = 1，
+  `*MarginLeftBottom/LeftTop/RightBottom` = 2，`*MarginLeftRightBottom` = 3）→ 合计 **83 个 float**
+- 假设这个 block 正好紧贴名字表（0x1ad8 往前 83×4 = 0x198c 起）→ 逐名取值：
+  `TileTemplateNormalFontSize=11`、`TileTemplateTileTitleFontSize=11`、`NormalLineSpacing=27`、`LargeFontSize=27`、
+  `MultiLineHeaderMargins=[27,23,27,0]`、`NotificationIndicatorFontSize=23`、`HighContrastTextPadding=[0,0,0,0]` …
+  —— 数值本身还能看，但**语义不成立**（LargeFontSize 比 Normal 大 2.5 倍不合理、Margins 里 27/23 交错、
+  好多 0 和 222、-36）⇒ 形状模板靠猜不成立，**没有可验证的对齐**
+- 结论：`tile_label_fontsize` 仍是 unknown。不要再拿形状去硬配（除非有能验证的锚，比如某个值必须等于
+  已解出来的某个量）。
