@@ -420,3 +420,18 @@ XAML: x:Uid="/Resources/QuietHoursPage_RightNowDescription"  Text="$During quiet
   （Cortana 的 `ContextMenu_Copy`(seg16) 那些 full_len>seg_len 的记录，读 full_len 字节会带进后面的串 → 之前 base 求错）
 - 之前记的 Getstarted 基址 0x12d2 是按 full_len 猜的 → **错**；正解 **0x1df8**（且 Getstarted 记录数 186 不是 135）
 - 名字的「父路径」不是存在串里（full_len 只给长度度量；父路径要靠 full−seg 推断）
+
+## 26 日 20:25：Getstarted 的条目顺序是 **name_idx 降序**（不是恒等）
+
+- Getstarted `data_idx=5`（en-US，116 条）的条目在文件里 name_idx = **115,114,…,0**（降序）
+  ⇒ **item 序号 j ↔ name_idx = 115 − j**（不是 item j ↔ name_idx j）
+- Cortana 的 zh 表（data_idx=7）则是升序 0..614（identity）→ **每个块自己的顺序不一样**，别假定统一
+- 语义锚点试探（Getstarted，item 文本 ↔ 名字）：
+  - item 8 `Show menu` ↔ `ShowMenuText` (id 135)；item 17 `Privacy policy` ↔ `PrivacyPolicyLinkText` (id 126)；
+    item 18 `Navigation failed.` ↔ `NavigationFailedExceptionMessage` (id 125)
+  - 换算 name_idx（115−j）= 107 / 98 / 97 → 与 id 的差都是 **28**（id−name_idx=28）
+  - 但套 `id−28` 到 id 143 (`WolMarket`) → name_idx 115 → item 0 是 `en-US` ✗ ⇒ 这个「K=28」不成立
+    （或者我的语义锚点有错）
+- 需要更可靠的锚点：Getstarted 里 ids 38..113 大多是 EventSource_* / ArgumentOutOfRange_*（不像是 UI 文案），
+  114..143 是 AppDescription/AppStoreName/ContentUnavailable/HideMenuText/ShowMenuText/PrivacyPolicyLinkText/
+  SettingsPageTitle/ContentLanguage/ContentSourceUrl/WolMarket…（~30 个 UI 名）→ 这些才是本地化名
