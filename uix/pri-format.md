@@ -711,3 +711,12 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - 剩下的 615−336=279 槽 要分给 ids 155..931（777 ids）≈ 0.36 槽/id
 ⇒ **槽位集中在低 id**（低 id 更像 UI 资源名，高 id 更像 asset 文件）
 下一步：找每个 id 的「槽数」来源（例如某张表按 id 存 count）→ 累计就是 name_idx
+
+## 27 日 06:55：再确认 0x84 表不是按 id（tab[id] → name_idx = id+1，恒等+1）
+
+- 对锚点 id 读 `tab[id]` → entries 的 name_idx 一律 = **id+1**（0→1, 4→5, 5→6, 23→24, 48→49 … 154→155）
+  但锚点给的 name_idx 是 0,5,8,42,105,…,336（只有 id4 撞上）
+- 也就是说：**0x84 表的行号是「另一种编号」**（与 id 差 1 的线性关系），而 entries 的 name_idx 只是那张表自己的序
+  → 我们那个「en/zh item index = name_idx」的锚点跟「0x84 表行号」并非同一编号体系
+- 这解释了之前很多矛盾的根源：**PRI 里至少有两套「名字编号」**（hnames 的 id 与 res_map2 的 name_idx），
+  中间缺一个换算式；`tab[id] → id+1` 说明 res_map2 内部自洽（name_idx = row+1），但 row 与 hnames id 无关
