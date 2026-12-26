@@ -665,3 +665,23 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - 记录有 351 种 flag；「name_idx = 某个 flag 子集按 id 的累计」这种线性组合自由度太大：
   14 个锚点组成的方程用最小二乘必然精确拟合（x 有正有负、有多值）→ **没法据此判定**
 - 也就是说要靠「自然选出的子集」（比如「flags == 某单值」）才行；单值都试过不行
+
+## 27 日 04:55：把 `_valid` 里 `str_off < 40000` 改成 `< len(d)` → 覆盖率大涨
+
+之前那个硬上界把大文件截断了（Music 的 str_off 53263、Edge 40227 都超 40000）。改后：
+
+| 文件 | recs | unique ids | nc | 结果 |
+|---|---:|---:|---:|---|
+| Messaging | 7273 | 6983 | 6983 | OK（原来只有 420） |
+| Music | 1961 | 1951 | 1951 | OK（原来 170） |
+| Edge | 1669 | 1097 | 1008 | 仍 mismatch（但 hnames 头第 2 个数 = 1097 = ids ✓） |
+| Outlook | 915 | 817 | 774 | mismatch（头第 2 个 = 817 = ids） |
+| Maps | 774 | 720 | 665 | mismatch（头第 2 个 = 720 = ids） |
+| OneDrive | 611 | 508 | 607 | mismatch（头第 2 个 = 607 = nc） |
+| Alarms | 147 | 118 | 1976 | mismatch（头第 2 个 = 1976 = nc；记录读到 kind=0x0011 就断） |
+| systemsettings.phone | — | — | 1123 | FAIL（基址求不出） |
+
+- 现在 **13/17 OK**（Calls/Messaging/People/YellowPage/Cortana/Getstarted/Music/Video/Calculator/Camera/Store + …）
+- 观察：`[def_hnamesx]` 头第 2 个数在 Outlook/Edge/Maps 上 == **unique ids**（817/1097/720），
+  而 nc（res_map2 0x30）比它小 → 这些文件的 0x30 可能不是 name_count（或我读错字段）
+- Alarms 记录下一条是 `(27,'A',0x0011, 1, 161, 2)` → kind 不是 0x2xxx，说明那个文件的记录编码另有规则

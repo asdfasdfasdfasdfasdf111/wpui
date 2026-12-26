@@ -38,7 +38,7 @@ def _valid(d, off):
     a, ch, kind, so, ident, flag = struct.unpack_from('<HHHHHH', d, off)
     seg = kind & 0xff          # 低 8 位 = seg_len；高位 0x2000/0x3000 与 0x300 是标志位
     return (0x2000 <= kind <= 0x3fff and 2 <= seg <= a <= 200
-            and 33 <= ch <= 126 and so < 40000)
+            and 33 <= ch <= 126 and so < len(d))
 
 
 def hnames_array(d):
