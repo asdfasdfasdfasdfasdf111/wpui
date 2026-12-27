@@ -58,3 +58,20 @@
 - 结构：`[type, ...]`；type∈{0,1,2,3,7,8,9}；type 7 = 4 个浮点（像 cubic-bezier），type 8/9 = 3 元素
 - 例：`PANORAMA n131 ListItemHideAnimation {Time:0, RelativeTo:1, Interpolation:[3,300.0]}`
 - ⇒ 第二个数像「时长(ms)」（10/50/100/150/300）或者贝塞尔参数；语义仍 unknown
+
+## 27 日 18:25：uixn.dll 里的 **Interpolation 类型名表**（15 个）
+
+`uixn.dll` @0x1840e0 一带有 UIX 类型名串池，里面连续出现 15 个 `*Interpolation` 名字（按出现顺序）：
+
+```
+AnimationInterpolation, WeightedInterpolation, LinearInterpolation, LogarithmicInterpolation,
+ExponentialInterpolation, SineInterpolation, SCurveInterpolation, BezierInterpolation,
+CosineInterpolation, EaseInterpolation, CubicBezierInterpolation, EaseOutInterpolation,
+EaseInInterpolation, ElasticInterpolation, BounceInterpolation
+```
+
+- 另外有小写串 `bezier` / `cubicbezier` / `easein` / `easeout`（在 0x17xxx 一带，像给字符串解析用的）
+- 与树里 Interpolation 的 type 值集合 {0,1,2,3,7,8,9} 对得上「子集」；若按这个顺序当枚举序：
+  7=BezierInterpolation（4 个 float = bezier 控制点 ✓）、9=EaseInterpolation（带 0.5 参数）、
+  8=CosineInterpolation…（顺序是猜，**未验证**，别当定论）
+- 下一步可验证方向：找 `EasingMode`（EaseIn/EaseOut/EaseInOut）与这 15 个值的关联表
