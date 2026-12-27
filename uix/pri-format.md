@@ -892,3 +892,11 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
   `pri-apis-custom-build-systems`、`how-rms-matches-and-chooses-resources` 等页面可查
 - bing（cn）搜 `mrm_res_map2` 之类的词没结果；grep.app 被 Vercel 拦；无 gh CLI
 - 仍没找到 PRI **二进制**布局的官方/开源说明（name_idx 语义还得自己推）
+
+## 27 日 19:55：网页检索路线（web_fetch 可用，但搜索引擎几乎都不通）
+
+- `cn.bing.com`：能取回页面，但引号查询没用，返回全是「MRM 质谱」之类（**搜不到** `mrm_decn_info` 之类）
+- google.com / search.brave.com / duckduckgo：`web_fetch` 直接 fetch failed
+- sourcegraph `.api/search/stream`：403 firewall block；grep.app：Vercel checkpoint 429
+- GitHub code search 需要登录；无 gh CLI
+⇒ 想找现成 PRI 二进制文档/实现这条路基本走不通；只能继续自己推
