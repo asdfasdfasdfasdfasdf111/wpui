@@ -88,7 +88,7 @@ BMP base64 走串口 → 主机解出 PNG。截图 `native/wpui_shot_linux_vm.pn
      （Getstarted 用 20+ 个语义/路径锚点验证过：item 8 `Show menu` ↔ name_idx 8 等）
    - 已证：hnames 记录 = `u16 full_len, u16 首字符, u16 (标志 | seg_len 低 8 位), u16 str_off, u16 id, u16 flag`；
      `id` = str_off 排序名次（名字串池按 id 排）；`str_off` 指向「自己那一段」的串（长度 = seg_len）；
-     `uix/pri_names.py` 解析，17 个 PRI 里 **13 个自洽**（Outlook/OneDrive/Maps/Edge/Alarms 仍对不上 + systemsettings.phone 基址求不出）
+     `uix/pri_names.py` 解析，17 个 PRI 里 **15 个自洽**（Outlook/Maps/Edge 仍对不上 + systemsettings.phone 基址求不出）
    - **已解（Getstarted / Calculator）**：`name_idx` = 「本地化 id 列表**降序**排列的下标」
      （Getstarted：0..105 → id 143−i；106..115 → 122−i；本地化子集 = ids 7..16 ∪ 38..143）
    - **Cortana**：21 个锚点（XAML x:Uid + 任意属性 `$文本` 查 en-US 615 表）：`0→0 · 4→5 · 5→8 · 23→42 · 48→105 ·
