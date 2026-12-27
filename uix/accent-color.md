@@ -25,3 +25,7 @@
 - 整个 `Windows/` 目录 grep 这些 hex 的文本形式（1BA1E2 等 8 个）：**0 命中**
 ⇒ 维持原结论：accent 是运行时用户选的（`CurrentAccent`/`AccentColorItemList` 存在 shell 设置里），
    **镜像里没有字面色** → `accent_color` 仍 unknown
+
+- 补充（10:50）：`grep SystemAccentColor` 在 `Windows/System32` 全目录 **无命中**；
+  `0000_ThemeResources.xaml` 里 Accent 只有 6 处 `{StaticResource PhoneAccentColor}` 引用（PhoneAccentBrush 等），
+  没有字面值。`Windows.UI.ApplicationTheme.dll` 没查（下一轮可看它是不是 accent 调色板的宿主）。
