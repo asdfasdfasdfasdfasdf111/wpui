@@ -832,3 +832,14 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
   → 之前 `full_len − seg_len − 1`（父路径长度）现在有实义：父路径 = 某个 kind3 目录名
 - **新线索**：`name_idx` 的「累计槽位」可能和这种路径树（每个叶子带父目录）有关；下轮试着把
   完整路径（父目录名 + `\` + 叶子）拼出来，再看 name_idx 是不是按「路径」排的
+
+## 27 日 15:55：**22 个锚点全是 kind3 记录**；kind2/kind3 其实是两套数组
+
+- Cortana：kind2 = 932 条，id 0..931（全覆盖）；kind3 = 350 条，**id 1..350**（与 kind2 的 1..350 重叠）
+  → 两个「数组」：`A: 932` / `B: 350`。hnames 头第 2 数 = 932 = A 的大小
+- 22 个锚点的名字**全在 kind3（B）里**（如 id 4 QuietHoursPage_RepeatThursdayCheckBox、id 5 QuietHoursPage_RightNow…）
+  kind2 是另一批名字：`Content` / `Text` / `Header` / `Name` / `Description` / `ContextMenu_*` / `badge.png` …
+  → kind2 里像「XAML 属性名/通用名/文件名」，kind3 里像「有翻译的资源名」
+- 之前「kind3 = 目录名」的说法**错**（那次只看头 5 条）；kind3 里既有 QuietHoursPage_* 也有 cortanaapiresources/Files
+  这类目录名 —— 说明 kind 位不是「目录 vs 叶子」
+- 待续：锚点 id 都 ≤168（kind3 的 350 里），而 name_idx 到 336/355 —— 「615 个本地化名」= 哪些？（350+265?）
