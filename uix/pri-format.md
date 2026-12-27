@@ -811,3 +811,13 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
   → 起点没踩对；而且该组的 `ch`（首字符字段）与解出来的串首字符不一致（如 rec19 ch=83='S' 但串是 ':Windows…'）
 - 试过「token 长度 = seg + 首字符」投票、两组记录 str_off 差的配对法 → 都 0 命中
 - ⇒ 该文件暂挂；15/17 已自洽，这一个 + Outlook/Maps/Edge 的 nc 语义留待以后
+
+## 27 日 15:05：systemsettings.phone 找到**两个串池**（0xccbe / 0x1ccbe）
+
+- 投票法（token 长度=seg 的起点 − str_off）找出两个基址：**0xccbe** 和 **0x1ccbe(=117950)**
+- 覆盖率：0xccbe clean 2313/2908；0x1ccbe clean 1380/2908；**两者都 clean 785**；只 0xccbe 1528；只 0x1ccbe 595
+- 新增 `pri_names.pool_bases()`：base_of 失败时用投票取 top-K 基址；`hnames()` 逐条记录挑第一个能解出可打印串的 base
+  → 该文件现在 **2908 条全解码、1975 个 id**（之前直接抛 ValueError）
+- 仍存问题：base 归属**有歧义**（785 条两个 base 都能解出可打印串）——没法只凭可打印性定谁对
+  （0xccbe 下 `Files/Resources/App.xbf/...`；0x1ccbe 下 `RestrictBackgroundData.png/...`）
+- res_map2 的 `0x30` = 1123 与 1975 个 id 也对不上（该文件还有 933 条 id 1..933 的第二套记录）→ 该文件的结构仍待整

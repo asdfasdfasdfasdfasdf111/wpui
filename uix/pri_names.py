@@ -89,17 +89,50 @@ def base_of(d, start, count):
     raise ValueError('name string pool base not found')
 
 
+def pool_bases(d, start, count, topk=4):
+    """多池基址投票（systemsettings.phone 这种「一个 hnames 里有 2 个串池」的文件用）。
+
+    对样本记录，把「可打印 token 的起点 = base + str_off」全部投一票，取票数最高的几个 base。
+    """
+    import re
+    from collections import Counter
+    toks = {}
+    for m in re.finditer(rb'[\x21-\x7e]{2,}', d):
+        toks.setdefault(m.end() - m.start(), []).append(m.start())
+    v = Counter()
+    for k in range(min(count, 80)):
+        a, ch, kind, so, ident, flag = struct.unpack_from('<HHHHHH', d, start + 12 * k)
+        seg = kind & 0xff
+        for p in toks.get(seg, []):
+            v[p - so] += 1
+    return [b for b, _ in v.most_common(topk)]
+
+
 def hnames(path):
     """-> (records, base)：records = [(id, full_len, seg_len, str_off, flag, name)]"""
     d = open(path, 'rb').read()
     start, count = hnames_array(d)
-    base = base_of(d, start, count)
+    try:
+        base = base_of(d, start, count)
+        bases = [base]
+    except ValueError:
+        bases = pool_bases(d, start, count)
+        if not bases:
+            raise
+        base = bases[0]
     recs = []
     for k in range(count):
         a, ch, kind, so, ident, flag = struct.unpack_from('<HHHHHH', d, start + 12 * k)
         seg = kind & 0xff
-        s = d[base + so:base + so + seg]
-        name = s.split(b'\0')[0].decode('latin1')
+        name = None
+        for b in bases:
+            s = d[b + so:b + so + seg]
+            if all(33 <= c <= 126 for c in s):
+                name = s.split(b'\0')[0].decode('latin1')
+                break
+        if name is None:
+            s = d[bases[0] + so:bases[0] + so + seg]
+            name = s.split(b'\0')[0].decode('latin1')
         recs.append((ident, a, seg, so, flag, name))
     return recs, base
 
