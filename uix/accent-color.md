@@ -15,3 +15,13 @@
   `AccentTable`、`HaveAccentTableScore`、`AccentCharPenalty`（手写/键盘相关），**没有 AccentColor**
 - 下一步（若还要找）：`ShellControls.dll` 里 `AccentColorItemList` 是怎么填的（可能硬编码色表在 dll 的
   资源/数据区），或者在镜像里找 shell 设置存储文件（用户级 hive 没在镜像里）。
+
+## 27 日 10:25：又找了两处（还是没找到）
+
+- `ShellControls.dll`（237568 B，已拷 /tmp/wpui-re/）里搜 WP 经典 accent 常量
+  （#FFA4C400 lime / #FF60A917 / #FF008A00 / #FF1BA1E2 / #FF0050EF / #FF6A00FF / #FFAA00FF / #FFF472D0 /
+   #FFD80073 / #FFE51400 / #FFFA6800 / #FFE3C800 / #FF825A2C / #FF6D6D6D … 的 LE 形式）：0 命中
+  （唯一 hit 0xf8b7 是别的表里凑巧的 0x008A0000，不是色表）
+- 整个 `Windows/` 目录 grep 这些 hex 的文本形式（1BA1E2 等 8 个）：**0 命中**
+⇒ 维持原结论：accent 是运行时用户选的（`CurrentAccent`/`AccentColorItemList` 存在 shell 设置里），
+   **镜像里没有字面色** → `accent_color` 仍 unknown
