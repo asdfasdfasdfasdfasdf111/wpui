@@ -40,3 +40,12 @@
   `Theme/CustomAccentColor1..4{DisplayName,LightThemeColor,DarkThemeColor}` / `Theme/DefaultAccentColor`
 - 结论不变：这些是**索引/名字**，没有 RGB 字面量 → accent 仍 unknown；下一步看 `AccentDisplayNames`/`Accents`
   是否是「索引 → 颜色」表（可能还是索引到某张表）
+
+## 27 日 11:50：`Theme/...AccentColor...` 是**设置路径 key 名**，不是值；DEFAULT hive 也没有
+
+- `Theme/CustomAccentColor1DisplayName` 等在 SOFTWARE hive 里是 **nk（key 名）**：
+  该 key 下子键是 `AllowedAccess` / `Source` / `SourcePath`（典型的设置路径注册）
+  ⇒ 它们是「设置项路径」，不是颜色值；`--find` 按值名找不到正是因为它们是 key 名
+- `config/DEFAULT`（默认用户 hive，57KB）里搜 CurrentAccent / DefaultAccent / AccentColor：**0 命中**
+- 总结：镜像里 accent 只有 (a) `{StaticResource PhoneAccentColor}` 引用 (b) 设置存储的键名/索引
+  （CurrentAccent=0xffffffff、DefaultAccent=5）→ **没有 RGB 字面量** → accent_color 仍 unknown（占位 #0078D4 保留在 EVIDENCE unknown）
