@@ -803,3 +803,11 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
     `str_off` 语义/起点跟 0x3xxx 不一样（或这批名字本来就带 NUL 分隔的多段路径）
   - 0x2xxx 名字看着像 `Windows.UI.Xaml.Automation]AutomationProperties...` 的 XAML 自动化属性路径
 - ⇒ systemsettings.phone 仍 FAIL（这文件不是「一个池一个 base」的简单结构）
+
+## 27 日 14:25：systemsettings.phone 的 0x2xxx 组仍解不出（池子在 0xdxxx 一带但起点没对上）
+
+- 池子里确实有 `[using:Windows.UI.Xaml.Automation]AutomationProperties` 这种串（0xd1ac 附近，NUL 分隔）
+- 用该位置反推 base（0x5cd1）读 0x2xxx 组：得到的是**错位的碎片**（`tings_M` / `ode_Off_NarratorText` …）
+  → 起点没踩对；而且该组的 `ch`（首字符字段）与解出来的串首字符不一致（如 rec19 ch=83='S' 但串是 ':Windows…'）
+- 试过「token 长度 = seg + 首字符」投票、两组记录 str_off 差的配对法 → 都 0 命中
+- ⇒ 该文件暂挂；15/17 已自洽，这一个 + Outlook/Maps/Edge 的 nc 语义留待以后
