@@ -900,3 +900,11 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - sourcegraph `.api/search/stream`：403 firewall block；grep.app：Vercel checkpoint 429
 - GitHub code search 需要登录；无 gh CLI
 ⇒ 想找现成 PRI 二进制文档/实现这条路基本走不通；只能继续自己推
+
+## 27 日 20:20：路径 trie 先序遍历（子节点按字母）→ 也不是 name_idx
+
+- 把 `cortana_paths.json` 的 220 条路径建成 trie，DFS 前序（子节点字母序）编号 0..219：
+  锚点落 138..162，而 name_idx 是 5..355 → 否
+- （只 220 条路径，缺 130 条；但数量级也差太远）
+- 已试过的 name_idx 假设累计：id 序 / scope 内 / 字母 / flag / 非资产 / 记录累计 / 路径字母序 / trie 先序 →
+  **全否**。这条线暂时没有新思路
