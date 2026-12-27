@@ -843,3 +843,23 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - 之前「kind3 = 目录名」的说法**错**（那次只看头 5 条）；kind3 里既有 QuietHoursPage_* 也有 cortanaapiresources/Files
   这类目录名 —— 说明 kind 位不是「目录 vs 叶子」
 - 待续：锚点 id 都 ≤168（kind3 的 350 里），而 name_idx 到 336/355 —— 「615 个本地化名」= 哪些？（350+265?）
+
+## 27 日 16:25：`[def_hnamesx]` 头两个数解出来了 = **两套名字数组的大小**
+
+对所有 17 个 PRI 都对上：
+
+| 文件 | hdr 第1数 | kind3 条数 | hdr 第2数 | kind2 条数 |
+|---|---:|---:|---:|---:|
+| Cortana | 351 | 350 | 932 | 932 |
+| Getstarted | 43 | 42 | 144 | 144 |
+| Calculator | 6 | 5 | 16 | 16 |
+| Edge | 573 | 572 | 1097 | 1097 |
+| systemsettings.phone | 934 | 933 | 1975 | 1975 |
+| Messaging | 291 | 290 | 6983 | 6983 |
+| … 全部吻合 | | | | |
+
+⇒ **hdr 第 1 数 = kind3 数组大小 + 1**（kind3 的 id 是 1 起）；**hdr 第 2 数 = kind2 数组大小**。
+⇒ 之前「头第 1 个数 6/43/351 未知」→ 解了。
+
+（OneDrive/Alarms 里还混了 kind 0 的记录：Alarms 2:1910 + 0:66 = 1976 = hdr2 ✓，
+ 说明我们把 kind 放宽后吃到的那批低 kind 记录确实属于 kind2 数组。）
