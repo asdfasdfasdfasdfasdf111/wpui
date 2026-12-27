@@ -821,3 +821,14 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - 仍存问题：base 归属**有歧义**（785 条两个 base 都能解出可打印串）——没法只凭可打印性定谁对
   （0xccbe 下 `Files/Resources/App.xbf/...`；0x1ccbe 下 `RestrictBackgroundData.png/...`）
 - res_map2 的 `0x30` = 1123 与 1975 个 id 也对不上（该文件还有 933 条 id 1..933 的第二套记录）→ 该文件的结构仍待整
+
+## 27 日 15:25：**kind 3 记录 = 目录/scope 名**（kind 2 = 叶子资源名）
+
+- 每个 hnames 里 kind 高位两类：kind2 = 叶子名（Cortana 932 = id 数），kind3 = **目录名**
+  - Cortana kind3 例子：`cortanaapiresources`(id243) `Files`(258) `greetingsresources`(257)
+    `remindersresources`(244) `remindersuiresources`(165)
+  - Outlook kind3：`Files`(1) `hxcommintl`(2) `hxcalendarui`(45) `hxmailui`(62) `hxsharedui`(76)
+- 也就是说 hnames 是「叶子 + 目录」两套；id 空间里两者都在
+  → 之前 `full_len − seg_len − 1`（父路径长度）现在有实义：父路径 = 某个 kind3 目录名
+- **新线索**：`name_idx` 的「累计槽位」可能和这种路径树（每个叶子带父目录）有关；下轮试着把
+  完整路径（父目录名 + `\` + 叶子）拼出来，再看 name_idx 是不是按「路径」排的
