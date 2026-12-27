@@ -926,3 +926,10 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - `[mrm_decn_info]`：头 16B tag + size 6856；接着一串 (offset,len) 对（0x28d/0x41、0x2ce/0xc3 …），
   然后是一张 **339 项 (u16,u16)** 表（(0,0),(1,1),(2,2),(4,2),(6,1),(7,2),(9,2),(11,1)…max 653）
   - 339 = dataitem 数，猜是「每 dataitem 的 decision 起点/类型」，还没解
+
+## 27 日 21:50：hnames 第 6 个 u16（flag）不像小枚举，像个 hash；按它排序也不是 name_idx
+
+- Cortana kind2 的 flag 分布：6:196、5:50、3:46、35:44、80:29 … 一直到 1092/1093 都有且各 1 次
+  → 像 hash/杂值，不是「枚举位」
+- 用 kind3 的 flag 排序取秩：锚点 rank 55/182/183/184/146/167/179/176 vs name_idx 355/8/42/108/90/206/336/223 → 否
+- 另注意：同一 id 下 kind2/kind3 是两条不同名字（如 id41 kind2=MusicRecoPage_RecognitionStatus… / kind3=QuietHoursPage_AutomaticRules）
