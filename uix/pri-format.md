@@ -791,3 +791,15 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
   → **Alarms 变 OK**（2149 recs / 1976 ids = nc 1976）
 - 现在 **15/17 自洽**；剩：Outlook（ids 817 / nc 774）、Maps（720 / 665）、Edge（1097 / 1008）——
   这三个都是 ids > nc，且 hnames 头第 2 数 == ids；`0x30` 的语义仍存疑；systemsettings.phone 基址 FAIL
+
+## 27 日 13:55：systemsettings.phone 的基址问题（2908 条记录，分两「类」）
+
+- `hnames_array` 得 2908 条（hnames 头第 2 数 1975 跟它不一样）；kind 高位分两类：
+  **0x2xxx：1975 条**；**0x3xxx：933 条**
+- 0x3xxx 那批：base **0xccbe** 下解出 `Files / Resources / App.xbf / Assets / View / VMInstance` 等（看着对）
+- 0x2xxx 那批：同样 base 下解出来是 `nDescription\0ProxyAutoScriptTex` / `LocalCheckBox\0CellularDataUsag`
+  / `:Windows.UI.Xaml.Au` 这种**错位**串（含 NUL，起点差几个字符）
+  - 用「NUL 分隔 token + 首字符 + 长度」投票找 base：最高票还是 **0xccbe**（87/120）→ 说明 0x2xxx 的
+    `str_off` 语义/起点跟 0x3xxx 不一样（或这批名字本来就带 NUL 分隔的多段路径）
+  - 0x2xxx 名字看着像 `Windows.UI.Xaml.Automation]AutomationProperties...` 的 XAML 自动化属性路径
+- ⇒ systemsettings.phone 仍 FAIL（这文件不是「一个池一个 base」的简单结构）
