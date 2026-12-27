@@ -872,3 +872,11 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - 用锚点单调关系外推：name_idx=615 ↔ kind3 id ≈ **290**（斜率 2.13）—— 和「资源名→目录名」的边界吻合
 - ⇒ 猜测：**「615 个本地化名」就是 kind3 里的资源名前缀那一段**（但 615 ≠ 350，还是「累计槽位」不是 1:1）
 - 仍未破：name_idx 具体怎么由 (kind3 id, …) 算出来
+
+## 27 日 17:25：把 kind3 的**完整路径**拼出来了（220/350），但按路径排序**不等于** name_idx
+
+- 递归：kind3 的 `plen = full_len − seg_len − 1`，在 kind3 里找 `full_len == plen` 且唯一的当父
+  → 拼出 220 条路径（如 `resources\QuietHoursPage_RightNow`、`remindersuiresources\RemindersHistory_Title`）
+  存 `uix/pri/cortana_paths.json`
+- 按路径字母序排名：QuietHoursPage_* 落在 138..162，而锚点 name_idx = 5..355 → **不是路径字母序**
+- （剩下的 130 条拼不出是因为 plen 对应多个候选/父不在 kind3）
