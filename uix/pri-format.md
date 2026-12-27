@@ -962,3 +962,16 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 剩下的结构性事实（供以后）：name_idx 与 id 单调；name_idx−id ≈1→187（非降，≈2.1×id）；
 22 锚点全是 kind3 记录且**文件位集中在 965..1005**（1 个 647）；
 name_idx 空间 0..614 与「有 entries 的 name」个数一致（615），而 hnames 有 1282 条记录。
+
+## 27 日 23:20：锚点复核 ✓（用 `pri.strings()` 的正确读法；顺带记一个坑）
+
+- `dataitem` 的 item 偏移是相对 `O + 0x2c + 4*count`（**不是** section 起点）——自己手写读法容易读成垃圾；
+  正解用 `pri.strings(d)`（内部处理 8 字节指针 item）
+- 复核 10 个锚点的 en / zh 文本，语义都对得上：
+  - 8 RightNow → en 'Right now' / zh '立即'
+  - 90 AutomaticRules → 'Automatic rules' / '自动规则'
+  - 223 Monday → 'Monday' / '星期一'；251 Tuesday；105 Wednesday
+  - 336 RepeatsButtonHeader → 'Repeats' / '重复率'
+  - 42 RightNowDescription → 'During quiet hours, Cortana handles your…'
+  - 355 RemindersHistory_Title → 'History' / '历史记录'
+- 另试 ord / ord-lower 字母序 rank：0 / 1 命中（也不对）
