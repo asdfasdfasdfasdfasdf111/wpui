@@ -1,5 +1,17 @@
 # PRI (mrm_pri2) 结构笔记 — 2026-12-24 18:00
 
+> **状态摘要（2026-12-27 09:00）**
+> - 解析器：`uix/pri_names.py`（hnames 记录 + 自动求串池基址 + res_map2 统计）。17 个 PRI 里 **13 个自洽**
+> - hnames 记录 = `u16 full_len, u16 首字符, u16 (标志|seg_len 低8位), u16 str_off, u16 id, u16 flag`；
+>   `str_off` 指向「自己那段的串」（长度 = seg_len）；**id = str_off 排序名次**；`[def_hnamesx]` 头第 2 个数 == ids 数（多数文件）
+> - res_map2: `0x30` = name_count(语义未定), `0x34` = entries 数，`0x84` 起 `name_count` 行 `(count, offset)` → entries（**按 name_idx 排**，行号 j ⇒ entries 的 name_idx = j+1）
+> - dataitems 索引 = section 号 − 4；`[mrm_pridescex]` = 339 项 dataitem 候选顺序 `(3,199,4..342)`
+> - Cortana: ~20 张 615 项语言表（zh=dataitems[3], en-US=dataitems[153]）→ 按 **name_idx** 对齐
+> - **已解**: Getstarted（与 Calculator）`name_idx` = 本地化 id 列表**降序**下标（143−i / 122−i；子集 ids 7..16∪38..143）
+> - **未解**: Cortana 的 `name_idx ↔ id`（21 个锚点在文末；按 id 单调 → 像「累计槽数」；十几种排序/累计假设都否掉了）
+> - x:Uid-only 文本（71/97）填空 = 等这一条
+
+
 来源：`uix/pri/zh/Microsoft.WindowsCalculator.Stub.pri`（最小样本 1920B）+ `uix/pri/Cortana.pri`（1.99MB）。
 
 ## 文件头（32 字节）
