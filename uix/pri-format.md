@@ -917,3 +917,12 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
   OneDrive 607、Video 1487、Alarms 1976、Calculator 16、Camera 389、Store 981
   4 mismatch：Outlook 817/774、Maps 720/665、Edge 1097/1008、systemsettings.phone 1975/1123
 - 17 − 4 = 13（13:20 那节自己列的例外就是 4 个，写成 15 是笔误）
+
+## 27 日 21:20：`[mrm_decn_info]`（6856 B）里有 339 项的 (u16,u16) 表 —— 数量等于 dataitem 数
+
+- res_map2 复核：entries 就是「按 name_idx 分组」的矩阵（name_idx 0 有 339 条 = 每个 dataitem 一条；
+  数据项覆盖稀疏：299 个 name 有 66 条…），**entries 不带名字**；+0x84 的 932 行只是「name_idx → 其 entries 起点」的索引
+  （行 0 = (2,65)，65 正好是第一个 name_idx=1 的 entry 下标）→ 名字不在 res_map2 里
+- `[mrm_decn_info]`：头 16B tag + size 6856；接着一串 (offset,len) 对（0x28d/0x41、0x2ce/0xc3 …），
+  然后是一张 **339 项 (u16,u16)** 表（(0,0),(1,1),(2,2),(4,2),(6,1),(7,2),(9,2),(11,1)…max 653）
+  - 339 = dataitem 数，猜是「每 dataitem 的 decision 起点/类型」，还没解
