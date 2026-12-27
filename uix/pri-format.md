@@ -880,3 +880,15 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
   存 `uix/pri/cortana_paths.json`
 - 按路径字母序排名：QuietHoursPage_* 落在 138..162，而锚点 name_idx = 5..355 → **不是路径字母序**
 - （剩下的 130 条拼不出是因为 plen 对应多个候选/父不在 kind3）
+
+## 27 日 19:25：web_fetch 能用（web_search 401 但 web_fetch 200）—— 查了 MRM 官方文档
+
+- `https://learn.microsoft.com/en-us/windows/win32/menurc/mrmresourcenames`：
+  **资源名 = URI**：`ms-resource://<PFN>/<Root>/<Rest...>`（例子 `strings/foo`、`files/assets/logo.png`）
+  - 约定：字符串资源放 `strings`、文件放 `files`、**resw 容器放 `resources`**；**XAML 的 x:Uid 就依赖 `resources` 约定**
+  - 路径大小写不敏感；至少两段（Root + Rest）
+  - ⇒ 我们的 `cortana_paths.json`（`resources\QuietHoursPage_RightNow`）与官方约定一致 ✓
+- 另：`pri-indexing-reference`（MrmCreateResourceIndexer / MrmDumpPriFile 等 API 列表）、
+  `pri-apis-custom-build-systems`、`how-rms-matches-and-chooses-resources` 等页面可查
+- bing（cn）搜 `mrm_res_map2` 之类的词没结果；grep.app 被 Vercel 拦；无 gh CLI
+- 仍没找到 PRI **二进制**布局的官方/开源说明（name_idx 语义还得自己推）
