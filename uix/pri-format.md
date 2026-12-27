@@ -863,3 +863,12 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 
 （OneDrive/Alarms 里还混了 kind 0 的记录：Alarms 2:1910 + 0:66 = 1976 = hdr2 ✓，
  说明我们把 kind 放宽后吃到的那批低 kind 记录确实属于 kind2 数组。）
+
+## 27 日 16:55：kind3 数组 = 「资源名」前缀 + 「目录名」后缀
+
+- 按 id 看 kind3 的名字：id 1..~258 都是资源名（`QuietHoursPage_*`、`ReminderPage_*`、`ContactTrigger`、
+  `LocationTriggerEditor_*` …）；从 ~261 起变成目录名：`Icons`、`Desktop`、`answers`、`client-providers`、
+  `debug`、`lib`、`node_modules` …
+- 用锚点单调关系外推：name_idx=615 ↔ kind3 id ≈ **290**（斜率 2.13）—— 和「资源名→目录名」的边界吻合
+- ⇒ 猜测：**「615 个本地化名」就是 kind3 里的资源名前缀那一段**（但 615 ≠ 350，还是「累计槽位」不是 1:1）
+- 仍未破：name_idx 具体怎么由 (kind3 id, …) 算出来
