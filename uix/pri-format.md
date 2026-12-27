@@ -771,3 +771,14 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - 复核这个例外：`QuietHoursPage.xaml:117` 的 Button 写 `Content="$Breakthrough list"`，en 表里
   'Breakthrough list' 只在 **index 231** 出现（153 与 192 两张 615 表都是 231）→ 锚点本身没问题
 - ⇒ 「name_idx 按 id 单调」只是（近似）规律，不是硬规律
+
+## 27 日 12:45：把 49→231 换成「名字暗示的 107」后 → 22 锚点**完全单调**
+
+- 观察：`QuietHoursPage_EditBreakthroughListButton` 的 XAML `$Breakthrough list` 给 en[231]；
+  但 **en[107]='Edit breakthrough list'** 与 uid 名语义一致，且 48→105、49→107、50→108 完全顺
+- 换用 107 后，22 个锚点按 id 排 **name_idx 严格单调**，且 `name_idx − id` 非降（1,3,19,49,57,58,58,60,63,
+  83,88,112,115,119,120,123,133,136,145,151,182,187）
+- 也就是「每个 id 平均多出 1.18 个槽」≈ 2.18 槽/id
+- 对照 `cum records`（按 id 的记录累计）：4→9, 23→47, 48→97, 94→189, 154→309, 168→337
+  —— 与 name_idx 交叉（低 id 时 name_idx < cumrecs，高 id 时 name_idx > cumrecs）→ **不是记录累计**
+- anchors json 里给那条加了 alt_name_idx=107/alt_en
