@@ -29,3 +29,14 @@
 - 补充（10:50）：`grep SystemAccentColor` 在 `Windows/System32` 全目录 **无命中**；
   `0000_ThemeResources.xaml` 里 Accent 只有 6 处 `{StaticResource PhoneAccentColor}` 引用（PhoneAccentBrush 等），
   没有字面值。`Windows.UI.ApplicationTheme.dll` 没查（下一轮可看它是不是 accent 调色板的宿主）。
+
+## 27 日 11:40：SOFTWARE hive 里找到了 accent 的**索引**（不是颜色）
+
+- 新写了 `uix/regdump.py`（最小 REGF 读取器；cell 偏移相对 0x1000，root = 0x20 + 0x1000）
+- `--find CurrentAccent` → `CurrentAccent` type=4(REG_DWORD) = **0xFFFFFFFF**（未设/无效）
+- `--find DefaultAccent` → `DefaultAccent` = **5**（索引，不是颜色）
+- 同一 hive 里还有这些名字（只是字符串，还没取到值）：
+  `AccentDisplayNames` / `Assets`… `KidZoneAccentColorId` / `KidsCorner/DefaultThemeAccentColor` /
+  `Theme/CustomAccentColor1..4{DisplayName,LightThemeColor,DarkThemeColor}` / `Theme/DefaultAccentColor`
+- 结论不变：这些是**索引/名字**，没有 RGB 字面量 → accent 仍 unknown；下一步看 `AccentDisplayNames`/`Accents`
+  是否是「索引 → 颜色」表（可能还是索引到某张表）
