@@ -761,3 +761,13 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - 取 count≥8 的 16 个 flag 值做子集和 = 615 → 168 个解
 - 对每个解：挑出这些 flag 的记录、按 id 排序、算锚点的首次出现排名 → **每个解只对上 1 个锚点**（随机水平）
 ⇒ 「本地化记录 = 某些 flag 的记录」这个模型（无论哪个子集）都不成立
+
+## 27 日 12:50：锚点表落盘 `uix/pri/cortana_anchors.json`（22 条）
+
+- 从 Cortana XAML 的 `x:Uid` + 任意属性 `$文本` 自动重建，22 条 (id, name_idx, en, xaml)
+- 新增的锚点：41→90 AutomaticRules、51→111 RepeatSundayCheckBox、53→116 BreakthroughRulesHeader、
+  101→220 StartTimePicker、118→251 RepeatTuesdayCheckBox、122→267 TextsGroupHeader、168→355 RemindersHistory_Title
+- 按 id 排序逐条检查单调：**22 条里 21 条严格单调，唯一例外 = id 49 → 231**
+- 复核这个例外：`QuietHoursPage.xaml:117` 的 Button 写 `Content="$Breakthrough list"`，en 表里
+  'Breakthrough list' 只在 **index 231** 出现（153 与 192 两张 615 表都是 231）→ 锚点本身没问题
+- ⇒ 「name_idx 按 id 单调」只是（近似）规律，不是硬规律
