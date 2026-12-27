@@ -783,13 +783,13 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
   —— 与 name_idx 交叉（低 id 时 name_idx < cumrecs，高 id 时 name_idx > cumrecs）→ **不是记录累计**
 - anchors json 里给那条加了 alt_name_idx=107/alt_en
 
-## 27 日 13:20：再放宽 `_valid` 两条 → 15/17 OK（OneDrive、Alarms 也自洽了）
+## 27 日 13:20：再放宽 `_valid` 两条 → OneDrive、Alarms 也自洽了（**勘误：当时写成 15/17，实为 13/17**）
 
 - `kind <= 0x3fff`（去掉 `0x2000 <=` 下界）：Alarms 那批记录的 kind 是 0x11/0x15/0x17 这种小值
   → **OneDrive 变 OK**（718 recs / 607 ids = nc 607）
 - `ch != 0`（原来要求 33..126）：Alarms 高 id 那批的「首字符」字段 = 272 / 304（非 ASCII）
   → **Alarms 变 OK**（2149 recs / 1976 ids = nc 1976）
-- 现在 **15/17 自洽**；剩：Outlook（ids 817 / nc 774）、Maps（720 / 665）、Edge（1097 / 1008）——
+- 现在 **13/17 自洽**（27 日 20:55 复核：distinct ids == nc 的有 13 个）；剩：Outlook（ids 817 / nc 774）、Maps（720 / 665）、Edge（1097 / 1008）——
   这三个都是 ids > nc，且 hnames 头第 2 数 == ids；`0x30` 的语义仍存疑；systemsettings.phone 基址 FAIL
 
 ## 27 日 13:55：systemsettings.phone 的基址问题（2908 条记录，分两「类」）
@@ -810,7 +810,7 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - 用该位置反推 base（0x5cd1）读 0x2xxx 组：得到的是**错位的碎片**（`tings_M` / `ode_Off_NarratorText` …）
   → 起点没踩对；而且该组的 `ch`（首字符字段）与解出来的串首字符不一致（如 rec19 ch=83='S' 但串是 ':Windows…'）
 - 试过「token 长度 = seg + 首字符」投票、两组记录 str_off 差的配对法 → 都 0 命中
-- ⇒ 该文件暂挂；15/17 已自洽，这一个 + Outlook/Maps/Edge 的 nc 语义留待以后
+- ⇒ 该文件暂挂；13/17 自洽，这一个 + Outlook/Maps/Edge 的 nc 语义留待以后
 
 ## 27 日 15:05：systemsettings.phone 找到**两个串池**（0xccbe / 0x1ccbe）
 
@@ -908,3 +908,12 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - （只 220 条路径，缺 130 条；但数量级也差太远）
 - 已试过的 name_idx 假设累计：id 序 / scope 内 / 字母 / flag / 非资产 / 记录累计 / 路径字母序 / trie 先序 →
   **全否**。这条线暂时没有新思路
+
+
+## 27 日 20:55：**勘误**——「15/17 自洽」是数错了，实为 **13/17**
+
+- 用 `hnames()` + `resmap2()` 逐文件复核（判据 distinct ids == name_count）：
+  13 OK：Calls 309、Messaging 6983、People 686、YellowPage 212、Cortana 932、Getstarted 144、Music 1951、
+  OneDrive 607、Video 1487、Alarms 1976、Calculator 16、Camera 389、Store 981
+  4 mismatch：Outlook 817/774、Maps 720/665、Edge 1097/1008、systemsettings.phone 1975/1123
+- 17 − 4 = 13（13:20 那节自己列的例外就是 4 个，写成 15 是笔误）
