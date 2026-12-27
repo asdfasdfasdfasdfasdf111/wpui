@@ -782,3 +782,12 @@ XAML 里带 x:Uid 的元素，**任何属性**值 `$xxx` 都能去 en-US(615) �
 - 对照 `cum records`（按 id 的记录累计）：4→9, 23→47, 48→97, 94→189, 154→309, 168→337
   —— 与 name_idx 交叉（低 id 时 name_idx < cumrecs，高 id 时 name_idx > cumrecs）→ **不是记录累计**
 - anchors json 里给那条加了 alt_name_idx=107/alt_en
+
+## 27 日 13:20：再放宽 `_valid` 两条 → 15/17 OK（OneDrive、Alarms 也自洽了）
+
+- `kind <= 0x3fff`（去掉 `0x2000 <=` 下界）：Alarms 那批记录的 kind 是 0x11/0x15/0x17 这种小值
+  → **OneDrive 变 OK**（718 recs / 607 ids = nc 607）
+- `ch != 0`（原来要求 33..126）：Alarms 高 id 那批的「首字符」字段 = 272 / 304（非 ASCII）
+  → **Alarms 变 OK**（2149 recs / 1976 ids = nc 1976）
+- 现在 **15/17 自洽**；剩：Outlook（ids 817 / nc 774）、Maps（720 / 665）、Edge（1097 / 1008）——
+  这三个都是 ids > nc，且 hnames 头第 2 数 == ids；`0x30` 的语义仍存疑；systemsettings.phone 基址 FAIL
