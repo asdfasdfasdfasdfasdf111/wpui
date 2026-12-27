@@ -228,3 +228,10 @@ WPUI_OUT=0.12 SDL_VIDEODRIVER=dummy ./native/wpui native/scene_anim.json out.bmp
 - headless 渲 `native/scene_final.json` → 与仓库的 `native/wpui_shot_zh.png` 做像素差：
   **bbox = (41,36)-(96,58)** —— 只有状态栏时钟那块（= 渲染时的系统时间不同），其余一致
 - 同轮：`xaml_coverage.py` 重跑 387 解析 / 0 错 / 247 页 / 2300 ops / 433 文本，与改动前一致（见 XAML-COVERAGE.md）
+
+## 构建 + 冒烟复核（2026-12-27 08:00）
+
+- 用文档里的 `cc -O2 native/main.c …` 重编 → 成功，产物与仓库里已提交的 `native/wpui` **字节一致**（git status 干净）
+- headless `scene_final.json` → 1080x1920 / 20 tiles；与 `native/wpui_shot_zh.png` 像素差 bbox = (25,36)-(96,58)
+  只有状态栏时钟（宽度随时分变化）
+- `python3 native/check_evidence.py` 通过
