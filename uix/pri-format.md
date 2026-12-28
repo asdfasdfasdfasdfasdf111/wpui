@@ -975,3 +975,10 @@ name_idx 空间 0..614 与「有 entries 的 name」个数一致（615），而 
   - 42 RightNowDescription → 'During quiet hours, Cortana handles your…'
   - 355 RemindersHistory_Title → 'History' / '历史记录'
 - 另试 ord / ord-lower 字母序 rank：0 / 1 命中（也不对）
+
+## 28 日 22:40：又一批 sort-key 暴力测试（对 1282 条 hnames 记录全量排序取秩）
+
+试过并全 0 命中（22 锚点一个不中）：`(名长,id)`、`(full_len,id)`、`(seg_len,id)`、`(名字,id)`、`(id,kind)`、
+`(−id)`、`(flag,id)` → 都不是 name_idx。
+另：读 Getstarted 的解法记录（`name_idx` = 本地化 id 列表降序下标）想套 Cortana —— 但 Cortana 的
+name_idx 随 id **升**、且每 id 约 2.19 槽，与「降序下标」不符；「615 个本地化 id」的集合也还没定出来。
